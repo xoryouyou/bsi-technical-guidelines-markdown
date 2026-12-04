@@ -5384,6 +5384,20 @@
           ]
         },
         {
+          "filename": "BSI-TR-03183-OSCAL_v1_0_0.pdf",
+          "identifier": "BSI TR-03183",
+          "title": "Digital Formats for Cybersecurity",
+          "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-OSCAL_v1_0_0.pdf?__blob=publicationFile",
+          "versions": [
+            {
+              "sha256": "4f5190d3fa8f50980010dbc03d88032087ae1e044cd20bc0ec5ef40f36e4da49",
+              "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-OSCAL_v1_0_0.pdf?__blob=publicationFile",
+              "retrieved_at": "2026-12-04T22:35:00.010558",
+              "latest": true
+            }
+          ]
+        },
+        {
           "filename": "BSI-TR-03183-1_v0_10_0.pdf",
           "identifier": "BSI TR-03183-1",
           "title": "Technical Guideline TR-03183: Cyber Resilience Requirements for Manufacturers and Products",
