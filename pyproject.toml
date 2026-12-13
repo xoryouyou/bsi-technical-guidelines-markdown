@@ -4,12 +4,22 @@ version = "0.0.1"
 description = "BSI Technical guidelines in markdown format"
 readme = "README.md"
 requires-python = ">=3.12"
+# GitHub Actions sync job installs just these  deps.
 dependencies = [
     "beautifulsoup4>=4.14.3",
     "coloredlogs>=15.0.1",
     "pdftext>=0.4.0",
     "pypdfium2>=4.30.0",
     "requests>=2.32.5",
-    "tqdm>=4.66.0",
-    "pymupdf4llm>=1.27.1"
 ]
+
+[dependency-groups]
+convert = [
+    "tqdm>=4.66.0",
+    "pymupdf4llm>=1.27.1",
+]
+
+# set default group to "convert" so we get
+# pymupdf4llm which we do not need in the pipeline
+[tool.uv]
+default-groups = ["convert"]

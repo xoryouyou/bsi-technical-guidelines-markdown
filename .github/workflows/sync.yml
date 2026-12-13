@@ -26,18 +26,22 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Install uv
+      - name: Install uv (with cache)
         uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
 
-      - name: Install dependencies
-        run: uv sync
+      # The scraper only needs the base deps, so we skip the default-group 
+      # which would install the conversion dependencies too
+      - name: Install scrape dependencies
+        run: uv sync --no-default-groups
 
       - name: Sync PDFs from BSI
         run: |
           if [ "${{ inputs.force }}" = "true" ]; then
-            uv run python scraper.py --full-sync --force
+            uv run --no-sync python scraper.py --full-sync --force
           else
-            uv run python scraper.py --full-sync
+            uv run --no-sync python scraper.py --full-sync
           fi
 
       - name: Check for changes
