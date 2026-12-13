@@ -1,415 +1,410 @@
+---
+source: "grundschutz/OPS_1_1_7_Systemmanagement_Edition_2023.pdf"
+doc: "OPS_1_1_7_Systemmanagement_Edition_2023"
+pages: 10
+sha256: "0550e6272e2a6712930e3655230ce137d69f68251d1b12a7c636fec064c3c5dc"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 0
+converted: 2026-12-06
+---
 
-![](markdown/grundschutz/OPS_1_1_7_Systemmanagement_Edition_2023/OPS_1_1_7_Systemmanagement_Edition_2023.pdf-0001-00.png)
+## Inhaltsverzeichnis
 
+- [1. Beschreibung](#1-beschreibung)
+- [2.1. Unberechtigter Zugriff auf die Systemmanagement-Lösung](#2-1-unberechtigter-zugriff-auf-die-systemmanagement-l-sung)
+- [2.2. Fehler in Automatisierungsfunktionen für das Systemmanagement](#2-2-fehler-in-automatisierungsfunktionen-f-r-das-systemmanagement)
+- [3.1. Basis-Anforderungen](#3-1-basis-anforderungen)
+- [OPS.1.1.7.A3 Zeitsynchronisation für das Systemmanagement (B)](#ops-1-1-7-a3-zeitsynchronisation-f-r-das-systemmanagement-b)
+- [3.2. Standard-Anforderungen](#3-2-standard-anforderungen)
+- [OPS.1.1.7.A10 Konzept für den sicheren Betrieb der Systemmanagement-Lösung (S)](#ops-1-1-7-a10-konzept-f-r-den-sicheren-betrieb-der-systemmanagement-l-sung-s)
+- [OPS.1.1.7.A11 Regelmäßiger Soll-Ist-Vergleich im Rahmen des Systemmanagements (S)](#ops-1-1-7-a11-regelm-iger-soll-ist-vergleich-im-rahmen-des-systemmanagements-s)
+- [OPS.1.1.7.A12 Auslösung von Aktionen durch die zentralen Komponenten der Systemmanagement-Lösung (S)](#ops-1-1-7-a12-ausl-sung-von-aktionen-durch-die-zentralen-komponenten-der-systemmanagement-l-sung-s)
+- [OPS.1.1.7.A14 Zentrale Konfigurationsverwaltung für zu verwaltende Systeme (S)](#ops-1-1-7-a14-zentrale-konfigurationsverwaltung-f-r-zu-verwaltende-systeme-s)
+- [OPS.1.1.7.A15 Statusüberwachung, Protokollierung und Alarmierung bei relevanten Ereignissen in der Systemmanagement-Lösung und den zu verwaltenden Systemen (S)](#ops-1-1-7-a15-status-berwachung-protokollierung-und-alarmierung-bei-relevanten-ereignissen-in-der-systemmanagement-l-sung-und-den-zu-verwaltenden-systemen-s)
+- [OPS.1.1.7.A17 Kontrolle der Systemmanagement-Kommunikation (S)](#ops-1-1-7-a17-kontrolle-der-systemmanagement-kommunikation-s)
+- [OPS.1.1.7.A18 Überprüfung des Systemzustands (S)](#ops-1-1-7-a18-berpr-fung-des-systemzustands-s)
+- [OPS.1.1.7.A19 Absicherung der Systemmanagement-Kommunikation zwischen der Systemmanagement-Lösung und den zu verwaltenden Systemen (S)](#ops-1-1-7-a19-absicherung-der-systemmanagement-kommunikation-zwischen-der-systemmanagement-l-sung-und-den-zu-verwaltenden-systemen-s)
+- [3.3. Anforderungen bei erhöhtem Schutzbedarf](#3-3-anforderungen-bei-erh-htem-schutzbedarf)
+- [4.1. Wissenswertes](#4-1-wissenswertes)
 
+<!-- page: 0 -->
 
-![](markdown/grundschutz/OPS_1_1_7_Systemmanagement_Edition_2023/OPS_1_1_7_Systemmanagement_Edition_2023.pdf-0001-01.png)
+# OPS.1.1.7 Systemmanagement
 
+## 1. Beschreibung
 
-## **OPS.1.1.7 Systemmanagement** 
+### 1.1. Einleitung
 
-## **1. Beschreibung** 
+Ein zuverlässiges Systemmanagement ist Grundvoraussetzung für den sicheren und effizienten Betrieb moderner vernetzter Systeme. Dazu ist es erforderlich, dass ein Systemmanagement alle relevanten Systeme umfassend integriert. Außerdem müssen geeignete Maßnahmen umgesetzt werden, um die Systemmanagement-Kommunikation und -infrastruktur zu schützen.
 
-## **1.1. Einleitung** 
+Das Systemmanagement umfasst viele wichtige Funktionen wie z. B. die Systemüberwachung, die Konfiguration der Systeme, die Behandlung von Ereignissen und die Protokollierung. Eine weitere wichtige Funktion ist das Reporting, das auch als gemeinsame Plattform für IT-Systeme und Netzkomponenten angelegt werden kann. Alternativ kann es dediziert als einheitliche Plattform oder als Bestandteil der einzelnen Systemmanagement-Komponenten realisiert werden.
 
-Ein zuverlässiges Systemmanagement ist Grundvoraussetzung für den sicheren und effizienten Betrieb moderner vernetzter Systeme. Dazu ist es erforderlich, dass ein Systemmanagement alle relevanten Systeme umfassend integriert. Außerdem müssen geeignete Maßnahmen umgesetzt werden, um die Systemmanagement-Kommunikation und -infrastruktur zu schützen. 
+Die Systemmanagement-Lösung besteht aus verschiedenen Systemmanagement-Komponenten, zum Beispiel Agenten, die auf einer zugrundeliegenden Systemmanagement-Infrastruktur betrieben werden. Diese Lösung wird genutzt, um die eingebundenen und zu verwaltenden Systeme über die entsprechenden Schnittstellen des Informationsverbundes zu steuern. Die Kombination aus der Lösung, der zugrundeliegenden Infrastruktur, den zu verwaltenden Systemen und dem Betrieb bildet die Gesamtheit des Systemmanagements.
 
-Das Systemmanagement umfasst viele wichtige Funktionen wie z. B. die Systemüberwachung, die Konfiguration der Systeme, die Behandlung von Ereignissen und die Protokollierung. Eine weitere wichtige Funktion ist das Reporting, das auch als gemeinsame Plattform für IT-Systeme und Netzkomponenten angelegt werden kann. Alternativ kann es dediziert als einheitliche Plattform oder als Bestandteil der einzelnen Systemmanagement-Komponenten realisiert werden. 
+### 1.2. Zielsetzung
 
-Die Systemmanagement-Lösung besteht aus verschiedenen Systemmanagement-Komponenten, zum Beispiel Agenten, die auf einer zugrundeliegenden Systemmanagement-Infrastruktur betrieben werden. Diese Lösung wird genutzt, um die eingebundenen und zu verwaltenden Systeme über die entsprechenden Schnittstellen des Informationsverbundes zu steuern. Die Kombination aus der Lösung, der zugrundeliegenden Infrastruktur, den zu verwaltenden Systemen und dem Betrieb bildet die Gesamtheit des Systemmanagements. 
+Ziel dieses Bausteins ist es, die Informationssicherheit als integralen Bestandteil des Systemmanagements zu etablieren. Der Baustein beschreibt zum einen, wie das Systemmanagement aufgebaut und abgesichert werden kann, und zum anderen, wie die zugehörige Kommunikation geschützt werden kann.
 
-## **1.2. Zielsetzung** 
+### 1.3. Abgrenzung und Modellierung
 
-Ziel dieses Bausteins ist es, die Informationssicherheit als integralen Bestandteil des Systemmanagements zu etablieren. Der Baustein beschreibt zum einen, wie das Systemmanagement aufgebaut und abgesichert werden kann, und zum anderen, wie die zugehörige Kommunikation geschützt werden kann. 
+Der Baustein OPS.1.1.7 Systemmanagement ist auf die Systemmanagement-Lösung anzuwenden, die im Informationsverbund eingesetzt wird.
 
-## **1.3. Abgrenzung und Modellierung** 
+Um ein IT-Grundschutz-Modell für einen konkreten Informationsverbund zu erstellen, muss grundsätzlich die Gesamtheit aller Bausteine betrachtet werden. In der Regel sind mehrere Bausteine auf das Thema bzw. Zielobjekt anzuwenden.
 
-Der Baustein OPS.1.1.7 _Systemmanagement_ ist auf die Systemmanagement-Lösung anzuwenden, die im Informationsverbund eingesetzt wird. 
+Dieser Baustein behandelt z. B.
 
-Um ein IT-Grundschutz-Modell für einen konkreten Informationsverbund zu erstellen, muss grundsätzlich die Gesamtheit aller Bausteine betrachtet werden. In der Regel sind mehrere Bausteine auf das Thema bzw. Zielobjekt anzuwenden. 
+<!-- page: 1 -->
 
-Dieser Baustein behandelt z. B. 
+• die notwendigen Systemmanagement-Komponenten,
 
-Seite **1** von **10** 
+• die konzeptionellen Aufgaben zum Systemmanagement,
 
-OPS.1.1.7 Systemmanagement 
+- Protokollierung unter dem Gesichtspunkt des Systemmanagements sowie
 
-- die notwendigen Systemmanagement-Komponenten, 
+• die Aktualisierung der Systemmanagement-Lösung.
 
-- die konzeptionellen Aufgaben zum Systemmanagement, 
+Folgende Inhalte sind ebenfalls von Bedeutung und werden an anderer Stelle behandelt:
 
-- Protokollierung unter dem Gesichtspunkt des Systemmanagements sowie 
+• Anforderungen zum Netzmanagement (siehe NET.1.2 Netzmanagement)
 
-- die Aktualisierung der Systemmanagement-Lösung. 
+- Details bezüglich der Absicherung der zugrundeliegenden Infrastruktur und von zu verwaltenden IT-Systemen, insbesondere deren Management-Schnittstellen (siehe SYS.2 IT-Systeme)
 
-Folgende Inhalte sind ebenfalls von Bedeutung und werden an anderer Stelle behandelt: 
+- Protokollierungs- und Archivierungskonzepte (siehe OPS.1.1.5 Protokollierung, OPS.1.2.2 Archivierung)
 
-- Anforderungen zum Netzmanagement (siehe NET.1.2 _Netzmanagement)_ 
+- Aktualisierung z. B. durch Zusatzsoftware, sogenannte Agenten (siehe OPS.1.1.3 Patch- und Änderungsmanagement)
 
-- Details bezüglich der Absicherung der zugrundeliegenden Infrastruktur und von zu verwaltenden IT-Systemen, insbesondere deren Management-Schnittstellen (siehe SYS.2 _ITSysteme)_ 
+- Zugriffe von Benutzenden auf die Systemmanagement-Lösung (siehe ORP.4 Identitäts- und Berechtigungsmanagement, sowie OPS.1.2.5 Fernwartung und OPS.1.1.2 Ordnungsgemäße IT-Administration).
 
-- Protokollierungs- und Archivierungskonzepte (siehe OPS.1.1.5 _Protokollierung_ , OPS.1.2.2 _Archivierung_ ) 
+# 2. Gefährdungslage
 
-- Aktualisierung z. B. durch Zusatzsoftware, sogenannte Agenten (siehe OPS.1.1.3 _Patch- und Änderungsmanagement_ ) 
+Da IT-Grundschutz-Bausteine nicht auf individuelle Informationsverbünde eingehen können, werden zur Darstellung der Gefährdungslage typische Szenarien zugrunde gelegt. Die folgenden spezifischen Bedrohungen und Schwachstellen sind für den Baustein OPS.1.1.7 Systemmanagement von besonderer Bedeutung.
 
-- Zugriffe von Benutzenden auf die Systemmanagement-Lösung (siehe ORP.4 _Identitäts- und Berechtigungsmanagement_ , sowie OPS.1.2.5 _Fernwartung_ und OPS.1.1.2 _Ordnungsgemäße ITAdministration_ ). 
+## 2.1. Unberechtigter Zugriff auf die Systemmanagement-Lösung
 
-## **2. Gefährdungslage** 
+Das Systemmanagement ist aufgrund seiner zentralen Stellung und aufgrund der notwendigen Zugriffsrechte auf alle zu verwaltenden Systeme ein vorrangiges Ziel für Angriffe.
 
-Da IT-Grundschutz-Bausteine nicht auf individuelle Informationsverbünde eingehen können, werden zur Darstellung der Gefährdungslage typische Szenarien zugrunde gelegt. Die folgenden spezifischen Bedrohungen und Schwachstellen sind für den Baustein OPS.1.1.7 _Systemmanagement_ von besonderer Bedeutung. 
+Wenn es Angreifenden gelingt auf Systemmanagement-Lösungen zuzugreifen, z. B. durch ungepatchte Sicherheitslücken, dann können diese alle vom Systemmanagement verwalteten Systeme kontrollieren und neu konfigurieren. So können sie z. B. auf schützenswerte Informationen zugreifen oder auch Dienste oder verwaltete Systeme stören. Beispielsweise könnte ein Unternehmen zentral Konfigurationsserver für eine Systemmanagementlösung bereitstellen. Über eine ungepatchte Schwachstelle werden in diesem Beispiel die Konfigurationsdateien so verändert, dass die verwalteten Systeme eine Ransomware installieren. In Folge werden in diesem Beispiel alle Systeme, die von dieser Systemmanagementlösung verwaltet werden, verschlüsselt.
 
-## **2.1. Unberechtigter Zugriff auf die Systemmanagement-Lösung** 
+## 2.2. Fehler in Automatisierungsfunktionen für das Systemmanagement
 
-Das Systemmanagement ist aufgrund seiner zentralen Stellung und aufgrund der notwendigen Zugriffsrechte auf alle zu verwaltenden Systeme ein vorrangiges Ziel für Angriffe. 
+Alle Schutzziele des zu verwaltenden Informationssysteme können durch fehlerhaft automatisierte Abläufe beeinträchtigt sein.
 
-Wenn es Angreifenden gelingt auf Systemmanagement-Lösungen zuzugreifen, z. B. durch ungepatchte Sicherheitslücken, dann können diese alle vom Systemmanagement verwalteten Systeme kontrollieren und neu konfigurieren. So können sie z. B. auf schützenswerte Informationen zugreifen oder auch Dienste oder verwaltete Systeme stören. Beispielsweise könnte ein Unternehmen zentral Konfigurationsserver für eine Systemmanagementlösung bereitstellen. Über eine ungepatchte Schwachstelle werden in diesem Beispiel die Konfigurationsdateien so verändert, dass die verwalteten Systeme eine Ransomware installieren. In Folge werden in diesem Beispiel alle Systeme, die von dieser Systemmanagementlösung verwaltet werden, verschlüsselt. 
+Durch Fehler in einer oder mehreren Automatisierungsfunktionen wie z. B. Skripte, können die zu verwaltenden Systeme funktionsunfähig oder kompromittiert werden. Wegen der automatisierten Abläufe kann schnell eine große Anzahl von IT-Systemen kompromittiert werden. Auch besonders kritische IT-Systeme können auf diesem Weg schnell kompromittiert werden.
 
-## **2.2. Fehler in Automatisierungsfunktionen für das Systemmanagement** 
+<!-- page: 2 -->
 
-Alle Schutzziele des zu verwaltenden Informationssysteme können durch fehlerhaft automatisierte Abläufe beeinträchtigt sein. 
+# 2.3. Unberechtigte Eingriffe in die Systemmanagement-Kommunikation
 
-Durch Fehler in einer oder mehreren Automatisierungsfunktionen wie z. B. Skripte, können die zu verwaltenden Systeme funktionsunfähig oder kompromittiert werden. Wegen der automatisierten Abläufe kann schnell eine große Anzahl von IT-Systemen kompromittiert werden. Auch besonders kritische IT-Systeme können auf diesem Weg schnell kompromittiert werden. 
+Versehentliche Eingriffe in oder gezielte Angriffe auf die Kommunikation des Systemmanagements können die Integrität der verwalteten IT-Systeme verletzen und die Verfügbarkeit von Diensten oder IT-Systemen einschränken.
 
-Seite **2** von **10** 
+Wird die Systemmanagement-Kommunikation abgehört und manipuliert, dann können auf diesem Weg aktive Systeme kontrolliert werden. Außerdem können die von und zu den Systemen übertragenen Daten mitgeschnitten und eingesehen werden.
 
-OPS.1.1.7 Systemmanagement 
+# 2.4. Unzureichende Zeitsynchronisation der Systemmanagement-Komponenten
 
-## **2.3. Unberechtigte Eingriffe in die SystemmanagementKommunikation** 
+Fehler in der Zeitsynchronisation können Probleme und Ereignisse verdecken, sodass z. B. die Erkennung von Sicherheitsvorfällen und Datenabflüssen erschwert wird.
 
-Versehentliche Eingriffe in oder gezielte Angriffe auf die Kommunikation des Systemmanagements können die Integrität der verwalteten IT-Systeme verletzen und die Verfügbarkeit von Diensten oder IT-Systemen einschränken. 
+Wenn die Systemzeit der Systemmanagement-Komponenten unzureichend synchronisiert wird, dann können (beispielsweise) Protokolle, die unter anderem Zeitstempel zur Evaluierung der Kommunikationsgültigkeit verwenden, durch unterschiedliche Systemzeiten auf den Systemmanagement-Komponenten und den zu verwaltenden Systemen gestört werden.
 
-Wird die Systemmanagement-Kommunikation abgehört und manipuliert, dann können auf diesem Weg aktive Systeme kontrolliert werden. Außerdem können die von und zu den Systemen übertragenen Daten mitgeschnitten und eingesehen werden. 
+Zusätzlich können die Protokollierungsdaten zum Systemmanagement unter Umständen eventuell nicht miteinander korreliert werden. Auch kann die Korrelation eventuell zu fehlerhaften Aussagen führen, wenn Zeitstempel aufgrund fehlerhafter Synchronisation nur scheinbar übereinstimmen oder abweichen.
 
-## **2.4. Unzureichende Zeitsynchronisation der SystemmanagementKomponenten** 
+# 2.5. Inkompatibilität zwischen den zu verwaltenden Systemen und der Systemmanagement-Lösung
 
-Fehler in der Zeitsynchronisation können Probleme und Ereignisse verdecken, sodass z. B. die Erkennung von Sicherheitsvorfällen und Datenabflüssen erschwert wird. 
+Eine nur unvollständig kompatible Systemmanagement-Lösung kann Fehlfunktionen der zu verwaltenden IT-Systeme auslösen und deren Verfügbarkeit einschränken.
 
-Wenn die Systemzeit der Systemmanagement-Komponenten unzureichend synchronisiert wird, dann können (beispielsweise) Protokolle, die unter anderem Zeitstempel zur Evaluierung der Kommunikationsgültigkeit verwenden, durch unterschiedliche Systemzeiten auf den Systemmanagement-Komponenten und den zu verwaltenden Systemen gestört werden. 
+Falls die Systemmanagement-Lösung die zu verwaltenden IT-Systeme nicht vollständig unterstützt, können bestimmte Aktionen nicht wie geplant durchgeführt werden. Diese Gefährdung kann auch bei einer Aktualisierung der Systeme auftreten, bei der die Management-Schnittstellen verändert werden.
 
-Zusätzlich können die Protokollierungsdaten zum Systemmanagement unter Umständen eventuell nicht miteinander korreliert werden. Auch kann die Korrelation eventuell zu fehlerhaften Aussagen führen, wenn Zeitstempel aufgrund fehlerhafter Synchronisation nur scheinbar übereinstimmen oder abweichen. 
+# 2.6. Verbindungsverlust zwischen Anwendenden und Systemmanagement-Lösung
 
-## **2.5. Inkompatibilität zwischen den zu verwaltenden Systemen und der Systemmanagement-Lösung** 
+Verbindungsabbrüche können die Verfügbarkeit der Systemmanagement-Lösung einschränken.
 
-Eine nur unvollständig kompatible Systemmanagement-Lösung kann Fehlfunktionen der zu verwaltenden IT-Systeme auslösen und deren Verfügbarkeit einschränken. 
+Wenn die Verbindung zwischen den Administrierenden und der Systemmanagement-Lösung gestört wird, können IT-Systeme ausfallen. Außerdem können eine Fehlerbehebung und die Verwaltung von IT-Systemen erschwert werden.
 
-Falls die Systemmanagement-Lösung die zu verwaltenden IT-Systeme nicht vollständig unterstützt, können bestimmte Aktionen nicht wie geplant durchgeführt werden. Diese Gefährdung kann auch bei einer Aktualisierung der Systeme auftreten, bei der die Management-Schnittstellen verändert werden. 
+Wenn eine Verbindung abbricht oder gestört wird, dann können kostenintensive sicherheitsrelevante sowie zeitkritische Arbeiten nicht fristgerecht durchgeführt werden, beispielsweise können Sicherheitsupdates nicht mehr eingespielt werden oder auf Sicherheitsvorfälle nicht angemessen reagiert werden.
 
-## **2.6. Verbindungsverlust zwischen Anwendenden und Systemmanagement-Lösung** 
+<!-- page: 3 -->
 
-Verbindungsabbrüche können die Verfügbarkeit der Systemmanagement-Lösung einschränken. 
+# 2.7. Verbindungsverlust zwischen Systemmanagement-Lösung und zu verwaltenden Systemen
 
-Wenn die Verbindung zwischen den Administrierenden und der Systemmanagement-Lösung gestört wird, können IT-Systeme ausfallen. Außerdem können eine Fehlerbehebung und die Verwaltung von IT-Systemen erschwert werden. 
+Verbindungsabbrüche zu den zu verwaltenden Systemen können insbesondere die Verfügbarkeit oder Integrität von Diensten im Informationsverbund beeinträchtigen.
 
-Wenn eine Verbindung abbricht oder gestört wird, dann können kostenintensive sicherheitsrelevante sowie zeitkritische Arbeiten nicht fristgerecht durchgeführt werden, beispielsweise können Sicherheitsupdates nicht mehr eingespielt werden oder auf Sicherheitsvorfälle nicht angemessen reagiert werden. 
+Der Umfang und die Konstellation eines solchen Verbindungsverlusts entscheiden darüber, ob Dienste beeinträchtigt werden und welche Schäden entstehen können. Die resultierenden Fehlerbilder sind unter Umständen schwer zu analysieren und die auftretenden Fehler schwer zu beheben.
 
-Seite **3** von **10** 
+# 2.8. Unzureichende Abstimmung zwischen Systemmanagement und Netzmanagement
 
-OPS.1.1.7 Systemmanagement 
+Nicht abgestimmte Aktionen im Netzmanagement können sich negativ auf das Systemmanagement auswirken. Dadurch können Inkonsistenzen in der Konfiguration zwischen IT-Systemen und verbindenden Netzen entstehen. So können z. B. Verbindungsverluste im Netz eine große Anzahl von Folgeereignissen im Bereich Systemmanagement auslösen. Diese Ereignisse können bis zu Fehlkonfigurationen reichen.
 
-## **2.7. Verbindungsverlust zwischen Systemmanagement-Lösung und zu verwaltenden Systemen** 
+# 3. Anforderungen
 
-Verbindungsabbrüche zu den zu verwaltenden Systemen können insbesondere die Verfügbarkeit oder Integrität von Diensten im Informationsverbund beeinträchtigen. 
+Im Folgenden sind die spezifischen Anforderungen des Bausteins OPS.1.1.7 Systemmanagement aufgeführt. Der oder die Informationssicherheitsbeauftragte (ISB) ist dafür zuständig, dass alle Anforderungen gemäß dem festgelegten Sicherheitskonzept erfüllt und überprüft werden. Bei strategischen Entscheidungen ist der oder die ISB stets einzubeziehen.
 
-Der Umfang und die Konstellation eines solchen Verbindungsverlusts entscheiden darüber, ob Dienste beeinträchtigt werden und welche Schäden entstehen können. Die resultierenden Fehlerbilder sind unter Umständen schwer zu analysieren und die auftretenden Fehler schwer zu beheben. 
+Im IT-Grundschutz-Kompendium sind darüber hinaus weitere Rollen definiert. Sie sollten besetzt werden, insofern dies sinnvoll und angemessen ist.
 
-## **2.8. Unzureichende Abstimmung zwischen Systemmanagement und Netzmanagement** 
+<table><tr><td>Zuständigkeiten</td><td>Rollen</td></tr><tr><td>Grundsätzlich zuständig</td><td>IT-Betrieb</td></tr><tr><td>Weitere Zuständigkeiten</td><td>Keine</td></tr></table>
 
-Nicht abgestimmte Aktionen im Netzmanagement können sich negativ auf das Systemmanagement auswirken. Dadurch können Inkonsistenzen in der Konfiguration zwischen IT-Systemen und verbindenden Netzen entstehen. So können z. B. Verbindungsverluste im Netz eine große Anzahl von Folgeereignissen im Bereich Systemmanagement auslösen. Diese Ereignisse können bis zu Fehlkonfigurationen reichen. 
+Genau eine Rolle sollte Grundsätzlich zuständig sein. Darüber hinaus kann es noch Weitere Zuständigkeiten geben. Falls eine dieser weiteren Rollen für die Erfüllung einer Anforderung vorrangig zuständig ist, dann wird diese Rolle hinter der Überschrift der Anforderung in eckigen Klammern aufgeführt. Die Verwendung des Singulars oder Plurals sagt nichts darüber aus, wie viele Personen diese Rollen ausfüllen sollen.
 
-## **3. Anforderungen** 
+## 3.1. Basis-Anforderungen
 
-Im Folgenden sind die spezifischen Anforderungen des Bausteins OPS.1.1.7 _Systemmanagement_ aufgeführt. Der oder die Informationssicherheitsbeauftragte (ISB) ist dafür zuständig, dass alle Anforderungen gemäß dem festgelegten Sicherheitskonzept erfüllt und überprüft werden. Bei strategischen Entscheidungen ist der oder die ISB stets einzubeziehen. 
+Die folgenden Anforderungen MÜSSEN für diesen Baustein vorrangig erfüllt werden.
 
-Im IT-Grundschutz-Kompendium sind darüber hinaus weitere Rollen definiert. Sie sollten besetzt werden, insofern dies sinnvoll und angemessen ist. 
+### OPS.1.1.7.A1 Anforderungsspezifikation für das Systemmanagement (B)
 
-|**Zuständigkeiten**|**Rollen**|
-|---|---|
-|Grundsätzlich zuständig|IT-Betrieb|
-|WeitereZuständigkeiten|Keine|
+Anforderungen an die Systemmanagement-Infrastruktur und -Prozesse MÜSSEN spezifiziert werden. Dabei MÜSSEN alle wesentlichen Elemente für das Systemmanagement berücksichtigt werden. Auch MÜSSEN die Sicherheitsaspekte für das Systemmanagement von Beginn an beachtet werden.
 
+Zudem MÜSSEN die Schnittstellen der zu verwaltenden IT-Systeme dokumentiert werden, z. B. um die Kompatibilität von Systemmanagement-Lösung und zu verwaltendem System zu gewährleisten.
 
+#### OPS.1.1.7.A2 Planung des Systemmanagements (B)
 
-Genau eine Rolle sollte _Grundsätzlich zuständig_ sein. Darüber hinaus kann es noch _Weitere Zuständigkeiten_ geben. Falls eine dieser weiteren Rollen für die Erfüllung einer Anforderung vorrangig zuständig ist, dann wird diese Rolle hinter der Überschrift der Anforderung in eckigen Klammern aufgeführt. Die Verwendung des Singulars oder Plurals sagt nichts darüber aus, wie viele Personen diese Rollen ausfüllen sollen. 
+Die Systemmanagement-Lösung und die zugrundeliegende Infrastruktur MÜSSEN geeignet geplant werden. Die Planung MUSS mindestens die folgenden Inhalte umfassen:
 
-## **3.1. Basis-Anforderungen** 
+<!-- page: 4 -->
 
-Die folgenden Anforderungen MÜSSEN für diesen Baustein vorrangig erfüllt werden. 
+- eine detaillierte Anforderungsanalyse,
 
-## **OPS.1.1.7.A1 Anforderungsspezifikation für das Systemmanagement (B)** 
+• ein aussagekräftiges Grobkonzept,
 
-Anforderungen an die Systemmanagement-Infrastruktur und -Prozesse MÜSSEN spezifiziert werden. Dabei MÜSSEN alle wesentlichen Elemente für das Systemmanagement berücksichtigt werden. Auch MÜSSEN die Sicherheitsaspekte für das Systemmanagement von Beginn an beachtet werden. 
+- einen umfassenden Umsetzungsplan sowie
 
-Zudem MÜSSEN die Schnittstellen der zu verwaltenden IT-Systeme dokumentiert werden, z. B. um die Kompatibilität von Systemmanagement-Lösung und zu verwaltendem System zu gewährleisten. 
+- Meilensteine für Qualitätssicherung und Abnahme.
 
-## **OPS.1.1.7.A2 Planung des Systemmanagements (B)** 
+Dabei MÜSSEN alle in der Anforderungsspezifikation genannten Punkte sowie das Rollen- und Berechtigungskonzept berücksichtigt werden. Es MÜSSEN mindestens die folgenden Themen berücksichtigt werden:
 
-Die Systemmanagement-Lösung und die zugrundeliegende Infrastruktur MÜSSEN geeignet geplant werden. Die Planung MUSS mindestens die folgenden Inhalte umfassen: 
+- Trennung in geeignete Bereiche für das Systemmanagement,
 
-Seite **4** von **10** 
+• Zugriffsmöglichkeiten auf und durch das Systemmanagement,
 
-OPS.1.1.7 Systemmanagement 
+- Berechtigungen des Systemmanagements auf den zu verwaltenden Systemen,
 
-- eine detaillierte Anforderungsanalyse, 
+- Netzverbindungen für den Zugriff auf und durch das Systemmanagement,
 
-- ein aussagekräftiges Grobkonzept, 
+- Protokolle für den Zugriff von Benutzenden auf die Systemmanagement-Lösung,
 
-- einen umfassenden Umsetzungsplan sowie 
+- Protokolle für die Kommunikation zwischen der Systemmanagement-Lösung und den zu verwaltenden Systemen,
 
-- Meilensteine für Qualitätssicherung und Abnahme. 
+• Anforderungen an Systemmanagement-Werkzeuge,
 
-Dabei MÜSSEN alle in der Anforderungsspezifikation genannten Punkte sowie das Rollen- und Berechtigungskonzept berücksichtigt werden. Es MÜSSEN mindestens die folgenden Themen berücksichtigt werden: 
+- Schnittstellen, um erfasste Ereignis- oder Alarmmeldungen weiterzuleiten,
 
-- Trennung in geeignete Bereiche für das Systemmanagement, 
+- Protokollierung, inklusive erforderlicher Schnittstellen zu einer zentralen Protokollierungslösung,
 
-- Zugriffsmöglichkeiten auf und durch das Systemmanagement, 
+- Unterstützung durch das herstellende bzw. entwickelnde Unternehmen über den geplanten Einsatzzeitraum,
 
-- Berechtigungen des Systemmanagements auf den zu verwaltenden Systemen, 
+- Möglichkeiten zum Einspielen von Patches für die Systemmanagement-Lösung sowie für die zu verwaltenden Systeme,
 
-- Netzverbindungen für den Zugriff auf und durch das Systemmanagement, 
+- Reporting und Schnittstellen zu übergreifenden Lösungen sowie
 
-- Protokolle für den Zugriff von Benutzenden auf die Systemmanagement-Lösung, 
+- korrespondierende Anforderungen an die zu verwaltenden Systeme.
 
-- Protokolle für die Kommunikation zwischen der Systemmanagement-Lösung und den zu verwaltenden Systemen, 
+## OPS.1.1.7.A3 Zeitsynchronisation für das Systemmanagement (B)
 
-- Anforderungen an Systemmanagement-Werkzeuge, 
+Alle Komponenten der Systemmanagement-Lösung, inklusive der zu verwaltenden Systeme, MÜSSEN eine synchrone Uhrzeit nutzen. Die Systemzeit MUSS für jedes zu verwaltende System und für die Systemmanagement-Lösung über geeignete Protokolle synchronisiert werden.
 
-- Schnittstellen, um erfasste Ereignis- oder Alarmmeldungen weiterzuleiten, 
+### OPS.1.1.7.A4 Absicherung der Systemmanagement-Kommunikation (B)
 
-- Protokollierung, inklusive erforderlicher Schnittstellen zu einer zentralen Protokollierungslösung, 
+Sobald die Systemmanagement-Lösung und die zu verwaltenden Systeme über die produktive Infrastruktur kommunizieren, MÜSSEN dafür sichere Protokolle verwendet werden. Falls keine sicheren Protokolle verwendet werden können, dann MUSS ein eigens dafür vorgesehenes Administrationsnetz (Out-of-Band-Management) verwendet werden (siehe NET.1.1 Netzarchitektur und -design). Ist auch dies nicht möglich, dann MÜSSEN ergänzende Sicherheitsmechanismen auf anderer Ebene eingesetzt werden, z. B. Tunnelmechanismen über verschlüsseltes VPN oder vergleichbare Lösungen.
 
-- Unterstützung durch das herstellende bzw. entwickelnde Unternehmen über den geplanten Einsatzzeitraum, 
+### OPS.1.1.7.A5 Gegenseitige Authentisierung von Systemmanagement-Lösung und zu verwaltenden Systemen (B)
 
-- Möglichkeiten zum Einspielen von Patches für die Systemmanagement-Lösung sowie für die zu verwaltenden Systeme, 
+Die Authentisierung zwischen Systemmanagement-Lösung und zu verwaltenden Systemen MUSS in beide Richtungen erfolgen. Die Authentisierung MUSS in das übergreifende Authentisierungskonzept eingebunden sein. Die Authentisierung MUSS mittels sicherer Protokolle erfolgen.
 
-- Reporting und Schnittstellen zu übergreifenden Lösungen sowie 
+<!-- page: 5 -->
 
-- korrespondierende Anforderungen an die zu verwaltenden Systeme. 
+# OPS.1.1.7.A6 Absicherung des Zugriffs auf die Systemmanagement-Lösung (B)
 
-## **OPS.1.1.7.A3 Zeitsynchronisation für das Systemmanagement (B)** 
+Der Zugriff von Benutzenden auf die Systemmanagement-Lösung MUSS abgesichert werden durch
 
-Alle Komponenten der Systemmanagement-Lösung, inklusive der zu verwaltenden Systeme, MÜSSEN eine synchrone Uhrzeit nutzen. Die Systemzeit MUSS für jedes zu verwaltende System und für die Systemmanagement-Lösung über geeignete Protokolle synchronisiert werden. 
+- eine sichere und angemessene Authentisierung und Autorisierung der Benutzenden sowie
 
-## **OPS.1.1.7.A4 Absicherung der Systemmanagement-Kommunikation (B)** 
+- eine sichere Verschlüsselung der übertragenen Daten.
 
-Sobald die Systemmanagement-Lösung und die zu verwaltenden Systeme über die produktive Infrastruktur kommunizieren, MÜSSEN dafür sichere Protokolle verwendet werden. Falls keine sicheren Protokolle verwendet werden können, dann MUSS ein eigens dafür vorgesehenes Administrationsnetz (Out-of-Band-Management) verwendet werden (siehe NET.1.1 _Netzarchitektur und -design_ ). Ist auch dies nicht möglich, dann MÜSSEN ergänzende Sicherheitsmechanismen auf anderer Ebene eingesetzt werden, z. B. Tunnelmechanismen über verschlüsseltes VPN oder vergleichbare Lösungen. 
+Eine angemessene Authentisierungsmethode MUSS ausgewählt werden. Der Auswahlprozess MUSS dokumentiert werden. Die Stärke der verwendeten kryptografischen Verfahren und Schlüssel MUSS regelmäßig überprüft und bei Bedarf angepasst werden.
 
-## **OPS.1.1.7.A5 Gegenseitige Authentisierung von Systemmanagement-Lösung und zu verwaltenden Systemen (B)** 
+Die Systemmanagement-Lösung MUSS über eine Autorisierungskomponente sicherstellen, dass Benutzende ausschließlich solche Aktionen durchführen können, zu denen sie berechtigt sind.
 
-Die Authentisierung zwischen Systemmanagement-Lösung und zu verwaltenden Systemen MUSS in beide Richtungen erfolgen. Die Authentisierung MUSS in das übergreifende Authentisierungskonzept eingebunden sein. Die Authentisierung MUSS mittels sicherer Protokolle erfolgen. 
+## 3.2. Standard-Anforderungen
 
-Seite **5** von **10** 
+Die folgenden Anforderungen MÜSSEN für diesen Baustein vorrangig erfüllt werden.
 
-OPS.1.1.7 Systemmanagement 
+### OPS.1.1.7.A7 Festlegung einer Sicherheitsrichtlinie für das Systemmanagement (S)
 
-## **OPS.1.1.7.A6 Absicherung des Zugriffs auf die Systemmanagement-Lösung (B)** 
+Für das Systemmanagement SOLLTE eine Sicherheitsrichtlinie erstellt und nachhaltig gepflegt werden. Die Richtlinie SOLLTE allen Personen, die am Systemmanagement beteiligt sind, bekannt sein. Die Sicherheitsrichtlinie SOLLTE zudem grundlegend für die Arbeit dieser Personen sein. Es SOLLTE regelmäßig und nachvollziehbar überprüft werden, dass die in der Richtlinie geforderten Inhalte umgesetzt werden. Die Ergebnisse SOLLTEN dokumentiert werden.
 
-Der Zugriff von Benutzenden auf die Systemmanagement-Lösung MUSS abgesichert werden durch 
+Die Sicherheitsrichtlinie SOLLTE mindestens das Folgende festlegen:
 
-- eine sichere und angemessene Authentisierung und Autorisierung der Benutzenden sowie 
+- die Bereiche des Systemmanagements, die über zentrale Management-Werkzeuge und -Dienste realisiert werden,
 
-- eine sichere Verschlüsselung der übertragenen Daten. 
+• die Aufgaben im Systemmanagement, die automatisiert realisiert werden sollen,
 
-Eine angemessene Authentisierungsmethode MUSS ausgewählt werden. Der Auswahlprozess MUSS dokumentiert werden. Die Stärke der verwendeten kryptografischen Verfahren und Schlüssel MUSS regelmäßig überprüft und bei Bedarf angepasst werden. 
+- das Konfigurationsmanagement für die Daten, die von der Systemmanagement-Lösung verwaltet werden, z. B. Versionierung von Konfigurationen,
 
-Die Systemmanagement-Lösung MUSS über eine Autorisierungskomponente sicherstellen, dass Benutzende ausschließlich solche Aktionen durchführen können, zu denen sie berechtigt sind. 
+• Vorgaben für die Netztrennung,
 
-## **3.2. Standard-Anforderungen** 
+• Vorgaben für die Zugriffskontrolle,
 
-Die folgenden Anforderungen MÜSSEN für diesen Baustein vorrangig erfüllt werden. 
+• Vorgaben für die Protokollierung,
 
-## **OPS.1.1.7.A7 Festlegung einer Sicherheitsrichtlinie für das Systemmanagement (S)** 
+- Vorgaben für die Qualitätssicherung beim Einsatz von Automatisierungsfunktionen, z. B. Skripte,
 
-Für das Systemmanagement SOLLTE eine Sicherheitsrichtlinie erstellt und nachhaltig gepflegt werden. Die Richtlinie SOLLTE allen Personen, die am Systemmanagement beteiligt sind, bekannt sein. Die Sicherheitsrichtlinie SOLLTE zudem grundlegend für die Arbeit dieser Personen sein. Es SOLLTE regelmäßig und nachvollziehbar überprüft werden, dass die in der Richtlinie geforderten Inhalte umgesetzt werden. Die Ergebnisse SOLLTEN dokumentiert werden. 
+• Vorgaben für den Schutz der Kommunikation,
 
-Die Sicherheitsrichtlinie SOLLTE mindestens das Folgende festlegen: 
+• die operativen Grundregeln des Systemmanagements sowie
 
-- die Bereiche des Systemmanagements, die über zentrale Management-Werkzeuge und - Dienste realisiert werden, 
+- Vorgaben für die Abstimmung mit dem Netzmanagement, z. B. Vergabe von IP-Adressen oder DNS-Namen.
 
-- die Aufgaben im Systemmanagement, die automatisiert realisiert werden sollen, 
+### OPS.1.1.7.A8 Erstellung eines Systemmanagement-Konzepts (S)
 
-- das Konfigurationsmanagement für die Daten, die von der Systemmanagement-Lösung verwaltet werden, z. B. Versionierung von Konfigurationen, 
+Ausgehend von der Sicherheitsrichtlinie für das Systemmanagement SOLLTE ein Systemmanagement-Konzept erstellt und kontinuierlich gepflegt werden. Dabei SOLLTEN mindestens folgende Aspekte bedarfsgerecht berücksichtigt werden:
 
-- Vorgaben für die Netztrennung, 
+- Methoden, Techniken und Werkzeuge für das Systemmanagement,
 
-- Vorgaben für die Zugriffskontrolle, 
+• Absicherung des Zugangs und der Kommunikation,
 
-- Vorgaben für die Protokollierung, 
+<!-- page: 6 -->
 
-- Vorgaben für die Qualitätssicherung beim Einsatz von Automatisierungsfunktionen, z. B. Skripte, 
+- Absicherung auf Ebene des Netzes, insbesondere Zuordnung von Systemmanagement-Komponenten zu Sicherheitszonen,
 
-- Vorgaben für den Schutz der Kommunikation, 
+- Umfang des Monitorings und der Alarmierung für jedes zu verwaltende System,
 
-- die operativen Grundregeln des Systemmanagements sowie 
+- Protokollierung,
 
-- Vorgaben für die Abstimmung mit dem Netzmanagement, z. B. Vergabe von IP-Adressen oder DNS-Namen. 
+- Automatisierung, insbesondere die zentrale Verteilung von Konfigurationsdateien auf die zu verwaltenden Systeme,
 
-## **OPS.1.1.7.A8 Erstellung eines Systemmanagement-Konzepts (S)** 
+• Vorgaben an Entwicklung und Test von Automatisierungsfunktionen,
 
-Ausgehend von der Sicherheitsrichtlinie für das Systemmanagement SOLLTE ein SystemmanagementKonzept erstellt und kontinuierlich gepflegt werden. Dabei SOLLTEN mindestens folgende Aspekte bedarfsgerecht berücksichtigt werden: 
+- Meldeketten bei Störungen und Sicherheitsvorfällen,
 
-- Methoden, Techniken und Werkzeuge für das Systemmanagement, 
+- Bereitstellung von Systemmanagement-Informationen für andere Betriebsbereiche,
 
-- Absicherung des Zugangs und der Kommunikation, 
+- Einbindung des Systemmanagements in die Notfallplanung, sowie
 
-Seite **6** von **10** 
+- benötigten Netzübertragungskapazitäten der Systemmanagement-Lösung.
 
-OPS.1.1.7 Systemmanagement 
+# OPS.1.1.7.A9 Fein- und Umsetzungsplanung für das Systemmanagement (S)
 
-- Absicherung auf Ebene des Netzes, insbesondere Zuordnung von SystemmanagementKomponenten zu Sicherheitszonen, 
+Eine Fein- und Umsetzungsplanung für die Systemmanagement-Lösung SOLLTE erstellt werden. Dabei SOLLTEN alle in der Sicherheitsrichtlinie und im Systemmanagement-Konzept adressierten Punkte berücksichtigt werden.
 
-- Umfang des Monitorings und der Alarmierung für jedes zu verwaltende System, 
+## OPS.1.1.7.A10 Konzept für den sicheren Betrieb der Systemmanagement-Lösung (S)
 
-- Protokollierung, 
+Ausgehend von den Sicherheitsrichtlinien und dem Systemmanagement-Konzept SOLLTE ein Konzept für den sicheren Betrieb der Systemmanagement-Lösung und der zugrundeliegenden Infrastruktur erstellt werden.
 
-- Automatisierung, insbesondere die zentrale Verteilung von Konfigurationsdateien auf die zu verwaltenden Systeme, 
+Auch SOLLTE geprüft werden, wie sich die Leistungen anderer operativer Einheiten einbinden und steuern lassen.
 
-- Vorgaben an Entwicklung und Test von Automatisierungsfunktionen, 
+## OPS.1.1.7.A11 Regelmäßiger Soll-Ist-Vergleich im Rahmen des Systemmanagements (S)
 
-- Meldeketten bei Störungen und Sicherheitsvorfällen, 
+Der IT-Betrieb SOLLTE regelmäßig überprüfen, inwieweit die von der Systemmanagement-Lösung verwalteten Daten, Konfigurationen und Skripte dem Sollzustand entsprechen. Mindestens folgende Aspekte SOLLTEN im Soll-Ist-Vergleich geprüft werden:
 
-- Bereitstellung von Systemmanagement-Informationen für andere Betriebsbereiche, 
+• die Konfiguration der Systemmanagement-Lösung,
 
-- Einbindung des Systemmanagements in die Notfallplanung, sowie 
+• die Konfiguration der zu verwaltenden Systeme sowie
 
-- benötigten Netzübertragungskapazitäten der Systemmanagement-Lösung. 
+• die eingesetzten Automatisierungsfunktionen oder Skripte.
 
-## **OPS.1.1.7.A9 Fein- und Umsetzungsplanung für das Systemmanagement (S)** 
+Dabei SOLLTE geprüft werden, ob die genannten Aspekte noch die Sicherheitsrichtlinie und Anforderungsspezifikation erfüllen. Weiter SOLLTE verglichen werden, ob die Softwareversion der Systemmanagement-Lösung aktuell ist.
 
-Eine Fein- und Umsetzungsplanung für die Systemmanagement-Lösung SOLLTE erstellt werden. Dabei SOLLTEN alle in der Sicherheitsrichtlinie und im Systemmanagement-Konzept adressierten Punkte berücksichtigt werden. 
+## OPS.1.1.7.A12 Auslösung von Aktionen durch die zentralen Komponenten der Systemmanagement-Lösung (S)
 
-## **OPS.1.1.7.A10 Konzept für den sicheren Betrieb der SystemmanagementLösung (S)** 
+Aktionen, die durch das Systemmanagement auf den verwalteten Systemen ausgeführt werden, SOLLTEN ausschließlich von der Systemmanagement-Lösung ausgelöst werden. Dafür SOLLTEN nur diejenigen Management-Funktionen auf der Systemmanagement-Lösung und den zu verwaltenden Systemen aktiviert werden, die tatsächlich benötigt werden.
 
-Ausgehend von den Sicherheitsrichtlinien und dem Systemmanagement-Konzept SOLLTE ein Konzept für den sicheren Betrieb der Systemmanagement-Lösung und der zugrundeliegenden Infrastruktur erstellt werden. 
+<!-- page: 7 -->
 
-Auch SOLLTE geprüft werden, wie sich die Leistungen anderer operativer Einheiten einbinden und steuern lassen. 
+# OPS.1.1.7.A13 Verpflichtung zur Nutzung der vorgesehenen Schnittstellen für das Systemmanagement (S)
 
-## **OPS.1.1.7.A11 Regelmäßiger Soll-Ist-Vergleich im Rahmen des Systemmanagements (S)** 
+Management-Zugriffe auf zu verwaltende Systeme SOLLTEN ausschließlich über die dafür vorgesehenen Schnittstellen der Systemmanagement-Lösung erfolgen. Falls ein direkter Zugriff auf zu verwaltende Systeme notwendig ist, z. B. nach einem Ausfall eines zu verwaltenden Systems, SOLLTEN sowohl der direkte Zugriff als auch alle in diesem Rahmen vorgenommenen Änderungen dokumentiert und im notwendigen Umfang in die Systemmanagement-Lösung eingepflegt werden.
 
-Der IT-Betrieb SOLLTE regelmäßig überprüfen, inwieweit die von der Systemmanagement-Lösung verwalteten Daten, Konfigurationen und Skripte dem Sollzustand entsprechen. Mindestens folgende Aspekte SOLLTEN im Soll-Ist-Vergleich geprüft werden: 
+## OPS.1.1.7.A14 Zentrale Konfigurationsverwaltung für zu verwaltende Systeme (S)
 
-- die Konfiguration der Systemmanagement-Lösung, 
+Software und Konfigurationsdaten für die zu verwaltenden Systeme SOLLTEN konsequent in einem Konfigurationsmanagement verwaltet werden, das eine Versionierung und Änderungsverfolgung ermöglicht. Die zugehörige Dokumentation zur Konfigurationsverwaltung SOLLTE vollständig und immer aktuell sein. Die benötigten Dokumentationen SOLLTEN an zentraler Stelle sicher verfügbar sein sowie in die Datensicherung eingebunden werden. Die zentrale Konfigurationsverwaltung SOLLTE nachhaltig gepflegt und regelmäßig auditiert werden.
 
-- die Konfiguration der zu verwaltenden Systeme sowie 
+Sämtliche Schnittstellen zwischen Systemmanagement-Lösung und anderen Anwendungen und Diensten SOLLTEN dokumentiert und vollständig in einem Konfigurationsmanagement verwaltet werden. Zwischen relevanten Betriebsbereichen SOLLTEN funktionale Änderungen an den Schnittstellen frühzeitig abgestimmt und dokumentiert werden.
 
-- die eingesetzten Automatisierungsfunktionen oder Skripte. 
+Die Konfigurationsdaten für die zu verwaltenden Systeme SOLLTEN automatisch über das Netz verteilt und ohne Betriebsunterbrechung installiert und aktiviert werden können.
 
-Dabei SOLLTE geprüft werden, ob die genannten Aspekte noch die Sicherheitsrichtlinie und Anforderungsspezifikation erfüllen. Weiter SOLLTE verglichen werden, ob die Softwareversion der Systemmanagement-Lösung aktuell ist. 
+## OPS.1.1.7.A15 Statusüberwachung, Protokollierung und Alarmierung bei relevanten Ereignissen in der Systemmanagement-Lösung und den zu verwaltenden Systemen (S)
 
-## **OPS.1.1.7.A12 Auslösung von Aktionen durch die zentralen Komponenten der Systemmanagement-Lösung (S)** 
+Die grundlegenden Performance- und Verfügbarkeitsparameter der Systemmanagement-Lösung und der zu verwaltenden Systeme SOLLTEN kontinuierlich überwacht werden. Dafür SOLLTEN vorab die jeweiligen Schwellwerte ermittelt werden (Baselining). Werden definierte Schwellwerte überschritten, SOLLTE das zuständige Personal automatisch benachrichtigt werden.
 
-Aktionen, die durch das Systemmanagement auf den verwalteten Systemen ausgeführt werden, SOLLTEN ausschließlich von der Systemmanagement-Lösung ausgelöst werden. Dafür SOLLTEN nur diejenigen Management-Funktionen auf der Systemmanagement-Lösung und den zu verwaltenden Systemen aktiviert werden, die tatsächlich benötigt werden. 
+Zur besseren Fehleranalyse SOLLTEN Informationen aus der Statusüberwachung anderer Bereiche, z. B. aus einem eigenen Bereich „Netze“, ebenfalls betrachtet werden, um die genaue Ursache für eine Störung zu finden.
 
-Seite **7** von **10** 
+Wichtige Ereignisse auf zu verwaltenden Systemen und auf der Systemmanagement-Lösung SOLLTEN automatisch an eine zentrale Protokollierungsinfrastruktur übermittelt und dort protokolliert werden (siehe OPS.1.1.5 Protokollierung).
 
-OPS.1.1.7 Systemmanagement 
+Wichtige Ereignisse SOLLTEN mindestens für folgende Aspekte definiert werden:
 
-## **OPS.1.1.7.A13 Verpflichtung zur Nutzung der vorgesehenen Schnittstellen für das Systemmanagement (S)** 
+- Ausfall sowie Nichterreichbarkeit von zu verwaltenden Systemen,
 
-Management-Zugriffe auf zu verwaltende Systeme SOLLTEN ausschließlich über die dafür vorgesehenen Schnittstellen der Systemmanagement-Lösung erfolgen. Falls ein direkter Zugriff auf zu verwaltende Systeme notwendig ist, z. B. nach einem Ausfall eines zu verwaltenden Systems, SOLLTEN sowohl der direkte Zugriff als auch alle in diesem Rahmen vorgenommenen Änderungen 
+- Ausfall sowie Nichterreichbarkeit von Systemmanagement-Komponenten,
 
-dokumentiert und im notwendigen Umfang in die Systemmanagement-Lösung eingepflegt werden. 
+• Hardware-Fehlfunktionen,
 
-## **OPS.1.1.7.A14 Zentrale Konfigurationsverwaltung für zu verwaltende Systeme (S)** 
+- Anmeldeversuche an der Systemmanagement-Lösung,
 
-Software und Konfigurationsdaten für die zu verwaltenden Systeme SOLLTEN konsequent in einem Konfigurationsmanagement verwaltet werden, das eine Versionierung und Änderungsverfolgung ermöglicht. Die zugehörige Dokumentation zur Konfigurationsverwaltung SOLLTE vollständig und immer aktuell sein. Die benötigten Dokumentationen SOLLTEN an zentraler Stelle sicher verfügbar sein sowie in die Datensicherung eingebunden werden. Die zentrale Konfigurationsverwaltung SOLLTE nachhaltig gepflegt und regelmäßig auditiert werden. 
+- Anmeldeversuche an zu verwaltenden Systemen,
 
-Sämtliche Schnittstellen zwischen Systemmanagement-Lösung und anderen Anwendungen und Diensten SOLLTEN dokumentiert und vollständig in einem Konfigurationsmanagement verwaltet werden. Zwischen relevanten Betriebsbereichen SOLLTEN funktionale Änderungen an den Schnittstellen frühzeitig abgestimmt und dokumentiert werden. 
+- kritische Zustände oder Überlastung der Systemmanagement-Lösung sowie
 
-Die Konfigurationsdaten für die zu verwaltenden Systeme SOLLTEN automatisch über das Netz verteilt und ohne Betriebsunterbrechung installiert und aktiviert werden können. 
+- kritische Zustände oder Überlastung von zu verwaltenden Systemen.
 
-## **OPS.1.1.7.A15 Statusüberwachung, Protokollierung und Alarmierung bei relevanten Ereignissen in der Systemmanagement-Lösung und den zu verwaltenden Systemen (S)** 
+Ereignismeldungen sowie Protokollierungs-Daten SOLLTEN an ein zentrales Logging-System übermittelt werden. Alarmmeldungen SOLLTEN sofort, wenn sie auftreten, übermittelt werden.
 
-Die grundlegenden Performance- und Verfügbarkeitsparameter der Systemmanagement-Lösung und der zu verwaltenden Systeme SOLLTEN kontinuierlich überwacht werden. Dafür SOLLTEN vorab die jeweiligen Schwellwerte ermittelt werden (Baselining). Werden definierte Schwellwerte überschritten, SOLLTE das zuständige Personal automatisch benachrichtigt werden. 
+<!-- page: 8 -->
 
-Zur besseren Fehleranalyse SOLLTEN Informationen aus der Statusüberwachung anderer Bereiche, z. B. aus einem eigenen Bereich „Netze“, ebenfalls betrachtet werden, um die genaue Ursache für eine Störung zu finden. 
+# OPS.1.1.7.A16 Einbindung des Systemmanagements in die Notfallplanung (S)
 
-Wichtige Ereignisse auf zu verwaltenden Systemen und auf der Systemmanagement-Lösung SOLLTEN automatisch an eine zentrale Protokollierungsinfrastruktur übermittelt und dort protokolliert werden (siehe OPS.1.1.5 _Protokollierung_ ). 
+Die Systemmanagement-Lösung SOLLTE in die Notfallplanung der Institution eingebunden werden. Dazu SOLLTEN sowohl die Systemmanagement-Lösung als auch die Konfigurationen der zu verwaltenden Systeme gesichert und in die Wiederanlaufpläne integriert sein.
 
-Wichtige Ereignisse SOLLTEN mindestens für folgende Aspekte definiert werden: 
+## OPS.1.1.7.A17 Kontrolle der Systemmanagement-Kommunikation (S)
 
-- Ausfall sowie Nichterreichbarkeit von zu verwaltenden Systemen, 
+Die Kommunikation zwischen den Benutzenden und der Systemmanagement-Lösung sowie zwischen der Systemmanagement-Lösung und den zu verwaltenden IT-Systemen SOLLTE über geeignete Filtertechniken auf unbedingt notwendige Verbindungen eingeschränkt werden.
 
-- Ausfall sowie Nichterreichbarkeit von Systemmanagement-Komponenten, 
+## OPS.1.1.7.A18 Überprüfung des Systemzustands (S)
 
-- Hardware-Fehlfunktionen, 
+Die Konsistenz zwischen realem Systemzustand und dem von der Systemmanagement-Lösung angenommenen Zustand SOLLTE regelmäßig geprüft werden. Werden Abweichungen festgestellt, SOLLTE der in der Systemmanagement-Lösung vorgesehene Zustand wiederhergestellt werden.
 
-- Anmeldeversuche an der Systemmanagement-Lösung, 
+## OPS.1.1.7.A19 Absicherung der Systemmanagement-Kommunikation zwischen der Systemmanagement-Lösung und den zu verwaltenden Systemen (S)
 
-- Anmeldeversuche an zu verwaltenden Systemen, 
+Die Systemmanagement-Kommunikation zwischen der Systemmanagement-Lösung und den zu verwaltenden Systemen SOLLTE grundsätzlich verschlüsselt sein. Die Stärke der verwendeten kryptografischen Verfahren und Schlüssel SOLLTE regelmäßig überprüft und bei Bedarf angepasst werden.
 
-- kritische Zustände oder Überlastung der Systemmanagement-Lösung sowie 
+## 3.3. Anforderungen bei erhöhtem Schutzbedarf
 
-- kritische Zustände oder Überlastung von zu verwaltenden Systemen. 
+Im Folgenden sind für diesen Baustein exemplarische Vorschläge für Anforderungen aufgeführt, die über dasjenige Schutzniveau hinausgehen, das dem Stand der Technik entspricht. Die Vorschläge SOLLTEN bei erhöhtem Schutzbedarf in Betracht gezogen werden. Die konkrete Festlegung erfolgt im Rahmen einer individuellen Risikoanalyse.
 
-Ereignismeldungen sowie Protokollierungs-Daten SOLLTEN an ein zentrales Logging-System übermittelt werden. Alarmmeldungen SOLLTEN sofort, wenn sie auftreten, übermittelt werden. 
+### OPS.1.1.7.A20 Hochverfügbare Realisierung der Systemmanagement-Lösung (H)
 
-Seite **8** von **10** 
+Eine zentrale Systemmanagement-Lösung SOLLTE hochverfügbar betrieben werden. Dazu SOLLTEN die für die Systemmanagement-Lösung eingesetzten Server bzw. Werkzeuge inklusive der Netzanbindungen redundant ausgelegt sein.
 
-OPS.1.1.7 Systemmanagement 
+### OPS.1.1.7.A21 Physische Trennung der zentralen Systemmanagementnetze (H)
 
-## **OPS.1.1.7.A16 Einbindung des Systemmanagements in die Notfallplanung (S)** 
+Das Managementnetz für das Systemmanagement SOLLTE physisch von den funktionalen, insbesondere produktiven, Netzen getrennt werden.
 
-Die Systemmanagement-Lösung SOLLTE in die Notfallplanung der Institution eingebunden werden. Dazu SOLLTEN sowohl die Systemmanagement-Lösung als auch die Konfigurationen der zu verwaltenden Systeme gesichert und in die Wiederanlaufpläne integriert sein. 
+### OPS.1.1.7.A22 Einbindung des Systemmanagements in automatisierte Detektionssysteme (H)
 
-## **OPS.1.1.7.A17 Kontrolle der Systemmanagement-Kommunikation (S)** 
+Die Protokollierung von sicherheitsrelevanten Ereignissen des Systemmanagements SOLLTE in ein Security Information and Event Management (SIEM) eingebunden werden. Dabei SOLLTE nachvollziehbar festgelegt werden, welche Ereignisse an das SIEM weitergeleitet werden.
 
-Die Kommunikation zwischen den Benutzenden und der Systemmanagement-Lösung sowie zwischen der Systemmanagement-Lösung und den zu verwaltenden IT-Systemen SOLLTE über geeignete Filtertechniken auf unbedingt notwendige Verbindungen eingeschränkt werden. 
+Im Anforderungskatalog zur Auswahl einer Systemmanagement-Lösung SOLLTEN die erforderlichen Schnittstellen und Übergabeformate spezifiziert werden.
 
-## **OPS.1.1.7.A18 Überprüfung des Systemzustands (S)** 
+Eine Systemmanagement-Lösung SOLLTE mit einem System zur Erkennung sicherheitsrelevanter Schwachstellen automatisiert überwacht werden.
 
-Die Konsistenz zwischen realem Systemzustand und dem von der Systemmanagement-Lösung angenommenen Zustand SOLLTE regelmäßig geprüft werden. Werden Abweichungen festgestellt, SOLLTE der in der Systemmanagement-Lösung vorgesehene Zustand wiederhergestellt werden. 
+<!-- page: 9 -->
 
-## **OPS.1.1.7.A19 Absicherung der Systemmanagement-Kommunikation zwischen der Systemmanagement-Lösung und den zu verwaltenden Systemen (S)** 
+# OPS.1.1.7.A23 Standort-übergreifende Zeitsynchronisation für das Systemmanagement (H)
 
-Die Systemmanagement-Kommunikation zwischen der Systemmanagement-Lösung und den zu verwaltenden Systemen SOLLTE grundsätzlich verschlüsselt sein. Die Stärke der verwendeten kryptografischen Verfahren und Schlüssel SOLLTE regelmäßig überprüft und bei Bedarf angepasst werden. 
+Die Zeitsynchronisation SOLLTE sowohl für die Systemmanagement-Lösung als auch für die zu verwaltenden Systeme über alle Standorte der Institution sichergestellt werden. Dafür SOLLTE eine gemeinsame Referenzzeit benutzt werden.
 
-## **3.3. Anforderungen bei erhöhtem Schutzbedarf** 
+# OPS.1.1.7.A24 Automatisierte Überprüfung von sicherheitsrelevanten Konfigurationen durch geeignete Detektionssysteme (H)
 
-Im Folgenden sind für diesen Baustein exemplarische Vorschläge für Anforderungen aufgeführt, die über dasjenige Schutzniveau hinausgehen, das dem Stand der Technik entspricht. Die Vorschläge SOLLTEN bei erhöhtem Schutzbedarf in Betracht gezogen werden. Die konkrete Festlegung erfolgt im Rahmen einer individuellen Risikoanalyse. 
+Sicherheitsrelevante Konfigurationen der Systemmanagement-Lösung und der zu verwaltenden Systeme SOLLTEN durch geeignete Detektionssysteme regelmäßig auf Abweichungen vom Sollzustand sowie auf potenzielle Schwachstellen überprüft werden.
 
-## **OPS.1.1.7.A20 Hochverfügbare Realisierung der Systemmanagement-Lösung (H)** 
+# OPS.1.1.7.A25 Protokollierung und Reglementierung von Systemmanagement-Sitzungen (H)
 
-Eine zentrale Systemmanagement-Lösung SOLLTE hochverfügbar betrieben werden. Dazu SOLLTEN die für die Systemmanagement-Lösung eingesetzten Server bzw. Werkzeuge inklusive der Netzanbindungen redundant ausgelegt sein. 
+Die Sitzungsinhalte, insbesondere die Aktivitäten von Benutzenden auf der Systemmanagement-Lösung sowie sämtliche direkte Zugriffe auf zu verwaltende Systeme, SOLLTEN kontinuierlich durch eine technische Lösung protokolliert und reglementiert werden. Dabei SOLLTEN die Aktivitäten auf Befehlsebene, d. h. manuelle und automatisierte Befehle, kontrolliert und gegebenenfalls unterbunden werden.
 
-## **OPS.1.1.7.A21 Physische Trennung der zentralen Systemmanagementnetze (H)** 
+Während der Überwachung SOLLTE nicht nur bei konkreten Regelverstößen, sondern auch bei Anomalien im Benutzendenverhalten eine Alarmierung erfolgen.
 
-Das Managementnetz für das Systemmanagement SOLLTE physisch von den funktionalen, insbesondere produktiven, Netzen getrennt werden. 
+# OPS.1.1.7.A26 Entkopplung von Zugriffen auf die Systemmanagement-Lösung (H)
 
-## **OPS.1.1.7.A22 Einbindung des Systemmanagements in automatisierte Detektionssysteme (H)** 
+Jeder administrative Zugriff auf die Systemmanagement-Lösung SOLLTE durch die Nutzung von Sprungsververn abgesichert werden.
 
-Die Protokollierung von sicherheitsrelevanten Ereignissen des Systemmanagements SOLLTE in ein Security Information and Event Management (SIEM) eingebunden werden. Dabei SOLLTE nachvollziehbar festgelegt werden, welche Ereignisse an das SIEM weitergeleitet werden. 
+# 4. Weiterführende Informationen
 
-Im Anforderungskatalog zur Auswahl einer Systemmanagement-Lösung SOLLTEN die erforderlichen Schnittstellen und Übergabeformate spezifiziert werden. 
+## 4.1. Wissenswertes
 
-Eine Systemmanagement-Lösung SOLLTE mit einem System zur Erkennung sicherheitsrelevanter Schwachstellen automatisiert überwacht werden. 
-
-Seite **9** von **10** 
-
-OPS.1.1.7 Systemmanagement 
-
-## **OPS.1.1.7.A23 Standort-übergreifende Zeitsynchronisation für das Systemmanagement (H)** 
-
-Die Zeitsynchronisation SOLLTE sowohl für die Systemmanagement-Lösung als auch für die zu verwaltenden Systeme über alle Standorte der Institution sichergestellt werden. Dafür SOLLTE eine gemeinsame Referenzzeit benutzt werden. 
-
-## **OPS.1.1.7.A24 Automatisierte Überprüfung von sicherheitsrelevanten Konfigurationen durch geeignete Detektionssysteme (H)** 
-
-Sicherheitsrelevante Konfigurationen der Systemmanagement-Lösung und der zu verwaltenden Systeme SOLLTEN durch geeignete Detektionssysteme regelmäßig auf Abweichungen vom Sollzustand sowie auf potenzielle Schwachstellen überprüft werden. 
-
-## **OPS.1.1.7.A25 Protokollierung und Reglementierung von Systemmanagement-Sitzungen (H)** 
-
-Die Sitzungsinhalte, insbesondere die Aktivitäten von Benutzenden auf der SystemmanagementLösung sowie sämtliche direkte Zugriffe auf zu verwaltende Systeme, SOLLTEN kontinuierlich durch eine technische Lösung protokolliert und reglementiert werden. Dabei SOLLTEN die Aktivitäten auf Befehlsebene, d. h. manuelle und automatisierte Befehle, kontrolliert und gegebenenfalls unterbunden werden. 
-
-Während der Überwachung SOLLTE nicht nur bei konkreten Regelverstößen, sondern auch bei Anomalien im Benutzendenverhalten eine Alarmierung erfolgen. 
-
-## **OPS.1.1.7.A26 Entkopplung von Zugriffen auf die Systemmanagement-Lösung (H)** 
-
-Jeder administrative Zugriff auf die Systemmanagement-Lösung SOLLTE durch die Nutzung von Sprungservern abgesichert werden. 
-
-## **4. Weiterführende Informationen** 
-
-## **4.1. Wissenswertes** 
-
-Für den Baustein OPS.1.1.7 _Systemmanagement_ sind keine weiterführenden Informationen vorhanden. 
-
-Seite **10** von **10** 
-
+Für den Baustein OPS.1.1.7 Systemmanagement sind keine weiterführenden Informationen vorhanden.

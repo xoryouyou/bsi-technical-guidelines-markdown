@@ -1,1550 +1,1305 @@
-Technical Guideline BSI TR-03119 Requirements for Smart Card Readers Supporting eID and eSign Based on Extended Access Control Version 1.42 27.09.2021 
+---
+source: "tr/BSI-TR-03119_V1_pdf.pdf"
+doc: "BSI-TR-03119_V1_pdf"
+pages: 39
+sha256: "2c9440f466d66d21b88b2a3eea4294e4ff9c021daab3ca303f7d649420604fd7"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 2
+converted: 2026-12-06
+---
 
-Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 53133 Bonn, Germany 
+## Inhaltsverzeichnis
 
-Email: eid@bsi.bund.de Internet: https://www.bsi.bund.de 
+- [Scope of the Technical Guideline](#scope-of-the-technical-guideline)
+- [2.1 Terminal Definition](#2-1-terminal-definition)
+- [2.2 Architecture](#2-2-architecture)
+- [2.3 Certification](#2-3-certification)
+- [4.1 Utilisation Processes and Use Cases](#4-1-utilisation-processes-and-use-cases)
+- [4.2 Fundamental Requirements and Assumptions](#4-2-fundamental-requirements-and-assumptions)
+- [4.3 Interfaces](#4-3-interfaces)
+- [4.3.2 Interface to the Host Computer](#4-3-2-interface-to-the-host-computer)
+- [4.3.3 User Interface](#4-3-3-user-interface)
+- [4.3.3.3 Biometric Sensor](#4-3-3-3-biometric-sensor)
+- [A.1 Interface to the Host Computer](#a-1-interface-to-the-host-computer)
+- [A.1.3 Information about the Reader](#a-1-3-information-about-the-reader)
+- [A.2 Contactless Interface](#a-2-contactless-interface)
+- [A.3 Contact Interface](#a-3-contact-interface)
+- [A.4.1 Secure PIN Input](#a-4-1-secure-pin-input)
+- [A.4.2 PACE](#a-4-2-pace)
+- [A.5.1 Use of eID](#a-5-1-use-of-eid)
+- [A.7.1 PACE](#a-7-1-pace)
+- [A.7.2 Terminal Authentication](#a-7-2-terminal-authentication)
+- [B.1 Interface to the Host Computer](#b-1-interface-to-the-host-computer)
+- [B.2 Contactless Interface](#b-2-contactless-interface)
+- [B.3 Contact Interface](#b-3-contact-interface)
+- [B.4 PIN Pad with PACE Support](#b-4-pin-pad-with-pace-support)
+- [B.5 Display](#b-5-display)
+- [C.1.1 Test Instruments](#c-1-1-test-instruments)
+- [C.1.2 Preparations](#c-1-2-preparations)
+- [C.2.1 Installation Tests](#c-2-1-installation-tests)
+- [C.2.2 Functional Tests](#c-2-2-functional-tests)
+- [C.2.2.3 Changing PIN](#c-2-2-3-changing-pin)
+- [C.2.2.4 CAN Input](#c-2-2-4-can-input)
+- [C.2.2.5 PUK Input](#c-2-2-5-puk-input)
+- [C.2.2.6 Online Authentication](#c-2-2-6-online-authentication)
+- [C.2.3 Filter rule Tests](#c-2-3-filter-rule-tests)
+- [C.2.4 CAN confirmation](#c-2-4-can-confirmation)
+- [D.1.1 GetReaderPACECapabilities](#d-1-1-getreaderpacecapabilities)
+- [D.1.2 EstablishPACEChannel](#d-1-2-establishpacechannel)
+- [D.1.3 DestroyPACECHannel](#d-1-3-destroypacechannel)
+- [D.1.4 VerifyPIN / ModifyPIN](#d-1-4-verifypin-modifypin)
 
-© Bundesamt für Sicherheit in der Informationstechnik 2021 
+<!-- page: 0 -->
 
-BSI TR-03119 
+# Technical Guideline BSI TR-03119 Requirements for Smart Card Readers Supporting eID and eSign Based on Extended Access Control
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+Version 1.42
 
-## **Table of Contents** 
+27.09.2021
 
-|1|Introduction......................................................................................................................................................................................... 5|
-|---|---|
-|2|Interoperable Smart Card Reader...............................................................................................................................................5|
-|2.1|Terminal Defnition.......................................................................................................................................................... 6|
-|2.2|Architecture.......................................................................................................................................................................... 6|
-|2.3|Certifcation.......................................................................................................................................................................... 6|
-|3|Categories of Smart Card Readers..............................................................................................................................................7|
-|3.1|Basic Reader (Cat-B).......................................................................................................................................................... 8|
-|3.2|Standard Reader (Cat-S)..................................................................................................................................................8|
-|3.3|Comfort Reader (Cat-K)................................................................................................................................................... 8|
-|4|General Recommendations........................................................................................................................................................... 9|
-|4.1|Utilisation Processes and Use Cases..........................................................................................................................9|
-|4.2|Fundamental Requirements and Assumptions...................................................................................................9|
-|4.3|Interfaces............................................................................................................................................................................. 10|
-|A|Modules................................................................................................................................................................................................ 13|
-|A.1|Interface to the Host Computer...............................................................................................................................13|
-|A.2|Contactless Interface...................................................................................................................................................... 14|
-|A.3|Contact Interface............................................................................................................................................................. 15|
-|A.4|PIN Pad Supporting PACE...........................................................................................................................................16|
-|A.5|Display.................................................................................................................................................................................. 17|
-|A.6|QES with Contact Cards...............................................................................................................................................20|
-|A.7|QES with Contactless Cards according to TR-03117.......................................................................................20|
-|A.8|Firmware Update............................................................................................................................................................. 22|
-|B|Certifcation Requirements.........................................................................................................................................................22|
-|B.1|Interface to the Host Computer...............................................................................................................................22|
-|B.2|Contactless Interface...................................................................................................................................................... 22|
-|B.3|Contact Interface............................................................................................................................................................. 23|
-|B.4|PIN Pad with PACE Support.......................................................................................................................................23|
-|B.5|Display.................................................................................................................................................................................. 23|
-|B.6|QES with Contact Cards...............................................................................................................................................23|
-|B.7|QES with Contactless Cards according to TR-03117.......................................................................................24|
-|B.8|Firmware Update............................................................................................................................................................. 24|
-|C|Functional Tests............................................................................................................................................................................... 24|
-|C.1|General Requirements................................................................................................................................................... 24|
-|C.2|Tests....................................................................................................................................................................................... 25|
-|C.3|Test Report.......................................................................................................................................................................... 29|
-|D|Support for PACE and EAC.........................................................................................................................................................30|
-|D.1|Commands.......................................................................................................................................................................... 30|
-|D.2|Mapping on PC/SC.......................................................................................................................................................... 33|
+![Figure](images/image_000000_1eec315a5ca1fb44.png)
 
+<!-- page: 1 -->
 
+Bundesamt für Sicherheit in der Informationstechnik
 
-Federal Office for Information Security 
+Postfach 20 03 63
 
-3 
+53133 Bonn, Germany
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+Email: eid@bsi.bund.de
 
-BSI TR-03119 
+Internet: https://www.bsi.bund.de
 
-|D.3|Mapping on CCID............................................................................................................................................................ 34|
-|---|---|
-|E|IT Security Evaluation................................................................................................................................................................... 35|
-|**Index of Tables**||
-|Table|1: Overview of Smart Card Reader Categories.......................................................................................................................7|
-|Table|2: Command Overview GetReaderInfo..................................................................................................................................14|
-|Table|3: Standard Display Texts.............................................................................................................................................................. 18|
-|Table|4: Standard Texts............................................................................................................................................................................... 19|
+<!-- page: 2 -->
 
+![Figure](images/image_000001_72dffe005d7f7f71.png)
 
+<!-- page: 3 -->
 
-||||
-|---|---|---|
-|**_Version_**|**_Date_**|**_Changes_**|
-|1.1|15.12.09|Version 1.1 of the Technical Guideline|
-|1.2|27.05.11|Basic revision, error corrections, practical experiences taken into account|
-|1.3|22.03.13|English translation, CCID host interface|
-|1.4|26.06.17|Removal of references to national Signature Law|
-|1.41|27.01.2020|Add error code “no active PIN”|
-|1.42|28.09.2021|Allow remote setting of a new PIN|
-||||
+# Table of Contents
 
+1 Introduction......5
 
+2 Interoperable Smart Card Reader....5
 
-Federal Office for Information Security 
+2.1 Terminal Definition....6
 
-4 
+2.2 Architecture....6
 
-BSI TR-03119 
+2.3 Certification....6
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+3 Categories of Smart Card Readers....7
 
-## **1 Introduction** 
+3.1 Basic Reader (Cat-B)....8
 
-The German electronic ID card combines the conventional identity card with three new electronic functions in the credit card format: 
+3.2 Standard Reader (Cat-S)....8
 
-- Mutual electronic proof of identity (eID function) for eBusiness and eGovernment applications 
+3.3 Comfort Reader (Cat-K)....8
 
-- Qualified Electronic Signature (eSign function) 
+4 General Recommendations....9
 
-- Electronic identification for exclusive governmental use. 
+4.1 Utilisation Processes and Use Cases....9
 
-The data is stored on an RF chip integrated in the smart card. The communication between the chip and a contactless smart card reader is carried out via an inductive coupling compliant to [ISO 14443]. 
+4.2 Fundamental Requirements and Assumptions....9
 
-To protect information and ensure its confidentiality, integrity and availability, only secure IT products must be employed. This imposes high requirements in functionality and security on smart card readers. 
+4.3 Interfaces....10
 
-This technical guideline serves as a foundation for mutually compatible smart card readers which can also be used for other applications. It enables application developers to establish a uniform interface for deploying smart card readers by arbitrary manufacturers which are compliant to this Technical Guideline. 
+A Modules....13
 
-The most important requirement for a smart card reader is a faultless, interference-free and reliable operation as well as the integrity of the smart cards. This is why detailed requirements and further functions have to be specified to ensure the interoperability of both contact and contactless smart card readers. Finally, information security must be taken into account as well to ensure the confidentiality and the integrity of the processes and the communication. 
+A.1 Interface to the Host Computer....13
 
-Compatible approaches from national and international standards, policies and guidelines have been taken into consideration. 
+A.2 Contactless Interface....14
 
-## Scope of the Technical Guideline 
+A.3 Contact Interface....15
 
-This technical guideline for contact and contactless smart card readers is intended primarily for equipment to be used with the identity card and in further smart card projects of the Federal Administration, where non-governmental applications can be involved. Since a card reader for personal identification by the Executive must have different characteristics from a smart card reader for an authentication or an electronic signature, these card readers are not in the scope of this Technical Guideline. 
+A.4 PIN Pad Supporting PACE....16
 
-This document describes individual modules for individual use cases as based on the special requirements pertaining to the use case. Combining mandatory and optional modules will result in a specification of practical variants of smart card readers, which are defined in this Technical Guideline and supplemented by certification requirements. 
+A.5 Display....17
 
-## **2 Interoperable Smart Card Reader** 
+A.6 QES with Contact Cards....20
 
-This guideline defines card readers for the use with the eID and QES functions of the new German electronic identity card. 
+A.7 QES with Contactless Cards according to TR-03117....20
 
-It is sometimes also required to use the same smart card reader for smart cards supporting other applications (health card, signature card, money card). Therefore, in the following sections variants of smart card readers are described which allow for multifunctional use with other applications. 
+A.8 Firmware Update....22
 
-Federal Office for Information Security 
+B Certification Requirements....22
 
-5 
+B.1 Interface to the Host Computer....22
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+B.2 Contactless Interface....22
 
-BSI TR-03119 
+B.3 Contact Interface....23
 
-All smart card readers described here are to be used primarily with the identity card and the contactless smart card interface. The contact smart card interface has also been taken into account. After the presentation of basic characteristics and requirements, Chapter 3 provides a detailed specification for selected categories of smart card readers. 
+B.4 PIN Pad with PACE Support....23
 
-## **2.1 Terminal Definition** 
+B.5 Display....23
 
-Smart card reader devices can have different characteristics due to different usages and different applications. The variety ranges from simple smart card interfaces without a keyboard and display to sophisticated smart card reader devices with proprietary applications for extended security-relevant functions. These smart card readers are often also called card terminals. 
+B.6 QES with Contact Cards....23
 
-The transition from a smart card reader, which is essentially responsible for the communication between the smart card and the host, and a card terminal with extended functions is fluid. 
+B.7 QES with Contactless Cards according to TR-03117....24
 
-This guideline does not explicitly distinguish between a smart card reader and a card terminal. The term smart card reader will be used independently of the actual characteristics. 
+B.8 Firmware Update....24
 
-## **2.2 Architecture** 
+C Functional Tests....24
 
-Due to the variety of smart card readers and the originally required interoperable objectives as well as to provide a foundation for a product qualification, a classification of the specific characteristics of a smart card reader in terms of individual modules will be defined. The smart card, the reader and their functional components (a keyboard, a display, etc.) are controlled by commands specified in[CCID]/[PC/SC] and APDUs according to [ISO 7816] as well as other optional APIs. 
+C.1 General Requirements....24
 
-In contrast to smart card readers for personal use, where it is important that the application programming is flexible and can be easily developed, other special requirements come into play when system readers are in focus. System readers are not subject of this Technical Guideline. 
+C.2 Tests....25
 
-If a module is not required by specific reader characteristics, the modules can be used **optionally** . If a functionality is used in a smart card reader and this function of the reader's characteristics is described as a module, this module has to be implemented for interoperability reasons. In Chapter 3 the specific characteristics are described, resulting from the requirements of the individual applications (use cases). 
+C.3 Test Report....29
 
-Chapter 4 contains general recommendations, Appendix A provides a detailed description of the modules. 
+D Support for PACE and EAC....30
 
-## **2.3 Certification** 
+D.1 Commands....30
 
-Smart card reader manufacturers can apply for a conformity evaluation according to the Technical Guideline BSI TR-03119 for their products and obtain a certificate confirming such adherence. 
+D.2 Mapping on PC/SC....33
 
-For granting of a certificate by the BSI, a successful conformity evaluation in accordance with the requirements defined in this guideline (Appendix B) is a prerequisite. Conformity evaluations are carried out by independent (commercial) evaluation facilities, recognized by the BSI according to DIN ISO/IEC 17025. Responsibility for choosing and commissioning one or more suitable evaluation facilities lies with the applicant.[1] 
+<!-- page: 4 -->
 
-- 1 A list of all evaluation facilities authorised to perform conformity evaluations according to Technical Guidelines is published on the BSI website. 
+D.3 Mapping on CCID....34
 
-Federal Office for Information Security 
+E IT Security Evaluation....35
 
-6 
+# Index of Tables
 
-BSI TR-03119 
+Table 1: Overview of Smart Card Reader Categories....7
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+Table 2: Command Overview GetReaderInfo....14
 
-A protocol of all tests performed during the conformity evaluation and a final test report summarising the results are provided by the respective evaluation facility. 
+Table 3: Standard Display Texts....18
 
-The certification authority at the BSI supervises the conformity evaluation and grants the certificate applied for after a successful conclusion of the evaluation and on the basis of all test reports. 
+Table 4: Standard Texts....19
 
-Granted certificates are published by the BSI. 
+<table><tr><td>Version</td><td>Date</td><td>Changes</td></tr><tr><td>1.1</td><td>15.12.09</td><td>Version 1.1 of the Technical Guideline</td></tr><tr><td>1.2</td><td>27.05.11</td><td>Basic revision, error corrections, practical experiences taken into account</td></tr><tr><td>1.3</td><td>22.03.13</td><td>English translation, CCID host interface</td></tr><tr><td>1.4</td><td>26.06.17</td><td>Removal of references to national Signature Law</td></tr><tr><td>1.41</td><td>27.01.2020</td><td>Add error code “no active PIN”</td></tr><tr><td>1.42</td><td>28.09.2021</td><td>Allow remote setting of a new PIN</td></tr></table>
 
-In addition, certified smart card readers are labelled with the BSI test seal indicating a successful certification according to BSI TR 03119. The BSI test seal can, after a successful certification and following the terms of usage specified by BSI, be placed on the card reader and  be used for advertising purposes. 
+<!-- page: 5 -->
 
-If a certification according to BSI TR 03119 is a prerequisite for the official use of a card reader, the application of the BSI test seal is mandatory. This can also apply if such qualification is required for tendering or similar procedures. 
+# 1 Introduction
 
-For more information on the certification procedure according to Technical Guidelines, refer to the BSI website. 
+The German electronic ID card combines the conventional identity card with three new electronic functions in the credit card format:
 
-## **3 Categories of Smart Card Readers** 
+- Mutual electronic proof of identity (eID function) for eBusiness and eGovernment applications
 
-For reasons of interoperability and as a basis for evaluation and assessment all smart card readers have the same basic properties. Depending on the application, different additional functionalities and hardware variants are required for the smart card readers. 
+• Qualified Electronic Signature (eSign function)
 
-Three categories of smart card readers are described in the following subsections (see Table 1). 
+• Electronic identification for exclusive governmental use.
 
-||**Reader Category**|**Reader Category**|**Reader Category**|**Module**<br>**Appendix A**|**Test Specifca-**<br>**tions**<br>**Appendix B**|
-|---|---|---|---|---|---|
-||**Cat-B**|**Cat-S**|**Cat-K**|||
-|Interface to the host computer|X|X|X|A.1|B.1|
-|Contactless interface according to [ISO 14443]|X|X|X|A.2|B.2|
-|Contact interface according to [ISO 7816]|O|O|X|A.3|B.3|
-|PIN pad (secure PIN entry) with PACE support|O|X|X|A.4|B.4|
-|Display (2x16 alpha-numeric characters)|O|O|X|A.5|B.5|
-|Qualifed signature|O|O|X|A.6|B.6|
-|Qualifed signature with contactless cards ac-<br>cording to [TR-03117] (e.g. identity card)|O|O|X|A.7|B.7|
-|Firmware update|O|X|X|A.8|B.8|
-||X = mandatory;<br>O = optional|||||
+The data is stored on an RF chip integrated in the smart card. The communication between the chip and a contactless smart card reader is carried out via an inductive coupling compliant to [ISO 14443].
 
+To protect information and ensure its confidentiality, integrity and availability, only secure IT products must be employed. This imposes high requirements in functionality and security on smart card readers.
 
+This technical guideline serves as a foundation for mutually compatible smart card readers which can also be used for other applications. It enables application developers to establish a uniform interface for deploying smart card readers by arbitrary manufacturers which are compliant to this Technical Guideline.
 
-_Table 1: Overview of Smart Card Reader Categories_ 
+The most important requirement for a smart card reader is a faultless, interference-free and reliable operation as well as the integrity of the smart cards. This is why detailed requirements and further functions have to be specified to ensure the interoperability of both contact and contactless smart card readers. Finally, information security must be taken into account as well to ensure the confidentiality and the integrity of the processes and the communication.
 
-Federal Office for Information Security 
+Compatible approaches from national and international standards, policies and guidelines have been taken into consideration.
 
-7 
+## Scope of the Technical Guideline
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+This technical guideline for contact and contactless smart card readers is intended primarily for equipment to be used with the identity card and in further smart card projects of the Federal Administration, where non-governmental applications can be involved. Since a card reader for personal identification by the Executive must have different characteristics from a smart card reader for an authentication or an electronic signature, these card readers are not in the scope of this Technical Guideline.
 
-BSI TR-03119 
+This document describes individual modules for individual use cases as based on the special requirements pertaining to the use case. Combining mandatory and optional modules will result in a specification of practical variants of smart card readers, which are defined in this Technical Guideline and supplemented by certification requirements.
 
-## **3.1 Basic Reader (Cat-B)** 
+# 2 Interoperable Smart Card Reader
 
-Simple card readers are often generically developed, or they have been designed for a particular application and therefore support several basic functions, which can be used by applications with similar requirements. 
+This guideline defines card readers for the use with the eID and QES functions of the new German electronic identity card.
 
-The Basic Readers (Cat-B) can be deployed for home use or can be a building block for integrated devices like smart phones or notebooks, amongst others for the following services: 
+It is sometimes also required to use the same smart card reader for smart cards supporting other applications (health card, signature card, money card). Therefore, in the following sections variants of smart card readers are described which allow for multifunctional use with other applications.
 
-- eGovernment services of the identity card (e.g. authentication service, pension insurance scheme) 
+<!-- page: 6 -->
 
-- age verification 
+All smart card readers described here are to be used primarily with the identity card and the contactless smart card interface. The contact smart card interface has also been taken into account. After the presentation of basic characteristics and requirements, Chapter 3 provides a detailed specification for selected categories of smart card readers.
 
-- eTicketing according to VDV core application (VDV – Association of German Transport Companies) with contactless smart card as specified for VDV core application. 
+## 2.1 Terminal Definition
 
-- proof of identity and proof of residence for Internet shopping 
+Smart card reader devices can have different characteristics due to different usages and different applications. The variety ranges from simple smart card interfaces without a keyboard and display to sophisticated smart card reader devices with proprietary applications for extended security-relevant functions. These smart card readers are often also called card terminals.
 
-For these applications the reader device supports the exchange of data between the carrier medium and the respective application server on the Internet. 
+The transition from a smart card reader, which is essentially responsible for the communication between the smart card and the host, and a card terminal with extended functions is fluid.
 
-## **3.2 Standard Reader (Cat-S)** 
+This guideline does not explicitly distinguish between a smart card reader and a card terminal. The term smart card reader will be used independently of the actual characteristics.
 
-One frequently finds smart card readers, which meet higher quality requirements, being designed such that they can be placed on the table and varying in form (e.g. with a PIN pad, display etc.) depending on the desired fields of application. These smart card readers are designated as Standard Readers here and have at least a PIN pad to ensure the secure PIN entry. 
+## 2.2 Architecture
 
-In addition to the applications for which a Cat-B reader is designed, a Standard Reader can be used for the following applications (depending on the characteristics): 
+Due to the variety of smart card readers and the originally required interoperable objectives as well as to provide a foundation for a product qualification, a classification of the specific characteristics of a smart card reader in terms of individual modules will be defined. The smart card, the reader and their functional components (a keyboard, a display, etc.) are controlled by commands specified in [CCID]/[PC/SC] and APDUs according to [ISO 7816] as well as other optional APIs.
 
-- eID function on the Internet with increased security requirements 
+In contrast to smart card readers for personal use, where it is important that the application programming is flexible and can be easily developed, other special requirements come into play when system readers are in focus. System readers are not subject of this Technical Guideline.
 
-- (optional) contact interface applications 
+If a module is not required by specific reader characteristics, the modules can be used optionally. If a functionality is used in a smart card reader and this function of the reader's characteristics is described as a module, this module has to be implemented for interoperability reasons. In Chapter 3 the specific characteristics are described, resulting from the requirements of the individual applications (use cases).
 
-- (optional) qualified signature. 
+Chapter 4 contains general recommendations, Appendix A provides a detailed description of the modules.
 
-## **3.3 Comfort Reader (Cat-K)** 
+## 2.3 Certification
 
-Another card reader variant is the Comfort Reader which can be used for a variety of applications due to its versatility and convenient utilisation modes. It has at least a PIN pad to allow secure PIN input and a display with 2 x16 alpha-numeric characters. The Comfort Reader supports all functions of the eID card, including the qualified electronic signature. 
+Smart card reader manufacturers can apply for a conformity evaluation according to the Technical Guideline BSI TR-03119 for their products and obtain a certificate confirming such adherence.
 
-Next to the contactless interface e.g. of the identity card including the signature function, also the contact interface of classic signature cards or of health cards including security functions is supported.  Support for bank applications (FinTS, Secoder) or other applications is also possible. 
+For granting of a certificate by the BSI, a successful conformity evaluation in accordance with the requirements defined in this guideline (Appendix B) is a prerequisite. Conformity evaluations are carried out by independent (commercial) evaluation facilities, recognized by the BSI according to DIN ISO/IEC 17025. Responsibility for choosing and commissioning one or more suitable evaluation facilities lies with the applicant. $ ^{1} $
 
-Whereas the Basic Readers constitute the inexpensive variant, used especially for applications with limited security level dedicated to home users, the Standard and Comfort Reader devices are, in addition, construed for applications with extended security functions in terms of both function and safety. 
+1 A list of all evaluation facilities authorised to perform conformity evaluations according to Technical Guidelines is published on the BSI website.
 
-Federal Office for Information Security 
+<!-- page: 7 -->
 
-8 
+A protocol of all tests performed during the conformity evaluation and a final test report summarising the results are provided by the respective evaluation facility.
 
-BSI TR-03119 
+The certification authority at the BSI supervises the conformity evaluation and grants the certificate applied for after a successful conclusion of the evaluation and on the basis of all test reports.
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+Granted certificates are published by the BSI.
 
-## **4 General Recommendations** 
+In addition, certified smart card readers are labelled with the BSI test seal indicating a successful certification according to BSI TR 03119. The BSI test seal can, after a successful certification and following the terms of usage specified by BSI, be placed on the card reader and be used for advertising purposes.
 
-This chapter contains general recommendations for the characteristics of a card reader. The recommendations are not binding and not a part of the conformity evaluation. The scope of the conformity evaluation for the individual modules is specified in the Appendix B. 
+If a certification according to BSI TR 03119 is a prerequisite for the official use of a card reader, the application of the BSI test seal is mandatory. This can also apply if such qualification is required for tendering or similar procedures.
 
-## **4.1 Utilisation Processes and Use Cases** 
+For more information on the certification procedure according to Technical Guidelines, refer to the BSI website.
 
-The specification of the devices must take all use cases in the life cycle of the smart card reader into consideration. The following specific features have to be taken into account: 
+# 3 Categories of Smart Card Readers
 
-**1.** The installation of the device is usually carried out by the user. 
+For reasons of interoperability and as a basis for evaluation and assessment all smart card readers have the same basic properties. Depending on the application, different additional functionalities and hardware variants are required for the smart card readers.
 
-**2.** If the reader supports a firmware update and a firmware update proves to be necessary in the course of time, the update must be installed on the card reader by the end-user with the help of a simple procedure. 
+Three categories of smart card readers are described in the following subsections (see Table 1).
 
-**3.** In the course of time, application-specific software packages may be installed, depending on the choice of services which are to be used. This applies to the initial installation and to the updates. 
+<table><tr><td rowspan="2"></td><td colspan="3">Reader Category</td><td rowspan="2">Module Appendix A</td><td rowspan="2">Test Specifications Appendix B</td></tr><tr><td>Cat-B</td><td>Cat-S</td><td>Cat-K</td></tr><tr><td>Interface to the host computer</td><td>X</td><td>X</td><td>X</td><td>A.1</td><td>B.1</td></tr><tr><td>Contactless interface according to [ISO 14443]</td><td>X</td><td>X</td><td>X</td><td>A.2</td><td>B.2</td></tr><tr><td>Contact interface according to [ISO 7816]</td><td>O</td><td>O</td><td>X</td><td>A.3</td><td>B.3</td></tr><tr><td>PIN pad (secure PIN entry) with PACE support</td><td>O</td><td>X</td><td>X</td><td>A.4</td><td>B.4</td></tr><tr><td>Display (2x16 alpha-numeric characters)</td><td>O</td><td>O</td><td>X</td><td>A.5</td><td>B.5</td></tr><tr><td>Qualified signature</td><td>O</td><td>O</td><td>X</td><td>A.6</td><td>B.6</td></tr><tr><td>Qualified signature with contactless cards according to [TR-03117] (e.g. identity card)</td><td>O</td><td>O</td><td>X</td><td>A.7</td><td>B.7</td></tr><tr><td>Firmware update</td><td>O</td><td>X</td><td>X</td><td>A.8</td><td>B.8</td></tr><tr><td></td><td colspan="3">X = mandatory; O = optional</td><td></td><td></td></tr></table>
 
-**4.** In principle, concurrently using an arbitrary number of services provided by different suppliers should be possible. 
+Table 1: Overview of Smart Card Reader Categories
 
-**5.** As soon as a service is not needed any more, the service-specific software should be uninstalled. 
+<!-- page: 8 -->
 
-## **4.2 Fundamental Requirements and Assumptions** 
+# 3.1 Basic Reader (Cat-B)
 
-All legal and other regulatory requirements always have to be met, such as EMC limiting values, the CE label or waste disposal commitments according to EU policies. 
+Simple card readers are often generically developed, or they have been designed for a particular application and therefore support several basic functions, which can be used by applications with similar requirements.
 
-Different requirements and considerations should be taken into account when developing a smart card reader based on this guideline: 
+The Basic Readers (Cat-B) can be deployed for home use or can be a building block for integrated devices like smart phones or notebooks, amongst others for the following services:
 
-- **Optimising the cost-benefit ratio** : Depending on the designated use, different equipment characteristics are necessary, one has to weigh the pros and cons relevant for the application when considering, for example, the costs and benefits of a PIN pad or a display. 
+• eGovernment services of the identity card (e.g. authentication service, pension insurance scheme)
 
-- **User friendliness** : Also laymen must be able to easily install the card reader at their PC. This concerns particularly the Basic Readers. 
+- age verification
 
-- **Fault tolerance** : At failure of hardware components which can be diagnosed regarding the logic of the card reader, the smart card reader should not assume an undefined status but react with termination and/or error messages. 
+- eTicketing according to VDV core application (VDV – Association of German Transport Companies) with contactless smart card as specified for VDV core application.
 
-- **Support** : In the case of technical problems the user must have a possibility to perform a simple check of his smart card reader and – should he need further support – technical customer support must be available. 
+• proof of identity and proof of residence for Internet shopping
 
-- **Operating systems** : To prevent unnecessary constrains to the users, as many operating systems as possible shall be supported, i.e. corresponding drivers must be available including the necessary updates. 
+For these applications the reader device supports the exchange of data between the carrier medium and the respective application server on the Internet.
 
-Federal Office for Information Security 
+# 3.2 Standard Reader (Cat-S)
 
-9 
+One frequently finds smart card readers, which meet higher quality requirements, being designed such that they can be placed on the table and varying in form (e.g. with a PIN pad, display etc.) depending on the desired fields of application. These smart card readers are designated as Standard Readers here and have at least a PIN pad to ensure the secure PIN entry.
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+In addition to the applications for which a Cat-B reader is designed, a Standard Reader can be used for the following applications (depending on the characteristics):
 
-BSI TR-03119 
+• eID function on the Internet with increased security requirements
 
-- **Security of the PIN pad** : Provided that the reader is equipped with a PIN pad, the design of such must ensure its security. This means that e.g. the PIN entered must neither be transferred to the host nor to the card unprotected (particularly if a contactless interface is used). 
+• (optional) contact interface applications
 
-- **Security of the display module** : An integrated display – if available – shall be used to provide the user with information securely. In the case of the eID function of the identity card, the displayed data comprise e.g. the access rights and the name of the provider. 
+• (optional) qualified signature.
 
-- **Cryptographic procedures** : If cryptographic procedures are implemented for the card reader (e.g. PACE), these procedures must be implemented securely. This concerns both the correct and secure implementation of the cryptography itself and e.g. the secure generation of key material (random numbers). 
+# 3.3 Comfort Reader (Cat-K)
 
-- **Protection against manipulation** : The end-user should be able to recognize that the device has not been manipulated. This particularly refers to card readers with built-in security functions, such as PIN pad or keyboard. 
+Another card reader variant is the Comfort Reader which can be used for a variety of applications due to its versatility and convenient utilisation modes. It has at least a PIN pad to allow secure PIN input and a display with 2 x16 alpha-numeric characters. The Comfort Reader supports all functions of the eID card, including the qualified electronic signature.
 
-- **Conformity Testing** : If further applications are supported, e.g. gematik applications (electronic health card), VDV core application or banking applications, it is recommended to test the interoperability according to the respective standards. These  tests are not subject of this guideline. 
+Next to the contactless interface e.g. of the identity card including the signature function, also the contact interface of classic signature cards or of health cards including security functions is supported. Support for bank applications (FinTS, Secoder) or other applications is also possible.
 
-These requirements should be taken into account when selecting the function modules and their implementation. 
+Whereas the Basic Readers constitute the inexpensive variant, used especially for applications with limited security level dedicated to home users, the Standard and Comfort Reader devices are, in addition, construed for applications with extended security functions in terms of both function and safety.
 
-## **4.3 Interfaces** 
+<!-- page: 9 -->
 
-A smart card reader serves as the link between the chip card, the host computer and the user, and respectively provides interfaces to at least these three entities. If interfaces beyond the modules defined in appendix A are implemented, BSI recommends testing these interfaces based on the corresponding test specifications. 
+# 4 General Recommendations
 
-## **4.3.1 Smart Card Interface** 
+This chapter contains general recommendations for the characteristics of a card reader. The recommendations are not binding and not a part of the conformity evaluation. The scope of the conformity evaluation for the individual modules is specified in the Appendix B.
 
-Appendix A contains definitions of modules for the contactless interface according to [ISO 14443] and for the contact interface according to [ISO 7816] as basic card reader interfaces in compliance to this guideline. 
+## 4.1 Utilisation Processes and Use Cases
 
-## **4.3.1.1 EMV Support** 
+The specification of the devices must take all use cases in the life cycle of the smart card reader into consideration. The following specific features have to be taken into account:
 
-Banking applications can optionally be supported. The essential requirements are laid down in the [EMV] standard. Since this standard is not compatible to [ISO 7816], a switchover option can be provided in the smart card reader controlled by the application on the host computer if both standards are to be supported. In this case, the mechanism for switching between EMV mode and ISO mode has to be described by the manufacturer in the instruction manual or the programming manual. 
+1. The installation of the device is usually carried out by the user.
 
-## **4.3.1.2 Synchronous Smart Cards** 
+2. If the reader supports a firmware update and a firmware update proves to be necessary in the course of time, the update must be installed on the card reader by the end-user with the help of a simple procedure.
 
-Next to asynchronous chip cards, synchronous chip cards can also be used with the contact interface. 
+3. In the course of time, application-specific software packages may be installed, depending on the choice of services which are to be used. This applies to the initial installation and to the updates.
 
-If after positioning a contact smart card for reading, the card reader does not receive an ATR as specified in [ISO 7816] part 3, it will be assumed that there is a synchronous card in the contact unit. The smart card reader thereupon initiates an activation of the smart card according to the conventions for synchronous chip cards. The card reader interprets the first 32 clock cycles as a 4 byte long ATR of a synchronous smart card as specified in [ISO 7816] part 10, and if successful, it determines the protocol for data transmission to be used with the card correspondingly. On failure, the smart card reader tries to establish the communica- 
+4. In principle, concurrently using an arbitrary number of services provided by different suppliers should be possible.
 
-Federal Office for Information Security 
+5. As soon as a service is not needed any more, the service-specific software should be uninstalled.
 
-10 
+## 4.2 Fundamental Requirements and Assumptions
 
-BSI TR-03119 
+All legal and other regulatory requirements always have to be met, such as EMC limiting values, the CE label or waste disposal commitments according to EU policies.
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+Different requirements and considerations should be taken into account when developing a smart card reader based on this guideline:
 
-tion with the chip card without the reset function using the I²C bus protocol. If this is not successful either, the contacts are deactivated in accordance with the requirements of [ISO 7816] part 3. 
+- Optimising the cost-benefit ratio: Depending on the designated use, different equipment characteristics are necessary, one has to weigh the pros and cons relevant for the application when considering, for example, the costs and benefits of a PIN pad or a display.
 
-## **4.3.2 Interface to the Host Computer** 
+- User friendliness: Also laymen must be able to easily install the card reader at their PC. This concerns particularly the Basic Readers.
 
-The fundamental interface between the card reader and the host computer is PC/SC or CCID (see module A.1). Additionally, other interfaces can be supported, e.g. [MKT] (Multifunktionales Kartenterminal) for synchronous cards used in the health care sector. 
+- Fault tolerance: At failure of hardware components which can be diagnosed regarding the logic of the card reader, the smart card reader should not assume an undefined status but react with termination and/or error messages.
 
-## **4.3.3 User Interface** 
+- Support: In the case of technical problems the user must have a possibility to perform a simple check of his smart card reader and – should he need further support – technical customer support must be available.
 
-Smart card readers can employ a variety of user interfaces. The PIN pad and the display are specified within the modules in A.4 or A.5 respectively. 
+- Operating systems: To prevent unnecessary constrains to the users, as many operating systems as possible shall be supported, i.e. corresponding drivers must be available including the necessary updates.
 
-If a PIN pad is available, the following regulations should be followed: 
+<!-- page: 10 -->
 
-- In a 12 key input device, the 11[th] and 12[th] key should be assigned respectively to the Cancel and Confirmation functions; 
+- Security of the PIN pad: Provided that the reader is equipped with a PIN pad, the design of such must ensure its security. This means that e.g. the PIN entered must neither be transferred to the host nor to the card unprotected (particularly if a contactless interface is used).
 
-- If a 16 key input device is used, an additional correction key should be provided. 
+- Security of the display module: An integrated display – if available – shall be used to provide the user with information securely. In the case of the eID function of the identity card, the displayed data comprise e.g. the access rights and the name of the provider.
 
-Care should be taken to provide an ergonomic form of the keyboard and a barrier-free access for people with disabilities e.g. by using a tactile key field or text in Braille. The layout of the keys can be based on [CEN 1332] part 5. 
+- Cryptographic procedures: If cryptographic procedures are implemented for the card reader (e.g. PACE), these procedures must be implemented securely. This concerns both the correct and secure implementation of the cryptography itself and e.g. the secure generation of key material (random numbers).
 
-Furthermore, the card reader can offer further user interfaces, some of them are listed as examples in the following. 
+- Protection against manipulation: The end-user should be able to recognize that the device has not been manipulated. This particularly refers to card readers with built-in security functions, such as PIN pad or keyboard.
 
-## **4.3.3.1 LEDs** 
+- Conformity Testing: If further applications are supported, e.g. gematik applications (electronic health card), VDV core application or banking applications, it is recommended to test the interoperability according to the respective standards. These tests are not subject of this guideline.
 
-The smart card reader is ready to use after connecting the supply voltage. A light-emitting diode in a first colour (preferably green) indicates the state after a correct initialisation of the card reader. The operating mode after activation (contact) or selection (contactless) of the chip card is indicated by an LED if possible in a second colour (preferably yellow). Should there be a differentiation between interfaces, yellow should be reserved for the contact interface and blue for the contactless one. A blinking LED in the second colour or a third colour signalises a failure. The exact behaviour of the LED has to be described in the user manual. 
+These requirements should be taken into account when selecting the function modules and their implementation.
 
-At least one LED display should be present. It shows as a minimum if a chip card is currently activated or selected. Also the user should be able to see that the card reader is ready. 
+## 4.3 Interfaces
 
-Exceptions can be made if the design of the reader (e.g. integrated smart card reader) offers no possibilities to integrate any LEDs. 
+A smart card reader serves as the link between the chip card, the host computer and the user, and respectively provides interfaces to at least these three entities. If interfaces beyond the modules defined in appendix A are implemented, BSI recommends testing these interfaces based on the corresponding test specifications.
 
-## **4.3.3.2 Indication of the Secure Mode** 
+### 4.3.1 Smart Card Interface
 
-Security-relevant applications require authentic input and output. 
+Appendix A contains definitions of modules for the contactless interface according to [ISO 14443] and for the contact interface according to [ISO 7816] as basic card reader interfaces in compliance to this guideline.
 
-For example, an indicator is provided to tell a user that the secret number entered using the keyboard of the smart card reader will not be transmitted into the insecure environment of the PC used or into the host computer via insecure communication channels. Also, output pertaining to e.g. a digital signature or a payment procedure may require an indication of authenticity. 
+#### 4.3.1.1 EMV Support
 
-The information that the smart card reader is in the secure mode has to be conveyed to the user explicitly. For this purpose, acoustic, visual or other clearly perceptible signals can be used. Common indicators used at present are additional LEDs or symbols appearing in the display. It should be taken into account that a barrier-free support of the function is available, e.g. by using enlarged symbols or a combination of visual and acoustic signals. 
+Banking applications can optionally be supported. The essential requirements are laid down in the [EMV] standard. Since this standard is not compatible to [ISO 7816], a switchover option can be provided in the smart card reader controlled by the application on the host computer if both standards are to be supported. In this case, the mechanism for switching between EMV mode and ISO mode has to be described by the manufacturer in the instruction manual or the programming manual.
 
-Federal Office for Information Security 
+#### 4.3.1.2 Synchronous Smart Cards
 
-11 
+Next to asynchronous chip cards, synchronous chip cards can also be used with the contact interface.
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+If after positioning a contact smart card for reading, the card reader does not receive an ATR as specified in [ISO 7816] part 3, it will be assumed that there is a synchronous card in the contact unit. The smart card reader thereupon initiates an activation of the smart card according to the conventions for synchronous chip cards. The card reader interprets the first 32 clock cycles as a 4 byte long ATR of a synchronous smart card as specified in [ISO 7816] part 10, and if successful, it determines the protocol for data transmission to be used with the card correspondingly. On failure, the smart card reader tries to establish the communica-
 
-BSI TR-03119 
+<!-- page: 11 -->
 
-It has to be ensured that the signal cannot be accessed unauthorized and is only controlled by the firmware residing on the smart card reader. 
+tion with the chip card without the reset function using the I²C bus protocol. If this is not successful either, the contacts are deactivated in accordance with the requirements of [ISO 7816] part 3.
 
-The usage of such signals must be documented in the user manual unambiguously. 
+## 4.3.2 Interface to the Host Computer
 
-## **4.3.3.3 Biometric Sensor** 
+The fundamental interface between the card reader and the host computer is PC/SC or CCID (see module A.1). Additionally, other interfaces can be supported, e.g. [MKT] (Multifunktionales Kartenterminal) for synchronous cards used in the health care sector.
 
-The smart card reader can additionally have one or more biometric sensors. Possibilities include for instance fingerprint, speech recognition or iris scanning for the identification of biometric characteristics. 
+## 4.3.3 User Interface
 
-The biometric data must not be transmitted in the environment of the host computer. 
+Smart card readers can employ a variety of user interfaces. The PIN pad and the display are specified within the modules in A.4 or A.5 respectively.
 
-No further criteria relating to the function and security of the biometric systems are specified in this guideline. 
+If a PIN pad is available, the following regulations should be followed:
 
-Federal Office for Information Security 
+- In a 12 key input device, the $11^{\text{th}}$ and $12^{\text{th}}$ key should be assigned respectively to the Cancel and Confirmation functions;
 
-12 
+• If a 16 key input device is used, an additional correction key should be provided.
 
-BSI TR-03119 
+Care should be taken to provide an ergonomic form of the keyboard and a barrier-free access for people with disabilities e.g. by using a tactile key field or text in Braille. The layout of the keys can be based on [CEN 1332] part 5.
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+Furthermore, the card reader can offer further user interfaces, some of them are listed as examples in the following.
 
-## **A Modules** 
+### 4.3.3.1 LEDs
 
-The following modules serve to ensure the interoperability and compatibility of different smart card readers. Combinations of mandatory and optional modules will determine different types of readers, hence not all modules have to be taken into account in every card reader. 
+The smart card reader is ready to use after connecting the supply voltage. A light-emitting diode in a first colour (preferably green) indicates the state after a correct initialisation of the card reader. The operating mode after activation (contact) or selection (contactless) of the chip card is indicated by an LED if possible in a second colour (preferably yellow). Should there be a differentiation between interfaces, yellow should be reserved for the contact interface and blue for the contactless one. A blinking LED in the second colour or a third colour signalises a failure. The exact behaviour of the LED has to be described in the user manual.
 
-Also, the reader can have properties or support functions, which are not defined in any of the following modules. However, if the type or the function unit is defined here, exclusively the subsequent module descriptions shall be used. 
+At least one LED display should be present. It shows as a minimum if a chip card is currently activated or selected. Also the user should be able to see that the card reader is ready.
 
-If commands for controlling the card reader are required (e.g. PIN input), no proprietary commands shall be used, only the terminal commands specified here. 
+Exceptions can be made if the design of the reader (e.g. integrated smart card reader) offers no possibilities to integrate any LEDs.
 
-## **A.1 Interface to the Host Computer** 
+### 4.3.3.2 Indication of the Secure Mode
 
-## **A.1.1 Supported Operating Systems** 
+Security-relevant applications require authentic input and output.
 
-Depending on the card reader type, the following Operating Systems must be supported by the card reader/ the corresponding driver: 
+For example, an indicator is provided to tell a user that the secret number entered using the keyboard of the smart card reader will not be transmitted into the insecure environment of the PC used or into the host computer via insecure communication channels. Also, output pertaining to e.g. a digital signature or a payment procedure may require an indication of authenticity.
 
-- An _External Smart Card Reader_ is a separate device and connected to the host computer via e.g. USB. An External Smart Card Reader must support at least the following Operating Systems: 
+The information that the smart card reader is in the secure mode has to be conveyed to the user explicitly. For this purpose, acoustic, visual or other clearly perceptible signals can be used. Common indicators used at present are additional LEDs or symbols appearing in the display. It should be taken into account that a barrier-free support of the function is available, e.g. by using enlarged symbols or a combination of visual and acoustic signals.
 
-   - Windows; MacOS X; Linux (e.g. Debian, Ubuntu, openSUSE). 
+<!-- page: 12 -->
 
-- An _Integrated Smart Card Reader_ is a device integrated into the host computer, e.g. a notebook. The card reader must support the following Operating Systems, as far as they are available for the host computer. For each Operating System from the list, which cannot be supported, the technical impossibility or the legal non-admissibility of supporting this Operating System must be justified. 
+It has to be ensured that the signal cannot be accessed unauthorized and is only controlled by the firmware residing on the smart card reader.
 
-   - Windows; MacOS X; Linux (e.g. Debian, Ubuntu, openSUSE). 
+The usage of such signals must be documented in the user manual unambiguously.
 
-- An _Embedded Smart Card Reader_ is a card reader integrated into an embedded device, e.g. a smart phone. Embedded devices do not allow the installation of different Operating Systems, therefore in this case the Operating System of the embedded device must be supported. 
+## 4.3.3.3 Biometric Sensor
 
-At least one version of each Operating System, being supported by its vendor at the time of certification, must be supported. If both 32 bit and 64 bit versions are available, both must be supported. The supported Operating Systems must be clearly indicated by the manufacturer of the card reader. 
+The smart card reader can additionally have one or more biometric sensors. Possibilities include for instance fingerprint, speech recognition or iris scanning for the identification of biometric characteristics.
 
-An update of the interface drivers for future and further versions of the Operating Systems must be possible and be provided by the manufacturer on demand. 
+The biometric data must not be transmitted in the environment of the host computer.
 
-## **A.1.2 API** 
+No further criteria relating to the function and security of the biometric systems are specified in this guideline.
 
-Depending on the Operating System, at least one of the following APIs must be supported by the card reader/the driver of the card reader: 
+<!-- page: 13 -->
 
-- **PC/SC** : The communication with the card reader is carried out via [PC/SC]. PC/SC is a standard for accessing smart card readers, developed by the PC/SC Workgroup. For PC/SC on Windows platforms, WHQL certificates by Microsoft are necessary. If applicable, the PC/SC mapping for commands from Appendix D is used. 
+# A Modules
 
-Federal Office for Information Security 
+The following modules serve to ensure the interoperability and compatibility of different smart card readers. Combinations of mandatory and optional modules will determine different types of readers, hence not all modules have to be taken into account in every card reader.
 
-13 
+Also, the reader can have properties or support functions, which are not defined in any of the following modules. However, if the type or the function unit is defined here, exclusively the subsequent module descriptions shall be used.
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+If commands for controlling the card reader are required (e.g. PIN input), no proprietary commands shall be used, only the terminal commands specified here.
 
-BSI TR-03119 
+## A.1 Interface to the Host Computer
 
-- **CCID** : CCID is a USB driver class for smart card readers specified in [CCID]. The reader must support transmission and receiving of extended APDUs as defined in [CCID]. If applicable, the CCID mapping for commands from Appendix D is used. 
+### A.1.1 Supported Operating Systems
 
-As a special case, embedded card readers are accessed using the applicable methods of the Operating System, e.g. on Android the class android.nfc.tech.IsoDep is used for communication with embedded card readers. If applicable, the CCID mapping for commands from Appendix D is used. 
+Depending on the card reader type, the following Operating Systems must be supported by the card reader/the corresponding driver:
 
-While PC/SC allows more flexibility, especially in a multi-application environment, CCID allows the construction of card readers without dedicated software driver, i.e. driverless installation. The choice of supported interfaces is up to the card reader vendor. Therefore, a client application must support both interfaces. If a card reader supports both interfaces, the client application should use the PC/SC interface. 
+- An External Smart Card Reader is a separate device and connected to the host computer via e.g. USB. An External Smart Card Reader must support at least the following Operating Systems:
 
-## **A.1.3 Information about the Reader** 
+- Windows; MacOS X; Linux (e.g. Debian, Ubuntu, openSUSE).
 
-The smart card reader (or the driver of the reader) must provide commands to retrieve the following information: 
+- An Integrated Smart Card Reader is a device integrated into the host computer, e.g. a notebook. The card reader must support the following Operating Systems, as far as they are available for the host computer. For each Operating System from the list, which cannot be supported, the technical impossibility or the legal non-admissibility of supporting this Operating System must be justified.
 
-- vendor name 
+- Windows; MacOS X; Linux (e.g. Debian, Ubuntu, openSUSE).
 
-- product designation 
+- An Embedded Smart Card Reader is a card reader integrated into an embedded device, e.g. a smart phone. Embedded devices do not allow the installation of different Operating Systems, therefore in this case the Operating System of the embedded device must be supported.
 
-- firmware version 
+At least one version of each Operating System, being supported by its vendor at the time of certification, must be supported. If both 32 bit and 64 bit versions are available, both must be supported. The supported Operating Systems must be clearly indicated by the manufacturer of the card reader.
 
-- driver version. 
+An update of the interface drivers for future and further versions of the Operating Systems must be possible and be provided by the manufacturer on demand.
 
-The commands are listed in Table 2. 
+### A.1.2 API
 
-|Command|Description|
-|---|---|
-|0xFF-0x9A-0x01-0x01-0x00|vendor name|
-|0xFF-0x9A-0x01-0x03-0x00|product name|
-|0xFF-0x9A-0x01-0x06-0x00|frmware version|
-|0xFF-0x9A-0x01-0x07-0x00|driver version2|
+Depending on the Operating System, at least one of the following APIs must be supported by the card reader/the driver of the card reader:
 
+- PC/SC: The communication with the card reader is carried out via [PC/SC]. PC/SC is a standard for accessing smart card readers, developed by the PC/SC Workgroup. For PC/SC on Windows platforms, WHQL certificates by Microsoft are necessary. If applicable, the PC/SC mapping for commands from Appendix D is used.
 
+<!-- page: 14 -->
 
-_Table 2: Command Overview GetReaderInfo_ 
+- CCID: CCID is a USB driver class for smart card readers specified in [CCID]. The reader must support transmission and receiving of extended APDUs as defined in [CCID]. If applicable, the CCID mapping for commands from Appendix D is used.
 
-Example: 
+As a special case, embedded card readers are accessed using the applicable methods of the Operating System, e.g. on Android the class android.nfc.tech.IsoDep is used for communication with embedded card readers. If applicable, the CCID mapping for commands from Appendix D is used.
 
-Command: 0xFF-0x9A-0x01-0x07-0x00 
+While PC/SC allows more flexibility, especially in a multi-application environment, CCID allows the construction of card readers without dedicated software driver, i.e. driverless installation. The choice of supported interfaces is up to the card reader vendor. Therefore, a client application must support both interfaces. If a card reader supports both interfaces, the client application should use the PC/SC interface.
 
-Response: 0x31-0x2e-0x30-0x31-0x90-0x00 („1.01“) 
+## A.1.3 Information about the Reader
 
-These commands have to be implemented for all interfaces. However, they only have to be provided when a smart card is available at the respective interface. The implementation of this functionality without a card being available is optional. 
+The smart card reader (or the driver of the reader) must provide commands to retrieve the following information:
 
-## **A.2 Contactless Interface** 
+- vendor name
 
-Contactless smart card readers meet the requirements according to [ISO 14443] parts 2, 3 and 4[3] . 
+• product designation
 
-- 2 If the card reader is supported by Operating Systems listed in A.1.1 without a driver and no drivers are delivered with the card reader, the string „CCID“ shall be returned as the driver version. 
+- firmware version
 
-- 3 Note: In accordance to the current version of [ISO 14443] part 2, this means in particular a minimum field strength of 2A/m for the field generated by the reader. Further, this includes mandatory support for Extended 
+- driver version.
 
-Federal Office for Information Security 
+The commands are listed in Table 2.
 
-14 
+<table><tr><td>Command</td><td>Description</td></tr><tr><td>0xFF-0x9A-0x01-0x01-0x00</td><td>vendor name</td></tr><tr><td>0xFF-0x9A-0x01-0x03-0x00</td><td>product name</td></tr><tr><td>0xFF-0x9A-0x01-0x06-0x00</td><td>firmware version</td></tr><tr><td>0xFF-0x9A-0x01-0x07-0x00</td><td>driver version\( ^{2} \)</td></tr></table>
 
-BSI TR-03119 
+Table 2: Command Overview GetReaderInfo
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+Example:
 
-The card reader supports protocol types Type A and Type B according to [ISO 14443] part 2. 
+Command: 0xFF-0x9A-0x01-0x07-0x00
 
-The following transmission protocol is supported as a transport layer protocol: 
+Response: 0x31-0x2e-0x30-0x31-0x90-0x00 („1.01“)
 
-- T=CL, block-oriented half-duplex protocol according to [ISO 14443] part 4, including „Protocol and Parameter Selection“ (PPS). 
+These commands have to be implemented for all interfaces. However, they only have to be provided when a smart card is available at the respective interface. The implementation of this functionality without a card being available is optional.
 
-At least data transfer rates of 106, 212 and 424 kbit/s as specified in [ISO 14443] part 2 must be supported. 
+## A.2 Contactless Interface
 
-For the contactless interface, the card reader must support cards in the format td1 (85,6 mm x 54.0 mm x 1.25 mm) compliant to [ICAO 9303] part 5, though supporting a card thickness in the range from 800µm to 1100µm is sufficient (card thickness 800µm to a maximum of 900µm; address label with lamination to a maximum of 200µm). The format td1 implies a Class 1-antenna according to [ISO 14443] part 1. 
+Contactless smart card readers meet the requirements according to [ISO 14443] parts 2, 3 and 4 $ ^{4} $ .
 
-If a contact interface is supported (module A.3), upon switching from a contact card to a contactless card a reset is necessary with an ATR conforming to [ISO 7816] part 3, sent to the application.[4] This is specified in [PC/SC] part 3. 
+2 If the card reader is supported by Operating Systems listed in A.1.1 without a driver and no drivers are delivered with the card reader, the string „CCID“ shall be returned as the driver version.
 
-## **A.3 Contact Interface** 
+3 Note: In accordance to the current version of [ISO 14443] part 2, this means in particular a minimum field strength of 2A/m for the field generated by the reader. Further, this includes mandatory support for Extended
 
-Multifunctional reader types can additionally support contact smart cards. Such readers have at least one contacting unit for smart cards of size ID-1 (85.6 mm x 54.0 mm x 0.80 mm) in accordance with [ISO 7810]. If the same slot is used for the contactless interface according to module A.2 and the contact interface, special attention must be paid that the contacting unit does not damage cards of the format td1 (see also module A.2). Should different card slots be used and the contact slot is unsuitable for cards of the format td1, the instruction manual for the reader has to point this out explicitly. 
+<!-- page: 15 -->
 
-The dimensions and location of the electrical contacts are specified in [ISO 7816] part 2. Furthermore, the smart card reader can have additional optional contacting units. They can be designed also for the format ID-000 (plug-in card) according to [ISO 7810]. 
+The card reader supports protocol types Type A and Type B according to [ISO 14443] part 2.
 
-The contacts of the smart card reader must be resistant against short circuits of individual contacts or all contacts together. After a short circuit between the contacts, all functions of the card reader must be completely recoverable. No irreversible damages may occur. 
+The following transmission protocol is supported as a transport layer protocol:
 
-Note that some dual interface smart cards have a combined power management for the contactless and the contact interface. Therefore the contact pads of a dual interface card must not be shorted or connected to GND if the contact interface is not in use. 
+- T=CL, block-oriented half-duplex protocol according to [ISO 14443] part 4, including „Protocol and Parameter Selection“ (PPS).
 
-The card reader provides the smart card with the supply voltage of 5 V as standard for Class A according to [ISO 7816] part 3. The support for an additional lower supply voltage for power saving is optional. This corresponds to Class B and Class C for 3 V and 1,8 V smart cards, respectively, according to [ISO 7816] part 3. 
+At least data transfer rates of 106, 212 and 424 kbit/s as specified in [ISO 14443] part 2 must be supported.
 
-The operation of asynchronous contact smart cards with the card reader is undertaken in a way conforming to [ISO 7816], part 3. It comprises: 
+For the contactless interface, the card reader must support cards in the format td1 (85,6 mm x 54.0 mm x 1.25 mm) compliant to [ICAO 9303] part 5, though supporting a card thickness in the range from 800μm to 1100μm is sufficient (card thickness 800μm to a maximum of 900μm; address label with lamination to a maximum of 200μm). The format td1 implies a Class 1-antenna according to [ISO 14443] part 1.
 
-- activation of the smart card 
+If a contact interface is supported (module A.3), upon switching from a contact card to a contactless card a reset is necessary with an ATR conforming to [ISO 7816] part 3, sent to the application. $ ^{4} $  This is specified in [PC/SC] part 3.
 
-- behaviour and configuration during ATR (“answer to reset”) 
+## A.3 Contact Interface
 
-Length APDUs (“I-block chaining”) according to [ISO 14443] part 4. 
+Multifunctional reader types can additionally support contact smart cards. Such readers have at least one contacting unit for smart cards of size ID-1 (85.6 mm x 54.0 mm x 0.80 mm) in accordance with [ISO 7810]. If the same slot is used for the contactless interface according to module A.2 and the contact interface, special attention must be paid that the contacting unit does not damage cards of the format td1 (see also module A.2). Should different card slots be used and the contact slot is unsuitable for cards of the format td1, the instruction manual for the reader has to point this out explicitly.
 
-- 4 Note: According to [TR-03110] the security status of an identity card can be reset by SELECT MF without Secure Messaging. This is not supported by all eID cards (cf. [TR-03127]). For these cards, a reset of the security status after an executed authentication is only possible by switching the reading field off and on. This can be supported by the smart card reader using the PC/SC command SCardReconnect with SCARD_RESET_CARD or the CCID command PC_to_RDR_IccPowerOn. No signal identifying a new card should be sent to the host computer. 
+The dimensions and location of the electrical contacts are specified in [ISO 7816] part 2. Furthermore, the smart card reader can have additional optional contacting units. They can be designed also for the format ID-000 (plug-in card) according to [ISO 7810].
 
-Federal Office for Information Security 
+The contacts of the smart card reader must be resistant against short circuits of individual contacts or all contacts together. After a short circuit between the contacts, all functions of the card reader must be completely recoverable. No irreversible damages may occur.
 
-15 
+Note that some dual interface smart cards have a combined power management for the contactless and the contact interface. Therefore the contact pads of a dual interface card must not be shorted or connected to GND if the contact interface is not in use.
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+The card reader provides the smart card with the supply voltage of 5 V as standard for Class A according to [ISO 7816] part 3. The support for an additional lower supply voltage for power saving is optional. This corresponds to Class B and Class C for 3 V and 1,8 V smart cards, respectively, according to [ISO 7816] part 3.
 
-BSI TR-03119 
+The operation of asynchronous contact smart cards with the card reader is undertaken in a way conforming to [ISO 7816], part 3. It comprises:
 
-- Protocol and Parameter Selection (PPS) 
+• activation of the smart card
 
-- information exchange with the smart card 
+• behaviour and configuration during ATR (“answer to reset”)
 
-- deactivation of the smart card 
+Length APDUs (“I-block chaining”) according to [ISO 14443] part 4.
 
-The support of PPS and the selection of protocol and parameters pertaining to it, is required to achieve higher data transfer rates in accordance with [ISO 7816] part 3. 
+4 Note: According to [TR-03110] the security status of an identity card can be reset by SELECT MF without Secure Messaging. This is not supported by all eID cards (cf. [TR-03127]). For these cards, a reset of the security status after an executed authentication is only possible by switching the reading field off and on. This can be supported by the smart card reader using the PC/SC command SCardReconnect with SCARD_RESET_CARD or the CCID command PC_to_RDR_IccPowerOn. No signal identifying a new card should be sent to the host computer.
 
-After a smart card is positioned for reading, it is assumed at first that an asynchronous smart card is to be read. A reset command sent to the card reader executes an activation sequence and an evaluation of the ATR (“Answer to reset”) according to [ISO 7816] part 3. In the case of missing or incorrectly received ATR of an asynchronous card, the card reader can repeat the activation twice as a maximum. 
+<!-- page: 16 -->
 
-The following transmission protocols are supported: 
+• Protocol and Parameter Selection (PPS)
 
-- T=1, block-oriented half-duplex protocol according to [ISO 7816] part 3 
+• information exchange with the smart card
 
-- T=0, character-orientated half-duplex protocol according to [ISO 7816] part 3. 
+• deactivation of the smart card
 
-## **A.4 PIN Pad Supporting PACE** 
+The support of PPS and the selection of protocol and parameters pertaining to it, is required to achieve higher data transfer rates in accordance with [ISO 7816] part 3.
 
-The smart card reader can possess a keyboard. In this module, the requirements for a PIN pad will be defined (including the requirements resulting from supporting PACE). 
+After a smart card is positioned for reading, it is assumed at first that an asynchronous smart card is to be read. A reset command sent to the card reader executes an activation sequence and an evaluation of the ATR (“Answer to reset”) according to [ISO 7816] part 3. In the case of missing or incorrectly received ATR of an asynchronous card, the card reader can repeat the activation twice as a maximum.
 
-## **A.4.1 Secure PIN Input** 
+The following transmission protocols are supported:
 
-The PIN will be transmitted directly from the keyboard of the card reader to the smart card, the data does not leave the terminal. The verification of the PIN takes place in the card. A higher level of security for the PIN is achieved this way, in comparison with card readers without a PIN pad. For the latter, there is always a possibility that e.g. a keylogger on the host computer also reads the PIN. 
+• T=1, block-oriented half-duplex protocol according to [ISO 7816] part 3
 
-A contactless smart card reader uses the PACE protocol to protect the data communication via the contactless interface. 
+• T=0, character-orientated half-duplex protocol according to [ISO 7816] part 3.
 
-If, next to the secure PIN input, the reader supports a non-secure PIN input (e.g. a PIN input at the host computer for certain applications), this must be conveyed to the user explicitly (cf. also 4.3.3.2). A non-secure PIN input can be provided only for applications, where corresponding specifications prescribe it. The signalling must not be controllable by the host computer. 
+# A.4 PIN Pad Supporting PACE
 
-An entered PIN has to be immediately deleted or overwritten after use. 
+The smart card reader can possess a keyboard. In this module, the requirements for a PIN pad will be defined (including the requirements resulting from supporting PACE).
 
-## **A.4.2 PACE** 
+## A.4.1 Secure PIN Input
 
-The PACE protocol allows for establishing a secure channel between the reader device and the smart card. When a reader with a PIN pad is used, PACE is executed directly in the card reader. 
+The PIN will be transmitted directly from the keyboard of the card reader to the smart card, the data does not leave the terminal. The verification of the PIN takes place in the card. A higher level of security for the PIN is achieved this way, in comparison with card readers without a PIN pad. For the latter, there is always a possibility that e.g. a keylogger on the host computer also reads the PIN.
 
-For this module, PACE support with Capabilities PACE and eID according to Appendix D must be implemented. 
+A contactless smart card reader uses the PACE protocol to protect the data communication via the contactless interface.
 
-The card reader must be capable of employing the cryptographic algorithms and key lengths according to [TR-03116] part 2. For reasons of future reliability, it may be useful to also support other key lengths. The requirements from [TR-03116] part 2 on random numbers for key generation must be met. 
+If, next to the secure PIN input, the reader supports a non-secure PIN input (e.g. a PIN input at the host computer for certain applications), this must be conveyed to the user explicitly (cf. also 4.3.3.2). A non-secure PIN input can be provided only for applications, where corresponding specifications prescribe it. The signalling must not be controllable by the host computer.
 
-Federal Office for Information Security 
+An entered PIN has to be immediately deleted or overwritten after use.
 
-16 
+## A.4.2 PACE
 
-BSI TR-03119 
+The PACE protocol allows for establishing a secure channel between the reader device and the smart card. When a reader with a PIN pad is used, PACE is executed directly in the card reader.
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+For this module, PACE support with Capabilities PACE and eID according to Appendix D must be implemented.
 
-## **A.4.3 PIN Management** 
+The card reader must be capable of employing the cryptographic algorithms and key lengths according to [TR-03116] part 2. For reasons of future reliability, it may be useful to also support other key lengths. The requirements from [TR-03116] part 2 on random numbers for key generation must be met.
 
-Changing the eID-PIN is performed by a verification of the existing eID-PIN using the method EstablishPACEChannel(Password=eID-PIN, Role=unauthenticated) and subsequent setting a new eID-PIN with the help of ModifyPIN according to Appendix D. 
+<!-- page: 17 -->
 
-In order to query the retry counter of the eID-PIN, the command MSE:SetAT is used in the coding for the start of the PACE protocol in the role of an unauthenticated terminal. The reader device must ensure that the host computer can query for the retry counter using this command, but cannot execute the complete PACE protocol. 
+# A.4.3 PIN Management
 
-The method EstablishPACEChannel(Password=PUK, Role=unauthenticated) with a subsequent RESET RETRY COUNTER has to be supported to perform a reset of the retry counter. 
+Changing the eID-PIN is performed by a verification of the existing eID-PIN using the method Establish-PACECchannel(Password=eID-PIN, Role=unauthenticated) and subsequent setting a new eID-PIN with the help of ModifyPIN according to Appendix D.
 
-The method EstablishPACEChannel(Password=CAN, Role=authenticated with right PIN Management) with a subsequent RESET RETRY COUNTER to set a new PIN has to be supported to perform remote setting of a new PIN by a suitably authenticated remote terminal. 
+In order to query the retry counter of the eID-PIN, the command MSE:SetAT is used in the coding for the start of the PACE protocol in the role of an unauthenticated terminal. The reader device must ensure that the host computer can query for the retry counter using this command, but cannot execute the complete PACE protocol.
 
-## **A.4.4 Filtering Rules** 
+The method EstablishPACECchannel(Password=PUK, Role=unauthenticated) with a subsequent RESET RETRY COUNTER has to be supported to perform a reset of the retry counter.
 
-To prevent circumvention of the secure PIN input using the PIN pad, the card reader must filter certain commands, i.e. it must not execute or must not forward the commands to the card. This means: 
+The method EstablishPACECchannel(Password=CAN, Role=authenticated with right PIN Management) with a subsequent RESET RETRY COUNTER to set a new PIN has to be supported to perform remote setting of a new PIN by a suitably authenticated remote terminal.
 
-- It must be prevented that PACE can be executed by the host computer. 
+# A.4.4 Filtering Rules
 
-- EstablishPACEChannel must not be performed with an eID-PIN or PUK provided by the host computer, the input of these secret codes exclusively at the PIN pad must be enforced. If EstablishPACEChannel is used with CAN provided by the host computer, the card reader must request a user confirmation before establishing the secure channel. 
+To prevent circumvention of the secure PIN input using the PIN pad, the card reader must filter certain commands, i.e. it must not execute or must not forward the commands to the card. This means:
 
-- The following combinations of role-and-password pairs must be supported: 
+- It must be prevented that PACE can be executed by the host computer.
 
-   - “unauthenticated terminal” with CAN, PUK and eID-PIN 
+- EstablishPACECchannel must not be performed with an eID-PIN or PUK provided by the host computer, the input of these secret codes exclusively at the PIN pad must be enforced. If EstablishPACECchannel is used with CAN provided by the host computer, the card reader must request a user confirmation before establishing the secure channel.
 
-   - Authentication Terminal with CAN and eID-PIN 
+- The following combinations of role-and-password pairs must be supported:
 
-   - if module A.7 (QES with contactless cards) is implemented: Signature Terminal with CAN, eID-PIN and PUK. 
+- “unauthenticated terminal” with CAN, PUK and eID-PIN
 
-All other combinations must be filtered out. 
+- Authentication Terminal with CAN and eID-PIN
 
-- It must be prevented that the eID-PIN can be changed by an unauthenticated host computer (RESET RETRY COUNTER). Setting a PIN by a suitably authenticated terminal must be supported. 
+- if module A.7 (QES with contactless cards) is implemented: Signature Terminal with CAN, eID-PIN and PUK.
 
-Additional filtering is permitted as long as it does not affect the functionality of the reader device. 
+All other combinations must be filtered out.
 
-## **A.4.5 Protection against Manipulation** 
+- It must be prevented that the eID-PIN can be changed by an unauthenticated host computer (RESET RETRY COUNTER). Setting a PIN by a suitably authenticated terminal must be supported.
 
-The PIN pad must be designed in a way allowing for effective prevention of a PIN pad manipulation or allowing the owner to recognise that manipulation took place. The necessary protection level must be based on the specifications of the signature law. 
+Additional filtering is permitted as long as it does not affect the functionality of the reader device.
 
-## **A.5 Display** 
+# A.4.5 Protection against Manipulation
 
-A display must contain at least 2 lines with a minimum of 16 display characters in each line. 
+The PIN pad must be designed in a way allowing for effective prevention of a PIN pad manipulation or allowing the owner to recognise that manipulation took place. The necessary protection level must be based on the specifications of the signature law.
 
-Federal Office for Information Security 
+# A.5 Display
 
-17 
+A display must contain at least 2 lines with a minimum of 16 display characters in each line.
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+<!-- page: 18 -->
 
-BSI TR-03119 
+As a character set, upper- and lower-case letters including the umlaut and special characters must be supported as specified in DIN 66003. Besides the German language, other languages to display messages can be implemented. Further symbols and characters for the user interface (e.g. secure mode) are permitted.
 
-As a character set, upper- and lower-case letters including the umlaut and special characters must be supported as specified in DIN 66003. Besides the German language, other languages to display messages can be implemented. Further symbols and characters for the user interface (e.g. secure mode) are permitted. 
+A blinking cursor symbol should show the position of the cursor when texts are displayed requiring a subsequent keyboard input.
 
-A blinking cursor symbol should show the position of the cursor when texts are displayed requiring a subsequent keyboard input. 
+The following standard texts must be provided in the card reader. The semantics of the texts are binding, the specific wording can differ.
 
-The following standard texts must be provided in the card reader. The semantics of the texts are binding, the specific wording can differ. 
+<table><tr><td>No.</td><td>Text (German, mandatory)</td><td>Text (English, optional)</td></tr><tr><td>1</td><td>Bitte Karte bereitstellen</td><td>Please insert / position card</td></tr><tr><td>2</td><td>Bitte Karte entfernen</td><td>Please remove card</td></tr><tr><td>3</td><td>Karte unlesbar. Falsche Lage?</td><td>Card unreadable. Wrong position?</td></tr><tr><td>4</td><td>Bitte Geheimzahl eingeben</td><td>Please enter secret number</td></tr><tr><td>5</td><td>Aktion erfolgreich</td><td>Action successful</td></tr><tr><td>6</td><td>Geheimzahl falsch/gesperrt</td><td>Secret number incorrect/locked</td></tr><tr><td>7</td><td>Neue Geheimzahl eingeben</td><td>Enter new secret number</td></tr><tr><td>8</td><td>Eingabe wiederholen</td><td>Repeat entry</td></tr><tr><td>9</td><td>Geheimzahl nicht gleich. Abbruch</td><td>Secret numbers differ. Cancel</td></tr><tr><td>10</td><td>Bitte Eingabe bestätigen</td><td>Please confirm input</td></tr><tr><td>11</td><td>Bitte Dateneingabe</td><td>Please enter data</td></tr><tr><td>12</td><td>Abbruch</td><td>Cancel</td></tr><tr><td colspan="3">If for texts no. 4, 6, 7, 9 additional information on the type of the secret number (PIN, PUK, ...) is available, the displayed text should indicate the type of the number.</td></tr></table>
 
-|**_No._**|**_Text (German, mandatory)_**|**_Text (English, optional)_**|
-|---|---|---|
-|1|Bitte Karte<br>bereitstellen|Please insert / position<br>card|
-|2|Bitte Karte<br>entfernen|Please remove<br>card|
-|3|Karte unlesbar.<br>Falsche Lage?|Card unreadable.<br>Wrong position?|
-|4|Bitte Geheimzahl<br>eingeben|Please enter<br>secret number|
-|5|Aktion<br>erfolgreich|Action<br>successful|
-|6|Geheimzahl<br>falsch/gesperrt|Secret number<br>incorrect/locked|
-|7|Neue Geheimzahl<br>eingeben|Enter new<br>secret number|
-|8|Eingabe<br>wiederholen|Repeat<br>entry|
-|9|Geheimzahl nicht<br>gleich. Abbruch|Secret numbers<br>differ. Cancel|
-|10|Bitte Eingabe<br>bestätigen|Please confirm<br>input|
-|11|Bitte<br>Dateneingabe|Please<br>enter data|
-|12|Abbruch|Cancel|
-|If for texts no. 4, 6, 7, 9  additional information on the type of the secret number<br>(PIN, PUK, …) is available, the displayed text should indicate the type of the num-<br>ber.|||
+Table 3: Standard Display Texts
 
+The card reader must indicate in a clear way, whether the displayed information is authentic and generated by the reading device itself or controlled by the host computer (cf. also 4.3.3.2).
 
+## A.5.1 Use of eID
 
-_Table 3: Standard Display Texts_ 
+The card reader must ensure the authentic display of the certificate holder and access rights before the user enters his PIN. The name of the certificate holder must be retrieved from the certificate description, the access rights from the CHAT. transmitted by EstablishPACEchannel.
 
-The card reader must indicate in a clear way, whether the displayed information is authentic and generated by the reading device itself or controlled by the host computer (cf. also 4.3.3.2). 
+<!-- page: 19 -->
 
-## **A.5.1 Use of eID** 
+For this module, PACE support with Capabilities PACE and eID according to Appendix D must be implemented.
 
-The card reader must ensure the authentic display of the certificate holder and access rights before the user enters his PIN. The name of the certificate holder must be retrieved from the certificate description, the access rights from the CHAT. transmitted by EstablishPACEChannel. 
+In order to provide a consistent user guidance for the eID, the following standardized display texts shall be used after the process is initiated by the host (EstablishPACEChannel):
 
-Federal Office for Information Security 
+<!-- page: 20 -->
 
-18 
+<table><tr><td rowspan="2"></td><td colspan="2">Text</td></tr><tr><td>German, mandatory</td><td>English, optional</td></tr><tr><td>If no card is present</td><td>Bitte Karte einlegen</td><td>Please insert card</td></tr><tr><td>To display the holder of the authorization certificate</td><td>Zugriff durch: &lt;name from cert desc&gt;</td><td>Access by: &lt;name from cert desc&gt;</td></tr><tr><td>To display the access rights as transmitted in the CHAT</td><td>Zugriff auf: &lt;see below&gt;</td><td>Access to: &lt;see below&gt;</td></tr><tr><td>The access rights shall be denoted by these texts. The texts can be either displayed separately (the user has to confirm each right) or as a batch, e.g. using scrolling text. In the latter case the user should be able to adapt the scrolling speed.The texts are abbreviated to fit into a 16-character display. If a larger display is available or scrolling texts are used, the texts may be used in the corresponding unabbreviated form.</td><td>Dokumentenart Ausstell. Staat &quot;Gültig bis&quot; Vorname (n) Familienname Ord./Künstl.name Doktorgrad Geburtsdatum Geburtsort Staatsangehör. Geburtsname Anschrift Nebenbest. Pseudonym Wohnortbestät. Altersbestät.</td><td>Document type Issuing country &quot;Valid until&quot; Given name (s) Family name Rel./art. name Doctoral degree Date of birth Place of birth Nationality Birth name Address Aux. conditions Pseudonym Addresss verify. Age verification</td></tr><tr><td>The special case of installing a signature certificate should always be displayed separately.</td><td>Sign.-Zertifikat installieren</td><td>Install sign. certificate</td></tr><tr><td>These identifiers shall be used to denote the different secrets.</td><td>PIN PUK Zugangnummer Signatur-PIN</td><td>PIN PUK Access number Signature PIN</td></tr><tr><td>To ask the user to enter a secret, this text shall be used.</td><td>&lt;secret&gt; eingeben</td><td>Please enter &lt;secret&gt;</td></tr><tr><td>During execution of PACE</td><td>Überprüfe &lt;secret&gt;</td><td>&lt;secret&gt; verification</td></tr><tr><td>After successful execution of PACE</td><td>Verbindung aufgebaut</td><td>Connection act-ive</td></tr><tr><td>If PACE failed because the entered secret is wrong</td><td>&lt;secret&gt; falsch</td><td>&lt;secret&gt; not correct</td></tr><tr><td>If PACE failed because the secret is blocked</td><td>&lt;secret&gt; gesperrt</td><td>&lt;secret&gt; blocked</td></tr><tr><td>If PACE failed because the PIN is deactivated</td><td>eID nicht aktiviert</td><td>eID not activated</td></tr><tr><td>During reading of data by the host</td><td>Lese Daten</td><td>Reading data</td></tr></table>
 
-BSI TR-03119 
+Table 4: Standard Texts
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+<!-- page: 21 -->
 
-For this module, PACE support with Capabilities PACE and eID according to Appendix D must be implemented. 
+# A.5.2 Protection against Manipulation
 
-In order to provide a consistent user guidance for the eID, the following standardized display texts shall be used after the process is initiated by the host (EstablishPACEChannel): 
+The display must be designed in a way allowing for effective prevention of display manipulation or allowing the owner to recognise that manipulation took place. The necessary protection level must be based on the specifications of the Signature Law/Signature Ordinance.
 
-Federal Office for Information Security 
+# A.6 QES with Contact Cards
 
-19 
+The reader device must support the generation of qualified signatures.
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+# A.7 QES with Contactless Cards according to TR-03117
 
-BSI TR-03119 
+This module defines the protocols and reader properties necessary for the generation of qualified signatures with contactless cards according to [TR-03117] (e.g. the German identity card). The generation of a qualified key pair or loading a qualified certificate is carried out in the role of an authentication terminal, thus it is not in the scope of this module.
 
-||**_Text_**|**_Text_**|
-|---|---|---|
-||**_German, mandatory_**|**_English, optional_**|
-|If no card is present|Bitte Karte<br>einlegen|Please insert<br>card|
-|To display the holder of the authorization certifcate|Zugriff durch:<br>_<name from cert desc>_|Access by:<br>_<name from cert desc>_|
-|To display the access rights as transmitted in the CHAT|Zugriff auf:<br>_<see below>_|Access to:<br>_<see below>_|
-|The access rights shall be denoted by these texts. The texts<br>can be either displayed seperately (the user has to confrm<br>each right) or as a batch, e.g. using scrolling text. In the latter<br>case the user should be able to adapt the scrolling speed.<br>The texts are abbreviated to ft into a 16-character display. If a<br>larger display is available or scrolling texts are used, the texts<br>may be used in the corresponding unabbreviated form.|Dokumentenart<br>Ausstell. Staat<br>"Gültig bis"<br>Vorname(n)<br>Familienname<br>Ord./Künstl.name<br>Doktorgrad<br>Geburtsdatum<br>Geburtsort<br>Staatsangehör.<br>Geburtsname<br>Anschrift<br>Nebenbest.<br>Pseudonym<br>Wohnortbestät.<br>Altersbestät.|Document type<br>Issuing country<br>"Valid until"<br>Given name(s)<br>Family name<br>Rel./art. name<br>Doctoral degree<br>Date of birth<br>Place of birth<br>Nationality<br>Birth name<br>Address<br>Aux. conditions<br>Pseudonym<br>Address verif.<br>Age verification|
-|The special case of installing a signature certifcate should al-<br>ways be displayed separately.|Sign.-Zertifikat<br>installieren|Install sign.<br>certificate|
-|These identifers shall be used to denote the different secrets.|PIN<br>PUK<br>Zugangsnummer<br>Signatur-PIN|PIN<br>PUK<br>Access number<br>Signature PIN|
-|To ask the user to enter a secret, this text shall be used.|_<secret>_<br>eingeben|Please enter<br>_<secret>_|
-|During execution of PACE|Überprüfe<br>_<secret>_|_<secret>_<br>verification|
-|After successful execution of PACE|Verbindung<br>aufgebaut|Connection act-<br>ive|
-|If PACE failed because the entered secret is wrong|_<secret>_<br>falsch|_<secret>_<br>not correct|
-|If PACE failed because the secret is blocked|_<secret>_<br>gesperrt|_<secret>_<br>blocked|
-|If PACE failed because the PIN is deactivated|eID nicht<br>aktiviert|eID not<br>activated|
-|During reading of data by the host|Lese Daten|Reading data|
+The card reader must implement the reader-side of the protocols described in the following subsections. The detailed process is described in [TR-03110] and [TR-03117].
 
+For this module, PACE support with Capabilities PACE and eSign according to Appendix D must be supported.
 
+The card reader must be capable of employing the cryptographic algorithms and key lengths according to [TR-03116] part 2. For reasons of future reliability, it may be useful to support additional key lengths.
 
-_Table 4: Standard Texts_ 
+## A.7.1 PACE
 
-Federal Office for Information Security 
+The card reader must support PACE with the Card Access Number (CAN) as password. The CAN can be entered either via the PIN pad of the reader or be already known to the reader (i.e. stored in the reader or the signature creation application).
 
-20 
+## A.7.2 Terminal Authentication
 
-BSI TR-03119 
+For access to the signature function the card reader identifies itself to the card via Terminal Authentication. In order to perform the Terminal Authentication the reader must possess a private key and be able to generate a signature with this key. The corresponding public key must be signed by the DV-eSign of the EAC PKI.
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+The certification of the readers by the DV-eSign is carried out as part of the model type certification, i.e. all readers of the same construction type receive the same certificate and the same private key. This key is generated by the vendor and stored securely.
 
-## **A.5.2 Protection against Manipulation** 
+For a re-certification the manufacturer sends a new certificate request for the already existing private key to the BSI. The prerequisite for a renewed certification is the continued validity of the confirmation of the reader and the sufficient key length of the private key according to [TR-03116] part 2.
 
-The display must be designed in a way allowing for effective prevention of display manipulation or allowing the owner to recognise that manipulation took place. The necessary protection level must be based on the specifications of the Signature Law/Signature Ordinance. 
+If the key length does not suffice any more, there are two possibilities:
 
-## **A.6 QES with Contact Cards** 
+1. During the production process multiple private keys of various lengths are stored in the reader, of which one is suitable for the re-certification.
 
-The reader device must support the generation of qualified signatures. 
+2. The reader is capable of importing a new key using a secure interface.
 
-## **A.7 QES with Contactless Cards according to TR-03117** 
+For more details on the certification by the DV-eSign refer to [CP-eSign].
 
-This module defines the protocols and reader properties necessary for the generation of qualified signatures with contactless cards according to [TR-03117] (e.g. the German identity card). The generation of a qualified key pair or loading a qualified certificate is carried out in the role of an authentication terminal, thus it is not in the scope of this module. 
+<!-- page: 22 -->
 
-The card reader must implement the reader-side of the protocols described in the following subsections. The detailed process is described in [TR-03110] and [TR-03117]. 
+# A.7.3 Passive Authentication
 
-For this module, PACE support with Capabilities PACE and eSign according to Appendix D must be supported. 
+The card reader reads the file EF.CardSecurity and verifies the signature contained in it. For the signature validation a chain of certificates has to be examined, ending at the CSCA certificate of the BSI. The card reader has to store the CSCA certificate in a manipulation-proof way. All other necessary data and certificates are stored on the identity card itself.
 
-The card reader must be capable of employing the cryptographic algorithms and key lengths according to [TR-03116] part 2. For reasons of future reliability, it may be useful to support additional key lengths. 
+When the BSI changes the CSCA certificate (about every 2-3 years), the new certificate must be made available to the reader and stored in the reader for signature validation. A secure import of the certificate is not necessary, since the new certificate can be verified using the old root certificate. The specifications of the key lengths according to [TR-03116] part 2 must be taken into account.
 
-## **A.7.1 PACE** 
+# A.7.4 Chip Authentication
 
-The card reader must support PACE with the Card Access Number (CAN) as password. The CAN can be entered either via the PIN pad of the reader or be already known to the reader (i.e. stored in the reader or the signature creation application). 
+Using the public key of the chip retrieved from the file EF.CardSecurity and verified with the help of the Passive Authentication, a new secure channel (Secure Messaging) between the reader and the identity card will be established, which replaces the PACE channel.
 
-## **A.7.2 Terminal Authentication** 
+# A.7.5 Signature PIN
 
-For access to the signature function the card reader identifies itself to the card via Terminal Authentication. In order to perform the Terminal Authentication the reader must possess a private key and be able to generate a signature with this key. The corresponding public key must be signed by the DV-eSign of the EAC PKI. 
+In order to use the signature PIN, the card reader must implement the following procedures using the commands from Appendix D, and translate them in the corresponding commands/command sequences according to [TR-03117].
 
-The certification of the readers by the DV-eSign is carried out as part of the model type certification, i.e. all readers of the same construction type receive the same certificate and the same private key. This key is generated by the vendor and stored securely. 
+- Verifying the signature PIN is triggered by the host computer using VerifyPIN. This command may be used on the contactless interface only after a successful execution of EstablishPACECchannel(Password=CAN, Role=SignatureTerminal).
 
-For a re-certification the manufacturer sends a new certificate request for the already existing private key to the BSI. The prerequisite for a renewed certification is the continued validity of the confirmation of the reader and the sufficient key length of the private key according to [TR-03116] part 2. 
+- Changing the signature PIN is triggered by ModifyPIN. This command may be used on the contactless interface only after a successful execution of EstablishPACECchannel(Password=CAN, Role=SignatureTerminal).
 
-If the key length does not suffice any more, there are two possibilities: 
+- Setting a new the signature PIN is triggered by ModifyPIN. This command may be used on the contactless interface only after a successful execution of EstablishPACECchannel(Password=eID-PIN, Role=SignatureTerminal).
 
-**1.** During the production process multiple private keys of various lengths are stored in the reader, of which one is suitable for the re-certification. 
+- Resetting the retry counter is performed using the command CHANGE REFERENCE DATA according to [TR-03117] after an execution of EstablishPACECchannel(Password=PUK, Role=SignatureTerminal).
 
-**2.** The reader is capable of importing a new key using a secure interface. 
+# A.7.6 Filtering Rules
 
-For more details on the certification by the DV-eSign refer to [CP-eSign]. 
+Setting/changing/using the signature PIN can be performed only using the described commands, this means in particular that the card reader must filter the commands of the host computer accessing the signature PIN (especially VERIFY and CHANGE REFERENCE DATA).
 
-Federal Office for Information Security 
+# A.7.7 Signature Generation
 
-21 
+The generation of the signature is performed using standard commands according to ISO 7816, as specified in [TR-03117].
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+<!-- page: 23 -->
 
-BSI TR-03119 
+# A.8 Firmware Update
 
-## **A.7.3 Passive Authentication** 
+If a card reader supports updates, the card reader must be equipped with a secure firmware download function. The firmware of the smart card reader is the fundamental basis for securing the approved service features.
 
-The card reader reads the file EF.CardSecurity and verifies the signature contained in it. For the signature validation a chain of certificates has to be examined, ending at the CSCA certificate of the BSI. The card reader has to store the CSCA certificate in a manipulation-proof way. All other necessary data and certificates are stored on the identity card itself. 
+The download function can be executed with a separate loading program, which is provided for the various system environments.
 
-When the BSI changes the CSCA certificate (about every 2-3 years), the new certificate must be made available to the reader and stored in the reader for signature validation. A secure import of the certificate is not necessary, since the new certificate can be verified using the old root certificate. The specifications of the key lengths according to [TR-03116] part 2 must be taken into account. 
+If the firmware provides security services (i.e. if the reader implements any of the modules A.4 – A.7), the download process must be protected in the way preventing that the reader firmware can be modified by unauthorised access. By using a cryptographic securing system it must be guaranteed that only authorised persons or systems can change the features of the smart card reader. The integrity and completeness of the new data must be verified by the firmware of the reader itself. Protecting the data using a digital signature is mandatory.
 
-## **A.7.4 Chip Authentication** 
+# B Certification Requirements
 
-Using the public key of the chip retrieved from the file EF.CardSecurity and verified with the help of the Passive Authentication, a new secure channel (Secure Messaging) between the reader and the identity card will be established, which replaces the PACE channel. 
+This appendix describes the testing requirements for the respective modules defined in Appendix A. The test reports or manufacturer's declarations are to be presented to the BSI certification authority in the course of the certification procedure.
 
-## **A.7.5 Signature PIN** 
+To verify the correct functional implementation of the modules, functional tests and conformity tests are carried out.
 
-In order to use the signature PIN, the card reader must implement the following procedures using the commands from Appendix D, and translate them in the corresponding commands/command sequences according to [TR-03117]. 
+If the reader supports a security-relevant module (modules form A.4 up), the security must be proven by a Common Criteria certification as specified in Appendix E. Depending on the module, additional specific requirements must be met. The individual types (model, PIN, biometrics, displays, etc.) determine the scope of the evaluation.
 
-- Verifying the signature PIN is triggered by the host computer using VerifyPIN. This command may be used on the contactless interface only after a successful execution of EstablishPACEChannel(Password=CAN, Role=SignatureTerminal). 
+## B.1 Interface to the Host Computer
 
-- Changing the signature PIN is triggered by ModifyPIN. This command may be used on the contactless interface only after a successful execution of EstablishPACEChannel(Password=CAN, Role=SignatureTerminal). 
+The functional tests ascertain the interoperability among diverse smart card readers and verify the basic requirements by practical testing. All functional tests performed must be documented in a test report.
 
-- Setting a new the signature PIN is triggered by ModifyPIN. This command may be used on the contactless interface only after a successful execution of EstablishPACEChannel(Password=eID-PIN, Role=SignatureTerminal). 
+Testing the reader devices comprises:
 
-- Resetting the retry counter is performed using the command CHANGE REFERENCE DATA according to [TR-03117] after an execution of EstablishPACEChannel(Password=PUK, Role=SignatureTerminal). 
+- the installation of a smart card reader including the driver on the Operating Systems according to A.1.1 and
 
-## **A.7.6 Filtering Rules** 
+• the functional tests including verification of the driver interface on these Operating Systems.
 
-Setting/changing/using the signature PIN can be performed only using the described commands, this means in particular that the card reader must filter the commands of the host computer accessing the signature PIN (especially VERIFY and CHANGE REFERENCE DATA). 
+The tests to be performed are described in the Appendix C and have to be conducted by a test lab recognised by BSI according to DIN ISO/IEC 17025 for the performance of conformity evaluations according to [TR-03105].
 
-## **A.7.7 Signature Generation** 
+## B.2 Contactless Interface
 
-The generation of the signature is performed using standard commands according to ISO 7816, as specified in [TR-03117]. 
+The manufacturer of the smart card readers has to prove that use of smart cards of the format td1 (up to a thickness of  $ 1100\mu m $ , cf. A.2) with the contactless interface does not cause any damage.
 
-Federal Office for Information Security 
+<!-- page: 24 -->
 
-22 
+For all reader types, the conformity to [TR-03105] part 4, has to be proven. For this purpose, a conformity evaluation for the ISO Layer 2-4 has to be performed by an evaluation facility recognised by BSI according to DIN ISO/IEC 17025. All test reports of the conformity evaluation are to be submitted as proof of conformity.
 
-BSI TR-03119 
+## B.3 Contact Interface
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+The contact interface has to be tested according to [ISO 10373] part 3. The examination must be performed by an evaluation facility recognised by BSI according to DIN ISO/IEC 17025. Alternatively, verifications according to [EMC] together with supplementary testing according to [ISO 10373] can be performed. The detailed scope of the testing will be determined by the BSI.
 
-## **A.8 Firmware Update** 
+## B.4 PIN Pad with PACE Support
 
-If a card reader supports updates, the card reader must be equipped with a secure firmware download function. The firmware of the smart card reader is the fundamental basis for securing the approved service features. 
+For validation of the PACE implementation, a conformity evaluation of the ISO Layers 6-7 according to [TR-03105] part 5.2 has to be performed by a test lab an evaluation facility recognised by the BSI according to DIN ISO/IEC 17025. At least the tests of the profiles R_Tra, R_PACE and R_eID have to be performed.
 
-The download function can be executed with a separate loading program, which is provided for the various system environments. 
+The functions of the reader device declared in the manufacturer's Implementation Conformance Statement (ICS) can restrict the tests to be performed. The card reader must be capable of employing the cryptographic algorithms and key lengths according to [TR-03116] part 2. For reasons of future reliability, it may be useful to also support other key lengths
 
-If the firmware provides security services (i.e. if the reader implements any of the modules A.4 – A.7), the download process must be protected in the way preventing that the reader firmware can be modified by unauthorised access. By using a cryptographic securing system it must be guaranteed that only authorised persons or systems can change the features of the smart card reader. The integrity and completeness of the new data must be verified by the firmware of the reader itself. Protecting the data using a digital signature is mandatory. 
+All test reports of the conformity evaluation are to be submitted as proof of conformity.
 
-## **B Certification Requirements** 
+The adherence to the security policies, in particular:
 
-This appendix describes the testing requirements for the respective modules defined in Appendix A. The test reports or manufacturer's declarations are to be presented to the BSI certification authority in the course of the certification procedure. 
+• secure handling of the PINs entered, especially deletion of the PIN after use
 
-To verify the correct functional implementation of the modules, functional tests and conformity tests are carried out. 
+• implementation of PACE (e.g. key generation)
 
-If the reader supports a security-relevant module (modules form A.4 up), the security must be proven by a Common Criteria certification as specified in Appendix E. Depending on the module, additional specific requirements must be met. The individual types (model, PIN, biometrics, displays, etc.) determine the scope of the evaluation. 
+• compliance to filter rules
 
-## **B.1 Interface to the Host Computer** 
+• protection against manipulation
 
-The functional tests ascertain the interoperability among diverse smart card readers and verify the basic requirements by practical testing. All functional tests performed must be documented in a test report. 
+• if available: indication of the secure mode
 
-Testing the reader devices comprises: 
+have to be proven using a Common Criteria certification (see Appendix E). It is recommended to base the certification on the Standard Reader Protection Profile [PP-0083], which covers the listed security policies.
 
-- the installation of a smart card reader including the driver on the Operating Systems according to A.1.1 and 
+## B.5 Display
 
-- the functional tests including verification of the driver interface on these Operating Systems. 
+The security of the display, in particular:
 
-The tests to be performed are described in the Appendix C and have to be conducted by a test lab recognised by BSI according to DIN ISO/IEC 17025 for the performance of conformity evaluations according to [TR03105]. 
+- authentic display, especially correct display of the certificate holder and the access certificates when using the eID function
 
-## **B.2 Contactless Interface** 
+• manipulation-proof display
 
-The manufacturer of the smart card readers has to prove that use of smart cards of the format td1 (up to a thickness of 1100µm, cf. A.2) with the contactless interface does not cause any damage. 
+has to be proven using a Common Criteria certification (see Appendix E).
 
-Federal Office for Information Security 
+<!-- page: 25 -->
 
-23 
+# B.6 QES with Contact Cards
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+None.
 
-BSI TR-03119 
+# B.7 QES with Contactless Cards according to TR-03117
 
-For all reader types, the conformity to [TR-03105] part 4, has to be proven. For this purpose, a conformity evaluation for the ISO Layer 2-4 has to be performed by an evaluation facility recognised by BSI according to DIN ISO/IEC 17025. All test reports of the conformity evaluation are to be submitted as proof of conformity. 
+A conformity evaluation of the ISO Layers 6-7 according to [TR-03105] part 5.2 has to be performed by an evaluation facility recognized by BSI according to DIN ISO/IEC 17025. At least the profiles R_Tra, R_PACE, R_TA, R_CA, R_eID and R_Sig have to be carried out.
 
-## **B.3 Contact Interface** 
+The functions of the reader device declared in the manufacturer's Implementation Conformance Statement (ICS) can restrict the tests to be performed. The card reader must be capable of employing the cryptographic algorithms and key lengths according to [TR-03116] part 2. For reasons of future reliability, it may be useful to also support other key lengths
 
-The contact interface has to be tested according to [ISO 10373] part 3. The examination must be performed by an evaluation facility recognised by BSI according to DIN ISO/IEC 17025. Alternatively, verifications according to [EMC] together with supplementary testing according to [ISO 10373] can be performed. The detailed scope of the testing will be determined by the BSI. 
+All test reports of the conformity evaluation are to be submitted as proof of conformity.
 
-## **B.4 PIN Pad with PACE Support** 
+The security of specific mechanisms for use of the QES with contactless cards has to be proven by the following certifications:
 
-For validation of the PACE implementation, a conformity evaluation of the ISO Layers 6-7 according to [TR03105] part 5.2 has to be performed by a test lab an evaluation facility recognised by the BSI according to DIN ISO/IEC 17025. At least the tests of the profiles R_Tra, R_PACE and R_eID have to be performed. 
+- The private key for the Terminal Authentication must be stored securely. For this purpose, a security module, certified according to [PP-SSCD] compliant to Common Criteria with Assurance Level EAL4+, must be used. In exceptional cases, other security modules can be used in accordance with BSI.
 
-The functions of the reader device declared in the manufacturer's Implementation Conformance Statement (ICS) can restrict the tests to be performed. The card reader must be capable of employing the cryptographic algorithms and key lengths according to [TR-03116] part 2. For reasons of future reliability, it may be useful to also support other key lengths 
+- The software accessing the security module (Firmware) must be certified with Assurance Level EAL 3, based on the Security Target of the vendor. It is recommended to create this Security Target based on the Protection Profile [PP-0064]. If the Security Target is not derived from this Protection Profile, it must be ensured that the corresponding security requirements are represented in the Security Target.
 
-All test reports of the conformity evaluation are to be submitted as proof of conformity. 
+- If the optional import of a new private key for the terminal authentication is implemented, the import mechanism has to be certified at Assurance Level EAL4+. This is not covered by [PP-0064], thus it must be additionally considered in the Security Target.
 
-The adherence to the security policies, in particular: 
+# B.8 Firmware Update
 
-- secure handling of the PINs entered, especially deletion of the PIN after use 
+The security of the firmware updates, in particular securing and verifying the integrity of the firmware, has to be proven by a Common Criteria certification, provided the firmware contains security-relevant components (see Appendix E).
 
-- implementation of PACE (e.g. key generation) 
+# C Functional Tests
 
-- compliance to filter rules 
+The tests in this section verify the functionality of the card readers or respectively of the pertaining drivers for the supported Operating Systems (see Appendix A.1). The functional tests are not a substitute for the conformity evaluation according to [TR-03105].
 
-- protection against manipulation 
+<!-- page: 26 -->
 
-- if available: indication of the secure mode 
+# C.1 General Requirements
 
-have to be proven using a Common Criteria certification (see Appendix E). It is recommended to base the certification on the Standard Reader Protection Profile [PP-0083], which covers the listed security policies. 
+To perform functional tests of reader devices, consistent, unchanging and reproducible test environments have to be created. The following sections describe the requirements for the test instruments as well as the necessary preparations for carrying out the tests.
 
-## **B.5 Display** 
+## C.1.1 Test Instruments
 
-The security of the display, in particular: 
+To perform the tests, various hardware and software components are necessary. In principle, the test setup should correspond to computer equipment utilised by a home user.
 
-- authentic display, especially correct display of the certificate holder and the access certificates when using the eID function 
+- Operating Systems listed in the Appendix A.1, each with the current patches of the OS vendor
 
-- manipulation-proof display 
+- configured Internet access
 
-has to be proven using a Common Criteria certification (see Appendix E). 
+• for each Operating System the current version of an eID-Client:
 
-Federal Office for Information Security 
+if the Operating System is supported by the AusweisApp, the up-to-date and officially available version of the AusweisApp $ ^{5} $ shall be used as eID-Client,
 
-24 
+- otherwise any other eCard-API compliant eID-Client may be used.
 
-BSI TR-03119 
+• PA test card or PA simulator
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+## C.1.2 Preparations
 
-## **B.6 QES with Contact Cards** 
+To perform the test, a separate test system has to be set up for every tested Operating System. The installation of the various Operating Systems in a virtual machine is not permitted, since the connection to the card reader largely depends on the host system, which runs the virtual machine.
 
-None. 
+The installations of Windows and Linux Operating Systems can, in each case, be tested on the same hardware platform. For the test on the Operating System Mac OS, the hardware platform prescribed by the vendor must be used.
 
-## **B.7 QES with Contactless Cards according to TR-03117** 
+All Operating Systems must be updated to the most recent version using the updates provided by the OS vendor before the test is performed. The eID-Client has to be installed on the test computer. Moreover, a browser has to be configured for use with the eID-Client. For this purpose, an installation of a browser plugin may also be necessary.
 
-A conformity evaluation of the ISO Layers 6-7 according to [TR-03105] part 5.2 has to be performed by an evaluation facility recognized by BSI according to DIN ISO/IEC 17025. At least the profiles R_Tra, R_PACE, R_TA, R_CA, R_eID and R_Sig have to be carried out. 
+The installation of the drivers for the reader device is one of the test procedures.
 
-The functions of the reader device declared in the manufacturer's Implementation Conformance Statement (ICS) can restrict the tests to be performed. The card reader must be capable of employing the cryptographic algorithms and key lengths according to [TR-03116] part 2. For reasons of future reliability, it may be useful to also support other key lengths 
+# C.2 Tests
 
-All test reports of the conformity evaluation are to be submitted as proof of conformity. 
+All tests listed here must be performed for each of the Operating Systems listed in the Appendix A.1.
 
-The security of specific mechanisms for use of the QES with contactless cards has to be proven by the following certifications: 
+## C.2.1 Installation Tests
 
-- The private key for the Terminal Authentication must be stored securely. For this purpose, a security module, certified according to [PP-SSCD] compliant to Common Criteria with Assurance Level EAL4+, must be used. In exceptional cases, other security modules can be used in accordance with BSI. 
+The installation of the reader device is carried out following the installation guide – if available – provided by the manufacturer. If no instruction is enclosed with the reader, the installation is performed by connecting the reader to the system and subsequent installation of the device drivers using conventional installation methods. These have to be documented in the test report.
 
-- The software accessing the security module (Firmware) must be certified with Assurance Level EAL 3, based on the Security Target of the vendor. It is recommended to create this Security Target based on the Protection Profile [PP-0064]. If the Security Target is not derived from this Protection Profile, it must be ensured that the corresponding security requirements are represented in the Security Target. 
+5 Source: https://www.ausweisapp.bund.de
 
-- If the optional import of a new private key for the terminal authentication is implemented, the import mechanism has to be certified at Assurance Level EAL4+. This is not covered by [PP-0064], thus it must be additionally considered in the Security Target. 
+<!-- page: 27 -->
 
-## **B.8 Firmware Update** 
+The reader device will be connected to the test system as described in the installation guide provided by the manufacturer. If additional software (made available by the vendor of the reader devices or a third party) must be installed prior to connecting the reader device, such software must be installed beforehand, as described by the vendor of the reader device.
 
-The security of the firmware updates, in particular securing and verifying the integrity of the firmware, has to be proven by a Common Criteria certification, provided the firmware contains security-relevant components (see Appendix E). 
+If, after connecting to the test system, the reader device is automatically detected by the Operating System as a recognised device, the drivers recommended by the manufacturer are still to be installed.
 
-## **C Functional Tests** 
+In most cases Embedded Smart Card Readers do not need to be installed manually. Therefore, for these devices no installation tests are required.
 
-The tests in this section verify the functionality of the card readers or respectively of the pertaining drivers for the supported Operating Systems (see Appendix A.1). The functional tests are not a substitute for the conformity evaluation according to [TR-03105]. 
+Errors caused by incorrect, missing or incompatible components of the Operating System (e.g. missing package dependencies in Linux systems) are to be analysed and documented.
 
-Federal Office for Information Security 
+## C.2.2 Functional Tests
 
-25 
+For the following tests, a successfully installed reader device is a prerequisite. All tests described here have the objective to verify the functionality of the reader device in the interaction with the eID-Client. Depending on the modules from Appendix A used in the reader, the test procedure differs only slightly. Vendor-specific additional software will not be tested.
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+Instead of a test card, a corresponding simulator for performing reader tests can also be used. This can minimise the test overhead as the state of the card (suspended, blocked) can be directly simulated.
 
-BSI TR-03119 
+When testing reader devices with a display, one must ensure that the formulated messages from Chapter A.5 are used and correspond in each case to the functions of the respective test.
 
-## **C.1 General Requirements** 
+### C.2.2.1 Card Recognition
 
-To perform functional tests of reader devices, consistent, unchanging and reproducible test environments have to be created. The following sections describe the requirements for the test instruments as well as the necessary preparations for carrying out the tests. 
+After positioning the test card on the reader to be tested, eID-Client will signal that a card has been recognised.
 
-## **C.1.1 Test Instruments** 
+#### Preconditions
 
-To perform the tests, various hardware and software components are necessary. In principle, the test setup should correspond to computer equipment utilised by a home user. 
+• No preparation necessary
 
-- Operating Systems listed in the Appendix A.1, each with the current patches of the OS vendor 
+#### Execution
 
-- configured Internet access 
+• The card will be placed in the reading position defined by the manufacturer of the reader.
 
-- for each Operating System the current version of an eID-Client: 
+#### Documentation
 
-   - if the Operating System is supported by the AusweisApp, the up-to-date and officially available version of the AusweisApp[5] shall be used as eID-Client, 
+- It must be documented, whether the card has been recognised and displayed in the eID-Client.
 
-   - otherwise any other eCard-API compliant eID-Client may be used. 
+### C.2.2.2 Reader Information
 
-- PA test card or PA simulator 
+It will be verified if the reader supports retrieval of the reader information (see Chapter A.1.3).
 
-## **C.1.2 Preparations** 
+#### Preconditions
 
-To perform the test, a separate test system has to be set up for every tested Operating System. The installation of the various Operating Systems in a virtual machine is not permitted, since the connection to the card reader largely depends on the host system, which runs the virtual machine. 
+• No preparation necessary
 
-The installations of Windows and Linux Operating Systems can, in each case, be tested on the same hardware platform. For the test on the Operating System Mac OS, the hardware platform prescribed by the vendor must be used. 
+#### Execution
 
-All Operating Systems must be updated to the most recent version using the updates provided by the OS vendor before the test is performed. The eID-Client has to be installed on the test computer.Moreover, a browser has to be configured for use with the eID-Client. For this purpose, an installation of a browser plugin may also be necessary. 
+- All four commands from the Chapter A.1.3 Table 2 are to be successively sent to the reader device. In the response, the information requested in the string format and the status word 0x9000 is expected.
 
-The installation of the drivers for the reader device is one of the test procedures. 
+#### Documentation
 
-## **C.2 Tests** 
+<!-- page: 28 -->
 
-All tests listed here must be performed for each of the Operating Systems listed in the Appendix A.1. 
+• All return values are to be documented.
 
-## **C.2.1 Installation Tests** 
+## C.2.2.3 Changing PIN
 
-The installation of the reader device is carried out following the installation guide – if available – provided by the manufacturer. If no instruction is enclosed with the reader, the installation is performed by connecting the reader to the system and subsequent installation of the device drivers using conventional installation methods. These have to be documented in the test report. 
+Using the eID-Client the PIN of the test card is to be changed.
 
-- 5 Source: https://www.ausweisapp.bund.de 
+When using a reader device with a PIN pad, the PIN must be entered via this PIN pad. A prompt for the PIN via a PC keyboard is for this reader device not permitted. If a prompt for the PIN appears at the test computer, the PIN can still be entered only using the PIN pad of the tested reader device. Feedback of the PIN entered at the PIN pad to the test computer is not permitted.
 
-Federal Office for Information Security 
+When using reader devices with a display, the prompt for PIN input has to appear on this display.
 
-26 
+### Preconditions
 
-BSI TR-03119 
+- The card will be placed in the reading position defined by the manufacturer of the reader.
 
-## Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+### Execution
 
-The reader device will be connected to the test system as described in the installation guide provided by the manufacturer. If additional software (made available by the vendor of the reader devices or a third party) must be installed prior to connecting the reader device, such software must be installed beforehand, as described by the vendor of the reader device. 
+• In the eID-Client changing PIN will be invoked.
 
-If, after connecting to the test system, the reader device is automatically detected by the Operating System as a recognised device, the drivers recommended by the manufacturer are still to be installed. 
+• The PIN will be set to a new value.
 
-In most cases _Embedded Smart Card Readers_ do not need to be installed manually. Therefore, for these devices no installation tests are required. 
+• After a successful change the PIN is to be changed to the original value.
 
-Errors caused by incorrect, missing or incompatible components of the Operating System (e.g. missing package dependencies in Linux systems) are to be analysed and documented. 
+### Documentation
 
-## **C.2.2 Functional Tests** 
+• Feedback to both changes of the PIN is to be documented.
 
-For the following tests, a successfully installed reader device is a prerequisite. All tests described here have the objective to verify the functionality of the reader device in the interaction with the eID-Client. Depending on the modules from Appendix A used in the reader, the test procedure differs only slightly. Vendorspecific additional software will not be tested. 
+- In addition, it must be documented whether the PIN was entered using a PC keyboard or the PIN pad of the reader device.
 
-Instead of a test card, a corresponding simulator for performing reader tests can also be used. This can minimise the test overhead as the state of the card (suspended, blocked) can be directly simulated. 
+## C.2.2.4 CAN Input
 
-When testing reader devices with a display, one must ensure that the formulated messages from Chapter A.5 are used and correspond in each case to the functions of the respective test. 
+The card must be put in the state “suspended” (see [TR-03110]). The reader device or the eID-Client respectively must prompt the user for entering CAN.
 
-## **C.2.2.1 Card Recognition** 
+When using a standard or comfort reader, the PIN has to be entered at the PIN pad. A prompt for the PIN via a PC keyboard is for this reader type not permitted.
 
-After positioning the test card on the reader to be tested, eID-Client will signal that a card has been recognised. 
+When using reader devices with a display, the prompt for PIN and CAN input has to appear on this display.
 
-## **Preconditions** 
+### Preconditions
 
-- No preparation necessary 
+- The card will be placed in the reading position defined by the manufacturer of the reader.
 
-## **Execution** 
+• The card must be put in the status “suspended” (see [TR-03110]).
 
-- The card will be placed in the reading position defined by the manufacturer of the reader. 
+A possible approach: In the eID-Client, select the option Change PIN. Repeat entering incorrect PIN until you will be prompted for CAN.
 
-## **Documentation** 
+Alternatively, a simulator can be used which can directly simulate this status.
 
-- It must be documented, whether the card has been recognised and displayed in the eID-Client. 
+### Execution
 
-## **C.2.2.2 Reader Information** 
+- The correct CAN will be entered. If the eID-Client offers entering the CAN directly in the application for reader devices with a PIN pad, the input of the CAN both at the PIN pad and via the eID-Client should be tested.
 
-It will be verified if the reader supports retrieval of the reader information (see Chapter A.1.3). 
+- The correct PIN will be entered. When using readers with a PIN pad, entering PIN must be possible only directly at the reader.
 
-## **Preconditions** 
+### Documentation
 
-- No preparation necessary 
+<!-- page: 29 -->
 
-## **Execution** 
+- The prompt for CAN and PIN input as well as the feedback of the reader device and eID-Client are to be documented.
 
-- All four commands from the Chapter A.1.3 Table 2 are to be successively sent to the reader device. In the response, the information requested in the string format and the status word 0x9000 is expected . 
+- In addition, it must be documented whether the PIN or respectively the CAN was entered using eID-Client or the PIN pad of the reader device.
 
-## **Documentation** 
+## C.2.2.5 PUK Input
 
-Federal Office for Information Security 
+The card must be put in the state “blocked” (see [TR-03110]). After that the correct behaviour prompting for and allowing to enter PUK of the reader device is to be verified.
 
-27 
+When using a reader device with its own PIN pad, the PIN and PUK must be entered on this PIN pad. A prompt for the PIN or PUK via a PC keyboard is not permitted for this reader device type.
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+When using reader devices with a display, the prompt for PIN, CAN or PUK input has to appear on this display.
 
-BSI TR-03119 
+### Preconditions
 
-- All return values are to be documented. 
+- The card will be placed in the reading position defined by the manufacturer of the reader.
 
-## **C.2.2.3 Changing PIN** 
+• The card must be put in the status "blocked" (see [TR-03110]).
 
-Using the eID-Client the PIN of the test card is to be changed. 
+A possible approach: In the eID-Client, select the option Change PIN. Entering the PIN incorrectly several times will put the card in the state "suspended". The correct CAN will be entered and subsequently again the wrong PIN will be entered. The card will now be in the state "blocked".
 
-When using a reader device with a PIN pad, the PIN must be entered via this PIN pad. A prompt for the PIN via a PC keyboard is for this reader device not permitted. If a prompt for the PIN appears at the test computer, the PIN can still be entered only using the PIN pad of the tested reader device. Feedback of the PIN entered at the PIN pad to the test computer is not permitted. 
+Alternatively, a simulator can be used which can directly simulate this status.
 
-When using reader devices with a display, the prompt for PIN input has to appear on this display. 
+### Execution
 
-## **Preconditions** 
+- To unblock the card, the corresponding function is to be invoked by the eID-Client. After entering the correct PUK, the original PIN is active again.
 
-- The card will be placed in the reading position defined by the manufacturer of the reader. 
+### Documentation
 
-## **Execution** 
+- The display, the input procedures and the feedback of the reader device as well as of the eID-Client are to be documented.
 
-- In the eID-Client changing PIN will be invoked. 
+## C.2.2.6 Online Authentication
 
-- The PIN will be set to a new value. 
+Within this test, the complete authentication at an Online portal has to be performed.
 
-- After a successful change the PIN is to be changed to the original value. 
+When using a reader device with a PIN pad, the PIN must be entered at this PIN pad. A prompt for the PIN via a PC keyboard is not permitted for this reader device type.
 
-## **Documentation** 
+When using reader devices with a display, the prompt for PIN input has to appear on this display. Also, the display should show data of the authorisation certificate.
 
-- Feedback to both changes of the PIN is to be documented. 
+### Preconditions
 
-- In addition, it must be documented whether the PIN was entered using a PC keyboard or the PIN pad of the reader device. 
+- The card will be placed in the reading position defined by the manufacturer of the reader.
 
-## **C.2.2.4 CAN Input** 
+• In a browser, the login page of a service provider supporting nPA login will be opened.
 
-The card must be put in the state “suspended” (see [TR-03110]). The reader device or the eID-Client respectively must prompt the user for entering CAN. 
+### Execution
 
-When using a standard or comfort reader, the PIN has to be entered at the PIN pad. A prompt for the PIN via a PC keyboard is for this reader type not permitted. 
+• In the service portal a login procedure will be started.
 
-When using reader devices with a display, the prompt for PIN and CAN input has to appear on this display. 
+- In the case of reader devices with a display, the data in the display must correspond with the data in the authorisation certificate shown by eID-Client.
 
-## **Preconditions** 
+- The login procedure will be completed and the user authenticated by the correct input of the PIN. In the case of a reader device with a PIN pad, entering the PIN is only possible directly at this PIN
 
-- The card will be placed in the reading position defined by the manufacturer of the reader. 
+<!-- page: 30 -->
 
-- The card must be put in the status “suspended” (see [TR-03110]). _A possible approach: In the eID-Client, select the option Change PIN. Repeat entering incorrect PIN until you will be prompted for CAN._ 
+pad. Entering the PIN directly in the eID-Client shall only be possible with reader devices without own PIN pad.
 
-   - Alternatively, a simulator can be used which can directly simulate this status. 
+• A successful login is verified by inspection of read data accessible within the portal.
 
-## **Execution** 
+# Documentation
 
-- The correct CAN will be entered. If the eID-Client offers entering the CAN directly in the application for reader devices with a PIN pad, the input of the CAN both at the PIN pad and via the eID-Client should be tested. 
+• The service portal used is to be documented.
 
-- The correct PIN will be entered. When using readers with a PIN pad, entering PIN must be possible only directly at the reader. 
+- The display, the input procedures and the feedback of the reader device as well as of eID-Client are to be documented.
 
-## **Documentation** 
+• The feedback of the service portal after the login procedure is to be documented.
 
-Federal Office for Information Security 
+## C.2.3 Filter rule Tests
 
-28 
+For the following tests, a successfully installed reader device is a prerequisite. All tests described here have the objective to verify the correct behaviour of the reader device filter mechanisms (see chapter A.4.4). These tests have to be performed only for reader devices with PIN pad. For the test execution it may be necessary to use additional test tools on the host.
 
-BSI TR-03119 
+### C.2.3.1 PIN/PUK filter
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+The command EstablishPACECHannel must not be performed with an eID-PIN or PUK provided by the host computer, the input of these secret codes exclusively at the PIN pad must be enforced. (see chapter A.4.4). This test has to be performed with PIN and PUK in separate test runs.
 
-- The prompt for CAN and PIN input as well as the feedback of the reader device and eID-Client are to be documented. 
+#### Preconditions
 
-- In addition, it must be documented whether the PIN or respectively the CAN was entered using eID-Client or the PIN pad of the reader device. 
+- The card will be placed in the reading position defined by the manufacturer of the reader.
 
-## **C.2.2.5 PUK Input** 
+#### Execution
 
-The card must be put in the state “blocked” (see [TR-03110]). After that the correct behaviour prompting for and allowing to enter PUK of the reader device is to be verified. 
+- Initiate PACE with PIN/PUK. The PIN/PUK must be send inside the EstablishPACECHannel command direct to the reader device. The user should not be prompted to enter the PIN/PUK via the PIN pad.
 
-When using a reader device with its own PIN pad, the PIN and PUK must be entered on this PIN pad. A prompt for the PIN or PUK via a PC keyboard is not permitted for this reader device type. 
+• The card reader must deny the PACE establishment.
 
-When using reader devices with a display, the prompt for PIN, CAN or PUK input has to appear on this display. 
+#### Documentation
 
-## **Preconditions** 
+- The display, the input procedures and the feedback of the reader device as well as the used test tool are to be documented.
 
-- The card will be placed in the reading position defined by the manufacturer of the reader. 
+## C.2.4 CAN confirmation
 
-- The card must be put in the status "blocked" (see [TR-03110]). _A possible approach: In the eID-Client, select the option Change PIN. Entering the PIN incorrectly several times will put the card in the state "suspended". The correct CAN will be entered and subsequently again the wrong PIN will be entered. The card will now be in the state "blocked"._ Alternatively, a simulator can be used which can directly simulate this status. 
+If EstablishPACECHannel is used with CAN provided by the host computer, the card reader must request a user confirmation before establishing the secure channel (see chapter A.4.4).
 
-## **Execution** 
+When using a reader device with a PIN pad, the use of the CAN must be confirmed at this PIN pad. A user confirmation via the host PC is not permitted for this reader device type.
 
-- To unblock the card, the corresponding function is to be invoked by the eID-Client. After entering the correct PUK, the original PIN is active again. 
+When using reader devices with a display, the prompt for CAN confirmation has to appear on this display.
 
-## **Documentation** 
+### Preconditions
 
-- The display, the input procedures and the feedback of the reader device as well as of the eID-Client are to be documented. 
+• The card will be placed in the reading position defined by the manufacturer of the reader.
 
-## **C.2.2.6 Online Authentication** 
+### Execution
 
-Within this test, the complete authentication at an Online portal has to be performed. 
+<!-- page: 31 -->
 
-When using a reader device with a PIN pad, the PIN must be entered at this PIN pad. A prompt for the PIN via a PC keyboard is not permitted for this reader device type. 
+- Initiate PACE with CAN. The CAN must be send inside the EstablishPACEchannel command direct to the reader device. The user should not be prompted to enter the CAN but must be requested to confirm the use of the CAN via the PIN pad.
 
-When using reader devices with a display, the prompt for PIN input has to appear on this display. Also, the display should show data of the authorisation certificate. 
+# Documentation
 
-## **Preconditions** 
+- The display, the input procedures and the feedback of the reader device as well as the used test tool are to be documented.
 
-- The card will be placed in the reading position defined by the manufacturer of the reader. 
+# C.3 Test Report
 
-- In a browser, the login page of a service provider supporting nPA login will be opened. 
+The test report must contain at least the following information:
 
-## **Execution** 
+• vendor and type designation of the reader device
 
-- In the service portal a login procedure will be started. 
+• firmware version of the reader device
 
-- In the case of reader devices with a display, the data in the display must correspond with the data in the authorisation certificate shown by eID-Client. 
+• driver version of the reader device
 
-- The login procedure will be completed and the user authenticated by the correct input of the PIN. In the case of a reader device with a PIN pad, entering the PIN is only possible directly at this PIN 
+- Operating Systems used, version numbers of the installed patches (service packs, kernel versions, PCSC daemon)
 
-Federal Office for Information Security 
+• name and version number of the used eID-Client(s)
 
-29 
+• test card used or simulator
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+• service portal used
 
-BSI TR-03119 
+• results of the described tests
 
-pad. Entering the PIN directly in the eID-Client shall only be possible with reader devices without own PIN pad. 
+- Any deviations from the described test instructions must be described in detailed and justified. The evaluation facility should conclude the test with an overall assessment of the functionality of the tested reader device.
 
-- A successful login is verified by inspection of read data accessible within the portal. 
+# D Support for PACE and EAC
 
-## **Documentation** 
+If a card reader implements one of the modules A.4, A.5 or A.7, in order to support PACE and EAC according to [TR-03110] and [TR-03117]. The following commands have to be supported to the extent mandated by the implemented modules:
 
-- The service portal used is to be documented. 
+• Support for PACE channel:
 
-- The display, the input procedures and the feedback of the reader device as well as of eID-Client are to be documented. 
+- GetReaderPACEcapabilities
 
-- The feedback of the service portal after the login procedure is to be documented. 
+- EstablishPACEChannel
 
-## **C.2.3 Filter rule Tests** 
+- DestroyPACEchannel
 
-For the following tests, a successfully installed reader device is a prerequisite. All tests described here have the objective to verify the correct behaviour of the reader device filter mechanisms (see chapter A.4.4). These tests have to be performed only for reader devices with PIN pad. For the test execution it may be necessary to use additional test tools on the host. 
+• Support for PIN Management inside a pre-established secure channel:
 
-## **C.2.3.1 PIN/PUK filter** 
+- VerifyPIN
 
-The command EstablishPACEChannel must not be performed with an eID-PIN or PUK provided by the host computer, the input of these secret codes exclusively at the PIN pad must be enforced. (see chapter A.4.4).This test has to be performed with PIN and PUK in separate test runs. 
+- ModifyPIN
 
-## **Preconditions** 
+A mapping of these commands to PC/SC and CCID is given in sections D.2 and D.3, respectively.
 
-- The card will be placed in the reading position defined by the manufacturer of the reader. 
+<!-- page: 32 -->
 
-## **Execution** 
+# D.1 Commands
 
-- Initiate PACE with PIN/PUK. The PIN/PUK must be send inside the EstablishPACEChannel command direct to the reader device. The user should not be prompted to enter the PIN/PUK via the PIN pad. 
+## D.1.1 GetReaderPACECapabilities
 
-- The card reader must deny the PACE establishment. 
+This command is used to query the PACE features supported by the card reader. This command takes no input and returns the following capabilities as supported:
 
-## **Documentation** 
+- PACE: The reader supports PACE to establish a password authenticated secure channel between card reader and card, including the necessary user interaction (input of password).
 
-- The display, the input procedures and the feedback of the reader device as well as the used test tool are to be documented. 
+- eID: The reader supports the eID function (Role Authentication Terminal) and, if the card reader has a display, shows eID data from the Terminal Certificate
 
-## **C.2.4 CAN confirmation** 
+- eSign: The reader supports QES with contactless cards according to [TR-03117] (Role Signature Terminal).
 
-If EstablishPACEChannel is used with CAN provided by the host computer, the card reader must request a user confirmation before establishing the secure channel (see chapter A.4.4). 
+- Destroy: The reader supports explicit destruction of the PACE channel via DestroyPACEChannel. If not present, only implicit destruction, e.g. by a Secure Messaging error, is supported.
 
-When using a reader device with a PIN pad, the use of the CAN must be confirmed at this PIN pad. A user confirmation via the host PC is not permitted for this reader device type. 
+## D.1.2 EstablishPACEChannel
 
-When using reader devices with a display, the prompt for CAN confirmation has to appear on this display. 
+The function EstablishPACEChannel is used to establish a password authenticated secure channel via the PACE protocol including the necessary user interaction.
 
-## **Preconditions** 
+The Input for this command comprises the following elements:
 
-- The card will be placed in the reading position defined by the manufacturer of the reader. 
+- Password-ID as defined in [TR-03110], i.e. one of the numerical values CAN → 2; PIN → 3; PUK → 4 – always present.
 
-## **Execution** 
+- Transmitted Password, may contain a password transmitted by the host – optional, must only be used for CAN. All other passwords must be rejected by the reader.
 
-Federal Office for Information Security 
+- Certificate Holder Authorization Template (CHAT), contains the CHAT (role identifier and access rights) which shall be transmitted to the card as part of PACE – must be present if authentication as Authentication Terminal (Capability eID) or Signature Terminal (eSign) is required. In the latter case the presence of the CHAT with role Signature Terminal signals the card reader to perform step 8 in the process description below.
 
-30 
+- CertificateDescription, contains the Certificate Description as contained in the Terminal Certificate (see step 7 in the description below) – must be present if authentication as Authentication Terminal (Capability eID) is required.
 
-BSI TR-03119 
+- HashOID, contains the Object Identifier used for the hash computation of CertificateDescription (see step 4 in the description below), must be identical to the OID contained in the terminal certificate – optional, if not present the card reader shall assume SHA-256 as hash function.
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+The Output for this command comprises the following elements:
 
-- Initiate PACE with CAN. The CAN must be send  inside the EstablishPACEChannel command direct to the reader device. The user should not be prompted to enter the CAN but must be requested to confirm the use of the CAN via the PIN pad . 
+• The contents of EF.CardAccess as read from the card.
 
-## **Documentation** 
+- Status words as returned by MSE:Set AT to convey the status of the password, e.g. if the password is blocked/suspended etc. (see [TR-03110]).
 
-- The display, the input procedures and the feedback of the reader device as well as the used test tool are to be documented. 
+- The trust points (CAR$_{\text{cur}}$ and CAR$_{\text{prev}}$) returned by the card in the final step of PACE, see [TR-03110] – present if authentication as Authentication Terminal (Capability eID) is required.
 
-## **C.3 Test Report** 
+- The ephemeral public key of the terminal (ID$_{PCC}$), see [TR-03110] – present if authentication as Authentication Terminal (Capability eID) is required.
 
-The test report must contain at least the following information: 
+<!-- page: 33 -->
 
-- vendor and type designation of the reader device 
+- Error Code as detailed below:
 
-- firmware version of the reader device 
+<table><tr><td>Code</td><td>Description</td></tr><tr><td>0x00000000</td><td>No Error</td></tr><tr><td colspan="2">Error in input data</td></tr><tr><td>0xD0000001</td><td>Inconsistent lengths in input</td></tr><tr><td>0xD0000002</td><td>Unexpected data in input</td></tr><tr><td>0xD0000003</td><td>Unexpected combination of data in input</td></tr><tr><td colspan="2">Errors during protocol execution</td></tr><tr><td>0xE0000001</td><td>Syntax error in TLV response</td></tr><tr><td>0xE0000002</td><td>Unexpected or missing object in TLV response</td></tr><tr><td>0xE0000003</td><td>Unknown Password-ID</td></tr><tr><td>0xE0000006</td><td>Wrong Authentication Token</td></tr><tr><td>0xE0000007</td><td>Certificate chain for terminal authentication cannot be built</td></tr><tr><td>0xE0000008</td><td>Unexpected data structure in response to chip authentication</td></tr><tr><td>0xE0000009</td><td>Passive authentication failed</td></tr><tr><td>0xE000000A</td><td>Incorrect token for chip authentication</td></tr><tr><td colspan="2">Response APDU of the card reports error (status code SW1SW2)</td></tr><tr><td>0xF000SW1SW2</td><td>Select EF.CardAccess</td></tr><tr><td>0xF001SW1SW2</td><td>Read Binary EF.CardAccess</td></tr><tr><td>0xF002SW1SW2</td><td>MSE: Set AT für PACE</td></tr><tr><td>0xF003SW1SW2 – 0xF006SW1SW2</td><td>General Authenticate Step 1-4</td></tr><tr><td colspan="2">APDU created by PCD for terminal/chip authentication reports error (status code SW1SW2)</td></tr><tr><td>0xF800SW1SW2</td><td>MSE: Set DST (first certificate)</td></tr><tr><td>0xF801SW1SW2</td><td>PSO: Verify Certificate (first certificate)</td></tr><tr><td>0xF802SW1SW2</td><td>MSE: Set DST (second certificate)</td></tr><tr><td>0xF803SW1SW2</td><td>PSO: Verify Certificate (second certificate)</td></tr><tr><td>0xF804SW1SW2</td><td>MSE: Set DST (third certificate)</td></tr><tr><td>0xF805SW1SW2</td><td>PSO: Verify Certificate (third certificate)</td></tr><tr><td>0xF806SW1SW2</td><td>MSE: Set AT for terminal authentication</td></tr><tr><td>0xF807SW1SW2</td><td>Get Challenge</td></tr><tr><td>0xF808SW1SW2</td><td>External Authenticate</td></tr><tr><td>0xF809SW1SW2</td><td>Select EF.CardSecurity</td></tr><tr><td>0xF80ASW1SW2</td><td>Read Binary EF.CardSecurity</td></tr><tr><td>0xF80BSW1SW2</td><td>MSE: Set AT for chip authentication</td></tr><tr><td>0xF80CSW1SW2</td><td>General Authenticate</td></tr><tr><td colspan="2">Others</td></tr><tr><td>0xF0100001</td><td>Communication abort (e.g. card removed during protocol)</td></tr><tr><td>0xF0100002</td><td>No card</td></tr></table>
 
-- driver version of the reader device 
+<!-- page: 34 -->
 
-- Operating Systems used, version numbers of the installed patches (service packs, kernel versions, PCSC daemon) 
+<table><tr><td></td><td></td></tr><tr><td>0xF0200001</td><td>Abort</td></tr><tr><td>0xF0200002</td><td>Timeout</td></tr><tr><td>0xF0200003</td><td>No active PIN set</td></tr></table>
 
-- name and version number of the used eID-Client(s) 
+In the following the execution of the function EstablishPACECHannel is described:
 
-- test card used or simulator 
+1. The host computer invokes EstablishPACECHannel.
 
-- service portal used 
+2. The card reader reads EF.CardAccess from the card and extracts the parameters necessary for PACE.
 
-- results of the described tests 
+3. The card reader extracts from InputData
 
-- Any deviations from the described test instructions must be described in detailed and justified. The evaluation facility should conclude the test with an overall assessment of the functionality of the tested reader device. 
+- the Password-ID (PIN, CAN, PUK)
 
-## **D Support for PACE and EAC** 
+- and – if available – the CHAT (Certificate Holder Authorization Template).
 
-If a card reader implements one of the modules A.4, A.5 or A.7, in order to support PACE and EAC according to [TR-03110] and [TR-03117]. The following commands have to be supported to the extent mandated by the implemented modules: 
+4. If the Role from the CHAT denotes an Authentication Terminal and a display is available: The card reader extracts the certificate description from InputData, retrieves and displays the certificate holder. If no certificate description has been provided, or the certificate holder cannot be displayed using the character set available in the card reader, the certificate holder is displayed as ,Unknown'. Then, the access rights contained in CHAT will be displayed. The user can inspect them individually in the reader, but no further restrictions can be made. The reader computes the hash of the certificate description and stores it.
 
-- Support for PACE channel: 
+5. The card reader prompts for entering a password (if not included in the InputData) and derives  $ K_{\pi} $  from it. If PIN or PUK are used as a password, the password must be entered at the PIN pad.
 
-   - GetReaderPACECapabilities 
+6. The card reader executes PACE using MSE:Set AT/General Authenticate according to [TR-03110] and computes the key material for the Secure Messaging between the card reader and the chip. The card reader clears all information from the memory which would allow conclusions on the PIN as soon as possible.
 
-   - EstablishPACEChannel 
+7. If a certificate description is included in InputData and a display is available: The commands, for which the card reader performs Secure Messaging, are monitored for “PSO:Verify Certificate” with Terminal Certificate. From the Terminal Certificate the Extension for the Certificate Description is extracted and the hash value from the Extension is compared to the value stored in step 4. If these two values are not identical, the command is blocked and status words SW1SW2 = 69 85 are returned.
 
-   - DestroyPACEChannel 
+8. If the Role from the CHAT denotes a Signature Terminal: After the establishment of the PACE channel the card reader performs Terminal Authentication and Chip Authentication. After a successful Chip Authentication, Secure Messaging with PACE keys is terminated and replaced by Secure Messaging using the newly negotiated keys.
 
-- Support for PIN Management inside a pre-established secure channel: 
+## D.1.3 DestroyPACECHannel
 
-   - VerifyPIN 
+This command is used to close an established PACE channel. The session keys of the channel are deleted. This command has no Input and no Output.
 
-   - ModifyPIN 
+## D.1.4 VerifyPIN / ModifyPIN
 
-A mapping of these commands to PC/SC and CCID is given in sections D.2 and D.3, respectively. 
+These commands are used to verify/modify a PIN inside a pre-established secure channel. Exact input and output are defined by the mappings in D.2 and D.3.
 
-Federal Office for Information Security 
+<!-- page: 35 -->
 
-31 
+# D.2 Mapping on PC/SC
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+In the case of PC/SC, the command from section D.1 are mapped to FEATURE_EXECUTE_PACE as defined in [PC/SC], part 10 amendment 1, and FEATURE_VERIFY_PIN_DIRECT / FEATURE_MODIFY_PIN_DIRECT as defined in [PC/SC], part 10.
 
-BSI TR-03119 
+The commands are mapped as follows:
 
-## **D.1 Commands** 
+- GetReaderPACECapabilities → FEATURE_EXECUTE_PACE/GetReaderPACECapabilities, the numerical values representing the Capabilities are given in [PC/SC], part 10 amendment 1.
 
-## **D.1.1 GetReaderPACECapabilities** 
+- EstablishPACECHannel → FEATURE_EXECUTE_PACE/EstablishPACECHannel
 
-This command is used to query the PACE features supported by the card reader. This command takes no input and returns the following capabilities as supported: 
+The InputData of EstablishPACECHannel as defined in [PC/SC], part 10 amendment 1, are extended by the following fields for support of the eID-function, for the conditions on the presence of these fields see the generic description in section D.1.2.
 
-- **PACE:** The reader supports PACE to establish a password authenticated secure channel between card reader and card, including the necessary user interaction (input of password). 
+<table><tr><td>Number</td><td>Type</td><td>Name</td><td>Description</td></tr><tr><td>6</td><td>USHORT</td><td>length_CertificateDescription</td><td>Length of CertificateDescription</td></tr><tr><td>7</td><td>BYTE[]</td><td>CertificateDescription</td><td>Complete certificate description allowing the card reader to perform hash computation</td></tr><tr><td>8</td><td>USHORT</td><td>length_hashOID</td><td>Length of HashOID</td></tr><tr><td>9</td><td>BYTE[]</td><td>hashOID</td><td>Object Identifier of the Hash function used for the hash computation of CertificateDescription</td></tr><tr><td colspan="4">Data types are used according to [PC/SC] part 9:USHORT → unsigned 16 bit, BYTE[] → array of unsigned 8 bit.</td></tr></table>
 
-- **eID** : The reader supports the eID function (Role Authentication Terminal) and, if the card reader has a display, shows eID data from the Terminal Certificate 
+- DestroyPACEChannel → FEATURE_EXECUTE_PACE/DestroyPACEChannel$ ^{6} $
 
-- **eSign** : The reader supports QES with contactless cards according to [TR-03117] (Role Signature Terminal). 
+• VerifyPIN → FEATURE_VERIFY_PIN_DIRECT
 
-- **Destroy** : The reader supports explicit destruction of the PACE channel via DestroyPACEChannel. If not present, only implicit destruction, e.g. by a Secure Messaging error, is supported. 
+- ModifyPIN → FEATURE_MODIFY_PIN_DIRECT
 
-## **D.1.2 EstablishPACEChannel** 
+# D.3 Mapping on CCID
 
-The function EstablishPACEChannel is used to establish a password authenticated secure channel via the PACE protocol including the necessary user interaction. 
+For this mapping, the commands from D.1 are encapsulated in Pseudo-APDUs with the following structure:
 
-The Input for this command comprises the following elements: 
+<table><tr><td></td><td colspan="5">Command APDU</td><td colspan="2">Response APDU</td></tr><tr><td></td><td>CLA</td><td>INS</td><td>P1</td><td>P2</td><td>Command Data</td><td>Error Code</td><td>Response Data</td></tr><tr><td>GetReaderPAC ECapabilities</td><td rowspan="3">0xFF</td><td rowspan="3">0x9A</td><td rowspan="3">0x04</td><td>0x01</td><td>-</td><td rowspan="3">0x9000 - command successfulother - execution error</td><td>PACECapabilities</td></tr><tr><td>EstablishPACE-Channel</td><td>0x02</td><td>EstablishPACE-ChannelInput</td><td>EstablishPACE-ChannelOutput</td></tr><tr><td>DestroyPACE-</td><td>0x03</td><td>-</td><td>-</td></tr></table>
 
-- Password-ID as defined in [TR-03110], i.e. one of the numerical values CAN → 2; PIN → 3; PUK → 4 – always present. 
+6 This function may not be supported by card readers implemented according to version 1.2 or earlier of this TR. The support for this function is explicitly signalled as Capability, see [PC/SC], part 10 amendment 1.
 
-- Transmitted Password, may contain a password transmitted by the host – optional, must only be used for CAN. All other passwords must be rejected by the reader. 
+<!-- page: 36 -->
 
-- Certificate Holder Authorization Template (CHAT), contains the CHAT (role identifier and access rights) which shall be transmitted to the card as part of PACE – must be present if authentication as Authentication Terminal (Capability eID) or Signature Terminal (eSign) is required. In the latter case the presence of the CHAT with role Signature Terminal signals the card reader to perform step 8 in the process description below. 
+<table><tr><td>Channel</td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td></td><td></td><td></td><td></td></tr><tr><td>VerifyPIN / ModifyPIN</td><td>0x10</td><td colspan="3">Coding of input as PC_to_RDR_Secure and output as RDR_to_PC_DataBlock as defined in [CCID].7</td></tr></table>
 
-- CertificateDescription, contains the Certificate Description as contained in the Terminal Certificate (see step 7 in the description below) – must be present if authentication as Authentication Terminal (Capability eID) is required. 
+The Command Data and Response Data are encoded as DER encoded ASN.1 structures (cf. [DER]) defined as follows:
 
-- HashOID, contains the Object Identifier used for the hash computation of CertificateDescription (see step 4 in the description below), must be identical to the OID contained in the terminal certificate – optional, if not present the card reader shall assume SHA-256 as hash function. 
+PACECapabilities ::= SEQUENCE {
+    capabilityPACE    [1] BOOLEAN
+    capabilityEID    [2] BOOLEAN
+    capabilityESign    [3] BOOLEAN
+    capabilityDestroy    [4] BOOLEAN
+}
+EstablishPACECchannelInput ::= SEQUENCE {
+    passwordID    [1] INTEGER
+    transmittedPassword    [2] NumericString OPTIONAL
+    cHAT    [3] OCTET STRING OPTIONAL
+    -- as defined in [TR-03110], including tag 0x7F4C
+    certificateDescription    [4] CertificateDescription OPTIONAL
+    hashOID    [5] OBJECT IDENTIFIER OPTIONAL
+}
+EstablishPACECchannelOutput ::= SEQUENCE {
+    errorCode    [1] OCTET STRING (SIZE(4))
+    statusMSESetAT    [2] OCTET STRING (SIZE(2))
+    efCardAccess    [3] SecurityInfos
+    idPICC    [4] OCTET STRING OPTIONAL
+    -- encoded as ephemeral public key (see [TR-03110])
+    curCAR    [5] OCTET STRING OPTIONAL
+    prevCAR    [6] OCTET STRING OPTIONAL
+    -- *CAR encoded as Character Strings (see [TR-03110])
+}
 
-The Output for this command comprises the following elements: 
+The types CertificateDescription and SecurityInfos are defined in [TR-03110].
 
-- The contents of EF.CardAccess as read from the card. 
+# E IT Security Evaluation
 
-- Status words as returned by MSE:Set AT to convey the status of the password, e.g. if the password is blocked/suspended etc. (see [TR-03110]). 
+The fulfillment of IT-security requirements by a smart card reader has to be proved by an IT-security evaluation and certification according to the Common Criteria (Common Criteria for Information Technology Security Evaluation, Version 3.1). To a smart card reader without QES support, the evaluation level EAL3 augmented with AVA_VAN.3 (and dependencies) has to be applied, to a card reader with QES support EAL3 augmented with AVA_VAN.5 (and dependencies).
 
-- The trust points (CARcur and CARprev) returned by the card in the final step of PACE, see [TR-03110] – present if authentication as Authentication Terminal (Capability eID) is required. 
+It is recommended to base the certification on the Standard Reader Protection Profile [PP-0083].
 
-- The ephemeral public key of the terminal (IDPICC), see [TR-03110] – present if authentication as Authentication Terminal (Capability eID) is required. 
+The IT-security evaluation must be carried out by an evaluation facility recognised by the BSI according to DIN ISO/IEC 17025. The subsequent IT-security certification is granted by the BSI.
 
-Federal Office for Information Security 
+7 The coding given here is an alternative to the commands in [CCID], which are not supported by all CCID stacks. A client application should preferably use the commands in [CCID], if available.
 
-32 
+<!-- page: 37 -->
 
-BSI TR-03119 
+The “Security Target” (ST) serves as the central basis for an IT-security evaluation. The ST is created by the manufacturer of the smart card reader and must, depending on the type of reader, cover the following minimum requirements/functions:
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+• secure handling of the PINs entered, especially deletion of the PIN after use (module A.4).
 
-- Error Code as detailed below: 
+• implementation PACE (e.g. key generation) (module A.4)
 
-|**_Code_**|**_Description_**|
-|---|---|
-|0x00000000|No Error|
-|Error in input data||
-|0xD0000001|Inconsistent lengths in input|
-|0xD0000002|Unexpected data in input|
-|0xD0000003|Unexpected combination of data in input|
-|Errors during protocol execution||
-|0xE0000001|Syntax error in TLV response|
-|0xE0000002|Unexpected or missing object in TLV response|
-|0xE0000003|Unknown Password-ID|
-|0xE0000006|Wrong Authentication Token|
-|0xE0000007|Certificate chain for terminal authentication cannot be built|
-|0xE0000008|Unexpected data structure in response to chip authentication|
-|0xE0000009|Passive authentication failed|
-|0xE000000A|Incorrect token for chip authentication|
-|Response APDU of the card reports error (status code SW1SW2)||
-|0xF000SW1SW2|Select EF.CardAccess|
-|0xF001SW1SW2|Read Binary EF.CardAccess|
-|0xF002SW1SW2|MSE: Set AT für PACE|
-|0xF003SW1SW2 – 0xF006SW1SW2|General Authenticate Step 1-4|
-|APDU created by PCD for terminal/chip authentication reports error (status code SW1SW2)||
-|0xF800SW1SW2|MSE: Set DST (first certificate)|
-|0xF801SW1SW2|PSO: Verify Certificate (first certificate)|
-|0xF802SW1SW2|MSE: Set DST (second certificate)|
-|0xF803SW1SW2|PSO: Verify Certificate (second certificate)|
-|0xF804SW1SW2|MSE: Set DST (third certificate)|
-|0xF805SW1SW2|PSO: Verify Certificate (third certificate)|
-|0xF806SW1SW2|MSE: Set AT for terminal authentication|
-|0xF807SW1SW2|Get Challenge|
-|0xF808SW1SW2|External Authenticate|
-|0xF809SW1SW2|Select EF.CardSecurity|
-|0xF80ASW1SW2|Read Binary EF.CardSecurity|
-|0xF80BSW1SW2|MSE: Set AT for chip authentication|
-|0xF80CSW1SW2|General Authenticate|
-|Others||
-|0xF0100001|Communication abort (e.g. card removed during protocol)|
-|0xF0100002|No card|
+• compliance to filter rules (module A.4)
 
+• if available: indication of the secure mode (module A.4)
 
+- authentic display, especially correct display of the certificate authority and the access certificates when using the eID function (module A.5)
 
-Federal Office for Information Security 
+• protection against manipulation (modules A.4, A.5)
 
-33 
+• securing and verifying the integrity of the firmware (module A.8)
 
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
+If the smart card reader supports various applications or various security modes, a clear division of these applications and safe separation of the security modes is also part of the Security Target.
 
-BSI TR-03119 
+If the smart card reader supports the qualified signature, the Security Target must take into account the security requirements of the signature law. Finally, when supporting QES with the identity card the special test requirements form B.7 have to be covered.
 
-|||
-|---|---|
-|0xF0200001|Abort|
-|0xF0200002|Timeout|
-|0xF0200003|No active PIN set|
+<!-- page: 38 -->
 
+Bibliography
 
-
-In the following the execution of the function EstablishPACEChannel is described: 
-
-**1.** The host computer invokes EstablishPACEChannel. 
-
-**2.** The card reader reads EF.CardAccess from the card and extracts the parameters necessary for PACE. 
-
-**3.** The card reader extracts from InputData 
-
-   - the Password-ID (PIN, CAN, PUK) 
-
-   - and – if available – the CHAT (Certificate Holder Authorization Template). 
-
-**4.** If the Role from the CHAT denotes an Authentication Terminal and a display is available: The card reader extracts the certificate description from InputData, retrieves and displays the certificate holder. If no certificate description has been provided, or the certificate holder cannot be displayed using the character set available in the card reader, the certificate holder is displayed as ‚Unknown’. Then, the access rights contained in CHAT will be displayed. The user can inspect them individually in the reader, but no further restrictions can be made. The reader computes the hash of the certificate description and stores it. 
-
-**5.** The card reader prompts for entering a password (if not included in the InputData) and derives K π from it. If PIN or PUK are used as a password, the password must be entered at the PIN pad. 
-
-**6.** The card reader executes PACE using MSE:Set AT/General Authenticate according to [TR-03110] and computes the key material for the Secure Messaging between the card reader and the chip. The card reader clears all information from the memory which would allow conclusions on the PIN as soon as possible. 
-
-**7.** If a certifcate description is included in InputData and a display is available: The commands, for which the card reader performs Secure Messaging, are monitored for “PSO:Verify Certificate” with Terminal Certificate. From the Terminal Certificate the Extension for the Certificate Description is extracted and the hash value from the Extension is compared to the value stored in step 4. If these two values are not identical, the command is blocked and status words SW1SW2 = 69 85 are returned. 
-
-**8.** If the Role from the CHAT denotes a Signature Terminal: After the establishment of the PACE channel the card reader performs Terminal Authentication and Chip Authentication. After a successful Chip Authentication, Secure Messaging with PACE keys is terminated and replaced by Secure Messaging using the newly negotiated keys. 
-
-## **D.1.3 DestroyPACEChannel** 
-
-This command is used to close an established PACE channel. The session keys of the channel are deleted. This command has no Input and no Output. 
-
-## **D.1.4 VerifyPIN / ModifyPIN** 
-
-These commands are used to verify/modify a PIN inside a pre-established secure channel. Exact input and output are defined by the mappings in D.2 and D.3. 
-
-Federal Office for Information Security 
-
-34 
-
-BSI TR-03119 
-
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
-
-## **D.2 Mapping on PC/SC** 
-
-In the case of PC/SC, the command from section D.1 are mapped to FEATURE_EXECUTE_PACE as defined in [PC/SC], part 10 amendment 1, and FEATURE_VERIFY_PIN_DIRECT / FEATURE_MODIFY_PIN_DIRECT as defined in [PC/SC], part 10. 
-
-The commands are mapped as follows: 
-
-- GetReaderPACECapabilities → FEATURE_EXECUTE_PACE/GetReaderPACECapabilities, the numerical values representing the Capabilities are given in [PC/SC], part 10 amendment 1. 
-
-- EstablishPACEChannel → FEATURE_EXECUTE_PACE/EstablishPACEChannel 
-
-The InputData of EstablishPACEChannel as defined in [PC/SC], part 10 amendment 1, are extended by the following fields for support of the eID-function, for the conditions on the presence of these fields see the generic description in section D.1.2. 
-
-|**_Number_**|**_Type_**<br>|**_Name_**|**_Description_**|
-|---|---|---|---|
-|6|USHORT<br>|length_CertifcateDescription|Length of CertifcateDescription|
-|7|BYTE[]<br>|CertifcateDescription|Complete certifcate description allowing the<br>card reader to perform hash computation|
-|8|USHORT<br>|length_hashOID|Length of HashOID|
-|9|BYTE[]<br>|hashOID|Object Identifer of the Hash function used for<br>the hash computation of CertifcateDescription|
-|Data types are used according to [PC/SC] part 9:<br>USHORT→unsigned 16 bit, BYTE[]→array of unsigned 8 bit.||||
-
-
-
-- DestroyPACEChannel → FEATURE_EXECUTE_PACE/DestroyPACEChannel[6] 
-
-- VerifyPIN → FEATURE_VERIFY_PIN_DIRECT 
-
-- ModifyPIN → FEATURE_MODIFY_PIN_DIRECT 
-
-## **D.3 Mapping on CCID** 
-
-For this mapping, the commands from D.1 are encapsulated in Pseudo-APDUs with the following structure: 
-
-||**Command APDU**|**Command APDU**|**Command APDU**|||**Response APDU**||
-|---|---|---|---|---|---|---|---|
-||**CLA**|**INS**|**P1**|**P2**|**Command Data**|**Error Code**|**Response Data**|
-|GetReaderPAC<br>ECapabilities|0xFF|0x9A|0x04|0x01|–|0x9000 – com-<br>mand successful<br>other – execution<br>error|PACECapabilities|
-|EstablishPACE-<br>Channel||||0x02|EstablishPACE-<br>ChannelInput||EstablishPACE-<br>ChannelOutput|
-|DestroyPACE-||||0x03|–||–|
-
-
-
-- 6 This function may not be supported by card readers implemented according to version 1.2 or earlier of this TR. The support for this function is explicitly signalled as Capability, see [PC/SC], part 10 amendment 1. 
-
-Federal Office for Information Security 
-
-35 
-
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
-
-BSI TR-03119 
-
-|Channel||||||||
-|---|---|---|---|---|---|---|---|
-|VerifyPIN /<br>ModifyPIN||||0x10|Coding of input as PC_to_RDR_Secure and output as<br>RDR_to_PC_DataBlock as defned in [CCID].7|||
-
-
-
-The Command Data and Response Data are encoded as DER encoded ASN.1 structures (cf. [DER]) defined as follows: 
-
-PACECapabilities ::= SEQUENCE { capabilityPACE [1] BOOLEAN capabilityEID [2] BOOLEAN capabilityESign [3] BOOLEAN capabilityDestroy [4] BOOLEAN } EstablishPACEChannelInput ::= SEQUENCE { passwordID [1] INTEGER transmittedPassword [2] NumericString OPTIONAL cHAT [3] OCTET STRING OPTIONAL -- as defined in [TR-03110], including tag 0x7F4C certificateDescription [4] CertificateDescription OPTIONAL hashOID [5] OBJECT IDENTIFIER OPTIONAL } EstablishPACEChannelOutput ::= SEQUENCE { errorCode [1] OCTET STRING (SIZE(4)) statusMSESetAT [2] OCTET STRING (SIZE(2)) efCardAccess [3] SecurityInfos idPICC [4] OCTET STRING OPTIONAL -- encoded as ephemeral public key (see [TR-03110]) curCAR [5] OCTET STRING OPTIONAL prevCAR [6] OCTET STRING OPTIONAL -- *CAR encoded as Character Strings (see [TR-03110]) 
-
-} 
-
-The types CertificateDescription and SecurityInfos are defined in [TR-03110]. 
-
-## **E IT Security Evaluation** 
-
-The fulfillment of IT-security requirements by a smart card reader has to be proved by an IT-security evaluation and certification according to the Common Criteria (Common Criteria for Information Technology Security Evaluation, Version 3.1). To a smart card reader without QES support, the evaluation level EAL3 augrmented with AVA_VAN.3 (and dependencies) has to be applied, to a card reader with QES support EAL3 augmented with AVA_VAN.5 (and dependencies). 
-
-It is recommended to base the certification on the Standard Reader Protection Profile [PP-0083]. 
-
-The IT-security evaluation must be carried out by an evaluation facility recognised  by the BSI according to DIN ISO/IEC 17025. The subsequent IT-security certification is granted by the BSI. 
-
-- 7 The coding given here is an alternative to the commands in [CCID], which are not supported by all CCID stacks. A client application should preferably use the commands in [CCID], if available. 
-
-Federal Office for Information Security 
-
-36 
-
-BSI TR-03119 
-
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
-
-The “Security Target” (ST) serves as the central basis for an IT-security evaluation. The ST is created by the manufacturer of the smart card reader and must, depending on the type of reader, cover the following minimum requirements/functions: 
-
-- secure handling of the PINs entered, especially deletion of the PIN after use (module A.4). 
-
-- implementation PACE (e.g. key generation) (module A.4) 
-
-- compliance to filter rules (module A.4) 
-
-- if available: indication of the secure mode (module A.4) 
-
-- authentic display, especially correct display of the certificate authority and the access certificates when using the eID function (module A.5) 
-
-- protection against manipulation (modules A.4, A.5) 
-
-- securing and verifying the integrity of the firmware (module A.8) 
-
-If the smart card reader supports various applications or various security modes, a clear division of these applications and safe separation of the security modes is also part of the Security Target. 
-
-If the smart card reader supports the qualified signature, the Security Target must take into account the security requirements of the signature law. Finally, when supporting QES with the identity card the special test requirements form B.7 have to be covered. 
-
-Federal Office for Information Security 
-
-37 
-
-Requirements for Smart Card Readers Supporting eID and eSign based on EAC 
-
-BSI TR-03119 
-
-## **Bibliography** 
-
-|[CP-eSign]|BSI: Certifcate Policy für die CVCA der eSign-Anwendung|
-|---|---|
-|[PP-0064]|BSI: Common Criteria Protection Profle BSI-CC-PP-0064: Protection Profle for Inspec-|
-||tion Systems|
-|[PP-0083]|BSI: Common Criteria Protection Profle BSI-CC-PP-0083, Standard Reader - Smart Card|
-||Reader with PIN-Pad supporting eID based on Extended Access Control|
-|[TR-03105]|BSI: Technische Richtlinie TR-03105, Conformity Tests for Offcial Electronic ID Docu-|
-||ments|
-|[TR-03110]|BSI: Technische Richtlinie TR-03110, Advanced Security Mechanisms for Machine Read-|
-||able Travel Documents and eIDAS Token|
-|[TR-03116]|BSI: Technische Richtlinie TR-03116, Kryptographische Vorgaben für Projekte der|
-||Bundesregierung|
-|[TR-03117]|BSI: Technische Richtlinie TR-03117, eCards mit kontaktloser Schnittstelle als sichere|
-||Signaturerstellungseinheit|
-|[TR-03127]|BSI: Technische Richtlinie TR-03127, eID-Karten mit eID- und eSign-Anwendung basier-|
-||end auf Extended Access Control|
-|[PP-SSCD]|CEN: EN 419211-2 -- Protection Profle for Secure signature creation device -- Part 2:|
-||Device with key generation, BSI-CC-PP-0059|
-|[CEN 1332]|CEN: prEN 1332-5 - Identifcation card systems – Man machine interface – Part 5: Raised|
-||tactile symbols for differentiation of application on ID-1 cards|
-|[EMC]|EMV: Integrated circuit card, Specifcation for Payment systems, Application independ-|
-||ent ICC to terminal interface requirements|
-|[EMV]|EMV: Integrated circuit card, Specifcation for Payment systems, Application independ-|
-||ent ICC to terminal interface requirements|
-|[ICAO 9303]|ICAO: Doc 9303, Machine Readable Travel Documents|
-|[ISO 14443]|ISO/IEC: ISO 14443 - Identifcation cards – Contactless integrated circuit(s) cards – Prox-|
-||imity cards|
-|[ISO 7810]<br>[ISO 7816]<br>[ISO 10373]<br>[DER]|ISO/IEC: ISO 7810 - Identifcation cards - Physical characteristics<br>ISO/IEC: ISO 7816 - Identifcation cards – Integrated circuit cards<br>ISO/IEC: ISO/IEC 10373 -- Identifcation cards -- Test methods<br>ITU-T: Information Technology – ASN.1 encoding rules: Specifcation of Basic Encoding|
-||Rules(BER), Canonical Encoding Rules (CER) and Distinguished Encoding Rules (DER)|
-|[PC/SC]<br>[MKT]|PC/SC Workgroup: PC/SC Workgroup Specifcations 1.0/2.0<br>TeleTrust: Multifunktionale KartenTerminals MKT-Spezifkation – MKT-Version 1.0|
-|[CCID]|USB Implementers Forum: Universal Serial Bus -- Device Class: Smart Card CCID -- Spe-|
-||cifcation for Integrated Circuit(s) Cards Interface Devices|
-
-
-
-Federal Office for Information Security 
-
-38 
-
+<table><tr><td>[CP-eSign]</td><td>BSI: Certificate Policy für die CVCA der eSign-Anwendung</td></tr><tr><td>[PP-0064]</td><td>BSI: Common Criteria Protection Profile BSI-CC-PP-0064: Protection Profile for Inspection Systems</td></tr><tr><td>[PP-0083]</td><td>BSI: Common Criteria Protection Profile BSI-CC-PP-0083, Standard Reader - Smart Card Reader with PIN-Pad supporting eID based on Extended Access Control</td></tr><tr><td>[TR-03105]</td><td>BSI: Technische Richtlinie TR-03105, Conformity Tests for Official Electronic ID Documents</td></tr><tr><td>[TR-03110]</td><td>BSI: Technische Richtlinie TR-03110, Advanced Security Mechanisms for Machine Readable Travel Documents and eIDAS Token</td></tr><tr><td>[TR-03116]</td><td>BSI: Technische Richtlinie TR-03116, Kryptographische Vorgaben für Projekte der Bundesregierung</td></tr><tr><td>[TR-03117]</td><td>BSI: Technische Richtlinie TR-03117, eCards mit kontaktloser Schnittstelle als sichere Signaturerstellungseinheit</td></tr><tr><td>[TR-03127]</td><td>BSI: Technische Richtlinie TR-03127, eID-Karten mit eID- und eSign-Anwendung basierend auf Extended Access Control</td></tr><tr><td>[PP-SSCD]</td><td>CEN: EN 419211-2 -- Protection Profile for Secure signature creation device -- Part 2: Device with key generation, BSI-CC-PP-0059</td></tr><tr><td>[CEN 1332]</td><td>CEN: prEN 1332-5 - Identification card systems – Man machine interface – Part 5: Raised tactile symbols for differentiation of application on ID-1 cards</td></tr><tr><td>[EMC]</td><td>EMV: Integrated circuit card, Specification for Payment systems, Application independent ICC to terminal interface requirements</td></tr><tr><td>[EMV]</td><td>EMV: Integrated circuit card, Specification for Payment systems, Application independent ICC to terminal interface requirements</td></tr><tr><td>[ICAO 9303]</td><td>ICAO: Doc 9303, Machine Readable Travel Documents</td></tr><tr><td>[ISO 14443]</td><td>ISO/IEC: ISO 14443 - Identification cards – Contactless integrated circuit(s) cards – Proximity cards</td></tr><tr><td>[ISO 7810]</td><td>ISO/IEC: ISO 7810 - Identification cards – Physical characteristics</td></tr><tr><td>[ISO 7816]</td><td>ISO/IEC: ISO 7816 - Identification cards – Integrated circuit cards</td></tr><tr><td>[ISO 10373]</td><td>ISO/IEC: ISO/IEC 10373 -- Identification cards -- Test methods</td></tr><tr><td>[DER]</td><td>ITU-T: Information Technology – ASN.1 encoding rules: Specification of Basic Encoding Rules(BER), Canonical Encoding Rules (CER) and Distinguished Encoding Rules (DER)</td></tr><tr><td>[PC/SC]</td><td>PC/SC Workgroup: PC/SC Workgroup Specifications 1.0/2.0</td></tr><tr><td>[MKT]</td><td>TeleTrust: Multifunctionale KartenTerminals MKT-Spezifikation – MKT-Version 1.0</td></tr><tr><td>[CCID]</td><td>USB Implementers Forum: Universal Serial Bus -- Device Class: Smart Card CCID -- Specification for Integrated Circuit(s) Cards Interface Devices</td></tr></table>

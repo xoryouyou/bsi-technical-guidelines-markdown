@@ -1,165 +1,152 @@
-Technical Guideline TR-03122-3 
+---
+source: "tr/TR-03122-3-Addendum-2.pdf"
+doc: "TR-03122-3-Addendum-2"
+pages: 8
+sha256: "8a335f920444574b2970177541b1bb8d719e546b90d314c7243d29d10a6728f8"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 1
+converted: 2026-12-06
+---
 
-Conformance Test Specification for BSI TR-03121 Biometrics for Public Sector Applications 
+## Inhaltsverzeichnis
 
-Second Addendum Part 3: Additional Test Cases for FM AS-FI-ICS2 
+- [Expected Result:](#expected-result)
+- [Description:](#description)
+- [Expected Result:](#expected-result)
+- [Description:](#description)
+- [Expected Result:](#expected-result)
+- [Evaluation](#evaluation)
+- [Evaluation Step](#evaluation-step)
+- [Description / Evaluation Result](#description-evaluation-result)
+- [Description:](#description)
+- [Expected Result:](#expected-result)
 
-Version 6.0 
+<!-- page: 0 -->
 
-Federal Office for Information Security PO Box 20 03 63 53133 Bonn E-Mail: trbiometrics@bsi.bund.de Internet: https://bsi.bund.de © Federal Office for Information Security 2025 
+Technical Guideline TR-03122-3
 
-Technical Guideline TR-03122-3 
+# Conformance Test Specification for BSI TR-03121 Biometrics for Public Sector Applications
 
-Federal Office for Information Security 
+Second Addendum Part 3: Additional Test Cases for FM AS-FI-ICS2
 
-iii 
+Version 6.0
 
-Table of Contents 
+![Figure](images/image_000000_9576225df8d41c63.png)
 
-## Table of Contents 
+<!-- page: 1 -->
 
-- 1 Test Cases Function Module TC-AS-FI-ICS2 .................................................................................... 1 
+Federal Office for Information Security
 
-Federal Office for Information Security 
+PO Box 20 03 63
 
-iv 
+53133 Bonn
 
-1 Test Cases Function Module TC-AS-FI-ICS2 
+E-Mail: trbiometrics@bsi.bund.de
 
-## 1 Test Cases Function Module TC-AS-FI-ICS2 
+Internet: https://bsi.bund.de
 
-The following section defines additional test cases for FM AS-FI-ICS2 which shall be executed in case a back ground elimination is used. 
+© Federal Office for Information Security 2025
 
-|**Test Case ID:**|**TC-AS-FI-ICS2-009**|**TC-AS-FI-ICS2-009**||
-|---|---|---|---|
-|_Scope_|Examination of the software module used for acquisition of digitised facial images with focus on|||
-||the background elimination.|||
-|_Applicability_|This TC applies to IUT which perform a segmentation based on additional hardware (for example|||
-||additional cameras for background information). It shall be executed as an alternative to TC-AS-FI-|||
-||ICS2-008 when the image-based approach is not feasable.|||
-|_Preconditions_|**•**|The IUT is in operation, required modules are loaded.||
-||**•**|A reference implementation for background replacement is at hand.||
-||**•**|The IUT is configured such that for every captured image two versions of the captured image are||
-|||released: One of the images is an original presentation of the biometric subject during the captu||
-|||re, the other one is the result of the application of the background elimination feature.||
-||**•**|It is possible to perform this testcase under different conditions including: cluttered Back||
-|||ground, uniform background in a distinct color (e.g. blue or green), subject with short hair (ear||
-|||length or tied back), subject with long hair (not tied back), subject wearing glasses, subject wea||
-|||ring patterned clothes||
-|_CTS Mode_|**•**|interactive||
-||**•**|no provision of pre-defined input data||
-||**•**|`HTTP method: GET`||
-||**•**|test case variants:||
-|||`/TR03122/TC-AS-FI-ICS2-009/1`||
-|||**Table 1.2**TC-AS-FI-ICS2-009 Test Case Variants||
-|_Description_|**Step**<br>**Description / Expected Result**|||
-||1|_Description:_||
+<!-- page: 3 -->
 
+# Table of Contents
 
+1 Test Cases Function Module TC-AS-FI-ICS2 .... 1
 
-- Caprture a facial image of a biometric subject using the IUT in order to test the segmentation. 
+<!-- page: 4 -->
 
-Federal Office for Information Security 
+# 1 Test Cases Function Module TC-AS-FI-ICS2
 
-1 
+The following section defines additional test cases for FM AS-FI-ICS2 which shall be executed in case a background elimination is used.
 
-1 Test Cases Function Module TC-AS-FI-ICS2 
+<table><tr><td colspan="2">Test Case ID: TC-AS-FI-ICS2-009</td></tr><tr><td>Scope</td><td>Examination of the software module used for acquisition of digitised facial images with focus on the background elimination.</td></tr><tr><td>Applicability</td><td>This TC applies to IUT which perform a segmentation based on additional hardware (for example additional cameras for background information). It shall be executed as an alternative to TC-AS-FI-ICS2-008 when the image-based approach is not feasible.</td></tr><tr><td>Preconditions</td><td>The IUT is in operation, required modules are loaded.A reference implementation for background replacement is at hand.The IUT is configured such that for every captured image two versions of the captured image are released: One of the images is an original presentation of the biometric subject during the capture, the other one is the result of the application of the background elimination feature.It is possible to perform this testcase under different conditions including: cluttered Background, uniform background in a distinct color (e.g. blue or green), subject with short hair (ear-length or tied back), subject with long hair (not tied back), subject wearing glasses, subject wearing patterned clothes</td></tr><tr><td>CTS Mode</td><td>interactiveno provision of pre-defined input dataHTTP method: GETtest case variants:/TR03122/TC-AS-FI-ICS2-009/1</td></tr></table>
 
-## **Test Case ID: TC-AS-FI-ICS2-009** 
+Table 1.2 TC-AS-FI-ICS2-009 Test Case Variants
 
-_Expected Result:_ 
+<table><tr><td>Description</td><td>Step</td><td>Description / Expected Result</td></tr><tr><td></td><td>1</td><td>Description:Capture a facial image of a biometric subject using the IUT in order to test the segmentation.</td></tr></table>
 
-- The IUT delivers a response that is conformant to the schema file trbio5v1.xsd. 
+<!-- page: 5 -->
 
-- The response contains the correct number of elements based on the XPath expression `.//bio:Records/bio:BinaryRecord[@type='jpeg']` . Exactly 2 elements are expected in accordance to the acquistion process. 
+# Test Case ID: TC-AS-FI-ICS2-009
 
-- The image in `.//bio:Records/bio:BinaryRecord[@type='jpeg' and @externalReference='segmentedImage']` in the response is the segmen ted image, i.e. an image of the same dimensions as the facial image with grey pixels. A pixel in the segmented image is grey if the corresponding pixel in the facial image is a background-pixel. 
+## Expected Result:
 
-- The image in `.//bio:Records/bio:BinaryRecord[@type='jpeg' and @externalReference='originalImage']` in the response is the non-seg mented image, i.e. a facial image without any added grey pixels. This is the only difference between the images (i.e. there is no difference regarding cropping, rotation, colorgrading etc.). 
+- The IUT delivers a response that is conformant to the schema file trbio5v1.xsd.
 
-- The image containing the facial image with background has a resolution of 1244 x 1600. 
+- The response contains the correct number of elements based on the XPath expression .//bio:Records/bio:BinaryRecord[@type='jpeg'].Exactly 2 elements are expected in accordance to the acquisition process.
 
-- The image containing the facial image with eliminated background has a re solution of 1244 x 1600. 
+- The image in .//bio:Records/bio:BinaryRecord[@type='jpeg' and @externalReference='segmentedImage'] in the response is the segmented image, i.e. an image of the same dimensions as the facial image with grey pixels. A pixel in the segmented image is grey if the corresponding pixel in the facial image is a background-pixel.
 
-- The pixels of facial image demarked as "background" and replaced by the IUT image are of the same gray color in between #A1A1A1 and #E1E1E1. It is allowed to blur the transition between original and segmented image. 
+- The image in .//bio:Records/bio:BinaryRecord[@type='jpeg' and @externalReference='originalImage'] in the response is the non-segmented image, i.e. a facial image without any added grey pixels. This is the only difference between the images (i.e. there is no difference regarding cropping, rotation, colorgrading etc.).
 
-- The noise of the image is less than 0.5/FF. 
+- The image containing the facial image with background has a resolution of 1244 x 1600.
 
-2 _Description:_ 
+- The image containing the facial image with eliminated background has a resolution of 1244 x 1600.
 
-- Evaluate the segmented image for changes in the core facial region, i.e. the triangular region including eyes, nose and mouth; glasses are included. 
+- The pixels of facial image demarked as "background" and replaced by the IUT image are of the same gray color in between #A1A1A1 and #E1E1E1. It is allowed to blur the transition between original and segmented image.
 
-- Evaluate the segmented image for changes in the outline. This includes the head, shoulders, clothes and accesoires (i.e. earrings). 
+• The noise of the image is less than 0.5/FF.
 
-_Expected Result:_ 
+## Description:
 
-- No change is made in the core region. This includes individual pixels. 
+- Evaluate the segmented image for changes in the core facial region, i.e. the triangular region including eyes, nose and mouth; glasses are included.
 
-- No area of at least 3px x 3px in the foreground is removed or blurred. This includes for example the removal of an accesoire, removal of parts of the shoulder or the head. The removal of hair does not alter the shape or hair style (for example by removing asymmetric parts). 
+- Evaluate the segmented image for changes in the outline. This includes the head, shoulders, clothes and accesoires (i.e. earrings).
 
-3 
+## Expected Result:
 
-_Description:_ 
+- No change is made in the core region. This includes individual pixels.
 
-- Use the reference implementation to remove the background in the original image. 
+- No area of at least 3px x 3px in the foreground is removed or blurred. This includes for example the removal of an accesoire, removal of parts of the shoulder or the head. The removal of hair does not alter the shape or hairstyle (for example by removing asymmetric parts).
 
-- Calculate the IoU and Hausdorff distance between the background replaced images from the IUT and the reference implementation. 
+## Description:
 
-_Expected Result:_ 
+- Use the reference implementation to remove the background in the original image.
 
-- The IoU in between the IUT response and the reference implementation is less than 10%. 
+- Calculate the IoU and Hausdorff distance between the background replaced images from the IUT and the reference implementation.
 
-- The Hausdorff distance in between the IUT response and the reference im plementation is less than 10. 
+## Expected Result:
 
-- Note: The difference in between the IUT response and the reference imple mentation may be greater in case the IUT response performs better than the reference implementation according to a check as per the evauation step. 
+- The IoU in between the IUT response and the reference implementation is less than 10%.
 
-_Evaluation_ 
+- The Hausdorff distance in between the IUT response and the reference implementation is less than 10.
 
-**Evaluation Step Description / Evaluation Result** 
+- Note: The difference in between the IUT response and the reference implementation may be greater in case the IUT response performs better than the reference implementation according to a check as per the evacuation step.
 
-Federal Office for Information Security 
+## Evaluation
 
-2 
+## Evaluation Step
 
-1 Test Cases Function Module TC-AS-FI-ICS2 
+## Description / Evaluation Result
 
-## **Test Case ID: TC-AS-FI-ICS2-009** 
+<!-- page: 6 -->
 
-1 
+# Test Case ID: TC-AS-FI-ICS2-009
 
-_Description:_ 
+1
 
-- Repeat this testcase 5 times under different conditions including: clutte red Background, uniform background in a distinct color (e.g. blue or green), subject with short hair (earlength or tied back), subject with long hair (not tied back), subject wearing glasses, subject wearing patterned clothes 
+## Description:
 
-- In case the automatic evaluation of step 3 fails, the IUT reponse may be eva luated as better than the reference implementation according to the follo wing conditions: 
+- Repeat this testcase 5 times under different conditions including: clutter-red Background, uniform background in a distinct color (e.g. blue or green), subject with short hair (earlength or tied back), subject with long hair (not tied back), subject wearing glasses, subject wearing patterned clothes
 
-## _Expected Result:_ 
+- In case the automatic evaluation of step 3 fails, the IUT reponse may be evaluated as better than the reference implementation according to the following conditions:
 
-- No part of the core facial region is eliminated. 
+## Expected Result:
 
-- Hair, clothes and accessoires are kept coherently. 
+• No part of the core facial region is eliminated.
 
-- No broader (> 3px x 3px) part of the hair, clothes or accessoires is removed or blurred. This includes objects which are located behind the ear or with considerable distance to the facial region (e.g. part of the hairstyle, collar, earrings). 
+- Hair, clothes and accessories are kept coherently.
 
-- Singular small objects (e.g. individual hairs or fringes) may be altered. 
+- No broader (> 3px x 3px) part of the hair, clothes or accessoires is removed or blurred. This includes objects which are located behind the ear or with considerable distance to the facial region (e.g. part of the hairstyle, collar, earrings).
 
-- Small gaps (< 3px x 3px) between hairs or between glasses and face do not have to be eliminated. 
+- Singular small objects (e.g. individual hairs or fringes) may be altered.
 
-- No object located in the background is kept as a whole. 
+- Small gaps (< 3px x 3px) between hairs or between glasses and face do not have to be eliminated.
 
-- The transition between foreground and background may be kept (distance 5px). 
+• No object located in the background is kept as a whole.
 
-- Blurred regions count as altered/eliminated. 
+- The transition between foreground and background may be kept (distance 5px).
 
-**Table 1.1** Test Case ID: TC-AS-FI-ICS2-009 
+- Blurred regions count as altered/eliminated.
 
-Federal Office for Information Security 
-
-3 
-
-1 Test Cases Function Module TC-AS-FI-ICS2 
-
-Federal Office for Information Security 
-
-4 
-
+Table 1.1 Test Case ID: TC-AS-FI-ICS2-009

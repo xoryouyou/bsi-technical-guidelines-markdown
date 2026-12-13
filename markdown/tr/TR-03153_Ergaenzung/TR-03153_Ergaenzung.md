@@ -1,128 +1,131 @@
-# Ergänzung der Technischen Richtlinie TR-03153 
+---
+source: "tr/TR-03153_Ergaenzung.pdf"
+doc: "TR-03153_Ergaenzung"
+pages: 7
+sha256: "03203a7ad2459a47771ef3bd4f336bf7e1ae96ddb0b041e995b99bc9387f5330"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 3
+converted: 2026-12-06
+---
 
-02.12.2019 
+## Inhaltsverzeichnis
 
-Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 53133 Bonn 
+- [Ergänzung der Technischen Richtlinie TR-03153](#erg-nzung-der-technischen-richtlinie-tr-03153)
+- [1.1 Terminologie](#1-1-terminologie)
+- [Abbildung 4, Seite 16:](#abbildung-4-seite-16)
 
-E-Mail: registrierkassen@bsi.bund.de Internet: https://www.bsi.bund.de © Bundesamt für Sicherheit in der Informationstechnik 2019 
+<!-- page: 0 -->
 
-Inhaltsverzeichnis 
+![Figure](images/image_000000_5c768a94bf8e08b2.png)
 
-## Inhaltsverzeichnis 
+Bundesamt
+für Sicherheit in der
+Informationstechnik
 
-|1|Einleitung...............................................................................................................................................................................................|5|
-|---|---|---|
-|1.1|Terminologie.................................................................................................................................................................................|5|
-|2|Klarstellungen......................................................................................................................................................................................|6|
-||Literaturverzeichnis..........................................................................................................................................................................|8|
+## Ergänzung der Technischen Richtlinie TR-03153
 
+02.12.2019
 
+![Figure](images/image_000001_3950654492686ef0.png)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 1 -->
 
-3 
+Bundesamt für Sicherheit in der Informationstechnik
 
-Einleitung 1 
+Postfach 20 03 63
 
-## 1 Einleitung 
+53133 Bonn
 
-Die Technische Richtlinie BSI TR-03153 [TR-03153] spezifiziert verbindliche Vorgaben an die Technische Sicherheitseinrichtung, mit denen die digitalen Grundaufzeichnungen eines elektronischen Aufzeichnungssystems gemäß § 146a (1) der Abgabenordnung geschützt werden müssen. 
+E-Mail: registrierkassen@bsi.bund.de
 
-Der Fokus der Technischen Richtlinie BSI TR-03153 [TR-03153] liegt auf der Definition von Mindestanforderungen an die Interoperabilität. 
+Internet: https://www.bsi.bund.de
 
-Dieses Dokument enthält Klarstellungen zur Version 1.0.1 der Technischen Richtlinie BSI TR-03153 [TR03153]. 
+© Bundesamt für Sicherheit in der Informationstechnik 2019
 
-## 1.1 Terminologie 
+<!-- page: 2 -->
 
-Um die Erkennbarkeit von Änderungen in diesem Dokument zu verbessern, werden an einigen Stellen farbliche Markierungen genutzt. Um die Lesbarkeit des Dokumentes beizubehalten, wird dies nur an Stellen genutzt, an denen dies für die Erkennung der Klarstellungen förderlich ist. 
+# Inhaltsverzeichnis
 
-In diesem Dokument wird gelb markierter Text verwendet um anzuzeigen, dass die markierten Wörter oder Zeichen neu sind.  Rot markierte Wörter oder Zeichen zeigen an, dass das markierte Wort oder Zeichen falsch ist. Grün markierte Wörter oder Zeichen zeigen an, dass das markierte Wort oder Zeichen richtig ist. 
+1 Einleitung....5
 
-Bundesamt für Sicherheit in der Informationstechnik 
+1.1 Terminologie....5
 
-5 
+2 Klarstellungen....6
 
-2 Klarstellungen 
+Literaturverzeichnis....8
 
-## 2 Klarstellungen 
+<!-- page: 3 -->
 
-Dieses Kapitel enthält Klarstellungen zur aktuellen Version BSI TR-03153 [TR-03153]. 
+# 1 Einleitung
 
-Nachfolgend wird aufgezählt, welche Satzteile, Aufzählungen oder Tabellen ersetzt oder ergänzt werden. 
+Die Technische Richtlinie BSI TR-03153 [TR-03153] spezifiziert verbindliche Vorgaben an die Technische Sicherheitseinrichtung, mit denen die digitalen Grundaufzeichnungen eines elektronischen Aufzeichnungssystems gemäß § 146a (1) der Abgabenordnung geschützt werden müssen.
 
-## **Abbildung 4, Seite 16:** 
+Der Fokus der Technischen Richtlinie BSI TR-03153 [TR-03153] liegt auf der Definition von Mindestanforderungen an die Interoperabilität.
 
-Ersetzen der Abbildung 4. In der originalen Abbildung 4 führte die gestrichelte Linie des oberen rechten grauen Feldes zum falschen Pfeil. 
+Dieses Dokument enthält Klarstellungen zur Version 1.0.1 der Technischen Richtlinie BSI TR-03153 [TR-03153].
 
+## 1.1 Terminologie
 
-![](markdown/tr/TR-03153_Ergaenzung/TR-03153_Ergaenzung.pdf-0005-06.png)
+Um die Erkennbarkeit von Änderungen in diesem Dokument zu verbessern, werden an einigen Stellen farbliche Markierungen genutzt. Um die Lesbarkeit des Dokumentes beizubehalten, wird dies nur an Stellen genutzt, an denen dies für die Erkennung der Klarstellungen förderlich ist.
 
+In diesem Dokument wird gelb markierter Text verwendet um anzuzeigen, dass die markierten Wörter oder Zeichen neu sind. Rot markierte Wörter oder Zeichen zeigen an, dass das markierte Wort oder Zeichen falsch ist. Grün markierte Wörter oder Zeichen zeigen an, dass das markierte Wort oder Zeichen richtig ist.
 
-_Abbildung 4: Datenfluss bei der Verwendung der TSE_ 
+<!-- page: 4 -->
 
-## **Kapitel 4.1, Seite 25** 
+# 2 Klarstellungen
 
-Ergänzung zu Punkt 5: 
+Dieses Kapitel enthält Klarstellungen zur aktuellen Version BSI TR-03153 [TR-03153].
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Nachfolgend wird aufgezählt, welche Satzteile, Aufzählungen oder Tabellen ersetzt oder ergänzt werden.
 
-6 
+## Abbildung 4, Seite 16:
 
-Klarstellungen  2 
+Ersetzen der Abbildung 4. In der originalen Abbildung 4 führte die gestrichelte Linie des oberen rechten grauen Feldes zum falschen Pfeil.
 
-„Das Sicherheitsmodul MUSS ein Zurücksetzen des Signaturzählers für einen Schlüssel verhindern“ 
+![Figure](images/image_000002_b14276a4e008b2e6.png)
 
-## **Kapitel 5.2, Seite 29, Tabelle 6:** 
+### Kapitel 4.1, Seite 25
 
-In Tabelle 6 wird in der elften Zeile und ersten Spalte „deleteSecuredData“ durch „deleteStoredData“ ersetzt. 
+Ergänzung zu Punkt 5:
 
-|**Name**|**Zweck**|
-|---|---|
-|...|...|
-|exportSerialNumbers|Ausgabe der Hashwerte über die öffentlichen Schlüssel der Schlüsselpaare, deren<br>geheime Schlüssel für die Erzeugung von Prüfwerten in den verschiedenen Typen<br>von Log-Nachrichten verwendet werden.|
-|delete<br>StoredData|Löschen der gesicherten Anwendungsdaten, Systemnachrichten und Audit-Daten<br>sowie den korrespondierenden Protokolldaten im Speicher der Technischen<br>Sicherheitseinrichtung.|
-|readLogMessage|Ausgabe der zuletzt erzeugten Log-Nachricht.|
-|...|...|
+<!-- page: 5 -->
 
+„Das Sicherheitsmodul MUSS ein Zurücksetzen des Signaturzählers für einen Schlüssel verhindern“
 
+# Kapitel 5.2, Seite 29, Tabelle 6:
 
-_Tabelle 6: Übersicht über die Funktionen der Einbindungsschnittstelle_ 
+In Tabelle 6 wird in der elften Zeile und ersten Spalte „deleteSecuredData“ durch „deleteStoredData“ ersetzt.
 
-## **Kapitel 7.5, Seite 34:** 
+<table><tr><td>Name</td><td>Zweck</td></tr><tr><td>...</td><td>...</td></tr><tr><td>exportSerialNumbers</td><td>Ausgabe der Hashwerte über die öffentlichen Schlüssel der Schlüsselpaare, deren geheime Schlüssel für die Erzeugung von Prüfwerten in den verschiedenen Typen von Log-Nachrichten verwendet werden.</td></tr><tr><td>deleteStoredData</td><td>Löschen der gesicherten Anwendungsdaten, Systemnachrichten und Audit-Daten sowie den korrespondierenden Protokolldaten im Speicher der Technischen Sicherheitseinrichtung.</td></tr><tr><td>readLogMessage</td><td>Ausgabe der zuletzt erzeugten Log-Nachricht.</td></tr><tr><td>...</td><td>...</td></tr></table>
 
-Ergänzung zum Absatz 2: 
+Tabelle 6: Übersicht über die Funktionen der Einbindungsschnittstelle
 
-“Wie in der Technischen Richtlinie BSI TR-03111  [TR-03111], Kapitel 3.2.1 weiter ausgeführt, MUSS der Schlüssel im „Uncompressed encoding“ für die Hashwertberechnung verwendet werden. Konkret MUSS auf ein vorgestelltes 0x04 erst die x-Koordinate und dann die y-Koordinate des Schlüssels als Oktettstring folgen.“ 
+# Kapitel 7.5, Seite 34:
 
-## **Kapitel 7.6, Seite 34:** 
+Ergänzung zum Absatz 2:
 
-Präzisierung zum Absatz 3, Satz 1: 
+“Wie in der Technischen Richtlinie BSI TR-03111 [TR-03111], Kapitel 3.2.1 weiter ausgeführt, MUSS der Schlüssel im „Uncompressed encoding“ für die Hashwertberechnung verwendet werden. Konkret MUSS auf ein vorgestelltes 0x04 erst die x-Koordinate und dann die y-Koordinate des Schlüssels als Oktettstring folgen.“
 
-"Im Rahmen der erforderlichen CC-Zertifizierung MUSS die Konformität zu den folgenden Schutzprofilen nachgewiesen werden: 
+# Kapitel 7.6, Seite 34:
 
-- Anwendung: BSI-CC-PP-0105 (SMAERS) 
+Präzisierung zum Absatz 3, Satz 1:
 
-- Hardware und Betriebssystem: BSI-CC-PP-0104 (CSP) in der Konfiguration nach BSI-CC-PP-0107 (Time Stamp Service and Audit) oder BSI-CC-PP-0108 (Time Stamp Service, Audit and Clustering) 
+"Im Rahmen der erforderlichen CC-Zertifizierung MUSS die Konformität zu den folgenden Schutzprofilen nachgewiesen werden:
 
-Bei „Cloud”-basierten Lösungen kann die Komponente CSP in einem sicheren Rechenzentrum zentral betrieben werden. Wird ein hinreichend hohes physikalisches und organisatorisches Sicherheitsniveau für das  Rechenzentrum  nachgewiesen,  kann alternativ eine  Sicherheitszertifizierung nach folgenden Schutzprofilen erfolgen: 
+• Anwendung: BSI-CC-PP-0105 (SMAERS)
 
-- Anwendung: BSI-CC-PP-0105 (SMAERS) 
+- Hardware und Betriebssystem: BSI-CC-PP-0104 (CSP) in der Konfiguration nach BSI-CC-PP-0107 (Time Stamp Service and Audit) oder BSI-CC-PP-0108 (Time Stamp Service, Audit and Clustering)
 
-- Hardware und Betriebssystem: BSI-CC-PP-0111 (CSP Light) in der Konfiguration nach BSI-CC-PP0113 (Time Stamp Service, Audit and Clustering).“ 
+Bei „Cloud“-basierten Lösungen kann die Komponente CSP in einem sicheren Rechenzentrum zentral betrieben werden. Wird ein hinreichend hohes physikalisches und organisatorisches Sicherheitsniveau für das Rechenzentrum nachgewiesen, kann alternativ eine Sicherheitszertifizierung nach folgenden Schutzprofilen erfolgen:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• Anwendung: BSI-CC-PP-0105 (SMAERS)
 
-7 
+- Hardware und Betriebssystem: BSI-CC-PP-0111 (CSP Light) in der Konfiguration nach BSI-CC-PP-0113 (Time Stamp Service, Audit and Clustering).“
 
-Literaturverzeichnis 
+<!-- page: 6 -->
 
-## Literaturverzeichnis 
+# Literaturverzeichnis
 
-[TR-03111] BSI: Technical Guideline BSI TR-03111 "Elliptic Curve Cryptography", Version 2.10, 201806-01 
+[TR-03111] BSI: Technical Guideline BSI TR-03111 "Elliptic Curve Cryptography", Version 2.10, 2018-06-01
 
-[TR-03153] BSI: Technische Richtlinie BSI TR-03153 "Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme", Version 1.0.1, 20.12.2018 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-8 
-
+[TR-03153] BSI: Technische Richtlinie BSI TR-03153 "Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme", Version 1.0.1, 20.12.2018

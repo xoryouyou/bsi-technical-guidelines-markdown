@@ -1,1116 +1,823 @@
+---
+source: "tr/TR_De_Mail_PVD_IO.pdf"
+doc: "TR_De_Mail_PVD_IO"
+pages: 26
+sha256: "07a49587db100dde9e6cf8168901b6efb706a5ccca7ddb5a463f14fa10a8c194"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 0
+converted: 2026-12-06
+---
 
-![](markdown/tr/TR_De_Mail_PVD_IO/TR_De_Mail_PVD_IO.pdf-0001-00.png)
+## Inhaltsverzeichnis
 
+- [2.1 Nachrichten](#2-1-nachrichten)
+- [3.1 Header](#3-1-header)
+- [3.1.2 X-de-mail-confirmation-of-dispatch](#3-1-2-x-de-mail-confirmation-of-dispatch)
+- [3.1.3 X-de-mail-confirmation-of-receipt](#3-1-3-x-de-mail-confirmation-of-receipt)
+- [3.1.4 X-de-mail-confirmation-of-retrieve](#3-1-4-x-de-mail-confirmation-of-retrieve)
+- [3.1.5 X-de-mail-authoritative](#3-1-5-x-de-mail-authoritative)
+- [3.1.6 X-de-mail-private](#3-1-6-x-de-mail-private)
+- [3.1.11 X-de-mail-originator-provider](#3-1-11-x-de-mail-originator-provider)
+- [3.1.22 Envelope-to](#3-1-22-envelope-to)
+- [3.4.1 Präsentation und Signatur besonderer Nachrichtentypen](#3-4-1-pr-sentation-und-signatur-besonderer-nachrichtentypen)
+- [3.5 Bestätigungs- und Meldungsnachrichten](#3-5-best-tigungs-und-meldungsnachrichten)
+- [3.6 Export und Import](#3-6-export-und-import)
 
+<!-- page: 0 -->
 
-![](markdown/tr/TR_De_Mail_PVD_IO/TR_De_Mail_PVD_IO.pdf-0001-01.png)
+# BSI – Technische Richtlinie
 
+Bezeichnung: Postfach- und Versanddienst
+Interoperabilitätsspezifikation
 
-BSI – Technische Richtlinie Bezeichnung: Postfach- und Versanddienst Interoperabilitätsspezifikation Anwendungsbereich: De-Mail Kürzel: BSI – TR 01201 Teil 3.4 Version: 1.8 
+Anwendungsbereich: De-Mail
 
-Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 53133 Bonn Tel.: +49 22899 9582-0 E-Mail: de-mail@bsi.bund.de Internet: https://www.bsi.bund.de © Bundesamt für Sicherheit in der Informationstechnik 2024 
+Kürzel: BSI – TR 01201 Teil 3.4
 
-## **Inhaltsverzeichnis** 
+Version: 1.8
 
-|1|Einleitung....................................................................................................................................4|
-|---|---|
-|2|Datenstrukturen...........................................................................................................................5|
-|2.1|Nachrichten..........................................................................................................................................5|
-|3|Datenformate...............................................................................................................................6|
-|3.1|Header..................................................................................................................................................6|
-|3.2|Automatische Weiterleitung von Nachrichten...................................................................................16|
-|3.3|Nachsendung von Nachrichten..........................................................................................................17|
-|3.4|Body...................................................................................................................................................17|
-|3.5|Bestätigungs- und Meldungsnachrichten...........................................................................................17|
-|3.6|Export und Import..............................................................................................................................23|
-|4|Versionsübersicht......................................................................................................................24|
+<!-- page: 1 -->
 
+Bundesamt für Sicherheit in der Informationstechnik
 
+Postfach 20 03 63
 
-## **Tabellenverzeichnis** 
+53133 Bonn
 
-Tabelle 1: Übersicht der Header von De-Mail-Nachrichten................................................................8 Tabelle 2: Felddefinition des Feld X-de-mail-confirmation-of-dispatch.............................................8 Tabelle 3: Felddefinition des Feld X-de-mail-confirmation-of-receipt................................................9 Tabelle 4: Felddefinition des Feld X-de-mail-confirmation-of-retrieve..............................................9 Tabelle 5: Felddefinition des Feld X-de-mail-authoritative.................................................................9 Tabelle 6: Felddefinition des Feld X-de-mail-private..........................................................................9 Tabelle 7: Felddefinition des Feld X-de-mail-sender.........................................................................10 Tabelle 8: Felddefinition des Feld X-de-mail-chosen-recipient.........................................................10 Tabelle 9: Felddefinition des Feld X-de-mail-auth-level...................................................................10 Tabelle 10: Felddefinition des Feld X-de-mail-auth-mechanism.......................................................11 Tabelle 11: Felddefinition des Feld X-de-mail-originator-provider..................................................11 Tabelle 12: Wertdefinitionen des Feld X-de-mail-message-type.......................................................11 Tabelle 13: Felddefinition des Feld X-de-mail-message-type...........................................................12 Tabelle 14: Felddefinition des Feld X-de-mail-integrity....................................................................12 Tabelle 15: Felddefinition des Feld X-de-mail-signature-certificate.................................................12 Tabelle 16: Felddefinition des Feld X-de-mail-actual-recipient........................................................13 Tabelle 17: Felddefinition des Feld X-de-mail-version.....................................................................13 Tabelle 18: Felddefinition des Feld X-de-mail-private-id..................................................................13 Tabelle 19: Felddefinition des Feld X-de-mail-message-id...............................................................13 Tabelle 20: Felddefinition des Feld X-de-mail-account-holder.........................................................14 Tabelle 21: Felddefinition des Feld X-de-mail-notification-type.......................................................14 Tabelle 22: Wertdefinitionen des Feld X-de-mail-notification-type..................................................14 Tabelle 23: Elemente der Bestätigungsnachricht...............................................................................20 Tabelle 24: Metadaten der Bestätigungsnachricht..............................................................................20 Tabelle 25: Elemente der Meldungsnachricht....................................................................................20 Tabelle 26: Versionsübersicht............................................................................................................25 
+Tel.: +49 22899 9582-0
 
-Bundesamt für Sicherheit in der Informationstechnik 
+E-Mail: de-mail@bsi.bund.de
 
-3 
+Internet: https://www.bsi.bund.de
 
-1 Einleitung 
+© Bundesamt für Sicherheit in der Informationstechnik 2024
 
-## **1 Einleitung** 
+<!-- page: 2 -->
 
-Dieses Modul ist Bestandteil von [TR DM PVD M]. Hier werden Datenstrukturen und Datenformate des Postfach- und Versanddienstes spezifiziert. 
+# Inhaltsverzeichnis
 
-Bundesamt für Sicherheit in der Informationstechnik 
+1 Einleitung......4
 
-4 
+2 Datenstrukturen....5
 
-2 Datenstrukturen 
+2.1 Nachrichten....5
 
-## **2 Datenstrukturen** 
+3 Datenformate....6
 
-Im PVD sind insbesondere „Nachrichten“, „Bestätigungsnachrichten“ und „Meldungsnachrichten“ zu unterscheiden. In diesem Dokument werden die Elemente dieser Datenstrukturen bestimmt und definiert. Diese Datenstrukturen dienen als Grundlage zur Bestimmung der Datenformate und deren Kodierungen. 
+3.1 Header....6
 
-Bestätigungsnachrichten sind Nachrichten, die die vom PVD erstellten Bestätigungen über den Zustand einer Nachricht, wie bspw. für den Versand oder die Zustellung von Nachrichten, im Nachrichten-Body beinhalten. 
+3.2 Automatische Weiterleitung von Nachrichten....16
 
-Meldungsnachrichten sind Nachrichten, die vom PVD erstellt werden, um den Nutzern Informationen über bestimmte Ereignisse zukommen zu lassen. Die zu übermittelnde Meldung ist im Nachrichten-Body der Nachricht enthalten. Meldungen können aber auch über andere Kommunikationsschnittstellen dem Nutzer bekannt gemacht werden, bspw. als Text auf einer Webseite, wenn ein Webbrowser verwendet wird. 
+3.3 Nachsendung von Nachrichten....17
 
-## **2.1 Nachrichten** 
+3.4 Body....17
 
-Nachrichten müssen aus Metadaten und dem Nachrichten-Body (siehe Abschnitte 2.1.1 und 2.1.2) bestehen. Nachrichten bzw. Teile der Nachrichten können vom Sender (clientseitig) elektronisch signiert und/oder verschlüsselt werden. 
+3.5 Bestätigungs- und Meldungsnachrichten....17
 
-Von Nachrichten ist konzeptuell ein Nachrichtenentwurf als Vorstufe zu einer Nachricht zu unterscheiden. Eine Nachricht, die noch nicht vom Postfachdienst vollständig entgegengenommen und für den Versand vorbereitet worden ist, gilt als Nachrichtenentwurf. Eine Nachricht ist für den Versand vorbereitet, wenn die Metadaten in der Nachricht durch den Postfachdienst gesetzt worden sind. 
+3.6 Export und Import....23
 
-De-Mail-Nachrichten müssen mindestens aus den nachfolgend beschriebenen Komponenten bestehen. 
+4 Versionsübersicht....24
 
-## **2.1.1 Metadaten** 
+# Tabellenverzeichnis
 
-Die Metadaten müssen zusammen mit der Nachricht übermittelt und an entsprechender Stelle im Kontrollfluss des PVD ausgewertet werden. In Abhängigkeit der eingestellten Werte werden die dazu vorgesehenen Aktivitäten ausgeführt. 
+Tabelle 1: Übersicht der Header von De-Mail-Nachrichten....8
 
-## **2.1.2 Nachrichten-Body** 
+Tabelle 2: Felldefinition des Feld X-de-mail-confirmation-of-dispatch....8
 
-Innerhalb eines Nachrichten-Body können beliebig viele Abschnitte (multipart) enthalten sein. 
+Tabelle 3: Felldefinition des Feld X-de-mail-confirmation-of-receipt....9
 
-## **2.1.3 Clientseitige Signatur und Verschlüsselung** 
+Tabelle 4: Felldefinition des Feld X-de-mail-confirmation-of-retrieve....9
 
-Durch den Nutzer elektronisch signierte und / oder Ende-zu-Ende verschlüsselte Nachrichten oder Nachrichtenanhänge müssen bei De-Mail verlustfrei weitergeleitet werden. 
+Tabelle 5: Felldefinition des Feld X-de-mail-authoritative....9
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 6: Felldefinition des Feld X-de-mail-private....9
 
-5 
+Tabelle 7: Felldefinition des Feld X-de-mail-sender....10
 
-3 Datenformate 
+Tabelle 8: Felldefinition des Feld X-de-mail-chosen-recipient....10
 
-## **3 Datenformate** 
+Tabelle 9: Felldefinition des Feld X-de-mail-auth-level....10
 
-Eine De-Mail-Nachricht ist eine Internet-E-Mail gemäß [RFC2822], die die im Folgenden genannte Strukturmerkmale besitzt. Insbesondere enthält sie die von der [TR DM PVD FU] geforderten Metadaten zur Steuerung des PVD. 
+Tabelle 10: Felldefinition des Feld X-de-mail-auth-mechanism....11
 
-## **3.1 Header** 
+Tabelle 11: Felldefinition des Feld X-de-mail-originator-provider....11
 
-Die Verarbeitung der De-Mail-Nachrichten im PVD wird gesteuert mit Hilfe von zusätzlichen Metafeldern im Header der Nachricht. De-Mail-spezifische Metadaten müssen als X-Header-Zeilen kodiert werden. Es gelten alle allgemeinen Regeln des RFC 2822 für Header-Zeilen. Im Sinne des RFC sind X-Header-Zeilen „Optional fields“ (RFC 2822 Abschnitt 3.6.8). Durch die Kodierung der Metadaten als X-Header-Zeilen wird eine De-Mail-Nachricht zu einer speziellen Form einer RFC2822-Mail. Bereits vorhandene Header-Felder, die nicht De-Mail-spezifisch sind, sollten in der Nachricht belassen werden. 
+Tabelle 12: Wertdefinitionen des Feld X-de-mail-message-type....11
 
-Bei der Verarbeitung der X-Header muss die Groß-/ Kleinschreibung der Namen ignoriert werden. Der X-Header-Name sollte klein geschrieben werden. 
+Tabelle 13: Felldefinition des Feld X-de-mail-message-type....12
 
-## **3.1.1 Übersicht über die Header von De-Mail-Nachrichten** 
+Tabelle 14: Felldefinition des Feld X-de-mail-integrity....12
 
-Die Metadaten einer De-Mail-Nachricht müssen wie folgt durch X-Header-Zeilen und E-MailHeader-Zeilen abgebildet werden: 
+Tabelle 15: Felldefinition des Feld X-de-mail-signature-certificate....12
 
-|**_Nr._**|**_Bezeichnung_**|**_Header-Name_**|**_Nachrichtentypen12_**|**_Nachrichtentypen12_**|**_Nachrichtentypen12_**|**_Nachrichtentypen12_**|**_Nachrichtentypen12_**|
-|---|---|---|---|---|---|---|---|
-||||**_N_**|**_B_**|**_M_**|**_I_**|**_W/F3_**|
-|1|Versandbestätigung|X-de-mail-confirmation-<br>of-dispatch|XX||||wie original<br>Bestätigung wird<br>nicht beim<br>Versand einer<br>Weiterleitung<br>oder<br>Nachsendung<br>erzeugt|
+Tabelle 16: Felldefinition des Feld X-de-mail-actual-recipient....13
 
+Tabelle 17: Felldefinition des Feld X-de-mail-version....13
 
+Tabelle 18: Felldefinition des Feld X-de-mail-private-id....13
 
-> 1 N=Normale De-Mail-Nachricht, B=Bestätigungsnachricht, M=Meldungsnachricht, I=Ident-Bestätigungsnachricht, W/F weitergeleitete und nachgesendete Nachrichten 
+Tabelle 19: Felldefinition des Feld X-de-mail-message-id....13
 
-> 2 XX = muss vorhanden sein, X = kann vorhanden sein, leer = darf nicht vorhanden sein 
+Tabelle 20: Felldefinition des Feld X-de-mail-account-holder....14
 
-- 3 Weitergeleitete und nachgesendete Nachrichten 
+Tabelle 21: Felldefinition des Feld X-de-mail-notification-type....14
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 22: Wertdefinitionen des Feld X-de-mail-notification-type....14
 
-6 
+Tabelle 23: Elemente der Bestätigungsnachricht....20
 
-3 Datenformate 
+Tabelle 24: Metadaten der Bestätigungsnachricht....20
 
-|**_Nr._**|**_Bezeichnung_**|**_Header-Name_**|**_Nachrichtentypen_**|**_Nachrichtentypen_**|**_Nachrichtentypen_**|**_Nachrichtentypen_**|**_Nachrichtentypen_**|
-|---|---|---|---|---|---|---|---|
-|2|Eingangsbestätigung|X-de-mail-confirmation-<br>of-receipt|XX||||wie original<br>Bestätigung wird<br>nicht beim<br>Eingang einer<br>Weiterleitung,<br>sondern nur beim<br>Eingang einer<br>Nachsendung<br>erzeugt|
-|3|Abholbestätigung|X-de-mail-confirmation-<br>of-retrieve|XX||||wie original<br>Bestätigung wird<br>nicht beim<br>Eingang einer<br>Weiterleitung,<br>sondern nur beim<br>Eingang einer<br>Nachsendung<br>erzeugt|
-|4|Absenderbestätigt|X-de-mail-authoritative|XX||||wie original|
-|5|Persönlich|X-de-mail-private|XX|wie<br>ori-<br>gi-<br>nal||XX|wie original|
-|6|Absender-Adresse|X-de-mail-sender|XX|XX|XX|XX|wie original|
-|7|Empfänger-Adresse(n)<br>(auch für CC, BCC)|X-de-mail-chosen-<br>recipient|XX|XX|XX|XX|wie original|
-|8|Betreff|Subject|XX|XX|XX|XX|wie original|
-|9|Nachrichten-Kennung<br>des Absenders|X-de-mail-private-id|X|X|X||wie original|
-|10|Antwort-Adresse|Reply-To|X|X|X|X|wie original|
-|11|Authentisierungs-<br>niveau|X-de-mail-auth-level|XX|X|X|X|wie original|
-|12|Authentisierungs-<br>Mechanismus|X-de-mail-auth-<br>mechanism|XX|X|X|X|wie original|
-|13|Versanddatum und -<br>Zeit|Date|XX|XX|XX|XX|wie original|
-|14|De-Mail-Message-ID|X-de-mail-message-id|XX|XX|XX|XX|wie original|
-|15|De-Mail-Server|X-de-mail-originator-<br>provider|XX|XX|XX|XX|wie original|
+Tabelle 25: Elemente der Meldungsnachricht....20
 
+Tabelle 26: Versionsübersicht....25
 
+<!-- page: 3 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# 1 Einleitung
 
-7 
+Dieses Modul ist Bestandteil von [TR DM PVD M]. Hier werden Datenstrukturen und Datenformate des Postfach- und Versanddienstes spezifiziert.
 
-3 Datenformate 
+<!-- page: 4 -->
 
-|**_Nr._**|**_Bezeichnung_**|**_Header-Name_**|**_Nachrichtentypen_**|**_Nachrichtentypen_**|**_Nachrichtentypen_**|**_Nachrichtentypen_**|**_Nachrichtentypen_**|
-|---|---|---|---|---|---|---|---|
-|16|Nachrichten-Typ|X-de-mail-message-type|XX|XX|XX|XX|wie original|
-|17|Hashwert / Signatur|X-de-mail-integrity|XX|XX|XX|XX|wie original|
-|18|Signaturzertifikat des<br>DMDA|X-de-mail-signature-<br>certificate|X|XX|X|XX|wie original|
-|19|Empfänger-Adressen<br>für den Transport|X-de-mail-actual-recipient|XX|XX|XX|XX|XX|
-|20|Weiterleitungs-<br>Absender|Resent-To<br>Resent-From<br>Resent-Date<br>Resent-Message-ID|X|X|X|X||
-|21|Weiterleitungs-<br>nachrichten|Envelope-to|X|X|X|X||
-|22|Version der X-Header|X-de-mail-version|XX|XX|XX|XX|wie original|
-|23|Vollständiger Name|X-de-mail-account-holder|XX|||||
-|24|Meldungs-<br>nachrichtentyp|X-de-mail-notification-<br>type|||XX|||
-|25|Absender|From|XX|XX|XX|XX|wie original|
-|26|Message-ID|Message-ID|XX|XX|XX|XX|wie original|
+# 2 Datenstrukturen
 
+Im PVD sind insbesondere „Nachrichten“, „Bestätigungsnachrichten“ und „Meldungsnachrichten“ zu unterscheiden. In diesem Dokument werden die Elemente dieser Datenstrukturen bestimmt und definiert. Diese Datenstrukturen dienen als Grundlage zur Bestimmung der Datenformate und deren Kodierungen.
 
+Bestätigungsnachrichten sind Nachrichten, die die vom PVD erstellten Bestätigungen über den Zustand einer Nachricht, wie bspw. für den Versand oder die Zustellung von Nachrichten, im Nachrichten-Body beinhalten.
 
-_Tabelle 1: Übersicht der Header von De-Mail-Nachrichten_ 
+Meldungsnachrichten sind Nachrichten, die vom PVD erstellt werden, um den Nutzern Informationen über bestimmte Ereignisse zukommen zu lassen. Die zu übermittelnde Meldung ist im Nachrichten-Body der Nachricht enthalten. Meldungen können aber auch über andere Kommunikationsschnittstellen dem Nutzer bekannt gemacht werden, bspw. als Text auf einer Webseite, wenn ein Webbrowser verwendet wird.
 
-Wenn ein Header in der Nachricht doppelt vorkommt, muss der Wert des Header genommen werden, der in der Reihenfolge von oben als erstes steht. 
+## 2.1 Nachrichten
 
-## **3.1.2 X-de-mail-confirmation-of-dispatch** 
+Nachrichten müssen aus Metadaten und dem Nachrichten-Body (siehe Abschnitte 2.1.1 und 2.1.2) bestehen. Nachrichten bzw. Teile der Nachrichten können vom Sender (clientseitig) elektronisch signiert und/oder verschlüsselt werden.
 
-Dieses Feld zeigt an, ob die Versandoption „Versandbestätigung“ gesetzt wurde. Es muss auf „yes“ gesetzt werden, wenn diese Option ausgewählt wurde. 
+Von Nachrichten ist konzeptuell ein Nachrichtentwurf als Vorstufe zu einer Nachricht zu unterscheiden. Eine Nachricht, die noch nicht vom Postfachdienst vollständig entgegengenommen und für den Versand vorbereitet worden ist, gilt als Nachrichtentwurf. Eine Nachricht ist für den Versand vorbereitet, wenn die Metadaten in der Nachricht durch den Postfachdienst gesetzt worden sind.
 
-Wenn das Feld nicht gesetzt ist, wird der Wert standardmäßig auf „no“ gesetzt und entsprechend verarbeitet. 
+De-Mail-Nachrichten müssen mindestens aus den nachfolgend beschriebenen Komponenten bestehen.
 
-|**_Feldname_**|**_Feldwertsyntax_**|**_Werte_**|
-|---|---|---|
-|X-de-mail-confirmation-of-dispatch|Zeichenkette, case<br>sensitive|„yes“, „no“|
+### 2.1.1 Metadaten
 
+Die Metadaten müssen zusammen mit der Nachricht übermittelt und an entsprechender Stelle im Kontrollfluss des PVD ausgewertet werden. In Abhängigkeit der eingestellten Werte werden die dazu vorgesehenen Aktivitäten ausgeführt.
 
+### 2.1.2 Nachrichten-Body
 
-_Tabelle 2: Felddefinition des Feld X-de-mail-confirmation-of-dispatch_ 
+Innerhalb eines Nachrichten-Body können beliebig viele Abschnitte (multipart) enthalten sein.
 
-## **3.1.3 X-de-mail-confirmation-of-receipt** 
+### 2.1.3 Clientseitige Signatur und Verschlüsselung
 
-Dieses Feld zeigt an, ob die Versandoption „Eingangsbestätigung“ gesetzt wurde. Es muss auf „yes“ gesetzt werden, wenn diese Option ausgewählt wurde. 
+Durch den Nutzer elektronisch signierte und / oder Ende-zu-Ende verschlüsselte Nachrichten oder Nachrichtenanhänge müssen bei De-Mail verlustfrei weitergeleitet werden.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 5 -->
 
-8 
+# 3 Datenformate
 
-3 Datenformate 
+Eine De-Mail-Nachricht ist eine Internet-E-Mail gemäß [RFC2822], die die im Folgenden genannte Strukturmerkmale besitzt. Insbesondere enthält sie die von der [TR DM PVD FU] geforderten Metadaten zur Steuerung des PVD.
 
-Wenn das Feld nicht gesetzt ist, wird der Wert standardmäßig auf „no“ gesetzt und entsprechend verarbeitet. 
+## 3.1 Header
 
-|**_Feldname_**|**_Feldwertsyntax_**|**_Werte_**|
-|---|---|---|
-|X-de-mail-confirmation-of-receipt|Zeichenkette, case<br>sensitive|„yes“, „no“|
+Die Verarbeitung der De-Mail-Nachrichten im PVD wird gesteuert mit Hilfe von zusätzlichen Metafeldern im Header der Nachricht. De-Mail-spezifische Metadaten müssen als X-Header-Zeilen kodiert werden. Es gelten alle allgemeinen Regeln des RFC 2822 für Header-Zeilen. Im Sinne des RFC sind X-Header-Zeilen „Optional fields“ (RFC 2822 Abschnitt 3.6.8). Durch die Kodierung der Metadaten als X-Header-Zeilen wird eine De-Mail-Nachricht zu einer speziellen Form einer RFC2822-Mail. Bereits vorhandene Header-Felder, die nicht De-Mail-spezifisch sind, sollten in der Nachricht belassen werden.
 
+Bei der Verarbeitung der X-Header muss die Groß-/ Kleinschreibung der Namen ignoriert werden. Der X-Header-Name sollte klein geschrieben werden.
 
+### 3.1.1 Übersicht über die Header von De-Mail-Nachrichten
 
-_Tabelle 3: Felddefinition des Feld X-de-mail-confirmation-of-receipt_ 
+Die Metadaten einer De-Mail-Nachricht müssen wie folgt durch X-Header-Zeilen und E-Mail-Header-Zeilen abgebildet werden:
 
-## **3.1.4 X-de-mail-confirmation-of-retrieve** 
+<table><tr><td rowspan="2">Nr.</td><td rowspan="2">Bezeichnung</td><td rowspan="2">Header-Name</td><td colspan="5">Nachrichtentypen12</td></tr><tr><td>N</td><td>B</td><td>M</td><td>I</td><td>W/F3</td></tr><tr><td>1</td><td>Versandbestätigung</td><td>X-de-mail-confirmation-of-dispatch</td><td>XX</td><td></td><td></td><td></td><td>wie originalBestätigung wird nicht beim Versand einer Weiterleitung oder Nachsendung erzeugt</td></tr></table>
 
-Dieses Feld zeigt an, ob die Versandoption „Abholbestätigung“ gesetzt wurde. Es muss auf „yes“ gesetzt werden, wenn diese Option ausgewählt wurde. 
+1 N=Normale De-Mail-Nachricht, B=Bestätigungsnachricht, M=Meldungsnachricht, I=Ident-Bestätigungsnachricht, W/F weitergeleitete und nachgesendete Nachrichten
 
-Wenn das Feld nicht gesetzt ist, wird der Wert standardmäßig auf „no“ gesetzt und entsprechend verarbeitet. 
+2 XX = muss vorhanden sein, X = kann vorhanden sein, leer = darf nicht vorhanden sein
 
-|**_Feldname_**|**_Feldwertsyntax_**|**_Werte_**|
-|---|---|---|
-|X-de-mail-confirmation-of-retrieve|Zeichenkette, case<br>sensitive|„yes“, „no“|
+3 Weitergeleitete und nachgesendete Nachrichten
 
+<!-- page: 6 -->
 
+<table><tr><td>Nr.</td><td>Bezeichnung</td><td>Header-Name</td><td colspan="5">Nachrichtentypen</td></tr><tr><td>2</td><td>Eingangsbestätigung</td><td>X-de-mail-confirmation-of-receipt</td><td>XX</td><td></td><td></td><td></td><td>wie originalBestätigung wird nicht beim Eingang einer Weiterleitung, sondern nur beim Eingang einer Nachsendung erzeugt</td></tr><tr><td>3</td><td>Abholbestätigung</td><td>X-de-mail-confirmation-of-retrieve</td><td>XX</td><td></td><td></td><td></td><td>wie originalBestätigung wird nicht beim Eingang einer Weiterleitung, sondern nur beim Eingang einer Nachsendungerzeugt</td></tr><tr><td>4</td><td>Absenderbestätigt</td><td>X-de-mail-authoritative</td><td>XX</td><td></td><td></td><td></td><td>wie original</td></tr><tr><td>5</td><td>Persönlich</td><td>X-de-mail-private</td><td>XX</td><td>wie original</td><td></td><td>XX</td><td>wie original</td></tr><tr><td>6</td><td>Absender-Adresse</td><td>X-de-mail-sender</td><td>XX</td><td>XX</td><td>XX</td><td>XX</td><td>wie original</td></tr><tr><td>7</td><td>Empfänger-Adresse(n)(auch für CC, BCC)</td><td>X-de-mail-chosen-recipient</td><td>XX</td><td>XX</td><td>XX</td><td>XX</td><td>wie original</td></tr><tr><td>8</td><td>Betreff</td><td>Subject</td><td>XX</td><td>XX</td><td>XX</td><td>XX</td><td>wie original</td></tr><tr><td>9</td><td>Nachrichten-Kennung des Absenders</td><td>X-de-mail-private-id</td><td>X</td><td>X</td><td>X</td><td></td><td>wie original</td></tr><tr><td>10</td><td>Antwort-Adresse</td><td>Reply-To</td><td>X</td><td>X</td><td>X</td><td>X</td><td>wie original</td></tr><tr><td>11</td><td>Authentisierungs-niveau</td><td>X-de-mail-auth-level</td><td>XX</td><td>X</td><td>X</td><td>X</td><td>wie original</td></tr><tr><td>12</td><td>Authentisierungs-Mechanismus</td><td>X-de-mail-auth-mechanism</td><td>XX</td><td>X</td><td>X</td><td>X</td><td>wie original</td></tr><tr><td>13</td><td>Versanddatum und -Zeit</td><td>Date</td><td>XX</td><td>XX</td><td>XX</td><td>XX</td><td>wie original</td></tr><tr><td>14</td><td>De-Mail-Message-ID</td><td>X-de-mail-message-id</td><td>XX</td><td>XX</td><td>XX</td><td>XX</td><td>wie original</td></tr><tr><td>15</td><td>De-Mail-Server</td><td>X-de-mail-originator-provider</td><td>XX</td><td>XX</td><td>XX</td><td>XX</td><td>wie original</td></tr></table>
 
-_Tabelle 4: Felddefinition des Feld X-de-mail-confirmation-of-retrieve_ 
+<!-- page: 7 -->
 
-## **3.1.5 X-de-mail-authoritative** 
+<table><tr><td>Nr.</td><td>Bezeichnung</td><td>Header-Name</td><td colspan="5">Nachrichtentypen</td></tr><tr><td>16</td><td>Nachrichten-Typ</td><td>X-de-mail-message-type</td><td>XX</td><td>XX</td><td>XX</td><td>XX</td><td>wie original</td></tr><tr><td>17</td><td>Hashwert / Signatur</td><td>X-de-mail-integrity</td><td>XX</td><td>XX</td><td>XX</td><td>XX</td><td>wie original</td></tr><tr><td>18</td><td>Signaturzertifikat des DMDA</td><td>X-de-mail-signature-certificate</td><td>X</td><td>XX</td><td>X</td><td>XX</td><td>wie original</td></tr><tr><td>19</td><td>Empfänger-Adressen für den Transport</td><td>X-de-mail-actual-recipient</td><td>XX</td><td>XX</td><td>XX</td><td>XX</td><td>XX</td></tr><tr><td>20</td><td>Weiterleitungs-Absender</td><td>Resent-ToResent-FromResent-DateResent-Message-ID</td><td>X</td><td>X</td><td>X</td><td>X</td><td></td></tr><tr><td>21</td><td>Weiterleitungs-nachrichten</td><td>Envelope-to</td><td>X</td><td>X</td><td>X</td><td>X</td><td></td></tr><tr><td>22</td><td>Version der X-Header</td><td>X-de-mail-version</td><td>XX</td><td>XX</td><td>XX</td><td>XX</td><td>wie original</td></tr><tr><td>23</td><td>Vollständiger Name</td><td>X-de-mail-account-holder</td><td>XX</td><td></td><td></td><td></td><td></td></tr><tr><td>24</td><td>Meldungs-nachrichtentyp</td><td>X-de-mail-notification-type</td><td></td><td></td><td>XX</td><td></td><td></td></tr><tr><td>25</td><td>Absender</td><td>From</td><td>XX</td><td>XX</td><td>XX</td><td>XX</td><td>wie original</td></tr><tr><td>26</td><td>Message-ID</td><td>Message-ID</td><td>XX</td><td>XX</td><td>XX</td><td>XX</td><td>wie original</td></tr></table>
 
-Dieses Feld zeigt an, ob die Versandoption „Absenderbestätigt“ gesetzt wurde. Es muss auf „yes“ gesetzt werden, wenn diese Option ausgewählt wurde. 
+Tabelle 1: Übersicht der Header von De-Mail-Nachrichten
 
-Wenn das Feld nicht gesetzt ist, wird der Wert standardmäßig auf „no“ gesetzt und entsprechend verarbeitet. 
+Wenn ein Header in der Nachricht doppelt vorkommt, muss der Wert des Header genommen werden, der in der Reihenfolge von oben als erstes steht.
 
-|**_Feldname_**|**_Feldwertsyntax_**|**_Werte_**|
-|---|---|---|
-|X-de-mail-authoritative|Zeichenkette, case sensitive|„yes“, „no“|
+## 3.1.2 X-de-mail-confirmation-of-dispatch
 
+Dieses Feld zeigt an, ob die Versandoption „Versandbestätigung“ gesetzt wurde. Es muss auf „yes“ gesetzt werden, wenn diese Option ausgewählt wurde.
 
+Wenn das Feld nicht gesetzt ist, wird der Wert standardmäßig auf „no“ gesetzt und entsprechend verarbeitet.
 
-_Tabelle 5: Felddefinition des Feld X-de-mail-authoritative_ 
+<table><tr><td>Feldname</td><td>Feldwertsyntax</td><td>Werte</td></tr><tr><td>X-de-mail-confirmation-of-dispatch</td><td>Zeichenkette, case sensitive</td><td>„yes“, „no“</td></tr></table>
 
-## **3.1.6 X-de-mail-private** 
+Tabelle 2: Felddefinition des Feld X-de-mail-confirmation-of-dispatch
 
-Dieses Feld zeigt an, ob die Versandoption „Persönlich“ gesetzt wurde. Es muss auf „yes“ gesetzt werden, wenn diese Option ausgewählt wurde. 
+## 3.1.3 X-de-mail-confirmation-of-receipt
 
-Wenn das Feld nicht gesetzt ist, wird der Wert standardmäßig auf „no“ gesetzt und entsprechend verarbeitet. 
+Dieses Feld zeigt an, ob die Versandoption „Eingangsbestätigung“ gesetzt wurde. Es muss auf „yes“ gesetzt werden, wenn diese Option ausgewählt wurde.
 
-|**_Feldname_**|**_Feldwertsyntax_**|**_Werte_**|
-|---|---|---|
-|X-de-mail-private|Zeichenkette, case sensitive|„yes“, „no“|
+<!-- page: 8 -->
 
+Wenn das Feld nicht gesetzt ist, wird der Wert standardmäßig auf „no“ gesetzt und entsprechend verarbeitet.
 
+<table><tr><td>Feldname</td><td>Feldwertsyntax</td><td>Werte</td></tr><tr><td>X-de-mail-confirmation-of-receipt</td><td>Zeichenkette, case sensitive</td><td>„yes“, „no“</td></tr></table>
 
-_Tabelle 6: Felddefinition des Feld X-de-mail-private_ 
+Tabelle 3: Felddefinition des Feld X-de-mail-confirmation-of-receipt
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 3.1.4 X-de-mail-confirmation-of-retrieve
 
-9 
+Dieses Feld zeigt an, ob die Versandoption „Abholbestätigung“ gesetzt wurde. Es muss auf „yes“ gesetzt werden, wenn diese Option ausgewählt wurde.
 
-3 Datenformate 
+Wenn das Feld nicht gesetzt ist, wird der Wert standardmäßig auf „no“ gesetzt und entsprechend verarbeitet.
 
-## **3.1.7 X-de-mail-sender** 
+<table><tr><td>Feldname</td><td>Feldwertsyntax</td><td>Werte</td></tr><tr><td>X-de-mail-confirmation-of-retrieve</td><td>Zeichenkette, case sensitive</td><td>„yes“, „no“</td></tr></table>
 
-Dieses Feld muss die vom Absender gewählte De-Mail-Adresse enthalten, von der die Nachricht versendet wird. 
+Tabelle 4: Felddefinition des Feld X-de-mail-confirmation-of-retrieve
 
-|**_Feldname_**|**_Feldwertsyntax_**|**_Werte_**|
-|---|---|---|
-|X-de-mail-sender|E-Mail-Adresse gemäß RFC<br>2822 „addr-spec“|De-Mail-Adresse gemäß [TR<br>DM ACM FU]|
+## 3.1.5 X-de-mail-authoritative
 
+Dieses Feld zeigt an, ob die Versandoption „Absenderbestätigt“ gesetzt wurde. Es muss auf „yes“ gesetzt werden, wenn diese Option ausgewählt wurde.
 
+Wenn das Feld nicht gesetzt ist, wird der Wert standardmäßig auf „no“ gesetzt und entsprechend verarbeitet.
 
-_Tabelle 7: Felddefinition des Feld X-de-mail-sender_ 
+<table><tr><td>Feldname</td><td>Feldwertsyntax</td><td>Werte</td></tr><tr><td>X-de-mail-authoritative</td><td>Zeichenkette, case sensitive</td><td>„yes“, „no“</td></tr></table>
 
-## **3.1.8 X-de-mail-chosen-recipient** 
+Tabelle 5: Felddefinition des Feld X-de-mail-authoritative
 
-Dieses Feld muss die vom Absender gewählten Empfänger-Adressen, an die die Nachricht versendet wird, beinhalten. Mehr als die BCC-Adresse des jeweiligen BCC-Empfängers darf nicht auf der Empfänger-Seite in den Metadaten enthalten sein. 
+## 3.1.6 X-de-mail-private
 
-Dies ist ein strukturiertes Headerfeld mit der Syntax[4] 
+Dieses Feld zeigt an, ob die Versandoption „Persönlich“ gesetzt wurde. Es muss auf „yes“ gesetzt werden, wenn diese Option ausgewählt wurde.
 
-X-de-mail-chosen-recipient = [FWS] „to“ / „cc“ / „bcc“ [FWS] “=“ [FWS] address-list[5] [FWS] [“;” X-de-mail-chosen-recipient] 
+Wenn das Feld nicht gesetzt ist, wird der Wert standardmäßig auf „no“ gesetzt und entsprechend verarbeitet.
 
-|**_Feldname_**|**_Feldwertsyntax_**|**_Werte_**|
-|---|---|---|
-|X-de-mail-chosen-recipient|X-de-mail-chosen-recipient|Jedes Strukturelement „to“,<br>„cc“ und „bcc“ darf nicht mehr<br>als einmal verwendet werden.|
+<table><tr><td>Feldname</td><td>Feldwertsyntax</td><td>Werte</td></tr><tr><td>X-de-mail-private</td><td>Zeichenkette, case sensitive</td><td>„yes“, „no“</td></tr></table>
 
+Tabelle 6: Felddefinition des Feld X-de-mail-private
 
+<!-- page: 9 -->
 
-_Tabelle 8: Felddefinition des Feld X-de-mail-chosen-recipient_ 
+# 3.1.7 X-de-mail-sender
 
-Falls keine Empfänger in der Nachricht für cc bzw. bcc vorhanden sind, dürfen diese nicht enthalten sein. 
+Dieses Feld muss die vom Absender gewählte De-Mail-Adresse enthalten, von der die Nachricht versendet wird.
 
-Bei der Verwendung von BCC-Empfängern müssen Sonderregeln beachtet werden: 
+<table><tr><td>Feldname</td><td>Feldwertsyntax</td><td>Werte</td></tr><tr><td>X-de-mail-sender</td><td>E-Mail-Adresse gemäß RFC 2822 „addr-spec“</td><td>De-Mail-Adresse gemäß [TR DM ACM FU]</td></tr></table>
 
-Weil die unter „to” und „cc“ aufgeführten Empfänger der Nachricht keine Kenntnisse der BCCEmpfänger haben dürfen, muss die Nachricht mehrfach für den Versand erstellt werden. Dabei ist zu beachten, dass der Hashwert und die Signatur für die Nachrichten mehrfach berechnet und erstellt werden muss. Gleiches gilt auch für die Versandbestätigung, da dort der Hashwert der Nachricht festgehalten wird. 
+Tabelle 7: Felddefinition des Feld X-de-mail-sender
 
-Die Empfänger können ebenfalls im Format der [RFC 2822] "name-addr" Notation genutzt und verarbeitet werden. 
+# 3.1.8 X-de-mail-chosen-recipient
 
-## **3.1.9 X-de-mail-auth-level** 
+Dieses Feld muss die vom Absender gewählten Empfänger-Adressen, an die die Nachricht versendet wird, beinhalten. Mehr als die BCC-Adresse des jeweiligen BCC-Empfängers darf nicht auf der Empfänger-Seite in den Metadaten enthalten sein.
 
-Dieses Feld bezeichnet das Authentisierungsniveau, dem der genutzte Authentisierungsmechanismus zum Zeitpunkt der Erstellung der Nachricht zugeordnet ist. 
+Dies ist ein strukturiertes Headerfeld mit der Syntax $ ^{4} $
 
-_**Feldname Feldwertsyntax mögliche Werte**_ 
+X-de-mail-chosen-recipient = [FWS] „to“ / „cc“ / „bcc“ [FWS] “=“ [FWS] address-list $ ^{5} $  [FWS] [“;” X-de-mail-chosen-recipient]
 
-- 4 ABNF-Notation gemäß RFC 2234 
+<table><tr><td>Feldname</td><td>Feldwertsyntax</td><td>Werte</td></tr><tr><td>X-de-mail-chosen-recipient</td><td>X-de-mail-chosen-recipient</td><td>Jedes Strukturelement „to“, „cc“ und „bcc“ darf nicht mehr als einmal verwendet werden.</td></tr></table>
 
-- 5 Mehrfachbelegung mit „;“ getrennten De-Mail-Adresse 
+Tabelle 8: Felddefinition des Feld X-de-mail-chosen-recipient
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Falls keine Empfänger in der Nachricht für cc bzw. bcc vorhanden sind, dürfen diese nicht enthalten sein.
 
-10 
+Bei der Verwendung von BCC-Empfängern müssen Sonderregeln beachtet werden:
 
-3 Datenformate 
+Weil die unter „to” und „cc“ aufgeführten Empfänger der Nachricht keine Kenntnisse der BCC-Empfänger haben dürfen, muss die Nachricht mehrfach für den Versand erstellt werden. Dabei ist zu beachten, dass der Hashwert und die Signatur für die Nachrichten mehrfach berechnet und erstellt werden muss. Gleiches gilt auch für die Versandbestätigung, da dort der Hashwert der Nachricht festgehalten wird.
 
-X-de-mail-auth-level RFC 2822 „unstructured“ [„normal“, „high“] 
+Die Empfänger können ebenfalls im Format der [RFC 2822] "name-addr" Notation genutzt und verarbeitet werden.
 
-_Tabelle 9: Felddefinition des Feld X-de-mail-auth-level_ 
+# 3.1.9 X-de-mail-auth-level
 
-## **3.1.10 X-de-mail-auth-mechanism** 
+Dieses Feld bezeichnet das Authentisierungsniveau, dem der genutzte
+<MERGE>
 
-Dieses Feld muss die Bezeichnung des Authentisierungsmechanismus beinhalten, mit dem der Absender sich zum Zeitpunkt des Versendens der Nachricht am De-Mail-Konto angemeldet hat. 
+Authentisierungsmechanismus zum Zeitpunkt der Erstellung der Nachricht zugeordnet ist.
 
-Diese Spezifikation legt keine Werte für dieses Feld fest. 
+<table><tr><td>Feldname</td><td>Feldwertsyntax</td><td>mögliche Werte</td></tr></table>
 
-|**_Feldname_**|**_Feldwertsyntax_**|**_mögliche Werte_**|
-|---|---|---|
-|X-de-mail-auth-mechanism|RFC 2822 „unstructured“||
+4 ABNF-Notation gemäß RFC 2234
 
+5 Mehrfachbelegung mit „;“ getrennten De-Mail-Adresse
 
+<!-- page: 10 -->
 
-_Tabelle 10: Felddefinition des Feld X-de-mail-auth-mechanism_ 
+<table><tr><td>X-de-mail-auth-level</td><td>RFC 2822 „unstructured“</td><td>[„normal“, „,high“]</td></tr></table>
 
-## **3.1.11 X-de-mail-originator-provider** 
+Tabelle 9: Felddefinition des Feld X-de-mail-auth-level
 
-Dieses Feld muss eine eindeutige Bezeichnung des De-Mail-Servers beinhalten, der diese Metadaten erstellt. 
+# 3.1.10 X-de-mail-auth-mechanism
 
-|**_Feldname_**|**_Feldwertsyntax_**|**_mögliche Werte_**|
-|---|---|---|
-|X-de-mail-originator-provider|RFC 2822 „domain-part“|FQDN (Full qualified domain<br>name) des DMDA-Servers|
+Dieses Feld muss die Bezeichnung des Authentisierungsmechanismus beinhalten, mit dem der Absender sich zum Zeitpunkt des Versendens der Nachricht am De-Mail-Konto angemeldet hat.
 
+Diese Spezifikation legt keine Werte für dieses Feld fest.
 
+<table><tr><td>Feldname</td><td>Feldwertsyntax</td><td>mögliche Werte</td></tr><tr><td>X-de-mail-auth-mechanism</td><td>RFC 2822 „unstructured“</td><td></td></tr></table>
 
-_Tabelle 11: Felddefinition des Feld X-de-mail-originator-provider_ 
+Tabelle 10: Felddefinition des Feld X-de-mail-auth-mechanism
 
-## **3.1.12 X-de-mail-message-type** 
+## 3.1.11 X-de-mail-originator-provider
 
-Dieses Feld muss den Nachrichtentyp einer Nachricht beinhalten. Innerhalb des PVD sind De-MailNachrichten, Bestätigungs- und Meldungsnachrichten sowie Ident-Bestätigungsnachrichten vorgesehen. 
+Dieses Feld muss eine eindeutige Bezeichnung des De-Mail-Servers beinhalten, der diese Metadaten erstellt.
 
-Folgende Nachrichtentypen sind in dieser Fassung der Spezifikation definiert: 
+<table><tr><td>Feldname</td><td>Feldwertsyntax</td><td>mögliche Werte</td></tr><tr><td>X-de-mail-originator-provider</td><td>RFC 2822 „domain-part“</td><td>FQDN (Full qualified domain name) des DMDA-Servers</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 11: Felddefinition des Feld X-de-mail-originator-provider
 
-11 
+# 3.1.12 X-de-mail-message-type
 
-3 Datenformate 
+Dieses Feld muss den Nachrichtentyp einer Nachricht beinhalten. Innerhalb des PVD sind De-Mail-Nachrichten, Bestätigungs- und Meldungsnachrichten sowie Ident-Bestätigungsnachrichten vorgesehen.
 
-|**_Typ_**|**_Bedeutung_**|
-|---|---|
-|normal|Normale De-Mail-Nachricht|
-|confirmation of dispatch|Versandbestätigung|
-|confirmation of receipt|Eingangsbestätigung|
-|confirmation of retrieve|Abholbestätigung|
-|malware-acknowledge|Bestätigungsnachricht im Falle von gefundener Schadsoftware|
-|malware-notification|Meldungsnachricht im Falle von gefundener Schadsoftware|
-|notification|Meldungsnachricht|
-|identification|Ident-Bestätigungsnachricht (siehe [TR DM ID FU])|
+Folgende Nachrichtentypen sind in dieser Fassung der Spezifikation definiert:
 
+<!-- page: 11 -->
 
+<table><tr><td>Typ</td><td>Bedeutung</td></tr><tr><td>normal</td><td>Normale De-Mail-Nachricht</td></tr><tr><td>confirmation of dispatch</td><td>Versandbestätigung</td></tr><tr><td>confirmation of receipt</td><td>Eingangsbestätigung</td></tr><tr><td>confirmation of retrieve</td><td>Abholbestätigung</td></tr><tr><td>malware-acknowledge</td><td>Bestätigungsnachricht im Falle von gefundener Schadsoftware</td></tr><tr><td>malware-notification</td><td>Meldungsnachricht im Falle von gefundener Schadsoftware</td></tr><tr><td>notification</td><td>Meldungsnachricht</td></tr><tr><td>identification</td><td>Ident-Bestätigungsnachricht (siehe [TR DM ID FU])</td></tr></table>
 
-_Tabelle 12: Wertdefinitionen des Feld X-de-mail-message-type_ 
+Tabelle 12: Wertdefinitionen des Feld X-de-mail-message-type
 
-|**_Feldname_**|**_Feldwertsyntax_**|**_mögliche Werte_**|
-|---|---|---|
-|X-de-mail-message-type|RFC 2822 unstructured|gemäß Tabelle 12, Spalte“Typ”|
+<table><tr><td>Feldname</td><td>Feldwertsyntax</td><td>mögliche Werte</td></tr><tr><td>X-de-mail-message-type</td><td>RFC 2822 unstructured</td><td>gemäß Tabelle 12, Spalte “Typ”</td></tr></table>
 
+Tabelle 13: Felldefinition des Feld X-de-mail-message-type
 
+# 3.1.13 X-de-mail-integrity
 
-_Tabelle 13: Felddefinition des Feld X-de-mail-message-type_ 
+In diesem Feld sind die beiden logischen Header-Felder „Hashwert“ und „Signatur des DMDA“ abgebildet.
 
-## **3.1.13 X-de-mail-integrity** 
+Dieses Feld muss in jeder Nachricht durch den DMDA gesetzt werden. Es muss ein Header nach DomainKeys Identified Mail (DKIM) Signatures [RFC 6376] enthalten sein.
 
-In diesem Feld sind die beiden logischen Header-Felder „Hashwert“ und „Signatur des DMDA“ abgebildet. 
+Nachrichten mit der Versandoption „Absenderbestätigt“ müssen gemäß [RFC 6376] signiert werden. Alle anderen Nachrichten können signiert werden.
 
-Dieses Feld muss in jeder Nachricht durch den DMDA gesetzt werden. Es muss ein Header nach DomainKeys Identified Mail (DKIM) Signatures [RFC 6376] enthalten sein. 
+Die Metadaten, über die der Hashwert erstellt wurde, werden nach Versand durch den Postfachdienst des Absenders im Kontrollfluss des PVD nicht verändert. Über den Hashwert können Integritätsverletzungen erkannt werden.
 
-Nachrichten mit der Versandoption „Absenderbestätigt“ müssen gemäß [RFC 6376] signiert werden. Alle anderen Nachrichten können signiert werden. 
+Als Hashalgorithmus muss eine in [TR 02102] empfohlene Hashfunktion verwendet werden.
 
-Die Metadaten, über die der Hashwert erstellt wurde, werden nach Versand durch den Postfachdienst des Absenders im Kontrollfluss des PVD nicht verändert. Über den Hashwert können Integritätsverletzungen erkannt werden. 
+Die Erstellung und Prüfung des Hashwerts und der Signatur sind in Abschnitt 3.1.21 ausführlich beschrieben.
 
-Als Hashalgorithmus muss eine in [TR 02102] empfohlene Hashfunktion verwendet werden. 
+<table><tr><td>Feldname</td><td>Feldwertsyntax</td><td>mögliche Werte</td></tr><tr><td>X-de-mail-integrity</td><td>RFC 2822 unstructured</td><td>gemäß RFC 6376</td></tr></table>
 
-Die Erstellung und Prüfung des Hashwerts und der Signatur sind in Abschnitt 3.1.21 ausführlich beschrieben. 
+Tabelle 14: Felldefinition des Feld X-de-mail-integrity
 
-|**_Feldname_**|**_Feldwertsyntax_**|**_mögliche Werte_**|
-|---|---|---|
-|X-de-mail-integrity|RFC 2822 unstructured|gemäß RFC 6376|
+# 3.1.14 X-de-mail-signature-certificate
 
+Dieses Feld muss durch den DMDA gesetzt werden, falls das Feld DKIM-Signature eine Signatur enthält (siehe Abschnitt 3.1.13).
 
+<!-- page: 12 -->
 
-_Tabelle 14: Felddefinition des Feld X-de-mail-integrity_ 
+Der Inhalt des Feldes muss das Zertifikat zur qualifizierten elektronischen Signatur der Metadaten enthalten. Das Zertifikat muss im Format X.509 [RFC 5280] als BASE64-Text eingetragen werden.
 
-## **3.1.14 X-de-mail-signature-certificate** 
+<table><tr><td>Feldname</td><td>Feldwertsyntax</td><td>mögliche Werte</td></tr><tr><td>X-de-mail-signature-certificate</td><td>RFC 2822 „unstructured“</td><td>Base64 kodiertes X.509-Zertifikat</td></tr></table>
 
-Dieses Feld muss durch den DMDA gesetzt werden, falls das Feld DKIM-Signature eine Signatur enthält (siehe Abschnitt 3.1.13). 
+Tabelle 15: Felddefinition des Feld X-de-mail-signature-certificate
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# 3.1.15 X-de-mail-actual-recipient
 
-12 
+Dieses Feld muss die tatsächlichen Empfänger-Adressen vom Postfach-Dienst beinhalten.
 
-3 Datenformate 
+Bei Weiterleitungen und Nachsendungen müssen die Empfänger-Adressen umgeschrieben werden. Im Initial-Zustand müssen diese Adressen denen von X-de-mail-chosen-recipient entsprechen.
 
-Der Inhalt des Feldes muss das Zertifikat zur qualifizierten elektronischen Signatur der Metadaten enthalten. Das Zertifikat muss im Format X.509 [RFC 5280] als BASE64-Text eingetragen werden. 
+<table><tr><td>Feldname</td><td>Feldwertsyntax</td><td>mögliche Werte</td></tr><tr><td>X-de-mail-actual-recipient</td><td>x-de-mail-chosen-recipient</td><td>Jedes Strukturelement „to“, „cc“ und „bcc“ darf nicht mehr als einmal verwendet werden</td></tr></table>
 
-|**_Feldname_**|**_Feldwertsyntax_**|**_mögliche Werte_**|
-|---|---|---|
-|X-de-mail-signature-certificate|RFC 2822 „unstructured“|Base64 kodiertes X.509-<br>Zertifikat|
+Tabelle 16: Felddefinition des Feld X-de-mail-actual-recipient
 
+# 3.1.16 X-de-mail-version
 
+Dieses Feld muss mit derjenigen Version der Technischen Richtlinie gefüllt werden, nach der das System zertifiziert ist.. Es dient dazu, bei einer späteren Weiterentwicklung erkennen zu können, nach welchen Spezifikationen die Nachricht erstellt wurde.
 
-_Tabelle 15: Felddefinition des Feld X-de-mail-signature-certificate_ 
+<table><tr><td>Feldname</td><td>Feldwertsyntax</td><td>mögliche Werte</td></tr><tr><td>X-de-mail-version</td><td>RFC 2822 „unstructured“</td><td>1.0, 1.1, 1.2, 1.7</td></tr></table>
 
-## **3.1.15 X-de-mail-actual-recipient** 
+Tabelle 17: Felddefinition des Feld X-de-mail-version
 
-Dieses Feld muss die tatsächlichen Empfänger-Adressen vom Postfach-Dienst beinhalten. 
+# 3.1.17 X-de-mail-private-id
 
-Bei Weiterleitungen und Nachsendungen müssen die Empfänger-Adressen umgeschrieben werden. Im Initial-Zustand müssen diese Adressen denen von X-de-mail-chosen-recipient entsprechen. 
+Dieses Feld dient dem Absender dazu, eine Zuordnung einer versendeten Nachricht zu einer Bestätigungsnachricht durchführen zu können.
 
-|**_Feldname_**|**_Feldwertsyntax_**|**_mögliche Werte_**|
-|---|---|---|
-|X-de-mail-actual-recipient|x-de-mail-chosen-recipient|Jedes Strukturelement „to“,<br>„cc“ und „bcc“ darf nicht mehr<br>als einmal verwendet werden|
+Das Feld kann durch den Versender der Nachricht gesetzt werden. Der DMDA darf das Feld nicht verändern.
 
+Wenn für die Nachricht eine Bestätigungsnachricht erstellt wird, muss das Feld in die Bestätigungsnachricht übernommen werden.
 
+Diese Spezifikation legt keine Werte für dieses Feld fest.
 
-_Tabelle 16: Felddefinition des Feld X-de-mail-actual-recipient_ 
+Die Länge des Feldes beträgt maximal 1024 Zeichen.
 
-## **3.1.16 X-de-mail-version** 
+<table><tr><td>Feldname</td><td>Feldwertsyntax</td><td>mögliche Werte</td></tr></table>
 
-Dieses Feld muss mit derjenigen Version der Technischen Richtlinie gefüllt werden, nach der das System zertifiziert ist.. Es dient dazu, bei einer späteren Weiterentwicklung erkennen zu können, nach welchen Spezifikationen die Nachricht erstellt wurde. 
+<!-- page: 13 -->
 
-|**_Feldname_**|**_Feldwertsyntax_**|**_mögliche Werte_**|
-|---|---|---|
-|X-de-mail-version|RFC 2822 „unstructured“|1.0, 1.1, 1.2, 1.7|
+<table><tr><td>X-de-mail-private-id</td><td>RFC 2822 „unstructured“</td><td></td></tr></table>
 
+Tabelle 18: Felddefinition des Feld X-de-mail-private-id
 
+# 3.1.18 X-de-mail-message-id
 
-_Tabelle 17: Felddefinition des Feld X-de-mail-version_ 
+Dieses Feld enthält für jede Nachricht eine eindeutige Identifikationnummer. Der DMDA muss sicherstellen, dass diese eine Nachricht eindeutig identifizierbar macht.
 
-## **3.1.17 X-de-mail-private-id** 
+Das Feld Message-ID aus [RFC 2822] kann mit dem gleichen Wert gefüllt werden.
 
-Dieses Feld dient dem Absender dazu, eine Zuordnung einer versendeten Nachricht zu einer Bestätigungsnachricht durchführen zu können. 
+<table><tr><td>Feldname</td><td>Feldwertsyntax</td><td>Werte</td></tr><tr><td>X-de-mail-message-id</td><td>RFC 2822 „unstructured“</td><td></td></tr></table>
 
-Das Feld kann durch den Versender der Nachricht gesetzt werden. Der DMDA darf das Feld nicht verändern. 
+Tabelle 19: Felddefinition des Feld X-de-mail-message-id
 
-Wenn für die Nachricht eine Bestätigungsnachricht erstellt wird, muss das Feld in die Bestätigungsnachricht übernommen werden. 
+# 3.1.19 X-de-mail-account-holder
 
-Diese Spezifikation legt keine Werte für dieses Feld fest. 
+Das Feld enthält bei nat. Personen den Namen und die Vornamen bzw. nur das Pseudonym bei Pseudonymadressen und bei Institutionen den Namen oder die Bezeichnung des Kontoinhabers.
 
-Die Länge des Feldes beträgt maximal 1024 Zeichen. 
+Das Feld ist bei allen normalen De-Mails zu setzen.
 
-_**Feldname Feldwertsyntax mögliche Werte**_ 
+<table><tr><td>Feldname</td><td>Feldwertsyntax</td><td>Werte</td></tr><tr><td>X-de-mail-account-holder</td><td>RFC 2822 „unstructured“</td><td></td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 20: Felddefinition des Feld X-de-mail-account-holder
 
-13 
+# 3.1.20 X-de-mail-notification-type
 
-3 Datenformate 
+Dieses Feld enthält eine Typbezeichnung für eine Meldungsnachricht. Das Feld wird nur in Meldungsnachrichten gefüllt.
 
-X-de-mail-private-id RFC 2822 „unstructured“ 
+<table><tr><td>Feldname</td><td>Feldwertsyntax</td><td>Werte</td></tr><tr><td>X-de-mail-notification-type</td><td>RFC 2822 „unstructured“</td><td></td></tr></table>
 
-_Tabelle 18: Felddefinition des Feld X-de-mail-private-id_ 
+Tabelle 21: Felddefinition des Feld X-de-mail-notification-type
 
-## **3.1.18 X-de-mail-message-id** 
+Jede Meldungsnachricht muss genau einen der folgenden Nachrichtentypen enthalten:
 
-Dieses Feld enthält für jede Nachricht eine eindeutige Identifikationnummer. Der DMDA muss sicherstellen, dass diese eine Nachricht eindeutig identifizierbar macht. 
+<!-- page: 14 -->
 
-Das Feld Message-ID aus [RFC 2822] kann mit dem gleichen Wert gefüllt werden. 
+<table><tr><td>Typ</td><td>Bedeutung</td></tr><tr><td>unknown-recipient</td><td>Unbekannter Empfänger</td></tr><tr><td>closed-account</td><td>Geschlossenes Konto</td></tr><tr><td>invalid-format</td><td>Ungültiges Format der De-Mail</td></tr><tr><td>other</td><td>Sonstige Meldungsnachricht (der Anlass erschließt sich aus dem Text der Nachricht)</td></tr></table>
 
-|**_Feldname_**|**_Feldwertsyntax_**|**_Werte_**|
-|---|---|---|
-|X-de-mail-message-id|RFC 2822 „unstructured“||
+Tabelle 22: Wertdefinitionen des Feld X-de-mail-notification-type
 
+# 3.1.21 Berechnung von Hashwert und Signaturen
 
+Die Berechnung des Hashwerts und einer Signatur muss unmittelbar vor der Übergabe der Nachricht an den Versanddienst erfolgen. Die Nachricht muss zu diesem Zeitpunkt die folgenden Bedingungen erfüllen:
 
-_Tabelle 19: Felddefinition des Feld X-de-mail-message-id_ 
+1. Alle Metadaten sind gesetzt.
 
-## **3.1.19 X-de-mail-account-holder** 
+2. Sofern die Nachricht nicht an einen BCC-Empfänger gesendet wird, sind alle BCC-Angaben aus den Metadaten X-de-mail-chosen-recipient entfernt, andernfalls enthält das Feld die BCC-Angabe des Empfängers dieser Blindkopie.
 
-Das Feld enthält bei nat. Personen den Namen und die Vornamen bzw. nur das Pseudonym bei Pseudonymadressen und bei Institutionen den Namen oder die Bezeichnung des Kontoinhabers. 
+3. Alle Header-Zeilen sind gemäß der Längenbeschränkungen von [RFC 2822] „gefoldet“.
 
-Das Feld ist bei allen normalen De-Mails zu setzen. 
+4. Alle Zeilen enden mit CR LF.
 
-|**_Feldname_**|**_Feldwertsyntax_**|**_Werte_**|
-|---|---|---|
-|X-de-mail-account-holder|RFC 2822 „unstructured“||
+5. Alle Header-Zeilen und der Nachrichten-Body sind gemäß [RFC 2045]-[RFC 2049] (MIME) bzw. [RFC 3851] (S/MIME) Encoding normalisiert.
 
+Für die Erstellung der DKIM-Signatur müssen folgende Parameter verwendet werden:
 
+- Der Parameter „c“ (Kanonisierung) muss als Wert „simple/simple“ verwenden.
 
-_Tabelle 20: Felddefinition des Feld X-de-mail-account-holder_ 
+- Der Parameter „l“ (Body-Length) darf nicht verwendet werden. Falls dieser vorhanden ist, muss der Wert ignoriert werden.
 
-## **3.1.20 X-de-mail-notification-type** 
+- Der Parameter „a“ (Hash- und Signaturalgorithmus) muss wie folgt gefüllt werden:
 
-Dieses Feld enthält eine Typbezeichnung für eine Meldungsnachricht. Das Feld wird nur in Meldungsnachrichten gefüllt. 
+■ für Nachrichten, die signiert werden: [Hashalgorithmus]/[Signaturalgorithmus]
 
-|**_Feldname_**|**_Feldwertsyntax_**|**_Werte_**|
-|---|---|---|
-|X-de-mail-notification-type|RFC 2822 „unstructured“||
+■ für Nachrichten, die gehasht werden: [Hashalgorithmus] $ ^{6} $
 
+■ Für den Hashalgorithmus gem. [RFC 5754] müssen folgende Schreibweisen verwendet werden:
 
+- sha256
 
-_Tabelle 21: Felddefinition des Feld X-de-mail-notification-type_ 
+- sha384
 
-Jede Meldungsnachricht muss genau einen der folgenden Nachrichtentypen enthalten: 
+- sha512
 
-Bundesamt für Sicherheit in der Informationstechnik 
+■ Für die Signaturalgorithmen müssen folgende Schreibweisen verwendet werden:
 
-14 
+- rsa für RSA gem. [RFC 5754] (RSASSA-PKCS1-v1_5)
 
-3 Datenformate 
+6 Dies soll die Unterscheidung, ob eine Nachricht signiert ist oder nur ein Hashwert berechnet wurde, insbesondere bei der Prüfung vereinfachen.
 
-|**_Typ_**|**_Bedeutung_**|
-|---|---|
-|unknown-recipient|Unbekannter Empfänger|
-|closed-account|Geschlossenes Konto|
-|invalid-format|Ungültiges Format der De-Mail|
-|other|Sonstige Meldungsnachricht (der Anlass erschließt sich aus dem<br>Text der Nachricht)|
+<!-- page: 15 -->
 
+- ec-dsa für ECDSA gem. [RFC 5754]
 
+- rsassa-pss für RSASSA-PSS gem. [RFC 4056]
 
-_Tabelle 22: Wertdefinitionen des Feld X-de-mail-notification-type_ 
+■ Der DMDA muss die Prüfung all dieser Algorithmen unterstützen. Es dürfen nur Algorithmen eingesetzt werden, die den Vorgaben aus [TR-03116-4] entsprechen.
 
-## **3.1.21 Berechnung von Hashwert und Signaturen** 
+- Der Parameter „q“ muss mit dem Wert „x-header/x-de-mail-signature-certificate“ gefüllt werden, wenn eine Signatur gebildet wird.
 
-Die Berechnung des Hashwerts und einer Signatur muss unmittelbar vor der Übergabe der Nachricht an den Versanddienst erfolgen. Die Nachricht muss zu diesem Zeitpunkt die folgenden Bedingungen erfüllen: 
+- Der Parameter „b“ enthält, wenn die Nachricht signiert wird, den Wert der Signatur gemäß [RFC 6376]. Wenn die Nachricht nicht signiert wird, enthält der Parameter den Hashwert (vgl. header-hash in [RFC 6376]), der in die Signaturberechnung gemäß [RFC 6376] eingegangen wäre.
 
-1. Alle Metadaten sind gesetzt. 
+- Die Hashwertberechnung muss über die Headerfelder (Parameter „h“) in der folgend beschriebenen Reihenfolge erfolgen:
 
-2. Sofern die Nachricht nicht an einen BCC-Empfänger gesendet wird, sind alle BCC-Angaben aus den Metadaten X-de-mail-chosen-recipient entfernt, andernfalls enthält das Feld die BCC-Angabe des Empfängers dieser Blindkopie. 
+■ From
 
-3. Alle Header-Zeilen sind gemäß der Längenbeschränkungen von [RFC 2822] „gefoldet“. 
+■ Date
 
-4. Alle Zeilen enden mit CR LF. 
+■ Message-ID
 
-5. Alle Header-Zeilen und der Nachrichten-Body sind gemäß [RFC 2045]-[RFC 2049] (MIME) bzw. [RFC 3851] (S/MIME) Encoding normalisiert. 
+■ Subject
 
-Für die Erstellung der DKIM-Signatur müssen folgende Parameter verwendet werden: 
+■ Reply-To
 
-- Der Parameter „c“ (Kanonisierung) muss als Wert „simple/simple“ verwenden. 
+■ X-de-mail-confirmation-of-dispatch
 
-- Der Parameter „l“ (Body-Length) darf nicht verwendet werden. Falls dieser vorhanden ist, muss der Wert ignoriert werden. 
+■ X-de-mail-confirmation-of-receipt
 
-- Der Parameter „a“ (Hash- und Signaturalgorithmus) muss wie folgt gefüllt werden: 
+■ X-de-mail-confirmation-of-retrieve
 
-   - für Nachrichten, die signiert werden: [Hashalgorithmus]/[Signaturalgorithmus] 
+■ X-de-mail-authoritative
 
-   - für Nachrichten, die gehasht werden: [Hashalgorithmus][6] 
+■ X-de-mail-private
 
-   - Für den Hashalgorithmus gem. [RFC 5754] müssen folgende Schreibweisen verwendet werden: 
+■ X-de-mail-sender
 
-      - sha256 
+■ X-de-mail-chosen-recipient
 
-      - sha384 
+■ X-de-mail-auth-mechanism
 
-      - sha512 
+■ X-de-mail-auth-level
 
-   - Für die Signaturalgorithmen müssen folgende Schreibweisen verwendet werden: 
+■ X-de-mail-originator-provider
 
-      - rsa für RSA gem. [RFC 5754] (RSASSA-PKCS1-v1_5) 
+■ X-de-mail-message-type
 
-- 6 Dies soll die Unterscheidung, ob eine Nachricht signiert ist oder nur ein Hashwert berechnet wurde, insbesondere bei der Prüfung vereinfachen. 
+■ X-de-mail-version
 
-Bundesamt für Sicherheit in der Informationstechnik 
+■ X-de-mail-private-id (falls vorhanden)
 
-15 
+■ X-de-mail-message-id
 
-3 Datenformate 
+■ X-de-mail-account-holder
 
-      - ec-dsa für ECDSA gem. [RFC 5754] 
+- Wenn ein Header, der in die Signatur einfließt, doppelt vorhanden sein sollte, wird der erste von oben benutzt. Alle weiteren müssen ignoriert werden.
 
-      - rsassa-pss für RSASSA-PSS gem. [RFC 4056] 
+Der Ablauf der Hashwertberechnung muss, wie in [RFC 6376] beschrieben, mit den zuvor erwähnten Parametern erfolgen.
 
-   - Der DMDA muss die Prüfung all dieser Algorithmen unterstützen. Es dürfen nur Algorithmen eingesetzt werden, die den Vorgaben aus [TR-03116-4] entsprechen. 
+<!-- page: 16 -->
 
-- Der Parameter „q“ muss mit dem Wert „x-header/x-de-mail-signature-certificate“ gefüllt werden, wenn eine Signatur gebildet wird. 
+Die Prüfungen der DKIM-Signatur weicht von [RFC 6376] ab. Für die Prüfung des Signaturwerts muss das Zertifikat und der darin enthaltene öffentliche Schlüssel aus dem Feld X-de-mail-signature-certificate genutzt werden. Dieses Zertifikat muss auf Gültigkeit geprüft werden. Der Bezug des öffentlichen Schlüssels darf nicht wie in [RFC 6376] über das DNS erfolgen. Wenn das Feld X-de-mail-signature-certificate nicht vorhanden ist, muss lediglich der Hashwert verglichen werden (vgl. Beschreibung des Parameter „b“).
 
-- Der Parameter „b“ enthält, wenn die Nachricht signiert wird, den Wert der Signatur gemäß [RFC 6376]. Wenn die Nachricht nicht signiert wird, enthält der Parameter den Hashwert (vgl. header-hash in [RFC 6376]), der in die Signaturberechnung gemäß [RFC 6376] eingegangen wäre. 
+## 3.1.22 Envelope-to
 
-- Die Hashwertberechnung muss über die Headerfelder (Parameter „h“) in der folgend beschriebenen Reihenfolge erfolgen: 
+Beim Empfang einer Nachricht müssen alle bereits vorhandenen envelope-to-Header entfernt werden. Danach muss der Header Envelope-to erneut gesetzt werden und mit der SMTP-Informationen rcpt-to, der die eigentliche Empfangsadresse des Postfachs enthält, gefüllt werden.
 
-   - From 
+# 3.2 Automatische Weiterleitung von Nachrichten
 
-   - Date 
+Es müssen die folgenden weiteren Headerfelder nach RFC 2822 hinzugefügt werden, um den Empfänger über die Weiterleitung zu informieren:
 
-   - Message-ID 
+- Resent-To
 
-   - Subject 
+- Resent-From
 
-   - Reply-To 
+- Resent-Date
 
-   - X-de-mail-confirmation-of-dispatch 
+- Resent-Message-ID
 
-   - X-de-mail-confirmation-of-receipt 
+Das Feld X-de-mail-Actual-Recipient muss die neue Empfangsadresse enthalten. Der Inhalt der Nachricht und die in der Signatur enthaltenen Header dürfen nicht verändert werden.
 
-   - X-de-mail-confirmation-of-retrieve 
+Das Feld „To” der Nachricht, die weitergeleitet wird, darf nicht verändert werden.
 
-   - X-de-mail-authoritative 
+# 3.3 Nachsendung von Nachrichten
 
-   - X-de-mail-private 
+Bei der Nachsendung einer Nachricht muss in das Feld X-de-mail-Actual-Recipient die neue Empfangsadresse eingetragen werden. Der Inhalt der Nachricht und die in der Signatur enthaltenen Header dürfen nicht verändert werden.
 
-   - X-de-mail-sender 
+# 3.4 Body
 
-   - X-de-mail-chosen-recipient 
+Der Content eines Nachrichten-Bodys muss MIME-konform (RFC 2045-2049) sein. Besondere strukturelle Anforderungen bestehen für:
 
-   - X-de-mail-auth-mechanism 
+• Bestätigungsnachrichten (siehe Abschnitt 3.5)
 
-   - X-de-mail-auth-level 
+• Meldungsnachrichten (siehe Abschnitt 3.5)
 
-   - X-de-mail-originator-provider 
+- Ident-Bestätigungsnachrichten (vgl. [TR DM ID IO])
 
-   - X-de-mail-message-type 
+## 3.4.1 Präsentation und Signatur besonderer Nachrichtentypen
 
-   - X-de-mail-version 
+Für die folgenden Nachrichtentypen gelten besondere Vorschriften zum Nachrichtenbody:
 
-   - X-de-mail-private-id (falls vorhanden) 
+• Bestätigungsnachrichten (siehe Abschnitt 3.5)
 
-   - X-de-mail-message-id 
+<!-- page: 17 -->
 
-   - X-de-mail-account-holder 
+• Meldungsnachrichten (siehe Abschnitt 3.5)
 
-- Wenn ein Header, der in die Signatur einfließt, doppelt vorhanden sein sollte, wird der erste von oben benutzt. Alle weiteren müssen ignoriert werden. 
+- Ident-Bestätigungsnachrichten (vgl. [TR DM ID IO]),
 
-Der Ablauf der Hashwertberechnung muss, wie in [RFC 6376] beschrieben, mit den zuvor erwähnten Parametern erfolgen. 
+Inhaltlich muss die Nachricht zum einen als XML-Struktur gemäß den spezifischen Vorgaben dieses Moduls verfasst werden. Zum anderen muss eine PDF-Datei mit einer inhaltsgleichen Darstellung der in den XML-Strukturen enthaltenen Informationen erzeugt werden. Beide Darstellungsformen der Nachricht müssen in einer MIME-Entity vom Typ „multipart/mixed“ zusammengefasst werden, die schließlich gemäß Abschnitt 3.1.21 signiert werden muss.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Ident-Bestätigungsnachrichten müssen darüber hinaus in der XML-Darstellung eine weitere qualifizierte Signatur gemäß XML-DSig-Standard enthalten, die erhalten bleibt, wenn diese XML-Strukturen zur automatisierten Weiterbearbeitung extrahiert werden.
 
-16 
+## 3.5 Bestätigungs- und Meldungsnachrichten
 
-## 3 Datenformate 
+Bestätigungs- und Meldungsnachrichten müssen in der nachfolgend beschriebenen XML-Struktur erzeugt werden.
 
-Die Prüfungen der DKIM-Signatur weicht von [RFC 6376] ab. Für die Prüfung des Signaturwerts muss das Zertifikat und der darin enthaltene öffentliche Schlüssel aus dem Feld X-de-mailsignature-certificate genutzt werden. Dieses Zertifikat muss auf Gültigkeit geprüft werden. Der Bezug des öffentlichen Schlüssels darf nicht wie in [RFC 6376] über das DNS erfolgen. Wenn das Feld X-de-mail-signature-certificate nicht vorhanden ist, muss lediglich der Hashwert verglichen werden (vgl. Beschreibung des Parameter „b“). 
+### 3.5.1 Bestätigungsnachricht
 
-## **3.1.22 Envelope-to** 
+Bestätigungsnachrichten müssen durch den ausstellenden DMDA qualifiziert elektronisch signiert werden.
 
-Beim Empfang einer Nachricht müssen alle bereits vorhandenen envelope-to-Header entfernt werden. Danach muss der Header Envelope-to erneut gesetzt werden und mit der SMTPInformationen rcpt-to, der die eigentliche Empfangsadresse des Postfachs enthält, gefüllt werden. 
+Das Header-Feld x-de-mail-messagetype muss mit dem für die Bestätigungsnachricht entsprechenden Nachrichtentyp gefüllt werden.
 
-## **3.2 Automatische Weiterleitung von Nachrichten** 
+Die Absender-Adresse der Bestätigungsnachricht muss die entsprechende System-Adresse (vgl. [TR DM ACM FU]) sein.
 
-Es müssen die folgenden weiteren Headerfelder nach RFC 2822 hinzugefügt werden, um den Empfänger über die Weiterleitung zu informieren: 
+Der Betreff der Nachricht muss für Versandbestätigungen wie folgt lauten:
 
-- Resent-To 
-
-- Resent-From 
-
-- Resent-Date 
-
-- Resent-Message-ID 
-
-Das Feld X-de-mail-Actual-Recipient muss die neue Empfangsadresse enthalten. Der Inhalt der Nachricht und die in der Signatur enthaltenen Header dürfen nicht verändert werden. 
-
-Das Feld „To” der Nachricht, die weitergeleitet wird, darf nicht verändert werden. 
-
-## **3.3 Nachsendung von Nachrichten** 
-
-Bei der Nachsendung einer Nachricht muss in das Feld X-de-mail-Actual-Recipient die neue Empfangsadresse eingetragen werden. Der Inhalt der Nachricht und die in der Signatur enthaltenen Header dürfen nicht verändert werden. 
-
-## **3.4 Body** 
-
-Der Content eines Nachrichten-Bodys muss MIME-konform (RFC 2045-2049) sein. Besondere strukturelle Anforderungen bestehen für: 
-
-   - Bestätigungsnachrichten (siehe Abschnitt 3.5) 
-
-   - Meldungsnachrichten (siehe Abschnitt 3.5) 
-
-   - Ident-Bestätigungsnachrichten (vgl. [TR DM ID IO]) 
-
-- **3.4.1 Präsentation und Signatur besonderer Nachrichtentypen** 
-
-Für die folgenden Nachrichtentypen gelten besondere Vorschriften zum Nachrichtenbody: 
-
-- Bestätigungsnachrichten (siehe Abschnitt 3.5) 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-17 
-
-## 3 Datenformate 
-
-- Meldungsnachrichten (siehe Abschnitt 3.5) 
-
-- Ident-Bestätigungsnachrichten (vgl. [TR DM ID IO]), 
-
-Inhaltlich muss die Nachricht zum einen als XML-Struktur gemäß den spezifischen Vorgaben dieses Moduls verfasst werden. Zum anderen muss eine PDF-Datei mit einer inhaltsgleichen Darstellung der in den XML-Strukturen enthaltenen Informationen erzeugt werden. Beide Darstellungsformen der Nachricht müssen in einer MIME-Entity vom Typ „multipart/mixed“ zusammengefasst werden, die schließlich gemäß Abschnitt 3.1.21 signiert werden muss. 
-
-Ident-Bestätigungsnachrichten müssen darüber hinaus in der XML-Darstellung eine weitere qualifizierte Signatur gemäß XML-DSig-Standard enthalten, die erhalten bleibt, wenn diese XMLStrukturen zur automatisierten Weiterbearbeitung extrahiert werden. 
-
-## **3.5 Bestätigungs- und Meldungsnachrichten** 
-
-Bestätigungs- und Meldungsnachrichten müssen in der nachfolgend beschriebenen XML-Struktur erzeugt werden. 
-
-## **3.5.1 Bestätigungsnachricht** 
-
-Bestätigungsnachrichten müssen durch den ausstellenden DMDA qualifiziert elektronisch signiert werden. 
-
-Das Header-Feld `x-de-mail-messagetype` muss mit dem für die Bestätigungsnachricht entsprechenden Nachrichtentyp gefüllt werden. 
-
-Die Absender-Adresse der Bestätigungsnachricht muss die entsprechende System-Adresse (vgl. [TR DM ACM FU]) sein. 
-
-Der Betreff der Nachricht muss für Versandbestätigungen wie folgt lauten: 
-
-```
 *Versandbestätigung* [Betreff der zu bestätigenden Nachricht]
-```
 
-Der Betreff der Nachricht muss für Eingangsbestätigungen wie folgt lauten: 
+Der Betreff der Nachricht muss für Eingangsbestätigungen wie folgt lauten:
 
-```
 *Eingangsbestätigung* [Betreff der zu bestätigenden Nachricht]
-```
 
-Der Betreff der Nachricht muss für eine Abholbestätigung wie folgt lauten: 
+Der Betreff der Nachricht muss für eine Abholbestätigung wie folgt lauten:
 
-```
 *Abholbestätigung* [Betreff der zu bestätigenden Nachricht]
-```
 
-Die Versand- und Eingangsbestätigung müssen folgende Daten enthalten: 
+Die Versand- und Eingangsbestätigung müssen folgende Daten enthalten:
 
-- Adresse des Absenders 
+- Adresse des Absenders
 
-- Adresse des Empfängers 
+- Adresse des Empfängers
 
-- Datum und Zeit des Versands oder des Eingangs 
+• Datum und Zeit des Versands oder des Eingangs
 
-- Name des DMDAs 
+- Name des DMDAs
 
-- Hashwert der versendeten Nachricht (vollständiger Inhalt des Header-Feld x-de-mailintegrity) 
+- Hashwert der versendeten Nachricht (vollständiger Inhalt des Header-Feld x-de-mail-integrity)
 
-Die Abholbestätigung muss folgende Daten enthalten: 
+Die Abholbestätigung muss folgende Daten enthalten:
 
-- Adresse des Absenders 
+- Adresse des Absenders
 
-- Adresse des Empfängers 
+- Adresse des Empfängers
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 18 -->
 
-18 
+- Datum und Zeit des Eingangs (Zeitpunkt, an dem die Nachricht im Postfach eingegangen ist)
 
-## 3 Datenformate 
+- Datum und Zeit der Anmeldung (Zeitpunkt, an die Abholbestätigung erzeugt wird)
 
-- Datum und Zeit des Eingangs (Zeitpunkt, an dem die Nachricht im Postfach eingegangen ist) 
+- Name des DMDAs
 
-- Datum und Zeit der Anmeldung (Zeitpunkt, an die Abholbestätigung erzeugt wird) 
+- Hashwert der versendeten Nachricht (vollständiger Inhalt des Header-Feld x-de-mail-integrity)
 
-- Name des DMDAs 
+Die Versand- und Eingangsbestätigungsnachricht selbst kann folgenden Text enthalten:
 
-- Hashwert der versendeten Nachricht (vollständiger Inhalt des Header-Feld x-de-mailintegrity) 
+Hiermit wird bestätigt, dass die Nachricht mit den folgenden Angaben [an den Empfänger versandt / im Postfach des Empfängers abgelegt] wurde.
 
-## Die Versand- und Eingangsbestätigungsnachricht selbst kann folgenden Text enthalten: 
+Absender: [Adresse des Absenders]
+Empfänger: [Adresse des Empfängers]
+Datum: [[Tag].[Monat].[Jahr] [Stunde]:[Minute]]
+Betreff: [Betreff]
+Nachrichten-ID: [X-de-mail-message-id]
+Prüfsumme: [X-de-mail-integrity]
 
-```
-Hiermit wird bestätigt, dass die Nachricht mit den folgenden Angaben [an
-den Empfänger versandt / im Postfach des Empfängers abgelegt] wurde.
-```
+Die Bestätigung erfolgte durch [Name des Provider] [Link auf Seite des Provider]
 
-```
-Absender:[Adresse des Absenders]
-Empfänger:[Adresse des Empfängers]
-Datum:[[Tag].[Monat].[Jahr] [Stunde]:[Minute]]
-Betreff:[Betreff]
-Nachrichten-ID:[X-de-mail-message-id]
-Prüfsumme:[X-de-mail-integrity]
-```
+Für Versand- und Eingangsbestätigungen ist jeweils der entsprechende Text auszuwählen. Bei den Adressen ist die verwendete De-Mail-Adresse des Absenders und des Empfängers einzutragen.
 
-```
-Die Bestätigung erfolgte durch [Name des Provider] [Link auf Seite des
-Provider]
-```
+Die Abholbestätigungsnachricht selbst kann folgenden Text enthalten:
 
-Für Versand- und Eingangsbestätigungen ist jeweils der entsprechende Text auszuwählen. Bei den Adressen ist die verwendete De-Mail-Adresse des Absenders und des Empfängers einzutragen. 
+Hiermit wird bestätigt, dass sich der Empfänger der Nachricht mit den folgenden Angaben an seinem De-Mail-Konto sicher angemeldet hat.
 
-Die Abholbestätigungsnachricht selbst kann folgenden Text enthalten: 
-
-```
-Hiermit wird bestätigt, dass sich der Empfänger der Nachricht mit den
-folgenden Angaben an seinem De-Mail-Konto sicher angemeldet hat.
-```
-
-```
-Zeitpunkt des Eingangs der Nachricht:[Tag].[Monat].[Jahr] [Stunde]:
+Zeitpunkt des Eingangs der Nachricht: [Tag].[Monat].[Jahr] [Stunde]:
 [Minute] Uhr
-Absender:[Adresse des Absenders]
-Empfänger:[Adresse des Empfängers]
-Datum:[[Tag].[Monat].[Jahr] [Stunde]:[Minute]] Uhr
-Betreff:[Betreff]
-Nachrichten-ID:[X-de-mail-message-id]
-Prüfsumme:[X-de-mail-integrity]
-```
+Absender: [Adresse des Absenders]
+Empfänger: [Adresse des Empfängers]
+Datum: [[Tag].[Monat].[Jahr] [Stunde]:[Minute]] Uhr
+Betreff: [Betreff]
+Nachrichten-ID: [X-de-mail-message-id]
+Prüfsumme: [X-de-mail-integrity]
 
-```
-Die Bestätigung erfolgte durch [Name des Provider] [Link auf Seite des
-Provider]
-```
+Die Bestätigung erfolgte durch [Name des Provider] [Link auf Seite des Provider]
 
-Für die Abholbestätigungen ist jeweils der entsprechende Text auszuwählen. Bei den Adressen ist die verwendete De-Mail-Adresse des Absenders und des Empfängers einzutragen. 
+Für die Abholbestätigungen ist jeweils der entsprechende Text auszuwählen. Bei den Adressen ist die verwendete De-Mail-Adresse des Absenders und des Empfängers einzutragen.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 19 -->
 
-19 
+Eine Bestätigungsnachricht muss einen XML-Anhang mit den folgenden Elementen beinhalten:
 
-3 Datenformate 
+<table><tr><td>Elementname</td><td>Datentyp</td><td>Länge</td><td>Bedeutung</td></tr><tr><td>Subject</td><td>xs:string</td><td>unbegrenzt</td><td>Gemäß [TR DM PVD FU] ist der Betreff aus dem Text: [Bestätigungsart]: Betreff der ursprünglichen Nachricht zu bilden.</td></tr><tr><td>Text</td><td>xs:string</td><td>unbegrenzt</td><td>Dieser Text enthält Informationen über die Bestätigung.</td></tr><tr><td>Metadata</td><td></td><td></td><td>Die Metadaten der Nachricht, auf die sich die Bestätigungsnachricht bezieht, sind gemäß [TR DM PVD FU] in der Bestätigungsnachricht wiederzugeben (Details siehe unten).</td></tr><tr><td>Hash</td><td>xs:string</td><td>unbegrenzt</td><td>Hash-Wert der Nachricht (Metadatum Nr. 14), so wie er in der Originalnachricht enthalten gewesen ist.</td></tr><tr><td>Time</td><td>xs:dateTime</td><td></td><td>Zeitpunkt der Erstellung der Bestätigungsnachricht.</td></tr><tr><td>DeliveryTime</td><td>xs:dateTime</td><td></td><td>Optional: Nur bei der Abholbestätigung zu setzen. Enthält den Zeitpunkt, in dem die Nachricht im Postfach eingegangen ist.</td></tr><tr><td>Sender</td><td>xs:string</td><td>unbegrenzt</td><td>Aussteller der Bestätigungsnachricht (De-Mail-Adresse).</td></tr><tr><td>Signature</td><td>ds:signature</td><td></td><td>Bestätigungsnachrichten sind gemäß [TR DM PVD FU] qualifiziert zu signieren. Dazu wird abermals eine XML-Signatur angebracht, die sich in diesem Fall auf das Nachrichtenelement „Bestätigungsnachricht“ bezieht, das das Signaturfeld enthält.</td></tr></table>
 
-Eine Bestätigungsnachricht muss einen XML-Anhang mit den folgenden Elementen beinhalten: 
+Tabelle 23: Elemente der Bestätigungsnachricht
 
-|**_Elementname_**|**_Datentyp_**|**_Länge_**|**_Bedeutung_**|
-|---|---|---|---|
-|Subject|xs:string|unbegrenzt|Gemäß [TR DM PVD FU] ist der Betreff aus dem<br>Text: [Bestätigungsart]: Betreff der<br>ursprünglichen Nachricht zu bilden.|
-|Text|xs:string|unbegrenzt|Dieser Text enthält Informationen über die<br>Bestätigung.|
-|Metadata|||Die Metadaten der Nachricht, auf die sich die<br>Bestätigungsnachricht bezieht, sind gemäß [TR<br>DM PVD FU] in der Bestätigungsnachricht<br>wiederzugeben (Details siehe unten).|
-|Hash|xs:string|unbegrenzt|Hash-Wert der Nachricht (Metadatum Nr. 14), so<br>wie er in der Originalnachricht enthalten gewesen<br>ist.|
-|Time|xs:dateTime||Zeitpunkt der Erstellung der<br>Bestätigungsnachricht.|
-|DeliveryTime|xs:dateTime||Optional: Nur bei der Abholbestätigung zu setzen.<br>Enthält den Zeitpunkt, in dem die Nachricht im<br>Postfach eingegangen ist.|
-|Sender|xs:string|unbegrenzt|Aussteller der Bestätigungsnachricht (De-Mail-<br>Adresse).|
-|Signature|ds:signature||Bestätigungsnachrichten sind gemäß [TR DM<br>PVD FU] qualifiziert zu signieren. Dazu wird<br>abermals eine XML-Signatur angebracht, die sich<br>in diesem Fall auf das Nachrichtenelement<br>„Bestätigungsnachricht“ bezieht, das das<br>Signaturfeld enthält.|
+Die Metadaten der ursprünglichen Nachricht werden übernommen. Dieses Element enthält die Elemente des Typs „Metadate“, der alle Metadaten-Headerzeilen der Originalnachricht (s. Tabelle 1, also insbesondere alle für die Hashwertberechnung gemäß Abschnitt 3.1.21 benötigten Header) wie folgt wiedergibt:
 
+<table><tr><td>Elementname</td><td>Datentyp</td><td>Länge</td><td>Bedeutung</td></tr><tr><td>Name</td><td>xs:string</td><td>unbegrenzt</td><td>Header-Feldname (siehe Abschnitt 3.1)</td></tr><tr><td>Value</td><td>xs:string</td><td>unbegrenzt</td><td>Wert des Header-Feldes in der Orginalnachricht, in normalisierter Darstellung (folding white space entfernt)</td></tr><tr><td>OriginalHeader</td><td>xs:string</td><td>unbegrenzt</td><td>Die original Header-Zeile der Originalnachricht in</td></tr></table>
 
+<!-- page: 20 -->
 
-_Tabelle 23: Elemente der Bestätigungsnachricht_ 
+<table><tr><td></td><td></td><td></td><td>der Form, wie sie empfangen wurde. Folding white space ist noch enthalten. Dieser String war Grundlage der Hashwert- und der Signatur-Berechnung für die Originalnachricht.</td></tr></table>
 
-Die Metadaten der ursprünglichen Nachricht werden übernommen. Dieses Element enthält die Elemente des Typs „Metadate“, der alle Metadaten-Headerzeilen der Originalnachricht (s. Tabelle 1, also insbesondere alle für die Hashwertberechnung gemäß Abschnitt 3.1.21 benötigten Header) wie folgt wiedergibt: 
+Tabelle 24: Metadaten der Bestätigungsnachricht
 
-|**_Elementname_**|**_Datentyp_**|**_Länge_**|**_Bedeutung_**|
-|---|---|---|---|
-|Name|xs:string|unbegrenzt|Header-Feldname (siehe Abschnitt 3.1)|
-|Value|xs:string|unbegrenzt|Wert des Header-Feldes in der Orginalnachricht, in<br>normalisierter Darstellung (folding white space<br>entfernt)|
-|OriginalHeader|xs:string|unbegrenzt|Die original Header-Zeile der Originalnachricht in|
+# 3.5.2 Meldungsnachrichten
 
+Das Header-Feld x-de-mail-notification-type muss mit dem für die Meldungsnachricht entsprechenden Nachrichtentyp gefüllt werden.
 
+Die Absender-Adresse der Meldungsnachricht muss die entsprechende System-Adresse (vgl. [TR DM ACM FU]) sein.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Eine Meldungsnachricht muss die folgenden Elemente beinhalten:
 
-20 
+<table><tr><td>Elementname</td><td>Datentyp</td><td>Länge</td><td>Bedeutung</td></tr><tr><td>Subject</td><td>xs:string</td><td>unbegrenzt</td><td>Text, der die Art der Meldung widerspiegelt und den Bezug zum auslösenden Ereignis ermöglicht</td></tr><tr><td>Text</td><td>xs:string</td><td>unbegrenzt</td><td>Weitergehende Erläuterungen der Meldung</td></tr><tr><td>Time</td><td>xs:dateTime</td><td></td><td>Sekundengenauer Zeitpunkt der Erstellung der Meldung</td></tr><tr><td>Sender</td><td>xs:string</td><td>unbegrenzt</td><td>Eindeutiger Name des ausstellenden DMDA</td></tr></table>
 
-## 3 Datenformate 
+Tabelle 25: Elemente der Meldungsnachricht
 
-der Form, wie sie empfangen wurde. Folding white space ist noch enthalten. Dieser String war Grundlage der Hashwert- und der SignaturBerechnung für die Originalnachricht. 
+# 3.5.3 XML-Schema
 
-_Tabelle 24: Metadaten der Bestätigungsnachricht_ 
-
-## **3.5.2 Meldungsnachrichten** 
-
-Das Header-Feld `x-de-mail-notification-type` muss mit dem für die Meldungsnachricht entsprechenden Nachrichtentyp gefüllt werden. 
-
-Die Absender-Adresse der Meldungsnachricht muss die entsprechende System-Adresse (vgl. [TR DM ACM FU]) sein. 
-
-Eine Meldungsnachricht muss die folgenden Elemente beinhalten: 
-
-|**_Elementname_**|**_Datentyp_**|**_Länge_**|**_Bedeutung_**|
-|---|---|---|---|
-|Subject|xs:string|unbegrenzt|Text, der die Art der Meldung widerspiegelt und<br>den Bezug zum auslösenden Ereignis ermöglicht|
-|Text|xs:string|unbegrenzt|Weitergehende Erläuterungen der Meldung|
-|Time|xs:dateTime||Sekundengenauer Zeitpunkt der Erstellung der<br>Meldung|
-|Sender|xs:string|unbegrenzt|Eindeutiger Name des ausstellenden DMDA|
-
-
-
-_Tabelle 25: Elemente der Meldungsnachricht_ 
-
-## **3.5.3 XML-Schema** 
-
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
-```
-
-```
 <xs:schema
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
+    targetNamespace="urn:de-mail"
+    elementFormDefault="qualified"
+    attributeFormDefault="unqualified">
+    <xs:import
+    namespace="http://www.w3.org/2000/09/xmldsig#"
+    schemaLocation="http://www.w3.org/TR/xmldsig-core/xmldsig-core-schema.xsd" />
+    <xs:element name="Acknowledge-Message">
+    <xs:annotation>
 ```
 
-```
-xmlns:xs="http://www.w3.org/2001/XMLSchema"
-```
+<!-- page: 21 -->
 
-```
-xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
-```
-
-```
-targetNamespace="urn:de-mail"
-```
-
-```
-elementFormDefault="qualified"
-```
-
-```
-attributeFormDefault="unqualified">
-```
-
-```
-<xs:import
-```
-
-```
-namespace="http://www.w3.org/2000/09/xmldsig#"
-```
-
-```
-schemaLocation="http://www.w3.org/TR/xmldsig-core/xmldsig-core-
-schema.xsd" />
-```
-
-```
-<xs:element name="Acknowledge-Message">
-```
-
-```
-<xs:annotation>
-```
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-21 
-
-3 Datenformate 
-
-```
+```xml
 <xs:documentation></xs:documentation>
-```
-
-```
 </xs:annotation>
 <xs:complexType>
 <xs:sequence>
-<xs:element name="Sender" type="xs:string" />
-<xs:element name="Metadata">
-<xs:complexType>
-<xs:sequence maxOccurs="unbounded">
-<xs:element name="Metadate">
-<xs:complexType>
-<xs:sequence>
-<xs:element name="Name" type="xs:string"/>
-<xs:element name="Value" type="xs:string"/>
-<xs:element name="OriginalHeader"
-type="xs:string" />
-</xs:sequence>
-</xs:complexType>
-</xs:element>
-</xs:sequence>
-</xs:complexType>
+    <xs:element name="Sender" type="xs:string" />
+    <xs:element name="Metadata">
+    <xs:complexType>
+    <xs:sequence maxOccurs="unbounded">
+    <xs:element name="Metadata">
+    <xs:complexType>
+    <xs:sequence>
+    <xs:element name="Name" type="xs:string"/>
+    <xs:element name="Value" type="xs:string"/>
+    <xs:element name="OriginalHeader" type="xs:string" />
+    </xs:sequence>
+    </xs:complexType>
+    </xs:element>
+    </xs:sequence>
+    </xs:complexType>
 </xs:element>
 <xs:element name="Subject">
-<xs:complexType>
-<xs:simpleContent>
-<xs:extension base="xs:string" />
-</xs:simpleContent>
-</xs:complexType>
+    <xs:complexType>
+    <xs:simpleContent>
+    <xs:extension base="xs:string" />
+    </xs:simpleContent>
 </xs:element>
 <xs:element name="Text">
-<xs:complexType>
-<xs:simpleContent>
-<xs:extension base="xs:string" />
-</xs:simpleContent>
-</xs:complexType>
-</xs:element>
-<xs:element name="Hash" type="xs:string" />
+    <xs:complexType>
+    <xs:simpleContent>
+    <xs:extension base="xs:string" />
+    </xs:simpleContent>
+</xsl:complexType>
+</xsl:element>
+<xsl:element name="Hash" type="xs:string" />
 ```
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 22 -->
 
-22 
-
-3 Datenformate 
-
-```
+```xml
 <xs:element name="Time" type="xs:dateTime" />
-```
-
-```
-<xs:element name="DeliveryTime" type="xs:dateTime" minOccurs="0"
-```
-
-```
-/>
-```
-
-```
+<xs:element name="DeliveryTime" type="xs:dateTime" minOccurs="0" />
 <xs:element ref="ds:Signature" />
-```
-
-```
 </xs:sequence>
-```
-
-```
 </xs:complexType>
-```
-
-```
 </xs:element>
-```
-
-```
 <xs:element name="Notification-Message">
-```
-
-```
 <xs:annotation>
-```
-
-```
 <xs:documentation></xs:documentation>
-```
-
-```
 </xs:annotation>
-```
-
-```
 <xs:complexType>
-```
-
-```
 <xs:sequence>
-```
-
-```
 <xs:element name="Subject" type="xs:string" />
-```
-
-```
 <xs:element name="Text" type="xs:string" />
-```
-
-```
 <xs:element name="Time" type="xs:dateTime" />
-```
-
-```
 <xs:element name="Sender" type="xs:string" />
-```
-
-```
 </xs:sequence>
-```
-
-```
 </xs:complexType>
-```
-
-```
 </xs:element>
-```
-
-```
 </xs:schema>
 ```
 
-## **3.6 Export und Import** 
+## 3.6 Export und Import
 
-Zur Übertragung von Nachrichten von einem De-Mail-Konto in ein anderes De-Mail-Konto muss der Nutzer die Möglichkeit haben, Nachrichten zu exportieren und wieder zu importieren. Dabei müssen die Nachrichten beim Export in einer Textdatei im mbox-Format exportiert werden können. 
+Zur Übertragung von Nachrichten von einem De-Mail-Konto in ein anderes De-Mail-Konto muss der Nutzer die Möglichkeit haben, Nachrichten zu exportieren und wieder zu importieren. Dabei müssen die Nachrichten beim Export in einer Textdatei im mbox-Format exportiert werden können.
 
-Das mbox-Format ist grundlegend im Appendix 1 des [RFC 4155] definiert. Der Import und Export mit dem Ersetzen von `From_` muss nach der QMAIL-Spezifikation[7] erfolgen. 
+Das mbox-Format ist grundlegend im Appendix 1 des [RFC 4155] definiert. Der Import und Export mit dem Ersetzen von From_muss nach der QMAIL-Spezifikation $ ^{7} $ erfolgen.
 
-Neben dem Export im mbox-Format ist der Export für einzelne Nachrichten im plain-text-Format gemäß RFC 2822 mit allen Headern, Nachrichten-Body und Anhängen zu ermöglichen. Eine Prüfung der Integrität muss möglich sein. 
+Neben dem Export im mbox-Format ist der Export für einzelne Nachrichten im plain-text-Format gemäß RFC 2822 mit allen Headern, Nachrichten-Body und Anhängen zu ermöglichen. Eine Prüfung der Integrität muss möglich sein.
 
-Beim Import der Nachricht ist die `From` Zeile nicht auf inhaltliche Übereinstimmung mit dem Nachrichten-Header zu prüfen, deshalb sind die enthaltenen Daten beim Export beliebig zu belegen, sie müssen nur der Spezifikation entsprechen. Beim Import werden alle in dieser Datei enthaltenen Nachrichten wieder als einzelne De-Mail-Nachrichten im Postfach des Nutzers zur Verfügung gestellt. 
+Beim Import der Nachricht ist die From Zeile nicht auf inhaltliche Übereinstimmung mit dem Nachrichten-Header zu prüfen, deshalb sind die enthaltenen Daten beim Export beliebig zu belegen, sie müssen nur der Spezifikation entsprechen. Beim Import werden alle in dieser Datei enthaltenen Nachrichten wieder als einzelne De-Mail-Nachrichten im Postfach des Nutzers zur Verfügung gestellt.
 
-- 7 http://web.archive.org/web/20080213071326/http://www.qmail.org/man/man5/mbox.html 
+7 http://web.archive.org/web/20080213071326/http://www.qmail.org/man/man5/mbox.html
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 23 -->
 
-23 
+Die enthaltenen Nachrichten müssen [RFC 2822] entsprechen und gültige De-Mail-Nachrichten sein, damit sie wieder importiert werden können. Ansonsten ist ein Fehler auszugeben.
 
-3 Datenformate 
+In einer Textdatei im mbox-Format können 0 bis n Nachrichten sein.
 
-Die enthaltenen Nachrichten müssen [RFC 2822] entsprechen und gültige De-Mail-Nachrichten sein, damit sie wieder importiert werden können. Ansonsten ist ein Fehler auszugeben. 
+<!-- page: 24 -->
 
-In einer Textdatei im mbox-Format können 0 bis _n_ Nachrichten sein. 
+# 4 Versionsübersicht
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Der folgende Abschnitt enthält eine Übersicht der De-Mail-Header und deren Einsatz in den bisher erstellten Versionen
 
-24 
+<table><tr><td>Header-Feld</td><td>1.0</td><td>1.1</td><td>1.2</td><td>1.7</td><td>1.8</td></tr><tr><td>X-de-mail-confirmation-of-dispatch</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td></tr><tr><td>X-de-mail-confirmation-of-receipt</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td></tr><tr><td>X-de-mail-confirmation-of-retrieve</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td></tr><tr><td>X-de-mail-authoritative</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td></tr><tr><td>X-de-mail-private</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td></tr><tr><td>X-de-mail-sender</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td></tr><tr><td>X-de-mail-chosen-recipient</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td></tr><tr><td>Subject</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td></tr><tr><td>X-de-mail-private-id</td><td>x</td><td>x</td><td>x (Längenbegrenzung eingeführt)</td><td>x</td><td>x</td></tr><tr><td>Reply-To</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td></tr><tr><td>X-de-mail-auth-level</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td></tr><tr><td>X-de-mail-auth-mechanism</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td></tr><tr><td>Date</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td></tr><tr><td>X-de-mail-message-id</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td></tr><tr><td>X-de-mail-originator-provider</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td></tr><tr><td>X-de-mail-message-type</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td></tr></table>
 
-4 Versionsübersicht 
+<!-- page: 25 -->
 
-## **4 Versionsübersicht** 
+<table><tr><th>Header-Feld</th><th>1.0</th><th>1.1</th><th>1.2</th><th>1.7</th><th>1.8</th></tr><tr><td>X-de-mail-integrity</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr><tr><td>X-de-mail-signature-certificate</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr><tr><td>X-de-mail-actual-recipient</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr><tr><td>Resent-To</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr><tr><td>Resent-From</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Resent-Date</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Resent-Message-ID</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Envelope-to</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr><tr><td>X-de-mail-version</td><td>1.0</td><td>1.1</td><td>1.2</td><td>1.7</td><td>1.8</td></tr><tr><td>X-de-mail-account-holder</td><td></td><td>X</td><td>X</td><td>X</td><td>X</td></tr><tr><td>X-de-mail-notification-type</td><td></td><td></td><td>X</td><td>X</td><td>X</td></tr><tr><td>From</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr><tr><td>Message-ID</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr></table>
 
-Der folgende Abschnitt enthält eine Übersicht der De-Mail-Header und deren Einsatz in den bisher erstellten Versionen 
-
-|<br>**_Header-Feld_**|<br>**_1.0_**|**_1.1_**|**_1.2_**|**_1.7_**|**_1.8_**|
-|---|---|---|---|---|---|
-|X-de-mail-confirmation-of-dispatch|x|x|x|x|x|
-|X-de-mail-confirmation-of-receipt|x|x|x|x|x|
-|X-de-mail-confirmation-of-retrieve|x|x|x|x|x|
-|X-de-mail-authoritative|x|x|x|x|x|
-|X-de-mail-private|x|x|x|x|x|
-|X-de-mail-sender|x|x|x|x|x|
-|X-de-mail-chosen-recipient|x|x|x|x|x|
-|Subject|x|x|x|x|x|
-|X-de-mail-private-id|x|x|x (Längenbegrenzung<br>eingeführt)|x|x|
-|Reply-To|x|x|x|x|x|
-|X-de-mail-auth-level|x|x|x|x|x|
-|X-de-mail-auth-mechanism|x|x|x|x|x|
-|Date|x|x|x|x|x|
-|X-de-mail-message-id|x|x|x|x|x|
-|X-de-mail-originator-provider|x|x|x|x|x|
-|X-de-mail-message-type|x|x|x|x|x|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-25 
-
-## 4 Versionsübersicht 
-
-|**_Header-Feld_**|**_1.0_**|**_1.1_**|**_1.2_**|**_1.7_**|**_1.8_**|
-|---|---|---|---|---|---|
-|X-de-mail-integrity|x|x|x|x|x|
-|X-de-mail-signature-certificate|x|x|x|x|x|
-|X-de-mail-actual-recipient|x|x|x|x|x|
-|Resent-To<br>Resent-From<br>Resent-Date<br>Resent-Message-ID|x|x|x|x|x|
-|Envelope-to|x|x|x|x|x|
-|X-de-mail-version|1.0|1.1|1.2|1.7|1.8|
-|X-de-mail-account-holder||x|x|x|x|
-|X-de-mail-notification-type|||x|x|x|
-|From|x|x|x|x|x|
-|Message-ID|x|x|x|x|x|
-
-
-
-_Tabelle 26: Versionsübersicht_ 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-26 
-
+Tabelle 26: Versionsübersicht

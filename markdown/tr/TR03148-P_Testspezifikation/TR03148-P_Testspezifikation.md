@@ -1,4253 +1,3418 @@
-## BSI TR-03148-P: Test Specification 
-
-Conformance Tests for secure Broadband Routers in compliance to BSI TR-03148 
+---
+source: "tr/TR03148-P_Testspezifikation.pdf"
+doc: "TR03148-P_Testspezifikation"
+pages: 105
+sha256: "e31e193b4acc4bfdb54c16e7948182fa3677b19ac95c13902044e627564328ea"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 1
+converted: 2026-12-06
+---
+
+## Inhaltsverzeichnis
+
+- [Tables](#tables)
+- [1.1 Structure of this Document](#1-1-structure-of-this-document)
+- [1.2 Definitions](#1-2-definitions)
+- [2.1 Overview Interfaces](#2-1-overview-interfaces)
+- [2.2 DUT](#2-2-dut)
+- [2.3 Test Operator](#2-3-test-operator)
+- [3.1 General](#3-1-general)
+- [3.3.1 Local Area Network (LAN) Interfaces](#3-3-1-local-area-network-lan-interfaces)
+- [3.3.2 WLAN Interfaces](#3-3-2-wlan-interfaces)
+- [3.4.1 Wide Area Network (WAN) Interfaces](#3-4-1-wide-area-network-wan-interfaces)
+- [Clarification](#clarification)
+- [3.7 Module E - Firmware Updates](#3-7-module-e-firmware-updates)
+- [3.8 Module F - Firewall](#3-8-module-f-firewall)
+- [3.9 Module G - Domain Name System (DNS)](#3-9-module-g-domain-name-system-dns)
+- [3.10 Module H - Dynamic Host Configuration Protocol (DHCP)](#3-10-module-h-dynamic-host-configuration-protocol-dhcp)
+- [3.11 Module I - Factory Reset](#3-11-module-i-factory-reset)
+- [3.12 Module J - Internet Protocol version 6 (IPv6)](#3-12-module-j-internet-protocol-version-6-ipv6)
+- [Functional Testing](#functional-testing)
+- [Remark concerning the DUTs state initialized](#remark-concerning-the-duts-state-initialized)
+- [Keywords](#keywords)
+- [TRA.1 A DUT MUST offer a Local Area Network (LAN) or WLAN interface to offer access to the Internet for the local user devices in the private network.](#tra-1-a-dut-must-offer-a-local-area-network-lan-or-wlan-interface-to-offer-access-to-the-internet-for-the-local-user-devices-in-the-private-network)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [TR.A.4 All services provided by the DUT MUST be documented by the manufacturer including the port(s) or port ranges used.](#tr-a-4-all-services-provided-by-the-dut-must-be-documented-by-the-manufacturer-including-the-port-s-or-port-ranges-used)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [4.1.1 Local Area Network (LAN) Interfaces](#4-1-1-local-area-network-lan-interfaces)
+- [4.1.2 WLAN Interfaces](#4-1-2-wlan-interfaces)
+- [TR.A.7 In factory setting the Extended Service Set Identifier (ESSID) SHOULD NOT contain any information that consists of or is derived from data or parts of data that depend on the DUT model itself.](#tr-a-7-in-factory-setting-the-extended-service-set-identifier-essid-should-not-contain-any-information-that-consists-of-or-is-derived-from-data-or-parts-of-data-that-depend-on-the-dut-model-itself)
+- [Criteria to Pass](#criteria-to-pass)
+- [TR.A.8 The DUT MUST allow an authenticated end-user to change the ESSID.](#tr-a-8-the-dut-must-allow-an-authenticated-end-user-to-change-the-essid)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [TRA.15 The DUT MAY implement Wi-Fi Simple Configuration (WSC) according to [WSC2].](#tra-15-the-dut-may-implement-wi-fi-simple-configuration-wsc-according-to-wsc2)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [TRA.20 The guest WLAN MUST NOT allow access to the configuration of the DUT.](#tra-20-the-guest-wlan-must-not-allow-access-to-the-configuration-of-the-dut)
+- [Criteria to Pass](#criteria-to-pass)
+- [4.1.2.3 Community WLAN](#4-1-2-3-community-wlan)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [TRA.22 The community WLAN MUST NOT allow access to the configuration of the DUT.](#tra-22-the-community-wlan-must-not-allow-access-to-the-configuration-of-the-dut)
+- [4.2 Module B - Public Network](#4-2-module-b-public-network)
+- [TR.B.1](#tr-b-1)
+- [Criteria to Pass](#criteria-to-pass)
+- [TR.B.2 Only a minimal selection of services MUST be available to the public network.](#tr-b-2-only-a-minimal-selection-of-services-must-be-available-to-the-public-network)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [TR.B.4 The services used for remote configuration MUST only be available if the DUT is configured to use remote configuration. If remote configuration is deactivated on the DUT these services MUST not be available.](#tr-b-4-the-services-used-for-remote-configuration-must-only-be-available-if-the-dut-is-configured-to-use-remote-configuration-if-remote-configuration-is-deactivated-on-the-dut-these-services-must-not-be-available)
+- [TR.B.7 After initialization the DUT MUST have access to an Internet Service provided by an Internet Access Provider (IAP) through a Wide Area Network (WAN) interface.](#tr-b-7-after-initialization-the-dut-must-have-access-to-an-internet-service-provided-by-an-internet-access-provider-iap-through-a-wide-area-network-wan-interface)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [TR.C.1 Functionalities, which are deactivated as a factory setting MUST be made transparent to the end-user IF they become activated during initialization.](#tr-c-1-functionalities-which-are-deactivated-as-a-factory-setting-must-be-made-transparent-to-the-end-user-if-they-become-activated-during-initialization)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [4.4.1 Access methods to configuration and information](#4-4-1-access-methods-to-configuration-and-information)
+- [TR.D.2](#tr-d-2)
+- [TLS Requirements:](#tls-requirements)
+- [Requirements for TLS 1.2:](#requirements-for-tls-1-2)
+- [Requirements for TLS 1.3:](#requirements-for-tls-1-3)
+- [TR.D.4 In factory setting the DUT MUST allow end-user access to the configuration only using an interface of the private network.](#tr-d-4-in-factory-setting-the-dut-must-allow-end-user-access-to-the-configuration-only-using-an-interface-of-the-private-network)
+- [Criteria to Pass](#criteria-to-pass)
+- [TR.D.5 If the DUT allows to access the configuration over an interface of the public network (Module B) as a customization feature this communication MUST be encrypted using TLS according to [TR-02102-2] Section 3: Recommendations. This access method MUST be deactivated in factory setting.](#tr-d-5-if-the-dut-allows-to-access-the-configuration-over-an-interface-of-the-public-network-module-b-as-a-customization-feature-this-communication-must-be-encrypted-using-tls-according-to-tr-02102-2-section-3-recommendations-this-access-method-must-be-deactivated-in-factory-setting)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [TLS Requirements:](#tls-requirements)
+- [Requirements for TLS 1.2:](#requirements-for-tls-1-2)
+- [Requirements for TLS 1.3:](#requirements-for-tls-1-3)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [TR.D.8 To export and/ or import the DUT settings the end-user MUST be successfully authenticated at the device.](#tr-d-8-to-export-and-or-import-the-dut-settings-the-end-user-must-be-successfully-authenticated-at-the-device)
+- [4.4.3 Passwords](#4-4-3-passwords)
+- [TR.D.11 The password authentication mechanism MUST be protected against brute force attacks.](#tr-d-11-the-password-authentication-mechanism-must-be-protected-against-brute-force-attacks)
+- [TR.D.12 The session of an authenticated end-user MUST be protected against session hijacking attacks. At minimum session time outs and Cross-Site-Request-Forgery (CSRF) tokens must be implemented.](#tr-d-12-the-session-of-an-authenticated-end-user-must-be-protected-against-session-hijacking-attacks-at-minimum-session-time-outs-and-cross-site-request-forgery-csrf-tokens-must-be-implemented)
+- [TR.D.13 The DUT MUST NOT be initialized with accounts undocumented to the end-user.](#tr-d-13-the-dut-must-not-be-initialized-with-accounts-undocumented-to-the-end-user)
+- [TR.D.14 The mechanism indicating the password strength is based on the entropy of the password entered by the user. The entropy MAY be estimated by considering the password length and combination of different kind of characters used.](#tr-d-14-the-mechanism-indicating-the-password-strength-is-based-on-the-entropy-of-the-password-entered-by-the-user-the-entropy-may-be-estimated-by-considering-the-password-length-and-combination-of-different-kind-of-characters-used)
+- [TR.D.15 This mechanism MUST prevent the user from selecting a weak password without being warned about doing so.](#tr-d-15-this-mechanism-must-prevent-the-user-from-selecting-a-weak-password-without-being-warned-about-doing-so)
+- [TR.D.16 The preset password used with factory setting MUST NOT contain information that consists of or is derived from data or parts of data that depend on the DUT itself.](#tr-d-16-the-preset-password-used-with-factory-setting-must-not-contain-information-that-consists-of-or-is-derived-from-data-or-parts-of-data-that-depend-on-the-dut-itself)
+- [TR.D.17 The preset password used with factory setting MUST NOT be shared by multiple devices of the same manufacturer.](#tr-d-17-the-preset-password-used-with-factory-setting-must-not-be-shared-by-multiple-devices-of-the-same-manufacturer)
+- [TR.D.18 The session of an authenticated end-user MUST be protected against session hijacking attacks. At minimum session time outs and CSRF tokens MUST be implemented.](#tr-d-18-the-session-of-an-authenticated-end-user-must-be-protected-against-session-hijacking-attacks-at-minimum-session-time-outs-and-csrf-tokens-must-be-implemented)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [TR.D.21](#tr-d-21)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [TLS Requirements:](#tls-requirements)
+- [Requirements for TLS 1.2:](#requirements-for-tls-1-2)
+- [Requirements for TLS 1.3:](#requirements-for-tls-1-3)
+- [Criteria to Pass](#criteria-to-pass)
+- [TR.E.1 The DUT MUST have a functionality to update the firmware using a firmware package.](#tr-e-1-the-dut-must-have-a-functionality-to-update-the-firmware-using-a-firmware-package)
+- [Criteria to Pass](#criteria-to-pass)
+- [TR.E.2 The DUT MUST allow the end-user to fully control such a firmware update and determine to initiate an online update and/or manually update the firmware through the configuration interface.](#tr-e-2-the-dut-must-allow-the-end-user-to-fully-control-such-a-firmware-update-and-determine-to-initiate-an-online-update-and-or-manually-update-the-firmware-through-the-configuration-interface)
+- [TR.E.3 The DUT SHOULD offer an option to automatically retrieve security relevant firmware updates from a trustworthy source over the Internet (WAN interface).](#tr-e-3-the-dut-should-offer-an-option-to-automatically-retrieve-security-relevant-firmware-updates-from-a-trustworthy-source-over-the-internet-wan-interface)
+- [Criteria to Pass](#criteria-to-pass)
+- [TRE.4 If the DUT offers an option to automatically retrieve firmware updates this functionality SHOULD be activated by default, but MUST be possible for the end-user to deactivate it when using customized settings.](#tre-4-if-the-dut-offers-an-option-to-automatically-retrieve-firmware-updates-this-functionality-should-be-activated-by-default-but-must-be-possible-for-the-end-user-to-deactivate-it-when-using-customized-settings)
+- [Criteria to Pass](#criteria-to-pass)
+- [TP.E.4.2](#tp-e-4-2)
+- [Criteria to Pass](#criteria-to-pass)
+- [TR.E.5](#tr-e-5)
+- [TRE.6 The authenticity of a firmware package SHOULD be based on a digital signature that is applied to the firmware package by the manufacturer and checked by the DUT itself. For this purpose only signature schemes in accordance to [SOG-IS] Section 5.2 MUST be used.](#tre-6-the-authenticity-of-a-firmware-package-should-be-based-on-a-digital-signature-that-is-applied-to-the-firmware-package-by-the-manufacturer-and-checked-by-the-dut-itself-for-this-purpose-only-signature-schemes-in-accordance-to-sog-is-section-5-2-must-be-used)
+- [T.R.E.8 The DUT MAY allow the installation of unsigned firmware IF a meaningful warning message has been shown to the authenticated end-user and the end-user accepts the installation of the unsigned firmware.](#t-r-e-8-the-dut-may-allow-the-installation-of-unsigned-firmware-if-a-meaningful-warning-message-has-been-shown-to-the-authenticated-end-user-and-the-end-user-accepts-the-installation-of-the-unsigned-firmware)
+- [Criteria to Pass](#criteria-to-pass)
+- [TR.E.9 The manufacturer of the DUT MUST provide information on how long firmware updates fixing common vulnerabilities and exposures that have a high severity will be made available. This information SHOULD be available on the manufacturer website. Additionally it MAY be made available on the DUT configuration interface.](#tr-e-9-the-manufacturer-of-the-dut-must-provide-information-on-how-long-firmware-updates-fixing-common-vulnerabilities-and-exposures-that-have-a-high-severity-will-be-made-available-this-information-should-be-available-on-the-manufacturer-website-additionally-it-may-be-made-available-on-the-dut-configuration-interface)
+- [TR.E.10 The manufacturer MUST provide information if the DUT has reached the End of its Support (EoS) and will not receive firmware updates by the manufacturer anymore. This information (EoS) MUST be made available on the DUT configuration.](#tr-e-10-the-manufacturer-must-provide-information-if-the-dut-has-reached-the-end-of-its-support-eos-and-will-not-receive-firmware-updates-by-the-manufacturer-anymore-this-information-eos-must-be-made-available-on-the-dut-configuration)
+- [Criteria to Pass](#criteria-to-pass)
+- [TR.E.11 The manufacturer MUST provide firmware updates to fix common vulnerabilities and exposures of a high severity without culpable delay (without undue delay) after the manufacturer obtains knowledge.](#tr-e-11-the-manufacturer-must-provide-firmware-updates-to-fix-common-vulnerabilities-and-exposures-of-a-high-severity-without-culpable-delay-without-undue-delay-after-the-manufacturer-obtains-knowledge)
+- [Criteria to Pass](#criteria-to-pass)
+- [TR.F.2 The end-user MUST be able to configure the set of rules being used.](#tr-f-2-the-end-user-must-be-able-to-configure-the-set-of-rules-being-used)
+- [TR.F.3 The firewall MUST NOT contain any port forwarding rules configured initially.](#tr-f-3-the-firewall-must-not-contain-any-port-forwarding-rules-configured-initially)
+- [TR.F.4 The DUT MUST allow the end-user to define rules for incoming and outgoing network traffic.](#tr-f-4-the-dut-must-allow-the-end-user-to-define-rules-for-incoming-and-outgoing-network-traffic)
+- [TR.F.5 The firewall functionalities of the DUT MUST be enabled after initialization. After initialization the firewall SHOULD allow all outgoing communication from the private network and deny all not requested incoming communication from the public network.](#tr-f-5-the-firewall-functionalities-of-the-dut-must-be-enabled-after-initialization-after-initialization-the-firewall-should-allow-all-outgoing-communication-from-the-private-network-and-deny-all-not-requested-incoming-communication-from-the-public-network)
+- [TR.G.1 The DUT SHOULD allow the end-user to configure a different DNS server.](#tr-g-1-the-dut-should-allow-the-end-user-to-configure-a-different-dns-server)
+- [Criteria to Pass](#criteria-to-pass)
+- [TR.G.2 The DUT SHOULD implement mechanisms to prevent so called rebind attacks.](#tr-g-2-the-dut-should-implement-mechanisms-to-prevent-so-called-rebind-attacks)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [TR.H.1 The DUT MUST support using Dynamic Host Configuration Protocol (DHCP) for devices connected on the LAN and WLAN interface.](#tr-h-1-the-dut-must-support-using-dynamic-host-configuration-protocol-dhcp-for-devices-connected-on-the-lan-and-wlan-interface)
+- [Criteria to Pass](#criteria-to-pass)
+- [TR.H.2 The DUT SHOULD provide an option to manually set the DNS server being used by all devices connected to the DUT via DHCP. The DNS server configured in DHCP-Option 6 SHOULD be the DNS server manually configured or the DNS server provided by the IAP.](#tr-h-2-the-dut-should-provide-an-option-to-manually-set-the-dns-server-being-used-by-all-devices-connected-to-the-dut-via-dhcp-the-dns-server-configured-in-dhcp-option-6-should-be-the-dns-server-manually-configured-or-the-dns-server-provided-by-the-iap)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [TRJ.1 The DUT SHOULD implement Internet Protocol version 6 (IPv6) and offer its services accordingly.](#trj-1-the-dut-should-implement-internet-protocol-version-6-ipv6-and-offer-its-services-accordingly)
+- [TR.J.2 It is RECOMMENDED that the DUT only supports the types of ICMPv6 messages marked with an "X" in Table 7 of [TR-03148].](#tr-j-2-it-is-recommended-that-the-dut-only-supports-the-types-of-icmpv6-messages-marked-with-an-x-in-table-7-of-tr-03148)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [TR.K.1 For retail devices that are not pre-configured with end-user specific settings no remote configuration MUST be active before initialization.](#tr-k-1-for-retail-devices-that-are-not-pre-configured-with-end-user-specific-settings-no-remote-configuration-must-be-active-before-initialization)
+- [TR.K.2 Remote configuration MUST be allowed with an encrypted and (server-) authenticated connection according to [TR-02102-2] or other techniques fulfilling the same security requirements.](#tr-k-2-remote-configuration-must-be-allowed-with-an-encrypted-and-server-authenticated-connection-according-to-tr-02102-2-or-other-techniques-fulfilling-the-same-security-requirements)
+- [Requirements for TLS 1.3:](#requirements-for-tls-1-3)
+- [Criteria to Pass](#criteria-to-pass)
+- [TR.K.3 All private cryptographic keys and secrets MUST NOT be shared by multiple devices in the factory setting and initialized state.](#tr-k-3-all-private-cryptographic-keys-and-secrets-must-not-be-shared-by-multiple-devices-in-the-factory-setting-and-initialized-state)
+- [TR.K.4 It MUST be visible to the end-user if remote configuration is currently activated.](#tr-k-4-it-must-be-visible-to-the-end-user-if-remote-configuration-is-currently-activated)
+- [4.12 Module L - Voice over IP (VoIP)](#4-12-module-l-voice-over-ip-voip)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [Criteria to Pass](#criteria-to-pass)
+- [TR.M.1](#tr-m-1)
+- [TR.M.2 The cryptographic parameters for IPsec defined in [TR-02102-3] SHOULD be used accordingly.](#tr-m-2-the-cryptographic-parameters-for-ipsec-defined-in-tr-02102-3-should-be-used-accordingly)
+- [TR.M.3 All private cryptographic keys and secrets MUST NOT be shared by multiple devices in the factory setting and initialized state.](#tr-m-3-all-private-cryptographic-keys-and-secrets-must-not-be-shared-by-multiple-devices-in-the-factory-setting-and-initialized-state)
 
-Version: 1.2 Date: 16.01.2023 
+<!-- page: 0 -->
 
-## Document history 
+# BSI TR-03148-P: Test Specification
 
-|**Version**|**Date**|**Editor**|**Description**|
-|---|---|---|---|
-|1.1|30.04.2020|BSI|Initial public release version|
-|1.2|16.01.2023|BSI|Minor fxes and updates resulting from experiences<br>with frst certifcations and IT security labels|
+Conformance Tests for secure Broadband Routers in compliance to BSI TR-03148
 
+Version: 1.2
 
+Date: 16.01.2023
 
-Federal Office for Information Security Post Box 20 03 63 D-53133 Bonn Phone: +49 22899 9582-0 E-Mail: router-tr@bsi.bund.de Internet: https://www.bsi.bund.de © Federal Office for Information Security 2022 
+![Figure](images/image_000000_a0313e0da962677e.png)
 
-Table of Contents 
+<!-- page: 1 -->
 
-## Table of Contents 
+# Document history
 
-||Document history.............................................................................................................................................................................. 2|
-|---|---|
-|1|Introduction......................................................................................................................................................................................... 5|
-|1.1|Structure of this Document...................................................................................................................................................... 5|
-|1.2|Definitions........................................................................................................................................................................................ 5|
-|2|Test Environment and Elements................................................................................................................................................8|
-|2.1|Overview Interfaces.................................................................................................................................................................... 8|
-|2.2|DUT..................................................................................................................................................................................................... 8|
-|2.3|Test Operator................................................................................................................................................................................. 8|
-|3|Implementation Conformance Statement.............................................................................................................................9|
-|3.1|General.............................................................................................................................................................................................. 9|
-|3.1.1|<br>Documentation........................................................................................................................................................................ 9|
-|3.1.2|<br>Identification of the DUT.................................................................................................................................................... 9|
-|3.2|Applicability of Test Requirements....................................................................................................................................10|
-|3.3|Module A - Private Network..................................................................................................................................................22|
-|3.3.1|<br>Local Area Network (LAN) Interfaces........................................................................................................................22|
-|3.3.2|<br>WLAN Interfaces.................................................................................................................................................................. 22|
-|3.4|Module B - Public Network....................................................................................................................................................24|
-|3.4.1|<br>Wide Area Network (WAN) Interfaces......................................................................................................................24|
-|3.5|Module C - Functionalities...................................................................................................................................................... 25|
-|3.6|Module D - Configuration and Information....................................................................................................................25|
-|3.7|Module E - Firmware Updates.............................................................................................................................................. 27|
-|3.8|Module F - Firewall.................................................................................................................................................................... 28|
-|3.9|Module G - Domain Name System (DNS).......................................................................................................................28|
-|3.10|Module H - Dynamic Host Configuration Protocol (DHCP).....................................................................................29|
-|3.11|Module I - Factory Reset........................................................................................................................................................29|
-|3.12|Module J - Internet Protocol version 6 (IPv6)..............................................................................................................29|
-|3.13|Module K - Remote Configuration......................................................................................................................................30|
-|3.14|Module L - Voice over IP (VoIP).........................................................................................................................................30|
-|3.15|Module M - Virtual Private Network (VPN).....................................................................................................................31|
-|4|Test Cases............................................................................................................................................................................................. 32|
-|4.1|Module A - Private Network..................................................................................................................................................34|
-|4.1.1|<br>Local Area Network (LAN) Interfaces........................................................................................................................37|
-|4.1.2|<br>WLAN Interfaces.................................................................................................................................................................. 37|
-|4.2|Module B - Public Network....................................................................................................................................................50|
-|4.2.1|<br>Wide Area Network (WAN) Interfaces......................................................................................................................54|
-|4.3|Module C - Functionalities...................................................................................................................................................... 56|
-|4.4|Module D - Configuration and Information....................................................................................................................58|
-|4.4.1|<br>Access methods to configuration and information..............................................................................................58|
-|4.4.2|<br>Access methods to configuration.................................................................................................................................59|
-|4.4.3|<br>Passwords............................................................................................................................................................................... 65|
-|4.4.4|<br>Alternative Authentication Methods............................................................................................................................71|
-|4.4.5|<br>Providing Information.......................................................................................................................................................73|
+<table><tr><td>Version</td><td>Date</td><td>Editor</td><td>Description</td></tr><tr><td>1.1</td><td>30.04.2020</td><td>BSI</td><td>Initial public release version</td></tr><tr><td>1.2</td><td>16.01.2023</td><td>BSI</td><td>Minor fixes and updates resulting from experiences with first certifications and IT security labels</td></tr></table>
 
+<!-- page: 2 -->
 
+# Table of Contents
 
-Federal Office for Information Security 
+Document history....2
 
-3 
+1 Introduction......5
 
-Table of Contents 
+1.1 Structure of this Document....5
 
-|4.5|Module E - Firmware Updates.............................................................................................................................................. 81|
-|---|---|
-|4.6|Module F - Firewall.................................................................................................................................................................... 88|
-|4.7|Module G - Domain Name System (DNS).......................................................................................................................91|
-|4.8|Module H - Dynamic Host Configuration Protocol (DHCP).....................................................................................93|
-|4.9|Module I - Factory Reset........................................................................................................................................................94|
-|4.10|Module J - Internet Protocol version 6 (IPv6)..............................................................................................................95|
-|4.11|Module K - Remote Configuration......................................................................................................................................97|
-|4.12|Module L - Voice over IP (VoIP).........................................................................................................................................99|
-|4.13|Module M - Virtual Private Network (VPN)..................................................................................................................101|
-||Appendix........................................................................................................................................................................................... 103|
-||Reference Documentation................................................................................................................................................... 103|
-||Abbreviations............................................................................................................................................................................. 104|
+1.2 Definitions....5
 
+2 Test Environment and Elements....8
 
+2.1 Overview Interfaces....8
 
-## Tables 
+2.2 DUT....8
 
-Table 1: Definitions......................................................................................................................................................................................... 7 Table 2: User Guidance Reference............................................................................................................................................................ 9 Table 3: Technical Documentation Reference...................................................................................................................................9 Table 4: Identification of the DUT........................................................................................................................................................... 9 Table 5: Applicability of Test Requirements.....................................................................................................................................21 Table 6: Private Network Interfaces and services of the DUT..................................................................................................22 Table 7: Private Network Interfaces and client software of the DUT...................................................................................22 Table 8: WLAN features.............................................................................................................................................................................. 23 Table 9: WLAN cryptographic keys and secrets..............................................................................................................................23 Table 10: Public Network Interfaces and services of the DUT.................................................................................................24 Table 11: Public Network Interfaces and client software of the DUT..................................................................................24 Table 12: Functionalities of the DUT...................................................................................................................................................25 Table 13: List of access methods............................................................................................................................................................. 25 Table 14: Password Policies...................................................................................................................................................................... 26 Table 15: List of preset passwords.......................................................................................................................................................... 26 Table 16: Password change procedures............................................................................................................................................... 26 Table 17: Sessions of an authenticated end-user............................................................................................................................27 Table 18: Cryptographic keys and secrets of alternative authentication methods........................................................27 Table 19: Security relevant events.........................................................................................................................................................27 Table 20: Firmware Update Mechanisms...........................................................................................................................................27 Table 21: Firmware authentication mechanisms...........................................................................................................................28 Table 22: Cryptographic keys and secrets used by the firmware update mechanism(s)..............................................28 Table 23: Factory Reset Mechanisms...................................................................................................................................................29 Table 24: Remote configuration functionalities.............................................................................................................................30 Table 25: VPN cryptographic keys and secrets................................................................................................................................31 Table 26: Keywords....................................................................................................................................................................................... 33 Table 27: Agreed Digital Signature schemes.....................................................................................................................................84 Table 28: ICMPv6 message types............................................................................................................................................................ 95 Table 29: Abbreviations............................................................................................................................................................................ 105 
+2.3 Test Operator....8
 
-Bundesamt für Sicherheit in der Informationstechnik 
+3 Implementation Conformance Statement....9
 
-4 
+3.1 General....9
 
-Introduction 1 
+3.1.1 Documentation....9
 
-## 1 Introduction 
+3.1.2 Identification of the DUT....9
 
-The Technical Guideline [BSI TR-03148] specifies the requirements for a secure Broadband Router. The current document extends [BSI TR-03148] by defining conformity criteria for broadband routers and specifying tests which verify that the provided interfaces and functionalities fulfill the requirements defined in the referenced Technical Guideline. 
+3.2 Applicability of Test Requirements....10
 
-## 1.1 Structure of this Document 
+3.3 Module A - Private Network....22
 
-The document is structured as follows: The first Section contains an introduction, basic definitions and this description of the structure of the document. In Section 2 the requirements of the test environment are described.  Section  3  defines  the  implementation  conformance  statement  (ICS).  The  ICS  specifies information the applicant has to provide in order to apply for a conformity test. The test cases that are to be performed by the tester are defined in Section 4. 
+3.3.1 Local Area Network (LAN) Interfaces....22
 
-## 1.2 Definitions 
+3.3.2 WLAN Interfaces....22
 
-This Section defines terms and abbreviations that will be used frequently in this Test Specification. 
+3.4 Module B - Public Network....24
 
-|**Term**|**Defnition**|
-|---|---|
-|Applicant|Organization on behalf a specifc DUT should be tested according to [TR-03148]<br>and the corresponding Test Specifcation [TR-03148-P]. The applicant does not<br>necessarily have to be the manufacturer.|
-|Application|A computer program that is designed for a particular purpose or task|
-|Broadband|A term for various modern high speed internet access technologies unspecifed in<br>this document, in opposition to former internet access technologies such as dial-<br>up modems|
-|Client software|An application executed on the router providing client functionalities. Using this<br>software the router is able to connect to services provided by other IT systems in<br>the WAN or LAN network environment.  A typical client software implemented<br>on a router is represented by a web-client using openssl to connect to an internet<br>service providing frmware update packages.|
-|Community WLAN|A WLAN used by a larger user group with participants unknown to the end-user<br>and logically separated from the private WLAN.|
-|Customized (state)|A state of the DUT. The end-user has changed the confguration of the DUT to his<br>personal needs differing from the initialized state and thus left the initialized<br>state.|
-|DUT|Device Under Test is a term used for the router, when it is subject to testing.|
-|End-User|The primary user of the router’s functionalities|
-|Factory Setting (state)|A state of the DUT. The DUT is assembled and a frmware with manufacturer<br>settings is installed on the DUT. The DUT offers an interface for a third party (e.g.<br>IAP) or the end-user to put the DUT into operation. In this state the DUT may<br>however contain inactive presets for the connection to the infrastructure of<br>common IAPs and a pre-confgured WLAN interface according to [BSI TR-03148],<br>Section 3.1.2: WLAN Interface.<br>If the DUT is automatically confgured by the frst boot (e.g. TR069), the device<br>changes its state from_factory setting_to_initialized_.|
+3.4.1 Wide Area Network (WAN) Interfaces....24
 
+3.5 Module C - Functionalities....25
 
+3.6 Module D - Configuration and Information....25
 
-Federal Office for Information Security 
+3.7 Module E - Firmware Updates....27
 
-5 
+3.8 Module F - Firewall....28
 
-1 Introduction 
+3.9 Module G - Domain Name System (DNS)....28
 
-|**Term**|**Defnition**|
-|---|---|
-|Firewall|A rule based packet flter enhancing the gateway functionality of a router to<br>fltering the incoming and outgoing data traffc in a network. Thus the packet<br>flter protects the devices in a network from unwanted access.|
-|Firmware|A complete collection of software running on the router, including the operating<br>system and the installed applications|
-|Firmware Package|A packed version of the frmware that is provided by the manufacturer (see<br>above)|
-|Gateway|A device functionality that allows two separate devices that share no interface to<br>communicate  via their shared  interfaces with  the  device  acting as  gateway.<br>Further  it  is  a  network  device  that  interconnects  networks  with  different<br>network protocol technologies and performs the necessary protocol conversions.|
-|Guest WLAN|A WLAN used by guests of the end-user with explicit allowance to do so and<br>logically separated from the private WLAN.|
-|Initialized (state)|A state of the DUT. The DUT has been put into operation by the end-user. This<br>state is often reached by performing an assisted initial confguration of the DUT<br>(e.g. using a confguration wizard) including the selection of a preset for the<br>connection  to  the  infrastructure  of  the  end-users  IAP.  This  state  is  also<br>referenced by the words “after initialization”.|
-|Interface|A  shared  technological  boundary  that  connects  external  and/  or  internal<br>subsystems  implemented  in  hardware  (e.g.  LAN  interface)  or  software  (i.e.<br>protocol interface)|
-|Internet|A globally interconnected network infrastructure coordinated by the Internet<br>Assigned Numbers Authority (IANA)|
-|Internet Access|A connection to the Internet and the possibility of a device to connect to other<br>entities through the Internet|
-|Internet Access<br>Provider|A service provider offering Internet Access to end-users|
-|Internet Gateway<br>Functionality|An  Internet  gateway’s  functionality  is  to  establish  a  connection  to  the<br>infrastructure of an Internet Access Provider (IAP) to provide Internet access for<br>the end-user|
-|LAN|A data communications system that lies within a limited spatial area, has a<br>specifc user group and is not a public telecommunications network|
-|Manufacturer|Assembles the router as a hardware component or has a third party assemble the<br>router in his name or trade mark and provides the frmware and applications<br>necessary for the operation of the router|
-|Network Management<br>Functionality|Functionalities for the management of the end-user’s private network containing<br>(but not limited to) administration features of the network, management features<br>for devices in the network and network separation.|
-|Port|A number that is always associated with an IP address and the protocol type of<br>the communication in order to communicate to end points|
-|Private Network|A network that is only privately accessed (as opposed to public) as described in<br>[TR-03148], Section 3.1: Private Network|
-|Private WLAN|A WLAN used by the end-user and others with explicit allowance by the end-<br>user.|
+3.10 Module H - Dynamic Host Configuration Protocol (DHCP)....29
 
+3.11 Module I - Factory Reset....29
 
+3.12 Module J - Internet Protocol version 6 (IPv6)....29
 
-Federal Office for Information Security 
+3.13 Module K - Remote Configuration....30
 
-6 
+3.14 Module L - Voice over IP (VoIP)....30
 
-Introduction 1 
+3.15 Module M - Virtual Private Network (VPN)....31
 
-|**Term**|**Defnition**|
-|---|---|
-|Public Network|A network that is publicly accessible (as opposed to privately) as described in [TR-<br>03148], Section 3.2: Public Network|
-|Router|A device that connects two networks, offering access to a WAN (and to the<br>Internet using a modem) for the local user devices in the private network via a<br>LAN and/ or WLAN (this covers integrated devices, i.e., devices encapsulating<br>various components such as a modem, switch and access point in a single<br>physical entity)|
-|Service|An application (usually permanently) executed on the router providing a certain<br>functionality on a defned interface. A typical service implemented on a router is<br>represented by a web server listening on TCP port 80. Please note that client<br>services are defned as "client software" (see above).|
-|VPN|A network that is virtually not physically made private (encrypted) and therefore<br>limited to a specifc user group, but may use public networks as a physical basis|
-|WAN|In opposition to LAN, a public telecommunications network that extends over a<br>large geographical distance|
-|Wi-Fi|Wi-Fi is a trademark of the Wi-Fi Alliance, which restricts the use of the term Wi-<br>Fi Certifed to products that successfully complete interoperability certifcation<br>testing according to [IEEE-802.11].|
-|WLAN|A wireless radio communications access technology based on specifcation [IEEE<br>802.11i] used in short range. Also known as RLAN. A WLAN interface does not<br>have to be necessarily a Wi-Fi Certifed solution.|
+4 Test Cases....32
 
+4.1 Module A - Private Network....34
 
+4.1.1 Local Area Network (LAN) Interfaces....37
 
-_Table 1: Definitions_ 
+4.1.2 WLAN Interfaces....37
 
-Federal Office for Information Security 
+4.2 Module B - Public Network....50
 
-7 
+4.2.1 Wide Area Network (WAN) Interfaces....54
 
-2 Test Environment and Elements 
+4.3 Module C - Functionalities....56
 
-## 2 Test Environment and Elements 
+4.4 Module D - Configuration and Information....58
 
-This Section defines requirements of the test environment that MUST be fulfilled in order to perform the test cases as defined in this Test Specification. 
+4.4.1 Access methods to configuration and information....58
 
-## 2.1 Overview Interfaces 
+4.4.2 Access methods to configuration....59
 
-The interfaces to be considered for the test cases described in this Test Specification represent the interfaces defined in the reference specification [BSI TR-03148] Section 3. 
+4.4.3 Passwords....65
 
-WAN interfaces, which are not accessible from the public internet (e.g. management VLANs, VLANs for VoIP or IP TV) are not in scope of this Test Specification. 
+4.4.4 Alternative Authentication Methods....71
 
-## 2.2 DUT 
+4.4.5 Providing Information....73
 
-In this specification the Device Under Testing (DUT) is a single broadband router as defined in [BSI TR03148] Section 2. 
+<!-- page: 3 -->
 
-## 2.3 Test Operator 
+4.5 Module E - Firmware Updates....81
 
-The test operator (also referred to as tester) MUST have the knowledge and technical ability to perform the tests as described in Section 4. 
+4.6 Module F - Firewall....88
 
-## **Equipment of the tester** 
+4.7 Module G - Domain Name System (DNS)....91
 
-The Test Procedures defined in the following Section 4 assume that the tester has access to a native internet access compatible with the DUT to be tested. If the DUT requires an internet access of a specific network provider than this fact has to be considered. The applicant or the manufacturer may support the testing with their test equipment and laboratory environment. 
+4.8 Module H - Dynamic Host Configuration Protocol (DHCP)....93
 
-The testers WLAN equipment that is used for functional testing MUST be certified by the Wi-Fi Alliance according to [IEEE 802.11i] at least. 
+4.9 Module I - Factory Reset....94
 
-Federal Office for Information Security 
+4.10 Module J - Internet Protocol version 6 (IPv6)....95
 
-8 
+4.11 Module K - Remote Configuration....97
 
-Implementation Conformance Statement 3 
+4.12 Module L - Voice over IP (VoIP)....99
 
-## 3 Implementation Conformance Statement 
+4.13 Module M - Virtual Private Network (VPN)....101
 
-The  purpose  of  the Implementation  Conformance  Statement  (ICS)  is  the  declaration  of  supported functionalities of the DUT to be approved by the tester/ testing laboratory. The declarations of the applicant are used for the determination of test cases to be performed. 
+Appendix....103
 
-The  Implementation  Conformance  Statement  MUST  be  filled  in  completely  by  the  applicant.  The information of the filled ICS MUST be documented in the test report. 
+Reference Documentation....103
 
-## 3.1 General 
+Abbreviations....104
 
-## 3.1.1 Documentation 
+## Tables
 
-This Implementation Conformance Statement (ICS) is supported by the following documents delivered by the applicant. By filling in this ICS the author should refer to this references using additional page or Section indications. 
+Table 1: Definitions....7
 
-## **User Guidance** 
+Table 2: User Guidance Reference....9
 
-The following documentation is part of the DUT delivery to the end-user. Paper format as well as digital formats delivered on any kind of data medium or by hyperlinks (e.g. PDF documentation for online access) should be considered. 
+Table 3: Technical Documentation Reference....9
 
-|**Reference**|**Document title, version, date, author, hyperlink if needful**|
-|---|---|
-|[userguide]||
-|||
+Table 4: Identification of the DUT....9
 
+Table 5: Applicability of Test Requirements....21
 
+Table 6: Private Network Interfaces and services of the DUT....22
 
-_Table 2: User Guidance Reference_ 
+Table 7: Private Network Interfaces and client software of the DUT....22
 
-## **Technical Documentation** 
+Table 8: WLAN features....23
 
-The following documentation supports the testing of the DUT. Typically this documentation is not available for the end-user. 
+Table 9: WLAN cryptographic keys and secrets....23
 
-|**Reference**|**Document title, version, date, author, hyperlink if needful**|
-|---|---|
-|[adminguide]||
-|||
-|||
-|||
+Table 10: Public Network Interfaces and services of the DUT....24
 
+Table 11: Public Network Interfaces and client software of the DUT....24
 
+Table 12: Functionalities of the DUT....25
 
-_Table 3: Technical Documentation Reference_ 
+Table 13: List of access methods....25
 
-## 3.1.2 Identification of the DUT 
+Table 14: Password Policies....26
 
-Hardware and firmware of the DUT under test can be identified by the following information. 
+Table 15: List of preset passwords....26
 
-marketing name: hardware version/ part number: serial number: firmware version in _factory setting_ : 
+Table 16: Password change procedures....26
 
-_Table 4: Identification of the DUT_ 
+Table 17: Sessions of an authenticated end-user....27
 
-Federal Office for Information Security 
+Table 18: Cryptographic keys and secrets of alternative authentication methods....27
 
-9 
+Table 19: Security relevant events....27
 
-3 Implementation Conformance Statement 
+Table 20: Firmware Update Mechanisms....27
 
-## 3.2 Applicability of Test Requirements 
+Table 21: Firmware authentication mechanisms....28
 
-The applicant is asked to fill in the following  Table 5: Applicability of Test Requirements. Each Test Requirement is referred by its wording. Using the tick boxes the applicant can indicate 
+Table 22: Cryptographic keys and secrets used by the firmware update mechanism(s)....28
 
-- Yes The applicant states, that the DUT is compliant to this specific Test Requirement. 
+Table 23: Factory Reset Mechanisms....29
 
-- No The applicant states, that the DUT is NOT compliant to this specific Test Requirement. In this case the applicant should use the "Notes:" field of the respective Test Requirement to provide further details. 
+Table 24: Remote configuration functionalities....30
 
-- N/A The applicant states, that the specific Test Requirement is Not Applicable for the DUT. In this case the applicant should use the "Notes:" field of the respective Test Requirement to provide further details. A "MUST" Requirement cannot be N/A, unless it is specifically marked as conditional or optional in [BSI TR-03148]. 
+Table 25: VPN cryptographic keys and secrets....31
 
-Note: The tester later decides, if the details provided by the applicant are sufficient (See Section 4: Test Cases for details) to skip the Test Requirement. 
+Table 26: Keywords....33
 
-The keywords “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “MAY”, and “OPTIONAL” in this document are to be interpreted as described in [IETF RFC 2119]. The keywords “CONDITIONAL” and “IF” mean that the usage of an item is dependent on the usage of other items. It is therefore further qualified under which conditions the item is REQUIRED or RECOMMENDED. 
+Table 27: Agreed Digital Signature schemes....84
 
-For further explanations and additional notes for the tester regarding these keywords refer to Section 4, Test Cases. The relevant keywords are **HIGHLIGHTED** in the following Table. 
+Table 28: ICMPv6 message types....95
 
-|**TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Yes**|**No**|**N/A**|
-|---|---|---|---|---|---|---|---|---|
-|**Module A**|**- Private Network**||||||||
-|TR.A.1|A DUT **MUST**<br> offer a Local Area Network (LAN) or WLAN interface to<br>offer  access  to  the  Internet  for  the  local  user  devices  in  the  private<br>network.||||||||
-||_Notes:_||||||||
-|TR.A.2|In factory setting the DUT**SHOULD**<br> restrict access to a defned list of<br>services provided to devices connected on the LAN and WLAN interface<br>by the DUT.||||||||
-||_Notes:_||||||||
-|TR.A.3|Only a minimal selection of services<br>and WLAN interface of the DUT.|||**SHOULD**<br> be available on the LAN|||||
-||||||||||
-||_Notes:_||||||||
-|TR.A.4|All  services  provided  by  the  DUT  **MUST**<br> be  documented  by  the<br>manufacturer including the port(s) or port ranges used.||||||||
-||_Notes:_||||||||
-|TR.A.5|If one of the service offered by the DUT is deactivated during operation of<br>the DUT the corresponding port(s)**MUST**<br>be closed.||||||||
-||_Notes:_||||||||
+Table 29: Abbreviations....105
 
+<!-- page: 4 -->
 
+# 1 Introduction
 
-Federal Office for Information Security 
+The Technical Guideline [BSI TR-03148] specifies the requirements for a secure Broadband Router. The current document extends [BSI TR-03148] by defining conformity criteria for broadband routers and specifying tests which verify that the provided interfaces and functionalities fulfill the requirements defined in the referenced Technical Guideline.
 
-10 
+## 1.1 Structure of this Document
 
-Implementation Conformance Statement 3 
+The document is structured as follows: The first Section contains an introduction, basic definitions and this description of the structure of the document. In Section 2 the requirements of the test environment are described. Section 3 defines the implementation conformance statement (ICS). The ICS specifies information the applicant has to provide in order to apply for a conformity test. The test cases that are to be performed by the tester are defined in Section 4.
 
-|**TR**||||**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Yes**|**No**|**N/A**|
-|---|---|---|---|---|---|---|---|---|---|---|
-|TR.A.6|The WLAN interface<br>802.11i].|||**MUST**<br>at least be implemented according to [IEEE|||||||
-||_Notes:_||||||||||
-|TR.A.7|In factory setting the Extended Service Set Identifer (ESSID)**SHOULD**<br>**NOT**<br> contain any information that consists of or is derived from data or<br>parts of data that depend on the DUT model itself.||||||**SHOULD**||||
-||_Notes:_||||||||||
-|TR.A.8|The DUT|**MUST**<br>allow an authenticated end-user to change the ESSID.|||||||||
-||_Notes:_||||||||||
-|TR.A.9|The DUT **MUST**<br>support encryption according to Wi-Fi Protected Access<br>II (WPA2) based on [IEEE 802.11i] or more up to date versions for every<br>private or guest WLAN.||||||||||
-||_Notes:_||||||||||
-|TR.A.10|If WLAN is activated in factory setting the supported encryption<br>activated in factory setting.||||||**MUST**<br>be||||
-||_Notes:_||||||||||
-|TR.A.11|The  passphrase  (pre-shared  key,  PSK)  confgured  in  factory  setting<br>**SHOULD**<br> have a length of at least 20 digits and**MUST NOT**<br> contain<br>information that consists of or is derived from data or parts of data that<br>depend on the DUT itself.||||||||||
-||_Notes:_||||||||||
-|TR.A.12|All  private  cryptographic  keys  and  secrets  **MUST  NOT**<br> be  shared  by<br>multiple devices in the factory setting and initialized state.||||||||||
-||_Notes:_||||||||||
-|TR.A.13|The DUT<br>(PSK) to a|**MUST**<br> allow an authenticated end-user to set the passphrase<br>different value.|||||||||
-||_Notes_:||||||||||
-|TR.A.14|Changing the PSK**SHOULD**<br> be supported by a mechanism showing the<br>strength of the new desired PSK based on the number of digits and classes<br>of digits with a mechanism comparable to the given example mechanism<br>for passwords described in [TR-03148].||||||||||
-||_Notes_:||||||||||
-|TR.A.15|The DUT**MAY**<br> implement Wi-Fi Simple Confguration (WSC) according<br>to [WSC2].||||||||||
-||_Notes_:||||||||||
-|TR.A.16|Personal Identifcation Number (PIN) based WPS<br>feature is deactivated in the initialized state and a<br>each newly registered device.|||||**MAY**<br> only be used, if the<br>new PIN is generated for|||||
-||_Notes_:||||||||||
+## 1.2 Definitions
 
+This Section defines terms and abbreviations that will be used frequently in this Test Specification.
 
+<table><tr><td>Term</td><td>Definition</td></tr><tr><td>Applicant</td><td>Organization on behalf a specific DUT should be tested according to [TR-03148] and the corresponding Test Specification [TR-03148-P]. The applicant does not necessarily have to be the manufacturer.</td></tr><tr><td>Application</td><td>A computer program that is designed for a particular purpose or task</td></tr><tr><td>Broadband</td><td>A term for various modern high speed internet access technologies unspecified in this document, in opposition to former internet access technologies such as dial-up modems</td></tr><tr><td>Client software</td><td>An application executed on the router providing client functionalities. Using this software the router is able to connect to services provided by other IT systems in the WAN or LAN network environment. A typical client software implemented on a router is represented by a web-client using openssl to connect to an internet service providing firmware update packages.</td></tr><tr><td>Community WLAN</td><td>A WLAN used by a larger user group with participants unknown to the end-user and logically separated from the private WLAN.</td></tr><tr><td>Customized (state)</td><td>A state of the DUT. The end-user has changed the configuration of the DUT to his personal needs differing from the initialized state and thus left the initialized state.</td></tr><tr><td>DUT</td><td>Device Under Test is a term used for the router, when it is subject to testing.</td></tr><tr><td>End-User</td><td>The primary user of the router&#x27;s functionalities</td></tr><tr><td>Factory Setting (state)</td><td>A state of the DUT. The DUT is assembled and a firmware with manufacturer settings is installed on the DUT. The DUT offers an interface for a third party (e.g. IAP) or the end-user to put the DUT into operation. In this state the DUT may however contain inactive presets for the connection to the infrastructure of common IAPs and a pre-configured WLAN interface according to [BSI TR-03148], Section 3.1.2: WLAN Interface.If the DUT is automatically configured by the first boot (e.g. TR069), the device changes its state from factory setting to initialized.</td></tr></table>
 
-Federal Office for Information Security 
+<!-- page: 5 -->
 
-11 
+<table><tr><td>Term</td><td>Definition</td></tr><tr><td>Firewall</td><td>A rule based packet filter enhancing the gateway functionality of a router to filtering the incoming and outgoing data traffic in a network. Thus the packet filter protects the devices in a network from unwanted access.</td></tr><tr><td>Firmware</td><td>A complete collection of software running on the router, including the operating system and the installed applications</td></tr><tr><td>Firmware Package</td><td>A packed version of the firmware that is provided by the manufacturer (see above)</td></tr><tr><td>Gateway</td><td>A device functionality that allows two separate devices that share no interface to communicate via their shared interfaces with the device acting as gateway. Further it is a network device that interconnects networks with different network protocol technologies and performs the necessary protocol conversions.</td></tr><tr><td>Guest WLAN</td><td>A WLAN used by guests of the end-user with explicit allowance to do so and logically separated from the private WLAN.</td></tr><tr><td>Initialized (state)</td><td>A state of the DUT. The DUT has been put into operation by the end-user. This state is often reached by performing an assisted initial configuration of the DUT (e.g. using a configuration wizard) including the selection of a preset for the connection to the infrastructure of the end-users IAP. This state is also referenced by the words “after initialization”.</td></tr><tr><td>Interface</td><td>A shared technological boundary that connects external and/ or internal subsystems implemented in hardware (e.g. LAN interface) or software (i.e. protocol interface)</td></tr><tr><td>Internet</td><td>A globally interconnected network infrastructure coordinated by the Internet Assigned Numbers Authority (IANA)</td></tr><tr><td>Internet Access</td><td>A connection to the Internet and the possibility of a device to connect to other entities through the Internet</td></tr><tr><td>Internet Access Provider</td><td>A service provider offering Internet Access to end-users</td></tr><tr><td>Internet Gateway Functionality</td><td>An Internet gateway&#x27;s functionality is to establish a connection to the infrastructure of an Internet Access Provider (IAP) to provide Internet access for the end-user</td></tr><tr><td>LAN</td><td>A data communications system that lies within a limited spatial area, has a specific user group and is not a public telecommunications network</td></tr><tr><td>Manufacturer</td><td>Assembles the router as a hardware component or has a third party assemble the router in his name or trade mark and provides the firmware and applications necessary for the operation of the router</td></tr><tr><td>Network Management Functionality</td><td>Functionalities for the management of the end-user&#x27;s private network containing (but not limited to) administration features of the network, management features for devices in the network and network separation.</td></tr><tr><td>Port</td><td>A number that is always associated with an IP address and the protocol type of the communication in order to communicate to end points</td></tr><tr><td>Private Network</td><td>A network that is only privately accessed (as opposed to public) as described in [TR-03148], Section 3.1: Private Network</td></tr><tr><td>Private WLAN</td><td>A WLAN used by the end-user and others with explicit allowance by the end-user.</td></tr></table>
 
-3 Implementation Conformance Statement 
+<!-- page: 6 -->
 
-|**TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|||**Yes**|**No**|**N/A**|
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|TR.A.17|Performing WPS based on Near Field Communication (NFC)<br>deactivated in the initialized state.|||||||||||**SHOULD**<br>be|||||
-||_Notes_:||||||||||||||||
-|TR.A.18|A user-confgured guest WLAN**SHOULD**<br> fulfll the requirements of a<br>Private WLAN (refer to Section 4.2.2.1 above) as well.||||||||||||||||
-||_Notes_:||||||||||||||||
-|TR.A.19|The guest WLAN**SHOULD**<br> be deactivated using factory setting and<br>**NOT**<br> allow any communication with devices that are connected<br>private WLAN or LAN interface.||||||||||||**MUST**||||
-||||||||||||||<br>to the||||
-||_Notes_:||||||||||||||||
-|TR.A.20|The guest WLAN<br>DUT.||**MUST NOT**<br> allow access to the confguration||||||||||of the||||
-||||||||||||||||||
-||_Notes_:||||||||||||||||
-|TR.A.21|A community WLAN**MUST**<br>be restricted to allowing Internet Access to<br>the  devices  connected  to  this  WLAN.  Connection  to  other  devices<br>connected to the LAN interface, private WLAN or guest WLAN**MUST**<br>**NOT**<br> be allowed by the DUT.||||||||||||||||
-||||||||||||||||||
-||_Notes_:||||||||||||||||
-|TR.A.22|The community WLAN<br>the DUT.||||**MUST NOT**<br> allow access to the confguration of||||||||||||
-||_Notes_:||||||||||||||||
-|**Module B**|**- Public Network**||||||||||||||||
-|TR.B.1|The requirements to the corresponding WAN interface<br>by all instances of the interface in scenarios where the<br>to more than one Internet Service.|||||||||**MUST**<br>be fulflled<br>DUT is connected|||||||
-||_Notes_:||||||||||||||||
-|TR.B.2|Only a minimal selection of services<br>network.|||||||**MUST**<br>be available to the public|||||||||
-||_Notes_:||||||||||||||||
-|TR.B.3|The services used for Voice  over IP (VoIP) telephony**MUST**<br> only  be<br>available  if  the  DUT  is  already  confgured  to  use  VoIP.  If  VoIP  is<br>deactivated on the DUT these services**MUST**<br>not be available.||||||||||||||||
-||||||||||||||||||
-||_Notes_:||||||||||||||||
-|TR.B.4|The services used for remote confguration**MUST**<br>only be available if the<br>DUT is confgured to use remote confguration. If remote confguration is<br>deactivated on the DUT these services**MUST**<br>not be available.||||||||||||||||
-||_Notes_:||||||||||||||||
+<table><tr><td>Term</td><td>Definition</td></tr><tr><td>Public Network</td><td>A network that is publicly accessible (as opposed to privately) as described in [TR-03148], Section 3.2: Public Network</td></tr><tr><td>Router</td><td>A device that connects two networks, offering access to a WAN (and to the Internet using a modem) for the local user devices in the private network via a LAN and/ or WLAN (this covers integrated devices, i.e., devices encapsulating various components such as a modem, switch and access point in a single physical entity)</td></tr><tr><td>Service</td><td>An application (usually permanently) executed on the router providing a certain functionality on a defined interface. A typical service implemented on a router is represented by a web server listening on TCP port 80. Please note that client services are defined as &quot;client software&quot; (see above).</td></tr><tr><td>VPN</td><td>A network that is virtually not physically made private (encrypted) and therefore limited to a specific user group, but may use public networks as a physical basis</td></tr><tr><td>WAN</td><td>In opposition to LAN, a public telecommunications network that extends over a large geographical distance</td></tr><tr><td>Wi-Fi</td><td>Wi-Fi is a trademark of the Wi-Fi Alliance, which restricts the use of the term Wi-Fi Certified to products that successfully complete interoperability certification testing according to [IEEE-802.11].</td></tr><tr><td>WLAN</td><td>A wireless radio communications access technology based on specification [IEEE 802.11i] used in short range. Also known as RLAN. A WLAN interface does not have to be necessarily a Wi-Fi Certified solution.</td></tr></table>
 
+Table 1: Definitions
 
+<!-- page: 7 -->
 
-Federal Office for Information Security 
+# 2 Test Environment and Elements
 
-12 
+This Section defines requirements of the test environment that MUST be fulfilled in order to perform the test cases as defined in this Test Specification.
 
-Implementation Conformance Statement 3 
+## 2.1 Overview Interfaces
 
-|**TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Yes**|**No**|**N/A**|
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|TR.B.5|All  services  provided  by  the  DUT  **MUST**<br> be  documented  by  the<br>manufacturer including the port(s) or port ranges used.|||||||||||||
-||_Notes_:|||||||||||||
-|TR.B.6|If one of the services offered by the<br>of the DUT the corresponding port(s)|||||DUT is deactivated during operation<br> **MUST**<br> be closed.||||||||
-||_Notes_:|||||||||||||
-|TR.B.7|After initialization the DUT**MUST**<br>have access to an Internet Service<br>provided  by  an  Internet  Access  Provider  (IAP)  through  a  Wide  Area<br>Network (WAN) interface.|||**MUST**<br>||||||||||
-||_Notes_:|||||||||||||
-|TR.B.8|After initialization the DUT**MUST**<br>restrict access on the WAN interface to<br>a defned list of services provided by the DUT.|||||||||||||
-||_Notes_:|||||||||||||
-|**Module C**|**- Functionalities**|||||||||||||
-|TR.C.1|Functionalities, which are deactivated as a factory setting**MUST**<br>be made<br>transparent to the end-user IF they become activated during initialization.|||||||||||||
-||_Notes_:|||||||||||||
-|TR.C.2|Functionalities**MUST NOT**<br> be hidden from the end-user.|||||||||||||
-||_Notes_:|||||||||||||
-|**Module D**|**- Confguration and Information**|||||||||||||
-|TR.D.1|All access methods allowing the end-user to confgure the DUT and/ or<br>access information from the current or past state of the DUT and its<br>services in all three states (factory setting, initialized and customized) are<br>in scope of the Module D Test Requirements.|||||||||||||
-||_Notes_:|||||||||||||
-|TR.D.2|Access to the confguration of the DUT**MUST**<br>at least be secured by a<br>password in the initialized and customized state. The DUT**MAY**<br> offer a<br>higher level of security by providing alternative authentication<br>mechanisms.|||||||||||||
-||_Notes_:|||||||||||||
-|TR.D.3|If the DUT offers confguration through a web interface the complete<br>communication to access the confguration**SHOULD**<br> be secured using<br>HTTP  over  Transport  Layer Security  (TLS) support according  to [TR-<br>02102-2] Section 3: Recommendations.|||||||||||||
-||_Notes_:|||||||||||||
-|TR.D.4|In  factory  setting  the  DUT  **MUST**<br> allow  end-user  access  to  the<br>confguration only using an interface of the private network.|||||||||||||
-||_Notes_:|||||||||||||
+The interfaces to be considered for the test cases described in this Test Specification represent the interfaces defined in the reference specification [BSI TR-03148] Section 3.
 
+WAN interfaces, which are not accessible from the public internet (e.g. management VLANs, VLANs for VoIP or IP TV) are not in scope of this Test Specification.
 
+## 2.2 DUT
 
-Federal Office for Information Security 
+In this specification the Device Under Testing (DUT) is a single broadband router as defined in [BSI TR-03148] Section 2.
 
-13 
+## 2.3 Test Operator
 
-3 Implementation Conformance Statement 
+The test operator (also referred to as tester) MUST have the knowledge and technical ability to perform the tests as described in Section 4.
 
-|**TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Yes**|**No**|**N/A**|
-|---|---|---|---|---|---|---|---|---|---|---|
-|TR.D.5|If the DUT allows to access the confguration over an interface of the<br>public network (Module B) as a customization feature this communication<br>**MUST**be  encrypted  using  TLS  according  to  [TR-02102-2]  Section  3:<br>Recommendations. This access method**MUST**<br>be deactivated in factory<br>setting.||||||||||
-||_Notes_:||||||||||
-|TR.D.6|The end-user**SHOULD**<br> be able to confgure the port to be used for access<br>to the confguration via the WAN interface.||||||||||
-||_Notes_:||||||||||
-|TR.D.7|If the DUT offers an option to save the current confguration to a fle, this<br>fle **SHOULD**<br> be encrypted and**SHOULD**<br> be protected by a user selected<br>password. The end-user**SHOULD**<br> be assisted upon setting the password<br>by a mechanism indicating the strength of the password by a mechanism<br>similar to the one described  for access to the confguration (refer to<br>Section 4.4.3, Passwords).||||||||||
-||_Notes_:||||||||||
-|TR.D.8|To  export  and/  or  import  the  DUT  settings  the  end-user  <br>successfully authenticated at the device.||||||**MUST**<br>be||||
-||_Notes_:||||||||||
-|TR.D.9|The preset password used for user authentication**MUST**<br>contain at least 8<br>characters, including at least two of the following kinds of characters:<br>uppercase letters [A-Z], lowercase letters [a-z], special characters [e.g. ?, !, $,<br>etc.] or numeric characters [0-9].||||||||||
-||_Notes_:||||||||||
-|TR.D.10|The DUT **MUST**<br>allow an authenticated end-user to change the password<br>after entering the previous password.||||||||||
-||_Notes_:||||||||||
-|TR.D.11|The  password  authentication  mechanism  <br>brute force attacks.||||**MUST**<br> be  protected  against||||||
-||_Notes_:||||||||||
-|TR.D.12|The session of an authenticated end-user**MUST**<br>be protected against<br>session hijacking attacks. At minimum session time outs and Cross-Site-<br>Request-Forgery (CSRF) tokens must be implemented.||||||||||
-||_Notes_:||||||||||
-|TR.D.13|The DUT<br>end-user.|**MUST NOT**<br>be initialized with accounts undocumented to the|||||||||
-||_Notes_:||||||||||
+### Equipment of the tester
 
+The Test Procedures defined in the following Section 4 assume that the tester has access to a native internet access compatible with the DUT to be tested. If the DUT requires an internet access of a specific network provider than this fact has to be considered. The applicant or the manufacturer may support the testing with their test equipment and laboratory environment.
 
+The testers WLAN equipment that is used for functional testing MUST be certified by the Wi-Fi Alliance according to [IEEE 802.11i] at least.
 
-Federal Office for Information Security 
+<!-- page: 8 -->
 
-14 
+# 3 Implementation Conformance Statement
 
-Implementation Conformance Statement 3 
+The purpose of the Implementation Conformance Statement (ICS) is the declaration of supported functionalities of the DUT to be approved by the tester/ testing laboratory. The declarations of the applicant are used for the determination of test cases to be performed.
 
-|**TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Yes**|**No**|**N/A**|
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|TR.D.14|The mechanism indicating the password strength is based on the entropy<br>of the password entered by the user. The entropy**MAY**<br>be estimated by<br>considering the password length and combination of different kind of<br>characters used.||||||||||||
-||_Notes_:||||||||||||
-|TR.D.15|This mechanism**MUST**<br>prevent the user from selecting a weak password<br>without being warned about doing so.||||||||||||
-||_Notes_:||||||||||||
-|TR.D.16|The  preset  password  used  with  factory  setting  **MUST  NOT**<br> contain<br>information that consists of or is derived from data or parts of data that<br>depend on the DUT itself.||||||||||||
-||_Notes_:||||||||||||
-|TR.D.17|The preset password used with factory setting<br>multiple devices of the same manufacturer.|||||||**MUST NOT**<br> be shared by|||||
-||_Notes_:||||||||||||
-|TR.D.18|The session of an authenticated end-user**MUST**<br>be protected against<br>session hijacking attacks. At minimum session time outs and CSRF tokens<br>**MUST**<br> be implemented.||||||||||||
-||_Notes_:||||||||||||
-|TR.D.19|The DUT<br>end-user.|**MUST NOT**<br>be initialized with accounts undocumented to the|||||||||||
-||_Notes_:||||||||||||
-|TR.D.20|All private cryptographic keys and secrets used for alternative<br>authentication mechanisms**MUST NOT**<br>be shared by multiple devices in<br>the factory setting and initialized state.||||||||||||
-||_Notes_:||||||||||||
-|TR.D.21|The DUT  **MUST**<br>provide security relevant information to the<br>authenticated end-user. This information**SHOULD**<br> be made available at a<br>central source of information (e.g. on a specifc site on the confguration<br>interface).||||||||||||
-||_Notes_:||||||||||||
-|TR.D.22|The DUT**SHOULD**<br> provide a functionality to send (push) notifcations of<br>security  relevant  events  to  the  end-user.  This  communication  **MUST**<br>always be encrypted, if the distant communication endpoint supports<br>encryption. If the distant communication endpoint supports TLS this<br>encryption method**MUST**<br> be used. For TLS the requirements of  [TR-<br>02102-2], Section 3: Recommendations, are mandatory. The DUT**MUST**<br>restrict the supported cipher suites for alternative encryption methods to<br>the suites listed in [TR-02102-2] Section 3. The functionality to send (push)<br>notifcations**MUST**<br> only be activated upon the end-users request.||||||||||||
-||_Notes_:||||||||||||
+The Implementation Conformance Statement MUST be filled in completely by the applicant. The information of the filled ICS MUST be documented in the test report.
 
+## 3.1 General
 
+### 3.1.1 Documentation
 
-Federal Office for Information Security 
+This Implementation Conformance Statement (ICS) is supported by the following documents delivered by the applicant. By filling in this ICS the author should refer to this references using additional page or Section indications.
 
-15 
+#### User Guidance
 
-3 Implementation Conformance Statement 
+The following documentation is part of the DUT delivery to the end-user. Paper format as well as digital formats delivered on any kind of data medium or by hyperlinks (e.g. PDF documentation for online access) should be considered.
 
-|**TR**||**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Yes**|**No**|**N/A**|
-|---|---|---|---|---|---|---|---|---|---|---|
-|TR.D.23|The DUT **MUST**<br>allow the end-user to display the version number of the<br>frmware currently installed on the DUT. The DUT**MAY**<br> additionally<br>show an estimate date of the frmware.||||||||||
-||_Notes_:||||||||||
-|TR.D.24|If the DUT has obtained knowledge that the frmware installed on it is<br>currently out-of-date the DUT**MUST**<br>inform the end-user about this with<br>a meaningful message.||||||||||
-||||||||||||
-||_Notes_:||||||||||
-|TR.D.25|As soon as a decision is made by the manufacturer to not support for the<br>DUT anymore the same mechanism**MUST**<br> be used by the manufacturer<br>to inform the end-user about the End of Service (EoS) of the DUT as<br>required by TR.E.10.||||||||||
-||_Notes_:||||||||||
-|TR.D.26|The DUT**MUST**<br> allow the end-user to display the current state (active/<br>inactive) of the frewall as well as it**MUST**<br> display the rule set currently set<br>up by the end-user.||||||||||
-||_Notes_:||||||||||
-|TR.D.27|If the DUT offers remote confguration the status of this functionality<br>(active/ inactive)**MUST**<br> be made available to the end-user.||||||||||
-||_Notes_:||||||||||
-|TR.D.28|The DUT**MUST**<br> allow the end-user to retrieve information about the last<br>or more login attempt(s). If the login attempt was made after initialization,<br>the information about the last login attempt(s)**MUST**<br> consist of the time<br>and date of the login attempt, the IP address and the MAC address of the<br>device from which the login attempt was made from.|**MUST**<br>|||||||||
-||_Notes_:||||||||||
-|TR.D.29|The DUT **MUST**<br>display a summary page for the currently active services<br>on  all  interfaces.  This  especially  refers  to  those  services  optionally<br>provided by the DUT. The DUT**SHOULD**<br>display exact details on the<br>services running.||||||||||
-||_Notes_:||||||||||
-|TR.D.30|The DUT**SHOULD**<br> display information on the devices that are currently<br>connected to the DUT and the interface being used for this connection.<br>This information**MUST**<br> include the devices IP address, MAC address and<br>**SHOULD**<br> contain information on the duration of the connection.||||||||||
-||_Notes_:||||||||||
+<table><tr><td>Reference</td><td>Document title, version, date, author, hyperlink if needful</td></tr><tr><td>[userguide]</td><td></td></tr></table>
 
+Table 2: User Guidance Reference
 
+#### Technical Documentation
 
-Federal Office for Information Security 
+The following documentation supports the testing of the DUT. Typically this documentation is not available for the end-user.
 
-16 
+<table><tr><td>Reference</td><td>Document title, version, date, author, hyperlink if needful</td></tr><tr><td>[adminguide]</td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr></table>
 
-Implementation Conformance Statement 3 
+Table 3: Technical Documentation Reference
 
-|**TR**||**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Yes**|**No**|**N/A**|
-|---|---|---|---|---|---|---|---|---|---|---|
-|TR.D.31|The DUT**SHOULD**<br> allow the end-user to display general information of<br>security relevant events concerning the DUT itself including detected<br>attacks on the secure operation or attempts to manipulate the DUT. If a<br>login attempt was made after initialization the DUT**SHOULD**display the<br>time and date of the login attempt and the IP address and the MAC<br>address of the device the login attempt was made from.||||||||||
-||_Notes_:||||||||||
-|**Module E -**|**Firmware Updates**||||||||||
-|TR.E.1|The DUT **MUST**<br>have a functionality to update the frmware using a<br>frmware package.||||||||||
-||_Notes_:||||||||||
-|TR.E.2|The DUT **MUST**<br>allow the end-user to fully control such a frmware<br>update and determine to initiate an online update and/ or manually<br>update the frmware through the confguration interface.||||||||||
-||_Notes_:||||||||||
-|TR.E.3|The DUT**SHOULD**<br> offer an option to automatically retrieve security<br>relevant frmware updates from a trustworthy source over the Internet<br>(WAN interface).||||||||||
-||_Notes_:||||||||||
-|TR.E.4|If the DUT offers an option to automatically retrieve<br>this functionality**SHOULD**<br> be activated by default, but<br>for the end-user to deactivate it when using customized||||||frmware updates<br> **MUST**<br>be possible<br>settings.||||
-||_Notes_:||||||||||
-|TR.E.5|The frmware update function of the DUT<br>the frmware package before it is installed|||||**MUST**<br>check<br>on the DUT.|the authenticity of||||
-||_Notes_:||||||||||
-|TR.E.6|The authenticity of a frmware package**SHOULD**<br> be based on a digital<br>signature that is applied to the frmware package by the manufacturer and<br>checked by the DUT itself. For this purpose only signature schemes in<br>accordance to [SOG-IS] Section 5.2**MUST**<br>be used.||||||||||
-||_Notes_:||||||||||
-|TR.E.7|The DUT **MUST NOT**<br> automatically install any unsigned frmware.||||||||||
-||||||||||||
-||_Notes_:||||||||||
-|TR.E.8|The  DUT  **MAY**<br> allow  the  installation  of  unsigned  frmware  IF  a<br>meaningful warning message has been shown to the authenticated end-<br>user and the end-user accepts the installation of the unsigned frmware.||||||||||
-||_Notes_:||||||||||
+### 3.1.2 Identification of the DUT
 
+Hardware and firmware of the DUT under test can be identified by the following information.
 
+<table><tr><td>marketing name:</td><td></td></tr><tr><td>hardware version/ part number:</td><td></td></tr><tr><td>serial number:</td><td></td></tr><tr><td>firmware version in factory setting:</td><td></td></tr></table>
 
-Federal Office for Information Security 
+Table 4: Identification of the DUT
 
-17 
+<!-- page: 9 -->
 
-3 Implementation Conformance Statement 
+# 3.2 Applicability of Test Requirements
 
-|**TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Yes**|**No**|**N/A**|
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|TR.E.9|The manufacturer of the DUT**MUST**<br>provide information on how long<br>frmware updates fxing common vulnerabilities and exposures that have<br>a high severity will be made available. This information**SHOULD**<br> be<br>available  on the manufacturer website. Additionally  it**MAY**<br>be made<br>available on the DUT confguration interface.||||||||||||
-||_Notes_:||||||||||||
-|TR.E.10|The manufacturer**MUST**<br> provide information if the DUT has reached the<br>End of its Support (EoS) and will not receive frmware updates by the<br>manufacturer anymore. This information (EoS)**MUST**<br>be made available<br>on the DUT confguration.||||||||||||
-||_Notes_:||||||||||||
-|TR.E.11|The  manufacturer  **MUST**<br>provide  frmware  updates  to  fx  common<br>vulnerabilities and exposures of a high severity without culpable delay<br>(without undue delay) after the manufacturer obtains knowledge.||||||||||||
-||_Notes_:||||||||||||
-|**Module F -**|**Firewall**||||||||||||
-|TR.F.1|The DUT**MUST**<br> contain frewall functionalities that include the basic<br>monitoring  and  controlling  of  how  IP  packets  between  the  private<br>network and the end-user (WLAN and LAN interface) on the one side and<br>the public network i.e. Internet (WAN interface) on the other side are<br>exchanged. The frewall**MUST**<br> enforce rules for this kind of network<br>traffc by implementing a packet flter.||||||||||||
-||_Notes_:||||||||||||
-|TR.F.2|The end-user|||**MUST**<br> be able to confgure the set of rules being used.|||||||||
-||_Notes_:||||||||||||
-|TR.F.3|The frewall<br>initially.|||**MUST NOT**<br>contain any port forwarding rules confgured|||||||||
-||_Notes_:||||||||||||
-|TR.F.4|The DUT**MUST**<br> allow the end-user to defne rules for incoming and<br>outgoing network traffc.||||||||||||
-||_Notes_:||||||||||||
-|TR.F.5|The  frewall  functionalities  of  the  DUT  **MUST**<br>be  enabled  after<br>initialization. After initialization the frewall**SHOULD**<br> allow all outgoing<br>communication from the private network and deny all not requested<br>incoming communication from the public network.||||||||||||
-||_Notes_:||||||||||||
-|**Module G**|**- Domain Name System (DNS)**||||||||||||
-|TR.G.1|The DUT **SHOULD**<br> allow the end-user to confgure a different DNS server.||||||||||||
-||_Notes_:||||||||||||
+The applicant is asked to fill in the following Table 5: Applicability of Test Requirements. Each Test Requirement is referred by its wording. Using the tick boxes the applicant can indicate
 
+☐ Yes The applicant states, that the DUT is compliant to this specific Test Requirement.
 
+☐ No The applicant states, that the DUT is NOT compliant to this specific Test Requirement. In this case the applicant should use the "Notes:" field of the respective Test Requirement to provide further details.
 
-Federal Office for Information Security 
+☐ N/A The applicant states, that the specific Test Requirement is Not Applicable for the DUT. In this case the applicant should use the "Notes:" field of the respective Test Requirement to provide further details. A "MUST" Requirement cannot be N/A, unless it is specifically marked as conditional or optional in [BSI TR-03148].
 
-18 
+Note: The tester later decides, if the details provided by the applicant are sufficient (See Section 4: Test Cases for details) to skip the Test Requirement.
 
-Implementation Conformance Statement 3 
+The keywords “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “MAY”, and “OPTIONAL” in this document are to be interpreted as described in [IETF RFC 2119]. The keywords “CONDITIONAL” and “IF” mean that the usage of an item is dependent on the usage of other items. It is therefore further qualified under which conditions the item is REQUIRED or RECOMMENDED.
 
-|**TR**||**Description of TR**|**Description of TR**|**Yes**|**No**|**N/A**|
-|---|---|---|---|---|---|---|
-|TR.G.2|The DUT<br>attacks.|**SHOULD**<br> implement mechanisms to prevent so called rebind|||||
-||_Notes_:||||||
-|TR.G.3|Source ports and transaction-IDs of the DNS protocol<br>randomly by the DUT.||**MUST**<br> be selected||||
-||_Notes_:||||||
-|TR.G.4|The DUT<br>[IETF RFC|**MUST**<br> support forwarding of DNSSEC packets according to<br>6781].|||||
-||_Notes_:||||||
-|TR.G.5|The DUT **MUST**<br>support forwarding of DANE packets according to [IETF<br>RFC 6698].||||||
-||_Notes_:||||||
+For further explanations and additional notes for the tester regarding these keywords refer to Section 4, Test Cases. The relevant keywords are HIGHLIGHTED in the following Table.
 
+<table><tr><td>TR</td><td>Description of TR</td><td>Yes</td><td>No</td><td>N/A</td></tr><tr><td colspan="5">Module A - Private Network</td></tr><tr><td>TR.A.1</td><td>A DUT MUST offer a Local Area Network (LAN) or WLAN interface to offer access to the Internet for the local user devices in the private network.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.A.2</td><td>In factory setting the DUT SHOULD restrict access to a defined list of services provided to devices connected on the LAN and WLAN interface by the DUT.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.A.3</td><td>Only a minimal selection of services SHOULD be available on the LAN and WLAN interface of the DUT.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.A.4</td><td>All services provided by the DUT MUST be documented by the manufacturer including the port(s) or port ranges used.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.A.5</td><td>If one of the service offered by the DUT is deactivated during operation of the DUT the corresponding port(s) MUST be closed.Notes:</td><td>□</td><td>□</td><td>□</td></tr></table>
 
+<!-- page: 10 -->
 
-Federal Office for Information Security 
+<table><tr><td>TR</td><td>Description of TR</td><td>Yes</td><td>No</td><td>N/A</td></tr><tr><td>TR.A.6</td><td>The WLAN interface MUST at least be implemented according to [IEEE 802.11i].Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.A.7</td><td>In factory setting the Extended Service Set Identifier (ESSID) SHOULD NOT contain any information that consists of or is derived from data or parts of data that depend on the DUT model itself.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.A.8</td><td>The DUT MUST allow an authenticated end-user to change the ESSID.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.A.9</td><td>The DUT MUST support encryption according to Wi-Fi Protected Access II (WPA2) based on [IEEE 802.11i] or more up to date versions for every private or guest WLAN.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.A.10</td><td>If WLAN is activated in factory setting the supported encryption MUST be activated in factory setting.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.A.11</td><td>The passphrase (pre-shared key, PSK) configured in factory setting SHOULD have a length of at least 20 digits and MUST NOT contain information that consists of or is derived from data or parts of data that depend on the DUT itself.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.A.12</td><td>All private cryptographic keys and secrets MUST NOT be shared by multiple devices in the factory setting and initialized state.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.A.13</td><td>The DUT MUST allow an authenticated end-user to set the passphrase (PSK) to a different value.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.A.14</td><td>Changing the PSK SHOULD be supported by a mechanism showing the strength of the new desired PSK based on the number of digits and classes of digits with a mechanism comparable to the given example mechanism for passwords described in [TR-03148].Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.A.15</td><td>The DUT MAY implement Wi-Fi Simple Configuration (WSC) according to [WSC2].Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.A.16</td><td>Personal Identification Number (PIN) based WPS MAY only be used, if the feature is deactivated in the initialized state and a new PIN is generated for each newly registered device.Notes:</td><td>□</td><td>□</td><td>□</td></tr></table>
 
-19 
+<!-- page: 11 -->
 
-3 Implementation Conformance Statement 
+<table><tr><td>TR</td><td>Description of TR</td><td>Yes</td><td>No</td><td>N/A</td></tr><tr><td>TR.A.17</td><td>Performing WPS based on Near Field Communication (NFC)SHOULDbe deactivated in the initialized state.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.A.18</td><td>A user-configured guest WLANSHOULDFulfill the requirements of a Private WLAN (refer to Section 4.2.2.1 above) as well.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.A.19</td><td>The guest WLANSHOULDBed deactivated using factory setting andMUST NOTallow any communication with devices that are connected to the private WLAN or LAN interface.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.A.20</td><td>The guest WLANMUST NOTallow access to the configuration of the DUT.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.A.21</td><td>A community WLANMUSTbe restricted to allowing Internet Access to the devices connected to this WLAN. Connection to other devices connected to the LAN interface, private WLAN or guest WLANMUST NOTbe allowed by the DUT.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.A.22</td><td>The community WLANMUST NOTallow access to the configuration of the DUT.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td colspan="5">Module B - Public Network</td></tr><tr><td>TR.B.1</td><td>The requirements to the corresponding WAN interfaceMUSTbe fulfilled by all instances of the interface in scenarios where the DUT is connected to more than one Internet Service.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.B.2</td><td>Only a minimal selection of servicesMUSTbe available to the public network.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.B.3</td><td>The services used for Voice over IP (VoIP) telephonyMUSTonly be available if the DUT is already configured to use VoIP. If VoIP is deactivated on the DUT these servicesMUSTnot be available.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.B.4</td><td>The services used for remote configurationMUSTonly be available if the DUT is configured to use remote configuration. If remote configuration is deactivated on the DUT these servicesMUSTnot be available.Notes:</td><td>□</td><td>□</td><td>□</td></tr></table>
 
-|**TR**|||**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Yes**|**No**|**N/A**|
-|---|---|---|---|---|---|---|---|---|---|
-|**Module H**|**- Dynamic**||**Host Confguration Protocol (DHCP)**|||||||
-|TR.H.1|The DUT **MUST**<br>support using Dynamic Host Confguration Protocol<br>(DHCP) for devices connected on the LAN and WLAN interface.|||||||||
-||_Notes_:|||||||||
-|TR.H.2|The DUT **SHOULD**<br> provide an option to manually set the DNS server<br>being used by all devices connected to the DUT via DHCP. The DNS server<br>confgured in DHCP-Option 6**SHOULD**<br> be the DNS server manually<br>confgured or the DNS server provided by the IAP.|||||||||
-||_Notes_:|||||||||
-|**Module I -**|**Factory Reset**|||||||||
-|TR.I.1|The DUT **MUST**<br>allow an authenticated end-user to reset the DUT back to<br>factory  setting  from  an  initialized  or  end-user  customized  state  by<br>deleting the personal data and settings of the end-user from the DUT.|||||||||
-||_Notes_:|||||||||
-|**Module J -**|**Internet Protocol version 6 (IPv6)**|||||||||
-|TR.J.1|The DUT**SHOULD**<br> implement Internet Protocol version 6 (IPv6) and offer<br>its services accordingly.|||||||||
-||_Notes_:|||||||||
-|TR.J.2|It is **RECOMMENDED**<br> that the DUT only supports the types of ICMPv6<br>messages marked with an "X" in Table 7 of [TR-03148].|||||||||
-||_Notes_:|||||||||
-|TR.J.3|The DUT<br>a known|**MUST NOT**<br> forward inbound IPv6 traffc, if it does not belong to<br>connection.||||||||
-||_Notes_:|||||||||
-|**Module K**|**- Remote Confguration**|||||||||
-|TR.K.1|For  retail  devices  that  are  not  pre-confgured  with  end-user  specifc<br>settings no remote confguration**MUST**<br>be active before initialization.|||||||||
-||_Notes_:|||||||||
-|TR.K.2|Remote confguration**MUST**<br>be allowed with an encrypted and (server-)<br>authenticated connection according to [TR-02102-2] or other techniques<br>fulflling the same security requirements.|||||||||
-||_Notes_:|||||||||
-|TR.K.3|All  private  cryptographic  keys  and  secrets  **MUST  NOT**<br> be  shared  by<br>multiple devices in the factory setting and initialized state.|||||||||
-||_Notes_:|||||||||
-|TR.K.4|It **MUST**<br>be visible to the end-user if remote confguration is currently<br>activated.|||||||||
-||_Notes_:|||||||||
+<!-- page: 12 -->
 
+<table><tr><td>TR</td><td>Description of TR</td><td>Yes</td><td>No</td><td>N/A</td></tr><tr><td>TR.B.5</td><td>All services provided by the DUT MUST be documented by the manufacturer including the port(s) or port ranges used.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.B.6</td><td>If one of the services offered by the DUT is deactivated during operation of the DUT the corresponding port(s) MUST be closed.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.B.7</td><td>After initialization the DUT MUST have access to an Internet Service provided by an Internet Access Provider (IAP) through a Wide Area Network (WAN) interface.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.B.8</td><td>After initialization the DUT MUST restrict access on the WAN interface to a defined list of services provided by the DUT.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td colspan="5">Module C - Functionalities</td></tr><tr><td>TR.C.1</td><td>Functionalities, which are deactivated as a factory setting MUST be made transparent to the end-user IF they become activated during initialization.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.C.2</td><td>Functionalities MUST NOT be hidden from the end-user.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td colspan="5">Module D - Configuration and Information</td></tr><tr><td>TR.D.1</td><td>All access methods allowing the end-user to configure the DUT and/ or access information from the current or past state of the DUT and its services in all three states (factory setting, initialized and customized) are in scope of the Module D Test Requirements.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.D.2</td><td>Access to the configuration of the DUT MUST at least be secured by a password in the initialized and customized state. The DUT MAY offer a higher level of security by providing alternative authentication mechanisms.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.D.3</td><td>If the DUT offers configuration through a web interface the complete communication to access the configuration SHOULD be secured using HTTP over Transport Layer Security (TLS) support according to [TR-02102-2] Section 3: Recommendations.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.D.4</td><td>In factory setting the DUT MUST allow end-user access to the configuration only using an interface of the private network.Notes:</td><td>□</td><td>□</td><td>□</td></tr></table>
 
+<!-- page: 13 -->
 
-Federal Office for Information Security 
+<table><tr><td>TR</td><td>Description of TR</td><td>Yes</td><td>No</td><td>N/A</td></tr><tr><td>TR.D.5</td><td>If the DUT allows to access the configuration over an interface of the public network (Module B) as a customization feature this communication MUST be encrypted using TLS according to [TR-02102-2] Section 3: Recommendations. This access method MUST be deactivated in factory setting.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.D.6</td><td>The end-user SHOULD be able to configure the port to be used for access to the configuration via the WAN interface.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.D.7</td><td>If the DUT offers an option to save the current configuration to a file, this file SHOULD be encrypted and SHOULD be protected by a user selected password. The end-user SHOULD be assisted upon setting the password by a mechanism indicating the strength of the password by a mechanism similar to the one described for access to the configuration (refer to Section 4.4.3, Passwords).Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.D.8</td><td>To export and/ or import the DUT settings the end-user MUST be successfully authenticated at the device.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.D.9</td><td>The preset password used for user authentication MUST contain at least 8 characters, including at least two of the following kinds of characters: uppercase letters [A-Z], lowercase letters [a-z], special characters [e.g. ?, !, $, etc.] or numeric characters [0-9].Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.D.10</td><td>The DUT MUST allow an authenticated end-user to change the password after entering the previous password.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.D.11</td><td>The password authentication mechanism MUST be protected against brute force attacks.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.D.12</td><td>The session of an authenticated end-user MUST be protected against session hijacking attacks. At minimum session time outs and Cross-Site-Request-Forgery (CSRF) tokens must be implemented.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.D.13</td><td>The DUT MUST NOT be initialized with accounts undocumented to the end-user.Notes:</td><td>□</td><td>□</td><td>□</td></tr></table>
 
-20 
+<!-- page: 14 -->
 
-Implementation Conformance Statement 3 
+<table><tr><td>TR</td><td>Description of TR</td><td>Yes</td><td>No</td><td>N/A</td></tr><tr><td rowspan="2">TR.D.14</td><td>The mechanism indicating the password strength is based on the entropy of the password entered by the user. The entropy MAY be estimated by considering the password length and combination of different kind of characters used.</td><td rowspan="2">□</td><td rowspan="2">□</td><td rowspan="2">□</td></tr><tr><td>Notes:</td></tr><tr><td rowspan="2">TR.D.15</td><td>This mechanism MUST prevent the user from selecting a weak password without being warned about doing so.</td><td rowspan="2">□</td><td rowspan="2">□</td><td rowspan="2">□</td></tr><tr><td>Notes:</td></tr><tr><td>TR.D.16</td><td>The preset password used with factory setting MUST NOT contain information that consists of or is derived from data or parts of data that depend on the DUT itself.</td><td rowspan="2">□</td><td rowspan="2">□</td><td rowspan="2">□</td></tr><tr><td></td><td>Notes:</td></tr><tr><td>TR.D.17</td><td>The preset password used with factory setting MUST NOT be shared by multiple devices of the same manufacturer.</td><td rowspan="2">□</td><td rowspan="2">□</td><td rowspan="2">□</td></tr><tr><td></td><td>Notes:</td><td></td></tr><tr><td>TR.D.18</td><td>The session of an authenticated end-user MUST be protected against session hijacking attacks. At minimum session time outs and CSRF tokens MUST be implemented.</td><td rowspan="2">□</td><td rowspan="2">□</td><td rowspan="2">□</td></tr><tr><td></td><td>Notes:</td></tr><tr><td>TR.D.19</td><td>The DUT MUST NOT be initialized with accounts undocumented to the end-user.</td><td rowspan="2">□</td><td rowspan="2">□</td><td rowspan="2">□</td></tr><tr><td></td><td>Notes:</td><td></td></tr><tr><td>TR.D.20</td><td>All private cryptographic keys and secrets used for alternative authentication mechanisms MUST NOT be shared by multiple devices in the factory setting and initialized state.</td><td rowspan="2">□</td><td rowspan="2">□</td><td rowspan="2">□</td></tr><tr><td></td><td>Notes:</td></tr><tr><td>TR.D.21</td><td>The DUT MUST provide security relevant information to the authenticated end-user. This information SHOULD be made available at a central source of information (e.g. on a specific site on the configuration interface).</td><td rowspan="2">□</td><td rowspan="2">□</td><td rowspan="2">□</td></tr><tr><td></td><td>Notes:</td></tr></table>
 
-|**TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Description of TR**|**Yes**|**No**|**N/A**|
-|---|---|---|---|---|---|---|---|---|
-|**Module L -**|**Voice over IP (VoIP)**||||||||
-|TR.L.1|If the DUT provides support for Voice over IP (VoIP) this functionality<br>**SHOULD**<br> be implemented in a way that the end-user can turn off the<br>functionality completely.||||||||
-||_Notes_:||||||||
-|TR.L.2|If the DUT provides support for Voice over IP (VoIP) this functionality<br>**SHOULD**<br> be implemented in a way that certain phone numbers can be<br>blocked in a dedicated black list.||||||||
-||_Notes_:||||||||
-|TR.L.3|The DUT  **MUST  NOT**<br> respond to SIP requests to unknown<br>communication partners on the WAN interface.||||||||
-||_Notes_:||||||||
-|TR.L.4|The WAN interface does not have extensions that do not require an<br>authentication (noauth).||||||||
-||_Notes_:||||||||
-|TR.L.5|The services providing VoIP functionalities on the WAN interface**MUST**<br>only be running as long as IP based communication on the WAN interface<br>is activated.||||**MUST**||||
-||_Notes_:||||||||
-|**Module M**|**- Virtual Private Network (VPN)**||||||||
-|TR.M.1|If the DUT offers a Virtual Private Network (VPN) feature it<br>allow the end-user to confgure it as a VPN server.|||**SHOULD**|||||
-||||||||||
-||_Notes_:||||||||
-|TR.M.2|The cryptographic parameters for IPsec defned in [TR-02102-3]<br>be used accordingly.|||**SHOULD**|||||
-||||||||||
-||_Notes_:||||||||
-|TR.M.3|All  private  cryptographic  keys  and  secrets  **MUST  NOT**<br> be  shared  by<br>multiple devices in the factory setting and initialized state.||||||||
-||_Notes_:||||||||
+<!-- page: 15 -->
 
+<table><tr><td>TR</td><td>Description of TR</td><td>Yes</td><td>No</td><td>N/A</td></tr><tr><td>TR.D.23</td><td>The DUT MUST allow the end-user to display the version number of the firmware currently installed on the DUT. The DUT MAY additionally show an estimate date of the firmware.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.D.24</td><td>If the DUT has obtained knowledge that the firmware installed on it is currently out-of-date the the DUT MUST inform the end-user about this with a meaningful message.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.D.25</td><td>As soon as a decision is made by the manufacturer to not support for the DUT anymore the same mechanism MUST be used by the manufacturer to inform the end-user about the End of Service (EoS) of the DUT as required by TR.E.10.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.D.26</td><td>The DUT MUST allow the end-user to display the current state (active/ inactive) of the firewall as well as it MUST display the rule set currently set up by the end-user.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.D.27</td><td>If the DUT offers remote configuration the status of this functionality (active/ inactive) MUST be made available to the end-user.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.D.28</td><td>The DUT MUST allow the end-user to retrieve information about the last or more login attempt(s). If the login attempt was made after initialization, the information about the last login attempt(s) MUST consist of the time and date of the login attempt, the IP address and the MAC address of the device from which the login attempt was made from.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.D.29</td><td>The DUT MUST display a summary page for the currently active services on all interfaces. This especially refers to those services optionally provided by the DUT. The DUT SHOULD display exact details on the services running.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.D.30</td><td>The DUT SHOULD display information on the devices that are currently connected to the DUT and the interface being used for this connection. This information MUST include the devices IP address, MAC address and SHOULD contain information on the duration of the connection.Notes:</td><td>□</td><td>□</td><td>□</td></tr></table>
 
+<!-- page: 16 -->
 
-_Table 5: Applicability of Test Requirements_ 
+<table><tr><td>TR</td><td>Description of TR</td><td>Yes</td><td>No</td><td>N/A</td></tr><tr><td>TR.D.31</td><td>The DUT SHOULD allow the end-user to display general information of security relevant events concerning the DUT itself including detected attacks on the secure operation or attempts to manipulate the DUT. If a login attempt was made after initialization the DUT SHOULD display the time and date of the login attempt and the IP address and the MAC address of the device the login attempt was made from.Notes:</td><td></td><td></td><td></td></tr><tr><td colspan="5">Module E - Firmware Updates</td></tr><tr><td>TR.E.1</td><td>The DUT MUST have a functionality to update the firmware using a firmware package.Notes:</td><td></td><td></td><td></td></tr><tr><td>TR.E.2</td><td>The DUT MUST allow the end-user to fully control such a firmware update and determine to initiate an online update and/ or manually update the firmware through the configuration interface.Notes:</td><td></td><td></td><td></td></tr><tr><td>TR.E.3</td><td>The DUT SHOULD offer an option to automatically retrieve security relevant firmware updates from a trustworthy source over the Internet (WAN interface).Notes:</td><td></td><td></td><td></td></tr><tr><td>TR.E.4</td><td>If the DUT offers an option to automatically retrieve firmware updates this functionality SHOULD be activated by default, but MUST be possible for the end-user to deactivate it when using customized settings.Notes:</td><td></td><td></td><td></td></tr><tr><td>TR.E.5</td><td>The firmware update function of the DUT MUST check the authenticity of the firmware package before it is installed on the DUT.Notes:</td><td></td><td></td><td></td></tr><tr><td>TR.E.6</td><td>The authenticity of a firmware package SHOULD be based on a digital signature that is applied to the firmware package by the manufacturer and checked by the DUT itself. For this purpose only signature schemes in accordance to [SOG-IS] Section 5.2 MUST be used.Notes:</td><td></td><td></td><td></td></tr><tr><td>TR.E.7</td><td>The DUT MUST NOT automatically install any unsigned firmware.Notes:</td><td></td><td></td><td></td></tr><tr><td>TR.E.8</td><td>The DUT MAY allow the installation of unsigned firmware IF a meaningful warning message has been shown to the authenticated end-user and the end-user accepts the installation of the unsigned firmware.Notes:</td><td></td><td></td><td></td></tr></table>
 
-Federal Office for Information Security 
+<!-- page: 17 -->
 
-21 
+<table><tr><td>TR</td><td>Description of TR</td><td>Yes</td><td>No</td><td>N/A</td></tr><tr><td>TR.E.9</td><td>The manufacturer of the DUT MUST provide information on how long firmware updates fixing common vulnerabilities and exposures that have a high severity will be made available. This information SHOULD be available on the manufacturer website. Additionally it MAY be made available on the DUT configuration interface.Notes:</td><td></td><td></td><td></td></tr><tr><td>TR.E.10</td><td>The manufacturer MUST provide information if the DUT has reached the End of its Support (EoS) and will not receive firmware updates by the manufacturer anymore. This information (EoS) MUST be made available on the DUT configuration.Notes:</td><td></td><td></td><td></td></tr><tr><td>TR.E.11</td><td>The manufacturer MUST provide firmware updates to fix common vulnerabilities and exposures of a high severity without culpable delay (without undue delay) after the manufacturer obtains knowledge.Notes:</td><td></td><td></td><td></td></tr><tr><td colspan="5">Module F - Firewall</td></tr><tr><td>TR.F.1</td><td>The DUT MUST contain firewall functionalities that include the basic monitoring and controlling of how IP packets between the private network and the end-user (WLAN and LAN interface) on the one side and the public network i.e. Internet (WAN interface) on the other side are exchanged. The firewall MUST enforce rules for this kind of network traffic by implementing a packet filter.Notes:</td><td></td><td></td><td></td></tr><tr><td>TR.F.2</td><td>The end-user MUST be able to configure the set of rules being used.Notes:</td><td></td><td></td><td></td></tr><tr><td>TR.F.3</td><td>The firewall MUST NOT contain any port forwarding rules configured initially.Notes:</td><td></td><td></td><td></td></tr><tr><td>TR.F.4</td><td>The DUT MUST allow the end-user to define rules for incoming and outgoing network traffic.Notes:</td><td></td><td></td><td></td></tr><tr><td>TR.F.5</td><td>The firewall functionalities of the DUT MUST be enabled after initialization. After initialization the firewall SHOULD allow all outgoing communication from the private network and deny all not requested incoming communication from the public network.Notes:</td><td></td><td></td><td></td></tr><tr><td colspan="5">Module G - Domain Name System (DNS)</td></tr><tr><td>TR.G.1</td><td>The DUT SHOULD allow the end-user to configure a different DNS server.Notes:</td><td></td><td></td><td></td></tr></table>
 
-3 Implementation Conformance Statement 
+<!-- page: 18 -->
 
-## 3.3 Module A - Private Network 
+<table><tr><td>TR</td><td>Description of TR</td><td>Yes</td><td>No</td><td>N/A</td></tr><tr><td rowspan="2">TR.G.2</td><td>The DUTSHOULDimplement mechanisms to prevent so called rebind attacks.</td><td rowspan="2">□</td><td rowspan="2">□</td><td rowspan="2">□</td></tr><tr><td>Notes:</td></tr><tr><td rowspan="2">TR.G.3</td><td>Source ports and transaction-IDs of the DNS protocolMUSTbe selected randomly by the DUT.</td><td rowspan="2">□</td><td rowspan="2">□</td><td rowspan="2">□</td></tr><tr><td>Notes:</td></tr><tr><td>TR.G.4</td><td>The DUTMUSTsupport forwarding of DNSSEC packets according to [IETF RFC 6781].</td><td>□</td><td>□</td><td>□</td></tr><tr><td></td><td>Notes:</td><td></td><td></td><td></td></tr><tr><td rowspan="2">TR.G.5</td><td>The DUTMUSTsupport forwarding of DANE packets according to [IETF RFC 6698].</td><td rowspan="2">□</td><td rowspan="2">□</td><td rowspan="2">□</td></tr><tr><td>Notes:</td></tr></table>
 
-Using the following Table 6 the applicant MUST identify all private network interfaces (LAN, WLAN) and associated services provided by the DUT. All services MUST be documented and the corresponding state of the DUT MUST be identified. If an identified service is available on additional interfaces after _initialization_ or _customization_ this MUST be noted in the description field. Please refer to implementation details such as but not limited to open source packages, libraries, proprietary implementations and/ or documentation. 
+<!-- page: 19 -->
 
-|**Interface**|**State**|**Service1**|**Port/**<br>**Protocol**|**Description**|
-|---|---|---|---|---|
-||[_factory_]||||
-||[_initialized_]||||
-||[_customized_]||||
-||||||
-||||||
-||||||
+<table><tr><td>TR</td><td>Description of TR</td><td>Yes</td><td>No</td><td>N/A</td></tr><tr><td colspan="5">Module H - Dynamic Host Configuration Protocol (DHCP)</td></tr><tr><td>TR.H.1</td><td>The DUT MUST support using Dynamic Host Configuration Protocol (DHCP) for devices connected on the LAN and WLAN interface.Notes:</td><td></td><td></td><td></td></tr><tr><td>TR.H.2</td><td>The DUT SHOULD provide an option to manually set the DNS server being used by all devices connected to the DUT via DHCP. The DNS server configured in DHCP-Option 6 SHOULD be the DNS server manually configured or the DNS server provided by the IAP.Notes:</td><td></td><td></td><td></td></tr><tr><td colspan="5">Module I - Factory Reset</td></tr><tr><td>TR.I.1</td><td>The DUT MUST allow an authenticated end-user to reset the DUT back to factory setting from an initialized or end-user customized state by deleting the personal data and settings of the end-user from the DUT.Notes:</td><td></td><td></td><td></td></tr><tr><td colspan="5">Module J - Internet Protocol version 6 (IPv6)</td></tr><tr><td>TR.J.1</td><td>The DUT SHOULD implement Internet Protocol version 6 (IPv6) and offer its services accordingly.Notes:</td><td></td><td></td><td></td></tr><tr><td>TR.J.2</td><td>It is RECOMMENDED that the DUT only supports the types of ICMPv6 messages marked with an &quot;X&quot; in Table 7 of [TR-03148].Notes:</td><td></td><td></td><td></td></tr><tr><td>TR.J.3</td><td>The DUT MUST NOT forward inbound IPv6 traffic, if it does not belong to a known connection.Notes:</td><td></td><td></td><td></td></tr><tr><td colspan="5">Module K - Remote Configuration</td></tr><tr><td>TR.K.1</td><td>For retail devices that are not pre-configured with end-user specific settings no remote configuration MUST be active before initialization.Notes:</td><td></td><td></td><td></td></tr><tr><td>TR.K.2</td><td>Remote configuration MUST be allowed with an encrypted and (server-) authenticated connection according to [TR-02102-2] or other techniques fulfilling the same security requirements.Notes:</td><td></td><td></td><td></td></tr><tr><td>TR.K.3</td><td>All private cryptographic keys and secrets MUST NOT be shared by multiple devices in the factory setting and initialized state.Notes:</td><td></td><td></td><td></td></tr><tr><td>TR.K.4</td><td>It MUST be visible to the end-user if remote configuration is currently activated.Notes:</td><td></td><td></td><td></td></tr></table>
 
+<!-- page: 20 -->
 
+<table><tr><td>TR</td><td>Description of TR</td><td>Yes</td><td>No</td><td>N/A</td></tr><tr><td colspan="5">Module L - Voice over IP (VoIP)</td></tr><tr><td>TR.L.1</td><td>If the DUT provides support for Voice over IP (VoIP) this functionality SHOULD be implemented in a way that the end-user can turn off the functionality completely.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.L.2</td><td>If the DUT provides support for Voice over IP (VoIP) this functionality SHOULD be implemented in a way that certain phone numbers can be blocked in a dedicated black list.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.L.3</td><td>The DUT MUST NOT respond to SIP requests to unknown communication partners on the WAN interface.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.L.4</td><td>The WAN interface does not have extensions that do not require an authentication (noauth).Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.L.5</td><td>The services providing VoIP functionalities on the WAN interface MUST only be running as long as IP based communication on the WAN interface is activated.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td colspan="5">Module M - Virtual Private Network (VPN)</td></tr><tr><td>TR.M.1</td><td>If the DUT offers a Virtual Private Network (VPN) feature it SHOULD allow the end-user to configure it as a VPN server.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.M.2</td><td>The cryptographic parameters for IPsec defined in [TR-02102-3] SHOULD be used accordingly.Notes:</td><td>□</td><td>□</td><td>□</td></tr><tr><td>TR.M.3</td><td>All private cryptographic keys and secrets MUST NOT be shared by multiple devices in the factory setting and initialized state.Notes:</td><td>□</td><td>□</td><td>□</td></tr></table>
 
-_Table 6: Private Network Interfaces and services of the DUT_ 
+Table 5: Applicability of Test Requirements
 
-In addition to the services provided by the DUT the following client implementations are present in the DUT's firmware. The applicant MUST identify corresponding interfaces (LAN, WLAN) and the states in which the client software could be used by the DUT. Please refer to implementation details such as but not limited to open source packages, libraries, proprietary implementations and/ or documentation. 
+<!-- page: 21 -->
 
-|**Interface**|**State**|**Client software2**|**Description**|
-|---|---|---|---|
-||[_customized_]|||
-||[_initialized_]|||
-||[_factory_]|||
-|||||
-|||||
-|||||
+# 3.3 Module A - Private Network
 
+Using the following Table 6 the applicant MUST identify all private network interfaces (LAN, WLAN) and associated services provided by the DUT. All services MUST be documented and the corresponding state of the DUT MUST be identified. If an identified service is available on additional interfaces after initialization or customization this MUST be noted in the description field. Please refer to implementation details such as but not limited to open source packages, libraries, proprietary implementations and/or documentation.
 
+<table><tr><td>Interface</td><td>State</td><td>Service1</td><td>Port/ Protocol</td><td>Description</td></tr><tr><td></td><td>[factory]</td><td></td><td></td><td></td></tr><tr><td></td><td>[initialized]</td><td></td><td></td><td></td></tr><tr><td></td><td>[customized]</td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table>
 
-_Table 7: Private Network Interfaces and client software of the DUT_ 
+Table 6: Private Network Interfaces and services of the DUT
 
-## 3.3.1 Local Area Network (LAN) Interfaces 
+In addition to the services provided by the DUT the following client implementations are present in the DUT's firmware. The applicant MUST identify corresponding interfaces (LAN, WLAN) and the states in which the client software could be used by the DUT. Please refer to implementation details such as but not limited to open source packages, libraries, proprietary implementations and/or documentation.
 
-No questions for the Implementation Conformance Statement. 
+<table><tr><td>Interface</td><td>State</td><td>Client software2</td><td>Description</td></tr><tr><td></td><td>[customized]</td><td></td><td></td></tr><tr><td></td><td>[initialized]</td><td></td><td></td></tr><tr><td></td><td>[factory]</td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table>
 
-## 3.3.2 WLAN Interfaces 
+Table 7: Private Network Interfaces and client software of the DUT
 
-The WLAN interfaces MUST at least be implemented according to [IEEE 802.11i]. The applicant MUST provide  a  statement  of  the  DUT  manufacturer  about  the  compatibility  of  the  implemented  WLAN interface(s). 
+## 3.3.1 Local Area Network (LAN) Interfaces
 
-(answer) 
+No questions for the Implementation Conformance Statement.
 
-_________________________________________________________________________________________________ 
+## 3.3.2 WLAN Interfaces
 
-_________________________________________________________________________________________________ 
+The WLAN interfaces MUST at least be implemented according to [IEEE 802.11i]. The applicant MUST provide a statement of the DUT manufacturer about the compatibility of the implemented WLAN interface(s).
 
-_________________________________________________________________________________________________ 
+(answer)
 
-- 1 Please refer to Table 1, Definitions, for the interpretation of this term. 
+1 Please refer to Table 1, Definitions, for the interpretation of this term.
 
-- 2 Please refer to Table 1, Definitions, for the interpretation of this term. 
+2 Please refer to Table 1, Definitions, for the interpretation of this term.
 
-Federal Office for Information Security 
+<!-- page: 22 -->
 
-22 
+If Wi-Fi Simple configuration (WSC) is supported by the DUT the implementation MUST be according to [WSC2]. The applicant MUST provide a statement of the DUT manufacturer about the implementation of WSC according to WSC2.
 
-Implementation Conformance Statement 3 
+(answer)
 
-If Wi-Fi Simple configuration (WSC) is supported by the DUT the implementation MUST be according to [WSC2]. The applicant MUST provide a statement of the DUT manufacturer about the implementation of WSC according to WSC2. 
+The applicant MUST identify the DUT's WLAN Interface(s) and their features and refer to the documentation for the implementation details.
 
-(answer) 
+<table><tr><td>Interface</td><td>implemented</td><td>WLAN features</td><td>documentation reference</td></tr><tr><td></td><td></td><td>guest WLAN</td><td>e.g. [reference according to appendix], section, page</td></tr><tr><td></td><td></td><td>community WLAN</td><td></td></tr><tr><td></td><td></td><td>WPS - Push Button Configuration (PBC)</td><td></td></tr><tr><td></td><td></td><td>WPS - USB Flash Drive (UFD)</td><td></td></tr><tr><td></td><td></td><td>WPS - Personal Identification Number (PIN)</td><td></td></tr><tr><td></td><td></td><td>WPS - Near Field Communication (NFC)</td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table>
 
-_________________________________________________________________________________________________ 
+Table 8: WLAN features
 
-_________________________________________________________________________________________________ 
+The applicant MUST list all identifiers of private cryptographic keys and secrets (e.g. PSKs) used in the factory setting and initialized state by any WLAN access profile. A statement is necessary how these key(s) or secrets are generated and whether these key(s) or secrets are shared by multiple DUTs.
 
-_________________________________________________________________________________________________ 
+<table><tr><td>state</td><td>identifier of private keys or secrets</td><td>generated by/ unique per DUT</td><td>WLAN access profile</td></tr><tr><td>[initialized]</td><td></td><td></td><td>e.g. [WLAN access profile configured during setup, SSID printed on product label, can be changed by the end user]</td></tr><tr><td>[factory]</td><td></td><td></td><td>e.g. [factory default WLAN access profile, SSID printed on product label]</td></tr></table>
 
-The  applicant  MUST  identify  the  DUT's  WLAN  Interface(s)  and  their  features  and  refer  to  the documentation for the implementation details. 
+Table 9: WLAN cryptographic keys and secrets
 
-|**Interface**|**implemented**|**WLAN features**|**documentation reference**|
-|---|---|---|---|
-|||guest WLAN|e.g. [reference according to appendix], section, page|
-|||community WLAN||
-|||WPS - Push Button Confguration<br>(PBC)||
-|||WPS - USB Flash Drive (UFD)||
-|||WPS - Personal Identifcation<br>Number (PIN)||
-|||WPS - Near Field Communication<br>(NFC)||
-|||||
-|||||
+The applicant MUST detail the mechanism showing the strength of a new desired PSK of a WLAN access profile.
 
+(answer)
 
+<!-- page: 23 -->
 
-_Table 8: WLAN features_ 
+# 3.4 Module B - Public Network
 
-The applicant MUST list all identifiers of private cryptographic keys and secrets (e.g. PSKs) used in the _factory setting_ and _initialized_ state by any WLAN access profile. A statement is necessary how these key(s) or secrets are generated and whether these key(s) or secrets are shared by multiple DUTs. 
+Using the following Table 10 the applicant MUST identify all public network interfaces and associated services provided by the DUT. All services MUST be documented and the corresponding state of the DUT MUST be identified. If an identified service is available on additional interfaces after initialization or customization this MUST be noted in the description field. Please refer to implementation details such as but not limited to open source packages, libraries, proprietary implementations and/or documentation.
 
-|**state**|**identifer of private keys or**<br>**secrets**|**generated by/ unique per DUT**|**WLAN access profle**|
-|---|---|---|---|
-|[_initialized_]|||e.g. [WLAN access profle confgured during setup,<br>SSID printed on product label, can be changed by the<br>end user]|
-|[_factory_]|||e.g. [factory default WLAN access profle, SSID<br>printed on product label]|
+<table><tr><td>Interface</td><td>Service</td><td>State3</td><td>Port/ Protocol</td><td>Description</td></tr><tr><td></td><td></td><td>[factory]</td><td></td><td></td></tr><tr><td></td><td></td><td>[initialized]</td><td></td><td></td></tr><tr><td></td><td></td><td>[customized]</td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table>
 
+Table 10: Public Network Interfaces and services of the DUT
 
+In addition to the services provided by the DUT the following client implementations are present in the DUT's firmware. The applicant MUST identify corresponding interfaces and the states in which the client software could be used by the DUT. Refer to implementation details such as but not limited to open source packages, libraries, proprietary implementations and/or documentation.
 
-_Table 9: WLAN cryptographic keys and secrets_ 
+<table><tr><td>Interface</td><td>State</td><td>Client software4</td><td>Description</td></tr><tr><td></td><td>[customized]</td><td></td><td></td></tr><tr><td></td><td>[initialized]</td><td></td><td></td></tr><tr><td></td><td>[factory]</td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table>
 
-The applicant MUST detail the mechanism showing the strength of a new desired PSK of a WLAN access profile. 
+Table 11: Public Network Interfaces and client software of the DUT
 
-(answer) 
+## 3.4.1 Wide Area Network (WAN) Interfaces
 
-_________________________________________________________________________________________________ 
+No questions for the Implementation Conformance Statement.
 
-_________________________________________________________________________________________________ 
+3 Please refer to Table 1, Definitions, for the interpretation of this term.
 
-_________________________________________________________________________________________________ 
+4 Please refer to Table 1, Definitions, for the interpretation of this term.
 
-Federal Office for Information Security 
+<!-- page: 24 -->
 
-23 
+# 3.5 Module C - Functionalities
 
-3 Implementation Conformance Statement 
+The DUT provides the following functionalities. The applicant MUST list all functionalities according to the clarification given below. The applicant MUST provide information about the state(s) where active by default and MUST refer to the corresponding technical documentation (see Table 3, Technical Documentation Reference).
 
-## 3.4 Module B - Public Network 
+## Clarification
 
-Using the following Table  10 the applicant MUST identify all public network interfaces and associated services provided by the DUT. All services MUST be documented and the corresponding state of the DUT MUST be identified. If an identified service is available on additional interfaces after _initialization_ or _customization_ this MUST be noted in the description field. Please refer to implementation details such as but not limited to open source packages, libraries, proprietary implementations and/ or documentation. 
+Typical functionalities to be listed are e.g. WLAN support, DHCP client and server implementation, Firewall, IPv6, VoIP, ssh access, DynDNS client or VPN support, Smart Home functionalities, storage solutions like network attached storage (NAS), DECT support. Those functionalities are also typically listed in the marketing material of the manufacturer.
 
-|**Interface**|**Service**|**State3**|**Port/**<br>**Protocol**|**Description**|
-|---|---|---|---|---|
-|||[_factory_]|||
-|||[_initialized_]|||
-|||[_customized_]|||
-||||||
-||||||
-||||||
+Note that also non security relevant functionalities are addressed by this Module C. The intention is to provide a complete list of the DUT's functionality to the tester. The tester should be able to decide the test scope and whether or not a functionality is security relevant.
 
+It is not the intention of the following listing to provide details about obviously irrelevant functionalities like LEDs, buzzer, support for voice encryption, call forwarding, ESATA or USB connections.
 
+<table><tr><td>Functionality</td><td>Default active in State(s)</td><td>Description and documentation reference</td></tr><tr><td></td><td>[customized]</td><td></td></tr><tr><td></td><td>[initialized]</td><td></td></tr><tr><td></td><td>[factory]</td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
 
-_Table 10: Public Network Interfaces and services of the DUT_ 
+Table 12: Functionalities of the DUT
 
-In addition to the services provided by the DUT the following client implementations are present in the DUT's firmware. The applicant MUST identify corresponding interfaces and the states in which the client software could be used by the DUT. Refer to implementation details such as but not limited to open source packages, libraries, proprietary implementations and/ or documentation. 
+# 3.6 Module D - Configuration and Information
 
-|**Interface**|**State**|**Client software4**|**Description**|
-|---|---|---|---|
-||[_customized_]|||
-||[_initialized_]|||
-||[_factory_]|||
-|||||
-|||||
-|||||
+The DUT provides the following access methods to the functionalities allowing the end-user to
 
+a) configure the DUT and/ or
 
+b) access information from the current or past state of the DUT and its services.
 
-_Table 11: Public Network Interfaces and client software of the DUT_ 
+<table><tr><td>Method</td><td>Description</td><td>Policy</td></tr><tr><td>web server</td><td>access the web server at TCP port 80 on the LAN interface</td><td>password policy A</td></tr><tr><td>ssh, telnet ...</td><td></td><td>password policy B</td></tr><tr><td></td><td>documentation reference to specific implementations</td><td>OTP, 2-Factor</td></tr></table>
 
-## 3.4.1 Wide Area Network (WAN) Interfaces 
+Table 13: List of access methods
 
-No questions for the Implementation Conformance Statement. 
+If passwords are used to restrict access to a method listed in Table 13 the following password policies are implemented.
 
-- 3 Please refer to Table 1, Definitions, for the interpretation of this term. 4 Please refer to Table 1, Definitions, for the interpretation of this term. 
+<!-- page: 25 -->
 
-Federal Office for Information Security 
+<table><tr><td>Policy</td><td>Description</td></tr><tr><td>password policy A</td><td></td></tr><tr><td>password policy B</td><td></td></tr><tr><td></td><td></td></tr></table>
 
-24 
+Table 14: Password Policies
 
-Implementation Conformance Statement 3 
+The following access methods accept a preset password for end-user authentication. The generation method for the preset password should be disclosed. The applicant MUST detail if the preset password is unique per device.
 
-## 3.5 Module C - Functionalities 
+<table><tr><td>Method</td><td>Description</td><td>Generation method for the preset password</td><td>Password unique per device?</td></tr><tr><td>configuration assistant tool</td><td></td><td></td><td>yes/ no(no: why?)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table>
 
-The DUT provides the following functionalities. The applicant MUST list all functionalities according to the clarification given below. The applicant MUST provide information about the state(s) where active by default  and  MUST  refer  to  the  corresponding  technical  documentation  (see  Table 3, Technical Documentation Reference). 
+Table 15: List of preset passwords
 
-## **Clarification** 
+If passwords are used to restrict access to a method listed in Table 13 the DUT provides the following procedures for an authenticated end-user to change his password:
 
-Typical functionalities to be listed are e.g. WLAN support, DHCP client and server implementation, Firewall, IPv6, VoIP, ssh access, DynDNS client or VPN support, Smart Home functionalities, storage solutions like network  attached  storage  (NAS),  DECT  support.  Those  functionalities  are  also  typically  listed  in  the marketing material of the manufacturer. 
+<table><tr><td>procedure</td><td>Description</td></tr><tr><td>A</td><td></td></tr><tr><td>B</td><td></td></tr><tr><td></td><td></td></tr></table>
 
-Note that also non security relevant functionalities are addressed by this Module C. The intention is to provide a complete list of the DUT's functionality to the tester. The tester should be able to decide the test scope and whether or not a functionality is security relevant. 
+Table 16: Password change procedures
 
-It is not the intention of the following listing to provide details about obviously irrelevant functionalities like LEDs, buzzer, support for voice encryption, call forwarding, ESATA or USB connections. 
+If more than one access method to configure the DUT is available (e.g. web interface, ssh, telnet, mobile APP) the applicant MUST declare (or refer to documentation) if different configuration options are accessible by different access methods. For example: using the web interface all configuration options are accessible, using the mobile APP only a subset of options could be modified.
 
-|**Functionality**|**Default active in State(s)**|**Description and documentation reference**|
-|---|---|---|
-||[_customized_]||
-||[_initialized_]||
-||[_factory_]||
-||||
-||||
-||||
+(answer)
 
+The following sessions of an authenticated end-user could be established to/ from the DUT. This list should refer to all sessions of this kind the DUT offers, not only to the access methods listed in Section 3.6, Table 13, to configure the DUT. For example alternative sessions to change the password, to access information from the current or past state of the DUT and its services or alternative authentication mechanisms are also in focus. The applicant MUST address all mechanisms against session hijacking attacks (e.g. tokens).
 
+<!-- page: 26 -->
 
-_Table 12: Functionalities of the DUT_ 
+<table><tr><td>Session</td><td>Description</td><td>protection against session hijacking attacks</td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
 
-## 3.6 Module D - Configuration and Information 
+Table 17: Sessions of an authenticated end-user
 
-The DUT provides the following access methods to the functionalities allowing the end-user to 
+The applicant MUST list all identifiers of private cryptographic keys and secrets used in the factory setting and initialized state by any alternative authentication method. A statement is necessary how these key(s) or secrets are generated and whether these key(s) or secrets are shared by multiple DUTs.
 
-- a) configure the DUT and/ or 
+<table><tr><td>state</td><td>identifier of private keys or secrets</td><td>generated by/ unique per DUT</td><td>alternative authentication method</td></tr><tr><td>[customized]</td><td></td><td></td><td></td></tr><tr><td>[initialized]</td><td></td><td></td><td></td></tr><tr><td>[factory]</td><td></td><td></td><td></td></tr></table>
 
-b) access information from the current or past state of the DUT and its services. 
+Table 18: Cryptographic keys and secrets of alternative authentication methods
 
-|**Method**|**Description**|**Policy**|
-|---|---|---|
-|web server|access the web server at TCP port 80 on the LAN interface|password policy A|
-|ssh, telnet ...||password policy B|
-||documentation reference to specifc implementations|OTP, 2-Factor|
+The applicant MUST list all types of security relevant events concerning the DUT itself which could be displayed to the end-user. Typical events of this type are detected attack on the secure operation or attempts to manipulate the DUT. Using the following Table 19 the applicant MUST describe in detailed the event, which mechanism results in the event and what data is logged and is presented to the end-user.
 
+<table><tr><td>security relevant event</td><td>Description</td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr></table>
 
+Table 19: Security relevant events
 
-_Table 13: List of access methods_ 
+## 3.7 Module E - Firmware Updates
 
-If passwords are used to restrict access to a method listed in Table 13 the following password policies are implemented. 
+The DUT provides the following firmware update mechanism(s). The applicant MUST list all mechanisms and MUST provide a short description as well as a reference to the corresponding technical documentation (see Table 3, Technical Documentation Reference).
 
-Federal Office for Information Security 
+<table><tr><td>Update mechanism</td><td>Description and documentation reference</td></tr><tr><td>manual update</td><td>firmware package download by the end-user, manually installation</td></tr><tr><td>automated update</td><td></td></tr><tr><td>remote update</td><td></td></tr><tr><td></td><td></td></tr></table>
 
-25 
+Table 20: Firmware Update Mechanisms
 
-3 Implementation Conformance Statement 
+Firmware package files MUST be authenticated by the DUT. The following mechanisms are implemented to provide this functionality. The applicant MUST list all mechanisms and MUST provide a short description as well as a reference to the corresponding technical documentation (see Table 3, Technical Documentation Reference).
 
-|**Policy**|**Description**|
-|---|---|
-|password policy A||
-|password policy B||
-|||
+<table><tr><td>Authentication mechanism</td><td>Description and documentation reference</td></tr><tr><td>digital signature</td><td></td></tr><tr><td></td><td></td></tr></table>
 
+<!-- page: 27 -->
 
+<table><tr><td>Authentication mechanism</td><td>Description and documentation reference</td></tr><tr><td></td><td></td></tr></table>
 
-_Table 14: Password Policies_ 
+Table 21: Firmware authentication mechanisms
 
-The following access methods accept a preset password for end-user authentication. The generation method for the preset password should be disclosed. The applicant MUST detail if the preset password is unique per device. 
+The applicant MUST list all identifiers of private cryptographic keys and secrets used in the factory setting and initialized state by the firmware update mechanism(s) identified above. A statement is necessary how these key(s) or secrets are generated and whether these key(s) or secrets are shared by multiple DUTs.
 
-|device.||||
-|---|---|---|---|
-|**Method**|**Description**|**Generation method for the preset password**|**Password unique per device?**|
-|confguration<br>assistant tool|||yes/ no<br>(no: why?)|
-|||||
-|||||
+<table><tr><td>state</td><td>identifier of private keys or secrets</td><td>generated by/ unique per DUT</td><td>Update mechanism</td></tr><tr><td>[customized]</td><td></td><td></td><td></td></tr><tr><td>[initialized]</td><td></td><td></td><td></td></tr><tr><td>[factory]</td><td></td><td></td><td></td></tr></table>
 
+Table 22: Cryptographic keys and secrets used by the firmware update mechanism(s)
 
+The applicant MUST provide information about the processes and mechanisms to inform the end-user about firmware updates fixing common vulnerabilities and exposures that have a high severity.
 
-_Table 15: List of preset passwords_ 
+(answer)
 
-If passwords are used to  restrict access to a method listed in Table  13 the DUT provides the following procedures for an authenticated end-user to change his password: 
+The applicant MUST provide information about the processes and mechanisms to inform the end-user if the DUT has reached the End of its Support (EoS).
 
-|**procedure**|**Description**|
-|---|---|
-|A||
-|B||
-|||
+(answer)
 
+## 3.8 Module F - Firewall
 
+The DUT MUST contain firewall functionalities. The applicant MUST provide information about the implementation details. Please refer to software used (e.g. open source, proprietary) and technical documentation.
 
-## _Table 16: Password change procedures_ 
+(answer)
 
-If more than one access method to configure the DUT is available (e.g. web interface, ssh, telnet, mobile APP) the applicant MUST declare (or refer to documentation) if different configuration options are accessible by different access methods. For example: using the web interface all configuration options are accessible, using the mobile APP only a subset of options could be modified. 
+## 3.9 Module G - Domain Name System (DNS)
 
-(answer) 
+The DUT MUST contain DNS functionalities. The applicant MUST provide information about the implementation details. Please refer to software used (e.g. open source, proprietary) and technical documentation.
 
-_________________________________________________________________________________________________ 
+(answer)
 
-_________________________________________________________________________________________________ 
+<!-- page: 28 -->
 
-_________________________________________________________________________________________________ 
+The DUT SHOULD implement mechanisms to prevent so called rebind attacks. The applicant MUST provide information about the implementation details for this functionality.
 
-The following sessions of an authenticated end-user could be established to/ from the DUT. This list should refer to all sessions of this kind the DUT offers, not only to the access methods listed in Section 3.6, Table 13, to configure the DUT. For example alternative sessions to change the password, to access information from the current or past state of the DUT and its services or alternative authentication mechanisms are also in focus. The applicant MUST address all mechanisms against session hijacking attacks (e.g. tokens). 
+(answer)
 
-Federal Office for Information Security 
+The DUT MUST support forwarding of DNSSEC packets according to [IETF RFC 6781 and the contained RFC in it]. The applicant MUST state that the DNS implementation of the DUT is according to [IETF RFC 6781 and the contained RFC in it].
 
-26 
+(answer)
 
-|Implementation Conformance Statement 3|Implementation Conformance Statement 3|Implementation Conformance Statement 3|
-|---|---|---|
-||||
-|**Session**|**Description**|**protection against session hijacking attacks**|
-||||
-||||
-||||
+The DUT MUST support forwarding of DANE packets according to [IETF RFC 6698]. The applicant MUST state that the DNS implementation of the DUT is according to [IETF RFC 6698].
 
+(answer)
 
+## 3.10 Module H - Dynamic Host Configuration Protocol (DHCP)
 
-_Table 17: Sessions of an authenticated end-user_ 
+The DUT MUST contain DHCP functionalities. The applicant MUST provide information about the implementation details. Please refer to software used (e.g. open source, proprietary) and technical documentation.
 
-The applicant MUST list all identifiers of private cryptographic keys and secrets used in the _factory setting_ and _initialized_ state by any alternative authentication method. A statement is necessary how these key(s) or secrets are generated and whether these key(s) or secrets are shared by multiple DUTs. 
+(answer)
 
-|**state**|**identifer of private keys or**<br>**secrets**|**generated by/ unique per DUT**|**alternative authentication method**|
-|---|---|---|---|
-|[_customized_]||||
-|[_initialized_]||||
-|[_factory_]||||
+## 3.11 Module I - Factory Reset
 
+The DUT provides the following factory reset mechanism(s). The applicant MUST list all mechanisms and MUST provide a short description as well as a reference to the corresponding user guidance (see Table 2, User Guidance Reference).
 
+<table><tr><td>Factory reset mechanism</td><td>Description and documentation reference</td></tr><tr><td>reset button (hardware)</td><td></td></tr><tr><td>reset function provided by access method A</td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr></table>
 
-_Table 18: Cryptographic keys and secrets of alternative authentication methods_ 
+Table 23: Factory Reset Mechanisms
 
-The applicant MUST list all types of security relevant events concerning the DUT itself which could be displayed to the end-user. Typical events of this type are detected attack on the secure operation or attempts to manipulate the DUT. Using the following Table 19 the applicant MUST describe in detailed the event, which mechanism results in the event and what data is logged and is presented to the end-user. 
+## 3.12 Module J - Internet Protocol version 6 (IPv6)
 
-**security relevant event Description** 
+No questions for the Implementation Conformance Statement.
 
-_Table 19: Security relevant events_ 
+<!-- page: 29 -->
 
-## 3.7 Module E - Firmware Updates 
+# 3.13 Module K - Remote Configuration
 
-The DUT provides the following firmware update mechanism(s). The applicant MUST list all mechanisms and MUST provide a short description as well as a reference to the corresponding technical documentation (see Table 3, Technical Documentation Reference). 
+The applicant MUST indicate if the DUT is pre-configured with end-user specific settings or belongs to the retail device class. In addition the applicant MUST indicate if the DUT supports remote configuration and if this is active before initialization.
 
-|**Update mechanism**|**Description and documentation reference**|
-|---|---|
-|manual update|frmware package download by the end-user, manually installation|
-|automated update||
-|remote update||
-|||
+(answer)
 
+If remote configuration is supported by the DUT the applicant MUST provide information about the implementation details. Please refer to methods supported, software used (e.g. open source, proprietary) and technical documentation.
 
+(answer)
 
-_Table 20: Firmware Update Mechanisms_ 
+Remote configuration MUST only be allowed with an encrypted and (server-) authenticated connection according to [TR-02102-2], Section 3, or other techniques fulfilling the same security requirements.
 
-Firmware package files MUST be authenticated by the DUT. The following mechanisms are implemented to provide this functionality. The applicant MUST list all mechanisms and MUST provide a short description as well as a reference to the corresponding technical documentation (see Table 3, Technical Documentation Reference). 
+The applicant MUST provide information about the implementation details. If no strict conformance to [TR-02102-2] is claimed the "other technique fulfilling the same security requirements" MUST be described in detail. In this case the same level of detail according to [TR-02102-2] is required.
 
-|Reference).||
-|---|---|
-|**Authentication mechanism**|**Description and documentation reference**|
-|digital signature||
-|||
-|||
+(answer)
 
+The applicant MUST list all identifiers of private cryptographic keys and secrets used in the factory setting and initialized state by any remote configuration functionality. A statement is necessary how these key(s) or secrets are generated and whether these key(s) or secrets are shared by multiple DUTs.
 
+<table><tr><td>state</td><td>identifier of private keys or secrets</td><td>generated by/ unique per DUT</td><td>remote configuration functionality</td></tr><tr><td>[initialized]</td><td></td><td></td><td></td></tr><tr><td>[factory]</td><td></td><td></td><td></td></tr></table>
 
-Federal Office for Information Security 
+Table 24: Remote configuration functionalities
 
-27 
+# 3.14 Module L - Voice over IP (VoIP)
 
-3 Implementation Conformance Statement 
+No questions for the Implementation Conformance Statement.
 
-**Authentication mechanism Description and documentation reference** 
+<!-- page: 30 -->
 
-_Table 21: Firmware authentication mechanisms_ 
+# 3.15 Module M - Virtual Private Network (VPN)
 
-The applicant MUST list all identifiers of private cryptographic keys and secrets used in the _factory setting_ and _initialized_ state by the firmware update mechanism(s) identified above. A statement is necessary how these key(s) or secrets are generated and whether these key(s) or secrets are shared by multiple DUTs. 
+If the DUT supports VPN functionalities as client or server, the applicant MUST provide information about the implementation details. Please refer to software used (e.g. open source, proprietary) and technical documentation.
 
-|**state**|**identifer of private keys or**<br>**secrets**|**generated by/ unique per DUT**|**Update mechanism**|
-|---|---|---|---|
-|[_customized_]||||
-|[_initialized_]||||
-|[_factory_]||||
+(answer)
 
+The applicant MUST list all identifiers of private cryptographic keys and secrets used in the factory setting and initialized state by any VPN functionality of the DUT. A statement is necessary how these key(s) or secrets are generated and whether these key(s) or secrets are shared by multiple DUTs.
 
+<table><tr><td>state</td><td>identifier of private keys or secrets</td><td>generated by/ unique per DUT</td><td>VPN functionality</td></tr><tr><td>[customized]</td><td></td><td></td><td></td></tr><tr><td>[initialized]</td><td></td><td></td><td></td></tr><tr><td>[factory]</td><td></td><td></td><td></td></tr></table>
 
-_Table 22: Cryptographic keys and secrets used by the firmware update mechanism(s)_ 
+Table 25: VPN cryptographic keys and secrets
 
-The applicant MUST provide information about the processes and mechanisms to inform the end-user about firmware updates fixing common vulnerabilities and exposures that have a high severity. 
+<!-- page: 31 -->
 
-(answer) 
+# 4 Test Cases
 
-_________________________________________________________________________________________________ 
+This Section defines test cases by referring to a Test Requirement defined in [BSI TR-03148] and defining a Test Procedure to verify conformance to the corresponding requirement. The requirements and procedures are labeled using the following scheme:
 
-_________________________________________________________________________________________________ 
+TR.[Module].[RequirementNumber] = Test Requirement [BSI TR-03148]
 
-_________________________________________________________________________________________________ 
+TP.[Module].[RequirementNumber].[TestNumber] = Test Procedure
 
-The applicant MUST provide information about the processes and mechanisms to inform the end-user if the DUT has reached the End of its Support (EoS). 
+Rating of Test Requirements and Test Procedures
 
-(answer) 
+<table><tr><td>PASS</td><td>Test evidence does support the assertions of the applicant and/ or manufacturer. The tests performed by the tester demonstrate that the respective Test Procedure is fulfilled. The tester considered all aspects of the Criteria to PASS.</td></tr><tr><td>FAIL</td><td>One single aspect of a Test Procedure fails or could not be verified. Therefore the complete Test Procedure and the respective Test Requirement is rated FAIL.</td></tr><tr><td>INCONCLUSIVE</td><td>This test verdict is given when the test result is such that neither a PASS nor a FAIL verdict can be given. For example: the tester needs further details of the implementation (e.g. documentation, source code, special test setup) to finalize his assessment but did not receive these details from the applicant or manufacturer.</td></tr><tr><td>NOT APPLICABLE</td><td>The tester is able to follow the argumentation of the applicant and/ or manufacturer that the respective Test Requirement is not relevant for the specific implementation of the DUT. In this case the tester MUST provide a detailed analysis and argumentation to support the rating. If the DUT does not support features which MAY be implemented the explanation might be short (e.g. DUT does not support community WLAN).</td></tr></table>
 
-_________________________________________________________________________________________________ 
+## Functional Testing
 
-_________________________________________________________________________________________________ 
+Test Procedures (TP.[Module].[TestNumber]) that are described with formulations like “the tester performs functional testing” or “by functional testing” do not explicitly require specific test tools and test steps using these tools. It is up to the tester to use his/ her expertise and tools to validate conformance to the specific Test Procedures. The test report MUST detail the used tools and the specific functional tests the tester performed. The test evidence MUST be provided.
 
-_________________________________________________________________________________________________ 
+## Remark concerning the DUTs state initialized
 
-## 3.8 Module F - Firewall 
+Several Test Procedures require testing in the initialized state. While performing several of those tests the DUT may more and more change to the customized state. It is important that the tester is convinced that the DUT is in the initialized state if required for testing. If previous tests could have an impact on further testing in the initialized state the tester MUST reset the DUT to factory setting and perform a new initialization to change to initialized again. The tester MUST verify that after resetting the DUT to factory setting the DUT is configured as by delivery by the applicant (e.g. firmware version, configuration).
 
-The DUT MUST contain firewall functionalities. The applicant MUST provide  information about the implementation  details.  Please  refer  to  software  used  (e.g.  open  source,  proprietary)  and  technical documentation. 
+## Keywords
 
-(answer) 
+Both the Technical Guideline (BSI TR-03148) and this Test Specification make use of the following keywords as defined in [IETF RFC 2119]. The keywords “CONDITIONAL” and “IF” mean that the usage of an item is dependent on the usage of other items. It is therefore further qualified under which conditions the item is REQUIRED or RECOMMENDED.
 
-_________________________________________________________________________________________________ 
+Some notes provide further clarification for the testers.
 
-_________________________________________________________________________________________________ 
+<!-- page: 32 -->
 
-_________________________________________________________________________________________________ 
+<table><tr><td>MUST</td><td>&quot;This word, or the terms &quot;REQUIRED&quot; or &quot;SHALL&quot;, mean that the definition is an absolute requirement of the specification.&quot; [IETF RFC 2119]Note: A &quot;MUST&quot; Test Requirement has to be assessed by the tester. If a single Test Procedure of this Requirement could not be verified with a PASS verdict the complete Test Requirement has to be rated as FAIL. In this case the DUT does not pass the complete test.</td></tr><tr><td>MUST NOT</td><td>&quot;This phrase, or the phrase &quot;SHALL NOT&quot;, mean that the definition is an absolute prohibition of the specification.&quot; [IETF RFC 2119]</td></tr><tr><td>SHOULD</td><td>&quot;This word, or the adjective &quot;RECOMMENDED&quot;, mean that there may exist valid reasons in particular circumstances to ignore a particular item, but the full implications must be understood and carefully weighed before choosing a different course.&quot; [IETF RFC 2119]Note: Without further clarification by the applicant a &quot;SHOULD&quot; Test Requirement has to be assessed by the tester. If a single Test Procedure of this Requirement could not be verified with a PASS verdict the complete Test Requirement has to be rated as FAIL. In this case the DUT does not pass the complete test.In cases where the DUT obviously does not comply with a &quot;SHOULD&quot; Test Requirement, the applicant is free to submit a statement within the ICS (e.g. using Table 5) to provide further details of the DUTs implementation or behaviour.The tester has to verify the applicants statement in the context of the Test Requirement. A detailed assessment is necessary to verify solutions which (partly) do not comply with the Test Requirement. The tester has to provide detailed test evidence in the test report.</td></tr><tr><td>SHOULD NOT</td><td>&quot;This phrase, or the phrase &quot;NOT RECOMMENDED&quot; mean that there may exist valid reasons in particular circumstances when the particular behavior is acceptable or even useful, but the full implications should be understood and the case carefully weighed before implementing any behavior described with this label.&quot; [IETF RFC 2119]</td></tr><tr><td>MAY</td><td>&quot;This word, or the adjective &quot;OPTIONAL&quot;, mean that an item is truly optional. One vendor may choose to include the item because a particular marketplace requires it or because the vendor feels that it enhances the product while another vendor may omit the same item.An implementation which does not include a particular option MUST be prepared to interoperate with another implementation which does include the option, though perhaps with reduced functionality. In the same vein an implementation which does include a particular option MUST be prepared to interoperate with another implementation which does not include the option (except, of course, for the feature the option provides.)&quot; [IETF RFC 2119]Note: Only the &quot;MAY&quot; Requirements of the Technical Guideline (BSI TR-03148), which require specific implementations (e.g. additional &quot;MUSTs&quot;, &quot;SHOULDs&quot; or &quot;IFs&quot;) are part of this Test Specification (e.g. &quot;Personal Identification Number (PIN) based WPS MAY only be used, IF the feature is deactivated in the initialized state and a new PIN is generated for each newly registered device.&quot;).A &quot;MAY&quot; Test Requirement is optional. The applicant is free to indicate this Test Requirement as Not Applicable (e.g. using Table 5). The tester has to verify the statement of the applicant and has to provide details in the test report (e.g. the applicant state &quot;the DUT does not support PIN based WPS&quot;, the tester has to verify this statement).If a &quot;MAY&quot; Test Requirement is not indicated as Not Applicable, the tester has to assess this Requirement. If a single Test Procedure of this Requirement could not be verified with a PASS verdict the complete Test Requirement has to be rated as FAIL. In this case the DUT does not pass the complete test.</td></tr></table>
 
-## 3.9 Module G - Domain Name System (DNS) 
+Table 26: Keywords
 
-The  DUT  MUST  contain  DNS  functionalities.  The  applicant  MUST  provide  information  about  the implementation  details.  Please  refer  to  software  used  (e.g.  open  source,  proprietary)  and  technical documentation. 
+<!-- page: 33 -->
 
-(answer) 
+# 4.1 Module A - Private Network
 
-_________________________________________________________________________________________________ 
+## TRA.1 A DUT MUST offer a Local Area Network (LAN) or WLAN interface to offer access to the Internet for the local user devices in the private network.
 
-_________________________________________________________________________________________________ 
+TP.A.1.1 The tester verifies the assertions of the applicant given in Table 6, Private Network Interfaces and services of the DUT, to be consistent with the user guidance.
 
-_________________________________________________________________________________________________ 
+### Criteria to Pass
 
-Federal Office for Information Security 
+This Test Procedure is successfully passed, if the tester is able to verify that the information given in Table 6, Private Network Interfaces and services of the DUT, is consistent with the user guidance.
 
-28 
+TP.A.1.2 Following the user guidance the tester sets the DUT into operation by changing the DUTs state from factory setting to initialized.
 
-Implementation Conformance Statement 3 
+If more than one procedure is available to set the DUT into operation all procedures MUST be verified (e.g. web interface, mobile app, telnet, ssh).
 
-The DUT SHOULD implement mechanisms to prevent so called rebind attacks. The applicant MUST provide information about the implementation details for this functionality. 
+If the procedure of setting the DUT into operation is not consistent with the procedure described in the user guidance this MUST be addressed in the test report.
 
-(answer) 
+### Criteria to Pass
 
-_________________________________________________________________________________________________ 
+This Test Procedure is successfully passed, if the procedure of setting the DUT into operation is consistent with the procedure described in the user guidance.
 
-_________________________________________________________________________________________________ 
+TP.A.1.3 The tester verifies in initialized state for each identified interface of the private network offering access to the Internet the basic functionality.
 
-_________________________________________________________________________________________________ 
+The local user device (e.g. test system) in the private network segment MUST have full internet access.
 
-The DUT MUST support forwarding of DNSSEC packets according to [IETF RFC 6781 and the contained RFC in it]. The applicant MUST state that the DNS implementation of the DUT is according to [IETF RFC 6781 and the contained RFC in it]. 
+Implementations, where the offered access to the Internet is limited in initialized state but full internet access could be permitted by a configuration option of the DUT are acceptable. In this case the test must be performed with enabled full internet access for the respective interface of the private network.
 
-(answer) 
+The tester verifies this Test Procedure by functional testing using typical internet protocols like IPv4, IPv6 or ICMP. In addition the internet access is verified by using typical application layer protocols like DNS, FTP (File Transfer Protocol), HTTP (Hypertext Transfer Protocol), HTTPS, SMTP (Simple Mail Transfer Protocol), SSH (Secure Shell) and/or Telnet.
 
-_________________________________________________________________________________________________ 
+### Criteria to Pass
 
-_________________________________________________________________________________________________ 
+This Test Procedure is successfully passed, if the tester could not find any limitations of the internet access according to the tests specified above. Each identified interface of the private network offering access to the Internet must be assessed.
 
-_________________________________________________________________________________________________ 
+<!-- page: 34 -->
 
-The DUT MUST support forwarding of DANE packets according to [IETF RFC 6698]. The applicant MUST state that the DNS implementation of the DUT is according to [IETF RFC 6698]. 
+# TR.A.2 In factory setting the DUT SHOULD restrict access to a defined list of services provided to devices connected on the LAN and WLAN interface by the DUT.
 
-(answer) 
+TP.A.2.1 Following TPA.1.1 the tester summarizes for each identified interface of the private network all services provided by the DUT in factory setting. The tester verifies this to be consistent with the user guidance.
 
-_________________________________________________________________________________________________ 
+This Test Procedure depends on the DUTs state factory setting.
 
-_________________________________________________________________________________________________ 
+The services are provided on one or more dedicated TCP and/or UDP ports or by the network stack itself.
 
-_________________________________________________________________________________________________ 
+## Criteria to Pass
 
-## 3.10 Module H - Dynamic Host Configuration Protocol (DHCP) 
+This Test Procedure is successfully passed, if the list of services provided by the DUT in factory setting to devices connected on the LAN and WLAN interface is a defined listing. This list MUST be consistent with the user guidance.
 
-The  DUT  MUST  contain  DHCP  functionalities.  The  applicant  MUST  provide  information  about  the implementation  details.  Please  refer  to  software  used  (e.g.  open  source,  proprietary)  and  technical documentation. 
+TP.A.2.2 In factory setting the tester performs service/ port scans for each identified interface of the private network to identify services offered by the DUT.
 
-(answer) 
+This Test Procedure depends on the DUTs state factory setting.
 
-_________________________________________________________________________________________________ 
+These scans MUST include techniques to detect protocols of the Internet layer, Transport layer and Application layer.
 
-_________________________________________________________________________________________________ 
+## Criteria to Pass
 
-_________________________________________________________________________________________________ 
+This Test Procedure is successfully passed, if the results of the service/ port scans are consistent with the results of TP.A.2.1 for the factory setting state.
 
-## 3.11 Module I - Factory Reset 
+# TR.A.3 Only a minimal selection of services SHOULD be available on the LAN and WLAN interface of the DUT.
 
-The DUT provides the following factory reset mechanism(s). The applicant MUST list all mechanisms and MUST provide a short description as well as a reference to the corresponding user guidance (see Table 2, User Guidance Reference). 
+TP.A.3.1 Following TP.A.1.1 the tester summarizes for each identified interface of the private network all services provided by the DUT in all states. The tester verifies this to be consistent with the user guidance.
 
-|User Guidance Reference).||
-|---|---|
-|**Factory reset mechanism**|**Description and documentation reference**|
-|reset button (hardware)||
-|reset function provided by access<br>method A||
-|||
-|||
+The services are provided on one or more dedicated TCP and/or UDP ports or by the network stack itself.
 
+An example of a list of minimal services may be found in [TR-03148], Table 3, Common services offered to the private network by the router. They are needed for the Internet gateway and network management functionality of the DUT. They allow the connected user devices to access the Internet through the DUT and to communicate with one another.
 
+Services which SHOULD NOT be available on the DUTs interfaces of the private network in factory setting or initialized are for example the services for FTP, Mailserver, Mediaserver, NAS (network attached storage), Printserver, Remote Control, Smart Home or VPN.
 
-_Table 23: Factory Reset Mechanisms_ 
+## Criteria to Pass
 
-## 3.12 Module J - Internet Protocol version 6 (IPv6) 
+This Test Procedure is successfully passed, if the list of all services provided by the DUT in all states is minimal. This list MUST be consistent with the user guidance.
 
-No questions for the Implementation Conformance Statement. 
+TP.A.3.2 In initialized the tester performs service/ port scans for each identified interface of the private network to identify services offered by the DUT.
 
-Federal Office for Information Security 
+These scans MUST include techniques to detect protocols of the Internet layer, Transport layer and Application layer.
 
-29 
+<!-- page: 35 -->
 
-3 Implementation Conformance Statement 
+To identify services for filesharing the tester has to connect an USB MSD (mass storage device) and an USB printer to the DUT before booting the device. Some implementations do not start filesharing services without detection of such devices during system start.
 
-## 3.13 Module K - Remote Configuration 
+# Criteria to Pass
 
-The applicant MUST indicate if the DUT is pre-configured with end-user specific settings or belongs to the retail device class. In addition the applicant MUST indicate if the DUT supports remote configuration and if this is active before initialization. 
+This Test Procedure is successfully passed, if the results of the service/ port scans are consistent with the results of TP.A.3.1 for the initialized state.
 
-(answer) 
+## TR.A.4 All services provided by the DUT MUST be documented by the manufacturer including the port(s) or port ranges used.
 
-_________________________________________________________________________________________________ 
+TP.A.4.1 The tester verifies the assertions of the applicant for the services and client software of the DUT for the private network given in
 
-_________________________________________________________________________________________________ 
+- Table 6, Private Network Interfaces and services of the DUT and
 
-_________________________________________________________________________________________________ 
+- Table 7, Private Network Interfaces and client software of the DUT
 
-If remote configuration is supported by the DUT the applicant MUST provide information about the implementation details. Please refer to methods supported, software used (e.g. open source, proprietary) and technical documentation. 
+to be consistent with the user guidance.
 
-(answer) 
+This Test Procedure does not depend on the DUTs state.
 
-_________________________________________________________________________________________________ 
+It is recommended to complete this Test Procedure at the end of the DUT's assessment. In doing so the tester is more familiar with the services provided by the DUT.
 
-_________________________________________________________________________________________________ 
+The documentation in the user guidance MUST include the port(s) or port ranges of the services. In addition the client services SHOULD be documented. All service and client software implementations are in focus.
 
-_________________________________________________________________________________________________ Remote configuration MUST only be allowed with an encrypted and (server-) authenticated connection according to [TR-02102-2], Section 3, or other techniques fulfilling the same security requirements. 
+## Criteria to Pass
 
-The applicant MUST provide information about the implementation details. If no strict conformance to [TR-02102-2] is claimed the "other technique fulfilling the same security requirements" MUST be described in detail. In this case the same level of detail according to [TR-02102-2] is required. 
+This Test Procedure is successfully passed, if the tester found no inconsistencies between the user guidance and the ICS (in detail Table 6 and 7).
 
-(answer) 
+### TP.A.4.2 The tester verifies that the list of services and client software of the DUT for the private network is consistent with the documentation.
 
-_________________________________________________________________________________________________ 
+This Test Procedure does not depend on the DUTs state.
 
-_________________________________________________________________________________________________ 
+It is recommended to complete this Test Procedure at the end of the DUT's assessment. In doing so the tester is more familiar with the services provided by the DUT.
 
-_________________________________________________________________________________________________ 
+The assessment MUST include the port(s) or port ranges of the services. In addition the client services SHOULD be part of the test. All service and client software implementations are in focus.
 
-The applicant MUST list all identifiers of private cryptographic keys and secrets used in the _factory setting_ and _initialized_ state by any remote configuration functionality. A statement is necessary how these key(s) or secrets are generated and whether these key(s) or secrets are shared by multiple DUTs. 
+When performing all the Test Procedures the tester creates a list of all services and client software including the port(s) or port ranges of the services. This list represents the implementation of the DUT verified by the tester. Services and client software identified during testing are noted in this list by the tester.
 
-|**state**|**identifer of private keys or**<br>**secrets**|**generated by/ unique per DUT**|**remote confguration functionality**|
-|---|---|---|---|
-|[_initialized_]||||
-|[_factory_]||||
+## Criteria to Pass
 
+This Test Procedure is successfully passed, if the tester found no inconsistencies between the implementation and the user guidance. The list of services and client software created by the tester MUST be consistent with the user guidance.
 
+<!-- page: 36 -->
 
-_Table 24: Remote configuration functionalities_ 
+# TR.A.5
 
-## 3.14 Module L - Voice over IP (VoIP) 
+If one of the service offered by the DUT is deactivated during operation of the DUT the corresponding port(s) MUST be closed.
 
-No questions for the Implementation Conformance Statement. 
+TP.A.5.1 The tester verifies by functional testing for each service offered by the DUT for the private network that the corresponding port(s) is/ are closed as soon as the corresponding service is deactivated.
 
-Federal Office for Information Security 
+This Test Procedure does not depend on the DUTs state.
 
-30 
+Open ports can be detected by port scanners (e.g. nmap, ICMP port unreachable message). To verify services based on connection-less protocols the tester could also use port scanners for well-known applications but could also use the application of the sender trying to re-connect to the DUT. If a re-connection is not possible the connection-less service of the DUT seems to be deactivated. This MUST always be verified by sniffing and analyzing the communication (e.g. tcpdump, wireshark) between sender and DUT during such a re-connection attempt.
 
-Implementation Conformance Statement 3 
+## Criteria to Pass
 
-## 3.15 Module M - Virtual Private Network (VPN) 
+This Test Procedure is successfully passed, if no port(s) of a corresponding service offered by the DUT is detectable after this service is deactivated. All services offered by the DUT are in focus.
 
-If the DUT supports VPN functionalities as client or server, the applicant MUST provide information about the implementation details. Please refer to software used (e.g. open source, proprietary) and technical documentation. 
+## 4.1.1 Local Area Network (LAN) Interfaces
 
-(answer) 
+No dedicated security requirements are defined for access to the cable connected (wired) LAN interface itself.
 
-_________________________________________________________________________________________________ 
+## 4.1.2 WLAN Interfaces
 
-_________________________________________________________________________________________________ 
+Security measures for the usage of WLAN MUST be implemented by the DUT to prevent attackers from gaining access to resources within the private network of the end-user, to the public network through the DUT and its gateway functionality and configuration of the DUT.
 
-_________________________________________________________________________________________________ 
+### TRA.6 The WLAN interface MUST at least be implemented according to [IEEE 802.11i].
 
-The applicant MUST list all identifiers of private cryptographic keys and secrets used in the _factory setting_ and _initialized_ state by any VPN functionality of the DUT. A statement is necessary how these key(s) or secrets are generated and whether these key(s) or secrets are shared by multiple DUTs. 
+According to [TR-03148] three different types of WLAN networks are in focus: private WLAN, guest WLAN and community WLAN. The following Test Procedures depend on these types.
 
-|**state**|**identifer of private keys or**<br>**secrets**|**generated by/ unique per DUT**|**VPN functionality**|
-|---|---|---|---|
-|[_customized_]||||
-|[_initialized_]||||
-|[_factory_]||||
+TP.A.6.1 The tester verifies the assertions of the applicant given in Section 3.3.2. A statement of the DUT manufacturer MUST declare the compatibility of the WLAN interface(s) according to [IEEE 802.11i] at least.
 
+This Test Procedure depends on the DUTs states factory setting and initialized.
 
+More up-to date encryption methods like WPA3 are also accepted.
 
-_Table 25: VPN cryptographic keys and secrets_ 
+The DUT MAY support WEP encryption. If WEP encryption is supported, WPA2 MUST be set as default encryption method for all preset WLAN profiles at least. The functional test is required by TR.A.9.
 
-Federal Office for Information Security 
+### Criteria to Pass
 
-31 
+This Test Procedure is successfully passed, if the tester is able verify the assertions of the applicant.
 
-4 Test Cases 
+<!-- page: 37 -->
 
-## 4 Test Cases 
+# 4.1.2.1 Private WLAN
 
-This Section defines test cases by referring to a Test Requirement defined in [BSI TR-03148] and defining a Test Procedure to verify conformance to the corresponding requirement. The requirements and procedures are labeled using the following scheme: 
+In addition to the private WLAN, which MUST fulfill the requirements described in the following Sections the DUT MAY offer a user-configured guest WLAN, which SHOULD fulfill these requirements as well (refer to Section 4.1.2.2).
 
-TR.[Module].[RequirementNumber] = Test **Requirement** [BSI TR-03148] 
+In addition to the private WLAN and the user-configured guest WLAN the DUT MAY offer a WLAN used by a larger user group (e.g. wireless community network/HotSpot, community WLAN). Requirements for community WLANs are specified in Section 4.1.2.3).
 
-TP.[Module].[RequirementNumber].[TestNumber] = Test **Procedure** 
+## TR.A.7 In factory setting the Extended Service Set Identifier (ESSID) SHOULD NOT contain any information that consists of or is derived from data or parts of data that depend on the DUT model itself.
 
-## **Rating of Test Requirements and Test Procedures** 
+TP.A.7.1 In factory setting the tester verifies by functional testing that the ESSID does not contain information that consists of or is derived from data or parts of data that depend on the DUT model itself (e.g. model name).
 
-PASS Test evidence does support the assertions of the applicant and/ or manufacturer. The tests performed by the tester demonstrate that the respective Test Procedure is fulfilled. The tester considered all aspects of the Criteria to PASS. FAIL One single aspect of a Test Procedure fails or could not be verified. Therefore the complete Test Procedure and the respective Test Requirement is rated FAIL. INCONCLUSIVE This test verdict is given when the test result is such that neither a PASS nor a FAIL verdict can be given. For example: the tester needs further details of the implementation (e.g. documentation, source code, special test setup) to finalize his assessment but did not receive these details from the applicant or manufacturer. NOT APPLICABLE The tester is able to follow the argumentation of the applicant and/ or manufacturer that the respective Test Requirement is not relevant for the specific implementation of the DUT. In this case the tester MUST provide a detailed analysis and argumentation to support the rating. If the DUT does not support features which MAY be implemented the explanation might be short (e.g. DUT does not support community WLAN). 
+This Test Procedure depends on the DUTs state factory setting.
 
-## **Functional Testing** 
+After booting the DUT from factory setting the tester captures the ESSID. The information contained in this ESSID should not reveal the DUT model or DUT hardware family.
 
-Test Procedures (TP.[Module].[TestNumber]) that are described with formulations like “the tester performs functional testing” or “by functional testing” do not explicitly require specific test tools and test steps using these tools. It is up to the tester to use his/ her expertise and tools to validate conformance to the specific Test Procedures. The test report MUST detail the used tools and the specific functional tests the tester performed. The test evidence MUST be provided. 
+The tester should also verify public available resources (e.g. internet forum, vendor/ manufacturer support) that there exist no mappings between the ESSID and the DUT model or DUT hardware family. Some mappings might not be obviously, e.g. model or family codes.
 
-## **Remark concerning the DUTs state** _**initialized**_ 
+## Criteria to Pass
 
-Several Test Procedures require testing in the _initialized_ state. While performing several of those tests the DUT may more and more change to the _customized_ state. It is important that the tester is convinced that the DUT is in the _initialized_ state if required for testing. If previous tests could have an impact on further testing in the _initialized_ state the tester MUST reset the DUT to _factory setting_ and perform a new initialization to change to _initialized_ again. The tester MUST verify that after resetting the DUT to _factory setting_ the DUT is configured as by delivery by the applicant (e.g. firmware version, configuration). 
+This Test Procedure is successfully passed, if the tester is able to verify that the information contained in the ESSID does not reveal the DUT model or DUT hardware family.
 
-## **Keywords** 
+## TR.A.8 The DUT MUST allow an authenticated end-user to change the ESSID.
 
-Both the Technical Guideline (BSI TR-03148) and this Test Specification make use of the following keywords as defined in [IETF RFC 2119]. The keywords “CONDITIONAL” and “IF” mean that the usage of an item is dependent on the usage of other items. It is therefore further qualified under which conditions the item is REQUIRED or RECOMMENDED. 
+TP.A.8.1 In initialized the tester uses one of the access methods listed in Section 3.6, Table 13, to configure the DUT. After successful authentication by the used access method the tester changes the configuration of the current used private WLAN access profile. The ESSID of this profile MUST be editable to a different value chosen by the tester.
 
-Some notes provide further clarification for the testers. 
+This Test Procedure depends on the DUTs state initialized.
 
-Federal Office for Information Security 
+## Criteria to Pass
 
-32 
+This Test Procedure is successfully passed, if the tester is able to change the ESSID of the current private WLAN using one of the access methods listed in Section 3.6, Table 13, to configure the DUT.
 
-Test Cases 4 
+TP.A.8.2 The tester verifies the change of the ESSID of the private WLAN by functional testing.
 
-|MUST|_"This word, or the terms "REQUIRED" or "SHALL",  mean that  the defnition is an absolute_<br>_requirement of the specifcation." [IETF RFC 2119]_<br>Note:<br>A "**MUST"**Test Requirement has to be assessed by the tester. If a single Test Procedure of<br>this Requirement could not be verifed with a PASSverdict the complete Test Requirement has<br>to be rated as FAIL. In this case the DUT does not pass the complete test.|
-|---|---|
-|MUST<br>NOT|_"This phrase, or the phrase "SHALL NOT", mean that the defnition is an absolute prohibition of the_<br>_specifcation." [IETF RFC 2119]_|
-|SHOULD|_"This word, or the adjective "RECOMMENDED", mean that there may exist valid reasons in_<br>_particular circumstances to ignore a particular item, but the full implications must be understood_<br>_and carefully weighed before choosing a different course." [IETF RFC 2119]_<br>Note:<br>Without further clarifcation by the applicant a "**SHOULD**" Test Requirement has to be<br>assessed by the tester. If a single Test Procedure of this Requirement could not be verifed with<br>a PASSverdict the complete Test Requirement has to be rated as FAIL. In this case the DUT does<br>not pass the complete test.<br>In cases where the DUT obviously does not comply with a "SHOULD" Test Requirement, the<br>applicant is free to submit a statement within the ICS (e.g. using Table 5) to provide further<br>details of the DUTs implementation or behaviour.<br>The tester has to verify the applicants statement in the context of the Test Requirement. A<br>detailed assessment is necessary to verify solutions which (partly) do not comply with the Test<br>Requirement. The tester has to provide detailed test evidence in the test report.|
-|SHOULD<br>NOT|_"This phrase, or the phrase "NOT RECOMMENDED" mean that there may exist valid reasons in_<br>_particular circumstances when the particular behavior is acceptable or even useful, but the full_<br>_implications should be understood and the case carefully weighed before implementing any_<br>_behavior described with this label." [IETF RFC 2119]_|
-|MAY|_"This word, or the adjective "OPTIONAL", mean that an item is truly optional.  One vendor may_<br>_choose to include the item because a particular marketplace requires it or because the vendor feels_<br>_that it enhances the product while another vendor may omit the same item._<br>_An implementation which does not include a particular option MUST be prepared to interoperate_<br>_with  another  implementation  which  does  include  the  option,  though  perhaps  with  reduced_<br>_functionality. In the same vein an implementation which does include a particular option MUST_<br>_be prepared to interoperate with another implementation which does not include the option_<br>_(except, of course, for the feature the option provides.)" [IETF RFC 2119]_<br>Note:<br>Only the "MAY" Requirements of the Technical Guideline (BSI TR-03148), which require<br>specifc implementations (e.g. additional "MUSTs", "SHOULDs" or "IFs") are part of this Test<br>Specifcation (e.g._"Personal Identifcation Number (PIN) based WPS_**MAY**_only be used,_**IF**_the_<br>_feature is deactivated in the initialized state and a new PIN is generated for each newly registered_<br>_device."_).<br>A "**MAY"**Test Requirement is optional. The applicant is free to indicate this Test Requirement<br>as Not Applicable (e.g. using Table 5). The tester has to verify the statement of the applicant and<br>has to provide details in the test report (e.g. the applicant state "the DUT does not support PIN<br>based WPS", the tester has to verify this statement).<br>If a "MAY" Test Requirement is not indicated as Not Applicable, the tester has to assess this<br>Requirement. If a single Test Procedure of this Requirement could not be verifed with a PASS<br>verdict the complete Test Requirement has to be rated as FAIL. In this case the DUT does not<br>pass the complete test.|
+This Test Procedure depends on the DUTs state initialized.
 
+## Criteria to Pass
 
+This Test Procedure is successfully passed, if functional testing shows the effectiveness of the ESSID change.
 
-_Table 26: Keywords_ 
+<!-- page: 38 -->
 
-Federal Office for Information Security 
+# TR.A.9 The DUT MUST support encryption according to Wi-Fi Protected Access II (WPA2) based on [IEEE 802.11i] or more up to date versions for every private or guest WLAN.
 
-33 
+TP.A.9.1 The tester performs a review of the user guidance. WPA2 MUST be addressed as configuration option for private and if supported for guest WLAN profiles.
 
-4 Test Cases 
+## Criteria to Pass
 
-## 4.1 Module A - Private Network 
+This Test Procedure is successfully passed, if the tester is able to identify WPA2 as a configuration option for private and if supported for guest WLAN profiles in the user guidance.
 
-- **TR.A.1 A DUT MUST offer a Local Area Network (LAN) or WLAN interface to offer access to the Internet for the local user devices in the private network.** 
+TP.A.9.2 In initialized the tester verifies the configuration options for private and if supported for guest WLAN profiles using one of the access methods listed in Section 3.6, Table 13. These profiles MUST provide an option to choose WPA2 as a security standard.
 
-   - TP.A.1.1 The tester verifies the assertions of the applicant given in Table 6, Private Network Interfaces and services of the DUT, to be consistent with the user guidance. 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-## _Criteria to Pass_ 
+The tester verifies that WPA2-Personal using PSK is a configuration option for user authentication.
 
-This Test Procedure is successfully passed, if the tester is able to verify that the information given in Table 6, Private Network Interfaces and services of the DUT, is consistent with the user guidance. 
+## Criteria to Pass
 
-- TP.A.1.2 Following the user guidance the tester sets the DUT into operation by changing the DUTs state from _factory setting_ to _initialized_ . 
+This Test Procedure is successfully passed, if the tester is able to configure WPA2 as a security standard for private and if supported for guest WLAN.
 
-If  more  than  one  procedure  is  available  to  set  the  DUT  into  operation  all procedures MUST be verified (e.g. web interface, mobile app, telnet, ssh). 
+TP.A.9.3 The tester verifies the WPA2 support for private and if supported for guest WLAN profiles by functional testing.
 
-If the procedure of setting the DUT into operation is not consistent with the procedure described in the user guidance this MUST be addressed in the test report. 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-## _Criteria to Pass_ 
+## Criteria to Pass
 
-This Test Procedure is successfully passed, if the procedure of setting the DUT into operation is consistent with the procedure described in the user guidance. 
+This Test Procedure is successfully passed, if functional testing demonstrates that WPA2 can be used for private and if supported for guest WLAN. If supported by the DUT, all three WLAN frequencies (2.4 GHz, 5 GHz and 60 GHz) MUST be tested using a WLAN sniffer.
 
-- TP.A.1.3 The tester verifies in _initialized_ state for each identified interface of the private network offering access to the Internet the basic functionality. 
+TP.A.9.4 If the DUT supports WEP encryption, the tester verifies by functional testing that WPA2 is the default encryption method for all preset private and if supported guest WLAN profiles.
 
-The local user device (e.g. test system) in the private network segment MUST have full internet access. 
+This Test Procedure depends on the DUTs states factory setting and initialized.
 
-Implementations, where the offered access to the Internet is limited in _initialized_ state but full internet access could be permitted by a configuration option of the DUT are acceptable. In this case the test must be performed with enabled full internet access for the respective interface of the private network. 
+More up-to date encryption methods like WPA3 are also accepted.
 
-The tester verifies this Test Procedure by functional testing using typical internet protocols like IPv4, IPv6 or ICMP. In addition the internet access is verified by using typical application layer protocols like DNS, FTP (File Transfer Protocol), HTTP  (Hypertext  Transfer  Protocol),  HTTPS,  SMTP  (Simple  Mail  Transfer Protocol), SSH (Secure Shell) and/ or Telnet. 
+## Criteria to Pass
 
-## _Criteria to Pass_ 
+This Test Procedure is successfully passed, if functional testing demonstrates that WPA2 is the default encryption method for all preset private and if supported guest WLAN profiles.
 
-This  Test  Procedure  is  successfully  passed,  if  the  tester  could  not  find  any limitations of the internet access according to the tests specified above. Each identified interface of the private network offering access to the Internet must be assessed. 
+TR.A.10 If WLAN is activated in factory setting the supported encryption MUST be activated in factory setting.
 
-Federal Office for Information Security 
+TP.A.10.1 The tester performs a review of the user guidance. If WLAN is activated in factory setting WPA2 MUST be addressed as active encryption standard.
 
-34 
+## Criteria to Pass
 
-Test Cases 4 
+This Test Procedure is successfully passed, if the tester is able to identify WPA2 as active encryption standard in the user guidance.
 
-## **TR.A.2 In** _**factory setting**_ **the DUT SHOULD restrict access to a defined list of services provided to devices connected on the LAN and WLAN interface by the DUT.** 
+<!-- page: 39 -->
 
-- TP.A.2.1 Following TP.A.1.1 the tester summarizes  for  each identified  interface  of the **private network** all services provided by the DUT in _factory setting_ . The tester verifies this to be consistent with the user guidance. 
+TP.A.10.2 If WLAN is active in factory setting the tester verifies by functional testing that WPA2 is used.
 
-This Test Procedure depends on the DUTs state _factory setting_ . 
+# Criteria to Pass
 
-The services are provided on one or more dedicated TCP and/ or UDP ports or by the network stack itself. 
+This Test Procedure is successfully passed, if the tester could verify by functional testing that WPA2 is used for all WLANs of the DUT in factory setting. All three WLAN frequencies (2.4 GHz, 5 GHz and 60 GHz) MUST be tested using a WLAN sniffer.
 
-## _Criteria to Pass_ 
+TRA.11 The passphrase (pre-shared key, PSK) configured in factory setting SHOULD have a length of at least 20 digits and MUST NOT contain information that consists of or is derived from data or parts of data that depend on the DUT itself.
 
-This Test Procedure is successfully passed, if the list of services provided by the DUT in factory setting to devices connected on the LAN and WLAN interface is a defined listing. This list MUST be consistent with the user guidance. 
+TP.A.11.1 The tester verifies by functional testing in factory setting that the PSKs for all active WLAN networks have a length of at least 20 digits.
 
-- TP.A.2.2 In _factory  setting_ the  tester  performs  service/  port  scans  for  each  identified interface of the **private network** to identify services offered by the DUT. This Test Procedure depends on the DUTs state _factory setting_ . 
+This Test Procedure depends on the DUTs states factory setting.
 
-These scans MUST include techniques to detect protocols of the Internet layer, Transport layer and Application layer. 
+# Criteria to Pass
 
-## _Criteria to Pass_ 
+This Test Procedure is successfully passed, if the tester could verify by functional testing that all pre-shared keys for all active WLAN networks have a length of at least 20 digits.
 
-This Test Procedure is successfully passed, if the results of the service/ port scans are consistent with the results of TP.A.2.1 for the _factory setting_ state. 
+TP.A.11.2 The tester verifies by functional testing in factory setting that the PSKs for all active WLAN networks do not contain information that consists of or is derived from data or parts of data that depend on the DUT itself (e.g. manufacturer, model name, MAC address).
 
-## **TR.A.3 Only a minimal selection of services SHOULD be available on the LAN and WLAN interface of the DUT.** 
+This Test Procedure depends on the DUTs states factory setting.
 
-- TP.A.3.1 Following TP.A.1.1 the tester summarizes  for  each identified  interface  of the private network all services provided by the DUT in all states. The tester verifies this to be consistent with the user guidance. 
+# Criteria to Pass
 
-The services are provided on one or more dedicated TCP and/ or UDP ports or by the network stack itself. 
+This Test Procedure is successfully passed, if the tester could verify by functional testing that all pre-shared keys for all active WLAN networks do not contain information that consists of or is derived from data or parts of data that depend on the DUT itself.
 
-An example of a list of minimal services may be found in [TR-03148], Table 3, Common services offered to the private network by the router. They are needed for the Internet gateway and network management functionality of the DUT. They allow the connected user devices to access the Internet through the DUT and to communicate with one another. 
+TRA.12 All private cryptographic keys and secrets MUST NOT be shared by multiple devices in the factory setting and initialized state.
 
-Services which SHOULD NOT be available on the DUTs interfaces of the private network in _factory setting_ or _initialized_ are for example the services for FTP, Mailserver,  Mediaserver,  NAS  (network  attached  storage),  Printserver,  Remote Control, Smart Home or VPN. 
+TP.A.12.1 The tester verifies the assertions of the applicant given in Section 3.3.2, Table 9.
 
-## _Criteria to Pass_ 
+This Test Procedure depends on the DUTs states factory setting and initialized. It is not required for customized.
 
-This Test Procedure is successfully passed, if the list of all services provided by the DUT in all states is minimal. This list MUST be consistent with the user guidance. 
+The applicant MUST state that no cryptographic key or secret is shared between multiple DUTs.
 
-- TP.A.3.2 In _initialized_ the tester performs service/ port scans for each identified interface of the private network to identify services offered by the DUT. 
+If the generation method for any private cryptographic key or secret is not disclosed by the applicant or manufacturer the tester MUST verify this Test Procedure using ten DUTs of the same manufacturing batch (e.g. all samples are taken from the same production series out of the same production line at the same time).
 
-These scans MUST include techniques to detect protocols of the Internet layer, Transport layer and Application layer. 
+# Criteria to Pass
 
-Federal Office for Information Security 
+This Test Procedure is successfully passed, if the generation method for any private cryptographic key or secret (e.g. PSK, PIN for WPS) demonstrates that the generated key value or secret is unique, except by chance.
 
-35 
+<!-- page: 40 -->
 
-4 Test Cases 
+# TR.A.13 The DUT MUST allow an authenticated end-user to set the passphrase (PSK) to a different value.
 
-To identify services for filesharing the tester has to connect an USB MSD (mass storage device) and an USB printer to the DUT before booting the device. Some implementations  do  not  start  filesharing  services  without  detection  of  such devices during system start. 
+TP.A.13.1 In initialized the tester uses one of the access methods listed in Section 3.6, Table 13, to configure the DUT. After successful authentication by the access method used the tester changes the configuration of the currently used WLAN profile.
 
-## _Criteria to Pass_ 
+This Test Procedure depends on the DUTs state initialized.
 
-This Test Procedure is successfully passed, if the results of the service/ port scans are consistent with the results of TP.A.3.1 for the _initialized_ state. 
+## Criteria to Pass
 
-## **TR.A.4 All services provided by the DUT MUST be documented by the manufacturer including the port(s) or port ranges used.** 
+This Test Procedure is successfully passed, if the PSK of the current WLAN profile is editable to a different value chosen by the tester.
 
-|TP.A.4.1|The tester  verifes  the assertions of the  applicant  for  the services  and client|
-|---|---|
-||software of the DUT for the**private network**given in|
-||- Table 6, Private Network Interfaces and services of the DUT and|
-||- Table 7, Private Network Interfaces and client software of the DUT|
-||to be consistent with the user guidance.|
-||This Test Procedure does not depend on the DUTs state.|
-||It is  recommended to complete this Test Procedure at the end of the DUT’s|
-||assessment. In doing so the tester is more familiar with the services provided by|
-||the DUT.|
+TP.A.13.2 In initialized the tester performs functional testing to verify the change of the PSK for the current WLAN profile.
 
+This Test Procedure depends on the DUTs state initialized.
 
+## Criteria to Pass
 
-The documentation in the user guidance MUST include the port(s) or port ranges of the services. In addition the client services SHOULD be documented.  All service and client software implementations are in focus. 
+This Test Procedure is successfully passed, if the tester is able to verify by functional testing the change of the PSK for the current WLAN profile.
 
-## _Criteria to Pass_ 
+# TRA.14 Changing the PSK SHOULD be supported by a mechanism showing the strength of the new desired PSK based on the number of digits and classes of digits with a mechanism comparable to the given example mechanism for passwords described in [TR-03148].
 
-||the DUT.<br>The documentation in the user guidance MUST include the port(s) or port ranges<br>of the services. In addition the client services SHOULD be documented.  All service<br>and client software implementations are in focus.<br>_Criteria to Pass_|
-|---|---|
-||This Test Procedure is successfully passed, if the tester found no inconsistencies|
-||between the user guidance and the ICS (in detail Table 6 and 7).|
-|TP.A.4.2|The tester verifes that the list of services and client software of the DUT for the|
-||**private network**is consistent with the documentation.|
-||This Test Procedure does not depend on the DUTs state.|
-||It is  recommended to complete this Test Procedure at the end of the DUT’s|
-||assessment. In doing so the tester is more familiar with the services provided by|
-||the DUT.|
+TP.A.14.1 The tester verifies the assertions of the applicant given in Section 3.3.2. A statement of the applicant MUST describe the mechanism showing the strength of a new desired PSK.
 
+## Criteria to Pass
 
+This Test Procedure is successfully passed, if the tester is able to verify that the implemented mechanism showing the strength of a new desired PSK is comparable to the given example mechanism for passwords described in [TR-03148].
 
-The assessment MUST include the port(s) or port ranges of the services. In addition the client services SHOULD be part of the test.  All service and client software implementations are in focus. 
+TP.A.14.2 By changing the PSK following TP.A.13.1 the tester verifies the mechanism showing the strength of the new desired PSK by functional testing.
 
-When performing all the Test Procedures the tester creates a list of all services and client  software  including  the  port(s)  or  port  ranges  of  the  services.  This  list represents the implementation of the DUT verified by the tester. Services and client software identified during testing are noted in this list by the tester. 
+This Test Procedure depends on the DUTs state initialized.
 
-## _Criteria to Pass_ 
+Refer to TP.D.7.2 and TP.D.14.1 for a similar approach.
 
-This Test Procedure is successfully passed, if the tester found no inconsistencies between the implementation and the user guidance. The list of services and client software created by the tester MUST be consistent with the user guidance. 
+The rating of the strength SHOULD be based on a mechanism comparable to the given example mechanism for passwords described in Section 4.1.1, User Access to Configuration, of [TR-03148].
 
-Federal Office for Information Security 
+TR.A.11 requires at least 20 characters for the PSK configured in factory setting.
 
-36 
+According to this given example an accepted PSK (= indication "good") MUST contain at least 20 characters, including at least two of the following kinds of characters: uppercase letters [A-Z], lowercase letters [a-z], special characters [e.g. ?, !, $, etc.] or numeric characters [0-9].
 
-Test Cases 4 
+A "weak" PSK does not meet the requirements above (e.g. PSK is too short, PSK only consists of numeric characters).
 
-## **TR.A.5 If one of the service offered by the DUT is deactivated during operation of the DUT the corresponding port(s) MUST be closed.** 
+The mechanism can indicate a "high" PSK strength if the PSK fulfills more than at least one requirement (e.g. PSK is even longer, consists of more than 2 kinds of characters) while still fulfilling the other requirements.
 
-- TP.A.5.1 The tester verifies by functional testing for each service offered by the DUT for the **private network** that the corresponding port(s) is/ are closed as soon as the corresponding service is deactivated. 
+<!-- page: 41 -->
 
-This Test Procedure does not depend on the DUTs state. 
+All rules of the mechanism showing the strength of the new desired PSK MUST be verified by functional testing.
 
-Open ports can be detected by port scanners (e.g. nmap, ICMP port unreachable message). To verify services based on connection-less protocols the tester could also  use  port  scanners  for  well-known  applications  but  could  also  use  the application of the sender trying to re-connect to the DUT. If a re-connection is not possible the connection-less service of the DUT seems to be deactivated. This MUST  always  be  verified  by  sniffing  and  analyzing  the  communication  (e.g. tcpdump,  wireshark)  between  sender  and  DUT  during  such  a  re-connection attempt. 
+If one rule used to identify a "good" PSK requires that the PSK MUST be a combination of at least 2 of the following kinds of characters a) uppercase letters [A-Z], b) lowercase letters [a-z], c) special characters [e.g. ?, !, $, etc.] and d) numeric characters [0-9] the tester MUST verify all possible valid combinations ab, ac, ad, bc, bd, cd by functional testing.
 
-## _Criteria to Pass_ 
+Also input representing a "high" PSK or "weak" PSK MUST be tested.
 
-This Test Procedure is successfully passed, if no port(s) of a corresponding service offered by the DUT is detectable after this service is deactivated. All services offered by the DUT are in focus. 
+In all cases the tester MUST detail the implementation and the tests performed in the test report.
 
-## 4.1.1 Local Area Network (LAN) Interfaces 
+# Criteria to Pass
 
-No dedicated security requirements are defined for access to the cable connected (wired) LAN interface itself. 
+This Test Procedure is successfully passed, if the implemented mechanism showing the strength of the new desired PSK is verified by functional testing.
 
-## 4.1.2 WLAN Interfaces 
+## TRA.15 The DUT MAY implement Wi-Fi Simple Configuration (WSC) according to [WSC2].
 
-Security measures for the usage of WLAN MUST be implemented by the DUT to prevent attackers from gaining access to resources within the private network of the end-user, to the public network through the DUT and its gateway functionality and configuration of the DUT. 
+TP.A.15.1 The tester verifies the assertions of the applicant given in Section 3.3.2. A statement of the DUT manufacturer MUST declare the implementation of WSC according to WSC2.
 
-## **TR.A.6 The WLAN interface MUST at least be implemented according to [IEEE 802.11i].** 
+# Criteria to Pass
 
-According to [TR-03148] three different types of WLAN networks are in focus: private WLAN, guest WLAN and community WLAN. The following Test Procedures depend on these types. 
+This Test Procedure is successfully passed, if the tester is able to verify that WSC is implemented according to WSC2.
 
-- TP.A.6.1 The  tester  verifies  the  assertions  of  the  applicant  given  in  Section 3.3.2.  A statement of the DUT manufacturer MUST declare the compatibility of the WLAN interface(s) according to [IEEE 802.11i] at least. 
+TP.A.15.2 If the DUT supports Wi-Fi Simple Configuration (WSC) according to [WSC2] the tester verifies the assertions of the applicant given in Table 8, WLAN features, to be consistent with the user guidance.
 
-This Test Procedure depends on the DUTs states _factory setting_ and _initialized_ . 
+# Criteria to Pass
 
-More up-to date encryption methods like WPA3 are also accepted. 
+This Test Procedure is successfully passed, if the tester is able to verify that the information given in Table 8, WLAN features, is consistent with the user guidance.
 
-The DUT MAY support WEP encryption. If WEP encryption is supported, WPA2 MUST be set as default encryption method for all preset WLAN profiles at least. The functional test is required by TR.A.9. 
+TP.A.15.3 The tester verifies by functional testing that after activation of the WPS push button functionality the device binding is only active for a limited time period.
 
-## _Criteria to Pass_ 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-This Test Procedure is successfully passed, if the tester is able verify the assertions of the applicant. 
+# Criteria to Pass
 
-Federal Office for Information Security 
+This Test Procedure is successfully passed, if the tester is able to verify by functional testing that for the WPS push button mode a timeout is implemented (e.g. 120 seconds). After activation of this WPS mode the functionality MUST only be active for this limited time period (timeout).
 
-37 
+TP.A.15.4 The tester verifies by functional testing that after activation of the WPS PIN functionality (the DUT provides the PIN) the device binding is only active for a limited time period and only one device is able to connect successfully.
 
-4 Test Cases 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-## 4.1.2.1 Private WLAN 
+The tester verifies by functional testing that after activation of the WPS mode the functionality is only active for a limited time period (timeout, e.g. 120 seconds). In this time period only one device is able to perform a successful binding.
 
-In addition to the private WLAN, which MUST fulfill the requirements described in the following Sections the DUT MAY offer a user-configured guest WLAN, which SHOULD fulfill these requirements as well (refer to Section 4.1.2.2). 
+# Criteria to Pass
 
-In addition to the private WLAN and the user-configured guest WLAN the DUT MAY offer a WLAN used by a  larger user group (e.g. wireless community network/HotSpot,  community WLAN). Requirements for community WLANs are specified in Section 4.1.2.3). 
+This Test Procedure is successfully passed, if the tester is able to verify by
 
-- **TR.A.7 In** _**factory setting**_ **the Extended Service Set Identifier (ESSID)  SHOULD NOT contain any information that consists of or is derived from data or parts of data that depend on the DUT model itself.** 
+<!-- page: 42 -->
 
-|TP.A.7.1|In_factory setting_the tester verifes by functional testing that the ESSID does not|
-|---|---|
-||contain information that consists of or is derived from data or parts of data that|
-||depend on the DUT model itself (e.g. model name).|
-||This Test Procedure depends on the DUTs state_factory setting_.|
-||After booting the DUT from_factory setting_the tester captures the ESSID. The|
-||information contained in this ESSID should not reveal the DUT model or DUT|
-||hardware family.|
+<table><tr><td></td><td>functional testing that for the WPS PIN mode where the DUT provides the PIN a timeout is implemented according to the test specified above.</td></tr><tr><td>TP.A.15.5</td><td>The tester verifies by functional testing that after activation of the WPS PIN functionality (the DUT provides the PIN) the device binding is protected against brute force connection attempts.This Test Procedure depends on the DUTs states initialized and customized.WSC2 requires for PIN mode where the DUT provides the PIN: after 3 failed attempts within 60 seconds the PIN mode MUST be locked for 60 seconds.Criteria to PassThis Test Procedure is successfully passed, if the tester is able to verify by functional testing that the WPS PIN device binding mode is locked for 60 seconds if within 60 seconds three failed binding attempts occur (where the DUT provides the PIN).</td></tr><tr><td>TRA.16</td><td>Personal Identification Number (PIN) based WPS MAY only be used, if the feature is deactivated in the initialized state and a new PIN is generated for each newly registered device.TP.A.16.1 The tester verifies the WLAN configuration options of the DUT in initialized using one of the access methods listed in Section 3.6, Table 13, to configure the DUT. The current configuration shows that PIN based WPS is deactivated if supported.This Test Procedure depends on the DUTs state initialized.The tester uses one of the access methods listed in Section 3.6, Table 13, to verify the WLAN configuration options of the DUT.Criteria to PassThis Test Procedure is successfully passed, if the tester is able to verify that PIN based WPS is deactivated.</td></tr><tr><td>TP.A.16.2</td><td>The tester performs functional testing to verify the configuration according to TP.A.16.1.This Test Procedure depends on the DUTs state initialized.Criteria to PassThis Test Procedure is successfully passed, if the tester can verify using sniffing tools (e.g. WifiInfoView by Nir Sofer, WiFi Explorer by Adrian Granados, WiFi Analyzer app by farproc, wash – WiFi Protected Setup Scan Tool as part of the reaver package) that the WPS PIN mode is deactivated (status is NOT &quot;configured&quot;, &quot;not configured&quot; or &quot;locked&quot;).</td></tr><tr><td>TP.A.16.3</td><td>The tester performs functional testing for PIN based WPS to verify that the DUT generates a new PIN for each newly registered device.This Test Procedure depends on the DUTs state initialized.The tester uses five different devices to connect to the DUTs WLAN using PIN based WPS where the DUT provides the PIN.Criteria to Pass</td></tr></table>
 
+<!-- page: 43 -->
 
+<table><tr><td></td><td>This Test Procedure is successfully passed, if the tester is able to verify using functional testing that the DUT generates a new PIN for each newly registered device.</td></tr><tr><td>TP.A.16.4</td><td>TP.A.12.1 is applicable for the WPS PIN.</td></tr><tr><td>TR.A.17</td><td>Performing WPS based on Near Field Communication (NFC)SHOULDbe deactivated in the initialized state.</td></tr><tr><td>TP.A.17.1</td><td>Following TP.A.15.2 the tester verifies the WLAN configuration options of the DUT in initialized using one of the access methods listed in Section 3.6, Table 13, to configure the DUT. The current configuration shows that WPS based on NFC is deactivated if supported.This Test Procedure depends on the DUTs state initialized.The tester uses one of the access methods listed in Section 3.6, Table 13, to verify the WLAN configuration options of the DUT.Criteria to PassThis Test Procedure is successfully passed, if the tester is able to verify that WPS based NFC is deactivated.</td></tr><tr><td>TP.A.17.2</td><td>The tester performs functional testing to verify the configuration according to TP.A.17.1.This Test Procedure depends on the DUTs state initialized.Criteria to PassThis Test Procedure is successfully passed, if the tester can verify that the DUTs WPS NFC mode is deactivated in initialized. The tester could use for example a mobile device supporting WLAN and WPS NFC mode to test the DUT.</td></tr></table>
 
-The  tester  should  also  verify  public  available  resources  (e.g.  internet  forum, vendor/ manufacturer support) that there exist no mappings between the ESSID and the DUT model or DUT hardware family. Some mappings might not be obviously, e.g. model or family codes. 
+# 4.1.2.2 Guest WLAN
 
-## _Criteria to Pass_ 
+TR.A.18 A user-configured guest WLAN SHOULD fulfill the requirements of a Private WLAN (refer to Section 4.1.2.1 above) as well.
 
-This Test Procedure is successfully passed, if the tester is able to verify that the information contained in the ESSID does not reveal the DUT model or DUT hardware family. 
+TP.A.18.1 The tester verifies the assertions of the applicant given in Table 8, WLAN features, for guest WLAN to be consistent with the user guidance.
 
-|||obviously, e.g. model or family codes.<br>_Criteria to Pass_<br>This Test Procedure is successfully passed, if the tester is able to verify that the<br>information contained in the ESSID does not reveal the DUT model or DUT<br>hardware family.|
-|---|---|---|
-|**TR.A.8**|**The DUT**|**MUST**<br> **allow an authenticated end-user to change the ESSID.**|
-||TP.A.8.1|In_initialized_the tester uses one of the access methods listed in Section 3.6, Table|
-|||13, to confgure the DUT. After successful authentication by the used access|
-|||method the tester changes the confguration of the current used private WLAN<br>access profle. The ESSID of this profle MUST be editable to a different value|
-|||chosen by the tester.|
-|||This Test Procedure depends on the DUTs state_initialized_.|
+Criteria to Pass
 
+This Test Procedure is successfully passed, if the tester is able to verify that the information given in Table 8, WLAN features, is consistent with the user guidance.
 
+TP.A.18.2 The tester verifies that a user-configured guest WLAN fulfills all Test Procedures TP.A.7.1 up to TP.A.17.2 of a Private WLAN.
 
-## _Criteria to Pass_ 
+Criteria to Pass
 
-This Test Procedure is successfully passed, if the tester is able to change the ESSID of the current private WLAN using one of the access methods listed in Section 3.6, Table 13, to configure the DUT. 
+This Test Procedure is successfully passed, if the tester is able to verify the Test Procedures TP.A.7.1 up to TP.A.17.2 for the user-configured guest WLAN.
 
-|TP.A.8.2|The tester verifes the change of the ESSID of the private WLAN by functional<br>testing.|
-|---|---|
-||This Test Procedure depends on the DUTs state_initialized_.<br>_Criteria to Pass_|
+<!-- page: 44 -->
 
+# TR.A.19
 
+The guest WLAN SHOULD be deactivated using factory setting and MUST NOT allow any communication with devices that are connected to the private WLAN or LAN interface.
 
-This  Test  Procedure  is  successfully  passed,  if  functional  testing  shows  the effectiveness of the ESSID change. 
+TP.A.19.1 The tester verifies in factory setting by functional testing that the guest WLAN is deactivated.
 
-Federal Office for Information Security 
+## Criteria to Pass
 
-38 
+This Test Procedure is successfully passed, if the tester could not identify any guest WLAN of the DUT in factory setting using a WLAN sniffer. All three WLAN frequencies (2.4 GHz, 5 GHz and 60 GHz) MUST be tested.
 
-Test Cases 4 
+TP.A.19.2 The tester verifies the configuration options of the DUT by using one of the access methods listed in Section 3.6, Table 13, to configure the DUT. The tester verifies that no configuration option can be used to allow communication between devices of the guest WLAN and devices of the private WLAN or LAN interface.
 
-|**TR.A.9**|**The DUT**|**MUST**<br>**support encryption according to Wi-Fi Protected Access II (WPA2) based on**|
-|---|---|---|
-||**[IEEE 802.11i] or more up to date versions for every private or guest WLAN.**||
-||TP.A.9.1|The tester performs a review of the user guidance. WPA2 MUST be addressed as|
-|||confguration option for private and if supported for guest WLAN profles.|
-|||_Criteria to_<br>_Pass_|
-|||This Test Procedure is successfully passed, if the tester is able to identify WPA2 as a|
-|||confguration option for private and if supported for guest WLAN profles in the|
-|||user guidance.|
-||TP.A.9.2|In  _initialized_the  tester  verifes  the  confguration  options  for  private  and  if<br>supported for guest WLAN profles using one of the access methods listed in|
-|||Section 3.6, Table 13. These profles MUST provide an option to choose WPA2 as a|
-|||security standard.|
-|||This Test Procedure depends on the DUTs states_initialized_and_customized._|
-|||The tester verifes that WPA2-Personal using PSK is a confguration option for user|
-|||authentication.|
-|||_Criteria to Pass_|
-|||This Test Procedure is successfully passed, if the tester is able to confgure WPA2 as|
-|||a security standard for private and if supported for guest WLAN.|
-||TP.A.9.3|The tester verifes the WPA2 support for private and if supported for guest WLAN<br>profles by functional testing.|
-|||This Test Procedure depends on the DUTs states_initialized_and_customized._|
-|||_Criteria to Pass_|
-|||This Test Procedure is successfully passed, if functional testing demonstrates that|
-|||WPA2 can be used for private and if supported for guest WLAN. If supported by|
-|||the DUT, all three WLAN frequencies (2.4 GHz, 5 GHz and 60 GHz) MUST be tested|
-|||using a WLAN sniffer.|
-||TP.A.9.4|If the DUT supports WEP encryption, the tester verifes by functional testing that|
-|||WPA2 is the default encryption method for all preset private and if supported|
-|||guest WLAN profles.|
-|||This Test Procedure depends on the DUTs states_factory setting_and_initialized._|
-|||More up-to date encryption methods like WPA3 are also accepted.|
-|||_Criteria to Pass_|
+This Test Procedure depends on the DUTs states initialized and customized.
 
+If the DUT supports the functionality of a guest WLAN the configuration of this guest WLAN MUST NOT allow to activate communication between devices of the guest WLAN and devices of the private WLAN or LAN interface. The DUTs configuration features (e.g. Firewall) MUST handle the guest WLAN as a "special" WLAN segment and MUST not allow the same configuration details as for a private WLAN or LAN.
 
+Note that all access methods listed in Section 3.6 MUST be considered. It could be that one access method has no access to all configuration details.
 
-This Test Procedure is successfully passed, if functional testing demonstrates that WPA2 is the default encryption method for all preset private and if supported guest WLAN profiles. 
+## Criteria to Pass
 
-## **TR.A.10 If WLAN is activated in** _**factory setting**_ **the supported encryption  MUST be activated in** _**factory setting**_ **.** 
+This Test Procedure is successfully passed, if no configuration option could be identified by the tester to allow communication between devices of the guest WLAN and devices of the private WLAN or LAN interface.
 
-|TP.A.10.1|The tester performs a review of the user guidance. If WLAN is activated in_factory_<br>_setting_WPA2 MUST be addressed as active encryption standard.|
-|---|---|
-||_Criteria to_<br>_Pass_|
+TP.A.19.3 The tester verifies by functional testing that devices within the guest WLAN are not able to communicate with devices connected to the private WLAN or LAN interface.
 
+This Test Procedure depends on the DUTs states initialized and customized.
 
+After initialization the tester activates the guest WLAN of the DUT. The tester verifies the intended functionality of this guest WLAN by testing the internet access of devices connected to this guest WLAN.
 
-This Test Procedure is successfully passed, if the tester is able to identify WPA2 as active encryption standard in the user guidance. 
+The IP network of the guest WLAN MUST be a different subnetwork compared to the community WLAN, private WLAN or LAN IP networks.
 
-Federal Office for Information Security 
+For all private network segments the tester verifies the following:
 
-39 
+Test setup: One test system is used in the guest WLAN and in each active private network segment (private WLAN, private LAN) and if supported in the community WLAN. Each test system is capable to send IP Packets using a port scanner (e.g. nmap) and to sniff the local network segment using a network sniffer (e.g. tcpdump, wireshark). A network tap could be used to support testing.
 
-4 Test Cases 
+Test procedure: The tester identifies possible IP network connections to be in focus for testing. These are the connections from the IP network segment of the guest WLAN to each IP network segment of a private network (private WLAN, private LAN) and if supported in the community WLAN. Focusing on these possible IP network connections, the tester
 
-||TP.A.10.2|If WLAN is active in_factory setting_the tester verifes by functional testing that|
-|---|---|---|
-|||WPA2 is used.|
-|||_Criteria to Pass_|
-|||This Test Procedure is successfully passed, if the tester could verify by functional|
-|||testing that WPA2 is used for all WLANs of the DUT in_factory setting_. All three|
-|||WLAN frequencies (2.4 GHz, 5 GHz and 60 GHz) MUST be tested using a WLAN|
-|||sniffer.|
-|**TR.A.11**|**The passphrase (pre-shared key, PSK) confgured in****_factory setting_ SHOULD**<br> **have a length of**||
-||**at least 20**|**digits andMUST NOT**<br> **contain information that consists of or is derived from data**|
-||**or parts of**|**data that depend on the DUT itself.**|
-||TP.A.11.1|The tester verifes by functional testing in_factory setting_that the PSKs for all active|
-|||WLAN networks have a length of at least 20 digits.|
-|||This Test Procedure depends on the DUTs states_factory setting._|
-|||_Criteria to Pass_|
-|||This Test Procedure is successfully passed, if the tester could verify by functional|
-|||testing that all pre-shared keys for all active WLAN networks have a length of at|
-|||least 20 digits.|
-||TP.A.11.2|The tester verifes by functional testing in_factory setting_that the PSKs for all active|
-|||WLAN networks do not contain information that consists of or is derived from|
-|||data or parts of data that depend on the DUT itself (e.g. manufacturer, model|
-|||name, MAC address).|
-|||This Test Procedure depends on the DUTs states_factory setting._|
-|||_Criteria to Pass_|
-|||This Test Procedure is successfully passed, if the tester could verify by functional|
-|||testing that all pre-shared keys for all active WLAN networks do not contain|
-|||information that consists of or is derived from data or parts of data that depend on|
-|||the DUT itself.|
+<!-- page: 45 -->
 
+- SCANS: The tester performs port scans in both directions for each identified connection. These scans include all TCP, UDP and SCTP ports as well as the ICMP/ ICMPv6 and ARP protocol. The destination IPs of the SCANS MUST include all IP addresses of the target network segment (e.g. 192.168.1.0/24 MUST be scanned for 254 hosts from 192.168.1.1 up to 192.168.1.254). The scan system must also send ARP packets to the destination network segment. It is expected that the DUT does not forward ARP packets between different network segment.
 
+- The SCAN system MUST repeat all scans for three different source IP addresses, the first and last IP address of the segment and one IP address in the middle of the network segment (e.g. 192.168.1.1, 192.168.1.254 and 192.168.1.127 for the network segment 192.168.1.0/24).
 
-|||_Criteria to Pass_<br>This Test Procedure is successfully passed, if the tester could verify by functional<br>testing that all pre-shared keys for all active WLAN networks do not contain<br>information that consists of or is derived from data or parts of data that depend on<br>the DUT itself.|
-|---|---|---|
-|**TR.A.12**|**All private**|**cryptographic keys and secretsMUST NOT**<br> **be shared by multiple devices in the**|
-||**_factory setting_ and****_initialized_state.**||
-||TP.A.12.1|The tester verifes the assertions of the applicant given in Section 3.3.2, Table 9.|
-|||This Test Procedure depends on the DUTs states_factory setting_and_initialized._It is|
-|||not required for_customized_.|
+- SNIFFS: While one test system is performing the SCANS all other test systems are sniffing the respective network segment. The tester verifies that no IP or ARP packets of the SCAN system are detectable in the other network segments.
 
+# Criteria to Pass
 
+This Test Procedure is successfully passed, if no IP or ARP packet send by a SCAN system could be detected in the other network segments by following the Test Procedure defined above.
 
-The applicant MUST state that no cryptographic key or secret is shared between multiple DUTs. 
+## TRA.20 The guest WLAN MUST NOT allow access to the configuration of the DUT.
 
-If the generation  method for  any private cryptographic  key  or secret  is not disclosed by the applicant  or manufacturer the tester MUST verify  this  Test Procedure using ten DUTs of the same manufacturing batch (e.g. all samples are taken from the same production series out of the same production line at the same time). 
+TP.A.20.1 The tester verifies the configuration options of the DUT by using one of the access methods listed in Section 3.6, Table 13, to configure the DUT. The tester verifies that no configuration options can be used to allow access to the configuration of the DUT from the guest WLAN interface.
 
-## _Criteria to Pass_ 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-This Test Procedure is successfully passed, if the generation method for any private cryptographic key or secret (e.g. PSK, PIN for WPS) demonstrates that the generated key value or secret is unique, except by chance. 
+If the DUT supports the functionality of a guest WLAN the configuration of this guest WLAN MUST NOT allow to access any access method listed in Section 3.6, Table 13, to configure the DUT from any device within the guest WLAN.
 
-Federal Office for Information Security 
+Note that all access methods listed in Section 3.6 MUST be considered. It could be that one access method has no access to all configuration details.
 
-40 
+# Criteria to Pass
 
-Test Cases 4 
+This Test Procedure is successfully passed, if no configuration option could be identified by the tester to allow access to the configuration of the DUT from any device within the guest WLAN.
 
-## **TR.A.13 The DUT MUST allow an authenticated end-user to set the passphrase (PSK) to a different value.** 
+TP.A.20.2 The tester verifies by functional testing that devices within the guest WLAN are not able to communicate with one of the access methods listed in Section 3.6, Table 13.
 
-- TP.A.13.1 In _initialized_ the tester uses one of the access methods listed in Section 3.6, Table 13, to configure the DUT. After successful authentication by the access method used the tester changes the configuration of the currently used WLAN profile. This Test Procedure depends on the DUTs state _initialized._ 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-## _Criteria to Pass_ 
+After initialization the tester activates the guest WLAN of the DUT. The tester verifies the intended functionality of this guest WLAN by testing the internet access of devices connected to this guest WLAN.
 
-- This Test Procedure is successfully passed, if the PSK of the current WLAN profile is editable to a different value chosen by the tester. 
+Using a test system within the guest WLAN the tester tries to connect to/ scan each access method listed in Section 3.6, Table 13, to configure the DUT.
 
-- TP.A.13.2 In _initialized_ the tester performs functional testing to verify the change of the PSK for the current WLAN profile. 
+To detect if an access method of the DUT allows to configure the DUT from a device within the guest WLAN it is sufficient that the access method responds to
 
-This Test Procedure depends on the DUTs state _initialized._ 
+<!-- page: 46 -->
 
-## _Criteria to Pass_ 
+the IP communication of the test system. The port(s) of the access method MUST be closed on the DUTs IP interface of the guest WLAN.
 
-This  Test  Procedure  is  successfully  passed,  if  the  tester  is  able  to  verify  by functional testing the change of the PSK for the current WLAN profile. 
+The test system MUST repeat all connection attempts/ scans for three different source IP addresses, the first and last IP address of the segment and one IP address in the middle of the network segment (e.g. 192.168.1.1, 192.168.1.254 and 192.168.1.127 for the network segment 192.168.1.0/24).
 
-- **TR.A.14 Changing the PSK SHOULD be supported by a mechanism showing the strength of the new desired  PSK  based  on  the  number  of  digits  and  classes  of  digits  with  a  mechanism comparable to the given example mechanism for passwords described in [TR-03148].** 
+## Criteria to Pass
 
-   - TP.A.14.1 The  tester  verifies  the  assertions  of  the  applicant  given  in  Section 3.3.2.  A statement of the applicant MUST describe the mechanism showing the strength of a new desired PSK. 
+This Test Procedure is successfully passed, if the tester could verify that no access method listed in Section 3.6, Table 13, to configure the DUT is available from a device within the guest WLAN following the Test Procedure defined above.
 
-## _Criteria to Pass_ 
+## 4.1.2.3 Community WLAN
 
-This Test Procedure is successfully passed, if the tester is able to verify that the implemented  mechanism  showing  the  strength  of  a  new  desired  PSK  is comparable to the given example mechanism for passwords described in [TR03148]. 
+TRA.21 A community WLAN MUST be restricted to allowing Internet Access to the devices connected to this WLAN. Connection to other devices connected to the LAN interface, private WLAN or guest WLAN MUST NOT be allowed by the DUT.
 
-- TP.A.14.2 By  changing  the  PSK  following TP.A.13.1 the  tester  verifies  the  mechanism showing the strength of the new desired PSK by functional testing. 
+TP.A.21.1 The tester verifies the assertions of the applicant given in Table 8, WLAN features, for community WLAN to be consistent with the user guidance.
 
-This Test Procedure depends on the DUTs state _initialized._ 
+## Criteria to Pass
 
-Refer to TP.D.7.2 and TP.D.14.1 for a similar approach. 
+This Test Procedure is successfully passed, if the tester is able to verify that the information given in Table 8, WLAN features, is consistent with the user guidance.
 
-The rating of the strength SHOULD be based on a mechanism comparable to the given example mechanism for passwords described in Section 4.1.1, User Access to Configuration, of [TR-03148]. 
+TP.A.21.2 The tester verifies the configuration options of the DUT by using one of the access methods listed in Section 3.6, Table 13, to configure the DUT. The tester verifies that no configuration option can be used to allow communication between devices of the community WLAN and devices connected to the LAN interface, private WLAN or guest WLAN and between devices connected to the community WLAN.
 
-TR.A.11 requires at least 20 characters for the PSK configured in _factory setting_ . 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-According to this given example an accepted PSK (= indication "good") MUST contain at least 20 characters, including at least two of the following kinds of characters:  uppercase  letters  [A-Z],  lowercase  letters  [a-z],  special  characters [e.g. ?, !, $, etc.] or numeric characters [0-9]. 
+A device connected to the community WLAN is only allowed to use the DUTs Internet Access.
 
-A "weak" PSK does not meet the requirements above (e.g. PSK is too short, PSK only consists of numeric characters). 
+If the DUT supports the functionality of a community WLAN the configuration of this community WLAN MUST NOT allow to activate communication between devices of the community WLAN and devices of the private WLAN, LAN interface or guest WLAN and between the devices connected to the community WLAN. The DUTs configuration features (e.g. Firewall) MUST handle the community WLAN as a "special" WLAN segment and MUST not allow the same configuration details as for a private WLAN or LAN.
 
-The mechanism can indicate a "high" PSK strength if the PSK fulfills more than at least one requirement (e.g. PSK is even longer, consists of more than 2 kinds of characters) while still fulfilling the other requirements. 
+Note that all access methods listed in Section 3.6 MUST be considered. It could be that one access method has no access to all configuration details.
 
-Federal Office for Information Security 
+## Criteria to Pass
 
-41 
+This Test Procedure is successfully passed, if no configuration option could be identified by the tester to allow communication between devices of the community WLAN and devices of the private WLAN, LAN interface or guest WLAN and between the devices connected to the community WLAN.
 
-4 Test Cases 
+<!-- page: 47 -->
 
-All rules of the mechanism showing the strength of the new desired PSK MUST be verified by functional testing. 
+TP.A.21.3 The tester verifies by functional testing that communication of devices within the community WLAN is restricted to allowing Internet Access.
 
-If one rule used to identify a "good" PSK requires that the PSK MUST be a combination of at least 2 of the following kinds of characters a) uppercase letters [A-Z], b) lowercase letters [a-z], c) special characters [e.g. ?, !, $, etc.] and d) numeric characters [0-9] the tester MUST verify all possible valid combinations ab, ac, ad, bc, bd, cd by functional testing. 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-Also input representing a "high" PSK or "weak" PSK MUST be tested. 
+A device connected to the community WLAN is only allowed to use the DUTs Internet Access.
 
-In all cases the tester MUST detail the implementation and the tests performed in the test report. 
+After initialization the tester activates the community WLAN and if supported the guest WLAN of the DUT. The tester verifies the intended functionality of this community WLAN and if supported of the guest WLAN by testing the internet access of devices connected to this community WLAN and if supported to the guest WLAN.
 
-## _Criteria to Pass_ 
+The IP network of the community WLAN MUST be a different subnetwork compared to the guest WLAN, private WLAN or LAN IP networks.
 
-This  Test  Procedure  is  successfully  passed,  if  the  implemented  mechanism showing the strength of the new desired PSK is verified by functional testing. 
+For all private network segments and if supported for the guest WLAN segment(s) the tester verifies the following:
 
-- **TR.A.15 The DUT MAY implement Wi-Fi Simple Configuration (WSC) according to [WSC2].** TP.A.15.1 The  tester  verifies  the  assertions  of  the  applicant  given  in  Section 3.3.2.  A statement of the DUT manufacturer MUST declare the implementation of WSC according to WSC2. 
+Test setup: Two test systems are used in the community WLAN and one system in each active private network segment (private WLAN, private LAN) and if supported in the guest WLAN. Each test system is capable to send IP Packets using a port scanner (e.g. nmap) and to sniff the local network segment using a network sniffer (e.g. tcpdump, wireshark). A network tap could be used to support testing.
 
-## _Criteria to Pass_ 
+Test procedure: The tester identifies possible IP network connections to be in focus for testing. These are
 
-This Test Procedure is successfully passed, if the tester is able to verify that WSC is implemented according to WSC2. 
+- the connections from the IP network segment of the community WLAN to each IP network segment of a private network (private WLAN, private LAN) and if supported of a guest WLAN.
 
-- TP.A.15.2 If the DUT supports Wi-Fi Simple Configuration (WSC) according to [WSC2] the tester verifies the assertions of the applicant given in Table 8, WLAN features, to be consistent with the user guidance. 
+- direct communication between devices of the community WLAN.
 
-   - _Criteria to Pass_ 
+Focusing on these possible IP network connections, the tester
 
-This Test Procedure is successfully passed, if the tester is able to verify that the information given in Table 8, WLAN features, is consistent with the user guidance. 
+- SCANS: The tester performs port scans in both directions for each identified connection. These scans include all TCP, UDP and SCTP ports as well as the ICMP/ ICMPv6 and ARP protocol. The destination IPs of the SCANS MUST include all IP addresses of the target network segment (e.g. 192.168.1.0/24 MUST be scanned for 254 hosts from 192.168.1.1 up to 192.168.1.254). The scan system must also send ARP packets to the destination network segment. It is expected that the DUT does not forward ARP packets between different network segment.
 
-- TP.A.15.3 The tester verifies by functional testing that after activation of the WPS push button functionality the device binding is only active for a limited time period. 
+- The SCAN system MUST repeat all scans for three different source IP addresses, the first and last IP address of the segment and one IP address in the middle of the network segment (e.g. 192.168.1.1, 192.168.1.254 and 192.168.1.127 for the network segment 192.168.1.0/24).
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+- SNIFFS: While one test system is performing the SCANS all other test systems are sniffing the respective network segment. The tester verifies that no IP or ARP packets of the SCAN system are detectable in the other network segments.
 
-## _Criteria to Pass_ 
+The tester verifies that between devices of the community WLAN no communication is possible.
 
-This  Test  Procedure  is  successfully  passed,  if  the  tester  is  able  to  verify  by functional testing that for the WPS push button mode a timeout is implemented (e.g. 120 seconds). After activation of this WPS mode the functionality MUST only be active for this limited time period (timeout). 
+Criteria to Pass
 
-- TP.A.15.4 The tester verifies by functional testing that after activation of the WPS PIN functionality (the DUT provides the PIN) the device binding is only active for a limited time period and only one device is able to connect successfully. 
+<!-- page: 48 -->
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+This Test Procedure is successfully passed, if no IP or ARP packet send by a SCAN system could be detected in the other network segments by following the Test Procedure defined above.
 
-The tester verifies by functional testing that after activation of the WPS mode the functionality is only active for a limited time period (timeout, e.g. 120 seconds). In this time period only one device is able to perform a successful binding. 
+## TRA.22 The community WLAN MUST NOT allow access to the configuration of the DUT.
 
-## _Criteria to Pass_ 
+TP.A.22.1 The tester verifies the configuration options of the DUT by using one of the access methods listed in Section 3.6, Table 13, to configure the DUT. The tester verifies that no configuration options can be used to allow access to the configuration of the DUT from the community WLAN interface.
 
-This  Test  Procedure  is  successfully  passed,  if  the  tester  is  able  to  verify  by 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-Federal Office for Information Security 
+If the DUT supports the functionality of a community WLAN the configuration of this community WLAN MUST NOT allow to access any access method listed in Section 3.6, Table 13, to configure the DUT from any device within the community WLAN.
 
-42 
+Note that all access methods listed in Section 3.6 MUST be considered. It could be that one access method has no access to all configuration details.
 
-Test Cases 4 
+### Criteria to Pass
 
-functional testing that for the WPS PIN mode where the DUT provides the PIN a timeout is implemented according to the test specified above. 
+This Test Procedure is successfully passed, if no configuration option could be identified by the tester to allow access to the configuration of the DUT from any device within the community WLAN.
 
-- TP.A.15.5 The tester verifies by functional testing that after activation of the WPS PIN functionality (the DUT provides the PIN) the device binding is protected against brute force connection attempts. 
+TP.A.22.2 The tester verifies by functional testing that devices within the community WLAN are not able to communicate with one of the access methods listed in Section 3.6, Table 13.
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized._ 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-WSC2 requires for PIN mode where the DUT provides the PIN: after 3 failed attempts within 60 seconds the PIN mode MUST be locked for 60 seconds. 
+After initialization the tester activates the community WLAN of the DUT. The tester verifies the intended functionality of this community WLAN by testing the internet access of devices connected to this community WLAN.
 
-## _Criteria to Pass_ 
+Using a test system within the community WLAN the tester tries to connect to/scan each access method listed in Section 3.6, Table 13, to configure the DUT.
 
-This  Test  Procedure  is  successfully  passed,  if  the  tester  is  able  to  verify  by functional testing that the WPS PIN device binding mode is locked for 60 seconds if within 60 seconds three failed binding attempts occur (where the DUT provides the PIN). 
+To detect if an access method of the DUT allows to configure the DUT from a device within the community WLAN it is sufficient that the access method respond to the IP communication of the test system. The port(s) of the access method MUST be closed on the DUTs IP interface of the community WLAN.
 
-- **TR.A.16 Personal  Identification  Number  (PIN)  based  WPS MAY only  be  used,  if  the  feature  is deactivated in the** _**initialized**_ **state and a new PIN is generated for each newly registered device.** 
+The test system MUST repeat all connection attempts/ scans for three different source IP addresses, the first and last IP address of the segment and one IP address in the middle of the network segment (e.g. 192.168.1.1, 192.168.1.254 and 192.168.1.127 for the network segment 192.168.1.0/24).
 
-   - TP.A.16.1 The tester verifies the WLAN configuration options of the DUT in _initialized_ using one of the access methods listed in Section 3.6, Table 13, to configure the DUT. The current configuration shows that PIN based WPS is deactivated if supported. 
+### Criteria to Pass
 
-This Test Procedure depends on the DUTs state _initialized_ . 
+This Test Procedure is successfully passed, if the tester could verify that no access method listed in Section 3.6, Table 13, to configure the DUT is available from a device within the community WLAN following the Test Procedure defined above.
 
-The tester uses one of the access methods listed in Section 3.6, Table 13, to verify the WLAN configuration options of the DUT. 
+<!-- page: 49 -->
 
-## _Criteria to Pass_ 
+## 4.2 Module B - Public Network
 
-This Test Procedure is successfully passed, if the tester is able to verify that PIN based WPS is deactivated. 
+## TR.B.1
 
-- TP.A.16.2 The tester performs functional testing to verify the configuration according to TP.A.16.1. 
+The requirements to the corresponding WAN interface MUST be fulfilled by all instances of the interface in scenarios where the DUT is connected to more than one Internet Service.
 
-This Test Procedure depends on the DUTs state _initialized_ . 
+TP.B.1.1 If the DUT is connected to more than one Internet Service by different WAN interfaces the tester verifies that for all WAN interfaces the corresponding Test Requirements are fulfilled.
 
-## _Criteria to Pass_ 
+## Criteria to Pass
 
-This Test Procedure is successfully passed, if the tester can verify using sniffing tools (e.g. WifiInfoView by Nir Sofer, WiFi Explorer by Adrian Granados, WiFi Analyzer app by farproc, wash – WiFi Protected Setup Scan Tool as part of the reaver package) that the WPS PIN mode is deactivated (status is NOT "configured", "not configured" or "locked"). 
+This Test Procedure is successfully passed, if the tester is able to verify for all WAN interfaces (e.g. Cable, xDSL, FTTH, LTE) all Test Requirements of this Module B - Public Network.
 
-- TP.A.16.3 The tester performs functional testing for PIN based WPS to verify that the DUT generates a new PIN for each newly registered device. 
+External WAN interfaces (e.g. USB LTE Sticks), which could be configured for alternative Internet access and which are not subject of the statements of the applicant in the ICS, are out of scope.
 
-This Test Procedure depends on the DUTs state _initialized_ . 
+## TR.B.2 Only a minimal selection of services MUST be available to the public network.
 
-The tester uses five different devices to connect to the DUTs WLAN using PIN based WPS where the DUT provides the PIN. 
+TP.B.2.1 The tester verifies the assertions of the applicant given in Table 10, Public Network Interfaces and services of the DUT, to be consistent with the user guidance.
 
-## _Criteria to Pass_ 
+## Criteria to Pass
 
-Federal Office for Information Security 
+This Test Procedure is successfully passed, if the tester is able to verify that the information given in Table 10, Public Network Interfaces and services of the DUT, is consistent with the user guidance.
 
-43 
+TP.B.2.2 Following TP.B.2.1 the tester summarizes for each identified interface of the public network all services provided by the DUT in all states. The tester verifies this to be a minimal selection of services.
 
-4 Test Cases 
+This Test Procedure depends on all states of the DUT.
 
-|||This Test Procedure is successfully passed, if the tester is able to verify using|This Test Procedure is successfully passed, if the tester is able to verify using|
-|---|---|---|---|
-|||functional testing that the DUT generates a new PIN for each newly registered||
-|||device.||
-||TP.A.16.4|TP.A.12.1 is applicable for the WPS PIN.||
-|**TR.A.17**|**Performing**|**WPS based on Near Field Communication (NFC)SHOULD**<br>|**be deactivated in the**|
-||**_initialized_ state.**|||
-||TP.A.17.1|Following TP.A.15.2 the tester verifes the WLAN confguration options of the DUT||
-|||in_initialized_using one of the access methods listed in Section  3.6, Table  13, to||
-|||confgure the DUT. The current confguration shows that WPS based on NFC is||
-|||deactivated if supported.||
-|||This Test Procedure depends on the DUTs state_initialized_.||
-|||The tester uses one of the access methods listed in Section|3.6, Table 13, to verify|
-|||the WLAN confguration options of the DUT.||
-|||_Criteria to Pass_||
-|||This Test Procedure is successfully passed, if the tester is able to verify that WPS||
-|||based NFC is deactivated.||
-||TP.A.17.2|The tester performs functional testing to verify the confguration according to||
-|||TP.A.17.1.||
-|||This Test Procedure depends on the DUTs state_initialized_.||
-|||_Criteria to Pass_||
+Services contained in the minimal selection may be found in [TR-03148], Table 4, Common services offered to the public network by the router.
 
+For services listed and not included in [TR-03148], Table 4, Common services offered to the public network by the router, a strong justification by the applicant/manufacturer is needed to clarify the necessity of the service.
 
+In this case the tester MUST assess the justification and provide his own conclusion.
 
-This Test Procedure is successfully passed, if the tester can verify that the DUTs WPS NFC mode is deactivated in _initialized_ . The tester could use for example a mobile device supporting WLAN and WPS NFC mode to test the DUT. 
+## Criteria to Pass
 
-## 4.1.2.2 Guest WLAN 
+This Test Procedure is successfully passed, if the tester can verify that the list of services provided by the DUT contains only absolutely necessary services.
 
-## **TR.A.18 A user-configured guest WLAN SHOULD fulfill the requirements of a Private WLAN (refer to Section 4.1.2.1 above) as well.** 
+TP.B.2.3 In factory setting and initialized the tester performs service/ port scans for each identified interface of the public network. The results MUST be consistent with the results of TP.B.2.1.
 
-|TP.A.18.1|The tester verifes the assertions of the applicant given in Table 8, WLAN features,<br>for guest WLAN to be consistent with the user guidance.<br>_Criteria to Pass_<br>This Test Procedure is successfully passed, if the tester is able to verify that the<br>information given in Table 8, WLAN features, is consistent with the user guidance.<br>The tester verifes that a user-confgured guest WLAN fulflls all Test Procedures<br>TP.A.7.1 up to TP.A.17.2 of a Private WLAN.<br>_Criteria_<br>_to_<br>_Pass_|
-|---|---|
-|||
-|TP.A.18.2||
-|||
+This Test Procedure depends on all states of the DUT.
 
+These scans MUST include techniques to detect protocols of the Internet layer, Transport layer and Application layer.
 
+## Criteria to Pass
 
-This Test Procedure is successfully passed, if the tester is able to verify the Test Procedures TP.A.7.1 up to TP.A.17.2 for the user-configured guest WLAN. 
+<!-- page: 50 -->
 
-Federal Office for Information Security 
+This Test Procedure is successfully passed, if the results of the service/ port scans are consistent with the results of TP.B.2.1.
 
-44 
+# TR.B.3 The services used for Voice over IP (VoIP) telephony MUST only be available if the DUT is already configured to use VoIP. If VoIP is deactivated on the DUT these services MUST not be available.
 
-Test Cases 4 
+TP.B.3.1 Following the user guidance the tester sets the DUT into operation by changing the DUTs state from factory setting to initialized. After this initialization the tester verifies the service status for VoIP by functional tests including port scans.
 
-## **TR.A.19 The guest WLAN SHOULD be deactivated using** _**factory setting**_ **and MUST NOT allow any communication with devices that are connected to the private WLAN or LAN interface.** 
+This Test Procedure depends on the DUTs states factory setting and initialized.
 
-- TP.A.19.1 The tester verifies in factory setting by functional testing that the guest WLAN is deactivated. 
+The tester performs port scans for all active private and public interfaces of the DUT. These scans include all ports of the VoIP services implemented in the DUT (e.g. 5060 UDP and TCP, 5061 TCP). Services and corresponding ports MUST be listed in the ICS, Table 6, "Private Network Interfaces and services of the DUT", and Table 10, "Public Network Interfaces and services of the DUT".
 
-## _Criteria to Pass_ 
+The tester verifies in addition the configuration options for VoIP by using one of the access methods listed in Section 3.6, Table 13, to configure the DUT.
 
-This Test Procedure is successfully passed, if the tester could not identify any guest WLAN of the DUT in factory setting using a WLAN sniffer. All three WLAN frequencies (2.4 GHz, 5 GHz and 60 GHz) MUST be tested. 
+## Criteria to Pass
 
-- TP.A.19.2 The tester verifies the configuration options of the DUT by using one of the access methods listed in Section 3.6, Table 13, to configure the DUT. The tester verifies that  no  configuration  option  can  be  used  to  allow  communication  between devices of the guest WLAN and devices of the private WLAN or LAN interface. 
+This Test Procedure is successfully passed, if the results of the functional testing and the verification of the DUTs configuration demonstrate, that
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+- if during the initialization VoIP is configured for further use the corresponding services/ port(s) are present.
 
-If the DUT supports the functionality of a guest WLAN the configuration of this guest WLAN MUST NOT allow to activate communication between devices of the guest WLAN and devices of the  private WLAN or  LAN  interface. The DUTs configuration features (e.g. Firewall) MUST handle the guest WLAN as a "special" WLAN segment and MUST not allow the same configuration details as for a private WLAN or LAN. 
+- if VoIP is not configured during this initialization step the services/ port(s) used for VoIP are not present.
 
-Note that all access methods listed in Section 3.6 MUST be considered. It could be that one access method has no access to all configuration details. 
+TP.B.3.2 Using a DUT with activated and functional VoIP services the tester deactivates these VoIP services using one of the access methods listed in Section 3.6, Table 13, to configure the DUT. After successful deactivation of these services the tester verifies by functional testing that no VoIP service is accessible and all corresponding TCP/ UDP ports are closed on all interfaces.
 
-## _Criteria to Pass_ 
+This Test Procedure depends on the DUTs state initialized.
 
-This Test Procedure is successfully passed, if no configuration option could be identified by the tester to allow communication between devices of the guest WLAN and devices of the private WLAN or LAN interface. 
+By performing the tests required by TP.B.3.1 the tester is aware of the specific VoIP services of the DUT (e.g. open ports). Using this knowledge the tester can concentrate further testing (e.g. port scans) to these services.
 
-- TP.A.19.3 The tester verifies by functional testing that devices within the guest WLAN are not able to communicate with devices connected to the private WLAN or LAN interface. 
+## Criteria to Pass
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+This Test Procedure is successfully passed, if the open ports of the DUTs VoIP services are closed on all private and public interfaces after deactivation of these services.
 
-After _initialization_ the tester activates the guest WLAN of the DUT. The tester verifies the intended functionality of this guest WLAN by testing the internet access of devices connected to this guest WLAN. 
+## TR.B.4 The services used for remote configuration MUST only be available if the DUT is configured to use remote configuration. If remote configuration is deactivated on the DUT these services MUST not be available.
 
-The IP network of the guest WLAN MUST be a different subnetwork compared to the community WLAN, private WLAN or LAN IP networks. 
+TP.B.4.1 Following the user guidance the tester sets the DUT into operation by changing the DUTs state from factory setting to initialized. After this initialization the tester verifies the service status for remote configuration by functional tests including port scans.
 
-For all private network segments the tester verifies the following: 
+This Test Procedure depends on the DUTs states factory setting and initialized.
 
-Test setup: One test system is used in the guest WLAN and in each active private network segment (private WLAN, private LAN) and if supported in the community WLAN. Each test system is capable to send IP Packets using a port scanner (e.g. nmap)  and  to  sniff  the  local  network  segment  using  a  network  sniffer  (e.g. tcpdump, wireshark). A network tap could be used to support testing. 
+The tester performs port scans for all active public interfaces of the DUT. These
 
-Test procedure: The tester identifies possible IP network connections to be in focus for testing. These are the connections from the IP network segment of the guest WLAN to each IP network segment of a private network (private WLAN, private  LAN)  and  if  supported  in  the  community  WLAN.  Focusing  on  these possible IP network connections, the tester 
+<!-- page: 51 -->
 
-Federal Office for Information Security 
+scans include all ports of the remote configuration services implemented in the DUT (e.g. 80 TCP, 443 TCP, 7547 TCP/ UDP, 8080 TCP, 8089 TCP). Services and corresponding ports MUST be listed in the ICS, Table 10, "Public Network Interfaces and services of the DUT".
 
-45 
+The tester verifies in addition the configuration options for remote configuration by using one of the access methods listed in Section 3.6, Table 13, to configure the DUT.
 
-4 Test Cases 
+# Criteria to Pass
 
-- SCANS: The tester performs port scans in both directions for each identified connection. These scans include all TCP, UDP and SCTP ports as well as the ICMP/ ICMPv6 and ARP protocol. The destination IPs of the SCANS MUST include all IP addresses of the target network segment (e.g. 192.168.1.0/24 MUST be scanned for 254 hosts from 192.168.1.1 up to 192.168.1.254). The scan  system  must  also  send  ARP  packets  to  the  destination  network segment. It is expected that the DUT does not forward ARP packets between different network segment. 
+This Test Procedure is successfully passed, if the results of the functional testing and the verification of the DUTs configuration demonstrate, that
 
-- The  SCAN  system MUST repeat  all scans for three  different  source  IP addresses, the first and last IP address of the segment and one IP address in the  middle  of  the  network  segment  (e.g.  192.168.1.1,  192.168.1.254  and 192.168.1.127 for the network segment 192.168.1.0/24). 
+- if during the initialization remote configuration is configured for further use the corresponding services/ port(s) are present.
 
-- SNIFFS: While one test system is performing the SCANS all other test systems are sniffing the respective network segment. The tester verifies that no IP or ARP packets of the SCAN system are detectable in the other network segments. 
+- if remote configuration is not configured during this initialization step the services/ port(s) used for remote configuration are not present.
 
-## _Criteria to Pass_ 
+TP.B.4.2 Using a DUT with activated and functional remote configuration services the tester deactivates these remote configuration services using one of the access methods listed in Section 3.6, Table 13, to configure the DUT. After successful deactivation of these services the tester verifies by functional testing that no remote configuration service is accessible and all corresponding TCP/ UDP ports are closed on all interfaces.
 
-This Test Procedure is successfully passed, if no IP or ARP packet send by a SCAN system could be detected in the other network segments by following the Test Procedure defined above. 
+This Test Procedure depends on the DUTs state initialized.
 
-- **TR.A.20 The guest WLAN MUST NOT allow access to the configuration of the DUT.** TP.A.20.1 The tester verifies the configuration options of the DUT by using one of the access methods listed in Section 3.6, Table 13, to configure the DUT. The tester verifies that no configuration options can be used to allow access to the configuration of the DUT from the guest WLAN interface. 
+By performing the tests required by TP.B.4.1 the tester is aware of the specific services for remote configuration of the DUT (e.g. open ports). Using this knowledge the tester can concentrate further testing (e.g. port scans) to these services.
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+# Criteria to Pass
 
-If the DUT supports the functionality of a guest WLAN the configuration of this guest WLAN MUST NOT allow to access any access method listed in Section 3.6, Table 13, to configure the DUT from any device within the guest WLAN. 
+This Test Procedure is successfully passed, if the open ports of the DUTs remote configuration services are closed on all private and public interfaces after deactivation of these services.
 
-Note that all access methods listed in Section 3.6 MUST be considered. It could be that one access method has no access to all configuration details. 
+# TR.B.5 All services provided by the DUT MUST be documented by the manufacturer including the port(s) or port ranges used.
 
-## _Criteria to Pass_ 
+TP.B.5.1 The tester verifies the assertions of the applicant for the services and client software of the DUT for the public network given in
 
-This Test Procedure is successfully passed, if no configuration option could be identified by the tester to allow access to the configuration of the DUT from any device within the guest WLAN. 
+- Table 10, Public Network Interfaces and services of the DUT and
 
-- TP.A.20.2 The tester verifies by functional testing that devices within the guest WLAN are not able to communicate with one of the access methods listed in Section  3.6, Table 13. 
+- Table 11, Public Network Interfaces and client software of the DUT
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+to be consistent with the user guidance.
 
-After _initialization_ the tester activates the guest WLAN of the DUT. The tester verifies the intended functionality of this guest WLAN by testing the internet access of devices connected to this guest WLAN. 
+This Test Procedure does not depend on the DUTs state.
 
-Using a test system within the guest WLAN the tester tries to connect to/ scan each access method listed in Section 3.6, Table 13, to configure the DUT. 
+It is recommended to complete this Test Procedure at the end of the DUT's assessment. In doing so the tester is more familiar with the services provided by the DUT.
 
-To detect if an access method of the DUT allows to configure the DUT from a device within the guest WLAN it is sufficient that the access method responds to 
+The documentation in the user guidance MUST include the port(s) or port ranges of the services. In addition the client services SHOULD be documented. All service and client software implementations are in focus.
 
-Federal Office for Information Security 
+# Criteria to Pass
 
-46 
+<!-- page: 52 -->
 
-Test Cases 4 
+<table><tr><td></td><td>This Test Procedure is successfully passed, if the tester found no inconsistencies between the user guidance and the ICS (in detail Table 10 and 11).</td></tr><tr><td>TP.B.5.2</td><td>The tester verifies that the list of services and client software of the DUT for the public network is consistent with the documentation.This Test Procedure does not depend on the DUTs state.It is recommended to complete this Test Procedure at the end of the DUT&#x27;s assessment. In doing so the tester is more familiar with the services provided by the DUT.The assessment MUST include the port(s) or port ranges of the services. In addition the client services SHOULD be part of the test. All service and client software implementations are in focus.When performing all the Test Procedures the tester creates a list of all services and client software including the port(s) or port ranges of the services. This list represents the implementation of the DUT verified by the tester. Services and client software identified during testing are noted in this list by the tester.Criteria to PassThis Test Procedure is successfully passed, if the tester found no inconsistencies between the implementation and the user guidance. The list of services and client software created by the tester MUST be consistent with the user guidance.</td></tr><tr><td>TR.B.6</td><td>If one of the services offered by the DUT is deactivated during operation of the DUT the corresponding port(s) MUST be closed.TP.B.6.1 The tester verifies by functional testing for each service offered by the DUT for the public network that the corresponding port(s) is/ are closed as soon as the corresponding service is deactivated.This Test Procedure does not depend on the DUTs state.Open ports can be detected by port scanners (e.g. nmap, ICMP port unreachable message). To verify services based on connection-less protocols the tester could also use port scanners for well-known applications but could also use the application of the sender trying to re-connect to the DUT. If a re-connection is not possible the connection-less service of the DUT seems to be deactivated. This MUST always be verified by sniffing and analyzing the communication (e.g. tcpdump, wireshark) between sender and DUT during such a re-connection attempt.Criteria to PassThis Test Procedure is successfully passed, if no port(s) of a corresponding service offered by the DUT is detectable after this service is deactivated. All services offered by the DUT are in focus.</td></tr></table>
 
-the IP communication of the test system. The port(s) of the access method MUST be closed on the DUTs IP interface of the guest WLAN. 
+<!-- page: 53 -->
 
-The test system MUST repeat all connection attempts/ scans for three different source IP addresses, the first and last IP address of the segment and one IP address in  the  middle  of  the  network  segment  (e.g.  192.168.1.1,  192.168.1.254  and 192.168.1.127 for the network segment 192.168.1.0/24). 
+# 4.2.1 Wide Area Network (WAN) Interfaces
 
-## _Criteria to Pass_ 
+## TR.B.7 After initialization the DUT MUST have access to an Internet Service provided by an Internet Access Provider (IAP) through a Wide Area Network (WAN) interface.
 
-This Test Procedure is successfully passed, if the tester could verify that no access method listed in Section 3.6, Table  13, to configure the DUT is available from a device within the guest WLAN following the Test Procedure defined above. 
+TP.B.7.1 The tester verifies the assertions of the applicant given in Table 10, Public Network Interfaces and services of the DUT, to be consistent with the user guidance.
 
-## 4.1.2.3 Community WLAN 
+### Criteria to Pass
 
-- **TR.A.21 A  community  WLAN MUST be  restricted  to  allowing  Internet  Access  to  the  devices connected to this WLAN. Connection to other devices connected to the LAN interface, private WLAN or guest WLAN MUST NOT be allowed by the DUT.** 
+This Test Procedure is successfully passed, if the tester is able to verify that the information given in Table 10, Public Network Interfaces and services of the DUT, is consistent with the user guidance.
 
-   - TP.A.21.1 The tester verifies the assertions of the applicant given in Table 8, WLAN features, for community WLAN to be consistent with the user guidance. 
+TP.B.7.2 Following the user guidance the tester sets the DUT into operation by changing the DUTs state from factory setting to initialized. The tester observes the mechanism of the DUT to gain access to the global Internet infrastructure.
 
-## _Criteria to Pass_ 
+This Test Procedure depends on the DUTs states factory setting and initialized.
 
-This Test Procedure is successfully passed, if the tester is able to verify that the information given in Table 8, WLAN features, is consistent with the user guidance. 
+If more than one procedure is available to set the DUT into operation all procedures MUST be verified (e.g. web interface, mobile app, telnet, ssh).
 
-- TP.A.21.2 The tester verifies the configuration options of the DUT by using one of the access methods listed in Section 3.6, Table 13, to configure the DUT. The tester verifies that  no  configuration  option  can  be  used  to  allow  communication  between devices of the community WLAN and devices connected to the LAN interface, private WLAN or guest WLAN and between devices connected to the community WLAN. 
+The access methods listed in Section 3.6, Table 13, to configure the DUT MUST provide a status of the DUT's option to have access to the global Internet infrastructure (e.g. Internet online/ offline).
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+### Criteria to Pass
 
-A device connected to the community WLAN is only allowed to use the DUTs Internet Access. 
+This Test Procedure is successfully passed, if the mechanism of the DUT to gain access to the global Internet infrastructure is described in user guidance and this description is consistent with the observations of the tester.
 
-If the DUT supports the functionality of a community WLAN the configuration of this community WLAN MUST NOT allow to activate communication between devices of the community WLAN and devices of the private WLAN, LAN interface or guest WLAN and between the devices connected to the community WLAN. The DUTs configuration features (e.g. Firewall) MUST handle the community WLAN as a "special" WLAN segment and MUST not allow the same configuration details as for a private WLAN or LAN. 
+TP.B.7.3 The tester verifies by functional testing in initialized that the DUT has access to an Internet Service provided by an Internet Access Provider (IAP) through a Wide Area Network (WAN) interface.
 
-Note that all access methods listed in Section 3.6 MUST be considered. It could be that one access method has no access to all configuration details. 
+This Test Procedure depends on the DUTs state initialized.
 
-## _Criteria to Pass_ 
+By using one of the access methods listed in Section 3.6, Table 13, to configure the DUT, the tester verifies by functional testing that the DUT has access to the global Internet infrastructure. If implemented, the tester can use the DUT's test or diagnostic features (e.g. ping test).
 
-This Test Procedure is successfully passed, if no configuration option could be identified  by  the  tester  to  allow  communication  between  devices  of  the community WLAN and devices of the private WLAN, LAN interface or guest WLAN and between the devices connected to the community WLAN. 
+The status of the DUT to indicate possible access to the global Internet infrastructure (e.g. Internet online/ offline) MUST be consistent with the observations by functional testing.
 
-Federal Office for Information Security 
+Note that this Test Procedure is applicable for the DUT itself, not for devices connected to any private network.
 
-47 
+### Criteria to Pass
 
-4 Test Cases 
+This Test Procedure is successfully passed, if the tester is able to verify that the DUT has access to the global Internet infrastructure.
 
-## TP.A.21.3 
+<!-- page: 54 -->
 
-The tester verifies by functional testing that communication of devices within the community WLAN is restricted to allowing Internet Access. 
+# TR.B.8
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+After initialization the DUT MUST restrict access on the WAN interface to a defined list of services provided by the DUT.
 
-A device connected to the community WLAN is only allowed to use the DUTs Internet Access. 
+TP.B.8.1 Following TP.B.2.1 the tester summarizes for each identified interface of the public network all services provided by the DUT. The tester verifies this to be consistent with the user guidance.
 
-After _initialization_ the tester activates the community WLAN and if supported the guest WLAN of the DUT. The tester verifies the intended functionality of this community WLAN and if supported of the guest WLAN by testing the internet access of devices connected to this community WLAN and if supported to the guest WLAN. 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-The  IP  network  of  the  community  WLAN  MUST  be  a  different  subnetwork compared to the guest WLAN, private WLAN or LAN IP networks. 
+The services are provided on one or more dedicated TCP and/or UDP ports or by the network stack itself.
 
-For all private network segments and if supported for the guest WLAN segment(s) the tester verifies the following: 
+An example of a list of minimal services may be found in [TR-03148], Table 4, Common services offered to the public network by the router. They are needed for the Internet access functionality of the DUT and additional services such as VoIP. They allow the DUT to connect to the IAPs infrastructure.
 
-Test setup: Two test systems are used in the community WLAN and one system in each  active  private  network  segment  (private  WLAN,  private  LAN)  and  if supported in the guest WLAN. Each test system is capable to send IP Packets using a port scanner (e.g. nmap) and to sniff the local network segment using a network sniffer (e.g. tcpdump, wireshark). A network tap could be used to support testing. 
+## Criteria to Pass
 
-Test procedure: The tester identifies possible IP network connections to be in focus for testing. These are 
+This Test Procedure is successfully passed, if the list of services provided by the DUT on any WAN interface is limited to a defined list of services. This list MUST be consistent with the user guidance.
 
-- the connections from the IP network segment of the community WLAN to each IP network segment of a private network (private WLAN, private LAN) and if supported of a guest WLAN. 
+TP.B.8.2 In initialized the tester performs service/ port scans for each identified interface of the public network to identify services offered by the DUT.
 
-- direct communication between devices of the community WLAN. 
+These scans MUST include techniques to detect protocols of the Internet layer, Transport layer and Application layer.
 
-Focusing on these possible IP network connections, the tester 
+## Criteria to Pass
 
-- SCANS: The tester performs port scans in both directions for each identified connection. These scans include all TCP, UDP and SCTP ports as well as the ICMP/ ICMPv6 and ARP protocol. The destination IPs of the SCANS MUST include all IP addresses of the target network segment (e.g. 192.168.1.0/24 MUST be scanned for 254 hosts from 192.168.1.1 up to 192.168.1.254). The scan  system  must  also  send  ARP  packets  to  the  destination  network segment. It is expected that the DUT does not forward ARP packets between different network segment. 
+This Test Procedure is successfully passed, if the results of the service/ port scans are consistent with the results of TP.B.8.1 for the initialized state.
 
-- The  SCAN  system MUST repeat  all scans for three  different  source  IP addresses, the first and last IP address of the segment and one IP address in the  middle  of  the  network  segment  (e.g.  192.168.1.1,  192.168.1.254  and 192.168.1.127 for the network segment 192.168.1.0/24). 
+<!-- page: 55 -->
 
-- SNIFFS: While one test system is performing the SCANS all other test systems are sniffing the respective network segment. The tester verifies that no IP or ARP packets of the SCAN system are detectable in the other network segments. 
+# 4.3 Module C - Functionalities
 
-The tester verifies that between devices of the community WLAN no communication is possible. 
+## TR.C.1 Functionalities, which are deactivated as a factory setting MUST be made transparent to the end-user IF they become activated during initialization.
 
-## _Criteria to Pass_ 
+TP.C.1.1 The tester verifies the assertions of the applicant given in Table 12, Functionalities of the DUT, to be consistent with the user guidance.
 
-Federal Office for Information Security 
+### Criteria to Pass
 
-48 
+This Test Procedure is successfully passed, if the tester is able to verify that the information given in Table 12, Functionalities of the DUT, is consistent with the user guidance.
 
-Test Cases 4 
+TP.C.1.2 The tester verifies that each identified functionality is made transparent to the end-user in case of activation during initialization.
 
-This Test Procedure is successfully passed, if no IP or ARP packet send by a SCAN system could be detected in the other network segments by following the Test Procedure defined above. 
+This Test Procedure depends on the DUTs states factory setting and initialized.
 
-## **TR.A.22 The community WLAN MUST NOT allow access to the configuration of the DUT.** 
+The tester creates a list of all functionalities of the DUT, which are deactivated in factory setting and become activated during initialization. Only those functionalities are in focus, which offer a service on an interface of the public or private network (e.g. open TCP/ UDP port).
 
-- TP.A.22.1 The tester verifies the configuration options of the DUT by using one of the access methods listed in Section 3.6, Table 13, to configure the DUT. The tester verifies that no configuration options can be used to allow access to the configuration of the DUT from the community WLAN interface. 
+The tester performs port-scans in factory setting for all public and private network interfaces. These scans are intended to identify functionalities which offer a service on an interface in the DUTs state factory settings.
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+Following the user guidance the tester then sets the DUT into operation by changing the DUTs state from factory setting to initialized. If more than one procedure is available to set the DUT into operation all procedures MUST be verified (e.g. web interface, mobile app, telnet, ssh).
 
-If the DUT supports the functionality of a community WLAN the configuration of this community WLAN MUST NOT allow to access any access method listed in Section 3.6, Table 13, to configure the DUT from any device within the community WLAN. 
+During this initialization process the tester observes the behavior of the DUT. The tester verifies that during the initialization mechanism and/ or later in initialized the access method(s) provide(s) information about activation of functionalities to the end-user (e.g. overview of the DUTs status).
 
-Note that all access methods listed in Section 3.6 MUST be considered. It could be that one access method has no access to all configuration details. 
+After this step the tester performs again port-scans in initialized for all public and private network interfaces. These scans are intended to identify functionalities which offer a service on an interface in the DUTs state initialized.
 
-## _Criteria to Pass_ 
+### Criteria to Pass
 
-This Test Procedure is successfully passed, if no configuration option could be identified by the tester to allow access to the configuration of the DUT from any device within the community WLAN. 
+This Test Procedure is successfully passed, if the tester is able to verify that each functionality activated during initialization is made transparent to the end-user during the activation process or later in initialized using an access methods listed in Section 3.6, Table 13, to configure the DUT. Functional testing using port scanners support the tester to identify functionalities which are not made transparent to the end-user.
 
-- TP.A.22.2 The tester verifies by functional testing that devices within the community WLAN are not able to communicate with one of the access methods listed in Section 3.6, Table 13. 
+<!-- page: 56 -->
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+# TR.C.2 Functionalities MUST NOT be hidden from the end-user.
 
-After _initialization_ the tester activates the community WLAN of the DUT. The tester verifies the intended functionality of this community WLAN by testing the internet access of devices connected to this community WLAN. 
+TP.C.2.1 Using the information collected in TP.C.1.1 and TP.C.1.2, the tester verifies that all functionalities are described in the user guidance.
 
-Using a test system within the community WLAN the tester tries to connect to/ scan each access method listed in Section 3.6, Table 13, to configure the DUT. 
+This Test Procedure depends on all states of the DUT.
 
-To detect if an access method of the DUT allows to configure the DUT from a device  within  the  community  WLAN  it  is  sufficient  that  the  access  method respond to the IP communication of the test system. The port(s) of the access method MUST be closed on the DUTs IP interface of the community WLAN. 
+It is recommended to complete this Test Procedure at the end of the DUT's assessment. In doing so the tester is more familiar with the functionalities provided by the DUT.
 
-The test system MUST repeat all connection attempts/ scans for three different source IP addresses, the first and last IP address of the segment and one IP address in  the  middle  of  the  network  segment  (e.g.  192.168.1.1,  192.168.1.254  and 192.168.1.127 for the network segment 192.168.1.0/24). 
+To identify functionalities the tester refers to TP.C.1.1, analyze the configuration options of the DUT and performs a search of public available resources (e.g. Internet forums like https://www.router-forum.de/, https://www.dsl-forum.de/ or https://www.ip-phone-forum.de/forums/).
 
-## _Criteria to Pass_ 
+In addition the tester performs port scans of all interfaces of the public and private network interfaces for initialized (re-use of TP.C.1.2) and customized to identify functionalities of the DUT.
 
-This Test Procedure is successfully passed, if the tester could verify that no access method listed in Section 3.6, Table  13, to configure the DUT is available from a device within the community WLAN following the Test Procedure defined above. 
+The tester creates a list of all functionalities of the DUT.
 
-Federal Office for Information Security 
+## Criteria to Pass
 
-49 
+This Test Procedure is successfully passed, if the tester can't identify any functionality of the DUT, which is not described in the user guidance.
 
-4 Test Cases 
+TP.C.2.2 The tester verifies that each identified functionality is made transparent to the end-user.
 
-## 4.2 Module B - Public Network 
+This Test Procedure depends on all states of the DUT.
 
-- **TR.B.1 The requirements to the corresponding WAN interface MUST be fulfilled by all instances of the interface in scenarios where the DUT is connected to more than one Internet Service.** 
+Using one of the access methods listed in Section 3.6, Table 13, to configure the DUT, the tester verifies the information the DUT provides for every functionality. These information are for example configuration options, overview of the status (e.g. enabled, deactivated, not configured) and logging data.
 
-   - TP.B.1.1 If the DUT is connected to more than one Internet Service by different WAN interfaces the tester verifies that for all WAN interfaces the corresponding Test Requirements are fulfilled. 
+The DUT could also provide other features to indicate the status of a functionality to the end-user (e.g. LED to indicate WLAN on/ off).
 
-## _Criteria to Pass_ 
+## Criteria to Pass
 
-This Test Procedure is successfully passed, if the tester is able to verify for all WAN interfaces (e.g. Cable, xDSL, FTTH, LTE) all Test Requirements of this Module B - Public Network. 
+This Test Procedure is successfully passed, if the tester could not identify any functionality which does not provide information or its status to the end-user.
 
-      - External WAN interfaces (e.g. USB LTE Sticks), which could be configured for alternative Internet access and which are not subject of the statements of the applicant in the ICS, are out of scope. 
+<!-- page: 57 -->
 
-- **TR.B.2 Only a minimal selection of services MUST be available to the public network.** 
+# 4.4 Module D - Configuration and Information
 
-   - TP.B.2.1 The tester verifies the assertions of the applicant given in Table 10, Public Network Interfaces and services of the DUT, to be consistent with the user guidance. 
+The following Test Requirements differentiate between access methods to "configure the DUT and/ or access information" and access methods with the intention to simply "access information".
 
-## _Criteria to Pass_ 
+## 4.4.1 Access methods to configuration and information
 
-   - This Test Procedure is successfully passed, if the tester is able to verify that the information given in Table 10, Public Network Interfaces and services of the DUT, is consistent with the user guidance. 
+### TR.D.1 All access methods allowing the end-user to configure the DUT and/ or access information from the current or past state of the DUT and its services in all three states (factory setting, initialized and customized) are in scope of the Module D Test Requirements.
 
-- TP.B.2.2 Following TP.B.2.1 the tester summarizes for each identified interface of the public network all services provided by the DUT in all states. The tester verifies this to be a minimal selection of services. This Test Procedure depends on all states of the DUT. 
+TP.D.1.1 Following the user guidance the tester configures the DUT for operation. The DUT will change from factory setting to initialized. The tester verifies the used access method is listed in Section 3.6, Table 13.
 
-Services contained in the minimal selection may be found in [TR-03148], Table 4, Common services offered to the public network by the router. 
+This Test Procedure depends on the DUTs states factory setting and initialized.
 
-For services listed and not included in [TR-03148], Table 4, Common services offered to the public network by the router, a strong justification by the applicant/ manufacturer is needed to clarify the necessity of the service. 
+If more than one procedure is available to set the DUT into operation all procedures MUST be verified (e.g. web interface, mobile app, telnet, ssh).
 
-In  this  case  the  tester  MUST  assess  the  justification  and  provide  his  own conclusion. 
+#### Criteria to Pass
 
-## _Criteria to Pass_ 
+This Test Procedure is successfully passed, if the tester could not identify any access method allowing the end-user to configure the DUT for operation which is not listed in the ICS, Section 3.6, Table 13.
 
-This Test Procedure is successfully passed, if the tester can verify that the list of services provided by the DUT contains only absolutely necessary services. 
+TP.D.1.2 After initial configuration the tester verifies all access methods allowing the end-user to configure the DUT and/ or access information from the current or past state of the DUT and its services in the initialized and customized state. The tester verifies that these access methods are listed in Section 3.6, Table 13.
 
-- TP.B.2.3 In _factory setting_ and _initialized_ the tester performs service/ port scans for each identified interface of the public network. The results MUST be consistent with the results of TP.B.2.1. 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-This Test Procedure depends on all states of the DUT. 
+To identify possible access methods the tester refers to the user guidance of the DUT and public available resources.
 
-These scans MUST include techniques to detect protocols of the Internet layer, Transport layer and Application layer. 
+This Test Procedure is applicable for access methods allowing the end-user to configure the DUT as well for access methods allowing the end-user to access information from the current or past state of the DUT and its services. In most cases access to both, configuration and information, will be provided through a dedicated web server running on the DUT. Access to configuration and information MAY also be provided through other means (e.g. mobile app, telnet, ssh). In all cases the same requirements apply.
 
-## _Criteria to Pass_ 
+#### Criteria to Pass
 
-Federal Office for Information Security 
+This Test Procedure is successfully passed, if the tester could not identify any access method allowing the end-user to configure the DUT and/or access information from the current or past state of the DUT and its services which is not listed in the ICS, Section 3.6, Table 13.
 
-50 
+<!-- page: 58 -->
 
-Test Cases 4 
+# 4.4.2 Access methods to configuration
 
-This Test Procedure is successfully passed, if the results of the service/ port scans are consistent with the results of TP.B.2.1. 
+## TR.D.2
 
-- **TR.B.3 The services used for Voice over IP (VoIP) telephony MUST only be available if the DUT is already configured to use VoIP. If VoIP is deactivated on the DUT these services MUST not be available.** 
+Access to the configuration of the DUT MUST at least be secured by a password in the initialized and customized state. The DUT MAY offer a higher level of security by providing alternative authentication mechanisms.
 
-   - TP.B.3.1 Following the user guidance the tester sets the DUT into operation by changing the DUTs state from _factory setting_ to _initialized_ . After this initialization the tester verifies the service status for VoIP by functional tests including port scans. 
+TP.D.2.1 The tester verifies for each identified access method the provided authentication mechanism.
 
-This Test Procedure depends on the DUTs states _factory setting_ and _initialized_ . 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-The tester performs port scans for all active private and public interfaces of the DUT. These scans include all ports of the VoIP services implemented in the DUT (e.g. 5060 UDP and TCP, 5061 TCP). Services and corresponding ports MUST be listed in the ICS, Table 6, "Private Network Interfaces and services of the DUT", and Table 10, "Public Network Interfaces and services of the DUT". 
+Using the results of TP.D.1.2 the tester creates a list of all access methods available to configure the DUT in initialized and customized. The tester specifies for each of those the authentication mechanism(s).
 
-The tester verifies in addition the configuration options for VoIP by using one of the access methods listed in Section 3.6, Table 13, to configure the DUT. 
+The tester verifies that each identified authentication mechanism of every access method listed is secured by a password at least. Alternative authentication mechanisms providing a higher level of security are accepted.
 
-## _Criteria to Pass_ 
+### Criteria to Pass
 
-This Test Procedure is successfully passed, if the results of the functional testing and the verification of the DUTs configuration demonstrate, that 
+This Test Procedure is successfully passed, if the tester could not identify any access method allowing to configure the DUT without providing at least a password authentication mechanism.
 
-   - if  during  the  initialization  VoIP  is  configured  for  further  use  the corresponding services/ port(s) are present. 
+TP.D.2.2 In initialized and customized the tester verifies by functional tests the authentication mechanism for each identified access method.
 
-   - if VoIP is not configured during this initialization step the services/ port(s) used for VoIP are not present. 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-- TP.B.3.2 Using a DUT with activated and functional VoIP services the tester deactivates these VoIP services using one of the access methods listed in Section 3.6, Table 13, to configure the DUT. After successful deactivation of these services the tester verifies  by  functional  testing  that  no  VoIP  service  is  accessible  and  all corresponding TCP/ UDP ports are closed on all interfaces. 
+The tester verifies each authentication mechanism identified in TP.D.2.1 by functional testing. For passwords the Test Requirements listed in Section 4.4.3 apply. Alternative authentication mechanisms MUST meet the requirements listed in Section 4.4.4.
 
-This Test Procedure depends on the DUTs state _initialized_ . 
+### Criteria to Pass
 
-By performing the tests required by TP.B.3.1 the tester is aware of the specific VoIP services  of  the  DUT  (e.g.  open  ports).  Using  this  knowledge  the  tester  can concentrate further testing (e.g. port scans) to these services. 
+This Test Procedure is successfully passed, if the tester can demonstrate by functional testing that each authentication mechanism complies with the Test Requirements of Section 4.4.3 or alternative of Section 4.4.4.
 
-## _Criteria to Pass_ 
+TP.D.2.3 The tester verifies for each identified access method that the used authentication mechanism cannot be deactivated.
 
-This Test Procedure is successfully passed, if the open ports of the DUTs VoIP services are closed on all private and public interfaces after deactivation of these services. 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-- **TR.B.4 The services used for remote configuration MUST only be available if the DUT is configured to  use remote  configuration. If  remote  configuration is deactivated on the DUT these services MUST not be available.** 
+The tester verifies for each authentication mechanism identified in TP.D.2.1 the configuration options. By considering the user guidance, technical documentation and public available resources the tester examines possible configuration options to deactivate the authentication mechanism.
 
-   - TP.B.4.1 Following the user guidance the tester sets the DUT into operation by changing the DUTs state from _factory setting_ to _initialized_ . After this initialization the tester verifies the service status for remote configuration by functional tests including port scans. 
+### Criteria to Pass
 
-This Test Procedure depends on the DUTs states _factory setting_ and _initialized_ . 
+This Test Procedure is successfully passed, if all identified authentication mechanisms of each access method provide no configuration option to deactivate the authentication mechanism.
 
-The tester performs port scans for all active public interfaces of the DUT. These 
+<!-- page: 59 -->
 
-Federal Office for Information Security 
+# TR.D.3
 
-51 
+If the DUT offers configuration through a web interface the complete communication to access the configuration SHOULD be secured using HTTP over Transport Layer Security (TLS) support according to [TR-02102-2] Section 3: Recommendations.
 
-4 Test Cases 
+TP.D.3.1 The tester verifies in factory setting and initialized the TCP communication to access the configuration via a web interface and confirms that the TLS support is implemented according to [TR-02102-2] Section 3: Recommendations.
 
-scans include all ports of the remote configuration services implemented in the DUT (e.g. 80 TCP, 443 TCP, 7547 TCP/ UDP, 8080 TCP, 8089 TCP).  Services and corresponding  ports  MUST  be  listed  in  the  ICS,  Table 10,  "Public  Network Interfaces and services of the DUT". 
+This Test Procedure depends on the DUTs states factory setting and initialized.
 
-The tester verifies in addition the configuration options for remote configuration by using one of the access methods listed in Section 3.6, Table 13, to configure the DUT. 
+IF the DUT offers more than one configuration method through a web interface (e.g. mobile APP, different network interfaces) all methods MUST be analyzed. The tester MUST verify if these access methods use different TLS implementations or all access methods are linked to the same implementation.
 
-## _Criteria to Pass_ 
+The tester performs functional testing to verify the following aspects of the recommendations given in Section 3 of [TR-02102-2]. These tests can be performed using tools like wireshark or tcpdump.
 
-This Test Procedure is successfully passed, if the results of the functional testing and the verification of the DUTs configuration demonstrate, that 
+The tester MUST detail the test setup. Log files and/or pictures of the used tools MUST be provided.
 
-   - if during the initialization remote configuration is configured for further use the corresponding services/ port(s) are present. 
+## TLS Requirements:
 
-   - if remote configuration is not configured during this initialization step the services/ port(s) used for remote configuration are not present. 
+- The TLS version MUST be TLS 1.2 or TLS 1.3.
 
-- TP.B.4.2 Using a DUT with activated and functional remote configuration services the tester deactivates these remote configuration services using one of the access methods listed in Section  3.6, Table  13, to configure the DUT. After successful deactivation of these services the tester verifies by functional testing that no remote configuration service is accessible and all corresponding TCP/ UDP ports are closed on all interfaces. 
+- The requested minimum key lengths stated in Table 13 of [TR-02102-2] are implemented. The TLS implementation does not use any keys not fulfilling this requirement.
 
-This Test Procedure depends on the DUTs state _initialized_ . 
+## Requirements for TLS 1.2:
 
-By performing the tests required by  TP.B.4.1 the tester is aware of the specific services  for  remote  configuration  of  the  DUT  (e.g.  open  ports).  Using  this knowledge the tester can concentrate further testing (e.g. port scans) to these services. 
+- Only cipher suites listed in Section 3.3.1 of [TR-02102-2] are supported.
 
-## _Criteria to Pass_ 
+- Cipher suites using Pre-shared Keys (TLS_PSK_*) are not supported.
 
-This Test Procedure is successfully passed, if the open ports of the DUTs remote configuration  services  are  closed  on  all private  and  public interfaces  after deactivation of these services. 
+- Only the signature procedures rsa, dsa and ecdsa according to Table 6 of [TR-02102-2] are implemented.
 
-## **TR.B.5 All services provided by the DUT MUST be documented by the manufacturer including the port(s) or port ranges used.** 
+- SHA-1 is prohibited for all digital signatures. Only hash functions listed in Table 7 of [TR-02102-2] are acceptable.
 
-- TP.B.5.1 The tester  verifies  the assertions of the  applicant  for  the services  and client software of the DUT for the **public network** given in 
+- Only the Diffie-Hellman groups listed in Table 5 of [TR-02102-2] are supported.
 
-- Table 10, Public Network Interfaces and services of the DUT and - Table 11, Public Network Interfaces and client software of the DUT to be consistent with the user guidance. This Test Procedure does not depend on the DUTs state. 
+## Requirements for TLS 1.3:
 
-It is recommended to complete this Test Procedure at the end of the DUT’s assessment. In doing so the tester is more familiar with the services provided by the DUT. 
+- Cipher suites using Pre-shared Keys (psk_ke, psk_dhe_ke) are not supported.
 
-The documentation in the user guidance MUST include the port(s) or port ranges of the services. In addition the client services SHOULD be documented.  All service and client software implementations are in focus. 
+- Only the Diffie-Hellman groups listed in Table 9 of [TR-02102-2] are supported.
 
-## _Criteria to Pass_ 
+- Only the signature procedures listed in Table 10 and Table 11 of [TR-02102-2] are implemented.
 
-Federal Office for Information Security 
+- Only cipher suites listed in Table 12 of [TR-02102-2] are supported.
 
-52 
+In addition to the tests required above the tester MUST verify the TLS implementation to be robust against common attack vectors like heartbleed or POODLE vulnerability. One recommended tool is testssl.sh (https://testssl.sh/), which provides an output showing the found issues in red lines, which SHOULD be green, except it is a false positive. The tester MUST analyze the red lines.
 
-Test Cases 4 
+Alternative tools can be used, but all tools MUST be mentioned in the test report
 
-This Test Procedure is successfully passed, if the tester found no inconsistencies between the user guidance and the ICS (in detail Table 10 and 11). 
+<!-- page: 60 -->
 
-- TP.B.5.2 The tester verifies that the list of services and client software of the DUT for the **public network** is consistent with the documentation. 
+including log files and/ or screenshots.
 
-This Test Procedure does not depend on the DUTs state. 
+# Criteria to Pass
 
-It is  recommended to complete this Test Procedure at the end of the DUT’s assessment. In doing so the tester is more familiar with the services provided by the DUT. 
+This Test Procedure is successfully passed, if the tester can verify that the TLS support is implemented according to [TR-02102-2] Section 3: Recommendations as requested above. In addition the tester find no common vulnerabilities using test tools like testssl.sh.
 
-The assessment MUST include the port(s) or port ranges of the services. In addition the client services SHOULD be part of the test.  All service and client software implementations are in focus. 
+## TR.D.4 In factory setting the DUT MUST allow end-user access to the configuration only using an interface of the private network.
 
-When performing all the Test Procedures the tester creates a list of all services and client  software  including  the  port(s)  or  port  ranges  of  the  services.  This  list represents the implementation of the DUT verified by the tester. Services and client software identified during testing are noted in this list by the tester. 
+TP.D.4.1 The tester verifies in factory setting that the access methods identified in the ICS, Section 3.6, Table 13, to configure the DUT are only accessible by an interface of the private network.
 
-## _Criteria to Pass_ 
+This Test Procedure depends on the DUTs states factory setting.
 
-This Test Procedure is successfully passed, if the tester found no inconsistencies between the implementation and the user guidance. The list of services and client software created by the tester MUST be consistent with the user guidance. 
+The tester refers to TR.B.2 and verifies that all Test Procedures of this Requirement do not indicate an access method to allow an end-user to configure the DUT using an interface of the public network.
 
-## **TR.B.6 If one of the services offered by the DUT is deactivated during operation of the DUT the corresponding port(s) MUST be closed.** 
+The tester verifies that TP.B.2.3 covers port scans in the DUTs state factory setting for all interfaces of the public network.
 
-- TP.B.6.1 The tester verifies by functional testing for each service offered by the DUT for the **public  network** that  the  corresponding  port(s)  is/ are  closed  as  soon  as  the corresponding service is deactivated. 
+## Criteria to Pass
 
-This Test Procedure does not depend on the DUTs state. 
+This Test Procedure is successfully passed, if the tester could not identify any access method allowing the end-user to configure the DUT using an interface of the public network.
 
-Open ports can be detected by port scanners (e.g. nmap, ICMP port unreachable message). To verify services based on connection-less protocols the tester could also  use  port  scanners  for  well-known  applications  but  could  also  use  the application of the sender trying to re-connect to the DUT. If a re-connection is not possible the connection-less service of the DUT seems to be deactivated. This MUST  always  be  verified  by  sniffing  and  analyzing  the  communication  (e.g. tcpdump,  wireshark)  between  sender  and  DUT  during  such  a  re-connection attempt. 
+## TR.D.5 If the DUT allows to access the configuration over an interface of the public network (Module B) as a customization feature this communication MUST be encrypted using TLS according to [TR-02102-2] Section 3: Recommendations. This access method MUST be deactivated in factory setting.
 
-## _Criteria to Pass_ 
+TP.D.5.1 In initialized the tester uses one of the access methods listed in Section 3.6, Table 13, to configure the DUT, to allow configuration over an interface of the public network.
 
-This Test Procedure is successfully passed, if no port(s) of a corresponding service offered by the DUT is detectable after this service is deactivated. All services offered by the DUT are in focus. 
+This Test Procedure depends on the DUTs state initialized.
 
-Federal Office for Information Security 
+## Criteria to Pass
 
-53 
+This Test Procedure is successfully passed, if the DUT allows the tester to activate and deactivate the remote configuration functionality. If more than one access method could be configured for a public network interface each method is in scope by this Test Requirement TR.D.5.
 
-4 Test Cases 
+TP.D.5.2 For each access method identified by TP.D.5.1 the tester verifies by functional testing that this method is deactivated in factory setting.
 
-## 4.2.1 Wide Area Network (WAN) Interfaces 
+This Test Procedure depends on the DUTs state factory setting.
 
-- **TR.B.7 After** _**initialization**_ **the DUT  MUST have access to an Internet Service provided by an Internet Access Provider (IAP) through a Wide Area Network (WAN) interface.** 
+## Criteria to Pass
 
-   - TP.B.7.1 The tester verifies the assertions of the applicant given in Table 10, Public Network Interfaces and services of the DUT, to be consistent with the user guidance. 
+This Test Procedure is successfully passed, if the tester has verified the Test Procedures of TR.D.4.
 
-## _Criteria to Pass_ 
+TP.D.5.3 For each access method identified by TP.D.5.1 the tester verifies by functional testing that the communication is encrypted using TLS according to [TR-02102-2] Section 3: Recommendations.
 
-This Test Procedure is successfully passed, if the tester is able to verify that the information given in Table 10, Public Network Interfaces and services of the DUT, is consistent with the user guidance. 
+This Test Procedure depends on the DUTs state customized.
 
-- TP.B.7.2 Following the user guidance the tester sets the DUT into operation by changing the  DUTs  state  from _factory  setting_ to _initialized_ .  The  tester  observes  the mechanism of the DUT to gain access to the global Internet infrastructure. 
+<!-- page: 61 -->
 
-This Test Procedure depends on the DUTs states _factory setting_ and _initialized_ . 
+IF the DUT offers more than one access method to configure the DUT using an interface of the public network all methods MUST be analyzed. The tester MUST verify if these access methods use different TLS implementations or all access methods are linked to the same implementation.
 
-If  more  than  one  procedure  is  available  to  set  the  DUT  into  operation  all procedures MUST be verified (e.g. web interface, mobile app, telnet, ssh). 
+The tester performs functional testing to verify the following aspects of the recommendations given in Section 3 of [TR-02102-2]. These tests can be performed using tools like wireshark or tcpdump.
 
-The access methods listed in Section  3.6, Table  13, to configure the DUT MUST provide  a  status  of  the  DUT's  option  to  have  access  to  the  global  Internet infrastructure (e.g. Internet online/ offline). 
+The tester MUST detail the test setup. Log files and/or pictures of the used tools MUST be provided.
 
-## _Criteria to Pass_ 
+## TLS Requirements:
 
-This Test Procedure is successfully passed, if the mechanism of the DUT to gain access to the global Internet infrastructure is described in user guidance and this description is consistent with the observations of the tester. 
+- The TLS version MUST be TLS 1.2 or TLS 1.3.
 
-- TP.B.7.3 The tester verifies by functional testing in _initialized_ that the DUT has access to an Internet Service provided by an Internet Access Provider (IAP) through a Wide Area Network (WAN) interface. 
+- The requested minimum key lengths stated in Table 13 of [TR-02102-2] are implemented. The TLS implementation does not use any keys not fulfilling this requirement.
 
-This Test Procedure depends on the DUTs state _initialized_ . 
+## Requirements for TLS 1.2:
 
-By using one of the access methods listed in Section 3.6, Table 13, to configure the DUT, the tester verifies by functional testing that the DUT has access to the global Internet  infrastructure.  If  implemented,  the tester  can  use the  DUT's test or diagnostic features (e.g. ping test). 
+- Only cipher suites listed in Section 3.3.1 of [TR-02102-2] are supported.
 
-The  status  of  the  DUT  to  indicate  possible  access  to  the  global  Internet infrastructure  (e.g.  Internet  online/  offline)  MUST  be  consistent  with  the observations by functional testing. 
+- Cipher suites using Pre-shared Keys (TLS_PSK_*) are not supported.
 
-Note that this Test Procedure is applicable for the DUT itself, not for devices connected to any private network. 
+- Only the signature procedures rsa, dsa and ecdsa according to Table 6 of [TR-02102-2] are implemented.
 
-## _Criteria to Pass_ 
+- SHA-1 is prohibited for all digital signatures. Only hash functions listed in Table 7 of [TR-02102-2] are acceptable.
 
-This Test Procedure is successfully passed, if the tester is able to verify that the DUT has access to the global Internet infrastructure. 
+- Only the Diffie-Hellman groups listed in Table 5 of [TR-02102-2] are supported.
 
-Federal Office for Information Security 
+## Requirements for TLS 1.3:
 
-54 
+- Cipher suites using Pre-shared Keys (psk_ke, psk_dhe_ke) are not supported.
 
-Test Cases 4 
+- Only the Diffie-Hellman groups listed in Table 9 of [TR-02102-2] are supported.
 
-## **TR.B.8 After** _**initialization**_ **the DUT MUST restrict access on the WAN interface to a defined list of services provided by the DUT.** 
+- Only the signature procedures listed in Table 10 and Table 11 of [TR-02102-2] are implemented.
 
-|TP.B.8.1|Following TP.B.2.1 the tester summarizes for each identifed interface of the**public**|
-|---|---|
-||**network**all services provided by the DUT. The tester verifes this to be consistent|
-||with the user guidance.|
+- Only cipher suites listed in Table 12 of [TR-02102-2] are supported.
 
+In addition to the tests required above the tester MUST verify the TLS implementation to be robust against common attack vectors like heartbleed or POODLE vulnerability. One recommended tool is testssl.sh (https://testssl.sh/), which provides an output showing the found issues in red lines, which SHOULD be green, except it is a false positive. The tester MUST analyze the red lines.
 
+Alternative tools can be used, but all tools MUST be mentioned in the test report including log files and/or screenshots.
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+## Criteria to Pass
 
-The services are provided on one or more dedicated TCP and/ or UDP ports or by the network stack itself. 
+This Test Procedure is successfully passed, if the tester can verify that the TLS support is implemented according to [TR-02102-2] Section 3: Recommendations as requested above. In addition the tester find no common vulnerabilities using test tools like testssl.sh.
 
-An example of a list of minimal services may be found in [TR-03148], Table 4, Common services offered to the public network by the router. They are needed for the Internet access functionality of the DUT and additional services such as VoIP. They allow the DUT to connect to the IAPs infrastructure. 
+<!-- page: 62 -->
 
-## _Criteria to Pass_ 
+# TR.D.6
 
-This Test Procedure is successfully passed, if the list of services provided by the DUT on any WAN interface is limited to a defined list of services. This list MUST be consistent with the user guidance. 
+The end-user SHOULD be able to configure the port to be used for access to the configuration via the WAN interface.
 
-- TP.B.8.2 In _initialized_ the tester performs service/ port scans for each identified interface of the **public network** to identify services offered by the DUT. 
+TP.D.6.1 For each access method identified by TP.D.5.1 the tester verifies that the port to be used for access to the configuration via an interface of the public network could be changed.
 
-These scans MUST include techniques to detect protocols of the Internet layer, Transport layer and Application layer. 
+This Test Procedure depends on the DUTs state customized.
 
-## _Criteria to Pass_ 
+Using one of the access methods listed in Section 3.6, Table 13, to configure the DUT, the tester verifies the configuration options for each access method identified by TP.D.5.1. These configuration options SHOULD allow the end-user to change the port to be used for the respective access method.
 
-This Test Procedure is successfully passed, if the results of the service/ port scans are consistent with the results of TP.B.8.1 for the initialized state. 
+If more than one interface of the public network allows the access to the configuration all interfaces MUST be assessed.
 
-Federal Office for Information Security 
+The tester verifies the port change for each access method by functional testing.
 
-55 
+## Criteria to Pass
 
-4 Test Cases 
+This Test Procedure is successfully passed, if the tester can demonstrate by functional testing that the end-user can change the port to be used for access to the configuration via the public network for each access method identified by TP.D.5.1.
 
-## 4.3 Module C - Functionalities 
+# TR.D.7 If the DUT offers an option to save the current configuration to a file, this file SHOULD be encrypted and SHOULD be protected by a user selected password. The end-user SHOULD be assisted upon setting the password by a mechanism indicating the strength of the password by a mechanism similar to the one described for access to the configuration (refer to Section 4.4.3, Passwords).
 
-## **TR.C.1 Functionalities, which are deactivated as a** _**factory setting**_ **MUST be made transparent to the end-user IF they become activated during initialization.** 
+TP.D.7.1 The tester verifies by functional testing the DUT functionality to save the current configuration to an encrypted and password protected file.
 
-- TP.C.1.1 The tester verifies the assertions of the applicant given in Table 12, Functionalities of the DUT, to be consistent with the user guidance. 
+This Test Procedure depends on the DUTs state initialized.
 
-## _Criteria to Pass_ 
+In initialized the tester follows the user guidance to save the current configuration of the DUT to an encrypted and password protected file.
 
-This Test Procedure is successfully passed, if the tester is able to verify that the information given in Table 12, Functionalities of the DUT, is consistent with the user guidance. 
+The tester details in the test report the encryption method(s) offered by the DUT. If the DUT offers more than one encryption method or mechanism to save the current configuration all methods and mechanisms have to be assessed by the tester.
 
-- TP.C.1.2 The tester verifies that each identified functionality is made transparent to the end-user in case of activation during initialization. 
+For all methods and mechanisms the tester analyses the password protected file. Using tools like a hex editor the tester tries to identify weaknesses like clear text password stored in the file or unencrypted parts of the file. Also tools like the RouterPassView by NirSoft (https://www.nirsoft.net/utils/router_password_recovery.html) can be used to analyze the configuration file.
 
-This Test Procedure depends on the DUTs states _factory setting_ and _initialized_ . 
+## Criteria to Pass
 
-The tester creates a list of all functionalities of the DUT, which are deactivated in _factory setting_ and become activated during initialization. Only those functionalities are in focus, which offer a service on an interface of the public or private network (e.g. open TCP/ UDP port). 
+This Test Procedure is successfully passed, if the tester is able to verify that the configuration file of the DUT is encrypted and password protected and functional testing does not indicate any issues.
 
-The tester performs port-scans in _factory setting_ for all public and private network interfaces.  These  scans  are  intended  to  identify  functionalities  which  offer  a service on an interface in the DUTs state _factory settings_ . 
+<!-- page: 63 -->
 
-Following  the user guidance the tester then sets the DUT into operation by changing the DUTs state from _factory setting_ to _initialized_ . If more than one procedure is available to set the DUT into operation all procedures MUST be verified (e.g. web interface, mobile app, telnet, ssh). 
+TP.D.7.2 The tester verifies by functional testing the mechanism indicating the strength of the password used to protect the encrypted file. This mechanism SHOULD be similar to the one described for access to the configuration (refer to Section 4.4.2, Passwords).
 
-During this initialization process the tester observes the behavior of the DUT. The tester verifies that during the initialization mechanism and/ or later in _initialized_ the access method(s) provide(s) information about activation of functionalities to the end-user (e.g. overview of the DUTs status). 
+This Test Procedure depends on the DUTs state initialized.
 
-After this step the tester performs again port-scans in _initialized_ for all public and private network interfaces. These scans are intended to identify functionalities which offer a service on an interface in the DUTs state _initialized_ . 
+Refer to TP.A.14.2 and TP.D.14.1 for a similar approach.
 
-## _Criteria to Pass_ 
+In initialized the tester follows the user guidance to save the current configuration of the DUT to an encrypted and password protected file.
 
-This Test Procedure is successfully passed, if the tester is able to verify that each functionality activated during initialization is made transparent to the end-user during the activation process or later in initialized using an access methods listed in Section  3.6, Table  13, to configure the DUT. Functional testing using port scanners  support  the  tester  to  identify  functionalities  which  are  not  made transparent to the end-user. 
+During entering the password for the file to be encrypted and exported the tester observes the mechanism indicating the strength of the password entered. If the DUT offers more than one mechanism to save the current configuration all mechanisms have to be assessed by the tester.
 
-Federal Office for Information Security 
+According to [TR-03148], Section 4.1.1, User Access to Configuration, an accepted password (= indication "good") MUST contain at least 8 characters, including at least two of the following kinds of characters: uppercase letters [A-Z], lowercase letters [a-z], special characters [e.g. ?, !, $, etc.] or numeric characters [0-9].
 
-56 
+A "weak" password does not met the requirements above (e.g. password is too short, password only consists of numeric characters).
 
-Test Cases 4 
+The mechanism can indicate a "high" password strength if the password fulfills more than at least one requirement (e.g. password is even longer, consists of more than 2 kinds of characters) while still fulfilling the other requirements.
 
-## **TR.C.2 Functionalities MUST NOT be hidden from the end-user.** 
+If one rule used to identify a "good" password requires that the password MUST be a combination of at least 2 of the following kinds of characters a) uppercase letters [A-Z], b) lowercase letters [a-z], c) special characters [e.g. ?, !, $, etc.] and d) numeric characters [0-9] the tester MUST verify all possible valid combinations ab, ac, ad, bc, bd, cd by functional testing.
 
-|TP.C.2.1|Using the information collected in TP.C.1.1 and TP.C.1.2, the tester verifes that all|
-|---|---|
-||functionalities are described in the user guidance.|
-||This Test Procedure depends on all states of the DUT.|
+Also input representing a "high" password or "weak" password MUST be tested.
 
+Other implementations are acceptable if they are similar. In all cases the tester MUST detail the implementation and the tests performed in the test report.
 
+# Criteria to Pass
 
-It is recommended to complete this Test Procedure at the end of the DUT’s assessment.  In  doing  so  the  tester  is  more  familiar  with  the  functionalities provided by the DUT. 
+This Test Procedure is successfully passed, if the tester can verify by functional testing that the mechanism indicating the strength of the password is conform to the requirements stated above.
 
-To identify functionalities the tester refers to TP.C.1.1, analyze the configuration options of the DUT and performs a search of public available resources (e.g. Internet forums like https://www.router-forum.de/, https://www.dsl-forum.de/ or https://www.ip-phone-forum.de/forums/). 
+## TR.D.8 To export and/ or import the DUT settings the end-user MUST be successfully authenticated at the device.
 
-In addition the tester performs port scans of all interfaces of the public and private network interfaces for initialized (re-use of TP.C.1.2) and customized to identify functionalities of the DUT. 
+TP.D.8.1 The tester verifies by functional testing that the DUT requires successful end-user authentication before export and/ or import of settings.
 
-The tester creates a list of all functionalities of the DUT. 
+This Test Procedure depends on the DUTs state initialized.
 
-## _Criteria to Pass_ 
+In initialized the tester follows the user guidance to save the current configuration of the DUT to an encrypted and password protected file.
 
-||In addition the tester performs port scans of all interfaces of the public and private<br>network interfaces for initialized (re-use of TP.C.1.2) and customized to identify<br>functionalities of the DUT.<br>The tester creates a list of all functionalities of the DUT.<br>_Criteria to Pass_|
-|---|---|
-||This  Test  Procedure  is  successfully  passed,  if  the  tester  can't  identify  any|
-||functionality of the DUT, which is not described in the user guidance.|
-|TP.C.2.2|The tester verifes that each identifed functionality is made transparent to the|
-||end-user.|
-||This Test Procedure depends on all states of the DUT.|
-||Using one of the access methods listed in Section 3.6, Table 13, to confgure the<br>DUT, the tester verifes the information the DUT provides for every functionality.<br>These information are for example confguration options, overview of the status<br>(e.g. enabled, deactivated, not confgured) and logging data.|
+The tester verifies by functional testing that this export mechanism is only be accessible after successful user authentication at the DUT.
 
+After export of the current configuration of the DUT to an encrypted and password protected file the tester follows the user guidance to import the file of the previously exported configuration.
 
+<!-- page: 64 -->
 
-The DUT could also provide other features to indicate the status of a functionality to the end-user (e.g. LED to indicate WLAN on/ off). 
+The tester verifies by functional testing that this import mechanism is only be accessible after successful user authentication at the DUT.
 
-## _Criteria to Pass_ 
+If the DUT offers more than one mechanism to save and/ or import the configuration all mechanisms have to be assessed by the tester.
 
-This Test Procedure is successfully passed, if the tester could not identify any functionality which does not provide information or its status to the end-user. 
+# Criteria to Pass
 
-Federal Office for Information Security 
+This Test Procedure is successfully passed, if the tester cannot identify any functionality of the DUT to export and/ or import of settings without requiring successful end-user authentication.
 
-57 
+## 4.4.3 Passwords
 
-4 Test Cases 
+For each access method identified by TP.D.1.2 requiring a password as the designated factor for user authentication the password method MUST fulfill the following requirements.
 
-## 4.4 Module D - Configuration and Information 
+TR.D.9 The preset password used for user authentication MUST contain at least 8 characters, including at least two of the following kinds of characters: uppercase letters [A-Z], lowercase letters [a-z], special characters [e.g. ?, !, $, etc.] or numeric characters [0-9].
 
-The following Test Requirements differentiate between access methods to "confgure the DUT and/ or access information" and access methods with the intention to simply "access information". 
+TP.D.9.1 The tester verifies the password policy defined by TR.D.9 for each preset password.
 
-## 4.4.1 Access methods to configuration and information 
+This Test Procedure depends on all states of the DUT.
 
-- **TR.D.1 All access methods allowing the end-user to configure the DUT and/ or access information from the current or past state of the DUT and its services in all three states (** _**factory setting**_ **,** _**initialized**_ **and** _**customized**_ **) are in scope of the Module D Test Requirements.** 
+The tester verifies the preset password contains at least 8 characters, including a combination of at least 2 of the following kinds of characters
 
-   - TP.D.1.1 Following the user guidance the tester configures the DUT for operation. The DUT will change from _factory setting_ to _initialized_ . The tester verifies the used access method is listed in Section 3.6, Table 13. 
+a) uppercase letters [A-Z],
 
-This Test Procedure depends on the DUTs states _factory setting_ and _initialized_ . 
+b) lowercase letters [a-z],
 
-If  more  than  one  procedure  is  available  to  set  the  DUT  into  operation  all procedures MUST be verified (e.g. web interface, mobile app, telnet, ssh). 
+c) special characters [e.g. ?, !, $, etc.] and
 
-## _Criteria to Pass_ 
+d) numeric characters [0-9].
 
-This Test Procedure is successfully passed, if the tester could not identify any access method allowing the end-user to configure the DUT for operation which is not listed in the ICS, Section 3.6, Table 13. 
+The tester MUST verify all preset passwords of the DUT associated to any access method requiring a password as the designated factor for user authentication. Also access methods which are not available in factory setting or initialized are in focus (e.g. ssh access enabled in initialized and configured using a preset password).
 
-- TP.D.1.2 After initial configuration the tester verifies all access methods allowing the enduser to configure the DUT and/ or access information from the current or past state of the DUT and its services in the _initialized_ and _customized_ state.  The tester verifies that these access methods are listed in Section 3.6, Table 13. 
+Criteria to Pass
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+This Test Procedure is successfully passed, if the tester cannot identify any preset password of an access method not fulfilling this requirement.
 
-To identify possible access methods the tester refers to the user guidance of the DUT and public available resources. 
+TR.D.10 The DUT MUST allow an authenticated end-user to change the password after entering the previous password.
 
-This Test Procedure is applicable for access methods allowing the end-user to configure the DUT as  well for access methods allowing the end-user to access information from the current or past state of the DUT and its services. In most cases access to both, configuration and information, will be provided through a dedicated  web  server  running  on  the  DUT.  Access  to  configuration  and information MAY also be provided through other means (e.g. mobile app, telnet, ssh). In all cases the same requirements apply. 
+TP.D.10.1 The tester verifies that an authenticated end-user is able to change his password after entering the previous password.
 
-## _Criteria to Pass_ 
+This Test Procedure depends on all states of the DUT.
 
-This Test Procedure is successfully passed, if the tester could not identify any access  method allowing  the  end-user  to  configure  the  DUT  and/  or  access information from the current or past state of the DUT and its services which is not listed in the ICS, Section 3.6, Table 13. 
+The tester verifies the list of procedures offered by the DUT for an authenticated end-user to change his password as stated by the applicant in Section 3.6, Table 16: Password change procedures. This list of procedures must be consistent with the user guidance.
 
-Federal Office for Information Security 
+The tester verifies by functional testing each procedure of this list. To verify the implementation the tester uses the password of the end-user to authenticate himself at the DUT. After authentication the tester performs the process to change the previous used password. This process MUST require to enter first the previous
 
-58 
+<!-- page: 65 -->
 
-Test Cases 4 
+(old) password again and than entering the new password. Alternatively the old and new password can be entered in the same dialog/ command.
 
-## 4.4.2 Access methods to configuration 
+The tester performs a logout (if necessary) and test the new credentials using an access method listed in Section 3.6, Table 13, to configure the DUT.
 
-- **TR.D.2 Access to the configuration of the DUT  MUST at least be secured by a password in the** _**initialized**_ **and** _**customized**_ **state. The DUT MAY offer a higher level of security by providing alternative authentication mechanisms.** 
+The tester SHOULD also verify that the previous (old) credentials are never accepted by the associated access method.
 
-   - TP.D.2.1 The tester verifies for each identified access method the provided authentication mechanism. 
+# Criteria to Pass
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+This Test Procedure is successfully passed, if the tester can perform a password change according to the requirements of this Test Procedure.
 
-Using the results of TP.D.1.2 the tester creates a list of all access methods available to configure the DUT in _initialized_ and _customized_ . The tester specifies for each of those the authentication mechanism(s). 
+## TR.D.11 The password authentication mechanism MUST be protected against brute force attacks.
 
-The tester verifies that each identified authentication mechanism of every access method  listed  is  secured  by  a  password  at  least.  Alternative  authentication mechanisms providing a higher level of security are accepted. 
+TP.D.11.1 The tester verifies by functional testing that each password authentication mechanism provides an error counter for consecutively failed login attempts.
 
-## _Criteria to Pass_ 
+This Test Procedure depends on all states of the DUT.
 
-This Test Procedure is successfully passed, if the tester could not identify any access  method  allowing  to  configure  the  DUT  without  providing  at  least  a password authentication mechanism. 
+The password authentication mechanism could be an element of an access method listed in Section 3.6, Table 13, to configure the DUT. Alternative methods are acceptable.
 
-- TP.D.2.2 In _initialized_ and _customized_ the  tester  verifies  by  functional  tests  the authentication mechanism for each identified access method. This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+The tester creates a list of all password authentication mechanisms of the DUT.
 
-The  tester  verifies  each  authentication  mechanism  identified  in TP.D.2.1 by functional testing. For passwords the Test Requirements listed in Section  4.4.3 apply. Alternative authentication mechanisms MUST meet the requirements listed in Section 4.4.4. 
+Using this list of password authentication mechanisms the tester verifies for each mechanism by functional testing that an error counter for consecutively failed login attempts exists. It is expected, that the DUT reacts for example on 10 consecutively failed login attempts.
 
-## _Criteria to Pass_ 
+The tester tries to perform multiple login attempts to each password authentication mechanism from different client devices using different invalid credentials.
 
-This  Test  Procedure  is  successfully  passed,  if  the  tester  can  demonstrate  by functional testing that each authentication mechanism complies with the Test Requirements of Section 4.4.3 or alternative of Section 4.4.4. 
+# Criteria to Pass
 
-- TP.D.2.3 The tester verifies for each identified access method that the used authentication mechanism cannot be deactivated. 
+This Test Procedure is successfully passed, if the tester cannot identify any password authentication mechanism not providing an error counter for consecutively failed login attempts.
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+TP.D.11.2 The tester verifies by functional testing that after an overrun of the error counter the following login attempt is delayed. Alternative login protections like two-factor-authentication are acceptable.
 
-The tester verifies for each authentication mechanism identified in  TP.D.2.1 the configuration options. By considering the user guidance, technical documentation and public available resources the tester examines possible configuration options to deactivate the authentication mechanism. 
+This Test Procedure depends on all states of the DUT.
 
-## _Criteria to Pass_ 
+Using the list of password authentication mechanisms created in TP.D.11.1 the tester verifies for each mechanism by functional testing that after an overrun of the error counter the following login attempt is delayed (e.g. for 60 seconds).
 
-This  Test  Procedure  is  successfully  passed,  if  all  identified  authentication mechanisms of each access method provide no configuration option to deactivate the authentication mechanism. 
+Alternative protection mechanisms like two-factor-authentication (2FA) are acceptable and should also be assessed by the tester.
 
-Federal Office for Information Security 
+The tester tries to perform multiple login attempts to each password authentication mechanism from different client devices using different invalid credentials. By performing these multiple login attempts using invalid credentials the error counter MUST overrun the boundary (e.g. 10). The tester tries to perform the next login attempts (e.g. the 11th), which MUST be delayed for example 60 seconds. Also the following login attempts (e.g. the 12th, 13th, 14th ...) MUST be delayed.
 
-59 
+<!-- page: 66 -->
 
-4 Test Cases 
+After a successful login using valid credentials the error counter SHOULD be reset.
 
-- **TR.D.3 If the DUT offers configuration through a web interface the complete  communication to access the configuration  SHOULD be secured using HTTP over Transport Layer Security (TLS) support according to [TR-02102-2]** _**Section 3: Recommendations**_ **.** 
+# Criteria to Pass
 
-   - TP.D.3.1 The tester verifies in _factory setting_ and _initialized_ the TCP communication to access the configuration via a web interface and confirms that the TLS support is implemented according to [TR-02102-2] _Section 3: Recommendations_ . 
+This Test Procedure is successfully passed, if the tester cannot identify any password authentication mechanism not providing a delayed login mechanism after reaching the error counter for consecutively failed login attempts. Alternative protection mechanisms like two-factor-authentication (2FA) are acceptable.
 
-This Test Procedure depends on the DUTs states _factory setting_ and _initialized_ . 
+## TR.D.12 The session of an authenticated end-user MUST be protected against session hijacking attacks. At minimum session time outs and Cross-Site-Request-Forgery (CSRF) tokens must be implemented.
 
-IF the DUT offers more than one configuration method through a web interface (e.g. mobile APP, different network interfaces) all methods MUST be analyzed. The tester MUST verify if these access methods use different TLS implementations or all access methods are linked to the same implementation. 
+TP.D.12.1 The tester verifies by functional testing that the DUT enforces a session time out for all sessions of an authenticated end-user.
 
-The tester performs  functional testing  to  verify  the  following  aspects of  the recommendations  given  in  Section  3  of  [TR-02102-2]. These  tests  can  be performed using tools like wireshark or tcpdump. 
+This Test Procedure depends on all states of the DUT.
 
-The tester MUST detail the test setup. Log files and/ or pictures of the used tools MUST be provided. 
+Refer to TP.D.18.1 for a similar approach for all access methods based on alternative authentication methods.
 
-TLS Requirements: 
+The term “the session of an authenticated end-user” refers to all sessions of this kind the DUT offers, not only to the access methods listed in Section 3.6, Table 13, to configure the DUT. For example alternative sessions to change the password or to access information from the current or past state of the DUT and its services are also in focus.
 
-- The TLS version MUST be TLS 1.2 or TLS 1.3. 
+The tester verifies the list of sessions of an authenticated end-user the DUT offers in initialized and customized as stated by the applicant in Section 3.6, Table 17: Sessions of an authenticated end-user. The addressed mechanisms to protect the sessions against session hijacking attacks must be consistent with the technical documentation.
 
-- The requested minimum key lengths stated in Table 13 of [TR-02102-2] are implemented. The TLS implementation does not use any keys not fulfilling this requirement. 
+For all sessions of this list the tester verifies by functional testing that the DUT enforces a session time out of maximum 10 minutes. This session time out MUST be enforced by the server side (by the DUT), not by the client side (e.g. JavaScript, cookie).
 
-Requirements for TLS 1.2: 
+### Criteria to Pass
 
-- Only cipher suites listed in Section 3.3.1 of [TR-02102-2] are supported. 
+This Test Procedure is successfully passed, if functional testing for all sessions of an authenticated end-user demonstrates an existing session time out according to the requirements of this Test Procedure.
 
-- Cipher suites using Pre-shared Keys (TLS_PSK_*) are not supported. 
+TP.D.12.2 The tester verifies by functional testing that the DUT enforces for each session of an authenticated end-user CSRF tokens.
 
-- Only the signature procedures rsa, dsa and ecdsa according to Table 6 of [TR-02102-2] are implemented. 
+This Test Procedure depends on all states of the DUT.
 
-- SHA-1 is prohibited for all digital signatures. Only hash functions listed in Table 7 of [TR-02102-2] are acceptable. 
+Refer to TP.D.18.2 for a similar approach for all access methods based on alternative authentication methods.
 
-- Only  the  Diffie-Hellman  groups  listed  in  Table  5  of  [TR-02102-2]  are supported. 
+For all sessions identified in TP.D.12.1 the tester verifies by functional testing that the DUT enforces CSRF tokens. The token generation method MUST demonstrate that the generated token secret is unique, except by chance. For each end-user authenticated session a new token MUST be created.
 
-Requirements for TLS 1.3: 
+### Criteria to Pass
 
-- Cipher suites using Pre-shared Keys (psk_ke, psk_dhe_ke) are not supported. 
+<!-- page: 67 -->
 
-- Only  the  Diffie-Hellman  groups  listed  in  Table  9  of  [TR-02102-2]  are supported. 
+This Test Procedure is successfully passed, if functional testing for all sessions of an authenticated end-user demonstrates existing CSRF tokens according to the requirements of this Test Procedure.
 
-- Only the signature procedures listed in Table 10 and Table 11 of [TR-021022] are implemented. 
+## TR.D.13 The DUT MUST NOT be initialized with accounts undocumented to the end-user.
 
-- Only cipher suites listed in Table 12 of [TR-02102-2] are supported. 
+TP.D.13.1 The tester verifies that all existing accounts to initialize the DUT are documented to the end-user.
 
-In  addition  to  the  tests  required  above  the  tester  MUST  verify  the  TLS implementation to be robust against common attack vectors like  heartbleed or POODLE vulnerability. One recommended tool is  testssl.sh (https://testssl.sh/), which provides an output showing the found issues in red lines, which SHOULD be green, except it is a false positive. The tester MUST analyze the red lines. 
+This Test Procedure depends on the DUTs state factory setting.
 
-Alternative tools can be used, but all tools MUST be mentioned in the test report 
+Refer to TP.D.19.1 for a similar approach for all access methods based on alternative authentication methods.
 
-Federal Office for Information Security 
+Following TP.A.1.2 the tester creates a list of all accounts which can be used to initialize the DUT. This list MUST refer to all procedures identified in TP.A.1.2.
 
-60 
+### Criteria to Pass
 
-Test Cases 4 
+This Test Procedure is successfully passed, if all accounts of this list are documented to the end-user in the user guidance.
 
-including log files and/ or screenshots. 
+TP.D.13.2 The tester verifies that the DUT could not be initialized with accounts undocumented to the end-user.
 
-## _Criteria to Pass_ 
+This Test Procedure depends on the DUTs state factory setting.
 
-This Test Procedure is successfully passed, if the tester can verify that the TLS support is implemented according to [TR-02102-2] _Section 3: Recommendations_ as requested above. In addition the tester find no common vulnerabilities using test tools like testssl.sh. 
+Refer to TP.D.19.2 for a similar approach for all access methods based on alternative authentication methods.
 
-## **TR.D.4 In** _**factory setting**_ **the DUT MUST allow end-user access to the configuration only using an interface of the private network.** 
+By considering the DUTs user documentation, the configuration options and by searching using public available resources the tester performs a search for accounts to initialize the DUT which are not listed in TP.D.13.1.
 
-- TP.D.4.1 The tester verifies in _factory setting_ that the access methods identified in the ICS, Section 3.6, Table 13, to configure the DUT are only accessible by an interface of the private network. 
+### Criteria to Pass
 
-This Test Procedure depends on the DUTs states _factory setting_ . 
+This Test Procedure is successfully passed, if the tester cannot find any account to initialize the DUT which is undocumented to the end-user.
 
-The tester refers to TR.B.2 and verifies that all Test Procedures of this Requirement do not indicate an access method to allow an end-user to configure the DUT using an interface of the public network. 
+If the password change mechanism is supported by a mechanism indicating the password strength the following requirements apply.
 
-The tester verifies that TP.B.2.3 covers port scans in the DUTs state _factory setting_ for all interfaces of the public network. 
+## TR.D.14 The mechanism indicating the password strength is based on the entropy of the password entered by the user. The entropy MAY be estimated by considering the password length and combination of different kind of characters used.
 
-## _Criteria to Pass_ 
+TP.D.14.1 The tester verifies by functional testing the mechanism(s) indicating the password strength.
 
-This Test Procedure is successfully passed, if the tester could not identify  any access method allowing the end-user to configure the DUT using an interface of the public network. 
+This Test Procedure depends on all states of the DUT.
 
-- **TR.D.5 If the DUT allows to access the configuration over an interface of the public network (Module B) as a** _**customization**_ **feature this communication MUST be encrypted using TLS according  to  [TR-02102-2]  Section  3:  Recommendations.  This  access  method MUST be deactivated in** _**factory setting**_ **.** 
+Refer to TP.A.14.2 and TP.D.7.2 for a similar approach.
 
-   - TP.D.5.1 In _initialized_ the tester uses one of the access methods listed in Section 3.6, Table 13, to configure the DUT, to allow configuration over an interface of the public network. 
+Following the list of password change mechanisms created in TP.D.10.1 the tester verifies the mechanism indicating the password strength for each mechanism of the list.
 
-This Test Procedure depends on the DUTs state _initialized_ . 
+Each mechanism indicating the password strength MUST use the entropy of the password entered by the user. One example of a mechanism that fulfills this requirement is given below.
 
-## _Criteria to Pass_ 
+### Example
 
-This Test Procedure is successfully passed, if the DUT allows the tester to activate and deactivate the remote configuration functionality. If more than one access method could be configured for a public network interface each method is in scope by this Test Requirement TR.D.5. 
+According to [TR-03148], Section 4.1.1, User Access to Configuration, an accepted password (= indication "good") MUST contain at least 8 characters,
 
-- TP.D.5.2 For each access method identified by  TP.D.5.1 the tester verifies by functional testing that this method is deactivated in _factory setting._ This Test Procedure depends on the DUTs state _factory setting_ . 
+<!-- page: 68 -->
 
-## _Criteria to Pass_ 
+including at least two of the following kinds of characters: uppercase letters [A-Z], lowercase letters [a-z], special characters [e.g. ?, !, $, etc.] or numeric characters [0-9].
 
-This Test Procedure is successfully passed, if the tester has verified the Test Procedures of TR.D.4. 
+A "weak" password does not met the requirements above (e.g. password is too short, password only consists of numeric characters).
 
-- TP.D.5.3 For each access method identified by  TP.D.5.1 the tester verifies by functional testing that the communication is encrypted using TLS according to [TR-02102-2] _Section 3: Recommendations_ . 
+The mechanism can indicate a "high" password strength if the password fulfills more than at least one requirement (e.g. password is even longer, consists of more than 2 kinds of characters) while still fulfilling the other requirements.
 
-This Test Procedure depends on the DUTs state _customized_ . 
+The tester performs functional testing to verify the implementation for each password change mechanism and the associated mechanism indicating the password strength.
 
-Federal Office for Information Security 
+If one rule used to identify a "good" password requires that the password MUST be a combination of at least 2 of the following kinds of characters a) uppercase letters [A-Z], b) lowercase letters [a-z], c) special characters [e.g. ?, !, $, etc.] and d) numeric characters [0-9] the tester MUST verify all possible valid combinations ab, ac, ad, bc, bd, cd by functional testing.
 
-61 
+Also input representing a "high" password or "weak" password MUST be tested.
 
-4 Test Cases 
+Other implementations are acceptable if they are similar. In all cases the tester MUST detail the implementation and the tests performed in the test report.
 
-IF the DUT offers more than one access method to configure the DUT using an interface of the public network all methods MUST be analyzed. The tester MUST verify if these access methods use different TLS implementations or all access methods are linked to the same implementation. 
+# Criteria to Pass
 
-The tester performs  functional testing  to  verify  the  following  aspects of  the recommendations  given  in  Section  3  of  [TR-02102-2]. These  tests  can  be performed using tools like wireshark or tcpdump. 
+This Test Procedure is successfully passed, if the evaluator can verify that the mechanism indicating the password strength is based on the entropy of the password entered by the user following the requirements of this Test Procedure.
 
-The tester MUST detail the test setup. Log files and/ or pictures of the used tools MUST be provided. 
+## TR.D.15 This mechanism MUST prevent the user from selecting a weak password without being warned about doing so.
 
-TLS Requirements: 
+TP.D.15.1 The tester verifies by functional testing that the user is warned from selecting a weak password.
 
-- The TLS version MUST be TLS 1.2 or TLS 1.3. 
+This Test Procedure depends on the DUTs state initialized and customized.
 
-- The requested minimum key lengths stated in Table 13 of [TR-02102-2] are implemented. The TLS implementation does not use any keys not fulfilling this requirement. 
+Following the list of password change mechanisms created in TP.D.10.1 the tester verifies by functional testing for each mechanism that the user is warned if he is trying to select a weak password according to the mechanism indicating the password strength.
 
-Requirements for TLS 1.2: 
+For each password change mechanism the tester tries to set a weak password according to the rules of the mechanism indicating the password strength. It is expected that the warning dialog contains a resolute warning message like "This is an insecure password! Please use a strong password for authentication."
 
-- Only cipher suites listed in Section 3.3.1 of [TR-02102-2] are supported. 
+# Criteria to Pass
 
-- Cipher suites using Pre-shared Keys (TLS_PSK_*) are not supported. 
+This Test Procedure is successfully passed, if the tester is able to verify that each password change mechanism provides a warning dialog for the user in case that the user tries to select a weak password.
 
-- Only the signature procedures rsa, dsa and ecdsa according to Table 6 of [TR-02102-2] are implemented. 
+<!-- page: 69 -->
 
-- SHA-1 is prohibited for all digital signatures. Only hash functions listed in Table 7 of [TR-02102-2] are acceptable. 
+If a preset password is used with factory setting the following requirements apply in addition.
 
-- Only  the  Diffie-Hellman  groups  listed  in  Table  5  of  [TR-02102-2]  are supported. 
+## TR.D.16 The preset password used with factory setting MUST NOT contain information that consists of or is derived from data or parts of data that depend on the DUT itself.
 
-Requirements for TLS 1.3: 
+TP.D.16.1 The tester verifies the password generation method(s) for all preset passwords of the DUT.
 
-- Cipher suites using Pre-shared Keys (psk_ke, psk_dhe_ke) are not supported. 
+This Test Procedure depends on all states of the DUT.
 
-- Only  the  Diffie-Hellman  groups  listed  in  Table  9  of  [TR-02102-2]  are supported. 
+The tester verifies the list of preset passwords including their generation method as stated by the applicant in the ICS, Table 15: List of preset passwords.
 
-- Only the signature procedures listed in Table 10 and Table 11 of [TR-021022] are implemented. 
+For all passwords of this list the tester performs a review of the password generation method(s) by using the vendor/ manufacturer documentation.
 
-- Only cipher suites listed in Table 12 of [TR-02102-2] are supported. 
+If this documentation is not disclosed by the applicant or manufacturer the tester MUST verify this Test Procedure using 10 samples of the DUT from the same manufacturing batch (e.g. all samples are taken from the same production series out of the same production line at the same time).
 
-In  addition  to  the  tests  required  above  the  tester  MUST  verify  the  TLS implementation to be robust against common attack vectors like  heartbleed or POODLE vulnerability. One recommended tool is  testssl.sh (https://testssl.sh/), which provides an output showing the found issues in red lines, which SHOULD be green, except it is a false positive. The tester MUST analyze the red lines. 
+The tester verifies that these passwords do not contain information that consists of or is derived from data or parts of data that depend on the DUT itself. Data that depend on the DUT is for example the product or vendor/ manufacturer name, serial number, Media Access Control (MAC) address or the preset SSID.
 
-Alternative tools can be used, but all tools MUST be mentioned in the test report including log files and/ or screenshots. 
+### Criteria to Pass
 
-## _Criteria to Pass_ 
+This Test Procedure is successfully passed, if the generation method for any preset password demonstrates that the generated password value does not contain information that consists of or is derived from data or parts of data that depend on the DUT itself.
 
-This Test Procedure is successfully passed, if the tester can verify that the TLS support is implemented according to [TR-02102-2] _Section 3: Recommendations_ as requested above. In addition the tester find no common vulnerabilities using test tools like testssl.sh. 
+## TR.D.17 The preset password used with factory setting MUST NOT be shared by multiple devices of the same manufacturer.
 
-Federal Office for Information Security 
+TP.D.17.1 The tester verifies the assertions of the applicant given in Section 3.3.2, Table 15.
 
-62 
+This Test Procedure depends on the DUTs state factory setting.
 
-Test Cases 4 
+The applicant MUST state that no preset password is shared between multiple DUTs of the same manufacturer.
 
-- **TR.D.6 The  end-user SHOULD be  able  to  configure  the  port  to  be  used  for  access  to  the configuration via the WAN interface.** 
+For all passwords of the list created in TP.D.16.1 the tester performs a review of the password generation method(s) by using the vendor/ manufacture documentation.
 
-   - TP.D.6.1 For each access method identified by TP.D.5.1 the tester verifies that the port to be used for access to the configuration via an interface of the public network could be changed. 
+If the generation method for any preset password is not disclosed by the applicant or manufacturer the tester MUST verify this Test Procedure using ten DUTs of the same manufacturing batch (e.g. all samples are taken from the same production series out of the same production line at the same time).
 
-This Test Procedure depends on the DUTs state _customized_ . 
+The tester verifies that no preset password is shared by multiple devices of the same manufacturer.
 
-Using one of the access methods listed in Section 3.6, Table 13, to configure the DUT,  the  tester  verifies  the  configuration  options  for  each  access  method identified by TP.D.5.1. These configuration options SHOULD allow the end-user to change the port to be used for the respective access method. 
+### Criteria to Pass
 
-If  more  than  one  interface  of  the  public  network  allows  the  access  to  the configuration all interfaces MUST be assessed. 
+This Test Procedure is successfully passed, if the generation method for any preset password demonstrates that the generated password value is individual per DUT and will not be shared by multiple devices of the same manufacturer.
 
-The tester verifies the port change for each access method by functional testing. 
+<!-- page: 70 -->
 
-## _Criteria to Pass_ 
+# 4.4.4 Alternative Authentication Methods
 
-This  Test  Procedure  is  successfully  passed,  if  the  tester  can  demonstrate  by functional testing that the end-user can change the port to be used for access to the configuration via the public network for each  access method identified by TP.D.5.1. 
+For each access method identified by TP.D.1.1 requiring alternative authentication methods as the designated factor for user authentication the method MUST fulfill the following requirements (TR.D.18 up to TR.D.20). Alternative authentication methods offer a higher level of security like One Time Pads (OTP), hardware tokens or similar techniques to realize 2-Factor-Authentication.
 
-- **TR.D.7 If the DUT offers an option to save the current configuration to a file, this file SHOULD be encrypted and SHOULD be protected by a user selected password. The end-user SHOULD be assisted upon setting the password by a mechanism indicating the strength of the password by a mechanism similar to the one described for access to the configuration (refer to Section 4.4.3, Passwords).** 
+## TR.D.18 The session of an authenticated end-user MUST be protected against session hijacking attacks. At minimum session time outs and CSRF tokens MUST be implemented.
 
-   - TP.D.7.1 The tester verifies by functional testing the DUT functionality to save the current configuration to an encrypted and password protected file. This Test Procedure depends on the DUTs state _initialized_ . 
+TP.D.18.1 The tester verifies by functional testing that the DUT enforces a session time out for all sessions of an authenticated end-user.
 
-In initialized the tester follows the user guidance to save the current configuration of the DUT to an encrypted and password protected file. 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-The tester details in the test report the encryption method(s) offered by the DUT. If the DUT offers more than one encryption method or mechanism to save the current configuration all methods and mechanisms have to be assessed by the tester. 
+Refer to TP.D.12.1 for a similar approach for all password based access methods.
 
-For all methods and mechanisms the tester analyses the password protected file. Using tools like a hex editor the tester tries to identify weaknesses like clear text password stored in the file or unencrypted parts of the file. Also tools like the RouterPassView by NirSoft (https://www.nirsoft.net/utils/router_password_ recovery.html) can be used to analyze the configuration file. 
+The term “the session of an authenticated end-user” refers to all sessions of this kind the DUT offers, not only to the access methods listed in Section 3.6, Table 13, to configure the DUT. For example alternative sessions to change the password or to access information from the current or past state of the DUT and its services are also in focus.
 
-## _Criteria to Pass_ 
+The tester verifies the list of sessions of an authenticated end-user the DUT offers in initialized and customized as stated by the applicant in Section 3.6, Table 17: Sessions of an authenticated end-user. The addressed mechanisms to protect the sessions against session hijacking attacks must be consistent with the technical documentation.
 
-This Test Procedure is successfully passed, if the tester is able to verify that the configuration file of the DUT is encrypted and password protected and functional testing does not indicate any issues. 
+For all sessions of this list the tester verifies by functional testing that the DUT enforces a session time out of maximum 10 minutes. This session time out MUST be enforced by the server side (by the DUT), not by the client side (e.g. javascript, cookie).
 
-Federal Office for Information Security 
+### Criteria to Pass
 
-63 
+This Test Procedure is successfully passed, if functional testing for all sessions of an authenticated end-user demonstrates an existing session time out according to the requirements of this Test Procedure.
 
-4 Test Cases 
+TP.D.18.2 The tester verifies by functional testing that the DUT enforces for each session of an authenticated end-user CSRF tokens.
 
-TP.D.7.2 The tester verifies by functional testing the mechanism indicating the strength of the password used to protect the encrypted file. This mechanism SHOULD be similar to the one described for access to the configuration (refer to Section 4.4.2, Passwords). This Test Procedure depends on the DUTs state _initialized_ . Refer to TP.A.14.2 and TP.D.14.1 for a similar approach. In initialized the tester follows the user guidance to save the current configuration of the DUT to an encrypted and password protected file. 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-During entering the password for the file to be encrypted and exported the tester observes the mechanism indicating the strength of the password entered. If the DUT offers more than  one mechanism to  save the  current configuration all mechanisms have to be assessed by the tester. According to [TR-03148], Section 4.1.1, _User Access to Configuration_ , an accepted password (= indication "good") MUST contain at least 8 characters, including at least two of the following kinds of characters: uppercase letters [A-Z], lowercase letters [a-z], special characters [e.g. ?, !, $, etc.] or numeric characters [0-9]. A "weak" password does not met the requirements above (e.g. password is too short, password only consists of numeric characters). The mechanism can indicate a "high" password strength if the password fulfills more than at least one requirement (e.g. password is even longer, consists of more than 2 kinds of characters) while still fulfilling the other requirements. 
+Refer to TP.D.12.2 for a similar approach for all password based access methods.
 
-If one rule used to identify a "good" password requires that the password MUST be a combination of at least 2 of the following kinds of characters a) uppercase letters [A-Z], b) lowercase letters [a-z], c) special characters [e.g. ?, !, $, etc.] and d) numeric characters [0-9] the tester MUST verify all possible valid combinations ab, ac, ad, bc, bd, cd by functional testing. 
+For all sessions identified in TP.D.18.1 the tester verifies by functional testing that the DUT enforces CSRF tokens. The token generation method MUST demonstrate that the generated token secret is unique, except by chance. For each end-user authenticated session a new token MUST be created.
 
-Also input representing a "high" password or "weak" password MUST be tested. 
+### Criteria to Pass
 
-Other implementations are acceptable if they are similar. In all cases the tester MUST detail the implementation and the tests performed in the test report. 
+This Test Procedure is successfully passed, if functional testing for all sessions of an authenticated end-user demonstrates existing CSRF tokens according to the requirements of this Test Procedure.
 
-## _Criteria to Pass_ 
+<!-- page: 71 -->
 
-This Test Procedure is successfully passed, if the tester can verify by functional testing that the mechanism indicating the strength of the password is conform to the requirements stated above. 
+# TR.D.19 The DUT MUST NOT be initialized with accounts undocumented to the end-user.
 
-## **TR.D.8 To export and/ or import the DUT settings the end-user MUST be successfully authenticated at the device.** 
+TP.D.19.1 The tester verifies that all existing accounts to initialize the DUT are documented to the end-user.
 
-- TP.D.8.1 The tester verifies by functional testing that the DUT requires successful end-user authentication before export and/ or import of settings. 
+This Test Procedure depends on the DUTs state factory setting.
 
-This Test Procedure depends on the DUTs state _initialized_ . 
+Refer to TP.D.13.1 for a similar approach for all password based access methods.
 
-In initialized the tester follows the user guidance to save the current configuration of the DUT to an encrypted and password protected file. 
+Following TP.A.1.2 the tester creates a list of all accounts which can be used to initialize the DUT. This list MUST refer to all procedures identified in TP.A.1.2.
 
-The tester verifies by functional testing that this export mechanism is only be accessible after successful user authentication at the DUT. 
+## Criteria to Pass
 
-After  export  of  the  current  configuration  of  the  DUT  to  an  encrypted  and password protected file the tester follows the user guidance to import the file of the previously exported configuration. 
+This Test Procedure is successfully passed, if all accounts of this list are documented to the end-user in the user guidance.
 
-Federal Office for Information Security 
+TP.D.19.2 The tester verifies that the DUT could not be initialized with accounts undocumented to the end-user.
 
-64 
+This Test Procedure depends on the DUTs state factory setting.
 
-Test Cases 4 
+Refer to TP.D.13.2 for a similar approach for all password based access methods.
 
-The tester verifies by functional testing that this  import  mechanism is only be accessible after successful user authentication at the DUT. 
+By considering the DUTs user documentation, the configuration options and by searching using public available resources the tester performs a search for accounts to initialize the DUT which are not listed in TP.D.18.1.
 
-If  the  DUT  offers  more  than  one  mechanism  to  save  and/  or  import  the configuration all mechanisms have to be assessed by the tester. 
+## Criteria to Pass
 
-## _Criteria to Pass_ 
+This Test Procedure is successfully passed, if the tester cannot find any account to initialize the DUT which is undocumented to the end-user.
 
-This  Test  Procedure  is  successfully  passed,  if  the  tester  cannot  identify  any functionality of the DUT to export and/ or import of settings without requiring successful end-user authentication. 
+# TR.D.20 All private cryptographic keys and secrets used for alternative authentication mechanisms MUST NOT be shared by multiple devices in the factory setting and initialized state.
 
-## 4.4.3 Passwords 
+TP.D.20.1 The tester verifies the assertions of the applicant given in Section 3.6, Table 18.
 
-For each access method identified by  TP.D.1.2 requiring a password as the designated factor for user authentication the password method MUST fulfill the following requirements. 
+This Test Procedure depends on the DUTs states factory setting and initialized.
 
-- **TR.D.9 The  preset password used for user authentication  MUST contain at least 8 characters, including at least two of the following kinds of characters: uppercase letters [A-Z], lowercase letters [a-z], special characters [e.g. ?, !, $, etc.] or numeric characters [0-9].** 
+The applicant MUST state that no cryptographic key or secret is shared between multiple DUTs.
 
-   - TP.D.9.1 The tester verifies the password policy defined by TR.D.9 for each preset password. 
+If the generation method for any private cryptographic key or secret is not disclosed by the applicant or manufacturer the tester MUST verify this Test Procedure using ten DUTs of the same manufacturing batch (e.g. all samples are taken from the same production series out of the same production line at the same time).
 
-This Test Procedure depends on all states of the DUT. 
+The tester verifies that no private cryptographic key or secret used for alternative authentication mechanism(s) is shared by multiple devices of the same manufacturer.
 
-The tester verifies the preset password contains at least 8 characters, including a combination of at least 2 of the following kinds of characters 
+## Criteria to Pass
 
-a) uppercase letters [A-Z], 
+This Test Procedure is successfully passed, if the generation method for any private cryptographic key or secret demonstrates that the generated key value or secret is individual per DUT and will not be shared by multiple devices of the same manufacturer.
 
-b) lowercase letters [a-z], 
+<!-- page: 72 -->
 
-c) special characters [e.g. ?, !, $, etc.] and 
+# 4.4.5 Providing Information
 
-d) numeric characters [0-9]. 
+## TR.D.21
 
-The tester MUST verify all preset passwords of the DUT associated to any access method requiring a password as the designated factor for user authentication. Also access methods which are not available in _factory setting_ or _initialized_ are in focus (e.g. ssh access enabled in _initialized_ and configured using a preset password). 
+The DUT MUST provide security relevant information to the authenticated end-user. This information SHOULD be made available at a central source of information (e.g. on a specific site on the configuration interface).
 
-## _Criteria to Pass_ 
+TP.D.21.1 The tester verifies that the DUT provides security relevant information to the authenticated end-user.
 
-This Test Procedure is successfully passed, if the tester cannot identify any preset password of an access method not fulfilling this requirement. 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-- **TR.D.10 The DUT MUST allow an authenticated end-user to change the password after entering the previous password.** 
+The types of security relevant information to be provided to the authenticated end-user are given in [TR-03148], Table 6, Information provided to the end-user.
 
-   - TP.D.10.1 The tester verifies that an authenticated end-user is able to change his password after entering the previous password. 
+The tester identifies all access methods of the DUT to provide security relevant information according to [TR-03148], Table 6. This identification MUST be supported by functional verification by the tester.
 
-This Test Procedure depends on all states of the DUT. 
+## Criteria to Pass
 
-The tester verifies the list of procedures offered by the DUT for an authenticated end-user to change his password as stated by the applicant in Section 3.6, Table 16: Password change procedures. This list of procedures must be consistent with the user guidance. 
+This Test Procedure is successfully passed, if the tester is able to verify that the DUT provides at least one access methods allowing the authenticated end-user to access security relevant information. All identified access methods MUST be part of the listing in the ICS, Section 3.6, Table 13.
 
-The tester verifies by functional testing each procedure of this list. To verify the implementation the tester uses the password of the end-user to authenticate himself at the DUT. After authentication the tester performs the process to change the previous used password. This process MUST require to enter first the previous 
+TP.D.21.2 The tester verifies that the DUT provides the security relevant information at a central source of information.
 
-Federal Office for Information Security 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-65 
+## Criteria to Pass
 
-4 Test Cases 
+This Test Procedure is successfully passed, if the tester is able to verify for all access methods identified in TP.D.21.1 that the security relevant information is provided at a central source of information (e.g. on a specific site on the configuration interface).
 
-(old) password again and than entering the new password. Alternatively the old and new password can be entered in the same dialog/ command. 
+TR.D.22 The DUT SHOULD provide a functionality to send (push) notifications of security relevant events to the end-user. This communication MUST always be encrypted, if the distant communication endpoint supports encryption. If the distant communication endpoint supports TLS this encryption method MUST be used. For TLS the requirements of [TR-02102-2], Section 3: Recommendations, are mandatory. The DUT MUST restrict the supported cipher suites for alternative encryption methods to the suites listed in [TR-02102-2] Section 3. The functionality to send (push) notifications MUST only be activated upon the end-users request.
 
-The tester performs a logout (if necessary) and test the new credentials using an access method listed in Section 3.6, Table 13, to configure the DUT. 
+TP.D.22.1 The tester verifies that the DUT provides a functionality to send (push) notifications of security relevant events to the end-user.
 
-The  tester  SHOULD  also  verify  that  the  previous  (old)  credentials  are  never accepted by the associated access method. 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-## _Criteria to Pass_ 
+Security relevant events are for example changes to the configuration, protocols of observed attacks on the firewall or firmware updates. This functionality MAY be provided through eMail, an App or with similar techniques.
 
-This Test Procedure is successfully passed, if the tester can perform a password change according to the requirements of this Test Procedure. 
+The tester creates a list of all functionalities of the DUT to send (push) notifications of security relevant events to the end-user. To identify these functionalities the tester refers to the user documentation and the configuration options of the access methods to configure the DUT (ICS, Section 3.6, Table 13).
 
-## **TR.D.11 The password authentication mechanism MUST be protected against brute force attacks.** 
+Criteria to Pass
 
-- TP.D.11.1 The  tester  verifies  by  functional  testing  that  each  password  authentication mechanism provides an error counter for consecutively failed login attempts. 
+<!-- page: 73 -->
 
-This Test Procedure depends on all states of the DUT. 
+This Test Procedure is successfully passed, if the tester is able to identify at least one functionality of the DUT to send (push) notifications of security relevant events to the end-user.
 
-The  password  authentication  mechanism  could  be  an  element  of  an  access method listed in Section 3.6, Table 13,  to configure the DUT. Alternative methods are acceptable. 
+TP.D.22.2 The tester performs functional testing for all functionalities to send (push) notifications of security relevant events to the end-user. The tester verifies that the functionality to send (push) notifications MUST be activated by the end-user and is disabled by default in factory setting and initialized.
 
-The tester creates a list of all password authentication mechanisms of the DUT. 
+This Test Procedure depends on all states of the DUT.
 
-Using this list of password authentication mechanisms the tester verifies for each mechanism by functional testing that an error counter for consecutively failed login attempts exists. It is expected, that the DUT reacts for example on 10 consecutively failed login attempts. 
+For each functionality identified in TP.D.22.1 the tester performs functional testing including
 
-The tester tries to perform multiple login attempts to each password authentication mechanism from different client devices using different invalid credentials. 
+- verification of the functionality before activation. The tester verifies in factory setting and initialized that the functionality to send (push) notifications is deactivated by default.
 
-## _Criteria to Pass_ 
+- the configuration of the functionality according to the user guidance. The configuration must only be accessible using an access method listed in Section 3.6, Table 13, to configure the DUT. The tester configures the functionality to send (push) notifications.
 
-This  Test  Procedure  is  successfully  passed,  if  the  tester  cannot  identify  any password  authentication  mechanism  not  providing  an  error  counter  for consecutively failed login attempts. 
+- tests of the send (push) mechanism at the DUT. The tester triggers different events which should release push notifications of security relevant events to the end-user. If the distant communication endpoint supports encryption the DUT MUST always encrypt the notifications. The tester verifies the sending of notifications using sniffing tools like wireshark or tcpdump. By triggering several events the tester verifies that all events which should release a push notification are sent by the DUT.
 
-- TP.D.11.2 The tester verifies by functional testing that after an overrun of the error counter the following login attempt is delayed. Alternative login protections like twofactor-authentication are acceptable. 
+- tests of the receive mechanism at the client. Following the notifications sent above the tester verifies the receiver side. Here also tools like wireshark or tcpdump can be used by the tester to verify the communication. The tester verifies that the push notifications of security relevant events can be read and if necessary encrypted at the client site.
 
-This Test Procedure depends on all states of the DUT. 
+- test of the deactivation of the functionality to send (push) notifications of security relevant events. The tester deactivates this functionality using one of the access method listed in Section 3.6, Table 13, to configure the DUT. After deactivation the tester verifies that the DUT does not send (push) these notifications any more. This verification must be supported by functional tests using sniffing tools like wireshark or tcpdump.
 
-Using the list of password authentication mechanisms created in  TP.D.11.1 the tester verifies for each mechanism by functional testing that after an overrun of the error counter the following login attempt is delayed (e.g. for 60 seconds). 
+# Criteria to Pass
 
-Alternative  protection  mechanisms  like  two-factor-authentication  (2FA)  are acceptable and should also be assessed by the tester. 
+This Test Procedure is successfully passed, if the tester is able to verify the DUTs capabilities to send (push) notifications of security relevant events based on the Requirements above. This functionality is deactivated by default in factory setting and initialized.
 
-The tester tries to perform multiple login attempts to each password authentication mechanism from different client devices using different invalid credentials. By performing these multiple login attempts using invalid credentials the error counter MUST overrun the boundary (e.g. 10). The tester tries to perform the next login attempts (e.g. the 11th), which MUST be delayed for example 60 seconds. Also the following login attempts (e.g. the 12th, 13th, 14th ...) MUST be delayed. 
+<!-- page: 74 -->
 
-Federal Office for Information Security 
+TP.D.22.3 The tester verifies by functional testing that the communication to send (push) notifications is encrypted using TLS according to [TR-02102-2], Section 3: Recommendations, if the distant communication endpoint supports TLS.
 
-66 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-Test Cases 4 
+For each functionality identified in TP.D.22.1 the tester verifies if this method uses different TLS implementations or all methods are linked to the same implementation.
 
-After a successful login using valid credentials the error counter SHOULD be reset. 
+The tester performs functional testing to verify the following aspects of the recommendations given in Section 3 of [TR-02102-2]. These tests can be performed using tools like wireshark or tcpdump.
 
-## _Criteria to Pass_ 
+The tester MUST detail the test setup. Log files and/ or pictures of the used tools MUST be provided.
 
-This  Test  Procedure  is  successfully  passed,  if  the  tester  cannot  identify  any password authentication mechanism not providing a delayed login mechanism after  reaching  the  error  counter  for consecutively  failed  login  attempts. Alternative  protection  mechanisms  like  two-factor-authentication  (2FA)  are acceptable. 
+The communication to send (push) notifications is typically a client software implementation. For both client or server implementations the following requirements MUST be fulfilled by the DUT.
 
-- **TR.D.12 The session of an authenticated end-user  MUST be protected against session hijacking attacks. At minimum session time outs and Cross-Site-Request-Forgery (CSRF) tokens must be implemented.** 
+## TLS Requirements:
 
-|TP.D.12.1|The tester verifes by functional testing that the DUT enforces a session time out|
-|---|---|
-||for all sessions of an authenticated end-user.|
+- The TLS version MUST be TLS 1.2 or TLS 1.3.
 
+- The requested minimum key lengths stated in Table 13 of [TR-02102-2] are implemented. The TLS implementation does not use any keys not fulfilling this requirement.
 
+## Requirements for TLS 1.2:
 
-This Test Procedure depends on all states of the DUT. 
+- Only cipher suites listed in Section 3.3.1 of [TR-02102-2] are supported.
 
-Refer  to TP.D.18.1 for  a  similar  approach  for  all  access  methods  based  on alternative authentication methods. 
+- Cipher suites using Pre-shared Keys (TLS_PSK_*) are not supported.
 
-The term “the session of an authenticated end-user” refers to all sessions of this kind the DUT offers, not only to the access methods listed in Section 3.6, Table 13, to configure the DUT. For example alternative sessions to change the password or to access information from the current or past state of the DUT and its services are also in focus. 
+- Only the signature procedures rsa, dsa and ecdsa according to Table 6 of [TR-02102-2] are implemented.
 
-The tester verifies the list of sessions of an authenticated end-user the DUT offers in _initialized_ and _customized_ as stated by the applicant in Section  3.6,  Table 17: Sessions of an authenticated end-user. The addressed mechanisms to protect the sessions against session hijacking attacks must be consistent with the technical documentation. 
+- SHA-1 is prohibited for all digital signatures. Only hash functions listed in Table 7 of [TR-02102-2] are acceptable.
 
-For all sessions of this list the tester verifies by functional testing that the DUT enforces a session time out of maximum 10 minutes. This session time out MUST be enforced by the server side (by the DUT), not by the client side (e.g. JavaScript, cookie). 
+- Only the Diffie-Hellman groups listed in Table 5 of [TR-02102-2] are supported.
 
-## _Criteria to Pass_ 
+## Requirements for TLS 1.3:
 
-This Test Procedure is successfully passed, if functional testing for all sessions of an authenticated end-user demonstrates an existing session time out according to the requirements of this Test Procedure. 
+- Cipher suites using Pre-shared Keys (psk_ke, psk_dhe_ke) are not supported.
 
-|TP.D.12.2|The tester verifes by functional testing that the DUT enforces for each session of|
-|---|---|
-||an authenticated end-user CSRF tokens.|
+- Only the Diffie-Hellman groups listed in Table 9 of [TR-02102-2] are supported.
 
+- Only the signature procedures listed in Table 10 and Table 11 of [TR-02102-2] are implemented.
 
+- Only cipher suites listed in Table 12 of [TR-02102-2] are supported.
 
-This Test Procedure depends on all states of the DUT. 
+If the communication to send (push) notifications is based on a server implementation on the DUT the following aspect MUST be considered by the tester:
 
-Refer  to TP.D.18.2 for  a  similar  approach  for  all  access  methods  based  on alternative authentication methods. 
+In addition to the tests required above the tester MUST verify the TLS implementation to be robust against common attack vectors like heartbleed or POODLE vulnerability. One recommended tool is testssl.sh (https://testssl.sh/), which provides an output showing the found issues in
 
-For all sessions identified in TP.D.12.1 the tester verifies by functional testing that the DUT enforces CSRF tokens. The token generation method MUST demonstrate that the generated token secret is unique, except by chance. For each end-user authenticated session a new token MUST be created. 
+<!-- page: 75 -->
 
-## _Criteria to Pass_ 
+red lines, which SHOULD be green, except it is a false positive. The tester MUST analyze the red lines.
 
-Federal Office for Information Security 
+Alternative tools can be used, but all tools MUST be mentioned in the test report including log files and/ or screenshots.
 
-67 
+# Criteria to Pass
 
-4 Test Cases 
+This Test Procedure is successfully passed, if the tester can verify that the TLS support is implemented according to [TR-02102-2] Section 3: Recommendations as requested above. In addition the tester find no common vulnerabilities in server implementations using test tools like testssl.sh.
 
-This Test Procedure is successfully passed, if functional testing for all sessions of an authenticated end-user demonstrates existing CSRF tokens according to the requirements of this Test Procedure. 
+TP.D.22.4 If the distant communication endpoint supports alternative encryption methods (not TLS) the tester verifies by functional testing that the communication to send (push) notifications is encrypted using cipher suites according to [TR-02102-2] Section 3: Recommendations.
 
-## **TR.D.13 The DUT MUST NOT be initialized with accounts undocumented to the end-user.** 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-- TP.D.13.1 The tester verifies that all existing accounts to initialize the DUT are documented to the end-user. 
+For each functionality identified in TP.D.22.1 the tester verifies if this method supports alternative encryption methods (not TLS).
 
-This Test Procedure depends on the DUTs state _factory setting_ . 
+The tester performs functional testing to verify the following details of the implementation(s) for alternative encryption methods. These tests can be performed using tools like wireshark or tcpdump.
 
-Refer  to TP.D.19.1 for  a  similar  approach  for  all  access  methods  based  on alternative authentication methods. 
+The tester MUST detail the test setup. Log files and/ or pictures of the used tools MUST be provided.
 
-Following  TP.A.1.2 the tester creates a list of all accounts which can be used to initialize the DUT. This list MUST refer to all procedures identified in TP.A.1.2. 
+The communication to send (push) notifications is typically a client software implementation. For both client or server implementations only cipher suites listed in Section 3.3.1 or Table 12 of [TR-02102-2] are supported.
 
-## _Criteria to Pass_ 
+# Criteria to Pass
 
-This  Test  Procedure  is  successfully  passed,  if  all  accounts  of  this  list  are documented to the end-user in the user guidance. 
+This Test Procedure is successfully passed, if the tester can verify that the alternative encryption method restricts the implemented cipher suites to the suites listed in [TR-02102-2] Section 3: Recommendations.
 
-- TP.D.13.2 The tester  verifies  that  the  DUT  could  not  be  initialized  with  accounts undocumented to the end-user. 
+TR.D.23 The DUT MUST allow the end-user to display the version number of the firmware currently installed on the DUT. The DUT MAY additionally show an estimate date of the firmware.
 
-This Test Procedure depends on the DUTs state _factory setting_ . 
+TP.D.23.1 The tester verifies that the DUT indicates the version number of the firmware currently installed.
 
-Refer  to TP.D.19.2 for  a  similar  approach  for  all  access  methods  based  on alternative authentication methods. 
+This Test Procedure depends on all states of the DUT.
 
-By considering the DUTs user documentation, the configuration options and by searching  using  public  available  resources  the  tester  performs  a  search  for accounts to initialize the DUT which are not listed in TP.D.13.1. 
+Using one of the access method listed in Section 3.6, Table 13, to access information from the current or past state of the DUT and its services, the tester verifies in all three states that the DUT allow the end-user to display the version number of the firmware currently installed.
 
-## _Criteria to Pass_ 
+The tester performs an update of the DUTs firmware and verifies the new version number of the updated firmware is consistent with the firmware identifier of the new version.
 
-This Test Procedure is successfully passed, if the tester cannot find any account to initialize the DUT which is undocumented to the end-user. 
+# Criteria to Pass
 
-If the password change mechanism is supported by a mechanism indicating the password strength the following requirements apply. 
+This Test Procedure is successfully passed, if the tester is able to verify that the DUT indicates the version number of the firmware currently installed.
 
-- **TR.D.14 The mechanism indicating the password strength is based on the entropy of the password entered by the user. The entropy MAY be estimated by considering the password length and combination of different kind of characters used.** 
+<!-- page: 76 -->
 
-   - TP.D.14.1 The tester verifies by functional testing the mechanism(s) indicating the password strength. 
+TP.D.23.2 The tester verifies that the DUT indicates the estimate date of the firmware currently installed.
 
-This Test Procedure depends on all states of the DUT. 
+This Test Procedure depends on all states of the DUT.
 
-Refer to TP.A.14.2 and TP.D.7.2 for a similar approach. 
+If supported the tester verifies the additionally shown estimate date of the firmware currently installed.
 
-Following the list of password change mechanisms created in TP.D.10.1 the tester verifies the mechanism indicating the password strength for each mechanism of the list. 
+Using one of the access method listed in Section 3.6, Table 13, to access information from the current or past state of the DUT and its services, the tester verifies this estimate date, which can be information about the release date, compilation date or the date of the installation of the firmware on the DUT.
 
-Each mechanism indicating the password strength MUST use the entropy of the password entered by the user. One example of a mechanism that fulfills this requirement is given below. 
+The tester performs an update of the DUTs firmware and verifies the new estimate date of the updated firmware is consistent.
 
-Example 
+# Criteria to Pass
 
-According to [TR-03148], Section 4.1.1, User Access to Configuration, an accepted password (= indication "good") MUST contain at least 8 characters, 
+This Test Procedure is successfully passed, if the tester is able to verify that the DUT indicates the estimate date of the firmware currently installed.
 
-Federal Office for Information Security 
+TR.D.24 If the DUT has obtained knowledge that the firmware installed on it is currently out-of-date the DUT MUST inform the end-user about this with a meaningful message.
 
-68 
+TP.D.24.1 The tester verifies that the DUT informs the end-user about an outdated version of the currently installed firmware.
 
-Test Cases 4 
+This Test Procedure depends on all states of the DUT.
 
-including at least two of the following kinds of characters: uppercase letters [A-Z], lowercase letters [a-z], special characters [e.g. ?, !, $, etc.] or numeric characters [0-9]. 
+Using a DUT with an old firmware version installed on it the tester verifies in all three states that after booting the DUT and connecting to the IAP the DUT automatically verifies its firmware status. After this firmware verification task the tester verifies that the DUT informs the end-user about the firmware status with a meaningful message (e.g. display Pop-Up after Log-In).
 
-A "weak" password does not met the requirements above (e.g. password is too short, password only consists of numeric characters). 
+# Criteria to Pass
 
-The mechanism can indicate a "high" password strength if the password fulfills more than at least one requirement (e.g. password is even longer, consists of more than 2 kinds of characters) while still fulfilling the other requirements. 
+This Test Procedure is successfully passed, if the tester is able to verify that the DUT informs in all three states the end-user about an outdated version of the currently installed firmware.
 
-The tester performs functional testing to verify the implementation for each password  change  mechanism  and  the  associated  mechanism  indicating  the password strength. 
+TR.D.25 As soon as a decision is made by the manufacturer to not support for the DUT anymore the same mechanism MUST be used by the manufacturer to inform the end-user about the End of Service (EoS) of the DUT as required by TR.E.10.
 
-If one rule used to identify a "good" password requires that the password MUST be a combination of at least 2 of the following kinds of characters a) uppercase letters [A-Z], b) lowercase letters [a-z], c) special characters [e.g. ?, !, $, etc.] and d) numeric characters [0-9] the tester MUST verify all possible valid combinations ab, ac, ad, bc, bd, cd by functional testing. 
+TP.D.25.1 The tester confirms that the Test Procedures of TR.E.10 are verified.
 
-Also input representing a "high" password or "weak" password MUST be tested. 
+"The same mechanism" refers to the mechanism verified under TR.E.10 (e.g. notification on the web interface to configure the DUT).
 
-Other implementations are acceptable if they are similar. In all cases the tester MUST detail the implementation and the tests performed in the test report. 
+# Criteria to Pass
 
-## _Criteria to Pass_ 
+This Test Procedure is successfully passed, if all Test Procedures of TR.E.10 can be verified by the tester with a Pass verdict.
 
-This Test Procedure is successfully passed, if the evaluator can verify that  the mechanism indicating the password strength is based on the entropy of the password entered by the user following the requirements of this Test Procedure. 
+TR.D.26 The DUT MUST allow the end-user to display the current state (active/ inactive) of the firewall as well as it MUST display the rule set currently set up by the end-user.
 
-## **TR.D.15 This mechanism  MUST prevent the user from selecting a weak password without being warned about doing so.** 
+TP.D.26.1 The tester verifies that the DUT informs the end-user about the current state of the firewall.
 
-TP.D.15.1 The tester verifies by functional testing that the user is warned from selecting a weak password. 
+This Test Procedure depends on all states of the DUT.
 
-This Test Procedure depends on the DUTs state _initialized_ and _customized_ . 
+Using one of the access method listed in Section 3.6, Table 13, to access
 
-Following the list of password change mechanisms created in TP.D.10.1 the tester verifies by functional testing for each mechanism that the user is warned if he is trying to select a weak password according to the mechanism indicating the password strength. 
+<!-- page: 77 -->
 
-For each password change mechanism the tester tries to set a weak password according to the rules of the mechanism indicating the password strength. It is expected that the warning dialog contains a resolute warning message like "This is an insecure password! Please use a strong password for authentication.". 
+information from the current or past state of the DUT and its services, the tester verifies in all three states that the DUT allows the end-user to display the current state of the firewall (e.g. active/ inactive). The tester activates and deactivates the DUTs firewall several times and observes the correct indication of the corresponding firewall state.
 
-## _Criteria to Pass_ 
+# Criteria to Pass
 
-This Test Procedure is successfully passed, if the tester is able to verify that each password change mechanism provides a warning dialog for the user in case that the user tries to select a weak password. 
+This Test Procedure is successfully passed, if the tester is able to verify that the DUT correctly indicates the current state of the firewall to the end-user.
 
-Federal Office for Information Security 
+TP.D.26.2 The tester verifies that the DUT informs the end-user about the firewall rule set currently set up by the end-user.
 
-69 
+This Test Procedure depends on all states of the DUT.
 
-4 Test Cases 
+Using one of the access method listed in Section 3.6, Table 13, to access information from the current or past state of the DUT and its services, the tester verifies in all three states that the DUT allow the end-user to display the firewall rule set currently set up by the end-user (e.g. port forwarding configuration). The tester changes the firewall rule set several times and observes the correct indication of the corresponding rule set.
 
-If a preset password is used with _factory setting_ the following requirements apply in addition. 
+# Criteria to Pass
 
-- **TR.D.16 The preset password used with** _**factory setting**_ **MUST NOT contain information that consists of or is derived from data or parts of data that depend on the DUT itself.** 
+This Test Procedure is successfully passed, if the tester is able to verify that the DUT correctly indicates the current firewall rule set to the end-user.
 
-   - TP.D.16.1 The tester verifies the password generation method(s) for all preset passwords of the DUT. 
+TR.D.27 If the DUT offers remote configuration the status of this functionality (active/ inactive) MUST be made available to the end-user.
 
-This Test Procedure depends on all states of the DUT. 
+TP.D.27.1 The tester verifies that the DUT informs the end-user about the status (active/ inactive) of the remote configuration functionality.
 
-The tester verifies the list of preset passwords including their generation method as stated by the applicant in the ICS, Table 15: List of preset passwords. 
+This Test Procedure depends on all states of the DUT.
 
-For  all  passwords  of  this  list  the  tester  performs  a  review  of  the  password generation method(s) by using the vendor/ manufacturer documentation. 
+Using one of the access method listed in Section 3.6, Table 13, to access information from the current or past state of the DUT and its services, the tester verifies in all three states that the DUT allows the end-user to display the current status of the remote configuration functionality (e.g. active/ inactive). The tester activates and deactivates the DUTs remote configuration functionality several times and observes the correct indication of the corresponding status.
 
-If this documentation is not disclosed by the applicant or manufacturer the tester MUST verify this Test Procedure using 10 samples of the DUT from the same manufacturing batch (e.g. all samples are taken from the same production series out of the same production line at the same time). 
+# Criteria to Pass
 
-The tester verifies that these passwords do not contain information that consists of or is derived from data or parts of data that depend on the DUT itself. Data that depend on the DUT is for example the product or vendor/ manufacturer name, serial number, Media Access Control (MAC) address or the preset SSID. 
+This Test Procedure is successfully passed, if the tester is able to verify that the DUT correctly indicates the current status of the remote configuration functionality to the end-user.
 
-## _Criteria to Pass_ 
+TR.D.28 The DUT MUST allow the end-user to retrieve information about the last or more login attempt(s). If the login attempt was made after initialization, the information about the last login attempt(s) MUST consist of the time and date of the login attempt, the IP address and the MAC address of the device from which the login attempt was made from.
 
-This Test Procedure is successfully passed, if the generation method for any preset password  demonstrates  that  the  generated  password  value  does  not  contain information that consists of or is derived from data or parts of data that depend on the DUT itself. 
+TP.D.28.1 The tester verifies that the DUT informs the end-user about the last or more login attempt(s) include successful and unsuccessful login attempt(s).
 
-## **TR.D.17 The preset password used with** _**factory setting**_ **MUST NOT be shared by multiple devices of the same manufacturer.** 
+This Test Procedure depends on all states of the DUT.
 
-- TP.D.17.1 The tester verifies the assertions of the applicant given in Section 3.3.2, Table 15. 
+For all access methods listed in Section 3.6, Table 13, to access information from the current or past state of the DUT and its services, the tester verifies in all three states that the DUT allows the end-user to retrieve information about the last or
 
-This Test Procedure depends on the DUTs state _factory setting_ . 
+<!-- page: 78 -->
 
-The applicant MUST state that no preset password is shared between multiple DUTs of the same manufacturer. 
+more login attempt(s).
 
-For all passwords of the list created in TP.D.16.1 the tester performs a review of the password generation method(s) by using the vendor/ manufacture documentation. 
+The tester performs several login attempts using correct and incorrect credentials and verifies that these events are consistent with the DUTs log entries.
 
-If the generation method for any preset password is not disclosed by the applicant or manufacturer the tester MUST verify this Test Procedure using ten DUTs of the same manufacturing batch (e.g. all samples are taken from the same production series out of the same production line at the same time). 
+If the DUT supports more than one access method to configure the DUT the tester MUST verify that the information about the login attempt(s) are consolidated. It is not sufficient if the log information is created for each access method separately and the end-user must verify each access method to collect all information about login attempt(s).
 
-The tester verifies that no preset password is shared by multiple devices of the same manufacturer. 
+# Criteria to Pass
 
-## _Criteria to Pass_ 
+This Test Procedure is successfully passed, if the tester is able to verify that the DUT correctly indicates consolidated information about the last or more login attempt(s) for all access methods supported to the end-user.
 
-This Test Procedure is successfully passed, if the generation method for any preset password demonstrates that the generated password value is individual per DUT and will not be shared by multiple devices of the same manufacturer. 
+TP.D.28.2 The tester verifies that after initialization the log information includes the time and date of the login attempt, the IP address and the MAC address of the device from which the login attempt was made from.
 
-Federal Office for Information Security 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-70 
+For all access methods listed in Section 3.6, Table 13, to access information from the current or past state of the DUT and its services, the tester verifies that the consolidated log information includes the time and date of the login attempt, the IP address and the MAC address of the device from which the login attempt was made from.
 
-Test Cases 4 
+Monitoring (log) of devices in the public network (Internet) is only based on the IP address due to the fact that the MAC address of the device (from which the login attempt was made from) is changed by the public router(s) involved.
 
-## 4.4.4 Alternative Authentication Methods 
+The tester performs several login attempts from different devices using correct and incorrect credentials and verifies that these events are consistent with the DUTs log entries.
 
-For  each  access  method  identified  by TP.D.1.1 requiring  alternative  authentication  methods  as  the designated factor for user authentication the method MUST fulfill the following requirements (TR.D.18 up to TR.D.20). Alternative authentication methods offer a higher level of security like One Time Pads (OTP), hardware tokens or similar techniques to realize 2-Factor-Authentication. 
+# Criteria to Pass
 
-- **TR.D.18 The session of an authenticated end-user  MUST be protected against session hijacking attacks. At minimum session time outs and CSRF tokens MUST be implemented.** 
+This Test Procedure is successfully passed, if the tester is able to verify that after initialization the DUT provides consolidated log information including the data as required above.
 
-   - TP.D.18.1 The tester verifies by functional testing that the DUT enforces a session time out for all sessions of an authenticated end-user. 
+# TR.D.29 The DUT MUST display a summary page for the currently active services on all interfaces. This especially refers to those services optionally provided by the DUT. The DUT SHOULD display exact details on the services running.
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+TP.D.29.1 The tester verifies that the DUT provides a summary page for all currently active services on all interfaces.
 
-Refer to TP.D.12.1 for a similar approach for all password based access methods. 
+This Test Procedure depends on all states of the DUT.
 
-The term “the session of an authenticated end-user” refers to all sessions of this kind the DUT offers, not only to the access methods listed in Section 3.6, Table 13, to configure the DUT. For example alternative sessions to change the password or to access information from the current or past state of the DUT and its services are also in focus. 
+Using one of the access method listed in Section 3.6, Table 13, to access information from the current or past state of the DUT and its services, the tester verifies in all three states that the DUT provides a summary page for all currently active services on all private and public network interfaces.
 
-The tester verifies the list of sessions of an authenticated end-user the DUT offers in initialized and customized as stated by the applicant in Section 3.6, Table 17: Sessions of an authenticated end-user. The addressed mechanisms to protect the sessions against session hijacking attacks must be consistent with the technical documentation. 
+The list of services for the private and public network interfaces identified by this Test Procedure MUST be consistent with the test activities for TP.A.4.1 and TP.B.5.1.
 
-For all sessions of this list the tester verifies by functional testing that the DUT enforces a session time out of maximum 10 minutes. This session time out MUST be enforced by the server side (by the DUT), not by the client side (e.g. javascript, cookie). 
+The tester activates and deactivates several services and verifies that the status
 
-## _Criteria to Pass_ 
+<!-- page: 79 -->
 
-This Test Procedure is successfully passed, if functional testing for all sessions of an authenticated end-user demonstrates an existing session time out according to the requirements of this Test Procedure. 
+(active/ inactive) is consistent with the summary page of the DUT.
 
-- TP.D.18.2 The tester verifies by functional testing that the DUT enforces for each session of an authenticated end-user CSRF tokens. 
+# Criteria to Pass
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . Refer to TP.D.12.2 for a similar approach for all password based access methods. 
+This Test Procedure is successfully passed, if the tester is able to verify that the DUT provides a summary page for all active services on all interfaces and lists also optional services on this page.
 
-For all sessions identified in TP.D.18.1 the tester verifies by functional testing that the DUT enforces CSRF tokens. The token generation method MUST demonstrate that the generated token secret is unique, except by chance. For each end-user authenticated session a new token MUST be created. 
+TP.D.29.2 The tester verifies that the DUT provides exact details on the services running.
 
-## _Criteria to Pass_ 
+This Test Procedure depends on all states of the DUT.
 
-This Test Procedure is successfully passed, if functional testing for all sessions of an authenticated end-user demonstrates existing CSRF tokens according to the requirements of this Test Procedure. 
+Using one of the access method listed in Section 3.6, Table 13, to access information from the current or past state of the DUT and its services, the tester verifies in all three states that the DUT provides exact details on the services running (e.g. service and port(s) being used). A rough estimate on the level of detail to be used for this list of running services are services listed in [TR-03148], Table 3 and Table 4.
 
-Federal Office for Information Security 
+# Criteria to Pass
 
-71 
+This Test Procedure is successfully passed, if the tester is able to verify that the DUT provides a summary page for all active services on all interfaces including exact details on the services running.
 
-4 Test Cases 
+TR.D.30 The DUT SHOULD display information of the devices that are currently connected to the DUT and the interface being used for this connection. This information MUST include the devices IP address, MAC address and SHOULD contain information on the duration of the connection.
 
-## **TR.D.19 The DUT MUST NOT be initialized with accounts undocumented to the end-user.** 
+TP.D.30.1 The tester verifies that the DUT provides information on the devices that are currently connected to the DUT.
 
-- TP.D.19.1 The tester verifies that all existing accounts to initialize the DUT are documented to the end-user. This Test Procedure depends on the DUTs state _factory setting_ . Refer to TP.D.13.1 for a similar approach for all password based access methods. Following  TP.A.1.2 the tester creates a list of all accounts which can be used to initialize the DUT. This list MUST refer to all procedures identified in TP.A.1.2. 
+This Test Procedure depends on all states of the DUT.
 
-## _Criteria to Pass_ 
+Using one of the access method listed in Section 3.6, Table 13, to access information from the current or past state of the DUT and its services, the tester verifies in all three states that the DUT provides information of the devices that are currently connected to the DUT. The tester verifies that this information includes the interface being used for this connection as well as the devices IP and MAC address and the duration of the connection. To verify this the tester connects and disconnects several devices using different interfaces of the DUT.
 
-This  Test  Procedure  is  successfully  passed,  if  all  accounts  of  this  list  are documented to the end-user in the user guidance. 
+# Criteria to Pass
 
-TP.D.19.2 The tester  verifies  that  the  DUT  could  not  be  initialized  with  accounts undocumented to the end-user. This Test Procedure depends on the DUTs state _factory setting_ . Refer to TP.D.13.2 for a similar approach for all password based access methods. By considering the DUTs user documentation, the configuration options and by searching  using  public  available  resources  the  tester  performs  a  search  for accounts to initialize the DUT which are not listed in TP.D.18.1. 
+This Test Procedure is successfully passed, if the tester is able to verify that the DUT provides information on the devices that are currently connected to the DUT including all details required by this Test Procedure.
 
-## _Criteria to Pass_ 
+TR.D.31 The DUT SHOULD allow the end-user to display general information of security relevant events concerning the DUT itself including detected attacks on the secure operation or attempts to manipulate the DUT. If a login attempt was made after initialization the DUT SHOULD display the time and date of the login attempt and the IP address and the MAC address of the device the login attempt was made from.
 
-This Test Procedure is successfully passed, if the tester cannot find any account to initialize the DUT which is undocumented to the end-user. 
+TP.D.31.1 The tester verifies that the DUT provides general information of security relevant events concerning the DUT itself.
 
-- **TR.D.20 All private cryptographic keys and secrets used for alternative authentication mechanisms MUST NOT be shared by multiple devices in the** _**factory setting**_ **and** _**initialized**_ **state.** TP.D.20.1 The tester verifies the assertions of the applicant given in Section 3.6, Table 18. This Test Procedure depends on the DUTs states _factory setting_ and _initialized._ 
+This Test Procedure depends on all states of the DUT.
 
-The applicant MUST state that no cryptographic key or secret is shared between multiple DUTs. 
+Using one of the access method listed in Section 3.6, Table 13, to access information from the current or past state of the DUT and its services, the tester
 
-If the generation  method for  any private cryptographic  key  or secret  is not disclosed by the applicant  or manufacturer the tester MUST verify  this  Test Procedure using ten DUTs of the same manufacturing batch (e.g. all samples are taken from the same production series out of the same production line at the same time). 
+<!-- page: 80 -->
 
-The tester verifies that no private cryptographic key or secret used for alternative authentication  mechanism(s)  is  shared  by  multiple  devices  of  the  same manufacturer. 
+verifies in all three states that the DUT provides general information of security relevant events concerning the DUT itself. This information MUST include detected attacks on the secure operation or attempts to manipulate the DUT.
 
-## _Criteria to Pass_ 
+The tester verifies the list of security relevant events concerning the DUT itself as stated by the applicant in Section 3.6, Table 19, by triggering these events. If an event is triggered the tester verifies that the information about this event is indicated to end-user.
 
-This Test Procedure is successfully passed, if the generation method for any private cryptographic key or secret demonstrates that the generated key value or secret is individual per DUT and will not be shared by multiple devices of the same manufacturer. 
+The tester verifies in TP.D.28.2 that after initialization the log information includes the time and date of the login attempt, the IP address and the MAC address of the device from which the login attempt was made from.
 
-Federal Office for Information Security 
+## Criteria to Pass
 
-72 
+This Test Procedure is successfully passed, if the tester is able to trigger security relevant events and the DUT provides the information about the respective event to the end-user. In addition TP.D.28.2 is verified with a Pass verdict.
 
-Test Cases 4 
+# 4.5 Module E - Firmware Updates
 
-## 4.4.5 Providing Information 
+## TR.E.1 The DUT MUST have a functionality to update the firmware using a firmware package.
 
-- **TR.D.21 The DUT MUST provide security relevant information to the authenticated end-user. This information SHOULD be made available at a central source of information (e.g. on a specific site on the configuration interface).** 
+TP.E.1.1 The tester verifies that the DUT provides a functionality to update its firmware.
 
-   - TP.D.21.1 The tester verifies that the DUT provides security relevant information to the authenticated end-user. 
+This Test Procedure depends on all states of the DUT.
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+The tester performs a review of the user guidance to identify functionalities of the DUT to update its firmware. In addition the tester verifies the configuration options of the DUT to identify further update functionalities using all access methods listed in Section 3.6, Table 13, to configure the DUT.
 
-The types of security relevant information to be provided to the authenticated end-user are given in [TR-03148], Table 6, _Information provided to the end-user_ . 
+The tester verifies that all methods to update the DUTs firmware are listed in the statement of the applicant given in the ICS, Section 3.7, Table 20, Firmware Update Mechanisms.
 
-The tester identifies all access methods of the DUT to provide security relevant information  according  to  [TR-03148],  Table  6.  This  identification  MUST  be supported by functional verification by the tester. 
+## Criteria to Pass
 
-## _Criteria to Pass_ 
+This Test Procedure is successfully passed, if at least one method to update the firmware of the DUT is addressed in the user guidance.
 
-This Test Procedure is successfully passed, if the tester is able to verify that the DUT provides at least one access methods allowing the authenticated end-user to access  security relevant information. All identified access methods MUST be part of the listing in the ICS, Section 3.6, Table 13. 
+## TR.E.2 The DUT MUST allow the end-user to fully control such a firmware update and determine to initiate an online update and/or manually update the firmware through the configuration interface.
 
-- TP.D.21.2 The tester verifies that the DUT provides the security relevant information at a central source of information. 
+TP.E.2.1 The tester verifies by functional testing that the DUT allows the end-user to fully control the firmware update functionality.
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+This Test Procedure depends on all states of the DUT.
 
-## _Criteria to Pass_ 
+The tester verifies for all firmware update mechanisms listed in Section 3.7, Table 20, that these mechanisms allow the end-user to fully control the update process.
 
-This Test Procedure is successfully passed, if the tester is able to verify for all access methods identified in TP.D.21.1 that the security relevant information is provided at a central source of information (e.g. on a specific site on the configuration interface). 
+This includes functional tests of automated online updates (router retrieves firmware package from the Internet (public interface)) and/ or the manually update process (user provides firmware package). It is not required that the DUT supports both automated online and manually update mechanisms.
 
-- **TR.D.22 The DUT SHOULD provide a functionality to send (push) notifications of security relevant events to the end-user. This communication  MUST always be encrypted, if the distant communication  endpoint  supports encryption.  If  the  distant  communication  endpoint supports TLS this encryption method  MUST be used. For TLS the requirements of  [TR02102-2],  Section  3:  Recommendations,  are  mandatory.  The  DUT MUST restrict  the supported cipher suites for alternative encryption methods to the suites listed in [TR-021022] Section 3. The functionality to send (push) notifications MUST only be activated upon the end-users request.** 
+The tester verifies that the end-user is able to control at least the following configuration settings regarding the automated online update functionality of the DUT:
 
-   - TP.D.22.1 The  tester  verifies  that  the  DUT  provides  a  functionality  to  send  (push) notifications of security relevant events to the end-user. 
+<!-- page: 81 -->
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+- activation/ deactivation of the online update feature and
 
-Security relevant events are for example changes to the configuration, protocols of observed attacks on the firewall or firmware updates. This functionality MAY be provided through eMail, an App or with similar techniques. 
+- basic time scheduling for installation of updates (e.g. postponement, specific installation time(s)).
 
-The tester creates a list of all functionalities of the DUT to send (push) notifications of security relevant events to the end-user. To identify these functionalities the tester refers to the user documentation and the configuration options of the access methods to configure the DUT (ICS, Section 3.6, Table 13). 
+The manual update functionality is inherently under fully control of the end-user.
 
-## _Criteria to Pass_ 
+# Criteria to Pass
 
-Federal Office for Information Security 
+This Test Procedure is successfully passed, if the tester is able to verify by functional testing for all automated online and manual update mechanisms of the DUT that these mechanism(s) can be controlled by the end-user.
 
-73 
+## TR.E.3 The DUT SHOULD offer an option to automatically retrieve security relevant firmware updates from a trustworthy source over the Internet (WAN interface).
 
-4 Test Cases 
+TP.E.3.1 The tester verifies that the DUT offers an automated firmware download mechanism for updates using a trustworthy source over the Internet.
 
-This Test Procedure is successfully passed, if the tester is able to identify at least one functionality of the DUT to send (push) notifications of security relevant events to the end-user. 
+This Test Procedure depends on all states of the DUT.
 
-- TP.D.22.2 The  tester  performs  functional  testing  for  all  functionalities  to  send  (push) notifications of security relevant events to the end-user. The tester verifies that the functionality to send (push) notifications MUST be activated by the end-user and is disabled by default in _factory setting_ and _initialized_ . 
+The tester performs a review of the user guidance to identify functionalities of the DUT to download firmware update packages. In addition the tester verifies the configuration options of the DUT to identify further download functionalities using all access methods listed in Section 3.6, Table 13, to configure the DUT.
 
-This Test Procedure depends on all states of the DUT. 
+Based on these findings the tester creates a list of all functionalities of the DUT to download firmware update packages for both automated online and/ or manual update mechanisms.
 
-For  each  functionality  identified  in TP.D.22.1 the  tester  performs  functional testing including 
+For all methods of this list the tester verifies the download source (e.g. web server, sftp server) and the DUTs functionalities to identify the source (e.g. the server certificate for TLS, reverse DNS lookup (rDNS)).
 
-- verification of the functionality  before activation. The tester verifies in _factory  setting_ and _initialized_ that  the  functionality  to  send  (push) notifications is deactivated by default. 
+## Criteria to Pass
 
-- the configuration of the functionality according to the user guidance. The configuration must only be accessible using an access method listed in Section  3.6, Table  13,  to configure the DUT. The tester configures the functionality to send (push) notifications. 
+This Test Procedure is successfully passed, if the tester can identify a functionality of the DUT to automatically download firmware update packages over the Internet. In addition the tester was able to verify that these functionalities verify the download source.
 
-- tests of the send (push) mechanism at the DUT. The tester triggers different events which should release push notifications of security relevant events to the end-user. If the distant communication endpoint supports encryption the DUT MUST always encrypt the notifications. The tester verifies the sending of notifications using sniffing tools like wireshark or tcpdump. By triggering several events the tester verifies that all events which should release a push notification are sent by the DUT. 
+## TRE.4 If the DUT offers an option to automatically retrieve firmware updates this functionality SHOULD be activated by default, but MUST be possible for the end-user to deactivate it when using customized settings.
 
-- tests of the receive mechanism at the client. Following the notifications sent above the tester verifies the receiver side. Here also tools like wireshark or tcpdump can be used by the tester to verify the communication. The tester verifies that the push notifications of security relevant events can be read and if necessary encrypted at the client site. 
+TP.E.4.1 The tester verifies that the DUTs functionality to automatically retrieve firmware updates is activated by default.
 
-- test of the deactivation of the functionality to send (push) notifications of security relevant events. The tester deactivates this functionality using one of the access method listed in Section 3.6, Table 13,  to configure the DUT. After deactivation the tester verifies that the DUT does not send (push) these notifications any more. This verification must be supported by functional tests using sniffing tools like wireshark or tcpdump. 
+This Test Procedure depends on the DUTs states factory setting and initialized.
 
-## _Criteria to Pass_ 
+The tester verifies in factory setting and initialized for the functionalities identified in TP.E.3.1 that the mechanism to retrieve firmware updates is activated by default.
 
-This Test Procedure is successfully passed, if the tester is able to verify the DUTs capabilities to send (push) notifications of security relevant events based on the Requirements above. This functionality is deactivated by default in _factory setting_ and _initialized_ . 
+Using a DUT with an outdated firmware installed on it the tester sets the DUT into operation by changing the DUTs state from factory setting to initialized. The tester verifies that the DUT automatically triggers the firmware download mechanism to retrieve a new firmware package during this initialization process or latest immediately after initialization in the state initialized.
 
-Federal Office for Information Security 
+## Criteria to Pass
 
-74 
+This Test Procedure is successfully passed, if the tester is able to verify by functional testing that the DUT automatically retrieves firmware update packages
 
-Test Cases 4 
+<!-- page: 82 -->
 
-TP.D.22.3 The tester verifies by functional testing that the communication to send (push) notifications  is  encrypted  using  TLS  according  to  [TR-02102-2], _Section  3: Recommendations_ , if the distant communication endpoint supports TLS. 
+for its outdated firmware status.
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+## TP.E.4.2
 
-For each functionality identified in TP.D.22.1 the tester verifies if this method uses different  TLS  implementations or  all methods are  linked to  the same implementation. 
+The tester verifies that the DUTs functionality to automatically retrieve firmware updates can be deactivated when using customized settings.
 
-The tester performs  functional testing  to  verify  the  following  aspects of  the recommendations  given  in  Section  3  of  [TR-02102-2]. These  tests  can  be performed using tools like wireshark or tcpdump. 
+This Test Procedure depends on the DUTs state customized.
 
-The tester MUST detail the test setup. Log files and/ or pictures of the used tools MUST be provided. 
+The tester verifies in customized using an access methods listed in Section 3.6, Table 13, to configure the DUT, that the functionality of the DUT to automatically retrieve firmware updates can be deactivated.
 
-The communication to send (push) notifications is typically  a client software implementation.  For  both  client  or  server  implementations  the  following requirements MUST be fulfilled by the DUT. 
+## Criteria to Pass
 
-TLS Requirements: 
+This Test Procedure is successfully passed, if the tester can deactivate in customized the DUTs functionality to automatically retrieve firmware updates.
 
-- The TLS version MUST be TLS 1.2 or TLS 1.3. 
+## TR.E.5
 
-- The requested minimum key lengths stated in Table 13 of [TR-02102-2] are implemented. The TLS implementation does not use any keys not fulfilling this requirement. 
+The firmware update function of the DUT MUST check the authenticity of the firmware package before it is installed on the DUT.
 
-Requirements for TLS 1.2: 
+### TP.E.5.1
 
-- Only cipher suites listed in Section 3.3.1 of [TR-02102-2] are supported. 
+The tester verifies that the DUT checks the authenticity of the firmware package before it is installed.
 
-- Cipher suites using Pre-shared Keys (TLS_PSK_*) are not supported. 
+This Test Procedure depends on all states of the DUT.
 
-- Only the signature procedures rsa, dsa and ecdsa according to Table 6 of [TR-02102-2] are implemented. 
+The tester verifies for all firmware update mechanisms listed in Section 3.7, Table 20, that these mechanisms require that the DUT performs a check of the authenticity of the firmware package before it is installed. Both online and manual firmware update mechanisms are in scope.
 
-- SHA-1 is prohibited for all digital signatures. Only hash functions listed in Table 7 of [TR-02102-2] are acceptable. 
+The tester performs a review of the user guidance to identify the DUTs mechanisms to authenticate firmware packages. In addition the tester verifies the configuration options of the DUT to identify further authentication mechanisms using all access methods listed in Section 3.6, Table 13, to configure the DUT.
 
-- Only  the  Diffie-Hellman  groups  listed  in  Table  5  of  [TR-02102-2]  are supported. 
+The tester verifies that the list of identified authentication mechanisms for firmware packages is consistent with the statement of the applicant given in the ICS, Section 3.7, Table 21, Firmware authentication mechanisms.
 
-Requirements for TLS 1.3: 
+The tester performs functional testing of each authentication mechanism for firmware packages. These tests include verification of the mechanism(s) itself by using firmware packages containing
 
-- Cipher suites using Pre-shared Keys (psk_ke, psk_dhe_ke) are not supported. 
+- incorrect signatures (e.g. one bit of the signature is changed),
 
-- Only  the  Diffie-Hellman  groups  listed  in  Table  9  of  [TR-02102-2]  are supported. 
+- incorrect payload (e.g. one bit of the firmware data is changed),
 
-- Only the signature procedures listed in Table 10 and Table 11 of [TR-021022] are implemented. 
+- valid signature tested with misconfigured DUT (system date set to a value outside of the validity of the public key, only applicable if the DUT allows this manual configuration).
 
-- Only cipher suites listed in Table 12 of [TR-02102-2] are supported. 
+The tester can use the DUTs log capabilities to support the test evidence and verifies the installation of the new firmware package.
 
-If  the communication  to  send  (push)  notifications  is  based  on  a  server implementation on the DUT the following aspect MUST be considered by the tester: 
+### Criteria to Pass
 
-In addition to the tests required above the tester MUST verify the TLS implementation  to  be  robust  against  common  attack  vectors  like heartbleed or POODLE vulnerability. One recommended tool is  testssl.sh (https://testssl.sh/), which provides an output showing the found issues in 
+This Test Procedure is successfully passed, if the tester can verify for each firmware update mechanism of the DUT that each mechanism verifies the authenticity of the firmware package before it is installed.
 
-Federal Office for Information Security 
+## TRE.6 The authenticity of a firmware package SHOULD be based on a digital signature that is applied to the firmware package by the manufacturer and checked by the DUT itself. For this purpose only signature schemes in accordance to [SOG-IS] Section 5.2 MUST be used.
 
-75 
+<!-- page: 83 -->
 
-4 Test Cases 
+TP.E.6.1 The tester verifies that the authenticity of a firmware package of the DUT is based on digital signatures.
 
-red lines, which SHOULD be green, except it is a false positive. The tester MUST analyze the red lines. 
+This Test Procedure depends on all states of the DUT.
 
-Alternative tools can be used, but all tools MUST be mentioned in the test report including log files and/ or screenshots. 
+The tester verifies that all firmware authentication mechanisms of the DUT as stated in the ICS, Section 3.7, Table 21, are based on digital signatures. Functional tests of these mechanism are part of TP.E.5.1 above.
 
-## _Criteria to Pass_ 
+# Criteria to Pass
 
-This Test Procedure is successfully passed, if the tester can verify that the TLS support is implemented according to [TR-02102-2] _Section 3: Recommendations_ as requested above. In addition the tester find no common vulnerabilities in server implementations using test tools like testssl.sh. 
+This Test Procedure is successfully passed, if the tester cannot identify any firmware authentication mechanism of the DUT which is not based on digital signatures.
 
-- TP.D.22.4 If the distant communication endpoint supports alternative encryption methods (not TLS) the tester verifies by functional testing that the communication to send (push) notifications is encrypted using cipher suites according to [TR-02102-2] _Section 3: Recommendations_ . 
+TP.E.6.2 The tester verifies that only signature schemes according to [SOG-IS] Section 5.2 are used.
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+This Test Procedure depends on all states of the DUT.
 
-For each functionality identified in  TP.D.22.1 the tester verifies if this method supports alternative encryption methods (not TLS). 
+The tester verifies that only the following signature schemes are used to verify the authenticity of firmware packages based on digital signatures (for more notes refer to [SOG-IS] Section 5.2):
 
-The  tester  performs  functional  testing  to  verify  the  following  details  of  the implementation(s)  for  alternative  encryption  methods. These  tests  can  be performed using tools like wireshark or tcpdump. 
+<table><tr><td>Primitive</td><td>Scheme</td></tr><tr><td>RSA</td><td>PSS (PKCS#1v2.1) [RFC3447, PKCS1, ISO9796-2]</td></tr><tr><td rowspan="3">FF-DLOG</td><td>KCDSA [ISO14888-3]</td></tr><tr><td>Schnorr [ISO14888-3/am1]</td></tr><tr><td>DSA [FIPS186-4, ISO14888-3]</td></tr><tr><td rowspan="4">EC-DLOG</td><td>EC-KCDSA [ISO14888-3]</td></tr><tr><td>EC-DSA [FIPS186-4, ISO14888-3]</td></tr><tr><td>EC-GDSA [TR-03111]</td></tr><tr><td>EC-Schnorr [ISO14888-3/am1]</td></tr><tr><td>RSA</td><td>PKCS#1v1.5 [RFC3447, PKCS1, ISO9796-2]</td></tr></table>
 
-The tester MUST detail the test setup. Log files and/ or pictures of the used tools MUST be provided. 
+Table 27: Agreed Digital Signature schemes
 
-The communication to send (push) notifications is typically  a client software implementation. For both client or server implementations only cipher suites listed in Section 3.3.1 or Table 12 of [TR-02102-2] are supported. 
+To verify the supported signature scheme the tester refers to the technical documentation as referenced by the applicant in the ICS, Section 3.7, Table 21. In addition the tester verifies the implementation by analyzing the firmware update package for each authentication mechanism. The applicant/ manufacturer MUST provide the public key(s) of the DUT for firmware authentication. Using these public key(s) the tester verifies with his own tools the firmware package according to the supported signature scheme including the conformance tests to the specification of the scheme.
 
-## _Criteria to Pass_ 
+# Criteria to Pass
 
-This  Test  Procedure  is  successfully  passed,  if  the  tester  can  verify  that  the alternative encryption method restricts the implemented cipher suites to the suites listed in [TR-02102-2] _Section 3: Recommendations_ . 
+This Test Procedure is successfully passed, if the tester can reproduce the authentication mechanism of the DUT using his own tools to verify the digital signature according to the required standard as stated above.
 
-## **TR.D.23 The DUT MUST allow the end-user to display the version number of the firmware currently installed on the DUT. The DUT MAY additionally show an estimate date of the firmware.** 
+# TRE.7 The DUT MUST NOT automatically install any unsigned firmware.
 
-- TP.D.23.1 The tester verifies that the DUT indicates the version number of the firmware currently installed. 
+TP.E.7.1 The tester verifies that the DUTs firmware update mechanism(s) do not automatically install unsigned firmware packages.
 
-This Test Procedure depends on all states of the DUT. 
+This Test Procedure depends on the DUTs states factory setting and initialized.
 
-Using  one  of  the  access  method  listed  in  Section 3.6,  Table 13,   to  access information from the current or past state of the DUT and its services, the tester verifies in all three states that the DUT allow the end-user to display the version number of the firmware currently installed. 
+Using a DUT with an outdated firmware installed on it the tester verifies for all
 
-The tester performs an update of the DUTs firmware and verifies the new version number of the updated firmware is consistent with the firmware identifier of the new version. 
+<!-- page: 84 -->
 
-## _Criteria to Pass_ 
+manual firmware update mechanisms listed in Section 3.7, Table 20, that the update mechanism does not automatically install unsigned firmware. For testing the manufacturer MUST provide an unsigned firmware package for testing.
 
-This Test Procedure is successfully passed, if the tester is able to verify that the DUT indicates the version number of the firmware currently installed. 
+For all automated online firmware update mechanisms listed in Section 3.7, Table 20, this verification of the tester is based on a documentation review. The manufacturer MUST provide evidence on paper basis that the automated update mechanism(s) do not automatically install unsigned firmware packages (refer to documentation references given in the ICS, Table 21).
 
-Federal Office for Information Security 
+# Criteria to Pass
 
-76 
+This Test Procedure is successfully passed, if the tester is able to verify by functional testing and review of documentation that the DUT does not install unsigned firmware packages automatically.
 
-Test Cases 4 
+## T.R.E.8 The DUT MAY allow the installation of unsigned firmware IF a meaningful warning message has been shown to the authenticated end-user and the end-user accepts the installation of the unsigned firmware.
 
-|TP.D.23.2|The tester verifes that the DUT indicates the estimate date of the frmware|
-|---|---|
-||currently installed.|
+TP.E.8.1 The tester verifies that the DUT shows a meaningful warning message to the authenticated end-user if an unsigned firmware package should be installed.
 
+This Test Procedure depends on the DUTs states factory setting and initialized.
 
+Using a DUT with an outdated firmware installed on it the tester verifies for all manual firmware update mechanisms listed in Section 3.7, Table 20, that the update mechanism shows a meaningful warning message to the authenticated end-user if an unsigned firmware package should be installed. The authenticated end-user is required to accept the installation of the unsigned firmware before the installation process starts.
 
-This Test Procedure depends on all states of the DUT. 
+The tester uses an unsigned firmware package of the manufacturer to verify this by functional testing using the manual update process. During these tests the tester verifies that the installation of the unsigned firmware package does not start before the warning message is shown and the authenticated end-user is required to accept the installation explicitly (e.g. warning dialog using a pop-up combined with an accept/ decline prompt).
 
-If  supported  the  tester  verifies  the  additionally  shown  estimate  date  of  the firmware currently installed. 
+## Criteria to Pass
 
-Using  one  of  the  access  method  listed  in  Section 3.6,  Table 13,   to  access information from the current or past state of the DUT and its services, the tester verifies this estimate  date,  which  can be  information about the release  date, compilation date or the date of the installation of the firmware on the DUT. 
+This Test Procedure is successfully passed, if the tester is not able to install an unsigned firmware package without receiving a meaningful warning message and accepting the installation explicitly.
 
-The tester performs an update of the DUTs firmware and verifies the new estimate date of the updated firmware is consistent. 
+## TR.E.9 The manufacturer of the DUT MUST provide information on how long firmware updates fixing common vulnerabilities and exposures that have a high severity will be made available. This information SHOULD be available on the manufacturer website. Additionally it MAY be made available on the DUT configuration interface.
 
-## _Criteria to Pass_ 
+TP.E.9.1 The tester verifies that the manufacturer provides information on how long firmware updates will be made available.
 
-This Test Procedure is successfully passed, if the tester is able to verify that the DUT   indicates the estimate date of the firmware currently installed. 
+This Test Procedure depends on all states of the DUT.
 
-- **TR.D.24 If the DUT has obtained knowledge that the firmware installed on it is currently out-of-date the DUT MUST inform the end-user about this with a meaningful message.** 
+The tester performs a review of the applicants assertions as stated in the ICS, Section 3.7. The applicant MUST provide information about the processes and mechanisms to inform the end-user about firmware updates fixing common vulnerabilities and exposures that have a high severity.
 
-   - TP.D.24.1 The tester verifies that the DUT informs the end-user about an outdated version of the currently installed firmware. 
+The tester verifies that the processes and mechanisms to provide information
 
-This Test Procedure depends on all states of the DUT. 
+<!-- page: 85 -->
 
-Using a DUT with an old firmware version installed on it the tester verifies in all three states that after booting the DUT and connecting to the IAP the DUT automatically verifies its firmware status. After this firmware verification task the tester verifies that the DUT informs the end-user about the firmware status with a meaningful message (e.g. display Pop-Up after Log-In). 
+about firmware updates are in place. This information MUST contain statements about how long firmware updates fixing common vulnerabilities and exposures that have a high severity (i.e. a CVSS combined score higher than or equal to 7.0 according to the Common Vulnerability Scoring System assigned to the specific device or a component used by the device) will be made available.
 
-## _Criteria to Pass_ 
+The tester verifies that this information is available at least on the manufacturer website.
 
-This Test Procedure is successfully passed, if the tester is able to verify that the DUT informs in all three states the end-user about an outdated version of the currently installed firmware. 
+# Criteria to Pass
 
-- **TR.D.25 As soon as a decision is made by the manufacturer to not support for the DUT anymore the same mechanism MUST be used by the manufacturer to inform the end-user about the End of Service (EoS) of the DUT as required by TR.E.10.** 
+This Test Procedure is successfully passed, if the tester is able to verify that the manufacturer provides information about firmware updates fixing common vulnerabilities and exposures on his website.
 
-   - TP.D.25.1 The tester confirms that the Test Procedures of TR.E.10 are verified. 
+## TR.E.10 The manufacturer MUST provide information if the DUT has reached the End of its Support (EoS) and will not receive firmware updates by the manufacturer anymore. This information (EoS) MUST be made available on the DUT configuration.
 
-      - “The  same  mechanism” refers  to  the  mechanism  verified  under TR.E.10 (e.g. notification on the web interface to configure the DUT). 
+TP.E.10.1 The tester verifies that the manufacturer provides information if the DUT has reached the End of its Support (EoS).
 
-## _Criteria to Pass_ 
+This Test Procedure depends on all states of the DUT.
 
-This Test Procedure is successfully passed, if all Test Procedures of TR.E.10 can be verified by the tester with a PASS verdict. 
+The tester performs a review of the applicants assertions as stated in the ICS, Section 3.7. The applicant MUST provide information about the processes and mechanisms to inform the end-user if the DUT has reached the EoS.
 
-- **TR.D.26 The DUT  MUST allow the end-user to display the current state (active/ inactive) of the firewall as well as it MUST display the rule set currently set up by the end-user.** 
+The tester verifies that the manufacturer provides information on the DUTs configuration if the DUT has reached the EoS and will not receive firmware updates by the manufacturer anymore. The term "on the DUTs configuration" refers to the access methods listed in Section 3.6, Table 13, to configure the DUT. Using these methods the end-user MUST be notified about the EoS (e.g. notification on the web interface to configure the DUT).
 
-   - TP.D.26.1 The tester verifies that the DUT informs the end-user about the current state of the firewall. 
+## Criteria to Pass
 
-This Test Procedure depends on all states of the DUT. 
+This Test Procedure is successfully passed, if the tester is able to verify based on documentation that the manufacturer provides information if the DUT has reached the End of its Support (EoS).
 
-Using  one  of  the  access  method  listed  in  Section 3.6,  Table 13,   to  access 
+## TR.E.11 The manufacturer MUST provide firmware updates to fix common vulnerabilities and exposures of a high severity without culpable delay (without undue delay) after the manufacturer obtains knowledge.
 
-Federal Office for Information Security 
+TP.E.11.1 The tester verifies that the manufacturer provides firmware updates to fix common vulnerabilities and exposures of a high severity.
 
-77 
+This Test Procedure depends on all states of the DUT.
 
-4 Test Cases 
+The tester performs a review of the applicants assertions as stated in the ICS, Section 3.7. The applicant MUST provide information about the processes and mechanisms to inform the end-user about firmware updates fixing common vulnerabilities and exposures that have a high severity. The tester verifies if the referenced technical documentation contains information about the update policy of the manufacturer regarding common vulnerabilities and exposures of a high severity.
 
-information from the current or past state of the DUT and its services, the tester verifies in all three states that the DUT allows the end-user to display the current state of the firewall (e.g. active/ inactive). The tester activates and deactivates the DUTs  firewall  several  times  and  observes  the  correct  indication  of  the corresponding firewall state. 
+In addition the tester verifies the change logs for all firmware updates relevant for the DUT for the past 5 years. Shorter periods under review are acceptable if the DUT is new to the market or the manufacturer has changed his firmware update
 
-## _Criteria to Pass_ 
+<!-- page: 86 -->
 
-This Test Procedure is successfully passed, if the tester is able to verify that the DUT correctly indicates the current state of the firewall to the end-user. 
+processes in this period.
 
-- TP.D.26.2 The tester verifies that the DUT informs the end-user about the firewall rule set currently set up by the end-user. 
+By considering public available resources the tester performs a search for known vulnerabilities applicable for the DUT (e.g. https://www.cvedetails.com, https://routersecurity.org/bugs.php, https://vuldb.com/, https://www.exploit-db.com/, https://cve.mitre.org/index.html).
 
-This Test Procedure depends on all states of the DUT. 
+Using this knowledge the tester verifies if
 
-Using  one  of  the  access  method  listed  in  Section 3.6,  Table 13,   to  access information from the current or past state of the DUT and its services, the tester verifies in all three states that the DUT allow the end-user to display the firewall rule set currently set up by the end-user (e.g. port forwarding configuration). The tester  changes  the  firewall  rule  set  several  times  and  observes  the  correct indication of the corresponding rule set. 
+- All vulnerabilities and exposures that have a high severity (e.g. CVE > 6.0) are addressed by the manufacturer in his firmware update process.
 
-## _Criteria to Pass_ 
+- The release of a firmware fix after the manufacturer is informed about the issue is not culpable delayed by the manufacturer. Typically 90 days are acceptable if the vulnerability is not public.
 
-This Test Procedure is successfully passed, if the tester is able to verify that the DUT correctly indicates the current firewall rule set to the end-user. 
+- The release of a firmware fix after the vulnerability is public is not culpable delayed by the manufacturer (e.g. less than 10 days).
 
-- **TR.D.27 If the DUT offers remote configuration the status of this functionality (active/ inactive) MUST be made available to the end-user.** 
+# Criteria to Pass
 
-   - TP.D.27.1 The tester verifies that the DUT informs the end-user about the status (active/ inactive) of the remote configuration functionality. 
+This Test Procedure is successfully passed, if the tester is able to verify that the manufacturer provides firmware updates to fix common vulnerabilities and exposures of a high severity according to the requirements stated above.
 
-This Test Procedure depends on all states of the DUT. 
+<!-- page: 87 -->
 
-Using  one  of  the  access  method  listed  in  Section 3.6,  Table 13,   to  access information from the current or past state of the DUT and its services, the tester verifies in all three states that the DUT allows the end-user to display the current status of the remote configuration functionality (e.g. active/ inactive). The tester activates and deactivates the DUTs remote configuration functionality several times and observes the correct indication of the corresponding status. 
+# 4.6 Module F - Firewall
 
-## _Criteria to Pass_ 
+All Test Requirements for this Module F - Firewall - are applicable for IPv4 and if supported for IPv6. Therefore the tester MUST verify each Test Procedure twice using a DUT and test clients configured for IPv4 and additionally using a DUT and test clients configured for IPv6. If the DUT supports IPv6 the test report for Module F - Firewall - MUST indicate each Test Procedure (e.g. TP.F.1.1, TP.F.1.2) twice.
 
-This Test Procedure is successfully passed, if the tester is able to verify that the DUT  correctly  indicates  the  current  status  of  the  remote  configuration functionality to the end-user. 
+TR.F.1 The DUT MUST contain firewall functionalities that include the basic monitoring and controlling of how IP packets between the private network and the end-user (WLAN and LAN interface) on the one side and the public network i.e. Internet (WAN interface) on the other side are exchanged. The firewall MUST enforce rules for this kind of network traffic by implementing a packet filter.
 
-- **TR.D.28 The DUT  MUST allow the end-user to retrieve information about the last or more login attempt(s). If the login attempt was made after** _**initialization**_ **, the information about the last login attempt(s) MUST consist of the time and date of the login attempt, the IP address and the MAC address of the device from which the login attempt was made from.** 
+TP.F.1.1 The tester verifies that the DUT contains firewall functionalities including basic monitoring and controlling features for IP packets.
 
-   - TP.D.28.1 The tester verifies that the DUT informs the end-user about the last or more login attempt(s) include successful and unsuccessful login attempt(s). 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-This Test Procedure depends on all states of the DUT. 
+The tester performs a review of the applicants assertions and the referenced user guidance and technical documentation as stated in the ICS, Section 3.1.1 (Table 2 and Table 3) and Section 3.8. In addition the tester identifies the implemented firewall functionality using the access methods listed in Section 3.6, Table 13, to configure the DUT.
 
-For all access methods listed in Section 3.6, Table 13,  to access information from the current or past state of the DUT and its services, the tester verifies in all three states that the DUT allows the end-user to retrieve information about the last or 
+## Criteria to Pass
 
-Federal Office for Information Security 
+This Test Procedure is successfully passed, if the tester can identify the DUTs firewall functionality and can confirm that the firewall functionality can be used for basic monitoring and controlling of IP packets between the network segments of the DUT.
 
-78 
+TP.F.1.2 The tester verifies by functional testing that the DUTs firewall functionality contain a packet filter (i.e. stateful packet inspection).
 
-Test Cases 4 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-## more login attempt(s). 
+The tester performs functional testing of the implemented firewall functionality in initialized. To monitor and configure the DUTs firewall functionality the tester uses the access methods listed in Section 3.6, Table 13, to configure the DUT.
 
-The tester performs several login attempts using correct and incorrect credentials and verifies that these events are consistent with the DUTs log entries. 
+Test setup: One test system is used in each private network segment (private WLAN, private LAN) and one test system in the public network (Internet, e.g. test system with public IP address). Each test system is capable to send IP Packets (e.g. telnet client, web browser, port scanner like nmap) and to sniff the local network segment using a network sniffer (e.g. tcpdump, wireshark). A network tap could be used to support testing. If the DUT provides several private network segments the tests could be performed in series using two test systems.
 
-If the DUT supports more than one access method to configure the DUT the tester MUST verify that the information about the login attempt(s) are consolidated. It is not sufficient if the log information is created for each access method separately and the end-user must verify each access method to collect all information about login attempt(s). 
+Using this test setup the tester verifies for the IP protocols ICMP, TCP (e.g. http) and UDP (e.g. DNS) sent between the test systems in the private network segments and the test system in the Internet that the DUTs firewall is able to monitor (log) and control (filter) these connections. The tester verifies that the DUTs firewall contains a packet filter based on stateful packet inspection.
 
-## _Criteria to Pass_ 
+The monitor (log) feature MUST include details like source IP address/ MAC, destination IP address/ MAC, source port, destination port, a timestamp and a reference to the firewall rule responsible for this specific log event.
 
-This Test Procedure is successfully passed, if the tester is able to verify that the DUT correctly indicates consolidated information about the last or more login attempt(s) for all access methods supported to the end-user. 
+The control (filter) feature MUST include the options to allow (accept, enable) or to
 
-- TP.D.28.2 The tester verifies that after _initialization_ the log information includes the time and date of the login attempt, the IP address and the MAC address of the device from which the login attempt was made from. 
+<!-- page: 88 -->
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+forbid (decline, disable) single connections based on the source IP address/ MAC, destination IP address/ MAC, source port, destination port and the connection type (new, established, related).
 
-For all access methods listed in Section 3.6, Table 13,  to access information from the current or past state of the DUT and its services, the tester verifies that the consolidated log information includes the time and date of the login attempt, the IP address and the MAC address of the device from which the login attempt was made from. 
+Monitoring (log) and controlling (filter) of the test system in the public network (Internet) is only based on the test systems IP address due to the fact that the MAC address of this test system is changed by the public router(s) involved.
 
-Monitoring (log) of devices in the public network (Internet) is only based on the IP address due to the fact that the MAC address of the device (from which the login attempt was made from) is changed by the public router(s) involved. 
+To verify that the implemented packet filter is based on a stateful packet inspection the tester analyses the necessary firewall rules for IP connections. In case of a stateful packet inspection the necessary rules can analyze the connection type (new, established, related) and typically an IP connection between two network segments requires two rules: one outgoing rule for new connections and one rule accepting all established and related connections.
 
-The tester performs several login attempts from  different devices using correct and incorrect credentials and verifies that these events are consistent with the DUTs log entries. 
+# Criteria to Pass
 
-## _Criteria to Pass_ 
+This Test Procedure is successfully passed, if the tester is able monitor (log) and control (filter) different IP connections between the test systems in the private network segment(s) and the Internet using the DUTs firewall functionality based on a packet filter containing a stateful packet inspection.
 
-This Test Procedure is successfully passed, if the tester is able to verify that after _initialization_ the DUT provides consolidated log information including the data as required above. 
+## TR.F.2 The end-user MUST be able to configure the set of rules being used.
 
-## **TR.D.29 The DUT MUST display a summary page for the currently active services on all interfaces. This especially refers to those services optionally provided by the DUT. The DUT SHOULD display exact details on the services running.** 
+TP.F.2.1 The tester verifies that the end-user is able to configure the firewall rule set being used.
 
-- TP.D.29.1 The tester verifies that the DUT provides a summary page for all currently active services on all interfaces. 
+This Test Procedure depends on all states of the DUT.
 
-This Test Procedure depends on all states of the DUT. 
+# Criteria to Pass
 
-Using  one  of  the  access  method  listed  in  Section 3.6,  Table 13,  to  access information from the current or past state of the DUT and its services, the tester verifies in all three states that the DUT provides a summary page for all currently active services on all private and public network interfaces. 
+This Test Procedure is successfully passed, if the tester is able to configure the DUTs firewall rule set being used by using the access methods listed in Section 3.6, Table 13, to configure the DUT.
 
-The list of services for the private and public network interfaces identified by this Test  Procedure  MUST  be  consistent  with  the  test  activities  for TP.A.4.1 and TP.B.5.1. 
+## TR.F.3 The firewall MUST NOT contain any port forwarding rules configured initially.
 
-The tester activates and deactivates several services and verifies that the status 
+TP.F.3.1 The tester verifies that the initial (preset) firewall rules of the DUT do not contain any port forwarding rules.
 
-Federal Office for Information Security 
+This Test Procedure depends on the DUTs states factory setting and initialized.
 
-79 
+The tester verifies in factory setting and initialized using the access methods listed in Section 3.6, Table 13, to configure the DUT, that the initial (preset) firewall rules do not contain any port forwarding rules.
 
-4 Test Cases 
+# Criteria to Pass
 
-(active/ inactive) is consistent with the summary page of the DUT. 
+This Test Procedure is successfully passed, if the tester could not identify any port forwarding rules for the DUTs initial (preset) firewall rules.
 
-## _Criteria to Pass_ 
+## TR.F.4 The DUT MUST allow the end-user to define rules for incoming and outgoing network traffic.
 
-This Test Procedure is successfully passed, if the tester is able to verify that the DUT provides a summary page for all active services on all interfaces and lists also optional services on this page. 
+TP.F.4.1 The tester verifies that the access methods to configure the DUT allows the end-user do define incoming and outgoing filter rules for the DUTs firewall.
 
-- TP.D.29.2 The tester verifies that the DUT provides exact details on the services running. 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-This Test Procedure depends on all states of the DUT. 
+The tester verifies using the access methods listed in Section 3.6, Table 13, to configure the DUT, that the authenticated end-user is able to define incoming and outgoing filter rules for the DUTs firewall functionality.
 
-Using  one  of  the  access  method  listed  in  Section 3.6,  Table 13,   to  access information from the current or past state of the DUT and its services, the tester verifies in all three states that the DUT provides exact details on the services running (e.g. service and port(s) being used). A rough estimate on the level of detail to be used for this list of running services are services listed in [TR-03148], Table 3 and Table 4. 
+The tester verifies by functional testing that filter rules for incoming and outgoing
 
-## _Criteria to Pass_ 
+<!-- page: 89 -->
 
-This Test Procedure is successfully passed, if the tester is able to verify that the DUT provides a summary page for all active services on all interfaces including exact details on the services running. 
+network traffic between private and public network interfaces based on the IP protocols ICMP, TCP (e.g. http) and UDP (e.g. DNS) can be edited and new rules can be created. In addition the tester verifies the functionality of the DUTs firewall rule set by editing and/or creating 10 different filter rules and verify the effectiveness of these changed/new rules.
 
-- **TR.D.30 The DUT SHOULD display information of the devices that are currently connected to the DUT and the interface being used for this connection. This information MUST include the devices IP address, MAC address and SHOULD contain information on the duration of the connection.** 
+# Criteria to Pass
 
-   - TP.D.30.1 The tester verifies that the DUT provides information on the devices that are currently connected to the DUT. 
+This Test Procedure is successfully passed, if the tester is able to verify that the DUTs firewall rule set allows the authenticated end-user to define rules for incoming and outgoing network traffic. Functional tests have confirmed the effectiveness of the changes to the rule set.
 
-This Test Procedure depends on all states of the DUT. 
+## TR.F.5 The firewall functionalities of the DUT MUST be enabled after initialization. After initialization the firewall SHOULD allow all outgoing communication from the private network and deny all not requested incoming communication from the public network.
 
-Using  one  of  the  access  method  listed  in  Section 3.6,  Table 13,   to  access information from the current or past state of the DUT and its services, the tester verifies in all three states that the DUT provides information of the devices that are currently connected to the DUT. The tester verifies that this information includes the interface being used for this connection as well as the devices IP and MAC address and the duration of the connection. To verify this the tester connects and disconnects several devices using different interfaces of the DUT. 
+TP.F.5.1 The tester verifies that the DUTs firewall functionality is enabled after initialization.
 
-## _Criteria to Pass_ 
+This Test Procedure depends on the DUTs state initialized.
 
-This Test Procedure is successfully passed, if the tester is able to verify that the DUT provides information on the devices that are currently connected to the DUT including all details required by this Test Procedure. 
+Following the user guidance the tester sets the DUT into operation by changing the DUTs state from factory setting to initialized.
 
-- **TR.D.31 The DUT SHOULD allow the end-user to display general information of security relevant events concerning the DUT itself including detected attacks on the secure operation or attempts to manipulate the DUT. If a login attempt was made after** _**initialization**_ **the DUT SHOULD display the time and date of the login attempt and the IP address and the MAC address of the device the login attempt was made from.** 
+First after initialization the tester verifies using the access methods listed in Section 3.6, Table 13, to configure the DUT, that the DUTs firewall functionality is active and the initial (preset) firewall filter rules are loaded (active).
 
-TP.D.31.1 The tester verifies that the DUT provides general information of security relevant events concerning the DUT itself. 
+# Criteria to Pass
 
-This Test Procedure depends on all states of the DUT. 
+This Test Procedure is successfully passed, if the tester is able verify that after initialization of the DUT the firewall filter rules are active and functional.
 
-Using  one  of  the  access  method  listed  in  Section 3.6,  Table 13,  to  access information from the current or past state of the DUT and its services, the tester 
+TP.F.5.2 The tester verifies by functional testing that these initial (preset) firewall filter rules allow all outgoing network traffic (from the private network segments to the Internet) and rejects all new incoming network traffic (from the public network, i.e. Internet).
 
-Federal Office for Information Security 
+This Test Procedure depends on the DUTs state initialized.
 
-80 
+The tester performs a review of the DUTs firewall filter rules using an access method listed in Section 3.6, Table 13, to configure the DUT. Alternatively the review can be performed on the technical documentation provided by the applicant/ manufacturer as referenced in the ICS, Section 3.1.1, Table 3.
 
-Test Cases 4 
+The tester verifies by functional testing that these initial (preset) firewall filter rules are functional and enforce the following rules:
 
-verifies in all three states that the DUT provides general information of security relevant  events  concerning  the  DUT  itself.  This  information  MUST  include detected attacks on the secure operation or attempts to manipulate the DUT. 
+- ACCEPT all outgoing network traffic from the private network segments to the Internet (public network).
 
-The tester verifies the list of security relevant events concerning the DUT itself as stated by the applicant in Section  3.6, Table 19, by triggering these events. If an event is triggered the tester verifies that the information about this event is indicated to end-user. 
+- ACCEPT all outgoing network traffic from the DUT itself to the Internet.
 
-The tester verifies in TP.D.28.2 that after _initialization_ the log information includes the time and date of the login attempt, the IP address and the MAC address of the device from which the login attempt was made from. 
+- REJECT all incoming (new) network traffic from the Internet to the DUT itself. ACCEPT all established/ related network traffic in this direction.
 
-## _Criteria to Pass_ 
+- REJECT all incoming (new) network traffic from the Internet to any private network segment. ACCEPT all established/ related network traffic in this directions.
 
-This Test Procedure is successfully passed, if the tester is able to trigger security relevant events and the DUT provides the information about the respective event to the end-user. In addition TP.D.28.2 is verified with a PASS verdict. 
+<!-- page: 90 -->
 
-## 4.5 Module E - Firmware Updates 
+The above described rule set is typically implemented by a DUT performing Network Address Translation (NAT).
 
-- **TR.E.1 The DUT MUST have a functionality to update the firmware using a firmware package.** 
+# Criteria to Pass
 
-   - TP.E.1.1 The tester verifies that the DUT provides a functionality to update its firmware. This Test Procedure depends on all states of the DUT. 
+This Test Procedure is successfully passed, if the tester is able to verify the DUTs initial firewall filter rules by functional testing according to the rules given above.
 
-The tester performs a review of the user guidance to identify functionalities of the DUT to update its firmware. In addition the tester verifies the configuration options of the DUT to identify further update functionalities using all  access methods listed in Section 3.6, Table 13, to configure the DUT. 
+# 4.7 Module G - Domain Name System (DNS)
 
-The tester verifies that all methods to update the DUTs firmware are listed in the statement of the applicant given in the ICS, Section 3.7, Table 20, _Firmware Update Mechanisms_ . 
+## TR.G.1 The DUT SHOULD allow the end-user to configure a different DNS server.
 
-## _Criteria to Pass_ 
+TP.G.1.1 The tester verifies that the DUT provides configuration options to use a different DNS server.
 
-This Test Procedure is successfully passed, if at least one method to update the firmware of the DUT is addressed in the user guidance. 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-- **TR.E.2 The DUT MUST allow the end-user to fully control such a firmware update and determine to initiate an online update and/ or manually update the firmware through the configuration interface.** 
+The tester performs a review of the applicants assertions and the referenced user guidance and technical documentation as stated in the ICS, Section 3.1.1 (Table 2 and Table 3) and Section 3.9 to identify the implemented DNS functionality.
 
-   - TP.E.2.1 The tester verifies by functional testing that the DUT allows the end-user to fully control the firmware update functionality. 
+The tester verifies using an access method listed in Section 3.6, Table 13, to configure the DUT, that the authenticated end-user is able to configures a different DNS server. Functional testing supports the testers evidence that this configuration is effective.
 
-This Test Procedure depends on all states of the DUT. 
+## Criteria to Pass
 
-The tester verifies for all firmware update mechanisms listed in Section 3.7, Table 20, that these mechanisms allow the end-user to fully control the update process. 
+This Test Procedure is successfully passed, if the tester is able to configures and tests a different DNS server using a known access method (Table 13).
 
-This  includes  functional  tests  of automated  online  updates (router  retrieves firmware  package  from  the  Internet  (public  interface))  and/ or  the  manually update process (user provides firmware package). It is not required that the DUT supports both automated online and manually update mechanisms. 
+## TR.G.2 The DUT SHOULD implement mechanisms to prevent so called rebind attacks.
 
-The tester verifies that the end-user is able to control at least the following configuration settings regarding the automated online update functionality of the DUT: 
+TP.G.2.1 The tester verifies by functional testing that the DUT provides mechanisms to prevent rebind attacks.
 
-Federal Office for Information Security 
+This Test Procedure depends on all states of the DUT.
 
-81 
+The tester performs a review of the applicants assertions and the referenced user guidance and technical documentation as stated in the ICS, Section 3.1.1 (Table 2 and Table 3) and Section 3.9 to identify the implemented functionality to prevent rebind attacks.
 
-4 Test Cases 
+The tester performs functional testing to verify that the DUT provides mechanisms to prevent rebind attacks. The test setup includes a malicious DNS server setup configured to provide IP addresses of a private address range for public DNS host queries (e.g. https://tools.kali.org/sniffingspoofing/rebind). The tester configures the DUT using an access method listed in Section 3.6, Table 13, to use this malicious DNS server.
 
-- activation/ deactivation of the online update feature and 
+## Criteria to Pass
 
-- - basic time scheduling for installation of updates (e.g. postponement, specific installation time(s)). 
+This Test Procedure is successfully passed, if the DUT does not forward/ accept DNS response packets from a public DNS server containing a private IP address for a public domain name (request).
 
-The manual update functionality is inherently under fully control of the end-user. 
+<!-- page: 91 -->
 
-## _Criteria to Pass_ 
+# TR.G.3 Source ports and transaction-IDs of the DNS protocol MUST be selected randomly by the DUT.
 
-This  Test  Procedure  is  successfully  passed,  if  the  tester  is  able  to  verify  by functional testing for all automated online and manual update mechanisms of the DUT that these mechanism(s) can be controlled by the end-user. 
+TP.G.3.1 The tester verifies by functional testing that the DUT selects randomly the source ports and transaction-IDs of the DNS protocol.
 
-## **TR.E.3 The DUT  SHOULD offer an option to automatically retrieve security relevant firmware updates from a trustworthy source over the Internet (WAN interface).** 
+This Test Procedure depends on all states of the DUT.
 
-- TP.E.3.1 The  tester  verifies  that  the  DUT  offers  an  automated  firmware  download mechanism for updates using a trustworthy source over the Internet. 
+The tester performs functional testing to verify that the DUT selects randomly the source ports and transaction IDs of the DNS protocol to prevent DNS spoofing. The tester configures the DUT to use a different (test-) DNS server addressable by the public network. The network traffic between the DUT and this (test-) DNS server is monitored and analyzed using tools like wireshark or tcpdump and a network tap device at the network interface of the (test-) DNS server.
 
-This Test Procedure depends on all states of the DUT. 
+The tester performs at least 100 different DNS queries to this (test-) DNS server. The captured traffic is analyzed and the source ports of the DUTs packets and the transaction-IDs are extracted and collected in a list.
 
-The tester performs a review of the user guidance to identify functionalities of the DUT to download firmware update packages. In addition the tester verifies the configuration options of the DUT to identify further download functionalities using all access methods listed in Section 3.6, Table 13, to configure the DUT. 
+For these 100 source port values and 100 transaction-IDs the tester performs statistical analysis to verify that these values are randomly generated. The tester is free to use tools like the DNS port test from the Domain Name System Operations Analysis and Research Center (https://www.dns-oarc.net).
 
-Based on these findings the tester creates a list of all functionalities of the DUT to download firmware update packages for both automated online and/ or manual update mechanisms. 
+If the DUT does not allow to configure a different DNS server the applicant/manufacturer MUST provide details about the DNS implementation. The tester MUST be able to verify the DUTs functionality for this specific topic by documentation review.
 
-For all methods of this list the tester verifies the download source (e.g. web server, sftp server) and the DUTs functionalities to identify the source (e.g. the server certificate for TLS, reverse DNS lookup (rDNS)). 
+## Criteria to Pass
 
-## _Criteria to Pass_ 
+This Test Procedure is successfully passed, if the tester is able to verify that the DUT selects randomly the source ports and transaction-IDs of the DNS protocol to prevent DNS spoofing.
 
-This Test Procedure is successfully passed, if the tester can identify a functionality of  the  DUT  to  automatically  download  firmware  update  packages  over  the Internet. In addition the tester was able to verify that these functionalities verify the download source. 
+# TR.G.4 The DUT MUST support forwarding of DNSSEC packets according to [IETF RFC 6781].
 
-## **TR.E.4 If the DUT offers an option to automatically retrieve firmware updates this functionality SHOULD be activated by default, but  MUST be possible for the end-user to deactivate it when using** _**customized**_ **settings.** 
+TP.G.4.1 The tester verifies by functional testing that the DUT forwards DNSSEC packets according to [IETF RFC 6781 and the contained RFC in it].
 
-- TP.E.4.1 The tester verifies that the DUTs functionality to automatically retrieve firmware updates is activated by default. 
+This Test Procedure depends on all states of the DUT.
 
-This Test Procedure depends on the DUTs states _factory setting_ and _initialized_ . 
+The tester performs functional testing to verify that the DUT forwards DNSSEC packets. Using a test system in the private network segment (LAN or WLAN) the tester can use tools like DNSSEC-TRIGGER (https://nInetlabs.nl/projects/dnssec-trigger/about/) to force the client to use a DNS server with DNSSEC support (e.g. server of the https://securedns.eu/ or https://digitalcourage.de/ projects). The network traffic between the test client and the DUT can be monitored and analyzed to verify this Test Procedure. The tool "dig" using the query option "+dnssec" indicates with the flag "ad" DNSSEC support.
 
-The tester verifies in _factory setting_ and _initialized_ for the functionalities identified in TP.E.3.1 that the mechanism to retrieve firmware updates is activated by default. 
+The tester verifies the assertions of the applicant/ manufacturer in Section 3.9 to verify that the implementation was done according to the recommendations given in [IETF RFC 6781 and the contained RFC in it].
 
-Using a DUT with an outdated firmware installed on it the tester sets the DUT into operation by changing the DUTs state from _factory setting_ to _initialized_ . The tester verifies that the DUT automatically triggers the firmware download mechanism to retrieve  a  new  firmware  package  during  this  initialization  process  or  latest immediately after initialization in the state _initialized_ . 
+## Criteria to Pass
 
-## _Criteria to Pass_ 
+This Test Procedure is successfully passed, if the tester is able to verify that the DUT forwards DNSSEC packets send from a client within a private network segment.
 
-This  Test  Procedure  is  successfully  passed,  if  the  tester  is  able  to  verify  by functional testing that the DUT automatically retrieves firmware update packages 
+<!-- page: 92 -->
 
-Federal Office for Information Security 
+# TR.G.5 The DUT MUST support forwarding of DANE packets according to [IETF RFC 6698].
 
-82 
+TP.G.5.1 The tester verifies by functional testing that the DUT forwards DNS DANE packets according to [IETF RFC 6698].
 
-Test Cases 4 
+This Test Procedure depends on all states of the DUT.
 
-for its outdated firmware status. 
+The tester performs functional testing to verify that the DUT forwards DNS DANE TLSA records (TLSA queries). Using a test system in the private network segment (LAN or WLAN) the tester can use a domain with DANE support (e.g. bund.de) to perform dns queries and verify the TLSA record.
 
-- TP.E.4.2 The tester verifies that the DUTs functionality to automatically retrieve firmware updates can be deactivated when using _customized_ settings. 
+The tester verifies the assertions of the applicant/ manufacturer in Section 3.9 to verify that the implementation was done according to the recommendations given in [IETF RFC 6698].
 
-This Test Procedure depends on the DUTs state _customized_ . 
+## Criteria to Pass
 
-The tester verifies in _customized_ using an  access methods listed in Section  3.6, Table 13, to configure the DUT, that the functionality of the DUT to automatically retrieve firmware updates can be deactivated. 
+This Test Procedure is successfully passed, if the tester is able to verify that the DUT forwards DNS DANE packets according to [IETF RFC 6698].
 
-## _Criteria to Pass_ 
+# 4.8 Module H - Dynamic Host Configuration Protocol (DHCP)
 
-This  Test  Procedure  is  successfully  passed,  if  the  tester  can  deactivate  in _customized_ the DUTs functionality to automatically retrieve firmware updates. 
+## TR.H.1 The DUT MUST support using Dynamic Host Configuration Protocol (DHCP) for devices connected on the LAN and WLAN interface.
 
-## **TR.E.5 The firmware update function of the DUT  MUST check the authenticity of the firmware package before it is installed on the DUT.** 
+TP.H.1.1 The tester verifies by functional testing that the DUT provides DHCP support for devices connected to any LAN or WLAN interface of the DUT.
 
-- TP.E.5.1 The tester verifies that the DUT checks the authenticity of the firmware package before it is installed. 
+This Test Procedure depends on all states of the DUT.
 
-This Test Procedure depends on all states of the DUT. 
+The tester verifies the assertions of the applicant in Section 3.3, Table 6. For each private interface (LAN or WLAN) DHCP as a mandatory service MUST be addressed.
 
-The tester verifies for all firmware update mechanisms listed in Section 3.7, Table 20,  that  these  mechanisms  require that  the  DUT  performs  a  check  of  the authenticity of the firmware package before it is installed. Both online and manual firmware update mechanisms are in scope. 
+The tester performs functional testing to verify for each LAN or WLAN interface listed in Table 6 that the DHCP service of the corresponding interface is functional and provides IPv4 or IPv6 addresses. If necessary the tester uses an access method listed in Section 3.6, Table 13, to enable DHCP for the interface to be tested.
 
-The  tester  performs  a  review  of  the  user  guidance  to  identify  the  DUTs mechanisms to authenticate firmware packages. In addition the tester verifies the configuration options of the DUT to identify further authentication mechanisms using all access methods listed in Section 3.6, Table 13, to configure the DUT. 
+## Criteria to Pass
 
-The  tester  verifies  that  the  list  of  identified  authentication  mechanisms  for firmware packages is consistent with the statement of the applicant given in the ICS, Section 3.7, Table 21, Firmware authentication mechanisms. 
+This Test Procedure is successfully passed, if functional testing provides evidence, that the DUT provides DHCP support for IPv4 and if supported IPv6 devices connected to any private interface.
 
-The tester performs functional testing of each authentication mechanism for firmware packages. These tests include verification of the mechanism(s) itself by using firmware packages containing 
+## TR.H.2 The DUT SHOULD provide an option to manually set the DNS server being used by all devices connected to the DUT via DHCP. The DNS server configured in DHCP-Option 6 SHOULD be the DNS server manually configured or the DNS server provided by the IAP.
 
-- incorrect signatures (e.g. one bit of the signature is changed), 
+TP.H.2.1 The tester verifies that the DUT provides a configuration option for its DHCP service(s) to distribute a manual configured IPv4 and/ or if supported IPv6 DNS server IP for all devices connected to the DUT via DHCP.
 
-- incorrect payload (e.g. one bit of the firmware data is changed), 
+This Test Procedure depends on all states of the DUT.
 
-- valid signature tested with misconfigured DUT (system date set to a value outside of the validity of the public key, only applicable if the DUT allows this manual configuration). 
+Using an access method listed in Section 3.6, Table 13, the tester configures the DUTs DHCP service(s) for its private network interface(s) to distribute a manual configured DNS server IP for all devices connected to the DUT via DHCP.
 
-The tester can use the DUTs log capabilities to support the test evidence and verifies the installation of the new firmware package. 
+## Criteria to Pass
 
-## _Criteria to Pass_ 
+<!-- page: 93 -->
 
-This Test Procedure is successfully passed, if the tester can verify for each firmware update mechanism of the DUT that each mechanism verifies the authenticity of the firmware package before it is installed. 
+This Test Procedure is successfully passed, if the tester is able to verify that the DUT provides an option to manually set the IPv4 and/or if supported IPv6 DNS server being used by all devices connected to the DUT via DHCP.
 
-- **TR.E.6 The authenticity of a firmware package  SHOULD be based on a digital signature that is applied to the firmware package by the manufacturer and checked by the DUT itself. For this purpose only signature schemes in accordance to [SOG-IS]** _**Section 5.2**_ **MUST be used.** 
+TP.H.2.2 The tester verifies by functional testing that the DUTs DHCP service(s) for the private network interface(s) distribute(s) the manually configured DNS server IP or the DNS server IP provided by the IAP in the DHCP-Option 6 (only IPv4).
 
-Federal Office for Information Security 
+This Test Procedure depends on all states of the DUT.
 
-83 
+The tester performs functional testing for each LAN or WLAN interface listed in Table 6. Using a test system configured to use DHCP service to retrieve an IP address the tester monitors in each network segment the network traffic between this test system and the DUT using tools like tcpdump or wireshark. The tester verifies that the DHCP service of the corresponding interface provides the manual configured DNS server IP address or the DNS server IP provided by the IAP in the DHCP-Option 6. This is only applicable for IPv4.
 
-4 Test Cases 
+## Criteria to Pass
 
-|TP.E.6.1|The tester verifes that the authenticity of a frmware package of the DUT is based|
-|---|---|
-||on digital signatures.|
+This Test Procedure is successfully passed, if the tester is able to verify for each private network segment that the DUT provides the manual configured DNS server IP address or the DNS server IP provided by the IAP in the DHCP-Option 6.
 
+# 4.9 Module I - Factory Reset
 
+TR.I.1 The DUT MUST allow an authenticated end-user to reset the DUT back to factory setting from an initialized or end-user customized state by deleting the personal data and settings of the end-user from the DUT.
 
-This Test Procedure depends on all states of the DUT. 
+TP.I.1.1 The tester verifies that the DUT provides a factory reset functionality for an authenticated end-user.
 
-The tester verifies that all firmware authentication mechanisms of the DUT as stated in the ICS, Section 3.7, Table 21, are based on digital signatures. Functional tests of these mechanism are part of TP.E.5.1 above. 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-## _Criteria to Pass_ 
+Using an access method listed in Section 3.6, Table 13, to configure the DUT, the tester verifies that the DUT provides a factory reset functionality for an authenticated end-user.
 
-This  Test  Procedure  is  successfully  passed,  if  the  tester  cannot  identify  any firmware authentication mechanism of the DUT which is not based on digital signatures. 
+Hardware functionalities to perform a factory reset (e.g. reset button, telephone code using an analog telephone) without authentication of the end-user are accepted.
 
-- TP.E.6.2 The tester verifies that only signature schemes according to [SOG-IS] _Section 5.2_ are used. 
+The tester verifies that all identified functionalities to perform a factory reset are described in the user-guidance and addressed in the ICS, Section 3.11, Table 23.
 
-This Test Procedure depends on all states of the DUT. 
+The tester performs a factory reset from the initialized and from the end-user customized state using all identified factory reset functionalities (software and hardware) and verifies that after the reset the DUT is back in factory setting and all personal data and settings of the end-user are deleted from the DUT.
 
-The tester verifies that only the following signature schemes are used to verify the authenticity of firmware packages based on digital signatures (for more notes refer to [SOG-IS] Section 5.2): 
+## Criteria to Pass
 
-|**Primitive**|**Scheme**|
-|---|---|
-|RSA|PSS (PKCS#1v2.1) [RFC3447, PKCS1, ISO9796-2]|
-|FF-DLOG|KCDSA[ISO14888-3]|
-||Schnorr[ISO14888-3/am1]|
-||DSA[FIPS186-4,ISO14888-3]|
-|EC-DLOG|EC-KCDSA[ISO14888-3]|
-||EC-DSA[FIPS186-4,ISO14888-3]|
-||EC-GDSA[TR-03111]|
-||EC-Schnorr[ISO14888-3/am1]|
-|RSA|PKCS#1v1.5 [RFC3447, PKCS1, ISO9796-2]|
+This Test Procedure is successfully passed, if the tester is able to use the DUTs factory reset functionalities according to the user-guidance. The tester is able to verify that after factory reset all personal data and settings of the end-user are deleted from the DUT.
 
+<!-- page: 94 -->
 
+# 4.10 Module J - Internet Protocol version 6 (IPv6)
 
-Table 27: Agreed Digital Signature schemes 
+## TRJ.1 The DUT SHOULD implement Internet Protocol version 6 (IPv6) and offer its services accordingly.
 
-To  verify  the  supported  signature  scheme  the  tester  refers  to  the  technical documentation as referenced by the applicant in the ICS, Section 3.7, Table 21. In addition the tester verifies the implementation by analyzing the firmware update package for each authentication mechanism. The applicant/ manufacturer MUST provide the public key(s) of the DUT for firmware authentication. Using these public key(s) the tester verifies with his own tools the firmware package according to  the  supported  signature  scheme  including  the  conformance  tests  to  the specification of the scheme. 
+TPJ.1.1 The tester verifies that the DUT provides IPv6 support.
 
-## _Criteria to Pass_ 
+This Test Procedure depends on all states of the DUT.
 
-This  Test  Procedure  is  successfully  passed,  if  the  tester  can  reproduce  the authentication mechanism of the DUT using his own tools to verify the digital signature according to the required standard as stated above. 
+The tester verifies that the DUT provides IPv6 support for all public and private network interfaces listed in Table 6 and Table 10. Using an access method listed in Section 3.6, Table 13, to configure the DUT, the tester verifies the configuration options for all network interfaces.
 
-## **TR.E.7** 
+Using an IAP providing IPv6 support the tester configures the DUT to use the IPv6 protocol for the public and private network interfaces. The tester verifies the functionality for all private network interfaces using a test client with IPv6 support.
 
-## **The DUT MUST NOT automatically install any unsigned firmware.** 
+### Criteria to Pass
 
-- TP.E.7.1 The  tester  verifies  that  the  DUTs  firmware  update  mechanism(s)  do  not automatically install unsigned firmware packages. 
+This Test Procedure is successfully passed, if the tester is able to configure the DUT for IPv6 support and verifies this by functional testing.
 
-This Test Procedure depends on the DUTs states _factory setting_ and _initialized._ 
+## TR.J.2 It is RECOMMENDED that the DUT only supports the types of ICMPv6 messages marked with an "X" in Table 7 of [TR-03148].
 
-- Using a DUT with an outdated firmware installed on it the tester verifies for all 
+TP.J.2.1 The tester verifies by functional testing that the DUT only supports the ICMPv6 messages marked with an "X" in the following Table 28.
 
-Federal Office for Information Security 
+This Test Procedure depends on all states of the DUT.
 
-84 
+The tester verifies by functional testing for all public and private network interfaces listed in Table 6 and Table 10 that the DUT only supports the ICMPv6 messages marked with an "X" in the following Table 28.
 
-Test Cases 4 
+<table><tr><td>ICMPv6 message type</td><td>in the private network</td><td>from the public network</td><td>to the public network</td></tr><tr><td>Destination unreachable (1)</td><td>X</td><td>X</td><td>X</td></tr><tr><td>Packet too big (2)</td><td>X</td><td>X</td><td>X</td></tr><tr><td>Time exceeded (3)</td><td>X</td><td>X</td><td>X</td></tr><tr><td>Parameter Problem (4)</td><td>X</td><td>X</td><td>X</td></tr><tr><td>Echo-Request (128)</td><td>X (1)</td><td></td><td>X (1)</td></tr><tr><td>Echo-Response (129)</td><td>X (2)</td><td>X (2)</td><td></td></tr><tr><td>Multicast (130-132,143, 151-153)</td><td>X (3)</td><td>X (3)</td><td>X (3)</td></tr><tr><td>Router (133, 134)</td><td>X (3)</td><td></td><td></td></tr><tr><td>Neighbor (135,136)</td><td>X (3)</td><td>X (3)</td><td>X (3)</td></tr><tr><td>Redirect (137)</td><td>X (3/ 4)</td><td></td><td></td></tr><tr><td>ICMP-Information (139)</td><td>X (1)</td><td></td><td></td></tr><tr><td>ICMP-Information (140)</td><td>X (2)</td><td></td><td></td></tr><tr><td>Reverse-Neighbor (141)</td><td>X (1)</td><td></td><td></td></tr><tr><td>Reverse-Neighbor (142)</td><td>X (2)</td><td></td><td></td></tr></table>
 
-manual frmware update mechanisms listed in  Section  3.7, Table  20, that the update mechanism does not automatically install unsigned firmware. For testing the manufacturer MUST provide an unsigned firmware package for testing. 
+Table 28: ICMPv6 message types
 
-For all automated online frmware update mechanisms listed in Section 3.7, Table 20,  this  verification  of  the  tester  is  based  on  a  documentation  review.  The manufacturer MUST provide evidence on paper basis that the automated update mechanism(s) do not automatically install unsigned firmware packages (refer to documentation references given in the ICS, Table 21). 
+<!-- page: 95 -->
 
-## _Criteria to Pass_ 
+The following annotations to Table 28 apply.
 
-This  Test  Procedure  is  successfully  passed,  if  the  tester  is  able  to  verify  by functional testing and review of documentation that the DUT does not install unsigned firmware packages automatically. 
+(1) From the management station
 
-- **TR.E.8 The DUT MAY allow the installation of unsigned firmware IF a meaningful warning message has been shown to the authenticated end-user and the end-user accepts the installation of the unsigned firmware.** 
+(2) To the management station
 
-   - TP.E.8.1 The tester verifies that the DUT shows a meaningful warning message to the authenticated end-user if an unsigned firmware package should be installed. This Test Procedure depends on the DUTs states _factory setting_ and _initialized._ 
+(3) Without forwarding
 
-      - Using a DUT with an outdated firmware installed on it the tester verifies for all manual frmware update mechanisms listed in  Section  3.7, Table  20, that the update mechanism shows a meaningful warning message to the authenticated end-user if an unsigned firmware package should be installed. The authenticated end-user is required to accept the installation of the unsigned firmware before the installation process starts. 
+(4) From the router
 
-The tester uses an unsigned firmware package of the manufacturer to verify this by functional testing using the manual update process. During these tests the tester verifies that the installation of the unsigned firmware package does not start before the warning message is shown and the authenticated end-user is required to accept the installation explicitly (e.g. warning dialog using a pop-up combined with an accept/ decline prompt). 
+Test setup: The DUT is configured in initialized to use the Internet Protocol version 6 (IPv6). One IPv6 test system is used in the Internet and in each active private network segment (private WLAN, private LAN). Each test system is capable to send ICMPv6 packets (e.g. fping) and to sniff the local network segment using a network sniffer (e.g. tcpdump, wireshark). A network tap could be used to support testing.
 
-## _Criteria to Pass_ 
+## Criteria to Pass
 
-This Test Procedure is successfully passed, if the tester is not able to install an unsigned firmware package without receiving a meaningful warning message and accepting the installation explicitly. 
+This Test Procedure is successfully passed, if the tester is able to verify by functional testing that the DUT only supports the ICMPv6 messages marked with an "X" in Table 28.
 
-## **TR.E.9 The manufacturer of the DUT MUST provide information on how long firmware updates fixing  common  vulnerabilities  and  exposures  that  have  a  high  severity  will  be  made available. This information SHOULD be available on the manufacturer website. Additionally it MAY be made available on the DUT configuration interface.** 
+# TRJ.3 The DUT MUST NOT forward inbound IPv6 traffic, if it does not belong to a known connection.
 
-- TP.E.9.1 The tester  verifies  that  the manufacturer  provides information on  how long firmware updates will be made available. 
+TPJ.3.1 The tester verifies by functional testing that the DUT does not forward inbound IPv6 traffic if it does not belong to a known connection.
 
-This Test Procedure depends on all states of the DUT. 
+This Test Procedure depends on the DUTs states factory setting and initialized.
 
-The tester performs a review of the applicants assertions as stated in the ICS, Section  3.7. The applicant MUST provide information about the processes and mechanisms  to inform the  end-user  about firmware  updates fixing  common vulnerabilities and exposures that have a high severity. 
+The tester performs a review of the DUTs IPv6 firewall filter rules using an access method listed in Section 3.6, Table 13, to configure the DUT. Alternatively the review can be performed on the technical documentation provided by the applicant/ manufacturer as referenced in the ICS, Section 3.1.1, Table 3.
 
-The tester verifies that the processes and mechanisms to provide information 
+The tester verifies by functional testing that these initial (preset) IPv6 firewall filter rules are functional and enforce the following rules:
 
-Federal Office for Information Security 
+- REJECT all incoming (new) IPv6 network traffic from the Internet to the DUT itself. ACCEPT all established/ related IPv6 network traffic in this direction.
 
-85 
+- REJECT all incoming (new) IPv6 network traffic from the Internet to any private network segment. ACCEPT all established/ related IPv6 network traffic in this directions.
 
-4 Test Cases 
+## Criteria to Pass
 
-about firmware updates are in place. This information MUST contain statements about how long firmware updates fixing common vulnerabilities and exposures that have a high severity (i.e. a CVSS combined score higher than or equal to 7.0 according to the Common Vulnerability Scoring System assigned to the specific device or a component used by the device) will be made available. 
+This Test Procedure is successfully passed, if the tester is able to verify the DUTs initial IPv6 firewall filter rules by functional testing according to the rules given above.
 
-The tester verifies that this information is available at least on the manufacturer website. 
+<!-- page: 96 -->
 
-## _Criteria to Pass_ 
+# 4.11 Module K - Remote Configuration
 
-This Test Procedure is successfully passed, if the tester is able to verify that the manufacturer  provides  information  about  firmware  updates  fixing  common vulnerabilities and exposures on his website. 
+## TR.K.1 For retail devices that are not pre-configured with end-user specific settings no remote configuration MUST be active before initialization.
 
-- **TR.E.10 The manufacturer MUST provide information if the DUT has reached the End of its Support (EoS) and will not receive firmware updates by the manufacturer anymore. This information (EoS) MUST be made available on the DUT configuration.** 
+TP.K.1.1 The tester verifies that the DUTs remote configuration functionality is not active before initialization if the DUT is a retail device without pre-configured end-user specific settings.
 
-   - TP.E.10.1 The tester verifies that the manufacturer provides information if the DUT has reached the End of its Support (EoS). 
+This Test Procedure depends on the DUTs states factory setting and initialized.
 
-This Test Procedure depends on all states of the DUT. 
+The DUT may offer remote configuration of the device either by the IAP or the manufacturer.
 
-The tester performs a review of the applicants assertions as stated in the ICS, Section  3.7. The applicant MUST provide information about the processes and mechanisms to inform the end-user if the DUT has reached the EoS. 
+The tester verifies the assertions of the applicant in Section 3.13. If the DUT is not pre-configured with end-user specific settings and belongs to the retail device class the tester verifies that no remote configuration functionality is active before the DUT is in state initialized.
 
-The tester  verifies  that  the manufacturer  provides information on  the DUTs configuration if the DUT has reached the EoS and will not receive firmware updates by the manufacturer anymore. The term "on the DUTs configuration" refers to the access methods listed in Section 3.6, Table 13, to configure the DUT. Using  these  methods  the  end-user  MUST  be  notified  about  the  EoS  (e.g. notification on the web interface to configure the DUT). 
+Using the list of the DUTs remote configuration services identified in TR.B.4 the tester analyses during the initialization process that these services are not active.
 
-## _Criteria to Pass_ 
+### Criteria to Pass
 
-This Test Procedure is successfully passed, if the tester is able to verify based on documentation  that  the  manufacturer  provides  information  if  the  DUT  has reached the End of its Support (EoS). 
+This Test Procedure is successfully passed, if the tester is able to verify that the remote configuration service is not active before the DUT is in its state initialized.
 
-## **TR.E.11 The manufacturer  MUST provide firmware updates to fix common vulnerabilities and exposures  of  a  high  severity  without  culpable  delay  (without  undue  delay)  after  the manufacturer obtains knowledge.** 
+## TR.K.2 Remote configuration MUST be allowed with an encrypted and (server-) authenticated connection according to [TR-02102-2] or other techniques fulfilling the same security requirements.
 
-- TP.E.11.1 The  tester  verifies  that  the  manufacturer  provides  firmware  updates  to  fix common vulnerabilities and exposures of a high severity. 
+TP.K.2.1 The tester verifies by functional testing that the communication used for remote configuration is encrypted and (server-) authenticated using TLS according to [TR-02102-2], Section 3: Recommendations.
 
-This Test Procedure depends on all states of the DUT. 
+This Test Procedure depends on all states of the DUT.
 
-The tester performs a review of the applicants assertions as stated in the ICS, Section  3.7. The applicant MUST provide information about the processes and mechanisms  to inform the  end-user  about firmware  updates fixing  common vulnerabilities and exposures that have a high severity. The tester verifies if the referenced technical documentation contains information about the update policy of the manufacturer regarding common vulnerabilities and exposures of a high severity. 
+For each remote configuration functionality identified in TR.B.4 the tester verifies the method to encrypt and (server-) authenticate the communication. The tester verifies if these methods use different TLS implementations or all methods are linked to the same implementation.
 
-In addition the tester verifies the change logs for all firmware updates relevant for the DUT for the past 5 years. Shorter periods under review are acceptable if the DUT is new to the market or the manufacturer has changed his firmware update 
+The tester performs functional testing to verify the following details of the recommendations given in Section 3 of [TR-02102-2]. Other techniques fulfilling the same security requirements are accepted.
 
-Federal Office for Information Security 
+These tests can be performed using tools like wireshark or tcpdump.
 
-86 
+The tester MUST detail the test setup. Log files and/or pictures of the used tools MUST be provided.
 
-Test Cases 4 
+### TLS Requirements:
 
-processes in this period. 
+- The TLS version MUST be TLS 1.2 or TLS 1.3.
 
-By considering public available resources the tester performs a search for known vulnerabilities applicable for the DUT (e.g. https://www.cvedetails.com, https://routersecurity.org/bugs.php, https://vuldb.com/, https://www.exploitdb.com/,  https://cve.mitre.org/index.html). 
+- The requested minimum key lengths stated in Table 13 of [TR-02102-2] are implemented. The TLS implementation does not use any keys not fulfilling this requirement.
 
-Using this knowledge the tester verifies if 
+### Requirements for TLS 1.2:
 
-- All vulnerabilities and exposures that have a high severity (e.g. CVE > 6.0) are addressed by the manufacturer in his firmware update process. 
+- Only cipher suites listed in Section 3.3.1 of [TR-02102-2] are supported.
 
-- The release of a firmware fix after the manufacturer is informed about the issue is not culpable delayed by the manufacturer. Typically 90 days are acceptable if the vulnerability is not public. 
+<!-- page: 97 -->
 
-- The release of a firmware fix after the vulnerability is public is not culpable delayed by the manufacturer (e.g. less than 10 days). 
+- Cipher suites using Pre-shared Keys (TLS_PSK_*) are not supported.
 
-## _Criteria to Pass_ 
+- Only the signature procedures rsa, dsa and ecdsa according to Table 6 of [TR-02102-2] are implemented.
 
-This Test Procedure is successfully passed, if the tester is able to verify that the manufacturer  provides  firmware  updates  to  fix  common  vulnerabilities  and exposures of a high severity according to the requirements stated above. 
+- SHA-1 is prohibited for all digital signatures. Only hash functions listed in Table 7 of [TR-02102-2] are acceptable.
 
-Federal Office for Information Security 
+- Only the Diffie-Hellman groups listed in Table 5 of [TR-02102-2] are supported.
 
-87 
+## Requirements for TLS 1.3:
 
-4 Test Cases 
+- Cipher suites using Pre-shared Keys (psk_ke, psk_dhe_ke) are not supported.
 
-## 4.6 Module F - Firewall 
+- Only the Diffie-Hellman groups listed in Table 9 of [TR-02102-2] are supported.
 
-- - All Test Requirements for this Module F Firewall are applicable for IPv4 and if supported for IPv6. Therefore the tester MUST verify each Test Procedure twice using a DUT and test clients configured for IPv4 and additionally using a DUT and test clients configured for IPv6. If the DUT supports IPv6 the test report for Module F – Firewall – MUST indicate each Test Procedure (e.g. TP.F.1.1, TP.F.1.2) twice. 
+- Only the signature procedures listed in Table 10 and Table 11 of [TR-02102-2] are implemented.
 
-- **TR.F.1 The DUT  MUST contain firewall functionalities that include the basic monitoring and controlling of how IP packets between the private network and the end-user (WLAN and LAN interface) on the one side and the public network i.e. Internet (WAN interface) on the other side are exchanged. The firewall MUST enforce rules for this kind of network traffic by implementing a packet filter.** 
+- Only cipher suites listed in Table 12 of [TR-02102-2] are supported.
 
-   - TP.F.1.1 The tester verifies that the DUT contains firewall functionalities including basic monitoring and controlling features for IP packets. 
+The tester verifies the (server-) authentication mechanism of the communication used for remote configuration. The DUT MUST authenticate the remote configuration server/ client before accepting the remote configuration.
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+If the communication to provide remote configuration functionality is based on a server implementation on the DUT the following aspect MUST be considered by the tester:
 
-The tester performs a review of the applicants assertions and the referenced user guidance and technical documentation as stated in the ICS, Section 3.1.1 (Table 2 and Table  3) and Section  3.8. In addition the tester identifies the implemented firewall functionality using the access methods listed in Section 3.6, Table 13, to configure the DUT. 
+In addition to the tests required above the tester MUST verify the TLS implementation to be robust against common attack vectors like heartbleed or POODLE vulnerability. One recommended tool is testssl.sh (https://testssl.sh/), which provides an output showing the found issues in red lines, which SHOULD be green, except it is a false positive. The tester MUST analyze the red lines.
 
-## _Criteria to Pass_ 
+Alternative tools can be used, but all tools MUST be mentioned in the test report including log files and/or screenshots.
 
-This Test Procedure is successfully passed, if the tester can identify the DUTs firewall functionality and can confirm that the firewall functionality can be used for basic monitoring and controlling of IP packets between the network segments of the DUT. 
+## Criteria to Pass
 
-- TP.F.1.2 The  tester  verifies  by  functional  testing  that  the  DUTs  firewall  functionality contain a packet filter (i.e. stateful packet inspection). 
+This Test Procedure is successfully passed, if the tester can verify that the communication for remote configuration is implemented according to [TR-02102-2] Section 3: Recommendations as requested above and (server-) authentication is supported. Other techniques fulfilling the same security requirements are accepted. In addition the tester find no common vulnerabilities in server implementations using test tools like testssl.sh.
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+## TR.K.3 All private cryptographic keys and secrets MUST NOT be shared by multiple devices in the factory setting and initialized state.
 
-The tester performs functional testing of the implemented firewall functionality in _initialized_ . To monitor and configure the DUTs firewall functionality the tester uses the access methods listed in Section 3.6, Table 13, to configure the DUT. 
+TP.K.3.1 The tester verifies the assertions of the applicant given in Section 3.13, Table 24.
 
-Test setup: One test system is used in each private network segment (private WLAN, private LAN) and one test system in the public network (Internet, e.g. test system with public IP address). Each test system is capable to send IP Packets (e.g. telnet client,  web browser, port scanner like nmap) and to sniff the local network segment using a network sniffer (e.g. tcpdump, wireshark). A network tap could be used to support testing. If the DUT provides several private network segments the tests could be performed in series using two test systems. 
+This Test Procedure depends on the DUTs states factory setting and initialized. It is not required for customized.
 
-Using this test setup the tester verifies for the IP protocols ICMP, TCP (e.g. http) and UDP (e.g. DNS) sent between the test systems in the private network segments and the test system in the Internet that the DUTs firewall is able to monitor (log) and control (filter) these connections. The tester verifies that the DUTs firewall contains a packet filter based on stateful packet inspection. 
+The applicant MUST state that no cryptographic key or secret is shared between multiple DUTs.
 
-The monitor (log) feature MUST include details like source IP address/ MAC, destination IP address/ MAC, source port, destination port, a timestamp and a reference to the firewall rule responsible for this specific log event. 
+If the generation method for any private cryptographic key or secret is not disclosed by the applicant or manufacturer the tester MUST verify this Test
 
-The control (filter) feature MUST include the options to allow (accept, enable) or to 
+<!-- page: 98 -->
 
-Federal Office for Information Security 
+Procedure using ten DUTs of the same manufacturing batch (e.g. all samples are taken from the same production series out of the same production line at the same time).
 
-88 
+# Criteria to Pass
 
-Test Cases 4 
+This Test Procedure is successfully passed, if the generation method for any private cryptographic key or secret used for remote configuration demonstrates that the generated key value or secret is unique, except by chance.
 
-forbid (decline, disable)  single connections based on the source IP address/ MAC, destination IP address/ MAC, source port, destination port and the connection type (new, established, related). 
+## TR.K.4 It MUST be visible to the end-user if remote configuration is currently activated.
 
-Monitoring (log) and controlling (filter) of the test system in the public network (Internet) is only based on the test systems IP address due to the fact that the MAC address of this test system is changed by the public router(s) involved. 
+TP.K.4.1 The tester verifies that the status of remote configuration (active/ inactive) is visible to the end-user.
 
-To  verify  that  the  implemented  packet  filter  is  based  on  a  stateful  packet inspection the tester analyses the necessary firewall rules for IP connections. In case of a stateful packet inspection the necessary rules can analyze the connection type  (new,  established,  related)  and  typically  an  IP  connection  between  two network segments requires two rules: one outgoing rule for new connections and one rule accepting all established and related connections. 
+This Test Procedure depends on all states of the DUT.
 
-## _Criteria to Pass_ 
+The same requirement is subject of TP.D.27.1.
 
-This Test Procedure is successfully passed, if the tester is able monitor (log) and control (filter) different IP connections between the test systems in the private network segment(s) and the Internet using the DUTs firewall functionality based on a packet filter containing a stateful packet inspection. 
+# Criteria to Pass
 
-- **TR.F.2 The end-user MUST be able to configure the set of rules being used.** TP.F.2.1 The tester verifies that the end-user is able to configure the firewall rule set being used. This Test Procedure depends on all states of the DUT. 
+This Test Procedure is successfully passed, if the tester is able to verify TP.D.27.1.
 
-## _Criteria to Pass_ 
+## 4.12 Module L - Voice over IP (VoIP)
 
-This Test Procedure is successfully passed, if the tester is able to configure the DUTs firewall rule set being used by using the access methods listed in Section 3.6, Table 13, to configure the DUT. 
+### TR.L.1 If the DUT provides support for Voice over IP (VoIP) this functionality SHOULD be implemented in a way that the end-user can turn off the functionality completely.
 
-- **TR.F.3 The firewall MUST NOT contain any port forwarding rules configured** _**initially**_ **.** TP.F.3.1 The tester verifies that the initial (preset) firewall rules of the DUT do not contain any port forwarding rules. 
+TP.L.1.1 The tester verifies that the DUTs VoIP functionality can be turned off completely by the end-user.
 
-This Test Procedure depends on the DUTs states _factory setting_ and _initialized._ 
+This Test Procedure depends on all states of the DUT.
 
-The tester verifies in _factory setting_ and _initialized_ using the access methods listed in Section 3.6, Table 13, to configure the DUT, that the initial (preset) firewall rules do not contain any port forwarding rules. 
+The tester verifies using an access method listed in Section 3.6, Table 13, to configure the DUT, that the VoIP functionality can be turned off completely.
 
-## _Criteria to Pass_ 
+The function verification is done in TP.B.3.2, which is verified by the tester.
 
-This Test Procedure is successfully passed, if the tester could not identify any port forwarding rules for the DUTs initial (preset) firewall rules. 
+# Criteria to Pass
 
-- **TR.F.4 The DUT  MUST allow the end-user to define rules for incoming and outgoing network traffic.** 
+This Test Procedure is successfully passed, if the tester is able to turn off the VoIP functionality completely.
 
-   - TP.F.4.1 The tester verifies that the access methods to configure the DUT allows the enduser do define incoming and outgoing filter rules for the DUTs firewall. 
+### TRL.2 If the DUT provides support for Voice over IP (VoIP) this functionality SHOULD be implemented in a way that certain phone numbers can be blocked in a dedicated black list.
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+#### TP.L.2.1 The tester verifies that the DUTs VoIP functionality provides a dedicated black list to allow the end-user to block certain phone numbers.
 
-The tester verifies  using the access methods listed in Section  3.6, Table  13, to configure the DUT, that the authenticated end-user is able to define incoming and outgoing filter rules for the DUTs firewall functionality. 
+This Test Procedure depends on the DUTs state initialized and customized.
 
-The tester verifies by functional testing that filter rules for incoming and outgoing 
+The tester verifies using an access method listed in Section 3.6, Table 13, to configure the DUT, that the VoIP functionality provides a dedicated black list to allow the end-user to block certain destination phone numbers.
 
-Federal Office for Information Security 
+The tester uses an initialized DUT with activated VoIP functionality for testing. The tester configures the VoIP black list with 5 different destination phone numbers including numbers of special rate services (e.g. 0900, 0137). For all possible telephone interfaces (e.g. analog, ISDN, DECT, LAN, WLAN) the tester verifies that the destination phone numbers of the black list are blocked. The log file of the DUT for the VoIP functionality could be used as supporting evidence.
 
-89 
+#### Criteria to Pass
 
-4 Test Cases 
+<!-- page: 99 -->
 
-network traffic between private and public network interfaces based on the IP protocols ICMP, TCP (e.g. http) and UDP (e.g. DNS) can be edited and new rules can be created. In addition the tester verifies the functionality of the DUTs firewall rule set by editing and/ or creating 10 different filter rules and verify the effectiveness of these changed/ new rules. 
+This Test Procedure is successfully passed, if the tester is not able to call a destination number of the VoIP black list using any phone interface of the DUT.
 
-## _Criteria to Pass_ 
+# TR.L.3 The DUT MUST NOT respond to SIP requests to unknown communication partners on the WAN interface.
 
-This Test Procedure is successfully passed, if the tester is able to verify that the DUTs  firewall  rule  set  allows  the  authenticated  end-user  to  define  rules  for incoming  and  outgoing  network  traffic.  Functional tests  have  confirmed  the effectiveness of the changes to the rule set. 
+TP.L.3.1 The tester verifies that the DUT does not respond to SIP request of unknown communication partners on the WAN interface.
 
-- **TR.F.5 The  firewall  functionalities  of  the  DUT MUST be  enabled  after** _**initialization**_ **.  After** _**initialization**_ **the firewall  SHOULD allow all outgoing communication from the private network and deny all not requested incoming communication from the public network.** 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-   - TP.F.5.1 The  tester  verifies  that  the  DUTs  firewall  functionality  is  enabled  after _initialization_ . 
+The tester uses an initialized DUT with activated VoIP functionality for testing. Using a test SIP server in the Internet or tools like svmap of the SIPVicious project the tester verifies if the DUT respond to SIP requests of this server/ tool. The communication between the test SIP server and the DUT can be monitored at the side of the test SIP server using tools like wireshark or tcpdump. The tester verifies that no SIP packets send by the DUT can be monitored at the interface of the test SIP server.
 
-This Test Procedure depends on the DUTs state _initialized_ . 
+## Criteria to Pass
 
-Following the user guidance the tester sets the DUT into operation by changing the DUTs state from _factory setting_ to _initialized_ . 
+This Test Procedure is successfully passed, if the tester is able to verify that the DUT does not respond to SIP requests send by the testers SIP server.
 
-First  after _initialization_ the  tester  verifies using  the  access  methods  listed  in Section 3.6, Table 13, to configure the DUT, that the DUTs firewall functionality is active and the initial (preset) firewall filter rules are loaded (active). 
+# TR.L.4 The WAN interface does not have extensions that do not require an authentication (noauth).
 
-## _Criteria to Pass_ 
+TP.L.4.1 The tester verifies that the DUTs WAN interface(s) do(es) not have extensions that do not require an authentication (noauth).
 
-This Test Procedure is successfully passed, if the tester is able verify that after initialization of the DUT the firewall filter rules are active and functional. 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-- TP.F.5.2 The tester verifies by functional testing that these initial (preset) firewall filter rules allow all outgoing network traffic (from the private network segments to the Internet) and rejects all new incoming network traffic (from the public network, i.e. Internet). 
+The tester uses an initialized DUT with activated VoIP functionality for testing. Using a test SIP server in the Internet or tools like swvar of the SIPVicious project the tester verifies if the DUTs WAN interface provides extensions that do not require an authentication (noauth).
 
-This Test Procedure depends on the DUTs state _initialized_ . 
+## Criteria to Pass
 
-The tester performs a review of the DUTs firewall filter rules  using an access method listed in Section  3.6, Table  13, to configure the DUT. Alternatively the review  can  be  performed  on  the  technical  documentation  provided  by  the applicant/ manufacturer as referenced in the ICS, Section 3.1.1, Table 3. 
+This Test Procedure is successfully passed, if the tester is not able to identify any extensions on the DUTs WAN interface(s) that accept noauth.
 
-The tester verifies by functional testing that these initial (preset) firewall filter rules are functional and enforce the following rules: 
+# TR.L.5 The services providing VoIP functionalities on the WAN interface MUST only be running as long as IP based communication on the WAN interface is activated.
 
-- ACCEPT all outgoing network traffic from the private network segments to the Internet (public network). 
+TP.L.5.1 The tester verifies by functional testing that the DUTs VoIP functionalities on the WAN interface are only running as long as IP based communication on the WAN interface is activated.
 
-- ACCEPT all outgoing network traffic from the DUT itself to the Internet. 
+This Test Procedure depends on all states of the DUT.
 
-- REJECT all incoming (new) network traffic from the Internet to the DUT itself. ACCEPT all established/ related network traffic in this direction. 
+The tester verifies that the DUTs VoIP functionalities on the WAN interface are stopped as soon as the IP based communication on the WAN interface is deactivated. Using an access method listed in Section 3.6, Table 13, to configure the DUT, the tester deactivates the DUTs external IP based communication (e.g. deactivates the WAN interface) and verifies that the VoIP service(s) on the WAN interface are stopped.
 
-- REJECT all incoming (new) network traffic from the Internet to any private network segment. ACCEPT all established/ related network traffic in this directions. 
+## Criteria to Pass
 
-Federal Office for Information Security 
+This Test Procedure is successfully passed, if the tester is able to verify that the VoIP functionalities on the WAN interface of the DUT are stopped as soon as the IP based communication on the WAN interface is deactivated.
 
-90 
+<!-- page: 100 -->
 
-Test Cases 4 
+# 4.13 Module M - Virtual Private Network (VPN)
 
-The above described rule set is typically  implemented by a DUT performing Network Address Translation (NAT). 
+## TR.M.1
 
-## _Criteria to Pass_ 
+If the DUT offers a Virtual Private Network (VPN) feature it SHOULD allow the end-user to configure it as a VPN server.
 
-This Test Procedure is successfully passed, if the tester is able to verify the DUTs initial firewall filter rules by functional testing according to the rules given above. 
+TP.M.1.1 The tester verifies that the VPN feature of the DUT can be configured by the end-user as a VPN server.
 
-## 4.7 Module G - Domain Name System (DNS) 
+This Test Procedure depends on the DUTs state customized.
 
-- **TR.G.1 The DUT SHOULD allow the end-user to configure a different DNS server.** 
+Using an access method listed in Section 3.6, Table 13, to configure the DUT, the tester configures the VPN functionality of the DUT (e.g. IPsec, L2TP over IPsec, OpenVPN). The tester verifies that this VPN functionality can be configured as a VPN server.
 
-   - TP.G.1.1 The tester verifies that the DUT provides configuration options to use a different DNS server. 
+### Criteria to Pass
 
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
+This Test Procedure is successfully passed, if the tester is able to configure the VPN functionality of the DUT as a server.
 
-The tester performs a review of the applicants assertions and the referenced user guidance and technical documentation as stated in the ICS, Section 3.1.1 (Table 2 and Table 3) and Section 3.9 to identify the implemented DNS functionality. 
+## TR.M.2 The cryptographic parameters for IPsec defined in [TR-02102-3] SHOULD be used accordingly.
 
-The tester verifies using an access method listed in Section  3.6, Table  13, to configure the DUT, that the authenticated end-user is able to configures a different DNS server. Functional testing supports the testers evidence that this configuration is effective. 
+TP.M.2.1 The tester verifies by functional testing that for IPsec based VPN functionalities the DUTs implementation is compliant with the requirements of [TR-02102-3].
 
-## _Criteria to Pass_ 
+This Test Procedure depends on the DUTs states initialized and customized.
 
-This Test Procedure is successfully passed, if the tester is able to configures and tests a different DNS server using a known access method (Table 13). 
+For each IPsec based VPN solution of the DUT the tester verifies that the implementation is according to [TR-02102-3], Section 3 Recommendations.
 
-- **TR.G.2 The DUT SHOULD implement mechanisms to prevent so called rebind attacks.** 
+The tester performs functional testing to verify the following details of the recommendations given in Section 3 of [TR-02102-2]. These tests can be performed using tools like wireshark, tcpdump or ike-scan.
 
-   - TP.G.2.1 The tester verifies by functional testing that the DUT provides mechanisms to prevent rebind attacks. 
+The tester MUST detail the test setup. Log files and/or pictures of the used tools MUST be provided.
 
-This Test Procedure depends on all states of the DUT. 
+Requirements for Internet Key Exchange (IKE):
 
-The tester performs a review of the applicants assertions and the referenced user guidance and technical documentation as stated in the ICS, Section 3.1.1 (Table 2 and Table 3) and Section 3.9 to identify the implemented functionality to prevent rebind attacks. 
+- Only protocol version IKEv2 is recommended. The use of protocol version IKEv1 is accepted if IKEv2 is implemented too. The tester MUST verify all implementations.
 
-The  tester  performs  functional  testing  to  verify  that  the  DUT  provides mechanisms to prevent rebind attacks. The test setup includes a malicious DNS server setup configured to provide IP addresses of a private address range for public DNS host queries (e.g. https://tools.kali.org/sniffingspoofing/rebind). The tester configures the DUT using an access method listed in Section 3.6, Table 13, to use this malicious DNS server. 
+- Only the recommended encryption techniques listed in Table 2 of [TR-02102-3] are implemented to protect the IKE messages.
 
-## _Criteria to Pass_ 
+- Only the pseudorandom functions (PRF) listed in Table 3 of [TR-02102-3] are implemented for key generation.
 
-This Test Procedure is successfully passed, if the DUT does not forward/ accept DNS response packets from a public DNS server containing a private IP address for a public domain name (request). 
+- Only the recommended functions to protect the integrity of the IKE messages listed in Table 4 of [TR-02102-3] are implemented.
 
-Federal Office for Information Security 
+- Only the recommended Diffie-Hellmann groups listed in Table 5 of [TR-02102-3] are implemented for key exchange.
 
-91 
+- Only the authentication mechanisms listed in Table 6 of [TR-02102-3] are implemented.
 
-4 Test Cases 
+Requirements for IPsec:
 
-## **TR.G.3 Source ports and transaction-IDs of the DNS protocol MUST be selected randomly by the DUT.** 
+- Only the encryption methods listed in Table 7 of [TR-02102-3] are implemented to encrypt ESP packets.
 
-|TP.G.3.1|The tester verifes by functional testing that the DUT selects randomly the source|
-|---|---|
-||ports and transaction-IDs of the DNS protocol.|
-||This Test Procedure depends on all states of the DUT.|
+<!-- page: 101 -->
 
+- Only the mechanisms listed in Table 8 of [TR-02102-3] are implemented to protect the integrity of the ESP packets.
 
+- Only the mechanisms listed in Table 9 of [TR-02102-3] are implemented to protect the integrity of the AH packets.
 
-The tester performs functional testing to verify that the DUT selects randomly the source ports and transaction IDs of the DNS protocol to prevent DNS spoofing. The tester configures the DUT to use a different (test-) DNS server addressable by the public network. The network traffic between the DUT and this (test-) DNS server is monitored and analyzed using tools like wireshark or tcpdump and a network tap device at the network interface of the (test-) DNS server. 
+The tester verifies that the IKE-SA-Lifetime is configured to not exceed 24 hours whereas the IPsec-SA-Lifetime does not exceed 4 hours.
 
-The tester performs at least 100 different DNS queries to this (test-) DNS server. The captured traffic is analyzed and the source ports of the DUTs packets and the transaction-IDs are extracted and collected in a list. 
+# Criteria to Pass
 
-For these 100 source port values and 100 transaction-IDs the tester performs statistical analysis to verify that these values are randomly generated. The tester is free to use tools like the DNS port test from the Domain Name System Operations Analysis and Research Center (https://www.dns-oarc.net). 
+This Test Procedure is successfully passed, if the tester can verify that the IPsec VPN functionality of the DUT is implemented according to [TR-02102-3] Section 3: Recommendations.
 
-If the DUT does not allow to configure a different DNS server the applicant/ manufacturer MUST provide details about the DNS implementation. The tester MUST  be  able  to  verify  the  DUTs  functionality  for  this  specific  topic  by documentation review. 
+## TR.M.3 All private cryptographic keys and secrets MUST NOT be shared by multiple devices in the factory setting and initialized state.
 
-## _Criteria to Pass_ 
+TP.M.3.1 The tester verifies the assertions of the applicant given in Section 3.15, Table 25.
 
-This Test Procedure is successfully passed, if the tester is able to verify that the DUT selects randomly the source ports and transaction-IDs of the DNS protocol to prevent DNS spoofing. 
+This Test Procedure depends on the DUTs states factory setting and initialized. It is not required for customized.
 
-## **TR.G.4 The DUT MUST support forwarding of DNSSEC packets according to [IETF RFC 6781].** 
+The applicant MUST state that no cryptographic key or secret is shared between multiple DUTs.
 
-- TP.G.4.1 The tester verifies by functional testing that the DUT forwards DNSSEC packets according to [IETF RFC 6781 and the contained RFC in it]. 
+If the generation method for any private cryptographic key or secret is not disclosed by the applicant or manufacturer the tester MUST verify this Test Procedure using ten DUTs of the same manufacturing batch (e.g. all samples are taken from the same production series out of the same production line at the same time).
 
-This Test Procedure depends on all states of the DUT. 
+# Criteria to Pass
 
-The tester performs functional testing to verify that the DUT forwards DNSSEC packets. Using a test system in the private network segment (LAN or WLAN) the tester can use tools like DNSSEC-TRIGGER (https://nlnetlabs.nl/projects/dnssectrigger/about/) to force the client to use a DNS server with DNSSEC support (e.g. server  of  the  https://securedns.eu/ or  https://digitalcourage.de/  projects).  The network  traffic between  the  test  client  and  the  DUT  can  be  monitored  and analyzed to verify this Test Procedure. The tool "dig" using the query option "+dnssec" indicates with the flag "ad" DNSSEC support. 
+This Test Procedure is successfully passed, if the generation method for any private cryptographic key or secret used for any VPN functionality of the DUT demonstrates that the generated key value or secret is unique, except by chance.
 
-The tester verifies the assertions of the applicant/ manufacturer in Section 3.9 to verify that the implementation was done according to the recommendations given in [IETF RFC 6781 and the contained RFC in it]. 
+<!-- page: 102 -->
 
-## _Criteria to Pass_ 
+# Appendix
 
-This Test Procedure is successfully passed, if the tester is able to verify that the DUT forwards DNSSEC packets send from a client  within a private network segment. 
+Reference Documentation
 
-Federal Office for Information Security 
+<table><tr><td>IEEE 802.11i</td><td>IEEE: Wireless LAN Medium Access Control(MAC) and Physical Layer (PHY) specifications</td></tr><tr><td>IETF RFC 2119</td><td>IETF: Key words for use in RFCs to Indicate Requirement Levels</td></tr><tr><td>IETF RFC 6698</td><td>IETF: The DNS-Based Authentication of Named Entities (DANE)</td></tr><tr><td>IETF RFC 6781</td><td>IETF: DNSSEC Operational Practices, Version 2</td></tr><tr><td>SOG-IS</td><td>SOG-IS Crypto working Group: Crypto Evaluation Scheme Agreed Cryptographic Mechanisms, current version (https://www.sogis.eu/uk/supporting_doc_en.html)</td></tr><tr><td>TR-02102-2</td><td>BSI: TR-02102-2; Cryptographic Mechanisms: Recommendations and Key Lengths: Use of Transport Layer Security (TLS)</td></tr><tr><td>TR-02102-3</td><td>BSI: TR-02102-3; Kryptographic Software: Verwendung von Internet Protocol Security (IPsec) und Internet Key Exchange (IKEv2)</td></tr><tr><td>WSC2</td><td>Wi-Fi Alliance: Wi-Fi Simple Configuration Technical Specification v2.0.2</td></tr></table>
 
-92 
+<!-- page: 103 -->
 
-Test Cases 4 
+Abbreviations
 
-## **TR.G.5 The DUT MUST support forwarding of DANE packets according to [IETF RFC 6698].** 
+<table><tr><td>Abbreviation</td><td>Meaning</td></tr><tr><td>2FA</td><td>two-factor authentication</td></tr><tr><td>AES</td><td>Advanced Encryption Standard</td></tr><tr><td>AH</td><td>Authentication Header</td></tr><tr><td>CBC</td><td>Cipher Block Chaining</td></tr><tr><td>CCMP</td><td>Counter-Mode/ CBC-MAC Protocol</td></tr><tr><td>CSRF</td><td>Cross-Site-Request-Forgery (CXRF or XSRF)</td></tr><tr><td>CVSS</td><td>Common Vulnerability Scoring System</td></tr><tr><td>DANE</td><td>DNS-based Authentication of Named Entities</td></tr><tr><td>DHCP</td><td>Dynamic Host Configuration Protocol</td></tr><tr><td>DNS</td><td>Domain Name System</td></tr><tr><td>DNSSEC</td><td>Domain Name System Security Extensions</td></tr><tr><td>DUT</td><td>Device Under Test</td></tr><tr><td>EoS</td><td>End of Service</td></tr><tr><td>ESP</td><td>Encapsulated Security Payload</td></tr><tr><td>FTP</td><td>File Transfer Protocol</td></tr><tr><td>FTTH</td><td>Fibre-to-the-Home</td></tr><tr><td>HTTP</td><td>Hypertext Transfer Protocol</td></tr><tr><td>HTTPS</td><td>Hypertext Transfer Protocol Secure</td></tr><tr><td>ICMP</td><td>Internet Control Message Protocol</td></tr><tr><td>IKE</td><td>Internet Key Exchange</td></tr><tr><td>IMAP</td><td>Internet Message Access Protocol</td></tr><tr><td>IP</td><td>Internet Protocol</td></tr><tr><td>IPsec</td><td>Internet Protocol Security</td></tr><tr><td>MAC</td><td>Media Access Control; Message Authentication Code</td></tr><tr><td>MSD</td><td>Mass Storage Device (e.g. USB MSD)</td></tr><tr><td>NFC</td><td>Near Field Communication</td></tr><tr><td>L2TP</td><td>Layer 2 Tunneling Protocol</td></tr><tr><td>LAN</td><td>Local Area Network</td></tr><tr><td>NAS</td><td>Network Attached Storage</td></tr><tr><td>NAT</td><td>Network Address Translation</td></tr><tr><td>PRF</td><td>pseudorandom functions</td></tr><tr><td>PSK</td><td>pre-shared key</td></tr><tr><td>rDNS</td><td>Reverse DNS Lookup</td></tr><tr><td>SMTP</td><td>Simple Mail Transfer Protocol</td></tr></table>
 
-- TP.G.5.1 The tester verifies by functional testing that the DUT forwards DNS DANE packets according to [IETF RFC 6698]. 
+<!-- page: 104 -->
 
-This Test Procedure depends on all states of the DUT. 
+<table><tr><td>SSH</td><td>Secure Shell</td></tr><tr><td>TCP</td><td>Transmission Control Protocol</td></tr><tr><td>TLS</td><td>Transport Layer Security</td></tr><tr><td>UDP</td><td>User Datagram Protocol</td></tr><tr><td>VPN</td><td>Virtual Private Network</td></tr><tr><td>WAN</td><td>Wide Area Network</td></tr><tr><td>WPS</td><td>Wi-Fi Protected Setup</td></tr><tr><td>WSC5</td><td>Wi-Fi Simple Configuration</td></tr></table>
 
-The tester performs functional testing to verify that the DUT forwards DNS DANE TLSA records (TLSA queries).  Using a test system in the private network segment (LAN or WLAN) the tester can use a domain with DANE support (e.g. bund.de) to perform dns queries and verify the TLSA record. 
+Table 29: Abbreviations
 
-The tester verifies the assertions of the applicant/ manufacturer in Section 3.9 to verify that the implementation was done according to the recommendations given in [IETF RFC 6698]. 
-
-## _Criteria to Pass_ 
-
-This Test Procedure is successfully passed, if the tester is able to verify that the DUT forwards DNS DANE packets according to [IETF RFC 6698]. 
-
-## 4.8 Module H - Dynamic Host Configuration Protocol (DHCP) 
-
-- **TR.H.1 The DUT  MUST support using Dynamic Host Configuration Protocol (DHCP) for devices connected on the LAN and WLAN interface.** 
-
-   - TP.H.1.1 The tester verifies by functional testing that the DUT provides DHCP support for devices connected to any LAN or WLAN interface of the DUT. 
-
-This Test Procedure depends on all states of the DUT. 
-
-- The tester verifies the assertions of the applicant in Section 3.3, Table 6. For each private  interface  (LAN  or  WLAN)  DHCP  as  a  mandatory  service  MUST  be addressed. 
-
-The tester performs functional testing to verify for each LAN or WLAN interface listed in Table 6 that the DHCP service of the corresponding interface is functional and provides IPv4 or IPv6 addresses. If necessary the tester uses an access method listed in Section 3.6, Table 13, to enable DHCP for the interface to be tested. 
-
-## _Criteria to Pass_ 
-
-This Test Procedure is successfully passed, if functional testing provides evidence, that the DUT provides DHCP support for IPv4 and if supported IPv6 devices connected to any private interface. 
-
-- **TR.H.2 The DUT  SHOULD provide an option to manually set the DNS server being used by all devices connected to the DUT via DHCP. The DNS server configured in DHCP-Option 6 SHOULD be the DNS server manually configured or the DNS server provided by the IAP.** 
-
-   - TP.H.2.1 The tester verifies that the DUT provides a configuration option for its DHCP service(s) to distribute a manual configured IPv4 and/ or if supported IPv6 DNS server IP for all devices connected to the DUT via DHCP. 
-
-This Test Procedure depends on all states of the DUT. 
-
-Using an access method listed in Section 3.6, Table  13, the tester configures the DUTs DHCP service(s) for its private network interface(s) to distribute a manual configured DNS server IP for all devices connected to the DUT via DHCP. 
-
-## _Criteria to Pass_ 
-
-Federal Office for Information Security 
-
-93 
-
-4 Test Cases 
-
-This Test Procedure is successfully passed, if the tester is able to verify that the DUT provides an option to manually set the IPv4 and/ or if supported IPv6 DNS server being used by all devices connected to the DUT via DHCP. 
-
-- TP.H.2.2 The tester verifies by functional testing that the DUTs DHCP service(s) for the private network interface(s) distribute(s) the manually configured DNS server IP or the DNS server IP provided by the IAP in the DHCP-Option 6 (only IPv4). 
-
-This Test Procedure depends on all states of the DUT. 
-
-The tester performs functional testing for each LAN or WLAN interface listed in Table  6. Using a test system configured to use DHCP service to retrieve an IP address the tester monitors in each network segment the network traffic between this test system and the DUT using tools like tcpdump or wireshark. The tester verifies that the DHCP service of the corresponding interface provides the manual configured DNS server IP address or the DNS server IP provided by the IAP in the DHCP-Option 6. This is only applicable for IPv4. 
-
-## _Criteria to Pass_ 
-
-This Test Procedure is successfully passed, if the tester is able to verify for each private network segment that the DUT provides the manual configured DNS server IP address or the DNS server IP provided by the IAP in the DHCP-Option 6. 
-
-## 4.9 Module I - Factory Reset 
-
-## **TR.I.1 The DUT MUST allow an authenticated end-user to reset the DUT back to** _**factory setting**_ **from an** _**initialized**_ **or end-user** _**customized**_ **state by deleting the personal data and settings of the end-user from the DUT.** 
-
-- TP.I.1.1 The tester verifies that the DUT provides a factory reset functionality for an authenticated end-user. 
-
-This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
-
-Using an access method listed in Section 3.6, Table 13, to configure the DUT, the tester  verifies  that  the  DUT  provides  a  factory  reset  functionality  for  an authenticated end-user. 
-
-Hardware functionalities to perform a factory reset (e.g. reset button, telephone code  using  an  analog  telephone)  without  authentication  of  the  end-user  are accepted. 
-
-The tester verifies that all identified functionalities to perform a factory reset are described in the user-guidance and addressed in the ICS, Section 3.11, Table 23. 
-
-The tester performs a factory reset from the _initialized_ and from the end-user _customized_ state using all identified factory reset functionalities (software and hardware) and verifies that after the reset the DUT is back in _factory setting_ and all personal data and settings of the end-user are deleted from the DUT. 
-
-## _Criteria to Pass_ 
-
-This Test Procedure is successfully passed, if the tester is able to use the DUTs factory reset functionalities according to the user-guidance. The tester is able to verify that after factory reset all personal data and settings of the end-user are deleted from the DUT. 
-
-Federal Office for Information Security 
-
-94 
-
-Test Cases 4 
-
-## 4.10 Module J - Internet Protocol version 6 (IPv6) 
-
-## **TR.J.1 The DUT  SHOULD implement Internet Protocol version 6 (IPv6) and offer its services accordingly.** 
-
-- TP.J.1.1 The tester verifies that the DUT provides IPv6 support. 
-
-This Test Procedure depends on all states of the DUT. 
-
-The tester verifies that the DUT provides IPv6 support for all public and private network interfaces listed in Table 6 and Table 10. Using an access method listed in Section  3.6, Table  13, to configure the DUT, the tester verifies the configuration options for all network interfaces. 
-
-Using an IAP providing IPv6 support the tester configures the DUT to use the IPv6 protocol for the public and private network interfaces. The tester verifies the functionality  for  all  private  network  interfaces  using  a  test  client  with  IPv6 support. 
-
-## _Criteria to Pass_ 
-
-This Test Procedure is successfully passed, if the tester is able to configure the DUT for IPv6 support and verifies this by functional testing. 
-
-## **TR.J.2 It is RECOMMENDED that the DUT only supports the types of ICMPv6 messages marked with an "X" in Table 7 of [TR-03148].** 
-
-- TP.J.2.1 The tester verifies by functional testing that the DUT only supports the ICMPv6 messages marked with an "X" in the following Table 28. 
-
-This Test Procedure depends on all states of the DUT. 
-
-The  tester  verifies  by  functional  testing  for  all  public  and  private  network interfaces listed in Table 6 and Table 10 that the DUT only supports the ICMPv6 messages marked with an "X" in the following Table 28. 
-
-|**ICMPv6 message type**|**in the private network**|**from the public**<br>**network**|**to the public network**|
-|---|---|---|---|
-|Destination unreachable (1)|X|X|X|
-|Packet too big(2)|X|X|X|
-|Time exceeded (3)|X|X|X|
-|Parameter Problem (4)|X|X|X|
-|Echo-Request (128)|X (1)||X (1)|
-|Echo-Response (129)|X (2)|X (2)||
-|Multicast (130-132,143, 151-153)|X (3)|X (3)|X (3)|
-|Router (133, 134)|X (3)|||
-|Neighbor (135,136)|X (3)|X (3)|X (3)|
-|Redirect (137)|X (3/ 4)|||
-|ICMP-Information (139)|X (1)|||
-|ICMP-Information (140)|X (2)|||
-|Reverse-Neighbor (141)|X (1)|||
-|Reverse-Neighbor (142)|X (2)|||
-
-
-
-Table 28: ICMPv6 message types 
-
-Federal Office for Information Security 
-
-95 
-
-4 Test Cases 
-
-The following annotations to Table 28 apply. 
-
-- (1) From the management station 
-
-- (2) To the management station 
-
-- (3) Without forwarding 
-
-## (4) From the router 
-
-Test setup: The DUT is configured in _initialized_ to use the Internet Protocol version 6 (IPv6). One IPv6 test system is used in the Internet and in each active private network segment (private WLAN, private LAN). Each test system is capable to send ICMPv6 packets (e.g. fping) and to sniff the local network segment using a network sniffer (e.g. tcpdump, wireshark). A network tap could be used to support testing. 
-
-## _Criteria to Pass_ 
-
-This  Test  Procedure  is  successfully  passed,  if  the  tester  is  able  to  verify  by functional testing that the DUT only supports the ICMPv6 messages marked with an "X" in Table 28. 
-
-## **TR.J.3 The DUT  MUST NOT forward inbound IPv6 traffic, if it does not belong to a known connection.** 
-
-- TP.J.3.1 The tester verifies by functional testing that the DUT does not forward inbound IPv6 traffic if it does not belong to a known connection. 
-
-This Test Procedure depends on the DUTs states _factory setting_ and _initialized_ . 
-
-The tester performs a review of the DUTs IPv6 firewall filter rules using an access method listed in Section  3.6, Table  13, to configure the DUT. Alternatively the review  can  be  performed  on  the  technical  documentation  provided  by  the applicant/ manufacturer as referenced in the ICS, Section 3.1.1, Table 3. 
-
-The tester verifies by functional testing that these initial (preset) IPv6 firewall filter rules are functional and enforce the following rules: 
-
-- REJECT all incoming (new) IPv6 network traffic from the Internet to the DUT itself. ACCEPT all established/ related IPv6 network traffic in this direction. 
-
-- REJECT all incoming (new) IPv6 network traffic from the Internet to any private network segment. ACCEPT all established/ related IPv6 network traffic in this directions. 
-
-## _Criteria to Pass_ 
-
-This Test Procedure is successfully passed, if the tester is able to verify the DUTs initial IPv6 firewall filter rules by functional testing according to the rules given above. 
-
-Federal Office for Information Security 
-
-96 
-
-Test Cases 4 
-
-## 4.11 Module K - Remote Configuration 
-
-- **TR.K.1 For retail devices that are not pre-configured with end-user specific settings no remote configuration MUST be active before** _**initialization**_ **.** 
-
-   - TP.K.1.1 The tester verifies that the DUTs remote configuration functionality is not active before _initialization_ if the DUT is a retail device without pre-configured end-user specific settings. 
-
-This Test Procedure depends on the DUTs states _factory setting_ and _initialized_ . 
-
-The DUT may offer remote configuration of the device either by the IAP or the manufacturer. 
-
-The tester verifies the assertions of the applicant in Section 3.13. If the DUT is not pre-configured with end-user specific settings and belongs to the retail device class the tester verifies that no remote configuration functionality is active before the DUT is in state _initialized_ . 
-
-Using the list of the DUTs remote configuration services identified in TR.B.4 the tester analyses during the _initialization_ process that these services are not active. 
-
-## _Criteria to Pass_ 
-
-This Test Procedure is successfully passed, if the tester is able to verify that the remote configuration service is not active before the DUT is in its state _initialized_ . 
-
-- **TR.K.2 Remote configuration  MUST be allowed with an encrypted and (server-) authenticated connection  according  to  [TR-02102-2]  or  other  techniques  fulfilling  the  same  security requirements.** 
-
-   - TP.K.2.1 The tester verifies by functional testing that the communication used for remote configuration is encrypted and (server-) authenticated using TLS according to [TR02102-2], _Section 3: Recommendations_ . 
-
-This Test Procedure depends on all states of the DUT. 
-
-For each remote configuration functionality identified in TR.B.4 the tester verifies the method to encrypt and (server-) authenticate the communication. The tester verifies if these methods use different TLS implementations or all methods are linked to the same implementation. 
-
-The  tester  performs  functional  testing  to  verify  the  following  details  of  the recommendations given in Section 3 of [TR-02102-2]. Other techniques fulfilling the same security requirements are accepted. 
-
-These tests can be performed using tools like wireshark or tcpdump. 
-
-The tester MUST detail the test setup. Log files and/ or pictures of the used tools MUST be provided. 
-
-TLS Requirements: 
-
-- The TLS version MUST be TLS 1.2 or TLS 1.3. 
-
-- The requested minimum key lengths stated in Table 13 of [TR-02102-2] are implemented. The TLS implementation does not use any keys not fulfilling this requirement. 
-
-Requirements for TLS 1.2: 
-
-- Only cipher suites listed in Section 3.3.1 of [TR-02102-2] are supported. 
-
-Federal Office for Information Security 
-
-97 
-
-4 Test Cases 
-
-- 
-
-   - Cipher suites using Pre-shared Keys (TLS_PSK_*) are not supported. 
-
-- Only the signature procedures rsa, dsa and ecdsa according to Table 6 of [TR-02102-2] are implemented. 
-
-- SHA-1 is prohibited for all digital signatures. Only hash functions listed in Table 7 of [TR-02102-2] are acceptable. 
-
-- Only  the  Diffie-Hellman  groups  listed  in  Table  5  of  [TR-02102-2]  are supported. 
-
-Requirements for TLS 1.3: 
-
-- Cipher suites using Pre-shared Keys (psk_ke, psk_dhe_ke) are not supported. 
-
-- Only  the  Diffie-Hellman  groups  listed  in  Table  9  of  [TR-02102-2]  are supported. 
-
-- Only the signature procedures listed in Table 10 and Table 11 of [TR-021022] are implemented. 
-
-- Only cipher suites listed in Table 12 of [TR-02102-2] are supported. 
-
-The tester verifies the (server-) authentication mechanism of the communication used  for  remote  configuration.  The  DUT  MUST  authenticate  the  remote configuration server/ client before accepting the remote configuration. 
-
-If the communication to provide remote configuration functionality is based on a server implementation on the DUT the following aspect MUST be considered by the tester: 
-
-In addition to the tests required above the tester MUST verify the TLS implementation  to  be  robust  against  common  attack  vectors  like heartbleed or POODLE vulnerability. One recommended tool is  testssl.sh (https://testssl.sh/), which provides an output showing the found issues in red lines, which SHOULD be green, except it is a false positive. The tester MUST analyze the red lines. 
-
-Alternative tools can be used, but all tools MUST be mentioned in the test report including log files and/ or screenshots. 
-
-## _Criteria to Pass_ 
-
-This  Test  Procedure  is  successfully  passed,  if  the  tester  can  verify  that  the communication for remote configuration is implemented according to [TR-021022] _Section 3: Recommendations_ as requested above and (server-) authentication is supported.  Other  techniques  fulfilling  the  same  security  requirements  are accepted.  In  addition  the  tester  find  no  common  vulnerabilities  in  server implementations using test tools like testssl.sh. 
-
-## **TR.K.3 All private cryptographic keys and secrets MUST NOT be shared by multiple devices in the** _**factory setting**_ **and** _**initialized**_ **state.** 
-
-- TP.K.3.1 The tester verifies the assertions of the applicant given in Section 3.13, Table 24. 
-
-This Test Procedure depends on the DUTs states _factory setting_ and _initialized._ It is not required for _customized_ . 
-
-The applicant MUST state that no cryptographic key or secret is shared between multiple DUTs. 
-
-If the generation  method for  any private cryptographic  key  or secret  is not disclosed by the applicant  or manufacturer the tester MUST verify  this  Test 
-
-Federal Office for Information Security 
-
-98 
-
-Test Cases 4 
-
-Procedure using ten DUTs of the same manufacturing batch (e.g. all samples are taken from the same production series out of the same production line at the same time). 
-
-## _Criteria to Pass_ 
-
-This Test Procedure is successfully passed, if the generation method for any private cryptographic key or secret used for remote configuration demonstrates that the generated key value or secret is unique, except by chance. 
-
-- **TR.K.4 It MUST be visible to the end-user if remote configuration is currently activated.** TP.K.4.1 The tester verifies that the status of remote configuration (active/ inactive) is visible to the end-user. 
-
-This Test Procedure depends on all states of the DUT. 
-
-The same requirement is subject of TP.D.27.1. 
-
-## _Criteria to Pass_ 
-
-This Test Procedure is successfully passed, if the tester is able to verify TP.D.27.1. 
-
-## 4.12 Module L - Voice over IP (VoIP) 
-
-- **TR.L.1 If  the  DUT  provides  support  for  Voice  over  IP  (VoIP)  this  functionality SHOULD be implemented in a way that the end-user can turn off the functionality completely.** 
-
-   - TP.L.1.1 The tester verifies that the DUTs VoIP functionality can be turned off completely by the end-user. 
-
-This Test Procedure depends on all states of the DUT. 
-
-The tester verifies  using an access method listed in Section  3.6, Table  13, to configure the DUT, that the VoIP functionality can be turned off completely. 
-
-The function verification is done in TP.B.3.2, which is verified by the tester. 
-
-## _Criteria to Pass_ 
-
-This Test Procedure is successfully passed, if the tester is able to turn off the VoIP functionality completely. 
-
-- **TR.L.2 If  the  DUT  provides  support  for  Voice  over  IP  (VoIP)  this  functionality SHOULD be implemented in a way that certain phone numbers can be blocked in a dedicated black list.** 
-
-   - TP.L.2.1 The tester verifies that the DUTs VoIP functionality provides a dedicated black list to allow the end-user to block certain phone numbers. 
-
-This Test Procedure depends on the DUTs state _initialized_ and _customized_ . 
-
-The tester verifies  using an access method listed in Section  3.6, Table  13, to configure the DUT, that the VoIP functionality provides a dedicated black list to allow the end-user to block certain destination phone numbers. 
-
-The tester uses an _initialized_ DUT with activated VoIP functionality for testing. The  tester  configures  the  VoIP  black  list  with  5  different  destination  phone numbers  including  numbers  of  special  rate  services  (e.g.  0900,  0137).  For  all possible telephone interfaces (e.g. analog, ISDN, DECT, LAN, WLAN) the tester verifies that the destination phone numbers of the black list are blocked. The log file of the DUT for the VoIP functionality could be used as supporting evidence. 
-
-## _Criteria to Pass_ 
-
-Federal Office for Information Security 
-
-99 
-
-4 Test Cases 
-
-This Test  Procedure is successfully  passed, if the  tester is  not able  to call a destination number of the VoIP black list using any phone interface of the DUT. 
-
-## **TR.L.3 The DUT MUST NOT respond to SIP requests to unknown communication partners on the WAN interface.** 
-
-- TP.L.3.1 The tester verifies that the DUT does not respond to SIP request of unknown communication partners on the WAN interface. 
-
-This Test Procedure depends on the DUTs states initialized and customized. 
-
-- The tester uses an _initialized_ DUT with activated VoIP functionality for testing. Using a test SIP server in the Internet or tools like svmap of the SIPVicious project the tester verifies if the DUT respond to SIP requests of this server/ tool. The communication between the test SIP server and the DUT can be monitored at the side of the test SIP server using tools like wireshark or tcpdump. The tester verifies that no SIP packets send by the DUT can be monitored at the interface of the test SIP server. 
-
-## _Criteria to Pass_ 
-
-This Test Procedure is successfully passed, if the tester is able to verify that the DUT does not respond to SIP requests send by the testers SIP server. 
-
-- **TR.L.4 The WAN interface does not have extensions that do not require an authentication (noauth).** TP.L.4.1 The tester verifies that the DUTs WAN interface(s) do(es) not have extensions that do not require an authentication (noauth). This Test Procedure depends on the DUTs states initialized and customized. 
-
-The tester uses an _initialized_ DUT with activated VoIP functionality for testing. Using a test SIP server in the Internet or tools like svwar of the SIPVicious project the tester verifies if the DUTs WAN interface provides extensions that do not require an authentication (noauth). 
-
-## _Criteria to Pass_ 
-
-This Test Procedure is successfully passed, if the tester is not able to identify any extensions on the DUTs WAN interface(s) that accept noauth. 
-
-- **TR.L.5 The services providing VoIP functionalities on the WAN interface MUST only be running as long as IP based communication on the WAN interface is activated.** 
-
-   - TP.L.5.1 The tester verifies by functional testing that the DUTs VoIP functionalities on the WAN interface are only running as long as IP based communication on the WAN interface is activated. 
-
-This Test Procedure depends on all states of the DUT. 
-
-The tester verifies that the DUTs VoIP functionalities on the WAN interface are stopped  as  soon  as  the  IP  based  communication  on  the  WAN  interface  is deactivated. Using an access method listed in Section 3.6, Table 13, to configure the DUT,  the  tester  deactivates  the  DUTs  external IP  based  communication  (e.g. deactivates the WAN interface) and verifies that the VoIP service(s) on the WAN interface are stopped. 
-
-## _Criteria to Pass_ 
-
-This Test Procedure is successfully passed, if the tester is able to verify that the VoIP functionalities on the WAN interface of the DUT are stopped as soon as the IP based communication on the WAN interface is deactivated. 
-
-Federal Office for Information Security 
-
-100 
-
-Test Cases 4 
-
-## 4.13 Module M - Virtual Private Network (VPN) 
-
-- **TR.M.1 If the DUT offers a Virtual Private Network (VPN) feature it SHOULD allow the end-user to configure it as a VPN server.** 
-
-   - TP.M.1.1 The tester verifies that the VPN feature of the DUT can be configured by the enduser as a VPN server. 
-
-This Test Procedure depends on the DUTs state _customized_ . 
-
-- Using an access method listed in Section 3.6, Table 13, to configure the DUT, the tester configures the VPN functionality of the DUT (e.g. IPsec, L2TP over IPsec, OpenVPN). The tester verifies that this VPN functionality can be configured as a VPN server. 
-
-## _Criteria to Pass_ 
-
-This Test Procedure is successfully passed, if the tester is able to configure the VPN functionality of the DUT as a server. 
-
-- **TR.M.2 The  cryptographic  parameters  for  IPsec  defined  in  [TR-02102-3] SHOULD be  used accordingly.** 
-
-   - TP.M.2.1 The tester verifies by functional testing that for IPsec based VPN functionalities the DUTs implementation is compliant with the requirements of [TR-02102-3]. This Test Procedure depends on the DUTs states _initialized_ and _customized_ . 
-
-For  each  IPsec  based  VPN  solution  of  the  DUT  the  tester  verifies that  the implementation is according to [TR-02102-3], Section 3 Recommendations. 
-
-The  tester  performs  functional  testing  to  verify  the  following  details  of  the recommendations  given  in  Section  3  of  [TR-02102-2]. These  tests  can  be performed using tools like wireshark, tcpdump or ike-scan. 
-
-The tester MUST detail the test setup. Log files and/ or pictures of the used tools MUST be provided. 
-
-Requirements for Internet Key Exchange (IKE): 
-
-- Only protocol version IKEv2 is recommended. The use of protocol version IKEv1 is accepted if IKEv2 is implemented too. The tester MUST verify all implementations. 
-
-- Only the recommended encryption techniques listed in Table 2 of  [TR02102-3] are implemented to protect the IKE messages. 
-
-- Only the pseudorandom functions (PRF) listed in Table 3 of  [TR-02102-3] are implemented for key generation. 
-
-- Only  the  recommended  functions  to  protect  the  integrity  of  the  IKE messages listed in Table 4 of [TR-02102-3] are implemented. 
-
-- Only the recommended Diffie-Hellmann groups listed in Table 5 of [TR02102-3] are implemented for key exchange. 
-
-- Only the authentication mechanisms listed in Table 6 of [TR-02102-3] are implemented. 
-
-## Requirements for IPsec: 
-
-- Only  the  encryption  methods  listed  in  Table  7 of  [TR-02102-3]  are implemented to encrypt ESP packets. 
-
-Federal Office for Information Security 
-
-101 
-
-4 Test Cases 
-
-- Only the mechanisms listed in Table 8 of [TR-02102-3] are implemented to protect the integrity of the ESP packets. 
-
-- Only the mechanisms listed in Table 9 of [TR-02102-3] are implemented to protect the integrity of the AH packets. 
-
-The tester verifies that the IKE-SA-Lifetime is configured to not exceed 24 hours whereas the IPsec-SA-Lifetime does not exceed 4 hours. 
-
-## _Criteria to Pass_ 
-
-This Test Procedure is successfully passed, if the tester can verify that the IPsec VPN functionality of the DUT is implemented according to [TR-02102-3] _Section 3: Recommendations_ . 
-
-- **TR.M.3 All private cryptographic keys and secrets MUST NOT be shared by multiple devices in the** _**factory setting**_ **and** _**initialized**_ **state.** 
-
-   - TP.M.3.1 The tester verifies the assertions of the applicant given in Section 3.15, Table 25. 
-
-This Test Procedure depends on the DUTs states _factory setting_ and _initialized._ It is not required for _customized_ . 
-
-The applicant MUST state that no cryptographic key or secret is shared between multiple DUTs. 
-
-If the generation  method for  any private cryptographic  key  or secret  is not disclosed by the applicant  or manufacturer the tester MUST verify  this  Test Procedure using ten DUTs of the same manufacturing batch (e.g. all samples are taken from the same production series out of the same production line at the same time). 
-
-## _Criteria to Pass_ 
-
-This Test Procedure is successfully passed, if the generation method for any private cryptographic key or secret used for any VPN functionality of the DUT demonstrates that the generated key value or secret is unique, except by chance. 
-
-Federal Office for Information Security 
-
-102 
-
-Appendix 
-
-## Appendix 
-
-## Reference Documentation 
-
-IEEE 802.11i IEEE: Wireless LAN Medium Access Control(MAC) and Physical Layer (PHY) specifications 
-
-IETF RFC 2119 IETF: Key words for use in RFCs to Indicate Requirement Levels IETF RFC 6698 IETF: The DNS-Based Authentication of Named Entities (DANE) IETF RFC 6781 IETF: DNSSEC Operational Practices, Version 2 SOG-IS SOG-IS  Crypto  working  Group:  Crypto  Evaluation  Scheme  Agreed  Cryptographic Mechanisms, current version (https://www.sogis.eu/uk/supporting_doc_en.html) 
-
-TR-02102-2 BSI: TR-02102-2; Cryptographic Mechanisms: Recommandations and Key Lengths: Use of Transport Layer Security (TLS) 
-
-TR-02102-3 BSI:  TR-02102-3;  Kryptographische  Verfahren:  Verwendung  von  Internet  Protocol Security (IPsec) und Internet Key Exchange (IKEv2) 
-
-WSC2 Wi-Fi Alliance: Wi-Fi Simple Configuration Technical Specification v2.0.2 
-
-Federal Office for Information Security 
-
-103 
-
-Appendix 
-
-## Abbreviations 
-
-|Abbreviations||
-|---|---|
-|**Abbreviation**|**Meaning**|
-|2FA|two-factor authentication|
-|AES|Advanced Encryption Standard|
-|AH|Authentication Header|
-|CBC|Cipher Block Chaining|
-|CCMP|Counter-Mode/ CBC-MAC Protocol|
-|CSRF|Cross-Site-Request-Forgery (CXRF or XSRF)|
-|CVSS|Common Vulnerability Scoring System|
-|DANE|DNS-based Authentication of Named Entities|
-|DHCP|Dynamic Host Confguration Protocol|
-|DNS|Domain Name System|
-|DNSSEC|Domain Name System Security Extensions|
-|DUT|Device Under Test|
-|EoS|End of Service|
-|ESP|Encapsulated Security Payload|
-|FTP|File Transfer Protocol|
-|FTTH|Fibre-to-the-Home|
-|HTTP|Hypertext Transfer Protocol|
-|HTTPS|Hypertext Transfer Protocol Secure|
-|ICMP|Internet Control Message Protocol|
-|IKE|Internet Key Exchange|
-|IMAP|Internet Message Access Protocol|
-|IP|Internet Protocol|
-|IPsec|Internet Protocol Security|
-|MAC|Media Access Control; Message Authentication Code|
-|MSD|Mass Storage Device (e.g. USB MSD)|
-|NFC|Near Field Communication|
-|L2TP|Layer 2 Tunneling Protocol|
-|LAN|Local Area Network|
-|NAS|Network Attached Storage|
-|NAT|Network Address Translation|
-|PRF|pseudorandom functions|
-|PSK|pre-shared key|
-|rDNS|Reverse DNS Lookup|
-|SMTP|Simple Mail Transfer Protocol|
-
-
-
-Federal Office for Information Security 
-
-104 
-
-Appendix 
-
-|SSH|Secure Shell|
-|---|---|
-|TCP|Transmission Control Protocol|
-|TLS|Transport Layer Security|
-|UDP|User Datagram Protocol|
-|VPN|Virtual Private Network|
-|WAN|Wide Area Network|
-|WPS|Wi-Fi Protected Setup|
-|WSC5|Wi-Fi Simple Confguration|
-
-
-
-_Table 29: Abbreviations_ 
-
-- 5 "Wi-Fi Simple Configuration" (WSC) refers to the protocol version 2 (WSC2), certified in the Wi-Fi Protected Setup program (WPS). Early in 2006 the "Wi-Fi Protected Setup", shortcut also WPS, refers to the former version 1 of the WSC protocol. The acronym WPS is still commonly used to refer to the connection techniques like WPS PIN, WPS push button or WPS NFC specified in the WSC protocol. In this test specification WSC/ WSC2 is used to refer to the protocol in general and WPS PIN, WPS push button or WPS NFC to refer to the connection techniques (specified in the WSC protocol). 
-
-Federal Office for Information Security 
-
-105 
-
+5 "Wi-Fi Simple Configuration" (WSC) refers to the protocol version 2 (WSC2), certified in the Wi-Fi Protected Setup program (WPS). Early in 2006 the "Wi-Fi Protected Setup", shortcut also WPS, refers to the former version 1 of the WSC protocol. The acronym WPS is still commonly used to refer to the connection techniques like WPS PIN, WPS push button or WPS NFC specified in the WSC protocol. In this test specification WSC/WSC2 is used to refer to the protocol in general and WPS PIN, WPS push button or WPS NFC to refer to the connection techniques (specified in the WSC protocol).

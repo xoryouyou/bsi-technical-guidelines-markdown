@@ -1,535 +1,569 @@
-## Technische Richtlinie TR-03133 
+---
+source: "tr/TR-03133-Pruefspez_zu_TR-03132_1_8_1.pdf"
+doc: "TR-03133-Pruefspez_zu_TR-03132_1_8_1"
+pages: 17
+sha256: "b59290cd0ad3b5625e66f328798058e13b9c9ea2a799fa1eeb8e8cb9e9ebddba"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 3
+converted: 2026-12-06
+---
 
-Prüfspezifikation zur Technischen Richtlinie BSI TR03132 SiSKo-hDVersion 1.8.1 28.10.2020 
+## Inhaltsverzeichnis
 
-## Änderungshistorie 
+- [Technische Richtlinie TR-03133](#technische-richtlinie-tr-03133)
+- [1 Einleitung](#1-einleitung)
+- [1.1 Referenzierte Spezifikation](#1-1-referenzierte-spezifikation)
+- [1.2 Aufbau des Dokuments](#1-2-aufbau-des-dokuments)
+- [2.1 Inhaltsdateneebene](#2-1-inhaltsdateneebene)
+- [Anmerkung für die Prüfung:](#anmerkung-f-r-die-pr-fung)
+- [1 Vgl. https://www.bsi.bund.de/Algorithmenkatalog](#1-vgl-https-www-bsi-bund-de-algorithmenkatalog)
+- [2.1.4.1 Umfang](#2-1-4-1-umfang)
+- [2.1.4.2 Vorbedingungen](#2-1-4-2-vorbedingungen)
+- [2.1.4.3 Prüfschritt 1 - Zugriff auf den privaten Schlüssel](#2-1-4-3-pr-fschritt-1-zugriff-auf-den-privaten-schl-ssel)
+- [2.1.4.4 Prüfschritt 2 - Schema-Konformität der Nachricht](#2-1-4-4-pr-fschritt-2-schema-konformit-t-der-nachricht)
+- [2.1.4.5 Prüfschritt 3 - Typus und Platzierung der Verschlüsselung](#2-1-4-5-pr-fschritt-3-typus-und-platzierung-der-verschl-sselung)
+- [2.1.4.6 Prüfschritt 4 - Korrekte Verwendung der Verschlüsselungsalgorithmen](#2-1-4-6-pr-fschritt-4-korrekte-verwendung-der-verschl-sselungsalgorithmen)
+- [2.1.4.7 Prüfschritt 5 - Korrektheit der Verschlüsselung](#2-1-4-7-pr-fschritt-5-korrektheit-der-verschl-sselung)
+- [2.1.5 Prüffall I-003: Bezug des Inhaltsdaten-Verschlüsselungszertifikats](#2-1-5-pr-ffall-i-003-bezug-des-inhaltsdaten-verschl-sselungszertifikats)
+- [2.2.1 Relevante Vorgaben der BSI TR-03132](#2-2-1-relevante-vorgaben-der-bsi-tr-03132)
+- [2.2.2 Anwendbarkeit](#2-2-2-anwendbarkeit)
+- [2.2.3 Prüffall O-001: OSCI-Nachrichtenerstellung](#2-2-3-pr-ffall-o-001-osci-nachrichtenerstellung)
+- [2.2.3.3 Prüfschritt 1 - Bezug der DVDV-Dienstbeschreibung](#2-2-3-3-pr-fschritt-1-bezug-der-dvdv-dienstbeschreibung)
+- [2.2.3.4 Prüfschritt 2 - Korrektheit der OSCI-Kommunikation](#2-2-3-4-pr-fschritt-2-korrektheit-der-osci-kommunikation)
+- [Anmerkung für die Prüfung:](#anmerkung-f-r-die-pr-fung)
+- [2.2.3.5 Prüfschritt 3 - Korrektheit der ContentContainer](#2-2-3-5-pr-fschritt-3-korrektheit-der-contentcontainer)
+- [2.3.1 Relevante Vorgaben der BSI TR-03132](#2-3-1-relevante-vorgaben-der-bsi-tr-03132)
+- [2.3.2 Anwendbarkeit](#2-3-2-anwendbarkeit)
+- [2.3.3 Prüffall IM-001: OSCI-Intermediärsfunktionalität](#2-3-3-pr-ffall-im-001-osci-intermedi-rsfunktionalit-t)
+- [Anmerkung für die Prüfung](#anmerkung-f-r-die-pr-fung)
+- [Anmerkung für die Prüfung](#anmerkung-f-r-die-pr-fung)
+- [2.4.1 Relevante Vorgaben der BSI TR-03132](#2-4-1-relevante-vorgaben-der-bsi-tr-03132)
+- [2.4.2 Anwendbarkeit](#2-4-2-anwendbarkeit)
+- [2.4.3 Prüffall E-001: OSCI-Eingangsprüfung](#2-4-3-pr-ffall-e-001-osci-eingangspr-fung)
+- [Anmerkung für die Prüfung:](#anmerkung-f-r-die-pr-fung)
+- [Erwartetes Resultat:](#erwartetes-resultat)
+- [Anmerkung für die Prüfung:](#anmerkung-f-r-die-pr-fung)
+- [2.4.4.1 Umfang](#2-4-4-1-umfang)
+- [2.4.4.2 Vorbedingungen](#2-4-4-2-vorbedingungen)
+- [2.4.4.3 Prüfschritt 1 - Korrektheit der Inhaltsdatensignatur](#2-4-4-3-pr-fschritt-1-korrektheit-der-inhaltsdatensignatur)
 
-|**Version**|**Datum**|**Beschreibung**|
-|---|---|---|
-|1.8|11.10.2018|Anpassung an Version 1.8 der BSI TR-03132|
-|1.8.1|28.10.2020|Anpassung an Version 1.8.1 der BSI TR-03132|
+<!-- page: 0 -->
 
+![Figure](images/image_000000_5c768a94bf8e08b2.png)
 
+Bundesamt
+für Sicherheit in der
+Informationstechnik
 
-Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 53133 Bonn E-Mail: xhd@bsi.bund.de Internet: https://www.bsi.bund.de © Bundesamt für Sicherheit in der Informationstechnik 2020 
+## Technische Richtlinie TR-03133
 
-Inhaltsverzeichnis 
+Prüfspezifikation zur Technischen Richtlinie BSI TR-03132 SiSKo-hDVersion 1.8.1
+28.10.2020
 
-## Inhaltsverzeichnis 
+![Figure](images/image_000001_3950654492686ef0.png)
 
-||Änderungshistorie..........................................................................................................................2|
-|---|---|
-|1|Einleitung......................................................................................................................................5|
-|1.1|Referenzierte Spezifikation.........................................................................................................5|
-|1.2|Aufbau des Dokuments..............................................................................................................5|
-|2|Prüfmodule....................................................................................................................................6|
-|2.1|Inhaltsdatenebene.....................................................................................................................6|
-|2.1.1|<br>Relevante Vorgaben der BSI TR-03132...................................................................................6|
-|2.1.2|<br>Anwendbarkeit......................................................................................................................6|
-|2.1.3|<br>Prüffall I-001: Inhaltsdatensignatur........................................................................................6|
-|2.1.4|<br>Prüffall I-002: Inhaltsdatenverschlüsselung............................................................................8|
-|2.1.5|<br>Prüffall I-003: Bezug des Inhaltsdaten-Verschlüsselungszertifikats...........................................9|
-|2.2|Prüfmodul OSCI-Client.............................................................................................................10|
-|2.2.1|<br>Relevante Vorgaben der BSI TR-03132.................................................................................10|
-|2.2.2|<br>Anwendbarkeit....................................................................................................................10|
-|2.2.3|<br>Prüffall O-001: OSCI-Nachrichtenerstellung..........................................................................10|
-|2.3|Prüfmodul OSCI-Intermediär....................................................................................................12|
-|2.3.1|<br>Relevante Vorgaben der BSI TR-03132.................................................................................12|
-|2.3.2|<br>Anwendbarkeit....................................................................................................................12|
-|2.3.3|<br>Prüffall IM-001: OSCI-Intermediärsfunktionalität...................................................................12|
-|2.4|Prüfmodul Empfangssystem des Dokumentenherstellers............................................................13|
-|2.4.1|<br>Relevante Vorgaben der BSI TR-03132.................................................................................13|
-|2.4.2|<br>Anwendbarkeit....................................................................................................................13|
-|2.4.3|<br>Prüffall E-001: OSCI-Eingangsprüfung..................................................................................13|
-|2.4.4|<br>Prüffall E-002: Eingangsprüfung der Inhaltsdatensignatur......................................................14|
-|3|Abkürzungsverzeichnis..................................................................................................................16|
-|4|Literaturverzeichnis.......................................................................................................................17|
+<!-- page: 1 -->
 
+# Änderungshistorie
 
+<table><tr><td>Version</td><td>Datum</td><td>Beschreibung</td></tr><tr><td>1.8</td><td>11.10.2018</td><td>Anpassung an Version 1.8 der BSI TR-03132</td></tr><tr><td>1.8.1</td><td>28.10.2020</td><td>Anpassung an Version 1.8.1 der BSI TR-03132</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Bundesamt für Sicherheit in der Informationstechnik
 
-3 
+Postfach 20 03 63
 
-Einleitung 1 
+53133 Bonn
 
-## 1 Einleitung 
+E-Mail: xhd@bsi.bund.de
 
-Die technische Richtlinie BSI TR-03132 „Sichere Szenarien für Kommunikationsprozesse im Bereich hoheitlicher Dokumente“ legt Anforderungen an die Kommunikationsbeziehungen nach [03104] fest. Sie beschreibt Kommunikationsmodelle für alle Nachrichten zwischen Behörden und Dokumentenherstellern. 
+Internet: https://www.bsi.bund.de
 
-Das vorliegende Dokument definiert Prüfanforderungen zur Feststellung der Korrektheit der Umsetzung der in BSI TR-03132 festgelegten Anforderungen. 
+© Bundesamt für Sicherheit in der Informationstechnik 2020
 
-## **1.1 Referenzierte Spezifikation** 
+<!-- page: 2 -->
 
-Das vorliegende Dokument ist gültig im Zusammenhang mit BSI TR-03132, Version 1.8.1. 
+# Inhaltsverzeichnis
 
-## **1.2 Aufbau des Dokuments** 
+Änderungshistorie....2
 
-Die in BSI TR-03132 definierten Kommunikationsmodelle erstrecken sich in der Beziehung zwischen Behörde und Dokumentenhersteller typischerweise über diverse Verarbeitungsschritte, von der initialen Signatur und Verschlüsselung über den Transport über ggf. verschiedene Akteure bis hin zum Lesen und Verarbeiten der Nachricht auf Empfängerseite. 
+1 Einleitung....5
 
-Infolgedessen sind i.A. auch verschiedene Akteure und verschiedene Software-Module zur Umsetzung der relevanten Funktionalitäten im Einsatz. Aus diesem Grund spezifiziert diese Technische Richtlinie verschiedene Prüfmodule mit durchzuführenden Prüfschritten für verschiedene Teilaspekte des gesamten Kommunikationsszenarios. 
+1.1 Referenzierte Spezifikation....5
 
-Die durchzuführenden Prüfmodule ergeben sich aus der Funktionalität der Software-Module im Rahmen der Kommunikationsmodelle und werden in Abstimmung zwischen Hersteller, Prüfstelle und Zertifizierungsstelle festgelegt. 
+1.2 Aufbau des Dokuments....5
 
-Bundesamt für Sicherheit in der Informationstechnik 
+2 Prüfmodule....6
 
-5 
+2.1 Inhaltsdatenebene....6
 
-2 Prüfmodule 
+2.1.1 Relevante Vorgaben der BSI TR-03132....6
 
-## 2 Prüfmodule 
+2.1.2 Anwendbarkeit....6
 
-## **2.1 Inhaltsdatenebene** 
+2.1.3 Prüffall I-001: Inhaltsdatensignatur....6
 
-## **2.1.1 Relevante Vorgaben der BSI TR-03132** 
+2.1.4 Prüffall I-002: Inhaltsdatenverschlüsselung....8
 
-Dieses Modul dient der Abprüfung der Vorgaben der BSI TR-03132 (Kapitel 4: Kodierung der Inhaltsdatensignatur und -verschlüsselung). 
+2.1.5 Prüffall I-003: Bezug des Inhaltsdaten-Verschlüsselungszertifikats....9
 
-## **2.1.2 Anwendbarkeit** 
+2.2 Prüfmodul OSCI-Client....10
 
-Diese Prüffälle sind anwendbar auf Softwarekomponenten, welche Signatur- und Verschlüsselungsoperationen auf Inhaltsdatenebene ausführen. Führt ein Modul beide Schritte zusammen aus, muss es das Zwischenergebnis zum Zweck der Prüfung (nur Signatur) separat ausgeben können. 
+2.2.1 Relevante Vorgaben der BSI TR-03132....10
 
-## **2.1.3 Prüffall I-001: Inhaltsdatensignatur** 
+2.2.2 Anwendbarkeit....10
 
-## **2.1.3.1 Umfang** 
+2.2.3 Prüffall O-001: OSCI-Nachrichtenerstellung....10
 
-Dieser Prüffall dient zur Überprüfung der korrekten Durchführung der Inhaltsdatensignatur. 
+2.3 Prüfmodul OSCI-Intermediär....12
 
-## **2.1.3.2 Vorbedingungen** 
+2.3.1 Relevante Vorgaben der BSI TR-03132....12
 
-- Vorlage einer XhD-konformen Nachricht gemäß [03123] vom Typ BestellungDokument 
+2.3.2 Anwendbarkeit....12
 
-- Vorlage des zugehörigen kryptographischen Materials (Hardware- oder Software-PSE, zugehörige PIN und Passwort) 
+2.3.3 Prüffall IM-001: OSCI-Intermediärsfunktionalität....12
 
-- Durchführung einer Signatur der XhD-Nachricht 
+2.4 Prüfmodul Empfangssystem des Dokumentenherstellers....13
 
-## **2.1.3.3 Prüfschritt 1 - Zugriff auf den privaten Schlüssel** 
+2.4.1 Relevante Vorgaben der BSI TR-03132....13
 
-Erwartetes Resultat: 
+2.4.2 Anwendbarkeit....13
 
-- Das Prüfobjekt muss auf den privaten Schlüssel des Autors Zugriff nehmen können. 
+2.4.3 Prüffall E-001: OSCI-Eingangsprüfung....13
 
-## **Anmerkung für die Prüfung:** 
+2.4.4 Prüffall E-002: Eingangsprüfung der Inhaltsdatensignatur....14
 
-Für Software-PSE ist die Prüf-Anforderung i.W. trivial (Zugriff auf das Schlüsselmaterial). Im Fall von Hardware-PSE muss geprüft werden, ob es durch das Software-Modul Einschränkungen (z.B. bzgl. der Verwendung bestimmter Kartenleser gibt). Ist nur eine definierte Liste von Kartenlesern für die Verwendung mit der Software freigegeben, so ist jeder Leser dieser Liste zu prüfen; gibt es keine Einschränkung, so ist die Prüfung mit drei marktgängigen Kartenlesern durchzuführen. 
+3 Abkürzungsverzeichnis....16
 
-Bundesamt für Sicherheit in der Informationstechnik 
+4 Literaturverzeichnis....17
 
-6 
+<!-- page: 3 -->
 
-Prüfmodule  2 
+![Figure](images/image_000002_72dffe005d7f7f71.png)
 
-## **2.1.3.4 Prüfschritt 2 - Schema-Konformität der Nachricht** 
+<!-- page: 4 -->
 
-Erwartetes Resultat: 
+## 1 Einleitung
 
-- Die Nachricht ist konform zum XhD 1.6-Schema (Namensraum http://www.bsi.de/trxhd/ 1.6). 
+Die technische Richtlinie BSI TR-03132 „Sichere Szenarien für Kommunikationsprozesse im Bereich hoheitlicher Dokumente“ legt Anforderungen an die Kommunikationsbeziehungen nach [03104] fest. Sie beschreibt Kommunikationsmodelle für alle Nachrichten zwischen Behörden und Dokumentenherstellern.
 
-- Das Teilelement Signature ist konform zum [XMLDSIG]-Schema. 
+Das vorliegende Dokument definiert Prüfanforderungen zur Feststellung der Korrektheit der Umsetzung der in BSI TR-03132 festgelegten Anforderungen.
 
-## **2.1.3.5 Prüfschritt 3 - Typus und Platzierung der Signatur** 
+## 1.1 Referenzierte Spezifikation
 
-Erwartetes Resultat: 
+Das vorliegende Dokument ist gültig im Zusammenhang mit BSI TR-03132, Version 1.8.1.
 
-- Es handelt sich um eine eingebettete Signatur nach [XMLDSIG]. Der Algorithmus-Kennzeichner ist http://www.w3.org/2000/09/xmldsig#enveloped-signature 
+## 1.2 Aufbau des Dokuments
 
-- Das Signature-Element ist gekapselt im Element any das letzte Element der zu signierenden Daten im XML-Baum. 
+Die in BSI TR-03132 definierten Kommunikationsmodelle erstrecken sich in der Beziehung zwischen Behörde und Dokumentenhersteller typischerweise über diverse Verarbeitungsschritte, von der initialen Signatur und Verschlüsselung über den Transport über ggf. verschiedene Akteure bis hin zum Lesen und Verarbeiten der Nachricht auf Empfängerseite.
 
-- Die verwendeten CanonicalizationMethod entsprechen den Vorgaben von [XMLDSIG]. 
+Infolgedessen sind i.A. auch verschiedene Akteure und verschiedene Software-Module zur Umsetzung der relevanten Funktionalitäten im Einsatz. Aus diesem Grund spezifiziert diese Technische Richtlinie verschiedene Prüfmodule mit durchzuführenden Prüfschritten für verschiedene Teilaspekte des gesamten Kommunikationsszenarios.
 
-- Das Signature/SignedInfo-Element enthält genau ein Reference-Element mit Wert Leerstring (URI=““). 
+Die durchzuführenden Prüfmodule ergeben sich aus der Funktionalität der Software-Module im Rahmen der Kommunikationsmodelle und werden in Abstimmung zwischen Hersteller, Prüfstelle und Zertifizierungsstelle festgelegt.
 
-## **2.1.3.6 Prüfschritt 4 - Korrekte Verwendung der Hash- und Signatur-Algorithmen** 
+<!-- page: 5 -->
 
-Erwartetes Resultat: 
+# 2 Prüfmodule
 
-- Die Signatur benutzt eine DigestMethod, welche [XMLDSIG] entspricht und vom BSI zugelassen ist. 
+## 2.1 Inhaltsdateneebene
 
-- Die Signatur benutzt eine SignatureMethod, welche [XMLDSIG] entspricht und vom BSI zugelassen ist.[1] 
+### 2.1.1 Relevante Vorgaben der BSI TR-03132
 
-## **2.1.3.7 Prüfschritt 5 - Korrektheit von Signatur und Hash-Berechnung** 
+Dieses Modul dient der Abprüfung der Vorgaben der BSI TR-03132 (Kapitel 4: Kodierung der Inhaltsdatensignatur und -verschlüsselung).
 
-Erwartetes Resultat: 
+### 2.1.2 Anwendbarkeit
 
-- Der Hash-Algorithmus wird korrekt berechnet. 
+Diese Prüffälle sind anwendbar auf Softwarekomponenten, welche Signatur- und Verschlüsselungsoperationen auf Inhaltsdatenebene ausführen. Führt ein Modul beide Schritte zusammen aus, muss es das Zwischenergebnis zum Zweck der Prüfung (nur Signatur) separat ausgeben können.
 
-- Die Signatur wird korrekt berechnet. 
+### 2.1.3 Prüffall I-001: Inhaltsdatensignatur
 
-## **Anmerkung für die Prüfung:** 
+#### 2.1.3.1 Umfang
 
-Das Nachrechnen der Korrektheit ist unabhängig von der existierenden Software auf einem zweiten Weg (manuell oder durch Verwendung anderer Software-Funktionalitäten) nachzuprüfen. Bietet die Software Konfigurationsmöglichkeiten bzgl. verschiedener Algorithmen an, so ist der Prüffall für alle möglichen Kombinationen durchzuführen. 
+Dieser Prüffall dient zur Überprüfung der korrekten Durchführung der Inhaltsdatensignatur.
 
-1 Vgl. https:/www.bsi.bund.de/Algorithmenkatalog 
+#### 2.1.3.2 Vorbedingungen
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• Vorlage einer XhD-konformen Nachricht gemäß [03123] vom Typ BestellungDokument
 
-7 
+- Vorlage des zugehörigen kryptographischen Materials (Hardware- oder Software-PSE, zugehörige PIN und Passwort)
 
-2 Prüfmodule 
+• Durchführung einer Signatur der XhD-Nachricht
 
-## **2.1.4 Prüffall I-002: Inhaltsdatenverschlüsselung** 
+#### 2.1.3.3 Prüfschritt 1 - Zugriff auf den privaten Schlüssel
 
-## **2.1.4.1 Umfang** 
+Erwartetes Resultat:
 
-Dieser Prüffall dient zur Überprüfung der korrekten Durchführung der Inhaltsdatenverschlüsselung 
+• Das Prüfobjekt muss auf den privaten Schlüssel des Autors Zugriff nehmen können.
 
-## **2.1.4.2 Vorbedingungen** 
+##### Anmerkung für die Prüfung:
 
-- Vorlage einer XhD-konformen, nach TR-03132 auf Inhaltsdatenebene signierten Nachricht vom Typ BestellungDokument 
+Für Software-PSE ist die Prüf-Anforderung i.W. trivial (Zugriff auf das Schlüsselmaterial). Im Fall von Hardware-PSE muss geprüft werden, ob es durch das Software-Modul Einschränkungen (z.B. bzgl. der Verwendung bestimmter Kartenleser gibt). Ist nur eine definierte Liste von Kartenlesern für die Verwendung mit der Software freigegeben, so ist jeder Leser dieser Liste zu prüfen; gibt es keine Einschränkung, so ist die Prüfung mit drei marktgängigen Kartenlesern durchzuführen.
 
-- Vorlage des zugehörigen kryptografischen Materials (Inhaltsdaten-Verschlüsselungszertifikat des Lesers) 
+<!-- page: 6 -->
 
-- Durchführung der Verschlüsselung der XhD-Nachricht auf Inhaltsdatenebene 
+# 2.1.3.4 Prüfschritt 2 - Schema-Konformität der Nachricht
 
-## **2.1.4.3 Prüfschritt 1 - Zugriff auf den privaten Schlüssel** 
+Erwartetes Resultat:
 
-Erwartetes Resultat: 
+• Die Nachricht ist konform zum XhD 1.6-Schema (Namensraum http://www.bsi.de/trxhd/1.6).
 
-- Das Prüfobjekt muss auf den privaten Schlüssel des Lesers Zugriff nehmen können. 
+• Das Teilelement Signature ist konform zum [XMLDSIG]-Schema.
 
-## **Anmerkung für die Prüfung:** 
+# 2.1.3.5 Prüfschritt 3 - Typus und Platzierung der Signatur
 
-Für Software-PSE ist die Prüf-Anforderung i.W. trivial (Zugriff auf das Schlüsselmaterial). Im Fall von Hardware-PSE muss geprüft werden, ob es durch das Software-Modul Einschränkungen (z.B. bzgl. der Verwendung bestimmter Kartenleser gibt). Ist nur eine definierte Liste von Kartenlesern für die Verwendung mit der Software freigegeben, so ist jeder Leser dieser Liste zu prüfen; gibt es keine Einschränkung, so ist die Prüfung mit drei marktgängigen Kartenlesern durchzuführen. 
+Erwartetes Resultat:
 
-## **2.1.4.4 Prüfschritt 2 - Schema-Konformität der Nachricht** 
+- Es handelt sich um eine eingebettete Signatur nach [XMLDSIG]. Der Algorithmus-Kennzeichner ist http://www.w3.org/2000/09/xmldsig#enveloped-signature
 
-Erwartetes Resultat: 
+- Das Signature-Element ist gekapselt im Element any das letzte Element der zu signierenden Daten im XML-Baum.
 
-- Die Nachricht ist konform zum XhD 1.6-Schema (Namensraum http://www.bsi.de/trxhd/ 1.6). 
+• Die verwendeten CanonicalizationMethod entsprechen den Vorgaben von [XMLDSIG].
 
-- Das Teilelement EncryptedData ist konform zum[XMLENC]-Schema. 
+- Das Signature/SignedInfo-Element enthält genau ein Reference-Element mit Wert Leerstring (URI="").
 
-## **2.1.4.5 Prüfschritt 3 - Typus und Platzierung der Verschlüsselung** 
+# 2.1.3.6 Prüfschritt 4 - Korrekte Verwendung der Hash- und Signatur-Algorithmen
 
-Erwartetes Resultat: 
+Erwartetes Resultat:
 
-- Es handelt sich um eine Element-Verschlüsselung nach [XMLENC]. Der AlgorithmusKennzeichner ist http://www.w3.org/2001/04/xmlenc#Element 
+• Die Signatur benutzt eine DigestMethod, welche [XMLDSIG] entspricht und vom BSI zugelassen ist.
 
-- Die Elemente Nachrichtenkopf und Signature sind unverschlüsselt und gegenüber dem Input unverändert. 
+• Die Signatur benutzt eine SignatureMethod, welche [XMLDSIG] entspricht und vom BSI zugelassen ist. $ ^{1} $
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# 2.1.3.7 Prüfschritt 5 - Korrektheit von Signatur und Hash-Berechnung
 
-8 
+Erwartetes Resultat:
 
-Prüfmodule  2 
+• Der Hash-Algorithmus wird korrekt berechnet.
 
-- Das Element Nutzdaten ist entfernt und das Element EncryptedData innerhalb des anyElements eingefügt. 
+• Die Signatur wird korrekt berechnet.
 
-- Es gibt in EncryptedData ein Element EncryptedKey (hybrides Verschlüsselungsverfahren). 
+## Anmerkung für die Prüfung:
 
-- Es gibt unter EncryptedKey eine KeyInfo-Struktur, welche mittels X509SubjectName auf das verwendete Inhaltsdaten-Verschlüsselungszertifikat zeigt. 
+Das Nachrechnen der Korrektheit ist unabhängig von der existierenden Software auf einem zweiten Weg (manuell oder durch Verwendung anderer Software-Funktionalitäten) nachzuprüfen. Bietet die Software Konfigurationsmöglichkeiten bzgl. verschiedener Algorithmen an, so ist der Prüffall für alle möglichen Kombinationen durchzuführen.
 
-## **2.1.4.6 Prüfschritt 4 - Korrekte Verwendung der Verschlüsselungsalgorithmen** 
+## 1 Vgl. https://www.bsi.bund.de/Algorithmenkatalog
 
-Erwartetes Resultat: 
+<!-- page: 7 -->
 
-- Die Verschlüsselung benutzt Algorithmen, welche [XMLENC] entspricht und vom BSI zugelassen sind (vgl. Signaturprüffall). 
+# 2.1.4 Prüffall I-002: Inhaltsdatenverschlüsselung
 
-## **2.1.4.7 Prüfschritt 5 - Korrektheit der Verschlüsselung** 
+## 2.1.4.1 Umfang
 
-Erwartetes Resultat: 
+Dieser Prüffall dient zur Überprüfung der korrekten Durchführung der Inhaltsdatenverschlüsselung
 
-- Die Verschlüsselung durch den symmetrischen Schlüssel ist mathematisch korrekt. 
+## 2.1.4.2 Vorbedingungen
 
-- Die Verschlüsselung des symmetrischen Schlüssels durch das InhaltsdatenVerschlüsselungszertifikat ist mathematisch korrekt. 
+- Vorlage einer XhD-konformen, nach TR-03132 auf Inhaltsdatenebene signierten Nachricht vom Typ BestellungDokument
 
-## **Anmerkung für die Prüfung:** 
+- Vorlage des zugehörigen kryptografischen Materials (Inhaltsdaten-Verschlüsselungszertifikat des Lesers)
 
-Das Nachrechnen der Korrektheit ist unabhängig von der existierenden Software auf einem zweiten Weg (manuell oder durch Verwendung anderer Software-Funktionalitäten) nachzuprüfen. Bietet die Software Konfigurationsmöglichkeiten bzgl. verschiedener Algorithmen an, so ist der Prüffall für alle möglichen Kombinationen durchzuführen. 
+• Durchführung der Verschlüsselung der XhD-Nachricht auf Inhaltsdatenebene
 
-## **2.1.5 Prüffall I-003: Bezug des Inhaltsdaten-Verschlüsselungszertifikats** 
+## 2.1.4.3 Prüfschritt 1 - Zugriff auf den privaten Schlüssel
 
-## **2.1.5.1 Umfang** 
+Erwartetes Resultat:
 
-Dieser Prüffall dient zur Überprüfung des korrekten Bezugs des InhaltsdatenVerschlüsselungszertifikats. 
+• Das Prüfobjekt muss auf den privaten Schlüssel des Lesers Zugriff nehmen können.
 
-## **2.1.5.2 Vorbedingungen** 
+### Anmerkung für die Prüfung:
 
-- DVDV-Anbindung technisch vorhanden. 
+Für Software-PSE ist die Prüf-Anforderung i.W. trivial (Zugriff auf das Schlüsselmaterial). Im Fall von Hardware-PSE muss geprüft werden, ob es durch das Software-Modul Einschränkungen (z.B. bzgl. der Verwendung bestimmter Kartenleser gibt). Ist nur eine definierte Liste von Kartenlesern für die Verwendung mit der Software freigegeben, so ist jeder Leser dieser Liste zu prüfen; gibt es keine Einschränkung, so ist die Prüfung mit drei marktgängigen Kartenlesern durchzuführen.
 
-- Bezug der vollständigen Dienstbeschreibung gemäß [03132] aus dem DVDV. 
+## 2.1.4.4 Prüfschritt 2 - Schema-Konformität der Nachricht
 
-## **Anmerkung für die Prüfung:** 
+Erwartetes Resultat:
 
-Für Nutzungsszenarien, in denen keine DVDV-Anbindung möglich ist, kann das Prüfobjekt auch eine alternative Zuführung des Inhaltsdaten-Verschlüsselungszertifikats vorsehen. 
+• Die Nachricht ist konform zum XhD 1.6-Schema (Namensraum http://www.bsi.de/trxhd/1.6).
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• Das Teilelement EncryptedData ist konform zum[XMLENC]-Schema.
 
-9 
+## 2.1.4.5 Prüfschritt 3 - Typus und Platzierung der Verschlüsselung
 
-2 Prüfmodule 
+Erwartetes Resultat:
 
-## **2.1.5.3 Prüfschritt 1 - Abruf aus dem DVDV** 
+- Es handelt sich um eine Element-Verschlüsselung nach [XMLENC]. Der Algorithmus-Kennzeichner ist http://www.w3.org/2001/04/xmlenc#Element
 
-Erwartetes Resultat: 
+• Die Elemente Nachrichtenkopf und Signature sind unverschlüsselt und gegenüber dem Input unverändert.
 
-- Das Prüfobjekt ruft die korrekte WSDL-Beschreibung aus dem DVDV ab. 
+<!-- page: 8 -->
 
-## **2.1.5.4 Prüfschritt 2 -  Korrektes Auslesen des Inhaltsdaten-Verschlüsselungszertifikats aus der WSDL-Beschreibung** 
+- Das Element Nutzdaten ist entfernt und das Element EncryptedData innerhalb des any-Elements eingefügt.
 
-Erwartetes Resultat: 
+- Es gibt in EncryptedData ein Element EncryptedKey (hybrides Verschlüsselungsverfahren).
 
-- Das Prüfobjekt nutzt das korrekte Zertifikat für die Durchführung der Inhaltsdatenverschlüsselung. 
+- Es gibt unter EncryptedKey eine KeyInfo-Struktur, welche mittels X509SubjectName auf das verwendete Inhaltsdaten-Verschlüsselungszertifikat zeigt.
 
-## **Anmerkung für die Prüfung:** 
+## 2.1.4.6 Prüfschritt 4 - Korrekte Verwendung der Verschlüsselungsalgorithmen
 
-Dies ist durch Betrachtung erzeugten Chiffrats zu prüfen. 
+Erwartetes Resultat:
 
-## **2.2 Prüfmodul OSCI-Client** 
+• Die Verschlüsselung benutzt Algorithmen, welche [XMLENC] entspricht und vom BSI zugelassen sind (vgl. Signaturprüffall).
 
-## **2.2.1 Relevante Vorgaben der BSI TR-03132** 
+## 2.1.4.7 Prüfschritt 5 - Korrektheit der Verschlüsselung
 
-Dieses Modul dient der Abprüfung der Vorgaben der BSI TR-03132 zur Erstellung der OSCINachrichten im OSCI 1.2-Kommunikationsmodell. 
+Erwartetes Resultat:
 
-## **2.2.2 Anwendbarkeit** 
+• Die Verschlüsselung durch den symmetrischen Schlüssel ist mathematisch korrekt.
 
-Diese Prüffälle sind anwendbar auf Softwarekomponenten, welche OSCI 1.2-Nachrichten erstellen. Dies umfasst alle in der BSI TR-03132 geregelten Aspekte einschließlich der Kommunikation mit dem OSCI-Intermediär. 
+• Die Verschlüsselung des symmetrischen Schlüssels durch das Inhaltsdaten-Verschlüsselungszertifikat ist mathematisch korrekt.
 
-## **2.2.3 Prüffall O-001: OSCI-Nachrichtenerstellung** 
+### Anmerkung für die Prüfung:
 
-## **2.2.3.1 Umfang** 
+Das Nachrechnen der Korrektheit ist unabhängig von der existierenden Software auf einem zweiten Weg (manuell oder durch Verwendung anderer Software-Funktionalitäten) nachzuprüfen. Bietet die Software Konfigurationsmöglichkeiten bzgl. verschiedener Algorithmen an, so ist der Prüffall für alle möglichen Kombinationen durchzuführen.
 
-Dieser Prüffall dient zur Überprüfung der korrekten Erstellung der OSCI-Nachricht 
+## 2.1.5 Prüffall I-003: Bezug des Inhaltsdaten-Verschlüsselungszertifikats
 
-## **Anmerkung für die Prüfung:** 
+### 2.1.5.1 Umfang
 
-Je nach Kommunikationsrichtung kommen verschiedene Nachrichten als Payload in Frage. Ebenso finden verschiedene OSCI-Nachrichten, je nach OSCI-Szenario Anwendung. Im Rahmen des Prüffalls sind bei den verschiedenen Optionen jeweils die für das Szenario relevanten auszuwählen. 
+Dieser Prüffall dient zur Überprüfung des korrekten Bezugs des Inhaltsdaten-Verschlüsselungszertifikats.
 
-## **2.2.3.2 Vorbedingungen** 
+### 2.1.5.2 Vorbedingungen
 
-- Vorlage einer XhD-konformen, nach TR-03132 auf Inhaltsdatenebene signierten und verschlüsselten Nachricht vom Typ BestellungDokument oder Auftragsinformation. 
+• DVDV-Anbindung technisch vorhanden.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- Bezug der vollständigen Dienstbeschreibung gemäß [03132] aus dem DVDV.
 
-10 
+### Anmerkung für die Prüfung:
 
-Prüfmodule  2 
+Für Nutzungsszenarien, in denen keine DVDV-Anbindung möglich ist, kann das Prüfobjekt auch eine alternative Zuführung des Inhaltsdaten-Verschlüsselungszertifikats vorsehen.
 
-- Vollständige DVDV-Dienstbeschreibung gemäß TR-03132 im DVDV oder einem gültigen DVDVCache gemäß Kapitel 3.4.2 der TR-03132 vorhanden. 
+<!-- page: 9 -->
 
-- OSCI-Sender-Zertifikat 
+# 2.1.5.3 Prüfschritt 1 - Abruf aus dem DVDV
 
-- Durchführung der Kommunikation mit einem OSCI-Intermediär, Protokollierung der On-TheWire-Durchführung der Kommunikation 
+Erwartetes Resultat:
 
-## **Anmerkung für die Prüfung:** 
+• Das Prüfobjekt ruft die korrekte WSDL-Beschreibung aus dem DVDV ab.
 
-In der Kommunikation zum Dokumentenhersteller ist die Nutzung eines Test-Intermediärs und eines zugehörigen Backendsystems notwendig. Hierzu kann das Testsystem des Dokumentenherstellers nach [03104] herangezogen werden. Bei auftretenden Fehlern ist hierbei allerdings auch auf ein mögliches Fehlverhalten des Intermediärs bzw. Backendsystems zu achten und deren Spezifikationskonformität zu untersuchen. 
+# 2.1.5.4 Prüfschritt 2 - Korrektes Auslesen des Inhaltsdaten-Verschlüsselungszertifikats aus der WSDL-Beschreibung
 
-In der Kommunikation zur Behörde und beim Abholen von Nachrichten durch die Behörde ist ein geeigneter Test-Intermediär zu nutzen. Das korrekte Verhalten des Intermediärs ist analog zu beachten. 
+Erwartetes Resultat:
 
-## **2.2.3.3 Prüfschritt 1 - Bezug der DVDV-Dienstbeschreibung** 
+- Das Prüfobjekt nutzt das korrekte Zertifikat für die Durchführung der Inhaltsdatenverschlüsselung.
 
-Erwartetes Resultat: 
+Anmerkung für die Prüfung:
 
-- Der Client bezieht die Dienstbeschreibung aus dem DVDV oder aus einem gültigen DVDV-Cache gemäß Kapitel 3.4.2 der TR-03132. 
+Dies ist durch Betrachtung erzeugten Chiffrats zu prüfen.
 
-## **2.2.3.4 Prüfschritt** 2 **- Korrektheit der OSCI-Kommunikation** 
+# 2.2 Prüfmodul OSCI-Client
 
-Erwartetes Resultat: 
+## 2.2.1 Relevante Vorgaben der BSI TR-03132
 
-- Alle im Rahmen der OSCI-Kommunikation mit dem Intermediär ausgetauschten Nachrichten sind konform zum  [OSCI]. 
+Dieses Modul dient der Abprüfung der Vorgaben der BSI TR-03132 zur Erstellung der OSCI-Nachrichten im OSCI 1.2-Kommunikationsmodell.
 
-- Die jeweils korrekten OSCI-Nachrichtentypen (insbesondere die eigentlichen Transportnachrichten StoreDelivery und ForwardDelivery) werden verwendet. 
+## 2.2.2 Anwendbarkeit
 
-## **Anmerkung für die Prüfung:** 
+Diese Prüffälle sind anwendbar auf Softwarekomponenten, welche OSCI 1.2-Nachrichten erstellen. Dies umfasst alle in der BSI TR-03132 geregelten Aspekte einschließlich der Kommunikation mit dem OSCI-Intermediär.
 
-Hierzu sind alle im Rahmen des OSCI-Dialogs erzeugten Nachrichten zu untersuchen. Die jeweiligen Abschnitte der OSCI-Spezifikation definieren Schemata für jede Nachricht und ggf. darüber hinausgehende Anforderungen, welche abzuprüfen sind. 
+## 2.2.3 Prüffall O-001: OSCI-Nachrichtenerstellung
 
-## **2.2.3.5 Prüfschritt** 3 **- Korrektheit der ContentContainer** 
+### 2.2.3.1 Umfang
 
-Erwartetes Resultat: 
+Dieser Prüffall dient zur Überprüfung der korrekten Erstellung der OSCI-Nachricht
 
-- Es gibt genau einen ContentContainer mit der Ref-ID XHD_DATA. 
+Anmerkung für die Prüfung:
 
-- Der ContentContainer ist signiert durch den OSCI-Sender. 
+Je nach Kommunikationsrichtung kommen verschiedene Nachrichten als Payload in Frage. Ebenso finden verschiedene OSCI-Nachrichten, je nach OSCI-Szenario Anwendung. Im Rahmen des Prüffalls sind bei den verschiedenen Optionen jeweils die für das Szenario relevanten auszuwählen.
 
-- Die Anforderungen von [OSCI] an die Signatur werden eingehalten. 
+### 2.2.3.2 Vorbedingungen
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- Vorlage einer XhD-konformen, nach TR-03132 auf Inhaltsdatenebene signierten und verschlüsselten Nachricht vom Typ BestellungDokument oder Auftragsinformation.
 
-11 
+<!-- page: 10 -->
 
-2 Prüfmodule 
+- Vollständige DVDV-Dienstbeschreibung gemäß TR-03132 im DVDV oder einem gültigen DVDV-Cache gemäß Kapitel 3.4.2 der TR-03132 vorhanden.
 
-## **2.2.3.6 Prüfschritt** 4 **- Einbindung des Autoren-Zertifikats auf OSCI-Ebene** 
+• OSCI-Sender-Zertifikat
 
-Erwartetes Resultat: 
+- Durchführung der Kommunikation mit einem OSCI-Intermediär, Protokollierung der On-The-Wire-Durchführung der Kommunikation
 
-- Das im Input auf Inhaltsdatenebene verwendete Autoren-Signatur-Zertifikat wird auf der Transportebene zusätzlich abgelegt. 
+# Anmerkung für die Prüfung:
 
-## **2.2.3.7 Prüfschritt** 5 **- Korrekte Übernahme der Zertifikate** 
+In der Kommunikation zum Dokumentenhersteller ist die Nutzung eines Test-Intermediärs und eines zugehörigen Backendsystems notwendig. Hierzu kann das Testsystem des Dokumentenherstellers nach [03104] herangezogen werden. Bei auftretenden Fehlern ist hierbei allerdings auch auf ein mögliches Fehlverhalten des Intermediärs bzw. Backendsystems zu achten und deren Spezifikationskonformität zu untersuchen.
 
-Erwartetes Resultat: 
+In der Kommunikation zur Behörde und beim Abholen von Nachrichten durch die Behörde ist ein geeigneter Test-Intermediär zu nutzen. Das korrekte Verhalten des Intermediärs ist analog zu beachten.
 
-- Der Client nutzt das korrekte Zertifikat aus der WSDL-Beschreibung als OSCI-EmpfängerZertifikat. 
+## 2.2.3.3 Prüfschritt 1 - Bezug der DVDV-Dienstbeschreibung
 
-## **2.3 Prüfmodul OSCI-Intermediär** 
+Erwartetes Resultat:
 
-## **2.3.1 Relevante Vorgaben der BSI TR-03132** 
+- Der Client bezieht die Dienstbeschreibung aus dem DVDV oder aus einem gültigen DVDV-Cache gemäß Kapitel 3.4.2 der TR-03132.
 
-Dieses Modul dient der Abprüfung der Vorgaben der BSI TR-03132, welche an den eingesetzten OSCI-Intermediär gemacht werden. 
+## 2.2.3.4 Prüfschritt 2 - Korrektheit der OSCI-Kommunikation
 
-## **2.3.2 Anwendbarkeit** 
+Erwartetes Resultat:
 
-Diese Prüffälle sind anwendbar auf die jeweilige OSCI-Intermediärskomponente. 
+- Alle im Rahmen der OSCI-Kommunikation mit dem Intermediär ausgetauschten Nachrichten sind konform zum [OSCI].
 
-## **2.3.3 Prüffall IM-001: OSCI-Intermediärsfunktionalität** 
+• Die jeweils korrekten OSCI-Nachrichtentypen (insbesondere die eigentlichen Transportnachrichten StoreDelivery and ForwardDelivery) werden verwendet.
 
-## **2.3.3.1 Umfang** 
+## Anmerkung für die Prüfung:
 
-Dieser Prüffall dient zur Überprüfung der korrekten Funktionalität des OSCI-Intermediärs im OSCI 1.2-Kommunikationsmodell. 
+Hierzu sind alle im Rahmen des OSCI-Dialogs erzeugten Nachrichten zu untersuchen. Die jeweiligen Abschnitte der OSCI-Spezifikation definieren Schemata für jede Nachricht und ggf. darüber hinausgehende Anforderungen, welche abzuprüfen sind.
 
-## **2.3.3.2 Vorbedingungen** 
+## 2.2.3.5 Prüfschritt 3 - Korrektheit der ContentContainer
 
-- Durchführung der Kommunikation mit einem OSCI-Client, Protokollierung der On-The-WireDurchführung des Protokolls 
+Erwartetes Resultat:
 
-- Ggf. Durchführung der Kommunikation mit einem Backendsystem (bei passivem OSCI-Szenario), Protokollierung der On-The-Wire-Durchführung des Protokolls 
+- Es gibt genau einen ContentContainer mit der Ref-ID XHD_DATA.
 
-## **Anmerkung für die Prüfung:** 
+• Der ContentContainer ist signiert durch den OSCI-Sender.
 
-Fokus der Prüfung sind insbesondere die Aspekte des Intermediär-Betriebs, welche spezielle Anforderungen der BSI TR-03132 darstellen. 
+• Die Anforderungen von [OSCI] an die Signatur werden eingehalten.
 
-Die Nutzung eines OSCI-Clients, welcher entsprechend der BSITR-03132 arbeitet, wird vorausgesetzt. 
+<!-- page: 11 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# 2.2.3.6 Prüfschritt 4 - Einbindung des Autoren-Zertifikats auf OSCI-Ebene
 
-12 
+Erwartetes Resultat:
 
-Prüfmodule  2 
+- Das im Input auf Inhaltsdatenebene verwendete Autoren-Signatur-Zertifikat wird auf der Transportebene zusätzlich abgelegt.
 
-## **2.3.3.3 Prüfschritt 1 - Korrektheit der OSCI-Kommunikation** 
+# 2.2.3.7 Prüfschritt 5 - Korrekte Übernahme der Zertifikate
 
-Erwartetes Resultat: 
+Erwartetes Resultat:
 
-- Alle im Rahmen der OSCI-Kommunikation mit dem Client ausgetauschten Nachrichten sind konform zum  [OSCI]. 
+- Der Client nutzt das korrekte Zertifikat aus der WSDL-Beschreibung als OSCI-Empfänger-Zertifikat.
 
-## **Anmerkung für die Prüfung** 
+# 2.3 Prüfmodul OSCI-Intermediär
 
-Hierzu sind alle im Rahmen des OSCI-Dialogs erzeugten Nachrichten zu untersuchen. Die jeweiligen Abschnitte der OSCI-Spezifikation definieren Schemata für jede Nachricht und ggf. darüber hinausgehende Anforderungen, welche abzuprüfen sind. 
+## 2.3.1 Relevante Vorgaben der BSI TR-03132
 
-## **2.3.3.4 Prüfschritt 2 - Korrektheit der Prüfung der Zertifikate und des Laufzettels.** 
+Dieses Modul dient der Abprüfung der Vorgaben der BSI TR-03132, welche an den eingesetzten OSCI-Intermediär gemacht werden.
 
-Erwartetes Resultat: 
+## 2.3.2 Anwendbarkeit
 
-- Der Intermediär prüft alle Zertifikate auf Gültigkeit (bis zur Root des Zertifikatsausstellers innerhalb der PKI-1-Verwaltung). 
+Diese Prüffälle sind anwendbar auf die jeweilige OSCI-Intermediärskomponente.
 
-- Der Intermediär protokolliert das Ergebnis der Prüfungen auf dem Laufzettel. 
+## 2.3.3 Prüffall IM-001: OSCI-Intermediärsfunktionalität
 
-## **Anmerkung für die Prüfung** 
+### 2.3.3.1 Umfang
 
-Zur Sicherstellung der korrekten Arbeitsweise des Intermediärs sollte dieser Prüfschritt jeweils mit einem gültigen und einem gesperrten Zertifikat durchgeführt werden. 
+Dieser Prüffall dient zur Überprüfung der korrekten Funktionalität des OSCI-Intermediärs im OSCI 1.2-Kommunikationsmodell.
 
-## **2.4 Prüfmodul Empfangssystem des Dokumentenherstellers** 
+### 2.3.3.2 Vorbedingungen
 
-## **2.4.1 Relevante Vorgaben der BSI TR-03132** 
+- Durchführung der Kommunikation mit einem OSCI-Client, Protokollierung der On-The-Wire-Durchführung des Protokolls
 
-Dieses Modul dient der Abprüfung der Vorgaben der BSI TR-03132, welche an den Prüfprozess zur Eingangsprüfung beim Dokumentenhersteller gemacht werden. 
+• Ggf. Durchführung der Kommunikation mit einem Backendsystem (bei passivem OSCI-Szenario), Protokollierung der On-The-Wire-Durchführung des Protokolls
 
-## **2.4.2 Anwendbarkeit** 
+#### Anmerkung für die Prüfung:
 
-Diese Prüffälle sind anwendbar auf Softwarekomponenten im Empfangs- (Backend-)System des Dokumentenherstellers. 
+Fokus der Prüfung sind insbesondere die Aspekte des Intermediär-Betriebs, welche spezielle Anforderungen der BSI TR-03132 darstellen.
 
-## **2.4.3 Prüffall E-001: OSCI-Eingangsprüfung** 
+Die Nutzung eines OSCI-Clients, welcher entsprechend der BSITR-03132 arbeitet, wird vorausgesetzt.
 
-## **2.4.3.1 Umfang** 
+<!-- page: 12 -->
 
-Dieser Prüffall dient der Prüfung der korrekten Umsetzung der spezifizierten Prüfmaßnahmen beim Eingangssystem des Dokumentenherstellers. 
+# 2.3.3.3 Prüfschritt 1 - Korrektheit der OSCI-Kommunikation
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Erwartetes Resultat:
 
-13 
+- Alle im Rahmen der OSCI-Kommunikation mit dem Client ausgetauschten Nachrichten sind konform zum [OSCI].
 
-2 Prüfmodule 
+## Anmerkung für die Prüfung
 
-## **2.4.3.2 Vorbedingungen** 
+Hierzu sind alle im Rahmen des OSCI-Dialoges erzeugten Nachrichten zu untersuchen. Die jeweiligen Abschnitte der OSCI-Spezifikation definieren Schemata für jede Nachricht und ggf. darüber hinausgehende Anforderungen, welche abzuprüfen sind.
 
-- Durchführung der Kommunikation mit einem OSCI-Client und dem Intermediär des Dokumentenherstellers inkl. Beantwortung durch das passive Backendsystem des Dokumentenherstellers 
+# 2.3.3.4 Prüfschritt 2 - Korrektheit der Prüfung der Zertifikate und des Laufzettels.
 
-- Vollständige DVDV-Dienstbeschreibung gemäß TR-03132 im DVDV oder einem gültigen DVDVCache gemäß Kapitel 3.4.2 der TR-03132 vorhanden. 
+Erwartetes Resultat:
 
-## **Anmerkung für die Prüfung:** 
+- Der Intermediär prüft alle Zertifikate auf Gültigkeit (bis zur Root des Zertifikatsausstellers innerhalb der PKI-1-Verwaltung).
 
-Die Nutzung eines OSCI-Clients und Intermediärs, welcher konform zu BSI TR-03132 arbeitet, wird vorausgesetzt. 
+• Der Intermediär protokolliert das Ergebnis der Prüfungen auf dem Laufzettel.
 
-## **2.4.3.3 Prüfschritt 1 - Korrektheit der OSCI-Sender-Signatur und VerifyCategory** 
+## Anmerkung für die Prüfung
 
-Erwartetes Resultat: 
+Zur Sicherstellung der korrekten Arbeitsweise des Intermediärs sollte dieser Prüfschritt jeweils mit einem gültigen und einem gesperrten Zertifikat durchgeführt werden.
 
-- Der Dokumentenhersteller weist Nachrichten ab, welche eine ungültige Sender-Signatur haben. 
+# 2.4 Prüfmodul Empfangssystem des Dokumentenherstellers
 
-- Der Dokumentenhersteller weist Nachrichten ab, welche mit ungültigen Zertifikaten signiert sind. 
+## 2.4.1 Relevante Vorgaben der BSI TR-03132
 
-- Der Dokumentenhersteller weist Nachrichten ab, bei denen das verifyCategory nicht erfolgreich war. 
+Dieses Modul dient der Abprüfung der Vorgaben der BSI TR-03132, welche an den Prüfprozess zur Eingangsprüfung beim Dokumentenhersteller gemacht werden.
 
-- Der Dokumentenhersteller akzeptiert Nachrichten, bei denen alle o.g. Prüfungen erfolgreich sind, sofern keine weiteren fachlichen Fehler außerhalb des Anwendungsgebiets der BSI TR-03132 vorliegen. 
+## 2.4.2 Anwendbarkeit
 
-## **Anmerkung für die Prüfung:** 
+Diese Prüffälle sind anwendbar auf Softwarekomponenten im Empfangs- (Backend-)System des Dokumentenherstellers.
 
-Um das korrekte Verhalten abzuprüfen, sind drei fehlerhafte Nachrichten (Signatur ungültig, Zertifikat ungültig, VerifyCategory nicht erfolgreich) und eine valide Nachricht zu generieren und in das Empfangssystem einzuspeisen. 
+## 2.4.3 Prüffall E-001: OSCI-Eingangsprüfung
 
-## **2.4.4 Prüffall E-002: Eingangsprüfung der Inhaltsdatensignatur** 
+### 2.4.3.1 Umfang
 
-## **2.4.4.1 Umfang** 
+Dieser Prüffall dient der Prüfung der korrekten Umsetzung der spezifizierten Prüfmaßnahmen beim Eingangssystem des Dokumentenherstellers.
 
-Dieser Prüffall dient der Prüfung der korrekten Umsetzung der spezifizierten Prüfmaßnahmen beim Eingangssystem des Dokumentenherstellers. 
+<!-- page: 13 -->
 
-## **2.4.4.2 Vorbedingungen** 
+# 2.4.3.2 Vorbedingungen
 
-- Durchführung der Kommunikation mit einem OSCI-Client und dem Intermediär des Dokumentenherstellers inkl. Beantwortung durch das passive Backendsystem des Dokumentenherstellers 
+- Durchführung der Kommunikation mit einem OSCI-Client und dem Intermediär des Dokumentenherstellers inkl. Beantwortung durch das passive Backendsystem des Dokumentenherstellers
 
-## **Anmerkung für die Prüfung:** 
+- Vollständige DVDV-Dienstbeschreibung gemäß TR-03132 im DVDV oder einem gültigen DVDV-Cache gemäß Kapitel 3.4.2 der TR-03132 vorhanden.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## Anmerkung für die Prüfung:
 
-14 
+Die Nutzung eines OSCI-Clients und Intermediärs, welcher konform zu BSI TR-03132 arbeitet, wird vorausgesetzt.
 
-Prüfmodule  2 
+# 2.4.3.3 Prüfschritt 1 - Korrektheit der OSCI-Sender-Signatur und VerifyCategory
 
-Die Nutzung eines OSCI-Clients und Intermediärs, welcher konform zu BSI TR-03132 arbeitet, wird vorausgesetzt. 
+## Erwartetes Resultat:
 
-## **2.4.4.3 Prüfschritt 1 - Korrektheit der Inhaltsdatensignatur** 
+• Der Dokumentenhersteller weist Nachrichten ab, welche eine ungültige Sender-Signatur haben.
 
-Erwartetes Resultat: 
+• Der Dokumentenhersteller weist Nachrichten ab, welche mit ungültigen Zertifikaten signiert sind.
 
-- Der Dokumentenhersteller prüft, ob die Inhaltsdatensignatur korrekt ist. 
+- Der Dokumentenhersteller weist Nachrichten ab, bei denen das verifyCategory nicht erfolgreich war.
 
-- Der Dokumentenhersteller prüft, ob das verwendete Zertifikat gültig ist. 
+- Der Dokumentenhersteller akzeptiert Nachrichten, bei denen alle o.g. Prüfungen erfolgreich sind, sofern keine weiteren fachlichen Fehler außerhalb des Anwendungsgebiets der BSI TR-03132 vorliegen.
 
-- Der Dokumentenhersteller prüft, ob das verwendete Zertifikat aus der korrekten Sub-CA gemäß BSI TR-03132 stammt. 
+## Anmerkung für die Prüfung:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Um das korrekte Verhalten abzuprüfen, sind drei fehlerhafte Nachrichten (Signatur ungültig, Zertifikat ungültig, VerifyCategory nicht erfolgreich) und eine valide Nachricht zu generieren und in das Empfangssystem einzuspeisen.
 
-15 
+# 2.4.4 Prüffall E-002: Eingangsprüfung der Inhaltsdatensignatur
 
-3 Abkürzungsverzeichnis 
+## 2.4.4.1 Umfang
 
-## 3 Abkürzungsverzeichnis 
+Dieser Prüffall dient der Prüfung der korrekten Umsetzung der spezifizierten Prüfmaßnahmen beim Eingangssystem des Dokumentenherstellers.
 
-|**Abkürzung**|**Beschreibung**|
-|---|---|
-|DVDV|Deutsches Verwaltungsdiensteverzeichnis|
-|OSCI|_Online Services Computer Interface_|
-|PIN|Personal Identifcation Number|
-|PSE|Personal Security Environment, Smartcard|
-|WSDL|Web Services Description Language|
-|XhD|XML-Datenaustauschformat für hoheitliche Dokumente|
-|XML|Extensible Markup Language|
-|XMLDSIG|XML Signature|
-|XMLENC|XML Encryption|
+## 2.4.4.2 Vorbedingungen
 
+- Durchführung der Kommunikation mit einem OSCI-Client und dem Intermediär des Dokumentenherstellers inkl. Beantwortung durch das passive Backendsystem des Dokumentenherstellers
 
+Anmerkung für die Prüfung:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 14 -->
 
-16 
+Die Nutzung eines OSCI-Clients und Intermediärs, welcher konform zu BSI TR-03132 arbeitet, wird vorausgesetzt.
 
-Literaturverzeichnis 4 
+## 2.4.4.3 Prüfschritt 1 - Korrektheit der Inhaltsdatensignatur
 
-## 4 Literaturverzeichnis 
+Erwartetes Resultat:
 
-[03104] BSI TR-03104: Technische Richtlinie Produktionsdatenerfassung, -qualitätsprüfung und -übertragung für hoheitliche Dokumente [03123] BSI TR-03123: Technische Richtlinie XML-Datenaustauschformat für die Beantragung hoheitlicher Dokumente [03132] BSI TR-03132: Technische Richtlinie Sichere Szenarien für Kommunikationsprozesse im Bereich hoheitlicher Dokumente [OSCI] OSCI-Leitstelle: OSCI-Transport 1.2 – Spezifikation [XMLDSIG] W3C: http://www.w3.org/TR/xmldsig-core/ [XMLENC] W3C: http://www.w3.org/TR/xmlenc-core/ 
+- Der Dokumentenhersteller prüft, ob die Inhaltsdatensignatur korrekt ist.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- Der Dokumentenhersteller prüft, ob das verwendete Zertifikat gültig ist.
 
-17 
+- Der Dokumentenhersteller prüft, ob das verwendete Zertifikat aus der korrekten Sub-CA gemäß BSI TR-03132 stammt.
 
+<!-- page: 15 -->
+
+3 Abkürzungsverzeichnis
+
+<table><tr><td>Abkürzung</td><td>Beschreibung</td></tr><tr><td>DVDV</td><td>Deutsches Verwaltungsdiensteverzeichnis</td></tr><tr><td>OSCI</td><td>Online Services Computer Interface</td></tr><tr><td>PIN</td><td>Personal Identification Number</td></tr><tr><td>PSE</td><td>Personal Security Environment, Smartcard</td></tr><tr><td>WSDL</td><td>Web Services Description Language</td></tr><tr><td>XhD</td><td>XML-Datenaustauschformat für hoheitliche Dokumente</td></tr><tr><td>XML</td><td>Extensible Markup Language</td></tr><tr><td>XMLDSIG</td><td>XML Signature</td></tr><tr><td>XMLENC</td><td>XML Encryption</td></tr></table>
+
+<!-- page: 16 -->
+
+# 4 Literaturverzeichnis
+
+[03104] BSI TR-03104: Technische Richtlinie Produktionsdatenerfassung, -qualitätsprüfung und -übertragung für hoheitliche Dokumente
+
+[03123] BSI TR-03123: Technische Richtlinie XML-Datenaustauschformat für die Beantragung hoheitlicher Dokumente
+
+[03132] BSI TR-03132: Technische Richtlinie Sichere Szenarien für Kommunikationsprozesse im Bereich hoheitlicher Dokumente
+
+[OSCI] OSCI-Leitstelle: OSCI-Transport 1.2 – Spezifikation
+
+[XMLDSIG] W3C: http://www.w3.org/TR/xmldsig-core/
+
+[XMLENC] W3C: http://www.w3.org/TR/xmlenc-core/

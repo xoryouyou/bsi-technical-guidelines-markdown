@@ -1,876 +1,861 @@
-## BSI Technische Richtlinie 03125 Beweiswerterhaltung kryptographisch signierter Dokumente 
+---
+source: "tr/BSI_TR_03125_Anlage_M2_V1_3.pdf"
+doc: "BSI_TR_03125_Anlage_M2_V1_3"
+pages: 25
+sha256: "de4570a94d9b2e7214ada80d1e9a796dcba0bef877a4081a96ad8768cff93455"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 4
+converted: 2026-12-06
+---
 
-Anlage TR-ESOR-M.2: Krypto-Modul 
+## Inhaltsverzeichnis
 
-Bezeichnung Krypto-Modul Kürzel BSI TR-ESOR-M.2 Version 1.3 (auf Basis der eIDAS-Verordnung und der ETSI Preservation Standards mit einem neuen Zertifizierungsschema) Datum 31.03.2022 
+- [Beweiswerterhaltung kryptographisch signierter Dokumente](#beweiswerterhaltung-kryptographisch-signierter-dokumente)
+- [Inhalt](#inhalt)
+- [1 Einführung](#1-einf-hrung)
+- [2 Übersicht](#2-bersicht)
+- [HINWEIS 1](#hinweis-1)
+- [HINWEIS 2](#hinweis-2)
+- [HINWEIS 3](#hinweis-3)
+- [HINWEIS 4](#hinweis-4)
+- [2.1 Ziele](#2-1-ziele)
+- [2.2 Funktionsweise](#2-2-funktionsweise)
+- [1. Kryptographische Funktionen:](#1-kryptographische-funktionen)
+- [2. Unterstützende Funktionen](#2-unterst-tzende-funktionen)
+- [3 Definition des Krypto-Moduls](#3-definition-des-krypto-moduls)
+- [3.1 Grundlegender Aufbau](#3-1-grundlegender-aufbau)
+- [3.2 Modulare Einbindung der kryptographischen Funktionen](#3-2-modulare-einbindung-der-kryptographischen-funktionen)
+- [3.3 Vertrauenslisten](#3-3-vertrauenslisten)
+- [3.4 Verbindung zu (qualifizierten) Vertrauensdiensteanbieter](#3-4-verbindung-zu-qualifizierten-vertrauensdiensteanbieter)
+- [4 Grundlegende Anforderungen an Algorithmen und Parameter](#4-grundlegende-anforderungen-an-algorithmen-und-parameter)
+- [HINWEIS 8](#hinweis-8)
+- [4.1 Erzeugen von Zufallszahlen](#4-1-erzeugen-von-zufallszahlen)
+- [4.2 Bilden von Hashwerten](#4-2-bilden-von-hashwerten)
+- [4.3 Anforderung von digitalen Signaturen (optional)](#4-3-anforderung-von-digitalen-signaturen-optional)
+- [HINWEIS 9](#hinweis-9)
+- [4.4 Kanonisierungsverfahren](#4-4-kanonisierungsverfahren)
+- [5 Funktionen des Krypto-Moduls](#5-funktionen-des-krypto-moduls)
+- [5.1 Digitale Signaturen](#5-1-digitale-signaturen)
+- [5.1.1 Anfordern einer digitalen Signatur](#5-1-1-anfordern-einer-digitalen-signatur)
+- [5.1.2 Validierung digitaler Signaturen](#5-1-2-validierung-digitaler-signaturen)
+- [5.1.3 Validierung von Zertifikaten](#5-1-3-validierung-von-zertifikaten)
+- [5.2 Prüfung der technischen Beweisdaten](#5-2-pr-fung-der-technischen-beweisdaten)
+- [5.3 Erzeugung eines Hashwertes](#5-3-erzeugung-eines-hashwertes)
+- [5.4 Zeitstempel](#5-4-zeitstempel)
+- [5.4.1 Anforderung eines qualifizierten Zeitstempels](#5-4-1-anforderung-eines-qualifizierten-zeitstempels)
+- [5.4.2 Validierung eines qualifizierten Zeitstempels](#5-4-2-validierung-eines-qualifizierten-zeitstempels)
+- [5.4.3 Kanonisierung von XML-Objekten (optional)](#5-4-3-kanonisierung-von-xml-objekten-optional)
+- [6 Sicherheitsfunktionen des Krypto-Moduls](#6-sicherheitsfunktionen-des-krypto-moduls)
+- [6.1 Verwaltung von kryptographischen Schlüsseln](#6-1-verwaltung-von-kryptographischen-schl-sseln)
+- [6.1.1 Private Schlüssel](#6-1-1-private-schl-ssel)
+- [6.1.2 Öffentliche Schlüssel / Zertifikate](#6-1-2-ffentliche-schl-ssel-zertifikate)
+- [6.2 Schutz des Krypto-Moduls vor Manipulation](#6-2-schutz-des-krypto-moduls-vor-manipulation)
+- [6.3 Konfiguration der kryptographischen Funktionen](#6-3-konfiguration-der-kryptographischen-funktionen)
 
-## Änderungshistorie 
+<!-- page: 0 -->
 
-|Version|Datum|Name|Beschreibung|
-|---|---|---|---|
-|1.3|31.03.2022|BSI|TR-ESOR-M.2|
-|||||
+# BSI Technische Richtlinie 03125
 
+## Beweiswerterhaltung kryptographisch signierter Dokumente
 
+Anlage TR-ESOR-M.2: Krypto-Modul
 
-Tabelle 1: Änderungshistorie 
+<table><tr><td>Bezeichnung</td><td>Krypto-Modul</td></tr><tr><td>Kürzel</td><td>BSI TR-ESOR-M.2</td></tr><tr><td>Version</td><td>1.3 (auf Basis der eIDAS-Verordnung und der ETSI Preservation Standards mit einem neuen Zertifizierungsschema)</td></tr><tr><td>Datum</td><td>31.03.2022</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 53133 Bonn Tel.: +49 22899 9582-0 E-Mail:  tresor@bsi.bund.de Internet: https://www.bsi.bund.de 
+![Figure](images/image_000000_e2c22784bce138c0.png)
 
-© Bundesamt für Sicherheit in der Informationstechnik 2022 
+<!-- page: 1 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Änderungshistorie
 
-2 
+<table><tr><td>Version</td><td>Datum</td><td>Name</td><td>Beschreibung</td></tr><tr><td>1.3</td><td>31.03.2022</td><td>BSI</td><td>TR-ESOR-M.2</td></tr><tr><td></td><td></td><td></td><td></td></tr></table>
 
-Inhalt 
+Tabelle 1: Änderungshistorie
 
-## Inhalt 
+Bundesamt für Sicherheit in der Informationstechnik
 
-|1|Einführung.......................................................................................................................................................................................... 5|Einführung.......................................................................................................................................................................................... 5|
-|---|---|---|
-|2|Übersicht ............................................................................................................................................................................................. 8||
-||2.1|Ziele ........................................................................................................................................................................................... 10|
-||2.2|Funktionsweise .................................................................................................................................................................... 10|
-|3|Definition des Krypto-Moduls ................................................................................................................................................. 11||
-||3.1|Grundlegender Aufbau ..................................................................................................................................................... 11|
-||3.2|Modulare Einbindung der kryptographischen Funktionen ............................................................................. 11|
-||3.3|Vertrauenslisten ................................................................................................................................................................... 11|
-||3.4|Verbindung zu (qualifizierten) Vertrauensdiensteanbieter ............................................................................... 12|
-|4|Grundlegende Anforderungen an Algorithmen und Parameter ............................................................................... 13||
-||4.1|Erzeugen von Zufallszahlen ............................................................................................................................................ 13|
-||4.2|Bilden von Hashwerten .................................................................................................................................................... 13|
-||4.3|Anforderung von digitalen Signaturen (optional) ................................................................................................. 14|
-||4.4|Kanonisierungsverfahren ................................................................................................................................................ 15|
-|5|Funktionen des Krypto-Moduls .............................................................................................................................................. 16||
-||5.1|Digitale Signaturen ............................................................................................................................................................. 16|
-||5.1.1|Anfordern einer digitalen Signatur ........................................................................................................................ 16|
-||5.1.2|Validierung digitaler Signaturen ............................................................................................................................. 17|
-||5.1.3|Validierung von Zertifikaten ..................................................................................................................................... 18|
-||5.2|Prüfung der technischen Beweisdaten ....................................................................................................................... 21|
-||5.3|Erzeugung eines Hashwertes .......................................................................................................................................... 21|
-||5.4|Zeitstempel ............................................................................................................................................................................ 22|
-||5.4.1|Anforderung eines qualifizierten Zeitstempels ................................................................................................. 22|
-||5.4.2|Validierung eines qualifizierten Zeitstempels .................................................................................................... 22|
-||5.4.3|Kanonisierung von XML-Objekten (optional) ................................................................................................... 23|
-|6|Sicherheitsfunktionen des Krypto-Moduls ........................................................................................................................ 24||
-||6.1|Verwaltung von kryptographischen Schlüsseln .................................................................................................... 24|
-||6.1.1|Private Schlüssel ............................................................................................................................................................. 24|
-||6.1.2|Öffentliche Schlüssel / Zertifikate .......................................................................................................................... 24|
-||6.2|Schutz des Krypto-Moduls vor Manipulation......................................................................................................... 24|
-||6.3|Konfiguration der kryptographischen Funktionen .............................................................................................. 24|
+Postfach 20 03 63
 
+53133 Bonn
 
+Tel.: +49 22899 9582-0
 
-Bundesamt für Sicherheit in der Informationstechnik 
+E-Mail: tresor@bsi.bund.de
 
-3 
+Internet: https://www.bsi.bund.de
 
-Inhalt 
+© Bundesamt für Sicherheit in der Informationstechnik 2022
 
-## Abbildungen 
+<!-- page: 2 -->
 
-Abbildung 1: Schematische Darstellung der IT-Referenzarchitektur mit TR-S.4. ......................................................... 6 Abbildung 2: Schematische Darstellung der IT-Referenzarchitektur mit TR-S.512. .................................................... 6 
+## Inhalt
 
-Bundesamt für Sicherheit in der Informationstechnik 
+1 Einführung....5
 
-4 
+2 Übersicht 8
 
-1 Einführung 
+2.1 Ziele....10
 
-## 1 Einführung 
+2.2 Funktionsweise ....10
 
-Ziel der Technischen Richtlinie „Beweiswerterhaltung kryptographisch signierter Dokumente“ ist die Spezifikation sicherheitstechnischer Anforderungen für den langfristigen Beweiswerterhalt von kryptographisch signierten elektronischen Dokumenten und Daten nebst zugehörigen elektronischen Verwaltungsdaten (Metadaten). 
+3 Definition des Krypto-Moduls....11
 
-Eine für diese Zwecke definierte Middleware (TR-ESOR-Middleware) im Sinn dieser Richtlinie umfasst alle diejenigen Module ( M ) und Schnittstellen ( S) , die zur Sicherung und zum Erhalt der Authentizität und zum Nachweis der Integrität der aufbewahrten Dokumente und Daten eingesetzt werden. 
+3.1 Grundlegender Aufbau....11
 
-Die im Hauptdokument dieser Technischen Richtlinie vorgestellte Referenzarchitektur besteht aus den nachfolgend beschriebenen Schnittstellen, Funktionen und logischen Einheiten: 
+3.2 Modulare Einbindung der kryptographischen Funktionen ....11
 
-- der TR-S.4- und TS119512-Schnittstelle TR-S.512 in der Profilierung [TR-ESOR-TRANS] der TRESOR-Middleware, die dazu dient, die TR-ESOR-Middleware in die bestehende IT- und Infrastrukturlandschaft einzubetten; 
+3.3 Vertrauenslisten....11
 
-- dem „ArchiSafe-Module“ (vgl. [TR-ESOR-M.1] ), welches den Informationsfluss in der Middleware regelt, die Sicherheitsanforderungen an die Schnittstellen zu den IT-Anwendungen umsetzt und für eine Entkopplung von Anwendungssystemen und ECM-/Langzeitspeicher sorgt; 
+3.4 Verbindung zu (qualifizierten) Vertrauensdiensteanbieter....12
 
-- dem „Krypto“-Modul (vgl. [TR-ESOR-M.2] ) nebst den zugehörigen Schnittstellen TR-S.1 und TR-S.3, das alle erforderlichen Funktionen zur Berechnung von Hashwerten, zur Prüfung elektronischer Signaturen bzw. Siegel bzw. Zeitstempel, zur Nachprüfung elektronischer Zertifikate und zum Einholen qualifizierter Zeitstempel sowie (optional) elektronischer Signaturen bzw. Siegel für die Middleware zur Verfügung stellt. Darüber hinaus kann es Funktionen zur Ver- und Entschlüsselung von Daten und Dokumenten zur Verfügung stellen; 
+4 Grundlegende Anforderungen an Algorithmen und Parameter....13
 
-- dem „ArchiSig-Modul“ (vgl. [TR-ESOR-M.3] ) mit der Schnittstelle TR-S.6, das die erforderlichen Funktionen für die Beweiswerterhaltung der digital signierten Unterlagen bereitstellt; 
+4.1 Erzeugen von Zufallszahlen....13
 
-- einem ECM-/Langzeitspeicher mit den Schnittstellen TR-S.2 und TR-S.5, der die physische Archivierung/Aufbewahrung und auch das Speichern der beweiswerterhaltenden Zusatzdaten übernimmt. 
+4.2 Bilden von Hashwerten....13
 
-   - Dieser ECM-/Langzeitspeicher ist nicht mehr direkt Teil der Technischen Richtlinie, gleichwohl werden über die beiden Schnittstellen, die noch Teil der TR-ESOR-Middleware sind, Anforderungen daran gestellt. 
+4.3 Anforderung von digitalen Signaturen (optional)....14
 
-   - Ebenso wenig ist die Applikationsschicht, die auch einen XML-Adapter enthalten kann, direkter Teil der Technischen Richtlinie, auch wenn dieser XML-Adapter als Teil einer Middleware implementiert werden kann. 
+4.4 Kanonisierungsverfahren....15
 
-Die in Abbildung 1 und Abbildung 2 dargestellte IT-Referenzarchitektur orientiert sich an der ArchiSafe Referenzarchitektur und soll die logische (funktionale) Interoperabilität künftiger Produkte mit den Zielen und Anforderungen der Technischen Richtlinie ermöglichen und unterstützen. 
+5 Funktionen des Krypto-Moduls....16
 
-Die empfohlene IT-Referenzarchitektur ist in Abbildung 1 und Abbildung 2 dargestellt und besteht im Wesentlichen aus den nachfolgend grob beschriebenen logischen Komponenten und Schnittstellen. Diese werden in Anhängen zur TR weiter detailliert. 
+5.1 Digitale Signaturen....16
 
-Die Grafik zeigt zudem die externen Komponenten und Systeme an, die das Bild vervollständigen. 
+5.1.1 Anfordern einer digitalen Signatur 16
 
-Grundsätzlich wird als obere Schnittstelle der TR-ESOR-Middleware entweder die TR-S.4-Schnittstelle gemäß [TR-ESOR-E] , die in Abbildung 1 dargestellt ist, oder die TR-S.512-Schnittstelle gemäß [ETSI TS 119 512] in der Profilierung [TR-ESOR-TRANS] , die in Abbildung 2 gezeigt wird, unterstützt. 
+5.1.2 Validierung digitaler Signaturen 17
 
-Bundesamt für Sicherheit in der Informationstechnik 
+5.1.3 Validierung von Zertifikaten....18
 
-5 
+5.2 Prüfung der technischen Beweisdaten....21
 
-1 Einführung 
+5.3 Erzeugung eines Hashwertes....21
 
+5.4 Zeitstempel 22
 
-![](markdown/tr/BSI_TR_03125_Anlage_M2_V1_3/BSI_TR_03125_Anlage_M2_V1_3.pdf-0006-01.png)
+5.4.1 Anforderung eines qualifizierten Zeitstempels....22
 
+5.4.2 Validierung eines qualifizierten Zeitstempels....22
 
-Abbildung 1: Schematische Darstellung der IT-Referenzarchitektur mit TR-S.4. 
+5.4.3 Kanonisierung von XML-Objekten (optional) 23
 
+6 Sicherheitsfunktionen des Krypto-Moduls 24
 
-![](markdown/tr/BSI_TR_03125_Anlage_M2_V1_3/BSI_TR_03125_Anlage_M2_V1_3.pdf-0006-03.png)
+6.1 Verwaltung von kryptographischen Schlüsseln 24
 
+6.1.1 Private Schlüssel 24
 
-Abbildung 2: Schematische Darstellung der IT-Referenzarchitektur mit TR-S.512. 
+6.1.2 Öffentliche Schlüssel / Zertifikate 24
 
-Sofern der optionale XML-Adapter und/oder der optionale TR-ESOR-512-Transformator[1] vorhanden sind, können beide in folgenden Ausprägungen vorliegen: 
+6.2 Schutz des Krypto-Moduls vor Manipulation....24
 
-> 1 - Siehe „Freier ETSI TS 119512 TR ESOR Transformator unter einer Open Source Lizenz“. 
+6.3 Konfiguration der kryptographischen Funktionen....24
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 3 -->
 
-6 
+# Abbildungen
 
-1 Einführung 
+Abbildung 1: Schematische Darstellung der IT-Referenzarchitektur mit TR-S.4. 6
 
-- Jeweils eigenständige Komponente mit Schnittstellen zur Applikation sowie zum ArchiSafe-Modul 
+Abbildung 2: Schematische Darstellung der IT-Referenzarchitektur mit TR-S.512. 6
 
-- Jeweils eigenständige Komponente, jedoch Teil der Applikation mit Schnittstelle zum ArchiSafeModul 
+<!-- page: 4 -->
 
-- XML-Adapter und TR-ESOR-512-Transformator als eine gemeinsame Komponente, die beide Teile enthält mit Schnittstellen zur Applikation sowie zum ArchiSafe-Modul 
+## 1 Einführung
 
-- XML-Adapter und TR-ESOR-512-Transformator als eine gemeinsame Komponente, die beide Teile enthält und Teil der Applikation ist, mit Schnittstelle zum ArchiSafe-Modul. 
+Ziel der Technischen Richtlinie „Beweiswerterhaltung kryptographisch signierter Dokumente“ ist die Spezifikation sicherheitstechnischer Anforderungen für den langfristigen Beweiswerterhalt von kryptographisch signierten elektronischen Dokumenten und Daten nebst zugehörigen elektronischen Verwaltungsdaten (Metadaten).
 
-Der “ETSI TS119512 TR-ESOR Transformator” ermöglicht Bewahrungsdiensten gemäß [eIDAS-VO] , 
+Eine für diese Zwecke definierte Middleware (TR-ESOR-Middleware) im Sinn dieser Richtlinie umfasst alle diejenigen Module (M) und Schnittstellen (S), die zur Sicherung und zum Erhalt der Authentizität und zum Nachweis der Integrität der aufbewahrten Dokumente und Daten eingesetzt werden.
 
-empfangene ETSI TS119512 (V1.1.2) Nachrichten[2] in TR-S4 Nachrichten zu transformieren. Diese 
+Die im Hauptdokument dieser Technischen Richtlinie vorgestellte Referenzarchitektur besteht aus den nachfolgend beschriebenen Schnittstellen, Funktionen und logischen Einheiten:
 
-Nachrichten können dann an ein angeschlossenen TR-ESOR-System[3] geschickt werden, ohne irgendwelche Änderungen dieses TR-ESOR-Systems. 
+- der TR-S.4- und TS119512-Schnittstelle TR-S.512 in der Profilierung [TR-ESOR-TRANS] der TR-ESOR-Middleware, die dazu dient, die TR-ESOR-Middleware in die bestehende IT- und Infrastrukturlandschaft einzubetten;
 
-Der Einsatz des TR-ESOR-512-Transformators wird empfohlen, sofern das TR-ESOR-Produkt mit einer TRS.4-Schnittstelle in Europa zum Einsatz kommt und Interoperabilität mit europäischen (qualifizierten) Bewahrungsdiensten und Bewahrungsprodukten hergestellt werden soll. 
+- dem „ArchiSafe-Module“ (vgl. [TR-ESOR-M.1]), welches den Informationsfluss in der Middleware regelt, die Sicherheitsanforderungen an die Schnittstellen zu den IT-Anwendungen umsetzt und für eine Entkopplung von Anwendungssystemen und ECM-/Langzeitspeicher sorgt;
 
-Diese Technische Richtlinie ist modular aufgebaut und spezifiziert in einzelnen Anlagen zum Hauptdokument die funktionalen und sicherheitstechnischen Anforderungen an die erforderlichen ITKomponenten und Schnittstellen der TR-ESOR-Middleware. Die Spezifikationen sind strikt plattform-, produkt-, und herstellerunabhängig. 
+- dem „Krypto“-Modul (vgl. [TR-ESOR-M.2]) nebst den zugehörigen Schnittstellen TR-S.1 und TR-S.3, das alle erforderlichen Funktionen zur Berechnung von Hashwerten, zur Prüfung elektronischer Signaturen bzw. Siegel bzw. Zeitstempel, zur Nachprüfung elektronischer Zertifikate und zum Einholen qualifizierter Zeitstempel sowie (optional) elektronischer Signaturen bzw. Siegel für die Middleware zur Verfügung stellt. Darüber hinaus kann es Funktionen zur Ver- und Entschlüsselung von Daten und Dokumenten zur Verfügung stellen;
 
-Das vorliegende Dokument trägt die Bezeichnung „Anlage TR-ESOR-M.2: Krypto-Modul“ und spezifiziert die funktionalen und sicherheitstechnischen Anforderungen an ein Modul, dass die für den 
+- dem „ArchiSig-Modul“ (vgl. [TR-ESOR-M.3]) mit der Schnittstelle TR-S.6, das die erforderlichen Funktionen für die Beweiswerterhaltung der digital signierten Unterlagen bereitstellt;
 
-Beweiswerterhalt notwendigen kryptographischen Funktionen zur Verfügung stellt. Hierbei handelt es sich im Wesentlichen um das Validieren von elektronischen Signaturen bzw. Siegeln bzw. Zeitstempeln und den damit zusammenhängenden Zertifikaten, das Berechnen von Hashwerten und das Abfragen von (qualifizierten) Zeitstempeln sowie (optional) von elektronischen Signaturen bzw. Siegeln. 
+- einem ECM-/Langzeitspeicher mit den Schnittstellen TR-S.2 und TR-S.5, der die physische Archivierung/Aufbewahrung und auch das Speichern der beweiswerterhaltenden Zusatzdaten übernimmt.
 
-> 2 In der Profilierung von [TR-ESOR-TRANS] 
+Dieser ECM-/Langzeitspeicher ist nicht mehr direkt Teil der Technischen Richtlinie, gleichwohl werden über die beiden Schnittstellen, die noch Teil der TR-ESOR-Middleware sind, Anforderungen daran gestellt.
 
-> 3 - - Siehe https://www.bsi.bund.de/EN/tr esor oder https://www.bsi.bund.de/DE/tr esor 
+Ebenso wenig ist die Applikationsschicht, die auch einen XML-Adapter enthalten kann, direkter Teil der Technischen Richtlinie, auch wenn dieser XML-Adapter als Teil einer Middleware implementiert werden kann.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Die in Abbildung 1 und Abbildung 2 dargestellte IT-Referenzarchitektur orientiert sich an der ArchiSafe Referenzarchitektur und soll die logische (funktionale) Interoperabilität künftiger Produkte mit den Zielen und Anforderungen der Technischen Richtlinie ermöglichen und unterstützen.
 
-7 
+Die empfohlene IT-Referenzarchitektur ist in Abbildung 1 und Abbildung 2 dargestellt und besteht im Wesentlichen aus den nachfolgend grob beschriebenen logischen Komponenten und Schnittstellen. Diese werden in Anhängen zur TR weiter detailliert.
 
-2 Übersicht 
+Die Grafik zeigt zudem die externen Komponenten und Systeme an, die das Bild vervollständigen.
 
-## 2 Übersicht 
+Grundsätzlich wird als obere Schnittstelle der TR-ESOR-Middleware entweder die TR-S.4-Schnittstelle gemäß [TR-ESOR-E], die in Abbildung 1 dargestellt ist, oder die TR-S.512-Schnittstelle gemäß [ETSI TS 119 512] in der Profilierung [TR-ESOR-TRANS], die in Abbildung 2 gezeigt wird, unterstützt.
 
-Der folgende Abschnitt gibt einen Überblick über grundsätzliche Ziele und Anforderungen an die für den Beweiswerterhalt elektronischer Daten erforderlichen kryptographischen Funktionen. 
+<!-- page: 5 -->
 
-## HINWEIS 1 
+![Figure](images/image_000001_408eaa054a77372c.png)
 
-In der vorliegenden TR-ESOR Version 1.3 werden die drei Begriffe „(beweiswerterhaltende) Langzeitspeicherung “, „(beweiswerterhaltende) Bewahrung “ und „(beweiswerterhaltende) Archivierung “ synonym verwendet. 
+![Figure](images/image_000002_da3254dcefe799a6.png)
 
-Ebenso werden die drei Begriffe „ Archivinformationspaket (AIP) “, „ Archivinformationscontainer “ und „ Archivdatenobjekt “ sowie die Begriffe „aufbewahren“ und „archivieren“ synonym verwendet. 
+![Abbildung 1: Schematische Darstellung der IT-Referenzarchitektur mit TR-S.4.](images/image_000003_b2c472eaf999c027.png)
 
-## HINWEIS 2 
+*Abbildung 1: Schematische Darstellung der IT-Referenzarchitektur mit TR-S.4.*
 
-TR-ESOR spezifiziert ein Bewahrungsprodukt (engl. Preservation Product) gemäß [ETSI SR 019510], [ETSI TS 119511] und [ETSI TS 119512] und [eIDAS] . 
+Sofern der optionale XML-Adapter und/oder der optionale TR-ESOR-512-Transformator $ ^{1} $ vorhanden sind, können beide in folgenden Ausprägungen vorliegen:
 
-Die TR 03125 TR-ESOR ist in [ETSI SR 019510] in dem Kapitel 4.7.3 und 5.2 und B3.2 beschrieben. Die in TRESOR erforderlichen grundlegenden Bewahrungstechniken, z.B. das Bewahrungsprotokoll, das BeweisdatenFormat Evidence Record, die Archivdaten-Format (L)XAIP und ASiC-AIP sind in der ETSI-Publikation [ETSI TS 119512] als normative Elemente enthalten. 
+$ ^{1} $  Siehe „Freier ETSI TS 119512 TR-ESOR Transformator unter einer Open Source Lizenz“.
 
-## HINWEIS 3 
+<!-- page: 6 -->
 
-Die obere TR-ESOR-Eingangs-Schnittstelle TR-S.4 oder die TS119512-Eingangsschnittstelle TR-S.512 gemäß der „Preservation-API“ in [ETSI TS 119512] in der Profilierung von [TR-ESOR-TRANS] , die logisch äquivalent zur Eingangsschnittstelle TR-S.4 gemäß [TR-ESOR-E] ist wie in der Tabelle 2 in [TR-ESOR- - - E] , Kap. 4.1 dargestellt, muss benutzt werden. Eine andere Eingangs Schnittstelle anstelle von TR S.4 bzw. TR S.512 ist nicht erlaubt. 
+- Jeweils eigenständige Komponente mit Schnittstellen zur Applikation sowie zum ArchiSafe-Modul
 
-## HINWEIS 4 
+- Jeweils eigenständige Komponente, jedoch Teil der Applikation mit Schnittstelle zum ArchiSafe-Modul
 
-In der vorliegenden TR-ESOR-Version 1.3 umfasst der Begriff „Archivinformationscontainer“ (AIP) in allen TR-ESOR-Anhängen: 
+- XML-Adapter und TR-ESOR-512-Transformator als eine gemeinsame Komponente, die beide Teile enthält mit Schnittstellen zur Applikation sowie zum ArchiSafe-Modul
 
-- a) das Archivdatenobjekt „XAIP“ gemäß [TR-ESOR-F] , Kapitel 3.1 als auch 
+- XML-Adapter und TR-ESOR-512-Transformator als eine gemeinsame Komponente, die beide Teile enthält und Teil der Applikation ist, mit Schnittstelle zum ArchiSafe-Modul.
 
-- b) das logische XAIP „LXAIP“ gemäß [TR-ESOR-F] , Kapitel 3.2 und 
+Der “ETSI TS119512 TR-ESOR Transformator” ermöglicht Bewahrungsdiensten gemäß [eIDAS-VO], empfangene ETSI TS119512 (V1.1.2) Nachrichten $ ^{2} $ in TR-S4 Nachrichten zu transformieren. Diese Nachrichten können dann an ein angeschlossenen TR-ESOR-System $ ^{3} $ geschickt werden, ohne irgendwelche Änderungen dieses TR-ESOR-Systems.
 
-- c) das „ASiC-AIP“ gemäß [TR-ESOR-F] , Kapitel 3.3 auf Basis von [ETSI EN 319162-1]. In TR-ESOR Version 1.3 wird zwischen XAIP, LXAIP und ASiC-AIP differenziert. 
+Der Einsatz des TR-ESOR-512-Transformators wird empfohlen, sofern das TR-ESOR-Produkt mit einer TR-S.4-Schnittstelle in Europa zum Einsatz kommt und Interoperabilität mit europäischen (qualifizierten) Bewahrungsdiensten und Bewahrungsprodukten hergestellt werden soll.
 
-Mit (L)XAIP wird XAIP oder LXAIP bezeichnet. 
+Diese Technische Richtlinie ist modular aufgebaut und spezifiziert in einzelnen Anlagen zum Hauptdokument die funktionalen und sicherheitstechnischen Anforderungen an die erforderlichen IT-Komponenten und Schnittstellen der TR-ESOR-Middleware. Die Spezifikationen sind strikt plattform-, produkt-, und herstellerunabhängig.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Das vorliegende Dokument trägt die Bezeichnung „Anlage TR-ESOR-M.2: Krypto-Modul“ und spezifiziert die funktionalen und sicherheitstechnischen Anforderungen an ein Modul, dass die für den Beweiswerterhalt notwendigen kryptographischen Funktionen zur Verfügung stellt. Hierbei handelt es sich im Wesentlichen um das Validieren von elektronischen Signaturen bzw. Siegeln bzw. Zeitstempeln und den damit zusammenhängenden Zertifikaten, das Berechnen von Hashwerten und das Abfragen von (qualifizierten) Zeitstempeln sowie (optional) von elektronischen Signaturen bzw. Siegeln.
 
-8 
+$ ^{2} $  In der Profilierung von [TR-ESOR-TRANS]
 
-2 Übersicht 
+$ ^{3} $  Siehe https://www.bsi.bund.de/EN/tr-esor oder https://www.bsi.bund.de/DE/tr-esor.
 
-## HINWEIS 5 
+<!-- page: 7 -->
 
-In dieser TR-ESOR Version 1.3 ist “BIN” beschränkt auf die folgenden Bewahrungsobjekt-Formate (engl. preservation object formats): 
+## 2 Übersicht
 
-- CAdES gemäß [ETSI TS 119512] , Annex A.1.1 (http://uri.etsi.org/ades/CAdES). Sofern kein MIME Type gesetzt ist, wird als Default application/cms verwendet; 
+Der folgende Abschnitt gibt einen Überblick über grundsätzliche Ziele und Anforderungen an die für den Beweiswerterhalt elektronischer Daten erforderlichen kryptographischen Funktionen.
 
-- XAdES gemäß [ETSI TS 119512] , Annex A.1.2 (http://uri.etsi.org/ades/XAdES). Sofern kein MIME Type gesetzt ist, wird als Default application/xml verwendet; 
+## HINWEIS 1
 
-- PAdES gemäß [ETSI TS 119512 ], Annex A.1.3 (http://uri.etsi.org/ades/PAdES). Sofern kein MIME Type gesetzt ist, wird als Default application/pdf verwendet; 
+In der vorliegenden TR-ESOR Version 1.3 werden die drei Begriffe „(beweiswerterhaltende) Langzeitspeicherung“, „(beweiswerterhaltende) Bewahrung“ und „(beweiswerterhaltende) Archivierung“ synonym verwendet.
 
-- ASiC-E gemäß [ETSI TS 119512] , Annex A.1.4 (http://uri.etsi.org/ades/ASiC/type/ASiC-E). Sofern kein - 
+Ebenso werden die drei Begriffe „Archivinformationspaket (AIP)“, „Archivinformationscontainer“ und „Archivdatenobjekt“ sowie die Begriffe „aufbewahren“ und „archivieren“ synonym verwendet.
 
-- MIME Type gesetzt ist, wird als Default application/vnd.etsi.asic e+zipverwendet; 
+## HINWEIS 2
 
-- ASiC-S gemäß [ETSI EN 319162] ( (http://uri.etsi.org/ades/ASiC/type/ASiC-S).. Sofern kein MIME Type gesetzt ist, wird als Default application/vnd.etsi.asic-s+zip verwendet; 
+TR-ESOR spezifiziert ein Bewahrungsprodukt (engl. Preservation Product) gemäß [ETSI SR 019510], [ETSI TS 119511] und [ETSI TS 119512] und [eIDAS].
 
-- DigestList gemäß [ETSI TS 119512] , Annex A.1.6 (http://uri.etsi.org/19512/format/DigestList). Sofern kein MIME Type gesetzt ist, wird als Default application/xml verwendet; 
+Die TR 03125 TR-ESOR ist in [ETSI SR 019510] in dem Kapitel 4.7.3 und 5.2 und B3.2 beschrieben. Die in TR-ESOR erforderlichen grundlegenden Bewahrungstechniken, z.B. das Bewahrungsprotokoll, das Beweisdaten-Format Evidence Record, die Archivdaten-Format (L)XAIP und ASiC-AIP sind in der ETSI-Publikation [ETSI TS 119512] als normative Elemente enthalten.
 
-- ASiC-ERS (in TR-ESOR v1.3 mit ASiC-AIP bezeichnet) gemäß [TR-ESOR-F] , Kap. 3.3) und gemäß - 
+## HINWEIS 3
 
-- [ETSI TS 119512] Annex A.3.1 and A.3.1.3 (http://uri.etsi.org/ades/ASiC/type/ASiC ERS); 
+Die obere TR-ESOR-Eingangs-Schnittstelle TR-S.4 oder die TS119512-Eingangsschnittstelle TR-S.512 gemäß der „Preservation-API“ in [ETSI TS 119512] in der Profilierung von [TR-ESOR-TRANS], die logisch äquivalent zur Eingangsschnittstelle TR-S.4 gemäß [TR-ESOR-E] ist wie in der Tabelle 2 in [TR-ESOR-E], Kap. 4.1 dargestellt, muss benutzt werden. Eine andere Eingangs-Schnittstelle anstelle von TR-S.4 bzw. TR-S.512 ist nicht erlaubt.
 
-Im Fall der Upload- und Download-Funktion ist zusätzlich das folgende Format erlaubt: 
+## HINWEIS 4
 
-- Binärdaten (BIN) als “Octet Stream”, die in den ECM-/Langzeitspeicher mit “Upload-Request” gespeichert werden, – aber nur sofern: 
+In der vorliegenden TR-ESOR-Version 1.3 umfasst der Begriff „Archivinformationscontainer“ (AIP) in allen TR-ESOR-Anhängen:
 
-a) verbunden mit einem korrespondierenden LXAIP und dort referenziert gemäß [TR-ESOR-F], Kap. 3.2, 
+a) das Archivdatenobjekt „XAIP“ gemäß [TR-ESOR-F], Kapitel 3.1 als auch
 
-b) ggf. auslesbar mit “Download-Request“ – verbunden mit einem korrespondierenden LXAIP, das mit der „ArchiveRetrieval“-Funktion ausgelesen wurde, – oder eingebettet in einem XAIP und ausgelesen mit der „ArchiveRetrieval“-Funktion. 
+b) das logische XAIP „LXAIP“ gemäß [TR-ESOR-F], Kapitel 3.2 und
 
-- c) Der Upload von XAIP oder LXAIP oder ASiC-AIP ist nicht zulässig. 
+c) das „ASiC-AIP“ gemäß [TR-ESOR-F], Kapitel 3.3 auf Basis von [ETSI EN 319162-1].
 
-## HINWEIS 6 
+In TR-ESOR Version 1.3 wird zwischen XAIP, LXAIP und ASiC-AIP differenziert.
 
-Im folgenden Text umfasst der Begriff „Digitale Signatur“ : 
+Mit (L)XAIP wird XAIP oder LXAIP bezeichnet.
 
-- „fortgeschrittene elektronische Signaturen“ gemäß [eIDAS-VO] , Artikel 3 Nr. 11, 
+<!-- page: 8 -->
 
-- „qualifizierte elektronische Signaturen“ gemäß [eIDAS-VO] , Artikel 3 Nr. 12, 
+# HINWEIS 5
 
-- „fortgeschrittenen elektronische Siegel“ gemäß [eIDAS-VO] , Artikel 3 Nr. 26 und 
+In dieser TR-ESOR Version 1.3 ist "BIN" beschränkt auf die folgenden Bewahrungssobjekt-Formate (engl. preservation object formats):
 
-- „qualifizierte elektronische Siegel“ gemäß [eiDAS-VO] , Artikel 3 Nr. 27. 
+- CAdES gemäß [ETSI TS 119512], Annex A.1.1 (http://uri.etsi.org/ades/CAdES). Sofern kein MIME Type gesetzt ist, wird als Default application/cms verwendet;
 
-Insofern umfasst der Begriff „digital signierte Dokumente“ sowohl solche, die fortgeschrittene elektronische Signaturen oder Siegel bzw. qualifizierte elektronische Signaturen oder Siegel tragen. Mit dem Begriff der „kryptographisch signierten Dokumente“ sind in dieser TR neben: 
+- XAdES gemäß [ETSI TS 119512], Annex A.1.2 (http://uri.etsi.org/ades/XAdES). Sofern kein MIME Type gesetzt ist, wird als Default application/xml verwendet;
 
-- den gemäß [eIDAS-VO] , Artikel 3 Nr. 12 qualifiziert signierten, 
+- PAdES gemäß [ETSI TS 119512], Annex A.1.3 (http://uri.etsi.org/ades/PAdES). Sofern kein MIME Type gesetzt ist, wird als Default application/pdf verwendet;
 
-- 
+- ASiC-E gemäß [ETSI TS 119512], Annex A.1.4 (http://uri.etsi.org/ades/ASiC/type/ASiC-E). Sofern kein MIME Type gesetzt ist, wird als Default application/vnd.etsi.asic-e+zip verwendet;
 
-   - den gemäß [eIDAS-VO] , Artikel 3 Nr. 27 qualifiziert gesiegelten oder 
+- ASiC-S gemäß [ETSI EN 319162](http://uri.etsi.org/ades/ASiC/type/ASiC-S). Sofern kein MIME Type gesetzt ist, wird als Default application/vnd.etsi.asic-s+zip verwendet;
 
-- den gemäß [eIDAS-VO] , Artikel 3 Nr. 34 qualifiziert zeitgestempelten Dokumenten (im Sinne der eIDASVerordnung) 
+- DigestList gemäß [ETSI TS 119512], Annex A.1.6 (http://uri.etsi.org/19512/format/DigestList). Sofern kein MIME Type gesetzt ist, wird als Default application/xml verwendet;
 
-- auch Dokumente: 
+- ASiC-ERS (in TR-ESOR v1.3 mit ASiC-AIP bezeichnet) gemäß [TR-ESOR-F], Kap. 3.3) und gemäß [ETSI TS 119512] Annex A.3.1 and A.3.1.3 (http://uri.etsi.org/ades/ASiC/type/ASiC-ERS);
 
-- mit einer fortgeschrittenen Signatur gemäß [eIDAS-VO] , Artikel 3 Nr. 11 oder 
+Im Fall der Upload- und Download-Funktion ist zusätzlich das folgende Format erlaubt:
 
-- mit einem fortgeschrittenen Siegel gemäß [eIDAS-VO] , Artikel 3 Nr. 26 oder 
+- Binärdaten (BIN) als “Octet Stream”, die in den ECM-/Langzeitspeicher mit “Upload-Request” gespeichert werden, – aber nur sofern:
 
-- mit einem elektronischen Zeitstempel gemäß [eIDAS-VO] , Artikel 3 Nr. 33 
+a) verbunden mit einem korrespondierenden LXAIP und dort referenziert gemäß [TR-ESOR-F], Kap. 3.2,
 
-erfasst, wie sie oft in der internen Kommunikation von Behörden entstehen. Nicht gemeint sind hier Dokumente mit einfachen Signaturen oder Siegeln basierend auf anderen (z. B. nicht-kryptographischen) Verfahren. 
+b) ggf. auslesbar mit "Download-Request" – verbunden mit einem korrespondierenden LXAIP, das mit
 
-Bundesamt für Sicherheit in der Informationstechnik 
+der „ArchiveRetrieval“-Funktion ausgelesen wurde, – oder eingebettet in einem XAIP und ausgelesen mit der „ArchiveRetrieval“-Funktion.
 
-9 
+c) Der Upload von XAIP oder LXAIP oder ASiC-AIP ist nicht zulässig.
 
-2 Übersicht 
+# HINWEIS 6
 
-## 2.1 Ziele 
+Im folgenden Text umfasst der Begriff „Digitale Signatur“:
 
-Das Krypto-Modul stellt vornehmlich kryptographische Funktionen bereit, die für den langfristigen Beweiswerterhalt digital signierter Dokumente benötigt werden. Das Krypto-Modul kann darüber hinaus auch Funktionen für die Erstellung oder Prüfung zusätzlicher kryptographischer Sicherungsmittel bereitstellen. 
+- „fortgeschrittene elektronische Signaturen“ gemäß [eIDAS-VO], Artikel 3 Nr. 11,
 
-In diesem Dokument werden darüber hinaus grundlegende Anforderungen an die eingesetzten (kryptographischen) Algorithmen, sowie an erforderliche Sicherheitsfunktionalitäten und die Konfiguration des Krypto-Moduls definiert und beschrieben. 
+- „qualifizierte elektronische Signaturen“ gemäß [eIDAS-VO], Artikel 3 Nr. 12,
 
-## 2.2 Funktionsweise 
+- „fortgeschrittenen elektronische Siegel“ gemäß [eIDAS-VO], Artikel 3 Nr. 26 und
 
-Das Krypto-Modul stellt folgende kryptographischen und unterstützenden Funktionen zur Verfügung: 
+- „qualifizierte elektronische Siegel“ gemäß [eIDAS-VO], Artikel 3 Nr. 27.
 
-## 1. Kryptographische Funktionen: 
+Insofern umfasst der Begriff „digital signierte Dokumente“ sowohl solche, die fortgeschrittene elektronische Signaturen oder Siegel bzw. qualifizierte elektronische Signaturen oder Siegel tragen. Mit dem Begriff der „kryptographisch signierten Dokumente“ sind in dieser TR neben:
 
-- Validierung digitaler Signaturen (selbst oder per Anfrage bei einem externen Vertrauensdiensteanbieter), 
+- den gemäß [eIDAS-VO], Artikel 3 Nr. 12 qualifiziert signierten,
 
-- Validierung elektronischer Zertifikate bis hin zu einem vertrauenswürdigen Wurzelzertifikat (selbst oder per Anfrage bei einem externen Vertrauensdiensteanbieter) bzw. Vertrauensanker gemäß der vom [TR-ESOR-PEPT] abgeleiteten veröffentlichten Preservation Evidence Policy (PEP) des TRESOR-Produktes bzw. Bewahrungs-Vertrauensdienstes[4] , 
+- den gemäß [eIDAS-VO], Artikel 3 Nr. 27 qualifiziert gesiegelten oder
 
-- Erzeugen von Hashwerten über vorgelegte elektronische Daten, 
+- den gemäß [eIDAS-VO], Artikel 3 Nr. 34 qualifiziert zeitgestempelten Dokumenten (im Sinne der eIDAS-Verordnung)
 
-- Anforderung qualifizierter Zeitstempel bei einem qualifizierten Vertrauensdiensteanbieter, 
+auch Dokumente:
 
-- Validierung von (qualifizierten) Zeitstempeln (selbst oder per Anfrage bei einem externen Vertrauensdiensteanbieter), 
+- mit einer fortgeschrittenen Signatur gemäß [eIDAS-VO], Artikel 3 Nr. 11 oder
 
-- Anforderung digitaler Signaturen bei einem externen Vertrauensdiensteanbieter (optional). 
+- mit einem fortgeschrittenen Siegel gemäß [eIDAS-VO], Artikel 3 Nr. 26 oder
 
-## 2. Unterstützende Funktionen 
+- mit einem elektronischen Zeitstempel gemäß [eIDAS-VO], Artikel 3 Nr. 33
 
-- Kanonisierung von XML-Objekten (optional) 
+erfasst, wie sie oft in der internen Kommunikation von Behörden entstehen. Nicht gemeint sind hier Dokumente mit einfachen Signaturen oder Siegeln basierend auf anderen (z. B. nicht-kryptographischen) Verfahren.
 
-Das Krypto-Modul stellt diese Funktionen über die Schnittstellen TR-S.1 und TR-S.3 den Modulen ArchiSafe (siehe [TR-ESOR-M.1] ) und ArchiSig (siehe [TR-ESOR-M.3] ) zur Verfügung. 
+<!-- page: 9 -->
 
-Es kann diese und weitere Funktionen über andere Schnittstellen, die nicht Gegenstand dieser TR sind, auch anderen Modulen und Systemen zur Verfügung stellen. 
+## 2.1 Ziele
 
-> 4 Siehe **[TR-ESOR-PEPT], Kap. 1.1.1, To-Do-1.1.1-2.** 
+Das Krypto-Modul stellt vornehmlich kryptographische Funktionen bereit, die für den langfristigen Beweiswerterhalt digital signierter Dokumente benötigt werden. Das Krypto-Modul kann darüber hinaus auch Funktionen für die Erstellung oder Prüfung zusätzlicher kryptographischer Sicherungsmittel bereitstellen.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+In diesem Dokument werden darüber hinaus grundlegende Anforderungen an die eingesetzten (kryptographischen) Algorithmen, sowie an erforderliche Sicherheitsfunktionalitäten und die Konfiguration des Krypto-Moduls definiert und beschrieben.
 
-10 
+## 2.2 Funktionsweise
 
-3 Definition des Krypto-Moduls 
+Das Krypto-Modul stellt folgende kryptographischen und unterstützenden Funktionen zur Verfügung:
 
-## 3 Definition des Krypto-Moduls 
+## 1. Kryptographische Funktionen:
 
-Der Begriff „Krypto-Modul“ umfasst sämtliche funktionalen Einheiten, die zur Validierung digitaler Signaturen und Zeitstempel, zum Hashen und zum Abfragen von (qualifizierten) elektronischen Zeitstempeln und (optional) zum Anfordern von digitalen Signaturen im Zusammenhang mit dem Beweiswerterhalt elektronischer Dokumente benötigt werden. 
+- Validierung digitaler Signaturen (selbst oder per Anfrage bei einem externen Vertrauensdiensteanbieter),
 
-Das Krypto-Modul kann darüber hinaus auch weitere Funktionen für die Erstellung oder Prüfung zusätzlicher kryptographischer Sicherungsmittel nach dem Stand der Technik und unter Beachtung der aktuell geltenden rechtlichen Vorgaben und Normen bereitstellen. 
+- Validierung elektronischer Zertifikate bis hin zu einem vertrauenswürdigen Wurzelzertifikat (selbst oder per Anfrage bei einem externen Vertrauensdiensteanbieter) bzw. Vertrauensanker gemäß der vom [TR-ESOR-PEPT] abgeleiteten veröffentlichten Preservation Evidence Policy (PEP) des TR-ESOR-Produktes bzw. Bewahrungs-Vertrauensdienstes $ ^{4} $ ,
 
-## 3.1 Grundlegender Aufbau 
+- Erzeugen von Hashwerten über vorgelegte elektronische Daten,
 
-Die technische Realisierung des Krypto-Moduls steht dem Produkt-Anbieter weitgehend frei, solange er die Anforderungen der folgenden Abschnitte erfüllt. Folgende Implementierungsvarianten stehen beispielsweise zur Verfügung: 
+- Anforderung qualifizierter Zeitstempel bei einem qualifizierten Vertrauensdiensteanbieter,
 
-- Direkte Einbindung eines in Software implementierten Krypto-Moduls (als Bibliothek oder Service), 
+- Validierung von (qualifizierten) Zeitstempeln (selbst oder per Anfrage bei einem externen Vertrauensdiensteanbieter),
 
-- Direkte Einbindung einer Software-Bibliothek oder eines Service, die einen Zugriff auf ein in Hardware implementiertes Krypto-Modul erlaubt, 
+- Anforderung digitaler Signaturen bei einem externen Vertrauensdiensteanbieter (optional).
 
-- Direkter Zugriff auf ein Hardware-Krypto-Modul. 
+## 2. Unterstützende Funktionen
 
-Darüber hinaus besitzt das Krypto-Modul eine 
+• Kanonisierung von XML-Objekten (optional)
 
-- Verbindung zu einem (qualifizierten) Vertrauensdiensteanbieter gemäß [eIDAS-VO] , Artikel 3 Nr. 19 bzw. Nr. 20. 
+Das Krypto-Modul stellt diese Funktionen über die Schnittstellen TR-S.1 und TR-S.3 den Modulen ArchiSafe (siehe [TR-ESOR-M.1]) und ArchiSig (siehe [TR-ESOR-M.3]) zur Verfügung.
 
-Diese grundsätzlichen Realisierungsoptionen entbinden einen Hersteller (Lieferanten) nicht von der Erfüllung von Anforderungen, die aufgrund geltender rechtlicher Vorschriften und Normen gestellt werden, um gesetzeskonforme fortgeschrittene, bzw. qualifizierte elektronische Signaturen, Siegel und (qualifizierte) Zeitstempel anfordern und prüfen zu können . 
+Es kann diese und weitere Funktionen über andere Schnittstellen, die nicht Gegenstand dieser TR sind, auch anderen Modulen und Systemen zur Verfügung stellen.
 
-## 3.2 Modulare Einbindung der kryptographischen Funktionen 
+$ ^{4} $  Siehe [TR-ESOR-PEPT], Kap. 1.1.1, To-Do-1.1.1-2.
 
-Aufgrund möglicher sehr langer Aufbewahrungsfristen elektronischer Dokumente ist es erforderlich, von Anfang an mögliche zukünftige kryptographische Anforderungen zu berücksichtigen. Das bedeutet: 
+<!-- page: 10 -->
 
-(A3.2-1) Das Krypto-Modul muss Modul-Charakter besitzen. Ein schneller und unkomplizierter Austausch nicht mehr sicherheitsgeeigneter oder sicherheitsgefährdeter Algorithmen und Parameter des KryptoModuls durch sicherheitsgeeignete Algorithmen und Parameter oder des gesamten Krypto-Moduls muss jederzeit möglich sein. 
+## 3 Definition des Krypto-Moduls
 
-## 3.3 Vertrauenslisten 
+Der Begriff „Krypto-Modul“ umfasst sämtliche funktionalen Einheiten, die zur Validierung digitaler Signaturen und Zeitstempel, zum Hashen und zum Abfragen von (qualifizierten) elektronischen Zeitstempeln und (optional) zum Anfordern von digitalen Signaturen im Zusammenhang mit dem Beweiswerterhalt elektronischer Dokumente benötigt werden.
 
-Gemäß [eIDAS-VO] , Artikel 22 Absatz 1 müssen von jedem Mitgliedstaat sogenannte Vertrauenslisten, die Angaben zu den qualifizierten Vertrauensdiensteanbietern im jeweiligen Mitgliedsstaat sowie zu den von diesen erbrachten Vertrauensdiensten, aufstellen, führen und veröffentlichen. Die Veröffentlichung muss auf einer gesicherten Weise in einer elektronisch unterzeichneten bzw. besiegelten Form erfolgen, die für eine automatisierte Verarbeitung geeignet ist (vgl. [eIDAS-VO] , Artikel 22 Absatz 2). Die Informationen über die erstellenden nationalen Stellen werden gem. [eIDAS-VO] , Artikel 22 Absatz 3 an die Kommission übermittelt. 
+Das Krypto-Modul kann darüber hinaus auch weitere Funktionen für die Erstellung oder Prüfung zusätzlicher kryptographischer Sicherungsmittel nach dem Stand der Technik und unter Beachtung der aktuell geltenden rechtlichen Vorgaben und Normen bereitstellen.
 
-Für Deutschland verantwortlicher Herausgeber ist die Bundesnetzagentur für Elektrizität, Gas, Telekommunikation, Post und Eisenbahnen (BNetzA) und die korrespondierende Vertrauensliste wird auf der Internetseite: 
+## 3.1 Grundlegender Aufbau
 
-- https://www.bundesnetzagentur.de/cln_111/EVD/DE/Fachkreis/DeutscheVertrauensliste/Deutsch - 
+Die technische Realisierung des Krypto-Moduls steht dem Produkt-Anbieter weitgehend frei, solange er die Anforderungen der folgenden Abschnitte erfüllt. Folgende Implementierungsvarianten stehen beispielsweise zur Verfügung:
 
-- eVertrauensliste start.html 
+- Direkte Einbindung eines in Software implementierten Krypto-Moduls (als Bibliothek oder Service),
 
-im Bundesanzeiger und auf den Internetseiten der Bundesnetzagentur veröffentlicht. 
+- Direkte Einbindung einer Software-Bibliothek oder eines Service, die einen Zugriff auf ein in Hardware implementiertes Krypto-Modul erlaubt,
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• Direkter Zugriff auf ein Hardware-Krypto-Modul.
 
-11 
+Darüber hinaus besitzt das Krypto-Modul eine
 
-3 Definition des Krypto-Moduls 
+- Verbindung zu einem (qualifizierten) Vertrauensdiensteanbieter gemäß [eIDAS-VO], Artikel 3 Nr. 19 bzw. Nr. 20.
 
-Die Kommission dagegen publiziert eine Vertrauensliste mit der Zusammenstellung der Eingaben über die einzelnen nationalen Stellen, zumindest den Ort der Herausgabe sowie die zur Unterzeichnung oder Besiegelung verwendeten Zertifikate (vgl. [eIDAS-VO] , Artikel 22 Absatz 4). 
+Diese grundsätzlichen Realisierungsoptionen entbinden einen Hersteller (Lieferanten) nicht von der Erfüllung von Anforderungen, die aufgrund geltender rechtlicher Vorschriften und Normen gestellt werden, um gesetzeskonforme fortgeschrittene, bzw. qualifizierte elektronische Signaturen, Siegel und (qualifizierte) Zeitstempel anfordern und prüfen zu können.
 
-## HINWEIS 7 
+## 3.2 Modulare Einbindung der kryptographischen Funktionen
 
-Die entsprechende Vertrauensliste der Europäischen Kommission, die auf die nationalen Vertrauenslisten verweist, und für die BSI TR-03125 (TR-ESOR) verbindlich ist, ist unter der folgenden WebAdresse https://ec.europa.eu/tools/lotl/eu-lotl.xml zu beziehen. 
+Aufgrund möglicher sehr langer Aufbewahrungsfristen elektronischer Dokumente ist es erforderlich, von Anfang an mögliche zukünftige kryptographische Anforderungen zu berücksichtigen. Das bedeutet:
 
-Vertrauensdiensten, die nicht mit dem Status „ granted “ auf dieser Seite aufgeführt sind, sind bisher nicht anerkannt und erfüllen somit auch nicht nachweislich die Anforderungen gemäß [eIDAS-VO] und [VDG] . 
+(A3.2-1) Das Krypto-Modul muss Modul-Charakter besitzen. Ein schneller und unkomplizierter Austausch nicht mehr sicherheitsgeeigneter oder sicherheitsgefährdeter Algorithmen und Parameter des Krypto-Moduls durch sicherheitsgeeignete Algorithmen und Parameter oder des gesamten Krypto-Moduls muss jederzeit möglich sein.
 
-Für den Erhalt des Beweiswertes von archivierten Daten und Dokumenten ist es daher notwendig, durch geeignete technische und organisatorische Maßnahmen die Möglichkeit der dauerhaften Prüfung von digitalen Signaturen bzw. elektronischen Zeitstempeln gemäß [eIDAS-VO] , Artikel 3 Nr. 33, 34 und Zertifikate gemäß [eIDAS-VO] , Artikel 3 Nr. 14, 15 sicher zu stellen. 
+## 3.3 Vertrauenslisten
 
-## 3.4 Verbindung zu (qualifizierten) Vertrauensdiensteanbieter 
+Gemäß [eIDAS-VO], Artikel 22 Absatz 1 müssen von jedem Mitgliedstaat sogenannte Vertrauenslisten, die Angaben zu den qualifizierten Vertrauensdiensteanbietern im jeweiligen Mitgliedsstaat sowie zu den von diesen erbrachten Vertrauensdiensten, aufstellen, führen und veröffentlichen. Die Veröffentlichung muss auf einer gesicherten Weise in einer elektronisch unterzeichneten bzw. besiegelten Form erfolgen, die für eine automatisierte Verarbeitung geeignet ist (vgl. [eIDAS-VO], Artikel 22 Absatz 2). Die Informationen über die erstellenden nationalen Stellen werden gem. [eIDAS-VO], Artikel 22 Absatz 3 an die Kommission übermittelt.
 
-(A3.4-1) Das Krypto-Modul muss mindestens eine Verbindung zu einem Vertrauensdienst gemäß [eIDASVO] , Artikel 2 Absatz 20 besitzen, über den es qualifizierte Zeitstempel gemäß [eIDAS-VO] , Artikel 3 Nr. 34 anfordern kann. 
+Für Deutschland verantwortlicher Herausgeber ist die Bundesnetzagentur für Elektrizität, Gas, Telekommunikation, Post und Eisenbahnen (BNetzA) und die korrespondierende Vertrauensliste wird auf der Internetseite:
 
-(A3.4-2) Optional kann ein Krypto-Modul auch Verbindungen zu Vertrauensdiensten gemäß der [eIDASVO] besitzen, um 
+- https://www.bundesnetzagentur.de/cln_111/EVD/DE/Fachkreis/DeutscheVertrauensliste/DeutscheVertrauensliste-start.html
 
-- die Validierung von digitalen Signaturen oder elektronischen Zeitstempeln gemäß [eIDAS-VO] , Artikel 3 Nr. 33, 34[5] , 
+im Bundesanzeiger und auf den Internetseiten der Bundesnetzagentur veröffentlicht.
 
-- die Validierung von Zertifikaten oder 
+<!-- page: 11 -->
 
-- die Erzeugung von digitalen Signaturen 
+Die Kommission dagegen publiziert eine Vertrauensliste mit der Zusammenstellung der Eingaben über die einzelnen nationalen Stellen, zumindest den Ort der Herausgabe sowie die zur Unterzeichnung oder Besiegelung verwendeten Zertifikate (vgl. [eIDAS-VO], Artikel 22 Absatz 4).
 
-anzufordern. 
+# HINWEIS 7
 
-Sofern Signatur-/Siegel-/Zeitstempelprüfung durch das Krypto-Modul im Rahmen eines (qualifizierten) Bewahrungsdiensts gemäß [eIDAS-VO] und [ETSI TS 119511] gegenüber externen Behörden erbracht wird, muss es auch Verbindungen zur Vertrauensdiensten gemäß der [eIDAS-VO] besitzen, um 
+Die entsprechende Vertrauensliste der Europäischen Kommission, die auf die nationalen Vertrauenslisten verweist, und für die BSI TR-03125 (TR-ESOR) verbindlich ist, ist unter der folgenden Web-Adresse https://ec.europa.eu/tools/lotl/eu-lotl.xml zu beziehen.
 
-- die Validierung von digitalen Signaturen oder elektronischen Zeitstempeln gemäß [eIDAS-VO] , Artikel 3 Nr. 33, 34, 
+Vertrauensdiensten, die nicht mit dem Status „granted“ auf dieser Seite aufgeführt sind, sind bisher nicht anerkannt und erfüllen somit auch nicht nachweislich die Anforderungen gemäß [eIDAS-VO] und [VDG].
 
-- die Validierung von Zertifikaten 
+Für den Erhalt des Beweiswertes von archivierten Daten und Dokumenten ist es daher notwendig, durch geeignete technische und organisatorische Maßnahmen die Möglichkeit der dauerhaften Prüfung von digitalen Signaturen bzw. elektronischen Zeitstempeln gemäß [eIDAS-VO], Artikel 3 Nr. 33, 34 und Zertifikate gemäß [eIDAS-VO], Artikel 3 Nr. 14, 15 sicher zu stellen.
 
-anzufordern. 
+## 3.4 Verbindung zu (qualifizierten) Vertrauensdiensteanbieter
 
-In Deutschland kann ein Krypto-Modul zusätzlich auch eine Verbindung: 
+(A3.4-1) Das Krypto-Modul muss mindestens eine Verbindung zu einem Vertrauensdienst gemäß [eIDAS-VO], Artikel 2 Absatz 20 besitzen, über den es qualifizierte Zeitstempel gemäß [eIDAS-VO], Artikel 3 Nr. 34 anfordern kann.
 
-- zur Bundesnetzagentur als Vertrauensinfrastruktur zur dauerhaften Prüfbarkeit qualifizierter elektronischer Zertifikate und qualifizierter elektronischer Zeitstempel gemäß [ VDG, § 16 ] 
+(A3.4-2) Optional kann ein Krypto-Modul auch Verbindungen zu Vertrauensdiensten gemäß der [eIDAS-VO] besitzen, um
 
-besitzen, 
+• die Validierung von digitalen Signaturen oder elektronischen Zeitstempeln gemäß [eIDAS-VO], Artikel 3 Nr. 33, 34 $ ^{4} $ ,
 
-- um die Validierungen von Zertifikaten und Zeitstempeln, dessen herausgebender qualifizierter Vertrauensdiensteanbieter seinen Dienst nicht mehr wahrnimmt, 
+• die Validierung von Zertifikaten oder
 
-zu ermöglichen. 
+• die Erzeugung von digitalen Signaturen anzufordern.
 
-(A3.4-3) Der Kommunikationskanal zu den Vertrauensdiensteanbietern muss in geeigneter Weise geschützt werden (siehe z. B. [TR 03116] , Teil 4 und [TR 02102] sowie [TR-ESOR] , Kap. 8.2.2). 
+Sofern Signatur-/Siegel-/Zeitstempelprüfung durch das Krypto-Modul im Rahmen eines (qualifizierten) Bewahrungsdiensts gemäß [eIDAS-VO] und [ETSI TS 119511] gegenüber externen Behörden erbracht wird, muss es auch Verbindungen zur Vertrauensdiensten gemäß der [eIDAS-VO] besitzen, um
 
-> 5 Die Verbindung zu qualifizierten Validierungsdiensten bietet sich bspw. dann an, wenn eine Prüfung qualifizierter elektronischer Signaturen, Siegel, Zeitstempel durch das Dauerhafte Verzeichnis der Bundesnetzagentur nach § 16 [VDG] notwendig ist (Vgl. 
+- die Validierung von digitalen Signaturen oder elektronischen Zeitstempeln gemäß [eIDAS-VO], Artikel 3 Nr. 33, 34,
 
-> https://www.bundesnetzagentur.de/EVD/DE/Verbraucher/AuskunftDAVE/DAVE/DAVE.html). 
+• die Validierung von Zertifikaten
 
-Bundesamt für Sicherheit in der Informationstechnik 
+anzufordern.
 
-12 
+In Deutschland kann ein Krypto-Modul zusätzlich auch eine Verbindung:
 
-4 Grundlegende Anforderungen an Algorithmen und Parameter 
+- zur Bundesnetzagentur als Vertrauensinfrastruktur zur dauerhaften Prüfbarkeit qualifizierter elektronischer Zertifikate und qualifizierter elektronischer Zeitstempel gemäß [VDG, § 16]
 
-## 4 Grundlegende Anforderungen an Algorithmen und Parameter 
+besitzen,
 
-Die Anforderungen an das Krypto-Modul hinsichtlich der verwendeten Algorithmen und Parameter basieren auf den Vorgaben und Empfehlungen gemäß [ETSI TS 119312][6] und [SOG-IS][7] . 
+- um die Validierungen von Zertifikaten und Zeitstempeln, dessen herausgebender qualifizierter Vertrauensdiensteanbieter seinen Dienst nicht mehr wahrnimmt,
 
-(A4.0-1) Diese Vorgaben gemäß [ETSI TS 119312][8 ] und [SOG-IS][9] sind für das Krypto-Modul verbindlich und müssen stets den aktuellen Empfehlungen gemäß [ETSI TS 119312] und [SOG-IS] folgend angepasst werden. Weiterhin müssen die allgemeinen Empfehlungen des BSI hinsichtlich der Sicherheitseignung kryptographischer Funktionen beachtet werden (vgl. [TR-02102]). Auch hier muss das Krypto-Modul an aktualisierte Empfehlungen laufend angepasst werden. 
+zu ermöglichen.
 
-## HINWEIS 8 
+(A3.4-3) Der Kommunikationskanal zu den Vertrauensdiensteanbietern muss in geeigneter Weise geschützt werden (siehe z. B. [TR 03116], Teil 4 und [TR 02102] sowie [TR-ESOR], Kap. 8.2.2).
 
-Dieses Kapitel beschreibt für einzelne kryptographische Verfahren die jeweils anzuwendenden Vorgaben. Sowohl die Auswahl der Verfahren als auch die aufgeführten Vorgaben richten sich dabei ausschließlich an der für den Beweiswerterhalt minimal notwendigen Funktionalität des Krypto-Moduls aus. Dieses Dokument beschreibt nicht umfassend alle Verfahren und Vorgaben, die ein allgemeines Krypto-Modul erfüllen sollte bzw. kann. 
+$ ^{5} $  Die Verbindung zu qualifizierten Validierungsdiensten bietet sich bspw. dann an, wenn eine Prüfung qualifizierter elektronischer Signaturen, Siegel, Zeitstempel durch das Dauerhafte Verzeichnis der Bundesnetzagentur nach § 16 [VDG] notwendig ist (Vgl. https://www.bundesnetzagentur.de/EVD/DE/Verbraucher/AuskunftDAVE/DAVE/DAVE.html).
 
-## 4.1 Erzeugen von Zufallszahlen 
+<!-- page: 12 -->
 
-Kryptographische Verfahren verwenden Zufallszahlen in verschiedenen Funktionen, u. a. zur Erzeugung von 
+## 4 Grundlegende Anforderungen an Algorithmen und Parameter
 
-   - kryptographischen Schlüsseln bzw. Systemparametern (z. B. in Form von Primzahlen), 
+Die Anforderungen an das Krypto-Modul hinsichtlich der verwendeten Algorithmen und Parameter basieren auf den Vorgaben und Empfehlungen gemäß [ETSI TS 119312] $ ^{6} $ und [SOG-IS] $ ^{7} $.
 
-   - temporär zur Authentisierung genutzten Daten (Challenges), 
+(A4.0-1) Diese Vorgaben gemäß [ETSI TS 119312] $ ^{8} $ und [SOG-IS] $ ^{9} $ sind für das Krypto-Modul verbindlich und müssen stets den aktuellen Empfehlungen gemäß [ETSI TS 119312] und [SOG-IS] folgend angepasst werden. Weiterhin müssen die allgemeinen Empfehlungen des BSI hinsichtlich der Sicherheitseignung kryptographischer Funktionen beachtet werden (vgl. [TR-02102]). Auch hier muss das Krypto-Modul an aktualisierte Empfehlungen laufend angepasst werden.
 
-   - Zufallszeichen zur Ergänzung von Zeichenfolgen (z. B. kryptographischer Schlüssel und Nachrichten) bis zu einer festgelegten Länge (Padding). 
+## HINWEIS 8
 
-- (A4.1-1) Zufallszahlen können unter Ausnutzung physikalischer Effekte (physikalische Generatoren) oder mathematischer Algorithmen (Pseudozufallszahlengeneratoren) erzeugt werden. 
+Dieses Kapitel beschreibt für einzelne kryptographische Verfahren die jeweils anzuwendenden Vorgaben. Sowohl die Auswahl der Verfahren als auch die aufgeführten Vorgaben richten sich dabei ausschließlich an der für den Beweiswerterhalt minimal notwendigen Funktionalität des Krypto-Moduls aus. Dieses Dokument beschreibt nicht umfassend alle Verfahren und Vorgaben, die ein allgemeines Krypto-Modul erfüllen sollte bzw. kann.
 
-(A4.1-2) Die vom Krypto-Modul genutzten Zufallszahlgeneratoren sollen gemäß den Technischen Richtlinien [TR 03116] und [TR 02102] des BSI die Anforderungen nach [AIS 20] für Pseudozufallszahlengeneratoren bzw. nach [AIS 31] für physikalische Zufallszahlgeneratoren erfüllen. 
+## 4.1 Erzeugen von Zufallszahlen
 
-## 4.2 Bilden von Hashwerten 
+Kryptographische Verfahren verwenden Zufallszahlen in verschiedenen Funktionen, u. a. zur Erzeugung von
 
-Um Veränderungen an elektronischen Daten festzustellen, werden Hash-Funktionen eingesetzt, die unter Verwendung nicht-umkehrbarer mathematischer Funktionen[10] Daten beliebiger Länge auf einen eindeutigen Ergebniswert (einen so genannten „digitalen Fingerabdruck“) mit festgelegter Länge abbilden. Im Folgenden wird ausschließlich von deterministischen Hash-Funktionen ohne Zufallskomponenten ausgegangen, die für (und nur für) identische Daten auch identische Hashwerte liefern.[11] 
+- kryptographischen Schlüsseln bzw. Systemparametern (z. B. in Form von Primzahlen),
 
-> 6 Vgl. ETSI TS 119 312:  “ETSI: Electronic Signatures and Infrastructures (ESI); Cryptographic Suites”. 
+• temporär zur Authentisierung genutzten Daten (Challenges),
 
-> 7 Vgl. SOG-IS Crypto Working Group: "SOG-IS Crypto Evaluation Scheme – Agreed Cryptographic Mechanisms", in der jeweils gültigen Fassung, https://www.sogis.eu/uk/supporting_doc_en.html. 8     Vgl. ETSI TS 119 312:  "ETSI: Electronic Signatures and Infrastructures (ESI); Cryptographic Suites". 
+- Zufallszeichen zur Ergänzung von Zeichenfolgen (z. B. kryptographischer Schlüssel und Nachrichten) bis zu einer festgelegten Länge (Padding).
 
-> 9 Vgl. SOG-IS Crypto Working Group: "SOG-IS Crypto Evaluation Scheme – Agreed Cryptographic Mechanisms", in der jeweils gültigen Fassung, https://www.sogis.eu/uk/supporting_doc_en.html. 
+(A4.1-1) Zufallszahlen können unter Ausnutzung physikalischer Effekte (physikalische Generatoren) oder mathematischer Algorithmen (Pseudozufallszahlengeneratoren) erzeugt werden.
 
-- 10 Die Nicht-Umkehrbarkeit beruht dabei meist auf dem heute notwendigen extrem hohen Rechenaufwand für die Umkehrung, der eine praktikable Anwendung nicht zulässt. 
+(A4.1-2) Die vom Krypto-Modul genutzten Zufallszahlgeneratoren sollen gemäß den Technischen Richtlinien [TR 03116] und [TR 02102] des BSI die Anforderungen nach [AIS 20] für Pseudozufallszahlengeneratoren bzw. nach [AIS 31] für physikalische Zufallszahlgeneratoren erfüllen.
 
-- 11 Da der Bildbereich von Hashfunktionen zumeist erheblich kleiner ist als der abzubildende Datenbereich, können Kollisionen auftreten, d. h. zwei unterschiedliche Datenobjekte können auf den 
+## 4.2 Bilden von Hashwerten
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Um Veränderungen an elektronischen Daten festzustellen, werden Hash-Funktionen eingesetzt, die unter Verwendung nicht-umkehrbarer mathematischer Funktionen $ ^{10} $ Daten beliebiger Länge auf einen eindeutigen Ergebniskwert (einen so genannten „digitalen Fingerabdruck“) mit festgelegter Länge abbilden. Im Folgenden wird ausschließlich von deterministischen Hash-Funktionen ohne Zufallskomponenten ausgegangen, die für (und nur für) identische Daten auch identische Hashwerte liefern. $ ^{11} $
 
-13 
+$ ^{6} $  Vgl. ETSI TS 119 312: “ETSI: Electronic Signatures and Infrastructures (ESI); Cryptographic Suites”.
 
-4 Grundlegende Anforderungen an Algorithmen und Parameter 
+7 Vgl. SOG-IS Crypto Working Group: "SOG-IS Crypto Evaluation Scheme – Agreed Cryptographic Mechanisms", in der jeweils gültigen Fassung, https://www.sogis.eu/uk/supporting_doc_en.html.
 
-- (A4.2-1) Das Krypto-Modul muss mindestens einen aktuell gemäß [ETSI TS 119312] und [SOG-IS] als sicherheitsgeeignet eingestuften und veröffentlichten Hash-Algorithmus anbieten (siehe hierzu auch [TR 03116] , [TR 02102] und [ETSI TS 119312] und [SOG-IS] ). 
+8 Vgl. ETSI TS 119 312: "ETSI: Electronic Signatures and Infrastructures (ESI); Cryptographic Suites".
 
-- (A4.2-2) Das Krypto-Modul soll darüber hinaus mindestens einen zusätzlichen aktuellen gemäß [ETSI TS 119312] und [SOG-IS] als sicherheitsgeeignet eingestuften und veröffentlichten HashAlgorithmus anbieten (siehe hierzu [TR 03116] , [TR 02102] und [ETSI TS 119312] und [SOG-IS] ), um auf einen Verlust der Sicherheitseignung eines eingesetzten Hash-Algorithmus unverzüglich reagieren zu können. 
+9 Vgl. SOG-IS Crypto Working Group: "SOG-IS Crypto Evaluation Scheme – Agreed Cryptographic Mechanisms", in der jeweils gültigen Fassung, https://www.sogis.eu/uk/supporting_doc_en.html.
 
-- (A4.2-3) Für die Bildung neuer Hashwerte dürfen keine anderen als die von gemäß [ETSI TS 119312] und [SOG-IS] empfohlenen Hash-Algorithmen und Parameter eingesetzt werden. Das KryptoModul muss jedoch alle in der Vergangenheit eingesetzten Hash-Algorithmen gemäß [ETSI TS 119312] und [SOG-IS] und [ALGCAT] bzw. [TR-ESOR-ERS] , Kap. 5.2.1 weiterhin unterstützen, um eine Prüfung der in der Vergangenheit erzeugten Hashwerte zu ermöglichen. 
+$ ^{10} $  Die Nicht-Umkehrbarkeit beruht dabei meist auf dem heute notwendigen extrem hohen Rechenaufwand für die Umkehrung, der eine praktikable Anwendung nicht zulässt.
 
-## 4.3 Anforderung von digitalen Signaturen (optional) 
+$ ^{11} $  Da der Bildbereich von Hashfunktionen zumeist erheblich kleiner ist als der abzubildende Datenbereich, können Kollisionen auftreten, d. h. zwei unterschiedliche Datenobjekte können auf den
 
-Für die unmittelbaren Zwecke der Erhaltung des Beweiswertes kryptographisch signierter elektronischer Unterlagen ist es nicht erforderlich, dass das Krypto-Modul imstande ist, selbst digitale Signaturen bzw. elektronische Zeitstempel zu erzeugen.[12  13.] 
+<!-- page: 13 -->
 
-HINWEIS 9 Diese möglichen zusätzlichen Fähigkeiten der Erstellung digitaler Signaturen (Signaturen bzw. Siegel) sind nicht Betrachtungsgegenstand dieser BSI TR-03125 (TR-ESOR). 
+(A4.2-1) Das Krypto-Modul muss mindestens einen aktuell gemäß [ETSI TS 119312] und [SOG-IS] als sicherheitsgeeignet eingestuften und veröffentlichten Hash-Algorithmus anbieten (siehe hierzu auch [TR 03116], [TR 02102] und [ETSI TS 119312] und [SOG-IS]).
 
-In dieser TR muss das Krypto-Modul qualifizierte Zeitstempel von einem qualifizierten Vertrauensdiensteanbieter gemäß [eIDAS-VO] , Artikel 3 Nr. 20anfordern können (siehe (A3.4-2)). 
+(A4.2-2) Das Krypto-Modul soll darüber hinaus mindestens einen zusätzlichen aktuellen gemäß [ETSI TS 119312] und [SOG-IS] als sicherheitsgeeignet eingestuften und veröffentlichten Hash-Algorithmus anbieten (siehe hierzu [TR 03116], [TR 02102] und [ETSI TS 119312] und [SOG-IS]), um auf einen Verlust der Sicherheitseignung eines eingesetzten Hash-Algorithmus unverzüglich reagieren zu können.
 
-Darüber hinaus kann das Krypto-Modul auch digitale Signaturen bzw. elektronische Zeitstempel von einem Vertrauensdiensteanbieter gemäß [eIDAS-VO] , Artikel 3 Nr. 19 bzw. Nr. 20 erzeugen oder validieren lassen (siehe (A3.4-2)).[14] 
+(A4.2-3) Für die Bildung neuer Hashwerte dürfen keine anderen als die von gemäß [ETSI TS 119312] und [SOG-IS] empfohlenen Hash-Algorithmen und Parameter eingesetzt werden. Das Krypto-Modul muss jedoch alle in der Vergangenheit eingesetzten Hash-Algorithmen gemäß [ETSI TS 119312] und [SOG-IS] und [ALGCAT] bzw. [TR-ESOR-ERS], Kap. 5.2.1 weiterhin unterstützen, um eine Prüfung der in der Vergangenheit erzeugten Hashwerte zu ermöglichen.
 
-   - gleichen Hashwert abgebildet werden. Um die Integrität von Daten zweifelsfrei nachprüfen zu können, muss für die eingesetzten Algorithmen und Parameter daher zusätzlich die Eigenschaft der Kollisionsresistenz gefordert werden. Hashfunktionen werden als kollisionsresistent bezeichnet, wenn es praktisch unmöglich ist, ein Paar verschiedener Eingabedaten zu finden, deren Hashwerte übereinstimmen. 
+## 4.3 Anforderung von digitalen Signaturen (optional)
 
-- 12 Auf Verlangen des ArchiSafe-Moduls kann das Krypto-Modul optional einen Eingangszeitstempel oder eine Eingangssignatur bzw. ein Eingangssiegel von einem (qualifizierten) Vertrauensdiensteanbieter anfordern oder selbst einen Hashwert über das zu archivierende Datenobjekt erzeugen. Diese Signatur bzw. dieser Siegel oder dieser Zeitstempel oder dieser Hashwert dient jedoch ausschließlich der Integritätssicherung. 
+Für die unmittelbaren Zwecke der Erhaltung des Beweiswertes kryptographisch signierter elektronischer Unterlagen ist es nicht erforderlich, dass das Krypto-Modul imstande ist, selbst digitale Signaturen bzw. elektronische Zeitstempel zu erzeugen. $ ^{12} $  $ ^{13} $ .
 
-- 13 Das ArchiSig-Modul benötigt qualifizierte elektronische Zeitstempel zum Aufbau der Hashbäume. Im Regelfall werden derartige Zeitstempel samt Signatur bzw. Siegel durch das Krypto-Modul von qualifizierten Vertrauensdiensteanbietern angefordert, da gemäß [eIDAS-VO] , Artikel 42 Absatz 1 Buchstabe c gilt, dass i. d. R. ein qualifizierter elektronischer Zeitstempel „mit einer fortgeschrittenen elektronischen Signatur unterzeichnet oder einem fortgeschrittenen elektronischen Siegel des qualifizierten Vertrauensdiensteanbieters versiegelt“ wird. 
+## HINWEIS 9
 
-- 14 Für Algorithmen im Kontext qualifizierter elektronischer Signaturen bzw. Siegel bzw. Zeitstempel muss durch den Vertrauensdiensteanbieter der Algorithmenkatalog gemäß [ETSI TS 119 312] und [SOG-IS] in der jeweils aktuellen Fassung eingehalten werden. Für die den kryptographischen Signaturen zugrunde liegende Bildung von Hashwerten müssen die Anforderungen aus Kapitel 4.2 umgesetzt werden. 
+Diese möglichen zusätzlichen Fähigkeiten der Erstellung digitaler Signaturen (Signaturen bzw. Siegel) sind nicht Betrachtungsgegenstand dieser BSI TR-03125 (TR-ESOR).
 
-Bundesamt für Sicherheit in der Informationstechnik 
+In dieser TR muss das Krypto-Modul qualifizierte Zeitstempel von einem qualifizierten Vertrauensdiensteanbieter gemäß [eIDAS-VO], Artikel 3 Nr. 20 anfordern können (siehe (A3.4-2)).
 
-14 
+Darüber hinaus kann das Krypto-Modul auch digitale Signaturen bzw. elektronische Zeitstempel von einem Vertrauensdiensteanbieter gemäß [eIDAS-VO], Artikel 3 Nr. 19 bzw. Nr. 20 erzeugen oder validieren lassen (siehe (A3.4-2)).$ ^{14} $
 
-4 Grundlegende Anforderungen an Algorithmen und Parameter 
+gleichen Hashwert abgebildet werden. Um die Integrität von Daten zweifelsfrei nachprüfen zu können, muss für die eingesetzten Algorithmen und Parameter daher zusätzlich die Eigenschaft der Kollisionsresistenz gefordert werden. Hashfunktionen werden als kollisionsresistent bezeichnet, wenn es praktisch unmöglich ist, ein Paar verschiedener Eingabedaten zu finden, deren Hashwerte übereinstimmen.
 
-## 4.4 Kanonisierungsverfahren 
+$ ^{12} $  Auf Verlangen des ArchiSafe-Moduls kann das Krypto-Modul optional einen Eingangszeitstempel oder eine Eingangssignatur bzw. ein Eingangssiegel von einem (qualifizierten) Vertrauensdiensteanbieter anfordern oder selbst einen Hashwert über das zu archivierende Datenobjekt erzeugen. Diese Signatur bzw. dieser Siegel oder dieser Zeitstempel oder dieser Hashwert dient jedoch ausschließlich der Integritätssicherung.
 
-Bei der Berechnung von Hashwerten bzw. bei der digitalen Signatur von XML-Daten muss sichergestellt werden, dass es zu keinen Mehrdeutigkeiten kommt. Um dies erreichen zu können, ist zunächst eine so genannte Kanonisierung des Inhalts erforderlich. Bei der Kanonisierung werden syntaktische Unterschiede der XML-Daten angeglichen, die keine semantische Bedeutung haben, z. B. leere Tags, Reihenfolge der XMLElemente, Zeilenumbrüche, Whitespaces und Sonderzeichen. Die Kanonisierung ist die Grundlage für eine eindeutige Bildung von Hashwerten aus XML-Daten. 
+$ ^{13} $  Das ArchiSig-Modul benötigt qualifizierte elektronische Zeitstempel zum Aufbau der Hashbäume. Im Regelfall werden derartige Zeitstempel samt Signatur bzw. Siegel durch das Krypto-Modul von qualifizierten Vertrauensdiensteanbietern angefordert, da gemäß [eIDAS-VO], Artikel 42 Absatz 1 Buchstabe c gilt, dass i. d. R. ein qualifizierter elektronischer Zeitstempel „mit einer fortgeschrittenen elektronischen Signatur unterzeichnet oder einem fortgeschrittenen elektronischen Siegel des qualifizierten Vertrauensdiensteanbieters versiegelt“ wird.
 
-Die empfohlene Referenzarchitektur (vgl. Abbildung 1 bzw. Abbildung 2) geht davon aus, dass das KryptoModul 
+$ ^{14} $  Für Algorithmen im Kontext qualifizierter elektronischer Signaturen bzw. Siegel bzw. Zeitstempel muss durch den Vertrauensdiensteanbieter der Algorithmenkatalog gemäß [ETSI TS 119 312] und [SOG-IS] in der jeweils aktuellen Fassung eingehalten werden. Für die den kryptographischen Signaturen zugrunde liegende Bildung von Hashwerten müssen die Anforderungen aus Kapitel 4.2 umgesetzt werden.
 
-- a) die Hashwerte über die Archivdatenobjekte berechnet, die für die ArchiSig-Hashbäume notwendig sind. In diesem Fall muss das ArchiSig-Modul (siehe [TR-ESOR-M.3] ) die Kanonisierung vornehmen. 
+<!-- page: 14 -->
 
-- b) (fortgeschrittene oder qualifizierte) elektronische Signaturen bzw. Siegel über Archivdatenobjekte durch Vertrauensdiensteanbieter erzeugen lässt (Bewahrungs-Eingangssignatur bzw. -siegel). Die hierfür notwendige Kanonisierung vor der Hashwertbildung muss vom Krypto-Modul oder Vertrauensdiensteanbieter durchgeführt werden. 
+## 4.4 Kanonisierungsverfahren
 
-- c) in der Lage sein muss, (qualifizierte und fortgeschrittene) elektronische Signaturen bzw. Siegel von zu archivierenden Datenobjekten lokal oder mittels eines externen Vertrauensdienstes zu validieren. Die hierfür notwendige Kanonisierung vor der Hashwertbildung muss vom Krypto-Modul durchgeführt werden. 
+Bei der Berechnung von Hashwerten bzw. bei der digitalen Signatur von XML-Daten muss sichergestellt werden, dass es zu keinen Mehrdeutigkeiten kommt. Um dies erreichen zu können, ist zunächst eine so genannte Kanonisierung des Inhalts erforderlich. Bei der Kanonisierung werden syntaktische Unterschiede der XML-Daten angeglichen, die keine semantische Bedeutung haben, z. B. leere Tags, Reihenfolge der XML-Elemente, Zeilenumbrüche, Whitespaces und Sonderzeichen. Die Kanonisierung ist die Grundlage für eine eindeutige Bildung von Hashwerten aus XML-Daten.
 
-Daher ist die Kanonisierungsfunktionalität im Krypto-Modul ein obligatorischer Bestandteil; ein Anbieten dieser Funktionalität über externe Schnittstellen ist jedoch optional. 
+Die empfohlene Referenzarchitektur (vgl. Abbildung 1 bzw. Abbildung 2) geht davon aus, dass das Krypto-Modul
 
-(A4.4-1) Die Unterstützung von Kanonisierungsverfahren für die reine Hashwertberechnung und die digitale Signatur von XML-Inhalten durch das Krypto-Modul ist optional. 
+a) die Hashwerte über die Archivdatenobjekte berechnet, die für die ArchiSig-Hashbäume notwendig sind. In diesem Fall muss das ArchiSig-Modul (siehe [TR-ESOR-M.3]) die Kanonisierung vornehmen.
 
-(A4.4-2) Die Unterstützung von Kanonisierungsverfahren für die lokale Signatur- bzw. Siegelprüfung von XML-Inhalten durch das Krypto-Modul ist verpflichtend. 
+b) (fortgeschrittene oder qualifizierte) elektronische Signaturen bzw. Siegel über Archivdatenobjekte durch Vertrauensdiensteanbieter erzeugen lässt (Bewahrungs-Eingangssignatur bzw. -siegel). Die hierfür notwendige Kanonisierung vor der Hashwertbildung muss vom Krypto-Modul oder Vertrauensdiensteanbieter durchgeführt werden.
 
-(A4.4-3) Durch die implementierten Kanonisierungsverfahren dürfen Inhaltsdaten nicht verändert werden. 
+c) in der Lage sein muss, (qualifizierte und fortgeschrittene) elektronische Signaturen bzw. Siegel von zu archivierenden Datenobjekten lokal oder mittels eines externen Vertrauensdienstes zu validieren. Die hierfür notwendige Kanonisierung vor der Hashwertbildung muss vom Krypto-Modul durchgeführt werden.
 
-(A4.4-4) Für die Implementierung eines Kanonisierungsverfahrens gibt es zum Zeitpunkt der Veröffentlichung dieser Richtlinie keinerlei Vorgaben durch das Bundesamt für Sicherheit in der Informationstechnik oder die Bundesnetzagentur oder die [eIDAS-VO] und ihre Durchführungsrechtakte oder das [VDG ]. Es muss mindestens das Verfahren 
+Daher ist die Kanonisierungsfunktionalität im Krypto-Modul ein obligatorischer Bestandteil; ein Anbieten dieser Funktionalität über externe Schnittstellen ist jedoch optional.
 
-- C14N - Canonical XML Version 1.0 [C14N] 
+(A4.4-1) Die Unterstützung von Kanonisierungsverfahren für die reine Hashwertberechnung und die digitale Signatur von XML-Inhalten durch das Krypto-Modul ist optional.
 
-unterstützt werden. Zusätzlich wird die Unterstützung des folgenden Verfahrens empfohlen: 
+(A4.4-2) Die Unterstützung von Kanonisierungsverfahren für die lokale Signatur- bzw. Siegelprüfung von XML-Inhalten durch das Krypto-Modul ist verpflichtend.
 
-- C14N11 - Canonical XML Version 1.1 [C14N11] 
+(A4.4-3) Durch die implementierten Kanonisierungsverfahren dürfen Inhaltsdaten nicht verändert werden.
 
-- C14N20 - Canonical XML Version 2.0 [C14N20] 
+(A4.4-4) Für die Implementierung eines Kanonisierungsverfahrens gibt es zum Zeitpunkt der Veröffentlichung dieser Richtlinie keinerlei Vorgaben durch das Bundesamt für Sicherheit in der Informationstechnik oder die Bundesnetzagentur oder die [eIDAS-VO] und ihre Durchführungsrechtakte oder das [VDG]. Es muss mindestens das Verfahren
 
-- EC14N - Exclusive XML Canonicalization [EC14N]. 
+• C14N - Canonical XML Version 1.0 [C14N]
 
-Bundesamt für Sicherheit in der Informationstechnik 
+unterstützt werden. Zusätzlich wird die Unterstützung des folgenden Verfahrens empfohlen:
 
-15 
+• C14N11 - Canonical XML Version 1.1 [C14N11]
 
-5 Funktionen des Krypto-Moduls 
+• C14N20 - Canonical XML Version 2.0 [C14N20]
 
-## 5 Funktionen des Krypto-Moduls 
+• EC14N - Exclusive XML Canonicalization [EC14N].
 
-Der folgende Abschnitt beschreibt sowohl verpflichtende als auch optionale Funktionen, die durch das Krypto-Modul über externe Schnittstellen anderen Modulen der TR-ESOR-Middleware zur Verfügung gestellt werden. Das Krypto-Modul kann diese Funktionen auch anderen Systemen anbieten und auch weitere Funktionen beinhalten. Allerdings dürfen diese anderen Funktionen die in diesem Abschnitt aufgeführten Funktionen weder technisch noch sicherheitstechnisch beeinträchtigen oder die in Kapitel 6 beschriebenen Sicherheitsfunktionen umgehen. 
+<!-- page: 15 -->
 
-## 5.1 Digitale Signaturen 
+## 5 Funktionen des Krypto-Moduls
 
-Digitale Signaturen sind eine technische Lösung zur elektronischen Dokumentation der Urheberschaft und zum Nachweis der Integrität elektronischer Daten. Sie basieren auf asymmetrischen kryptographischen Verfahren und der Bildung von Hashwerten. Es gelten die aktuellen Vorgaben gemäß der [eIDAS-VO] , [VDG] sowie [ETSI TS 119511] und [ETSI TS 119512] . 
+Der folgende Abschnitt beschreibt sowohl verpflichtende als auch optionale Funktionen, die durch das Krypto-Modul über externe Schnittstellen anderen Modulen der TR-ESOR-Middleware zur Verfügung gestellt werden. Das Krypto-Modul kann diese Funktionen auch anderen Systemen anbieten und auch weitere Funktionen beinhalten. Allerdings dürfen diese anderen Funktionen die in diesem Abschnitt aufgeführten Funktionen weder technisch noch sicherheitstechnisch beeinträchtigen oder die in Kapitel 6 beschriebenen Sicherheitsfunktionen umgehen.
 
-Auf Grundlage dieser Verfahren können digitale Signaturen gesetzeskonform[15] erzeugt werden. Dabei wird gemäß [eIDAS-VO] , Artikel 3 u. a. unterschieden zwischen: 
+## 5.1 Digitale Signaturen
 
-- „fortgeschrittenen elektronischen Signaturen“, gem. [eIDAS-VO] , Artikel 3 Nr. 11 und Artikel 26, 
+Digitale Signaturen sind eine technische Lösung zur elektronischen Dokumentation der Urheberschaft und zum Nachweis der Integrität elektronischer Daten. Sie basieren auf asymmetrischen kryptographischen Verfahren und der Bildung von Hashwerten. Es gelten die aktuellen Vorgaben gemäß der [eIDAS-VO], [VDG] sowie [ETSI TS 119511] und [ETSI TS 119512].
 
-- „qualifizierten elektronischen Signaturen“, gem. [eIDAS-VO] , Artikel 3 Nr.  12 und Artikel 32, 
+Auf Grundlage dieser Verfahren können digitale Signaturen gesetzeskonform $ ^{15} $ erzeugt werden. Dabei wird gemäß [eIDAS-VO], Artikel 3 u. a. unterschieden zwischen:
 
-- „fortgeschrittenen elektronischen Siegeln“, gem. [eIDAS-VO] , Artikel 3 Nr.  26 und Artikel 36, 
+- „fortgeschrittenen elektronischen Signaturen“, gem. [eIDAS-VO], Artikel 3 Nr. 11 und Artikel 26,
 
-- „qualifizierten elektronischen Siegeln“, gem. [eIDAS-VO] , Artikel 3 Nr.  27 und Artikel 40. 
+- „qualifizierten elektronischen Signaturen“, gem. [eIDAS-VO], Artikel 3 Nr. 12 und Artikel 32,
 
-## 5.1.1 Anfordern einer digitalen Signatur 
+- „fortgeschrittenen elektronischen Siegeln“, gem. [eIDAS-VO], Artikel 3 Nr. 26 und Artikel 36,
 
-Für den unmittelbaren Zweck der Erhaltung des Beweiswertes kryptographisch signierter elektronischer Unterlagen ist es nicht erforderlich, dass das Krypto-Modul selbst digitale Signaturen erzeugen kann. Daher ist die Erzeugung einer digitalen Signatur hier nicht Gegenstand dieser TR. 
+- „qualifizierten elektronischen Siegeln“, gem. [eIDAS-VO], Artikel 3 Nr. 27 und Artikel 40.
 
-- (A5.1-1) Das Krypto-Modul kann in der Lage sein, digitale Signaturen von (qualifizierten) Vertrauensdiensteanbietern gemäß der [eIDAS-VO] anzufordern.[16] 
+## 5.1.1 Anfordern einer digitalen Signatur
 
-- (A5.1-2) Der Abruf qualifizierter elektronischer Signaturen bzw. Siegel durch ein zu dieser TR konformes Krypto-Modul bei einem qualifizierten Vertrauensdiensteanbieter, ist optional. Das Krypto-Modul kann solche Funktionen bereitstellen, um auf Anforderung oder regelbasiert qualifizierte elektronische Signaturen oder qualifizierte elektronische Siegel für XML-Daten oder binäre Daten abzurufen. 
+Für den unmittelbaren Zweck der Erhaltung des Beweiswertes kryptographisch signierter elektronischer Unterlagen ist es nicht erforderlich, dass das Krypto-Modul selbst digitale Signaturen erzeugen kann. Daher ist die Erzeugung einer digitalen Signatur hier nicht Gegenstand dieser TR.
 
-- (A5.1-3) Digitale Signaturen für XML-Daten sollen gemäß den folgenden Formatvorgaben bzgl. XAdESSignaturen erzeugt werden: 
+(A5.1-1) Das Krypto-Modul kann in der Lage sein, digitale Signaturen von (qualifizierten) Vertrauensdiensteanbietern gemäß der [eIDAS-VO] anzufordern. $ ^{16} $
 
-   - gemäß der jeweils aktuellen Fassung der Durchführungsrechtakte [2015/1506/EU] und 
+(A5.1-2) Der Abruf qualifizierter elektronischer Signaturen bzw. Siegel durch ein zu dieser TR konformes Krypto-Modul bei einem qualifizierten Vertrauensdiensteanbieter, ist optional. Das Krypto-Modul kann solche Funktionen bereitstellen, um auf Anforderung oder regelbasiert qualifizierte elektronische Signaturen oder qualifizierte elektronische Siegel für XML-Daten oder binäre Daten abzurufen.
 
-   - gemäß den Anforderungen in [TR-ESOR-F] , (A5.1-2). 
+(A5.1-3) Digitale Signaturen für XML-Daten sollen gemäß den folgenden Formatvorgaben bzgl. XAdES-Signaturen erzeugt werden:
 
-Bei Verwendung dieses Formates ist der Einsatz eines Kanonisierungsverfahrens erforderlich. 
+- gemäß der jeweils aktuellen Fassung der Durchführungsrechtakte [2015/1506/EU] und
 
-> 15  Nach [eIDAS-VO] , Artikel 3. 
+- gemäß den Anforderungen in [TR-ESOR-F], (A5.1-2).
 
-> 16  Für den Beweiswerterhalt an sich sind keine qualifizierten elektronischen Signaturen bzw. Siegel notwendig, da für den Beweiswerterhalt keine erneuten Willenserklärungen im juristischen Sinne abzugeben sind. Die für die Signatur- bzw. Siegelerneuerung ggf. notwendigen digitalen Signaturen von qualifizierten Zeitstempeln werden bei dem qualifizierten Vertrauensdiensteanbieter gemäß [ eIDAS-VO, Artikel 3 Nr. 20] angefordert, der auch den qualifizierten Zeitstempel gemäß [eIDAS-VO, Artikel 42] ausstellt. Nur wenn das Krypto-Modul selbst diese Zeitstempel erzeugt, muss es auch in der Lage sein, digitale Signaturen zu erzeugen, und es muss durch oder im Auftrag eines qualifizierten Vertrauensdiensteanbieters betrieben werden. 
+Bei Verwendung dieses Formates ist der Einsatz eines Kanonisierungsverfahrens erforderlich.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+15 Nach [eIDAS-VO], Artikel 3.
 
-16 
+16 Für den Beweiswerterhalt an sich sind keine qualifizierten elektronischen Signaturen bzw. Siegel notwendig, da für den Beweiswerterhalt keine erneuten Willenserklärungen im juristischen Sinne abzugeben sind. Die für die Signatur- bzw. Siegelerneuerung ggf. notwendigen digitalen Signaturen von qualifizierten Zeitstempeln werden bei dem qualifizierten Vertrauensdiensteanbieter gemäß [eIDAS-VO, Artikel 3 Nr. 20] angefordert, der auch den qualifizierten Zeitstempel gemäß [eIDAS-VO, Artikel 42] ausstellt. Nur wenn das Krypto-Modul selbst diese Zeitstempel erzeugt, muss es auch in der Lage sein, digitale Signaturen zu erzeugen, und es muss durch oder im Auftrag eines qualifizierten Vertrauensdiensteanbieters betrieben werden.
 
-5 Funktionen des Krypto-Moduls 
+<!-- page: 16 -->
 
-- (A5.1-4) Digitale Signaturen für binäre Daten sollen gemäß den folgenden Formatvorgaben bzgl. CAdESSignaturen erzeugt werden: 
+(A5.1-4) Digitale Signaturen für binäre Daten sollen gemäß den folgenden Formatvorgaben bzgl. CAdES-Signaturen erzeugt werden:
 
-   - gemäß der jeweils aktuellen Fassung der Durchführungsrechtakte [2015/1506/EU] und 
+- gemäß der jeweils aktuellen Fassung der Durchführungsrechtakte [2015/1506/EU] und
 
-   - gemäß den Anforderungen in [TR-ESOR-F] , (A5.1-1). 
+- gemäß den Anforderungen in [TR-ESOR-F], (A5.1-1).
 
-- (A5.1-5) Digitale PAdES-Signaturen sollen gemäß den folgenden Formatvorgaben erzeugt werden: 
+(A5.1-5) Digitale PAdES-Signaturen sollen gemäß den folgenden Formatvorgaben erzeugt werden:
 
-   - gemäß der jeweils aktuellen Fassung der Durchführungsrechtakte [2015/1506/EU] und 
+- gemäß der jeweils aktuellen Fassung der Durchführungsrechtakte [2015/1506/EU] und
 
-   - gemäß den Anforderungen in [TR-ESOR-F] , (A5.1-3). 
+- gemäß den Anforderungen in [TR-ESOR-F], (A5.1-3).
 
-- (A5.1-6) ASiC-Container mit AdES-Signaturen, Zeitstempeln bzw. Evidence Records sollen gemäß den folgenden Formatvorgaben erzeugt werden: 
+(A5.1-6) ASiC-Container mit AdES-Signaturen, Zeitstempeln bzw. Evidence Records sollen gemäß den folgenden Formatvorgaben erzeugt werden:
 
-   - gemäß der jeweils aktuellen Fassung der Durchführungsrechtakte [2015/1506/EU ] und 
+- gemäß der jeweils aktuellen Fassung der Durchführungsrechtakte [2015/1506/EU] und
 
-   - gemäß den Anforderungen in [TR-ESOR-F] , (A5.1-4). 
+- gemäß den Anforderungen in [TR-ESOR-F], (A5.1-4).
 
-- (A5.1-7) Die auf Anforderung von einem (qualifizierten) Vertrauensdiensteanbieter erzeugten digitalen Signaturdaten müssen durch das Krypto-Modul an das aufrufende Modul unverändert geliefert werden. 
+(A5.1-7) Die auf Anforderung von einem (qualifizierten) Vertrauensdiensteanbieter erzeugten digitalen Signaturdaten müssen durch das Krypto-Modul an das aufrufende Modul unverändert geliefert werden.
 
-- 5.1.2 Validierung digitaler Signaturen 
+## 5.1.2 Validierung digitaler Signaturen
 
-Die digitale Signatur elektronischer Daten wird validiert, indem aus den Daten (ohne die digitale Signatur) erneut ein Hashwert gebildet und dieser mit dem bei der Signatur- bzw. Siegelerzeugung errechneten Hashwert verglichen wird. Dazu wird zunächst das Nutzer-Zertifikat des Signatur- bzw. SiegelschlüsselInhabers, das dessen öffentlichen Schlüssel[17] (vgl. Kapitel 6.1.2) enthält, der digitalen Signatur entnommen oder im Verzeichnisdienst des Ausstellers des Zertifikates abgerufen. Durch eine Anfrage beim Aussteller wird anschließend die Gültigkeit des Zertifikats zum Zeitpunkt der Signatur- bzw. Siegelerstellung (Kettenmodell) oder zum Zeitpunkt der Signatur- bzw. Siegelprüfung (Schalenmodell) validiert (vgl. Kapitel 5.1.3).[18] Mit dem aus dem Nutzer-Zertifikat extrahierten öffentlichen Schlüssel des Signatur- bzw. Siegelschlüssel-Inhabers wird die digitale Signatur geprüft. Ist diese Prüfung positiv und entstammt der öffentliche Signatur- bzw. Siegelprüfschlüssel aus einem zum Zeitpunkt der digitalen Signaturerstellung gültigen Zertifikat, ist die digitale Signatur gültig (Kettenmodell) bzw. aus einem zum Zeitpunkt der digitalen Signaturprüfung gültigen Zertifikat, so ist die digitale Signatur gültig (Schalenmodell). 
+Die digitale Signatur elektronischer Daten wird validiert, indem aus den Daten (ohne die digitale Signatur) erneut ein Hashwert gebildet und dieser mit dem bei der Signatur- bzw. Siegelerzeugung errechneten Hashwert verglichen wird. Dazu wird zunächst das Nutzer-Zertifikat des Signatur- bzw. Siegelschlüssel-Inhabers, das dessen öffentlichen Schlüssel $ ^{17} $ (vgl. Kapitel 6.1.2) enthält, der digitalen Signatur entnommen oder im Verzeichnisdienst des Ausstellers des Zertifikates abgerufen. Durch eine Anfrage beim Aussteller wird anschließend die Gültigkeit des Zertifikats zum Zeitpunkt der Signatur- bzw. Siegelerstellung (Kettenmodell) oder zum Zeitpunkt der Signatur- bzw. Siegelprüfung (Schalenmodell) validiert (vgl. Kapitel 5.1.3). $ ^{18} $ Mit dem aus dem Nutzer-Zertifikat extrahierten öffentlichen Schlüssel des Signatur- bzw. Siegelschlüssel-Inhabers wird die digitale Signatur geprüft. Ist diese Prüfung positiv und entstammt der öffentliche Signatur- bzw. Siegelprüfschlüssel aus einem zum Zeitpunkt der digitalen Signaturerstellung gültigen Zertifikat, ist die digitale Signatur gültig (Kettenmodell) bzw. aus einem zum Zeitpunkt der digitalen Signaturprüfung gültigen Zertifikat, so ist die digitale Signatur gültig (Schalenmodell).
 
-Die Prüfung der Gültigkeit und Anwendbarkeit des zugeordneten Zertifikates muss entlang eines Zertifizierungspfades zu einem – aus Sicht des Prüfenden – vertrauenswürdigen Vertrauensdiensteanbieter erfolgen. Dabei müssen mindestens die folgenden Punkte geprüft werden (siehe auch [HK 06] , Abschnitt 4.2): 
+Die Prüfung der Gültigkeit und Anwendbarkeit des zugeordneten Zertifikates muss entlang eines Zertifizierungspfades zu einem – aus Sicht des Prüfenden – vertrauenswürdigen Vertrauensdiensteanbieter erfolgen. Dabei müssen mindestens die folgenden Punkte geprüft werden (siehe auch [HK 06], Abschnitt 4.2):
 
-- Mathematische Gültigkeit der digitalen Signaturen, 
+• Mathematische Gültigkeit der digitalen Signaturen,
 
-- Gültigkeit der Zertifikate gemäß Gültigkeitsmodell, 
+• Gültigkeit der Zertifikate gemäß Gültigkeitsmodell,
 
-- Korrektheit des Verwendungszwecks der Zertifikate. 
+- Korrektheit des Verwendungszwecks der Zertifikate.
 
-Je nach Anwendungsfall kann die Validierung der digitalen Signatur noch weitere Aspekte umfassen, z. B. ob das Zertifikat des Erstellers der digitalen Signatur ein qualifiziertes ist, oder ob die Zertifikate unter einer bestimmten Zertifizierungspolitik (Certificate Policy) ausgestellt wurden. 
+Je nach Anwendungsfall kann die Validierung der digitalen Signatur noch weitere Aspekte umfassen, z. B. ob das Zertifikat des Erstellers der digitalen Signatur ein qualifiziertes ist, oder ob die Zertifikate unter einer bestimmten Zertifizierungspolitik (Certificate Policy) ausgestellt wurden.
 
-- (A5.1-8) Die Validierung digitaler Signaturen ist für den Beweiswerterhalt digital signierter Daten unverzichtbar. Die Validierungsfunktion muss sowohl Kettenmodell als auch Schalenmodell unterstützen. Mindestens eines der beiden Modelle muss[19] erfolgreich durchlaufen werden. Ein zu dieser Richtlinie konformes Krypto-Modul muss daher die Validierung digitaler Signaturen entweder auf Basis des Schalenmodells oder des Kettenmodells entweder bei einem externen Vertrauensdiensteanbieter 
+(A5.1-8) Die Validierung digitaler Signaturen ist für den Beweiswerterhalt digital signierter Daten unverzichtbar. Die Validierungsfunktion muss sowohl Kettenmodell als auch Schalenmodell unterstützen. Mindestens eines der beiden Modelle muss $ ^{19} $ erfolgreich durchlaufen werden. Ein zu dieser Richtlinie konformes Krypto-Modul muss daher die Validierung digitaler Signaturen entweder auf Basis des Schalenmodells oder des Kettenmodells entweder bei einem externen Vertrauensdiensteanbieter
 
-- 17 Der öffentliche Schlüssel wird gemäß [2014/910/EU, Anhang I] bzw. [2014/910/EU, Anhang III] auch Signatur- bzw. Siegel- Validierungsdaten genannt. 
+$ ^{17} $  Der öffentliche Schlüssel wird gemäß [2014/910/EU, Anhang I] bzw. [2014/910/EU, Anhang III] auch Signatur- bzw. Siegel- Validierungsdaten genannt.
 
-- 18 Die Anfrage beim Aussteller (Vertrauensdiensteanbieter), ob er dieses Zertifikat ausgestellt hat, ist nicht nur erforderlich, um dessen ordnungsgemäße Existenz nachweisen zu können, sondern das Ergebnis der Abfrage wird auch benötigt, um die Gültigkeit des Zertifikats zum Signatur- bzw. SiegelErstellungszeitpunkt (Kettenmodell) bzw. Prüfzeitpunkt (Schalenmodell) nachweisen zu können (vgl. auch [eIDAS-VO] , Artikel 32 bzw. Artikel 40, [SFD 06], S. 96 ff.). 
+$ ^{18} $  Die Anfrage beim Aussteller (Vertrauensdiensteanbieter), ob er dieses Zertifikat ausgestellt hat, ist nicht nur erforderlich, um dessen ordnungsgemäße Existenz nachweisen zu können, sondern das Ergebnis der Abfrage wird auch benötigt, um die Gültigkeit des Zertifikats zum Signatur- bzw. Siegel-Erstellungszeitpunkt (Kettenmodell) bzw. Prüfzeitpunkt (Schalenmodell) nachweisen zu können (vgl. auch [eIDAS-VO], Artikel 32 bzw. Artikel 40, [SFD 06], S. 96 ff.).
 
-- 19  gemäß [TR-ESOR-PEPT], Kapitel 7.2.3 bzw. 7.2.6 
+$ ^{19} $  gemäß [TR-ESOR-PEPT], Kapitel 7.2.3 bzw. 7.2.6
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 17 -->
 
-17 
+gemäß [eIDAS-VO] anfordern oder Funktionen zur zuverlässigen lokalen Validierung digitaler Signaturen gemäß [EN 319 102] zur Verfügung stellen.
 
-5 Funktionen des Krypto-Moduls 
+(A5.1-9) Die Validierungsfunktion des Krypto-Moduls, ausgeführt mittels Abruf bei einem Vertrauensdiensteanbieter oder als lokaler Service, muss mindestens die in der Durchführungsrechtakte [2015/1506/EU] und die in [TR-ESOR-F], Kap. 5.1.1 bis 5.1.4 sowie hier in Kapitel 5.1.1 genannten Signatur- bzw. Siegeldatenformate unterstützen.
 
-gemäß [eIDAS-VO] anfordern oder Funktionen zur zuverlässigen lokalen Validierung digitaler Signaturen gemäß [EN 319 102] zur Verfügung stellen. 
+(A5.1-10) Diese Validierungsfunktion muss selbst prüfen können oder durch den beauftragten Vertrauensdiensteanbieter prüfen lassen, ob das für die Erstellung der digitalen Signatur verwendete Nutzer-Zertifikat zum Zeitpunkt der Signatur- bzw. Siegelerstellung (Kettenmodell) gültig war bzw. zum Zeitpunkt der Signatur bzw. Siegelprüfung gültig ist (Schalenmodell) (vgl. Kapitel 5.1.3 und [eIDAS-VO], Artikel 32 bzw. 40) sowie ob die durch den Aussteller der Zertifikats gesetzte Signatur bzw. das Siegel gültig ist und ob Zertifikatserweiterungen gemäß [eIDAS-VO], Artikel 28 bzw. 38 Absatz 3 und der Verwendungszweck des Zertifikates richtig gesetzt wurden. Die Gültigkeitsprüfung muss gemäß der in dem Bewahrungs-Profil (engl. Preservation Profile) referenzierten „Signature Validation Policy“ erfolgen und vollständig sein, d. h. die gesamte Zertifikatskette bis hin zu einem vertrauenswürdigen Wurzel-Zertifikat bzw. Vertrauensanker gemäß der vom [TR-ESOR-PEPT] abgeleiteten veröffentlichten Preservation Evidence Policy (PEP) des TR-ESOR-Produktes bzw. Bewahrungsdienstes umfassen. Diese Funktion des Krypto-Moduls muss bei der Prüfung ermittelte oder erhaltene zusätzliche Prüfinformationen an das aufrufende Modul zurückgeben. Diese hierbei ermittelten Prüfinformationen (Zertifikate, Sperrlisten, OCSP-Responses) sind im Archivdatenobjekt gemäß [TR-ESOR-F], Kap. 5.1 zu ergänzen.
 
-- (A5.1-9) Die Validierungsfunktion des Krypto-Moduls, ausgeführt mittels Abruf bei einem Vertrauensdiensteanbieter oder als lokaler Service, muss mindestens die in der Durchführungsrechtakte [2015/1506/EU] und die in [TR-ESOR-F] , Kap. 5.1.1 bis 5.1.4 sowie hier in Kapitel 5.1.1 genannten Signatur- bzw. Siegeldatenformate unterstützen. 
+(A5.1-11) Diese Validierungsfunktion, ausgeführt mittels Abruf bei einem Vertrauensdiensteanbieters oder als lokaler Service, muss fortgeschrittene elektronische Signaturen bzw. Siegel gemäß [eIDAS-VO], Artikel 26 bzw. 36 und qualifizierte elektronische Signaturen bzw. Siegel gemäß [eIDAS-VO], Artikel 32 bzw. 40 prüfen können.
 
-- (A5.1-10) Diese Validierungsfunktion muss selbst prüfen können oder durch den beauftragten Vertrauensdiensteanbieter prüfen lassen, ob das für die Erstellung der digitalen Signatur verwendete Nutzer-Zertifikat zum Zeitpunkt der Signatur- bzw. Siegelerstellung (Kettenmodell) gültig war bzw. zum Zeitpunkt der Signatur bzw. Siegelprüfung gültig ist (Schalenmodell) (vgl. Kapitel 5.1.3 und [eIDAS-VO] , Artikel 32 bzw. 40) sowie ob die durch den Aussteller der Zertifikats gesetzte Signatur bzw. das Siegel gültig ist und ob Zertifikatserweiterungen gemäß [eIDAS-VO] , Artikel 28 bzw. 38 Absatz 3 und der Verwendungszweck des Zertifikates richtig gesetzt wurden. Die Gültigkeitsprüfung muss gemäß der in dem Bewahrungs-Profil (engl. Preservation Profile) referenzierten „Signature Validation Policy“ erfolgen und vollständig sein, d. h. die gesamte Zertifikatskette bis hin zu einem vertrauenswürdigen WurzelZertifikat bzw. Vertrauensanker gemäß der vom [TR-ESOR-PEPT] abgeleiteten veröffentlichten Preservation Evidence Policy (PEP) des TR-ESOR-Produktes bzw. Bewahrungsdienstes umfassen. Diese Funktion des Krypto-Moduls muss bei der Prüfung ermittelte oder erhaltene zusätzliche Prüfinformationen an das aufrufende Modul zurückgeben. Diese hierbei ermittelten Prüfinformationen (Zertifikate, Sperrlisten, OCSP-Responses) sind im Archivdatenobjekt gemäß [TR-ESOR-F] , Kap. 5.1 zu ergänzen. 
+(A5.1-12) Die Signatur- bzw. Siegel-Prüfergebnisse müssen von dieser Validierungsfunktion des Krypto-Moduls in standardisierten Formaten erzeugt werden können. Es wird empfohlen, hierfür die Prüfberichte [OASIS-VR] bzw. [TR-ESOR-VR]) zu nutzen. Die Übergabe eines Prüfberichtes gemäß [OASIS-VR] bzw. [TR-ESOR-VR] muss vom Krypto-Modul vollzogen werden, falls vom Client angefordert.
 
-- (A5.1-11) Diese Validierungsfunktion, ausgeführt mittels Abruf bei einem Vertrauensdiensteanbieters oder als lokaler Service, muss fortgeschrittene elektronische Signaturen bzw. Siegel gemäß [eIDAS-VO] , Artikel 26 bzw. 36 und qualifizierte elektronische Signaturen bzw. Siegel gemäß [eIDAS-VO] , Artikel 32 bzw. 40 prüfen können. 
+(A5.1-13) Die Signatur- bzw. Siegel-Prüfergebnisse, inklusive der zugehörigen Zertifikatsinformationen, müssen vom Krypto-Modul unverändert an das aufrufende Modul geliefert werden.
 
-- (A5.1-12) Die Signatur- bzw. Siegel-Prüfergebnisse müssen von dieser Validierungsfunktion des KryptoModuls in standardisierten Formaten erzeugt werden können. Es wird empfohlen, hierfür die Prüfberichte [OASIS-VR] bzw. [TR-ESOR-VR])) zu nutzen. Die Übergabe eines Prüfberichtes gemäß [OASIS-VR] bzw. [TR-ESOR-VR] muss vom Krypto-Modul vollzogen werden, falls vom Client angefordert. 
+(A5.1-14) Im Falle eines LXAIP muss das Krypto-Modul über geeignete Funktionen verfügen, die im LXAIP $ ^{20} $ enthaltenen Verweise auf die extern im ECM-/Langzeitspeicher abgelegten Inhaltsdaten aufzulösen und so die Signaturprüfung vornehmen zu können. Dabei muss das Krypto-Modul über eine sichere und performante Schnittstelle auf den ECM-/Langzeitspeicher zugreifen, um die signierten/gesiegelten/zeitgestempelten Daten zur Prüfung der kryptographischen Signaturen/Siegel/Zeitstempel gemäß Kap. 5.1.2, 5.1.3, 5.4.2 bzw. 5.2 abzurufen und den Hashwert bzw. das kryptographische Sicherungsmittels im asic:DataObjectReference-Element zu prüfen.
 
-- (A5.1-13) Die Signatur- bzw. Siegel-Prüfergebnisse, inklusive der zugehörigen Zertifikatsinformationen, müssen vom Krypto-Modul unverändert an das aufrufende Modul geliefert werden. 
+## 5.1.3 Validierung von Zertifikaten
 
-- (A5.1-14) Im Falle eines LXAIP muss das Krypto-Modul über geeignete Funktionen verfügen, die im LXAIP[20] enthaltenen Verweise auf die extern im ECM-/Langzeitspeicher abgelegten Inhaltsdaten aufzulösen und so die Signaturprüfung vornehmen zu können. Dabei muss das Krypto-Modul über eine sichere und performante Schnittstelle auf den ECM-/Langzeitspeicher zugreifen, um die signierten/gesiegelten/zeitgestempelten Daten zur Prüfung der kryptographischen Signaturen/Siegel/Zeitstempel gemäß Kap. 5.1.2, 5.1.3, 5.4.2 bzw. 5.2 abzurufen und den Hashwert bzw. das kryptographische Sicherungsmittels im `asic:DataObjectReference` -Element zu prüfen. 
+Teil einer jeden Signatur- bzw. Siegelprüfung und eine wesentliche Voraussetzung für die Ermittlung des Beweiswertes digital signierter Dokumente ist die Validierung des der digitalen Signatur zugrundeliegenden Nutzer-Zertifikats (vgl. [eIDAS-VO], Artikel 32 bzw. 40, [SFD 06], S. 90). Das Nutzer-Zertifikat bestätigt die Zuordnung des Signatur- bzw. Siegelschlüssel-Inhabers $ ^{21} $ zum Signatur- bzw. Siegelprüfschlüssel
 
-## 5.1.3 Validierung von Zertifikaten 
+20 gem. [TR-ESOR F]
 
-Teil einer jeden Signatur- bzw. Siegelprüfung und eine wesentliche Voraussetzung für die Ermittlung des Beweiswertes digital signierter Dokumente ist die Validierung des der digitalen Signatur zugrundeliegenden Nutzer-Zertifikats (vgl. [eIDAS-VO] , Artikel 32 bzw. 40, [SFD 06] , S. 90). Das Nutzer-Zertifikat bestätigt die Zuordnung des Signatur- bzw. Siegelschlüssel-Inhabers[21] zum Signatur- bzw. Siegelprüfschlüssel 
+21 In der [eIDAS-VO] auch „Signatur- bzw. Siegel-ersteller“ genannt, in [VDG] „verantwortende Person“ genannt.
 
-> 20  gem. [TR-ESOR F] 
+<!-- page: 18 -->
 
-> 21 In der [eIDAS-VO] auch „Signatur- bzw. Siegel-ersteller“ genannt, in [VDG] „verantwortende Person“ genannt. 
+(öffentlicher Schlüssel) $ ^{22} $ , mit dessen korrespondierenden privaten Signatur- bzw. Siegelschlüssel $ ^{23} $  die digitale Signatur erstellt wurde. Handelt es sich zudem um ein zum Zeitpunkt der Signatur- bzw. Siegelerstellung gültiges qualifiziertes Zertifikat (Kettenmodell) oder um ein zum Zeitpunkt der Prüfung gültiges qualifiziertes Zertifikates (Schalenmodell), kann auch der Nachweis der Authentizität eines elektronischen Dokumentes grundsätzlich erbracht werden. Für den Beweiswerterhalt digital signierter Daten ist es daher von entscheidender Bedeutung, dass die Existenz des Nutzerzertifikats und seine Gültigkeit zum Signatur- bzw. Siegelerstellungszeitpunkt oder zum Zeitpunkt der Prüfung nachweisbar bleiben.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Voraussetzung hierfür ist neben der Vorlage des Nutzer-Zertifikats die Prüfung der digitalen Signatur des Vertrauensdiensteanbieters sowie das Hinzuziehen des Zertifikats des Vertrauensdiensteanbieters sowie
 
-18 
+• des Wurzelzertifikats (vgl. [SFD 06], S. 91) bzw.
 
-5 Funktionen des Krypto-Moduls 
+- des Vertrauensankers gemäß der vom [TR-ESOR-PEPT] abgeleiteten veröffentlichten Preservation Evidence Policy (PEP) des TR-ESOR-Produktes bzw. Bewahrungsdienstes.
 
-(öffentlicher Schlüssel)[22] , mit dessen korrespondierenden privaten Signatur- bzw. Siegelschlüssel[23] die digitale Signatur erstellt wurde. Handelt es sich zudem um ein zum Zeitpunkt der Signatur- bzw. Siegelerstellung gültiges qualifiziertes Zertifikat (Kettenmodell) oder um ein zum Zeitpunkt der Prüfung gültiges qualifiziertes Zertifikates (Schalenmodell), kann auch der Nachweis der Authentizität eines elektronischen Dokumentes grundsätzlich erbracht werden. Für den Beweiswerterhalt digital signierter Daten ist es daher von entscheidender Bedeutung, dass die Existenz des Nutzerzertifikats und seine Gültigkeit zum Signatur- bzw. Siegelerstellungszeitpunkt oder zum Zeitpunkt der Prüfung nachweisbar bleiben. 
+Um darüber hinaus ausschließen zu können, dass die digitale Signatur auf einem Zertifikat beruht, das in missbräuchlicher Weise unter dem Namen eines Vertrauensdiensteanbieters erstellt worden ist, ist zusätzlich eine Gültigkeitsabfrage beim Vertrauensdiensteanbieter erforderlich. Durch diese Abfrage wird nachweislich bestätigt, dass das Zertifikat von ihm ausgestellt wurde und dass es zum Zeitpunkt der Signatur- bzw. Siegelerstellung $ ^{24} $ gültig war.
 
-Voraussetzung hierfür ist neben der Vorlage des Nutzer-Zertifikats die Prüfung der digitalen Signatur des Vertrauensdiensteanbieters sowie das Hinzuziehen des Zertifikats des Vertrauensdiensteanbieters sowie 
+(A5.1-15) Der Nutzer/Betreiber des Krypto-Moduls muss sicher stellen, dass das Krypto-Modul alle Vertrauensdiensteanbieter $ ^{25} $ unterstützt, deren Zertifikate für die Erstellung von digitalen Signaturen für zu archivierende Daten von Geschäftsanwendungen mit der Anforderung des Beweiswerterhaltes verwendet werden - also potenziell alle Vertrauensdiensteanbieter, die von Geschäftsanwendungen verwendet werden.
 
-- des Wurzelzertifikats (vgl. [SFD 06] , S. 91) bzw. 
+(A5.1-16) Das Krypto-Modul muss eine Funktion, ausgeführt mittels Abruf bei einem Vertrauensdiensteanbieters oder als lokaler Service, anbieten, um das Vorhandensein und den Gültigkeitsstatus von Nutzer-Zertifikaten digitaler Signaturen zum Zeitpunkt der Erstellung (Kettenmodell) oder zum Zeitpunkt der Prüfung (Schalenmodell) der digitalen Signaturen nachweislich verifizieren zu können. Die Validierung muss vollständig bis hin zu einem vertrauenswürdigen Wurzel-Zertifikat der obersten Vertrauensdiensteanbieterinstanz der Zertifizierungskette bzw. Vertrauensanker gemäß der vom [TR-ESOR-PEPT] abgeleiteten veröffentlichten Preservation Evidence Policy (PEP) des TR-ESOR-Produktes bzw. Bewahrungs-Vertrauensdienstes $ ^{4} $ erfolgen. $ ^{26} $
 
-- des Vertrauensankers gemäß der vom [TR-ESOR-PEPT] abgeleiteten veröffentlichten Preservation Evidence Policy (PEP) des TR-ESOR-Produktes bzw. Bewahrungsdienstes. 
+(A5.1-17) Zur Abfrage der Zertifikatskette können, die Standardprotokolle
 
-Um darüber hinaus ausschließen zu können, dass die digitale Signatur auf einem Zertifikat beruht, das in missbräuchlicher Weise unter dem Namen eines Vertrauensdiensteanbieters erstellt worden ist, ist zusätzlich eine Gültigkeitsabfrage beim Vertrauensdiensteanbieter erforderlich. Durch diese Abfrage wird nachweislich bestätigt, dass das Zertifikat von ihm ausgestellt wurde und dass es zum Zeitpunkt der Signatur- bzw. Siegelerstellung[24] gültig war. 
+- HTTP (vgl. [RFC1945] bzw. [RFC2616]$^{27}$) oder
 
-- (A5.1-15) Der Nutzer/Betreiber des Krypto-Moduls muss sicher stellen, dass das Krypto-Modul alle Vertrauensdiensteanbieter[25 ] unterstützt, deren Zertifikate für die Erstellung von digitalen Signaturen für zu archivierende Daten von Geschäftsanwendungen mit der Anforderung des Beweiswerterhaltes verwendet werden - also potenziell alle Vertrauensdiensteanbieter, die von Geschäftsanwendungen verwendet werden. 
+• LDAP (vgl. [RFC4510])
 
-- (A5.1-16) Das Krypto-Modul muss eine Funktion, ausgeführt mittels Abruf bei einem Vertrauensdiensteanbieters oder als lokaler Service, anbieten, um das Vorhandensein und den Gültigkeitsstatus von Nutzer-Zertifikaten digitaler Signaturen zum Zeitpunkt der Erstellung (Kettenmodell) oder zum Zeitpunkt der Prüfung (Schalenmodell) der digitalen Signaturen nachweislich verifizieren zu können. Die Validierung muss vollständig bis hin zu einem vertrauenswürdigen WurzelZertifikat der obersten Vertrauensdiensteanbieterinstanz der Zertifizierungskette bzw. Vertrauensanker gemäß der vom [TR-ESOR-PEPT] abgeleiteten veröffentlichten Preservation Evidence Policy (PEP) des TR-ESOR-Produktes bzw. Bewahrungs-Vertrauensdienstes[4] erfolgen.[26] 
+eingesetzt werden. Es wird empfohlen, einen vertrauenswürdigen Kommunikationskanal, z. B. TLS/SSL-Verschlüsselung der Protokolle, mit einer Authentisierung des Vertrauensdiensteanbieters bzw. dessen Verzeichnisdienst zu verwenden.
 
-- (A5.1-17) Zur Abfrage der Zertifikatskette können, die Standardprotokolle 
+$ ^{22} $  In [2014/910/EU, Anhang I] bzw. [2014/910/EU, Anhang III] auch „Signatur- bzw. Siegel-Validierungsdaten“ genannt.
 
-   - HTTP (vgl. [RFC1945] bzw. [RFC2616][27] ) oder 
+$ ^{23} $  In [2014/910/EU, Artikel 3 und 26] bzw. [2014/910/EU, Artikel 3 und 36] auch „Signatur- bzw. Siegel-Erstellungsdaten“ genannt.
 
-   - LDAP (vgl. [RFC4510] ) 
+24 Um diese Aussage beim OCSP Protokoll zu erhalten, bedarf es (insbesondere bei nicht-qualifizierten Zertifikaten) ggf. zusätzlich einer Abfrage der CRL.
 
-eingesetzt werden. Es wird empfohlen, einen vertrauenswürdigen Kommunikationskanal, z. B. TLS/SSLVerschlüsselung der Protokolle, mit einer Authentisierung des Vertrauensdiensteanbieters bzw. dessen Verzeichnisdienst zu verwenden. 
+25 Hier wird der Begriff Vertrauensdiensteanbieter nicht nur mit qualifizierten, sondern auch mit nicht-qualifizierten Zertifikaten in Zusammenhang gebracht.
 
-- 22 In [2014/910/EU, Anhang I] bzw. [2014/910/EU, Anhang III] auch „Signatur- bzw. SiegelValidierungsdaten“ genannt. 
+$ ^{26} $  Vgl. auch [HK 06], Kapitel 4.5
 
-- 23 In [2014/910/EU, Artikel 3 und 26] bzw. [2014/910/EU, Artikel 3 und 36] auch „Signatur- bzw. SiegelErstellungsdaten“ genannt. 
+$ ^{27} $  Bitte beachten die Weiterentwicklung und entsprechend die RFC7230 bis RFC7235.
 
-- 24 Um diese Aussage beim OCSP Protokoll zu erhalten, bedarf es (insbesondere bei nicht-qualifizierten Zertifikaten) ggf. zusätzlich einer Abfrage der CRL. 
+<!-- page: 19 -->
 
-- 25 Hier wird der Begriff Vertrauensdiensteanbieter nicht nur mit qualifizierten, sondern auch mit nichtqualifizierten Zertifikaten in Zusammenhang gebracht. 
+(A5.1-18) Die Validierung der Zertifikatsgültigkeit muss auf der Basis eines Standardprotokolls erfolgen. Empfohlen wird das Protokoll:
 
-- 26 Vgl. auch [HK 06] , Kapitel 4.5 
+- OCSP – Online Certificate Status Protocol (vgl. [RFC6960]) mit Angabe eines “Reason Codes” im Fall einer „Public Key Certificate“-Sperrung
 
-- 27 
+OCSP ist ein vom IETF verabschiedeter Standard ([RFC6960], vormals [RFC2560]) für ein Protokoll zur Prüfung des aktuellen Status eines digitalen Zertifikates. Entgegen der Prüfung mit sogenannten Sperrlisten (Certificate Revocation List, CRL) kann hier die Client-Anwendung, z. B. ein Browser, direkt die Gültigkeit eines Zertifikates abfragen. Dazu schickt der Prüfer eine Anfrage (OCSP-Request) an eine autorisierte Auskunftsstelle (OCSP-Responder).
 
-- Bitte beachten die Weiterentwicklung und entsprechend die RFC7230 bis RFC7235. 
+Dieser OCSP-Responder wird in der Regel vom Aussteller des Zertifikats (Vertrauensdiensteanbieter) betrieben und liefert als Antwort „good“ (d. h. das Zertifikat ist nicht gesperrt), „revoked“ (d. h. Zertifikat ist gesperrt) oder „unknown“ (d. h. der Status konnte nicht ermittelt werden, z. B. weil der Herausgeber des Zertifikats dem OCSP-Responder nicht bekannt ist). Darüber hinaus besteht die Möglichkeit, dass der OCSP-Responder so genannte Positiv-Auskünfte erteilt. Dabei wird der Antwort ein Hashwert des Zertifikats mitgegeben, wenn das Zertifikat tatsächlich existiert.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Die Antwort (OCSP-Response) ist stets vom OCSP-Responder digital signiert und kann somit vom Client auf ihre Echtheit und Unverfälschtheit geprüft werden.
 
-19 
+OCSP erlaubt es auch, in einer Anfrage die Gültigkeit mehrerer Zertifikate abzufragen; der OCSP-Responder liefert dann in seiner Antwort eine Liste mit dem jeweiligen Zertifikatsstatus. $ ^{28} $
 
-5 Funktionen des Krypto-Moduls 
+- Darüber hinaus kann das SCVP - Server-Based Certificate Validation Protocol [RFC5055] eingesetzt werden:
 
-- (A5.1-18) Die Validierung der Zertifikatsgültigkeit muss auf der Basis eines Standardprotokolls erfolgen. Empfohlen wird das Protokoll: 
+Das Server-Based Certificate Validation Protocol (SCVP) ist ein Internet-Protokoll, das es Clients ermöglicht, den Aufbau einer X.509-Zertifikatskette und deren Gültigkeitsprüfung auszulagern. Dies wird vor allem bei Clients, die mit dem Kettenaufbau und der Gültigkeitsprüfung aufgrund fehlender Ressourcen oder Protokolle überlastet sind, benötigt. SCVP kann dem Client alle Aufgaben (Aufbau der Kette, Überprüfung auf Widerruf, Validierung) einer vollständigen Zertifikatsprüfung abnehmen.
 
-   - OCSP – Online Certificate Status Protocol (vgl. [RFC6960] ) mit Angabe eines “Reason Codes” im Fall einer „Public Key Certificate“-Sperrung 
+Im Gegensatz zu OCSP besteht SCVP aus zwei Nachrichten:
 
-      - OCSP ist ein vom IETF verabschiedeter Standard ( [RFC6960] , vormals [RFC2560] ) für ein Protokoll zur Prüfung des aktuellen Status eines digitalen Zertifikates. Entgegen der Prüfung mit sogenannten Sperrlisten (Certificate Revocation List, CRL) kann hier die Client-Anwendung, z. B. ein Browser, direkt die Gültigkeit eines Zertifikates abfragen. Dazu schickt der Prüfer eine Anfrage (OCSPRequest) an eine autorisierte Auskunftsstelle (OCSP-Responder). 
+- Zunächst fragt der Client den Server nach unterstützen Validation Policies, welche bestimmen, für welche Anwendungen der Server konfiguriert wurde.
 
-Dieser OCSP-Responder wird in der Regel vom Aussteller des Zertifikats (Vertrauensdiensteanbieter) betrieben und liefert als Antwort „good“ (d. h. das Zertifikat ist nicht gesperrt), „revoked“ (d. h. Zertifikat ist gesperrt) oder „unknown“ (d. h. der Status konnte nicht ermittelt werden, z. B. weil der Herausgeber des Zertifikats dem OCSP-Responder nicht bekannt ist). Darüber hinaus besteht die Möglichkeit, dass der OCSP-Responder so genannte Positiv-Auskünfte erteilt. Dabei wird der Antwort ein Hashwert des Zertifikats mitgegeben, wenn das Zertifikat tatsächlich existiert. 
+- Danach schickt der Client dem Server die Zertifikat-IDs und gibt an, welche Aktionen durchzuführen sind, die der Server signiert beantwortet.
 
-Die Antwort (OCSP-Response) ist stets vom OCSP-Responder digital signiert und kann somit vom Client auf ihre Echtheit und Unverfälschtheit geprüft werden. 
+Bisher wird SCVP allerdings kaum eingesetzt und nur von wenigen Anwendungen unterstützt.
 
-OCSP erlaubt es auch, in einer Anfrage die Gültigkeit mehrerer Zertifikate abzufragen; der OCSPResponder liefert dann in seiner Antwort eine Liste mit dem jeweiligen Zertifikatsstatus.[28] 
+(A5.1-19) Zur Validierung der aktuellen Zertifikatsgültigkeit können ergänzend Sperrilsten (CRL – Certificate Revocation Lists) verwendet werden. Hierbei wird vorausgesetzt, dass Zertifikate nicht
 
-- Darüber hinaus kann das SCVP - Server-Based Certificate Validation Protocol [RFC5055] eingesetzt werden: 
+28 Sofern ein OCSP-Responder auf einer aktuellen Datenbasis (z. B. einer Replikation der Datenbank des Vertrauensdiensteanbieters) arbeitet, gibt er stets den gegenwärtigen Sperrstatus des Zertifikates an. Für die Gültigkeitsprüfung einer digitalen Signatur ist aber vor allem der Status des Zertifikates zum Zeitpunkt der Signatur- bzw. Siegelerstellung relevant. Daher können die OCSP-Antworten bei einem gesperrten Zertifikat auch den Sperrzeitpunkt angeben, so dass sich daraus ermitteln lässt, ob dieses Zertifikat zu einem bestimmten Zeitpunkt noch gültig war. Falls jedoch der Vertrauensdiensteanbieter vorübergehende Sperrungen (Suspendierungen) zulässt, kann man einer positiven OCSP-Antwort nicht entnehmen, ob dieses Zertifikat zwischenzeitlich suspendiert war. Allerdings wird dies nicht als Nachteil von OCSP gewertet, sondern vielmehr die Suspendierung von Signatur- bzw. Siegelzertifikaten als problematisch für spätere Validierungen angesehen.
 
-Das Server-Based Certificate Validation Protocol (SCVP) ist ein Internet-Protokoll, das es Clients ermöglicht, den Aufbau einer X.509-Zertifikatskette und deren Gültigkeitsprüfung auszulagern. Dies wird vor allem bei Clients, die mit dem Kettenaufbau und der Gültigkeitsprüfung aufgrund fehlender Ressourcen oder Protokolle überlastet sind, benötigt. SCVP kann dem Client alle Aufgaben (Aufbau der Kette, Überprüfung auf Widerruf, Validierung) einer vollständigen Zertifikatsprüfung abnehmen. 
+<!-- page: 20 -->
 
-Im Gegensatz zu OCSP besteht SCVP aus zwei Nachrichten: 
+vorübergehend gesperrt und wieder freigegeben werden, sondern dass alle Zertifikatssperren endgültig sind. $ ^{29} $
 
-- Zunächst fragt der Client den Server nach unterstützen Validation Policies, welche bestimmen, für welche Anwendungen der Server konfiguriert wurde. 
+(A5.1-20) Wenn Sperrilsten für die Zertifikatsgültigkeitsprüfung eingesetzt werden und die Ergebnisse der Sperrilstenabfrage nicht eindeutig sind (oder die Sperrilste nicht abgefragt werden kann), müssen die entsprechenden Fehlermeldungen zusammen mit allen anderen ggf. vorhandenen Prüfinformationen im Prüfbericht oder in dem um diese Prüfinformationen ergänzten Archivdatenobjekt an das aufrufende Modul zurückgegeben werden.
 
-- Danach schickt der Client dem Server die Zertifikat-IDs und gibt an, welche Aktionen durchzuführen sind, die der Server signiert beantwortet. 
+(A5.1-21) Das Krypto-Modul muss über eine Funktion oder Aufruffunktion beim Vertrauensdiensteanbieter zur Validierung von Zertifikatsketten verfügen, um die Integrität von archivierten Zertifikatsketten und von archivierten Objekten nachweisen zu können (vgl. [RFC5280] Abschnitt 6 und [TR-ESOR-M.3]). Die Liste der vertrauenswürdigen Zertifikate soll konfigurierbar sein.
 
-Bisher wird SCVP allerdings kaum eingesetzt und nur von wenigen Anwendungen unterstützt. 
+## 5.2 Prüfung der technischen Beweisdaten
 
-- (A5.1-19) Zur Validierung der aktuellen Zertifikatsgültigkeit können ergänzend Sperrlisten (CRL – Certificate Revocation Lists) verwendet werden. Hierbei wird vorausgesetzt, dass Zertifikate nicht 
+(A5.2-1) Das Krypto-Modul muss in der Lage sein, auf Anforderung beweisrelevante Daten, z. B. Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc., auf Basis von [EN 319 102-1] sowie auch technische Beweisdaten (Evidence Records) auf Basis von [RFC4998] und [RFC6283] lokal oder teils lokal im Zusammenspiel mit einem Vertrauensdiensteanbieter zu prüfen oder durch einen Vertrauensdiensteanbieter prüfen zu lassen.
 
-> 28 Sofern ein OCSP-Responder auf einer aktuellen Datenbasis (z. B. einer Replikation der Datenbank des Vertrauensdiensteanbieters) arbeitet, gibt er stets den gegenwärtigen Sperrstatus des Zertifikates an. Für die Gültigkeitsprüfung einer digitalen Signatur ist aber vor allem der Status des Zertifikates zum Zeitpunkt der Signatur- bzw. Siegelerstellung relevant. Daher können die OCSP-Antworten bei einem gesperrten Zertifikat auch den Sperrzeitpunkt angeben, so dass sich daraus ermitteln lässt, ob dieses Zertifikat zu einem bestimmten Zeitpunkt noch gültig war. Falls jedoch der Vertrauensdiensteanbieter vorübergehende Sperrungen (Suspendierungen) zulässt, kann man einer positiven OCSP-Antwort nicht entnehmen, ob dieses Zertifikat zwischenzeitlich suspendiert war. Allerdings wird dies nicht als Nachteil von OCSP gewertet, sondern vielmehr die Suspendierung von Signatur- bzw. Siegelzertifikaten als problematisch für spätere Validierungen angesehen. 
+(A5.2-2) Das Krypto-Modul muss technische Beweisdaten und beweisrelevante Daten lokal oder teils lokal im Zusammenspiel mit einem Vertrauensdiensteanbieter prüfen oder durch einen Vertrauensdiensteanbieter prüfen zu lassen, wenn im Zuge eines Aufrufs Evidence Records und weitere beweisrelevante Daten übergeben werden
 
-Bundesamt für Sicherheit in der Informationstechnik 
+(A5.2-3) Das Krypto-Modul soll das in Anhang [TR-ESOR-ERS] spezifizierte Profil „Basis-ERS-Profil“ gemäß [RFC4998] für Evidence Records und darüber hinaus auch das in Anhang [TR-ESOR-ERS] spezifizierte Profil „Basis-XERS-Profil“ gemäß [RFC6283] für Evidence Records unterstützen.
 
-20 
+(A5.2-4) Die Prüfergebnisse müssen entweder in Form eines Prüfberichtes gemäß [OASIS-VR] bzw. [TR-ESOR-VR] oder als Ergänzung des übergebenen (L)XAIP oder ASiC-AIP-Containers gemäß [TR-ESOR-F] zurückgegeben werden.
 
-5 Funktionen des Krypto-Moduls 
+## 5.3 Erzeugung eines Hashwertes
 
-vorübergehend gesperrt und wieder freigegeben werden, sondern dass alle Zertifikatssperren endgültig sind.[29] 
+Für den Beweiswerterhalt ist die Bildung und Prüfung von Hashwerten für die Validierung der Unverfälschtheit archivierter Daten erforderlich. Das bedeutet:
 
-- (A5.1-20) Wenn Sperrlisten für die Zertifikatsgültigkeitsprüfung eingesetzt werden und die Ergebnisse der Sperrlistenabfrage nicht eindeutig sind (oder die Sperrliste nicht abgefragt werden kann), müssen die entsprechenden Fehlermeldungen zusammen mit allen anderen ggf. vorhandenen Prüfinformationen im Prüfbericht oder in dem um diese Prüfinformationen ergänzten Archivdatenobjekt an das aufrufende Modul zurückgegeben werden. 
+(A5.3-1) Das Krypto-Modul muss über Funktionen verfügen, um Hashwerte für Datenobjekte zu berechnen. Hierbei müssen die Anforderungen an Hash-Verfahren (vgl. Kapitel 4.2) erfüllt werden.
 
-- (A5.1-21) Das Krypto-Modul muss über eine Funktion oder Aufruffunktion beim Vertrauensdiensteanbieter zur Validierung von Zertifikatsketten verfügen, um die Integrität von archivierten Zertifikatsketten und von archivierten Objekten nachweisen zu können (vgl. [RFC5280] Abschnitt 6 und [TR-ESOR-M.3] ). Die Liste der vertrauenswürdigen Zertifikate soll konfigurierbar sein. 
+(A5.3-2) Im Falle eines LXAIP muss das Krypto-Modul über geeignete Funktionen verfügen, die im LXAIP gem. [TR-ESOR F] enthaltenen Verweise auf die extern im ECM-/Langzeitspeicher abgelegten Daten bzgl. der metaDataSection, bzw. dataObjectsSection bzw. credentialsSection aufzulösen und sowie die erforderlichen Hashwerte für die Daten-Objekte gem. (A5.3-1) zu berechnen. Falls diese Daten-Objekte nicht binär sind, müssen vor der Erzeugung der erforderlichen Hashwerte diese zu verhashenden Daten-Objekte gemäß Kapitel 4.4 kanonisiert werden.
 
-## 5.2 Prüfung der technischen Beweisdaten 
+29 Bei der Verwendung von Sperrlisten ist jedoch zu beachten, dass diese im Gegensatz zu den sekundengenauen OCSP-Antworten nur in bestimmten Intervallen erstellt werden, und damit nicht notwendig aktuell sind. Hinzu kommt, dass aus einer Sperrliste nicht hervorgeht, ob ein Zertifikat jemals ausgestellt wurde, somit nicht gesperrte Zertifikate von gefälschten Zertifikaten auf Grundlage einer Sperrliste allein nicht sicher unterschieden werden können. Hierfür ist die zusätzliche Abfrage einer Positivliste erforderlich.
 
-- (A5.2-1) Das Krypto-Modul muss in der Lage sein, auf Anforderung beweisrelevante Daten, z. B. Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc., auf Basis von [EN 319 1021] sowie auch technische Beweisdaten (Evidence Records) auf Basis von [RFC4998] und [RFC6283] lokal oder teils lokal im Zusammenspiel mit einem Vertrauensdiensteanbieter zu prüfen oder durch einen Vertrauensdiensteanbieter prüfen zu lassen. 
+<!-- page: 21 -->
 
-- (A5.2-2) Das Krypto-Modul muss technische Beweisdaten und beweisrelevante Daten lokal oder teils lokal im Zusammenspiel mit einem Vertrauensdiensteanbieter prüfen oder durch einen Vertrauensdiensteanbieter prüfen zu lassen, wenn im Zuge eines Aufrufs Evidence Records und weitere beweisrelevante Daten übergeben werden 
+## 5.4 Zeitstempel
 
-- (A5.2-3) Das Krypto-Modul soll das in Anhang [TR-ESOR-ERS] spezifizierte Profil „Basis-ERS-Profil“ gemäß [RFC4998] für Evidence Records und darüber hinaus auch das in Anhang [TR-ESOR-ERS] spezifizierte Profil „Basis-XERS-Profil“ gemäß [RFC6283] für Evidence Records unterstützen. 
+Mit Hilfe eines elektronischen Zeitstempels werden die Uhrzeit und das Datum eines Ereignisses in elektronischer Form dokumentiert. Im Zusammenhang mit digitalen Signaturen $ ^{30} $ gelten die Anforderungen für qualifizierte Zeitstempel gemäß [eIDAS-VO], Artikel 42. Hierfür stehen gemäß der veröffentlichten Vertrauensliste der Europäischen Kommission $ ^{31} $ qualifizierte Vertrauensdiensteanbieter zur Verfügung.
 
-- (A5.2-4) Die Prüfergebnisse müssen entweder in Form eines Prüfberichtes gemäß [OASIS-VR] bzw. [TRESOR-VR] oder als Ergänzung des übergebenen (L)XAIP oder ASiC-AIP-Containers gemäß [TR-ESOR-F] zurückgegeben werden. 
+Im Zusammenhang mit dem Beweiswerterhalt können qualifizierte Zeitstempel für mehrere Ereignisse relevant sein, unter anderem zur Dokumentation
 
-## 5.3 Erzeugung eines Hashwertes 
+• des Zeitpunktes der Bewahrung eines Datenobjekts,
 
-Für den Beweiswerterhalt ist die Bildung und Prüfung von Hashwerten für die Validierung der Unverfälschtheit archivierter Daten erforderlich. Das bedeutet: 
+- eines Zeitpunktes, zu dem das (oder die) archivierte(n) Objekt(e) noch nachweislich integer war(en),
 
-- (A5.3-1) Das Krypto-Modul muss über Funktionen verfügen, um Hashwerte für Datenobjekte zu berechnen. Hierbei müssen die Anforderungen an Hash-Verfahren (vgl. Kapitel 4.2) erfüllt werden. 
+• des Zeitpunktes einer Signatur- bzw. Siegelerstellung oder Signatur- bzw. Siegelprüfung und
 
-- (A5.3-2) Im Falle eines LXAIP muss das Krypto-Modul über geeignete Funktionen verfügen, die im LXAIP gem. [TR-ESOR F] enthaltenen Verweise auf die extern im ECM-/Langzeitspeicher abgelegten Daten bzgl. der metaDataSection, bzw. dataObjectsSection bzw. credentialsSection aufzulösen und sowie die erforderlichen Hashwerte für die Daten-Objekte gem. (A5.3-1) zu berechnen. Falls diese Daten-Objekte nicht binär sind, müssen vor der Erzeugung der erforderlichen Hashwerte diese zu verhashenden DatenObjekte gemäß Kapitel 4.4 kanonisiert werden. 
+- des Zeitpunktes der Erstellung technischer Beweisdaten gemäß des ERS-Standards der IETF [RFC4998] sowie darüber hinaus [RFC6283] $ ^{32} $ zum Nachweis der Authentizität und Integrität archivierter Daten.
 
-> 29 Bei der Verwendung von Sperrlisten ist jedoch zu beachten, dass diese im Gegensatz zu den sekundengenauen OCSP-Antworten nur in bestimmten Intervallen erstellt werden, und damit nicht notwendig aktuell sind. Hinzu kommt, dass aus einer Sperrliste nicht hervorgeht, ob ein Zertifikat jemals ausgestellt wurde, somit nicht gesperrte Zertifikate von gefälschten Zertifikaten auf Grundlage einer Sperrliste allein nicht sicher unterschieden werden können. Hierfür ist die zusätzliche Abfrage einer Positivliste erforderlich. 
+## 5.4.1 Anforderung eines qualifizierten Zeitstempels
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Mit einer Zeitstempel-Anfrage durch das Krypto-Modul wird ein qualifizierter Zeitstempel bei einem qualifizierten Vertrauensdiensteanbieter angefordert.
 
-21 
+(A5.4-1) Das Krypto-Modul muss über eine Funktion zur Abfrage eines qualifizierten Zeitstempels verfügen. Falls die Abfrage bei einem qualifizierten Vertrauensdiensteanbieter erfolgt, muss dieser mindestens die Anforderungen nach den [eIDAS-VO], Artikel 24, erfüllen, in der Vertrauensliste der Europäischen Kommission $ ^{33} $ mit dem Status „granted“ gelistet sein und qualifizierte Zeitstempel gemäß [eIDAS-VO], Artikel 42, erzeugen. Darüber hinaus soll dieser qualifizierter Vertrauensdiensteanbieter konform zu [ETSI EN 319421] sein.
 
-5 Funktionen des Krypto-Moduls 
+(A5.4-2) Das Krypto-Modul muss prüfen, ob angeforderte qualifizierte Zeitstempel von einem qualifizierten Vertrauensdiensteanbieter mit dem Status „granted“ zur Erneuerung von digitalen Signaturen gemäß § 15 des Vertrauensdienstegesetzes $ ^{34} $ die Anforderungen gemäß [eIDAS-VO], Artikel 42 erfüllen und mit einer gültigen digitalen Signatur des Ausstellers des Zeitstempels versehen sind, um auch langfristig die Integrität und Authentizität des Zeitstempels nachweisbar zu machen.
 
-## 5.4 Zeitstempel 
+(A5.4-3) Das Krypto-Modul muss prüfen, ob angeforderte Zeitstempel die Anforderungen und Spezifikationen des Zeitstempelprotokolls gemäß [RFC3161], [RFC5816], [RFC5652] und [EN 319 422] erfüllen; hierbei müssen durch das Krypto-Modul die Einschränkungen auf Algorithmen und Parameter geprüft werden, die gemäß [ETSI TS 119312] und [SOG-IS] als sicherheitsgeeignet eingestuft werden (vgl. Kapitel 4.2).
 
-Mit Hilfe eines elektronischen Zeitstempels werden die Uhrzeit und das Datum eines Ereignisses in elektronischer Form dokumentiert. Im Zusammenhang mit digitalen Signaturen[30] gelten die Anforderungen für qualifizierte Zeitstempel gemäß [eIDAS-VO] , Artikel 42. Hierfür stehen gemäß der veröffentlichten Vertrauensliste der Europäischen Kommission[31] qualifizierte Vertrauensdiensteanbieter zur Verfügung. 
+(A5.4-4) Das Krypto-Modul muss die Integrität erhaltener qualifizierter Zeitstempel sofort nach deren Eingang und vor der Weiterverarbeitung mathematisch prüfen und die Authentizität bzw. die Vertrauenswürdigkeit gemäß [eIDAS-V], Artikel 42, selbst oder mittels einer Abfrage bei einem Vertrauensdiensteanbieter gemäß [eIDAS-VO], Artikel 33, absichern $ ^{35} $ (vgl. Kapitel 5.4.2).
 
-Im Zusammenhang mit dem Beweiswerterhalt können qualifizierte Zeitstempel für mehrere Ereignisse relevant sein, unter anderem zur Dokumentation 
+## 5.4.2 Validierung eines qualifizierten Zeitstempels
 
-- des Zeitpunktes der Bewahrung eines Datenobjekts, 
+(A5.4-5) Qualifizierte Zeitstempel mit digitaler Signatur müssen validiert werden können, d. h. es muss überprüft werden, ob die digitale Signatur des Zeitstempels zum Zeitpunkt der Zeitstempelerstellung gültig war (Kettenmodell), bzw. zum Zeitpunkt der digitalen Signaturprüfung gültigen ist
 
-- eines Zeitpunktes, zu dem das (oder die) archivierte(n) Objekt(e) noch nachweislich integer war(en), 
+$ ^{30} $  Vgl. Kapitel 5.1.
 
-- des Zeitpunktes einer Signatur- bzw. Siegelerstellung oder Signatur- bzw. Siegelprüfung und 
+$ ^{31} $  Siehe Kapitel 3.3.
 
-- des Zeitpunktes der Erstellung technischer Beweisdaten gemäß des ERS-Standards der IETF [RFC4998] sowie darüber hinaus [RFC6283][32 ] zum Nachweis der Authentizität und Integrität archivierter Daten. 
+32 [RFC4998] muss, [RFC6283] kann unterstützt werden.
 
-## 5.4.1 Anforderung eines qualifizierten Zeitstempels 
+$ ^{33} $  Gemäß Kapitel 3.3.
 
-Mit einer Zeitstempel-Anfrage durch das Krypto-Modul wird ein qualifizierter Zeitstempel bei einem qualifizierten Vertrauensdiensteanbieter angefordert. 
+34 Siehe auch [VDG] und Anlage [TR-ESOR-M.3] sowie [TS 119 511] und [TS 119 512].
 
-- (A5.4-1) Das Krypto-Modul muss über eine Funktion zur Abfrage eines qualifizierten Zeitstempels verfügen. Falls die Abfrage bei einem qualifizierten Vertrauensdiensteanbieter erfolgt, muss dieser mindestens die Anforderungen nach den [eIDAS-VO] , Artikel 24, erfüllen, in der Vertrauensliste der Europäischen Kommission[33] mit dem Status „ granted “ gelistet sein und qualifizierte Zeitstempel gemäß [eIDAS-VO] , Artikel 42, erzeugen. Darüber hinaus soll dieser qualifizierter Vertrauensdiensteanbieter konform zu [ETSI EN 319421] sein. 
+35 Eine vollständige Prüfung der Authentizität zeitnah zum Empfang des Zeitstempels ist in der Regel nicht möglich, da die Sperrlisten des Zeitstempeldienstanbieters dann noch nicht aktualisiert sind.
 
-- (A5.4-2) Das Krypto-Modul muss prüfen, ob angeforderte qualifizierte Zeitstempel  von einem qualifizierten Vertrauensdiensteanbieter mit dem Status „granted“ zur Erneuerung von digitalen Signaturen gemäß § 15 des Vertrauensdienstegesetzes[34] die Anforderungen gemäß [eIDAS-VO] , Artikel 42 erfüllen und mit einer gültigen digitalen Signatur des Ausstellers des Zeitstempels versehen sind, um auch langfristig die Integrität und Authentizität des Zeitstempels nachweisbar zu machen. 
+<!-- page: 22 -->
 
-- (A5.4-3) Das Krypto-Modul muss prüfen, ob angeforderte Zeitstempel die Anforderungen und Spezifikationen des Zeitstempelprotokolls gemäß [RFC3161] , [RFC5816] , [RFC5652] und [EN 319 422] erfüllen; hierbei müssen durch das Krypto-Modul die Einschränkungen auf Algorithmen und Parameter geprüft werden, die gemäß [ETSI TS 119312] und [SOG-IS] als sicherheitsgeeignet eingestuft werden (vgl. Kapitel 4.2). 
+(Schalenmodell) $ ^{19} $ . Diese Funktion entspricht der Validierung einer digitalen Signatur. Anforderungen an diese Funktion wurden bereits in Abschnitt 5.1.2 dargestellt.
 
-- (A5.4-4) Das Krypto-Modul muss die Integrität erhaltener qualifizierter Zeitstempel sofort nach deren Eingang und vor der Weiterverarbeitung mathematisch prüfen und die Authentizität bzw. die Vertrauenswürdigkeit gemäß [eIDAS-V] , Artikel 42, selbst oder mittels einer Abfrage bei einem Vertrauensdiensteanbieter gemäß [eIDAS-VO] , Artikel 33, absichern[35 ] (vgl. Kapitel 5.4.2). 
+# HINWEIS 10
 
-- 5.4.2 Validierung eines qualifizierten Zeitstempels 
+Die Nutzung nicht-qualifizierter Zeitstempel ist nicht geeignet, den Beweiswert von qualifiziert signierten, archivierten Dokumente zu erhalten.
 
-- **(A5.4-5)** Qualifizierte Zeitstempel mit digitaler Signatur müssen validiert werden können, d. h. es muss überprüft werden, ob die digitale Signatur des Zeitstempels zum Zeitpunkt der Zeitstempelerstellung gültig war (Kettenmodell), bzw. zum Zeitpunkt der digitalen Signaturprüfung gültigen ist 
+## 5.4.3 Kanonisierung von XML-Objekten (optional)
 
-- 30  Vgl. Kapitel 5.1. 
+Im Kontext dieser Technischen Richtlinie wird davon ausgegangen, dass digital signierte oder zu signierende XML-Daten beim Übergang in die TR-ESOR-Middleware bereits in kanonisierter Form vorliegen.
 
-- 31  Siehe Kapitel 3.3. 
+(A5.4-6) Das Krypto-Modul kann über eine Funktion zur Kanonisierung von XML-Objekten verfügen.
 
-- 32 [RFC4998] muss, [RFC6283] kann unterstützt werden. 
+(A5.4-7) Falls eine Funktion zur Kanonisierung von XML-Objekten implementiert wird, müssen die Anforderungen an Kanonisierungs-Verfahren (vgl. Kapitel 4.4) erfüllt werden
 
-- 33  Gemäß Kapitel 3.3. 
+<!-- page: 23 -->
 
-- 34  Siehe auch [VDG] und Anlage [TR-ESOR-M.3] sowie [TS 119 511] und [TS 119 512]. 
+## 6 Sicherheitsfunktionen des Krypto-Moduls
 
-- 35 Eine vollständige Prüfung der Authentizität zeitnah zum Empfang des Zeitstempels ist in der Regel nicht möglich, da die Sperrlisten des Zeitstempeldiensteanbieters dann noch nicht aktualisiert sind. 
+Der folgende Abschnitt beschreibt grundlegende Sicherheitsfunktionen, die durch ein zu dieser TR konformes Krypto-Modul umgesetzt werden müssen bzw. sollen.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 6.1 Verwaltung von kryptographischen Schlüsseln
 
-22 
+## 6.1.1 Private Schlüssel
 
-5 Funktionen des Krypto-Moduls 
+Private Schlüssel werden vornehmlich für die Erzeugung von digitalen Signaturen benötigt.
 
-(Schalenmodell)[19] . Diese Funktion entspricht der Validierung einer digitalen Signatur. Anforderungen an diese Funktion wurden bereits in Abschnitt 5.1.2 dargestellt. 
+Da die Erzeugung von digitalen Signaturen für den unmittelbaren Zweck der Erhaltung des Beweiswertes kryptographisch signierter elektronischer Dokumente nicht erforderlich ist und das Krypto-Modul daher selbst keine digitalen Signaturen erzeugen kann, ist die Betrachtung der Verwaltung privater kryptographischer Schlüssel nicht Gegenstand dieser TR.
 
-## HINWEIS 10 
+## 6.1.2 Öffentliche Schlüssel / Zertifikate
 
-Die Nutzung nicht-qualifizierter Zeitstempel ist nicht geeignet, den Beweiswert von qualifiziert signierten, archivierten Dokumente zu erhalten. 
+(A6.1-1) Für öffentliche Schlüssel und Zertifikate sind keine zusätzlichen (Sicherheits-)Funktionen notwendig.
 
-## 5.4.3 Kanonisierung von XML-Objekten (optional) 
+## 6.2 Schutz des Krypto-Moduls vor Manipulation
 
-Im Kontext dieser Technischen Richtlinie wird davon ausgegangen, dass digital signierte oder zu signierende XML-Daten beim Übergang in die TR-ESOR-Middleware bereits in kanonisierter Form vorliegen. 
+Aufgrund des modularen Charakters des Krypto-Moduls (vgl. Abschnitt 3.2) besteht eine potentielle Gefahr des unberechtigten Austausches bzw. der Manipulation des Krypto-Moduls.
 
-- (A5.4-6) Das Krypto-Modul kann über eine Funktion zur Kanonisierung von XML-Objekten verfügen. (A5.4-7) Falls eine Funktion zur Kanonisierung von XML-Objekten implementiert wird, müssen die Anforderungen an Kanonisierungs-Verfahren (vgl. Kapitel 4.4) erfüllt werden 
+(A6.2-1) Der Zugriff auf das Krypto-Modul darf erst nach einer erfolgreichen gegenseitigen Authentifizierung zwischen dem Krypto-Modul und dem Schnittstellenpartner erfolgen. Das Krypto-Modul muss den Zugriff autorisieren. Die Authentifizierung ist für jeden Aufruf zu wiederholen, alternativ kann nach einer erfolgreichen Authentisierung ein sicherer Tunnel aufrechterhalten werden. (vgl. [TR-ESOR], Kap. 7.2)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+(A6.2-2) Das Krypto-Modul soll über eine Funktion zur Prüfung der eigenen Integrität zum Selbstschutz vor Manipulationen verfügen.
 
-23 
+(A6.2-3) Das Krypto-Modul muss die Ausführung aller sicherheitsrelevanten Funktionen in aussagekräftiger und nachvollziehbarer Form protokollieren. Sicherheitsrelevante Funktionen sind alle Funktionen, welche die Sicherheit des Moduls, die Sicherheit des kryptographischen Materials, die Korrektheit der Ausführung kryptographischer Funktionen beeinflussen können (wie bspw. Softwareupdates, Schlüsselaustausch oder die Konfiguration des Zufallszahlengenerators).
 
-6 Sicherheitsfunktionen des Krypto-Moduls 
+(A6.2-4) Das Krypto-Modul muss imstande sein, die Ausführung einer Funktion mit einer aussagekräftigen und verständlichen Fehlermeldung abzubrechen, wenn ein unautorisierter Eingriff in die Sicherheitsfunktionen des Moduls erfolgt.
 
-## 6 Sicherheitsfunktionen des Krypto-Moduls 
+## 6.3 Konfiguration der kryptographischen Funktionen
 
-Der folgende Abschnitt beschreibt grundlegende Sicherheitsfunktionen, die durch ein zu dieser TR konformes Krypto-Modul umgesetzt werden müssen bzw. sollen. 
+Um veränderten kryptographischen Anforderungen begegnen zu können, ist es erforderlich, dass die Konfiguration des Krypto-Moduls durch dazu berechtigte Personen angepasst werden kann.
 
-## 6.1 Verwaltung von kryptographischen Schlüsseln 
+(A6.3-1) Das Krypto-Modul muss über eine zentrale Funktion zur Konfiguration der kryptographischen Funktionen verfügen, um den Einsatz von ausschließlich gemäß [ETSI TS 119312] und [SOG-IS] als sicherheitsgeeignet eingestufte Algorithmen und Parameter steuern zu können. Es wird empfohlen, die Konfiguration durch eine zentrale Konfigurationsdatei zu steuern, die die Gültigkeit der verwendenden Algorithmen und Schlüssellängen vorgibt. Alternativ kann eine Konfigurationsänderung durch den Austausch des Krypto-Moduls oder Teilen des Krypto-Moduls erfolgen.
 
-## 6.1.1 Private Schlüssel 
+(A6.3-2) Die Konfigurationsänderungen sind in jedem Fall in aussagekräftiger und nachvollziehbarer Form zu protokollieren und dauerhaft aufzubewahren.
 
-Private Schlüssel werden vornehmlich für die Erzeugung von digitalen Signaturen benötigt. 
+<!-- page: 24 -->
 
-Da die Erzeugung von digitalen Signaturen für den unmittelbaren Zweck der Erhaltung des Beweiswertes kryptographisch signierter elektronischer Dokumente nicht erforderlich ist und das Krypto-Modul daher selbst keine digitalen Signaturen erzeugen kann, ist die Betrachtung der Verwaltung privater kryptographischer Schlüssel nicht Gegenstand dieser TR. 
+(A6.3-3) Es wird empfohlen, für die Konfiguration des Krypto-Moduls das Format DSSC (Data Structure for Security Suitabilities of Cryptographic Algorithms, vgl. [DSSC]) zu unterstützen, sobald dieses Format durch [ETSI TS 119312] als geeignet empfohlen wird.
 
-## 6.1.2 Öffentliche Schlüssel / Zertifikate 
+(A6.3-4) Die Konfiguration der kryptographischen Funktionen muss über eine geschützte Schnittstelle des Krypto-Moduls erfolgen, die eine unautorisierte Administration des Moduls verhindert $ ^{36} $ .
 
-- **(A6.1-1)** Für öffentliche Schlüssel und Zertifikate sind keine zusätzlichen (Sicherheits-)Funktionen notwendig. 
-
-## 6.2 Schutz des Krypto-Moduls vor Manipulation 
-
-Aufgrund des modularen Charakters des Krypto-Moduls (vgl. Abschnitt 3.2) besteht eine potentielle Gefahr des unberechtigten Austausches bzw. der Manipulation des Krypto-Moduls. 
-
-- **(A6.2-1)** Der Zugriff auf das Krypto-Modul darf erst nach einer erfolgreichen gegenseitigen Authentifizierung zwischen dem Krypto-Modul und dem Schnittstellenpartner erfolgen. Das KryptoModul muss den Zugriff autorisieren. Die Authentifizierung ist für jeden Aufruf zu wiederholen, alternativ kann nach einer erfolgreichen Authentisierung ein sicherer Tunnel aufrechterhalten werden. (vgl. [TR-ESOR] , Kap. 7.2) 
-
-- **(A6.2-2)** Das Krypto-Modul soll über eine Funktion zur Prüfung der eigenen Integrität zum Selbstschutz vor Manipulationen verfügen. 
-
-- **(A6.2-3)** Das Krypto-Modul muss die Ausführung aller sicherheitsrelevanten Funktionen in aussagekräftiger und nachvollziehbarer Form protokollieren. Sicherheitsrelevante Funktionen sind alle Funktionen, welche die Sicherheit des Moduls, die Sicherheit des kryptographischen Materials, die Korrektheit der Ausführung kryptographischer Funktionen beeinflussen können (wie bspw. Softwareupdates, Schlüsselaustausch oder die Konfiguration des Zufallszahlengenerators). 
-
-- **(A6.2-4)** Das Krypto-Modul muss imstande sein, die Ausführung einer Funktion mit einer aussagekräftigen und verständlichen Fehlermeldung abzubrechen, wenn ein unautorisierter Eingriff in die Sicherheitsfunktionen des Moduls erfolgt. 
-
-## 6.3 Konfiguration der kryptographischen Funktionen 
-
-Um veränderten kryptographischen Anforderungen begegnen zu können, ist es erforderlich, dass die Konfiguration des Krypto-Moduls durch dazu berechtigte Personen angepasst werden kann. 
-
-- **(A6.3-1)** Das Krypto-Modul muss über eine zentrale Funktion zur Konfiguration der kryptographischen Funktionen verfügen, um den Einsatz von ausschließlich gemäß [ETSI TS 119312] und [SOG-IS] als sicherheitsgeeignet eingestufte Algorithmen und Parameter steuern zu können. Es wird empfohlen, die Konfiguration durch eine zentrale Konfigurationsdatei zu steuern, die die Gültigkeit der verwendenden Algorithmen und Schlüssellängen vorgibt. Alternativ kann eine Konfigurationsänderung durch den Austausch des Krypto-Moduls oder Teilen des Krypto-Moduls erfolgen. 
-
-- **(A6.3-2)** Die Konfigurationsänderungen sind in jedem Fall in aussagekräftiger und nachvollziehbarer Form zu protokollieren und dauerhaft aufzubewahren. 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-24 
-
-6 Sicherheitsfunktionen des Krypto-Moduls 
-
-- **(A6.3-3)** Es wird empfohlen, für die Konfiguration des Krypto-Moduls das Format DSSC (Data Structure for Security Suitabilities of Cryptographic Algorithms, vgl. [DSSC] ) zu unterstützen, sobald dieses Format durch [ETSI TS 119312] als geeignet empfohlen wird. 
-
-- **(A6.3-4)** Die Konfiguration der kryptographischen Funktionen muss über eine geschützte Schnittstelle des Krypto-Moduls erfolgen, die eine unautorisierte Administration des Moduls verhindert[36] . 
-
-> 36   Da diese Schnittstelle äußerst produktspezifisch sein kann, wird sie in dieser Technischen Richtlinie nicht weiter erörtert. Eine mögliche Ausprägung eines solchen Interfaces wird in [eCard-3] beschrieben. 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-25 
-
+36 Da diese Schnittstelle äußerst produktspezifisch sein kann, wird sie in dieser Technischen Richtlinie nicht weiter erörtert. Eine mögliche Ausprägung eines solchen Interfaces wird in [eCard-3] beschrieben.

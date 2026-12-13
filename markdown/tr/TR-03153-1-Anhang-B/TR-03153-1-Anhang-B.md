@@ -1,95 +1,93 @@
-## BSI TR-03151-1 Anhang B 
+---
+source: "tr/TR-03153-1-Anhang-B.pdf"
+doc: "TR-03153-1-Anhang-B"
+pages: 6
+sha256: "072af69cd203951a77122c543a0d010c36cdde9264b927eb2666543e1b4ae38e"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 1
+converted: 2026-12-06
+---
 
-## Technische Richtlinie BSI TR-03153 Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme 
+## Inhaltsverzeichnis
 
-Teil 1: Anforderungen an die Technische Sicherheitseinrichtung Anhang B - Anforderungen an den ordnungsgemäßen Betrieb der TSE in bestimmten Nutzungsszenarien 
+- [Technische Richtlinie BSI TR-03153 Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme](#technische-richtlinie-bsi-tr-03153-technische-sicherheitseinrichtung-f-r-elektronische-aufzeichnungssysteme)
+- [1.1 Schlüsselworte](#1-1-schl-sselworte)
 
-Version 1.1.0 2023-05-30 
+<!-- page: 0 -->
 
-## Änderungshistorie 
+BSI TR-03151-1 Anhang B
 
-|Version|Datum|Beschreibung|
-|---|---|---|
-|1.1.0|2023-05-30|Initiale Version|
+## Technische Richtlinie BSI TR-03153 Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme
 
+Teil 1: Anforderungen an die Technische Sicherheitseinrichtung
+Anhang B - Anforderungen an den ordnungsgemäßen Betrieb der TSE in bestimmten Nutzungsszenarien
 
+Version 1.1.0
 
-Tabelle 1: Änderungshistorie 
+2023-05-30
 
-Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 53133 Bonn 
+![Figure](images/image_000000_c7e6dbbdc46cd215.png)
 
-E-Mail:  registrierkassen@bsi.bund.de 
+<!-- page: 1 -->
 
-Internet: https://www.bsi.bund.de 
+Änderungshistorie
 
-© Bundesamt für Sicherheit in der Informationstechnik 2023 
+<table><tr><td>Version</td><td>Datum</td><td>Beschreibung</td></tr><tr><td>1.1.0</td><td>2023-05-30</td><td>Initiale Version</td></tr></table>
 
-Inhalt 
+Tabelle 1: Änderungshistorie
 
-## Inhalt 
+Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63
+53133 Bonn
 
-|Inhalt||
-|---|---|
-|**1**<br>**EINLEITUNG ....................................................................................................................................**|**4**|
-|**1.1**<br>**SCHLÜSSELWORTE**|**4**|
-|**2**<br>**ANFORDERUNGEN AN DEN ORDNUNGSGEMÄßEN BETRIEB DER TECHNISCHEN**||
-|**SICHERHEITSEINRICHTUNGEN IN BESTIMMTEN NUTZUNGSSZENARIEN ...................................................**|**5**|
-|**LITERATURVERZEICHNIS .........................................................................................................................**|**6**|
+E-Mail: registrierkassen@bsi.bund.de
 
+Internet: https://www.bsi.bund.de
 
+© Bundesamt für Sicherheit in der Informationstechnik 2023
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 2 -->
 
-3 
+# Inhalt
 
-1 Einleitung 
+1 EINLEITUNG......4
 
-## 1 Einleitung 
+1.1 SCHLÜSSELWORTE 4
 
-Dieses Dokument ist ein Anhang der Technischen Richtlinie [BSI TR-03153-1] und  konkretisiert Anforderungen an den ordnungsgemäßen Betrieb der Technischen Sicherheitseinrichtungen in bestimmten Nutzungsszenarien. 
+2 ANFORDERUNGEN AN DEN ORDNUNGSGEMÄßen BETRIEB DER TECHNISCHEN
+SICHERHEITSEINRICHTUNGEN IN BESTIMMTEN NUTZUNGSSZENARIEN ....5
 
-## 1.1 Schlüsselworte 
+LITERATURVERZEICHNIS....6
 
-Anforderungen als Ausdruck normativer Festlegungen werden durch die in Großbuchstaben geschriebenen deutschen Schlüsselworte MUSS/MÜSSEN, DARF/DÜRFEN NICHT/KEINE, VERPFLICHTEND, SOLLTE/SOLLTEN, EMPFOHLEN, SOLLTE/SOLLTEN NICHT/KEINE, KANN/KÖNNEN/DARF/DÜRFEN, und OPTIONAL gekennzeichnet. 
+<!-- page: 3 -->
 
-Die verwendeten Schlüsselworte sind auf Basis der folgenden Übersetzungstabelle gemäß [RFC 2119] zu interpretieren: 
+# 1 Einleitung
 
-|Deutsch|Englisch|
-|---|---|
-|MUSS / MÜSSEN|MUST|
-|DARF/DÜRFEN NICHT/KEINE|MUST NOT|
-|VERPFLICHTEND|REQUIRED|
-|SOLLTE / SOLLTEN|SHOULD|
-|SOLLTE/SOLLTEN NICHT/KEINE|SHOULD NOT|
-|EMPFOHLEN|RECOMMENDED|
-|KANN / KÖNNEN / DARF / DÜRFEN|MAY|
-|OPTIONAL|OPTIONAL|
+Dieses Dokument ist ein Anhang der Technischen Richtlinie [BSI TR-03153-1] und konkretisiert Anforderungen an den ordnungsgemäßen Betrieb der Technischen Sicherheitseinrichtungen in bestimmten Nutzungsszenarien.
 
+## 1.1 Schlüsselworte
 
+Anforderungen als Ausdruck normativer Festlegungen werden durch die in Großbuchstaben geschriebenen deutschen Schlüsselworte MUSS/MÜSSEN, DARF/DÜRFEN NICHT/KEINE, VERPFLICHTEND, SOLLTE/SOLLTEN, EMPFOHLEN, SOLLTE/SOLLTEN NICHT/KEINE, KANN/KÖNNEN/DARF/DÜRFEN, und OPTIONAL gekennzeichnet.
 
-Tabelle 2 Schlüsselworte 
+Die verwendeten Schlüsselworte sind auf Basis der folgenden Übersetzungstabelle gemäß [RFC 2119] zu interpretieren:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Deutsch</td><td>Englisch</td></tr><tr><td>MUSS / MÜSSEN</td><td>MUST</td></tr><tr><td>DARF/DÜRFEN NICHT/KEINE</td><td>MUST NOT</td></tr><tr><td>VERPFLICHTEND</td><td>REQUIRED</td></tr><tr><td>SOLLTE / SOLLTEN</td><td>SHOULD</td></tr><tr><td>SOLLTE/SOLLTEN NICHT/KEINE</td><td>SHOULD NOT</td></tr><tr><td>EMPFOHLEN</td><td>RECOMMENDED</td></tr><tr><td>KANN / KÖNNEN / DARF / DÜRFEN</td><td>MAY</td></tr><tr><td>OPTIONAL</td><td>OPTIONAL</td></tr></table>
 
-4 
+Tabelle 2 Schlüsselworte
 
-2 Anforderungen an den ordnungsgemäßen Betrieb der Technischen Sicherheitseinrichtungen in bestimmten Nutzungsszenarien 
+<!-- page: 4 -->
 
-## 2 Anforderungen an den ordnungsgemäßen Betrieb der Technischen Sicherheitseinrichtungen in bestimmten Nutzungsszenarien 
+# 2 Anforderungen an den ordnungsgemäßen Betrieb der Technischen Sicherheitseinrichtungen in bestimmten Nutzungsszenarien
 
-Aktuell werden in diesem Dokument keine zusätzlichen Anforderungen festgelegt. 
+Aktuell werden in diesem Dokument keine zusätzlichen Anforderungen festgelegt.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 5 -->
 
-5 
+# Literaturverzeichnis
 
-Literaturverzeichnis 
+BSI TR-03153-1
 
-## Literaturverzeichnis 
+BSI: Technische Richtlinie BSI TR-03153 Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme - Teil 1: Anforderungen an die Technische Sicherheitseinrichtung
 
-BSI TR-03153-1 BSI: Technische Richtlinie BSI TR-03153 Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme - Teil 1: Anforderungen an die Technische Sicherheitseinrichtung RFC 2119 Bradner, S.: Key words for use in RFCs to indicate requirement levels 
+RFC 2119
 
-Bundesamt für Sicherheit in der Informationstechnik 
-
-6 
-
+Bradner, S.: Key words for use in RFCs to indicate requirement levels

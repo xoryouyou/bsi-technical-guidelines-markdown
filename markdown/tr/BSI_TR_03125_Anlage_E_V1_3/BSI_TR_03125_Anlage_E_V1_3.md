@@ -1,2897 +1,1994 @@
-## BSI Technische Richtlinie 03125 Beweiswerterhaltung kryptographisch signierter Dokumente 
-
-Anlage TR-ESOR-E: Konkretisierung der Schnittstellen auf Basis des eCard-API-Frameworks und ETSI TS 119 512 Bezeichnung Konkretisierung der Schnittstellen auf Basis des eCard-API-Frameworks Kürzel BSI TR-ESOR-E Version 1.3 (auf Basis der eIDAS-Verordnung und der ETSI Preservation Standards mit einem neuen Zertifizierungsschema) Datum 31.03.2022 
-
-## Änderungshistorie 
-
-|Version|Datum|Name|Beschreibung|
-|---|---|---|---|
-|1.3|31.03.2022|BSI|TR-ESOR-E|
-|||||
-
-
-
-Tabelle 1: Änderungshistorie 
-
-Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 53133 Bonn Tel.: +49 22899 9582-0 E-Mail:  tresor@bsi.bund.de Internet: https://www.bsi.bund.de © Bundesamt für Sicherheit in der Informationstechnik 2022 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-2 
-
-Inhalt 
-
-## Inhalt 
+---
+source: "tr/BSI_TR_03125_Anlage_E_V1_3.pdf"
+doc: "BSI_TR_03125_Anlage_E_V1_3"
+pages: 77
+sha256: "dd45a03dcc3a0e92e0671187bc7a37a22ecfd49203f8a6a73b5c4ffa14c91596"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 5
+converted: 2026-12-06
+---
 
-|1.|Einführung.......................................................................................................................................................................................... 6|Einführung.......................................................................................................................................................................................... 6|
-|---|---|---|
-|2.|Überblick ............................................................................................................................................................................................. 9||
-|3.|Funktionen der ArchiSafe-Schnittstelle (TR-S.4) ............................................................................................................. 14||
-||3.1|Funktion: ArchiveSubmission ....................................................................................................................................... 14|
-||3.1.1|Eingabeparameter: ArchiveSubmissionRequest ............................................................................................... 15|
-||3.1.2|Ausgabeparameter: ArchiveSubmissionResponse ........................................................................................... 18|
-||3.2|Funktion: ArchiveUpdate ................................................................................................................................................ 20|
-||3.2.1|Eingabeparameter: ArchiveUpdateRequest ........................................................................................................ 20|
-||3.2.2|Ausgabeparameter: ArchiveUpdateResponse .................................................................................................... 21|
-||3.3|Funktion: ArchiveRetrieval ............................................................................................................................................. 22|
-||3.3.1|Eingabeparameter: ArchiveRetrievalRequest ..................................................................................................... 23|
-||3.3.2|Ausgabeparameter: ArchiveRetrievalResponse ................................................................................................. 25|
-||3.4|Funktion: ArchiveEvidence ............................................................................................................................................ 27|
-||3.4.1|Eingabeparameter: ArchiveEvidenceRequest .................................................................................................... 27|
-||3.4.2|Ausgabeparameter: ArchiveEvidenceResponse ................................................................................................ 29|
-||3.5|Funktion: ArchiveDeletion ............................................................................................................................................. 31|
-||3.5.1|Eingabeparameter: ArchiveDeletionRequest ..................................................................................................... 31|
-||3.5.2|Ausgabeparameter: ArchiveDeletionResponse ................................................................................................. 32|
-||3.6|Funktion: ArchiveData ...................................................................................................................................................... 32|
-||3.6.1|Eingabeparameter: ArchiveDataRequest ............................................................................................................. 33|
-||3.6.2|Ausgabeparameter: ArchiveDataResponse.......................................................................................................... 35|
-||3.7|Funktion: Verify ................................................................................................................................................................... 36|
-||3.7.1|Eingabeparameter: VerifyRequest........................................................................................................................... 37|
-||3.7.2|Ausgabeparameter: VerifyResponse ....................................................................................................................... 40|
-||3.8|Funktion: RetrieveInfo ..................................................................................................................................................... 41|
-||3.8.1|Eingabeparameter: RetrieveInfoRequest ............................................................................................................. 41|
-||3.8.2|Ausgabeparameter: RetrieveInfoResponse ......................................................................................................... 42|
-||3.9|Funktion: ArchiveTrace .................................................................................................................................................... 43|
-||3.9.1|Eingabeparameter: ArchiveTraceRequest ............................................................................................................ 43|
-||3.9.2|Ausgabeparameter: ArchiveTraceResponse ........................................................................................................ 44|
-|4.|Funktionen der Preservation-API gemäß ETSI TS 119 512 in der Profilierung [TR-ESOR-TRANS] .......... 46||
-||4.1|Vergleich der TR-S.512- mit der TR-S.4-Schnittstelle ......................................................................................... 46|
-|5.|Funktionen der internen Schnittstellen ............................................................................................................................... 48||
-||5.1|TR-S.1 (ArchiSafe-Modul – Krypto-Modul) ............................................................................................................. 48|
-||5.1.1|Prüfung<br>von<br>digitalen<br>Signaturen,<br>beweisrelevanten<br>Daten,<br>Beweisdaten<br>und|
-||Archivdatenobjekten .................................................................................................................................................................... 48||
+## Inhaltsverzeichnis
 
+- [Inhalt](#inhalt)
+- [1. Einführung](#1-einf-hrung)
+- [HINWEIS 1](#hinweis-1)
+- [HINWEIS 2](#hinweis-2)
+- [HINWEIS 3](#hinweis-3)
+- [HINWEIS 4](#hinweis-4)
+- [auch](#auch)
+- [3.1 Funktion: ArchiveSubmission](#3-1-funktion-archivesubmission)
+- [3.4.1 Eingabeparameter: ArchiveEvidenceRequest](#3-4-1-eingabeparameter-archiveevidencerequest)
+- [3.6.1 Eingabeparameter: ArchiveDataRequest](#3-6-1-eingabeparameter-archivedatarequest)
+- [3.7 Funktion: Verify](#3-7-funktion-verify)
+- [3.7.1 Eingabeparameter: VerifyRequest](#3-7-1-eingabeparameter-verifyrequest)
+- [3.8.1 Eingabeparameter: RetrieveInfoRequest](#3-8-1-eingabeparameter-retrieveinforequest)
+- [3.9.1 Eingabeparameter: ArchiveTraceRequest](#3-9-1-eingabeparameter-archivetracerequest)
+- [4.1 Vergleich der TR-S.512- mit der TR-S.4-Schnittstelle](#4-1-vergleich-der-tr-s-512-mit-der-tr-s-4-schnittstelle)
+- [5.1 TR-S.1 (ArchiSafe-Modul – Krypto-Modul)](#5-1-tr-s-1-archisafe-modul-krypto-modul)
+- [5.1.2 Anforderung einer digitalen Signatur](#5-1-2-anforderung-einer-digitalen-signatur)
+- [5.2.1 Speichern eines Archivdatenobjektes](#5-2-1-speichern-eines-archivdatenobjektes)
+- [5.3.1 Anfordern eines (qualifizierten) Zeitstempels](#5-3-1-anfordern-eines-qualifizierten-zeitstempels)
+- [5.3.2.1 VerifyRequest](#5-3-2-1-verifyrequest)
+- [5.4 TR-S.5 (ArchiSafe-Modul / Krypto-Modul - ECM-Langzeitspeichersystem)](#5-4-tr-s-5-archisafe-modul-krypto-modul-ecm-langzeitspeichersystem)
+- [5.5.1 Beweiswerterhaltende Archivierung elektronischer Daten](#5-5-1-beweiswerterhaltende-archivierung-elektronischer-daten)
+- [5.5.2 Ergänzen einer neuen Version eines Archivdatenobjektes](#5-5-2-erg-nzen-einer-neuen-version-eines-archivdatenobjektes)
+- [5.5.3 Rückgabe technischer Beweisdaten](#5-5-3-r-ckgabe-technischer-beweisdaten)
+- [6. Upload/Download-Schnittstelle](#6-upload-download-schnittstelle)
+- [6.1 Upload-Funktion](#6-1-upload-funktion)
+- [6.1.1 Upload-Anfrage](#6-1-1-upload-anfrage)
+- [6.2.1 Download-Anfrage](#6-2-1-download-anfrage)
+- [8.1 Spezifikation der Aufruf- und Rückgabeparameter als XML-Schema](#8-1-spezifikation-der-aufruf-und-r-ckgabeparameter-als-xml-schema)
+- [8.2 WSDL-Spezifikation der Schnittstelle TR-S.4](#8-2-wsdl-spezifikation-der-schnittstelle-tr-s-4)
 
+<!-- page: 0 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# BSI Technische Richtlinie 03125 Beweiswerterhaltung kryptographisch signierter Dokumente
 
-Inhalt 
+Anlage TR-ESOR-E: Konkretisierung der Schnittstellen auf Basis des eCard-API-Frameworks und ETSI TS 119 512
 
-||5.1.2|Anforderung einer digitalen Signatur ................................................................................................................... 48|Anforderung einer digitalen Signatur ................................................................................................................... 48|Anforderung einer digitalen Signatur ................................................................................................................... 48|
-|---|---|---|---|---|
-||5.2|TR-S.2 (ArchiSig-Modul – ECM-/Langzeitspeichersystem) .............................................................................. 50|||
-||5.2.1|Speichern eines Archivdatenobjektes .................................................................................................................... 50|||
-||5.2.2|Ergänzen einer neuen|Version eines Archivdatenobjektes .......................................................................... 50||
-||5.2.3|Auslesen von Archivdatenobjekten ........................................................................................................................ 50|||
-||5.3|TR-S.3 (ArchiSig-Modul – Krypto-Modul)................................................................................................................ 51|||
-||5.3.1|Anfordern eines (qualifizierten) Zeitstempels .................................................................................................... 51|||
-||5.3.2|Prüfen eines (qualifizierten) Zeitstempels ........................................................................................................... 52|||
-||5.3.3|Berechnung eines Hashwertes .................................................................................................................................. 54|||
-||5.4|TR-S.5 (ArchiSafe-Modul / Krypto-Modul – ECM-Langzeitspeichersystem) ............................................ 56|||
-||5.4.1|Abfrage beweiswerterhaltend archivierter Daten ............................................................................................ 56|||
-||5.4.2|Löschen von Archivdatenobjekten ......................................................................................................................... 57|||
-||5.4.3|Abfrage diskreter Datenobjekte ............................................................................................................................... 57|||
-||5.5|TR-ESOR-S.6 (ArchiSafe-Modul – ArchiSig-Modul) ............................................................................................ 57|||
-||5.5.1|Beweiswerterhaltende Archivierung elektronischer Daten ......................................................................... 57|||
-||5.5.2|Ergänzen einer neuen|Version eines Archivdatenobjektes .......................................................................... 57||
-||5.5.3|Rückgabe technischer|Beweisdaten ....................................................................................................................... 57||
-|6.|Upload/Download-Schnittstelle||.................................................................................................................................................. 58||
-||6.1|Upload-Funktion ................................................................................................................................................................. 58|||
-||6.1.1|Upload-Anfrage .............................................................................................................................................................. 58|||
-||6.1.2|Upload-Antwort ............................................................................................................................................................. 58|||
-||6.2|Download-Funktion .......................................................................................................................................................... 59|||
-||6.2.1|Download-Anfrage ........................................................................................................................................................ 60|||
-||6.2.2|Download-Antwort ....................................................................................................................................................... 60|||
-|7.|Fehlercodes ....................................................................................................................................................................................... 62||||
-|8.|Spezifikation einer Webservice-basierten Schnittstelle ................................................................................................ 65||||
-||8.1|Spezifikation der Aufruf- und Rückgabeparameter als XML-Schema.......................................................... 65|||
-||8.2|WSDL-Spezifikation der Schnittstelle TR-S.4||......................................................................................................... 70|
+Bezeichnung Konkretisierung der Schnittstellen auf Basis des eCard-API-Frameworks sowie ETSI TS 119 512
 
+Kürzel BSI TR-ESOR-E (update 1: Freigabe von ASiC-AIP auf Basis von ETSI EN 319 162-1)
 
+Version einem 1.3 (auf Basis der eIDAS-Verordnung und der ETSI Preservation Standards mit neuen Zertifizierungsschema)
 
-## Abbildungen 
+Datum 27.08.2026
 
-Abbildung 1: Schematische Darstellung der IT-Referenzarchitektur mit TR-S.4. ............................................ 7 Abbildung 2: Schematische Darstellung der IT-Referenzarchitektur mit TR-S.512. ........................................ 7 Abbildung 3: Umsetzung der IT-Referenzarchitektur auf Basis des eCard-API-Frameworks. ....................... 10 Abbildung 4: Umsetzung der IT-Referenzarchitektur auf Basis [ETSI TS 119 512]. ..................................... 10 
+![Figure](images/image_000000_6c6216834432c381.png)
 
-## Tabellen 
+<!-- page: 1 -->
 
-Tabelle 1: Änderungshistorie ................................................................................................................................................................. 2 Tabelle 2: Bewahrungstechniken ....................................................................................................................................................... 12 
+Änderungshistorie
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Version</td><td>Datum</td><td>Name</td><td>Beschreibung</td></tr><tr><td>1.3</td><td>31.03.2022</td><td>BSI</td><td>TR-ESOR-E</td></tr><tr><td>1.3 update 1</td><td>27.08.2026</td><td>BSI</td><td>ASiC-AIP</td></tr></table>
 
-4 
+Tabelle 1: Änderungshistorie
 
-Inhalt 
+Bundesamt für Sicherheit in der Informationstechnik
 
-Tabelle 3: Vergleich ETSI TS 119 512 (prof. [TR-ESOR-TRANS]) Preservation-API mit TR-ESOR-S.4Schnittstelle ................................................................................................................................................................................................ 47 Tabelle 4: Zusätzliche Fehlercodes. ................................................................................................................................................... 64 
+Postfach 20 03 63
 
-Bundesamt für Sicherheit in der Informationstechnik 
+53133 Bonn
 
-5 
+Tel.: +49 22899 9582-0
 
-Einführung 
+E-Mail: tresor@bsi.bund.de
 
-## 1. Einführung 
+Internet: https://www.bsi.bund.de
 
-Ziel der Technischen Richtlinie „Beweiswerterhaltung kryptographisch signierter Dokumente“ ist die Spezifikation sicherheitstechnischer Anforderungen für den langfristigen Beweiswerterhalt von kryptographisch signierten elektronischen Dokumenten und Daten nebst zugehörigen elektronischen Verwaltungsdaten (Metadaten).[1] 
+© Bundesamt für Sicherheit in der Informationstechnik 2026
 
-Eine für diese Zwecke definierte Middleware (TR-ESOR-Middleware) im Sinn dieser Richtlinie umfasst alle diejenigen Module ( M ) und Schnittstellen ( S) , die zur Sicherung und zum Erhalt der Authentizität und zum Nachweis der Integrität der aufbewahrten Dokumente und Daten eingesetzt werden. 
+<!-- page: 2 -->
 
-Die im Hauptdokument dieser Technischen Richtlinie vorgestellte Referenzarchitektur besteht aus den nachfolgend beschriebenen Schnittstellen, Funktionen und logischen Einheiten: 
+## Inhalt
 
-- der TR-S.4 oder TS119512-Eingangs-Schnittstelle TR-S.512 in der Profilierung [TR-ESORTRANS] der TR-ESOR-Middleware, die dazu dient, die TR-ESOR-Middleware in die bestehende IT- und Infrastrukturlandschaft einzubetten; 
+1. Einführung....7
 
-- dem „ArchiSafe-Modul“ (vgl. [TR-ESOR-M.1] ), welches den Informationsfluss in der Middleware regelt, die Sicherheitsanforderungen an die Schnittstellen zu den IT-Anwendungen umsetzt und für eine Entkopplung von Anwendungssystemen und ECM-/Langzeitspeicher sorgt; 
+2. Überblick....10
 
-- dem „Krypto-Modul“ (vgl. [TR-ESOR-M.2] ) nebst den zugehörigen Schnittstellen TR-S.1 und TR-S.3, das alle erforderlichen Funktionen zur Berechnung von Hashwerten, Prüfung elektronischer Signaturen bzw. Siegel bzw. Zeitstempel, zur Nachprüfung elektronischer Zertifikate und zum Einholen qualifizierter Zeitstempel sowie (optional) elektronischer Signaturen bzw. Siegel für die Middleware zur Verfügung stellt. Darüber hinaus kann es Funktionen zur Ver- und Entschlüsselung von Daten und Dokumenten zur Verfügung stellen; 
+3. Funktionen der ArchiSafe-Schnittstelle (TR-S.4)....15
 
-- dem „ArchiSig-Modul“ (vgl. [TR-ESOR-M.3] ) mit der Schnittstelle TR-S.6, das die erforderlichen Funktionen für die Beweiswerterhaltung der digital signierten Unterlagen bereitstellt; 
+3.1 Funktion: ArchiveSubmission....15
 
-- einem ECM-/Langzeitspeicher mit den Schnittstellen TR-S.2 und TR-S.5, der die physische Archivierung/Aufbewahrung und auch das Speichern der beweiswerterhaltenden Zusatzdaten übernimmt. 
+3.1.1 Eingabeparameter: ArchiveSubmissionRequest....15
 
-   - Dieser ECM-/Langzeitspeicher ist nicht mehr direkt Teil der Technischen Richtlinie, gleichwohl werden über die beiden Schnittstellen, die noch Teil der TR-ESOR-Middleware sind, Anforderungen daran gestellt. 
+3.1.2 Ausgabeparameter: ArchiveSubmissionResponse....19
 
-Ebenso wenig ist die Applikationsschicht, die auch einen XML-Adapter enthalten kann, direkter Teil der Technischen Richtlinie, auch wenn dieser XML-Adapter als Teil einer Middleware implementiert werden kann. 
+3.2 Funktion: ArchiveUpdate....20
 
-Die empfohlene IT-Referenzarchitektur ist in Abbildung 1 und Abbildung 2 dargestellt und besteht im Wesentlichen aus den in [TR-ESOR] , Kap. 7 grob beschriebenen logischen Komponenten und Schnittstellen. Die Grafik zeigt zudem die externen Komponenten und Systeme an, die das Bild vervollständigen. Grundsätzlich wird als obere Schnittstelle der TR-ESOR-Middleware entweder die TR-S.4-Schnittstelle gemäß [TR-ESOR-E] , die in Abbildung 1 dargestellt ist, oder die TR-S.512-Schnittstelle gemäß [ETSI TS 119 512] in der Profilierung [TR-ESOR-TRANS] , die in Abbildung 2 gezeigt wird, unterstützt. 
+3.2.1 Eingabeparameter: ArchiveUpdateRequest....21
 
-1Siehe Hinweis 1 
+3.2.2 Ausgabeparameter: ArchiveUpdateResponse....22
 
-Bundesamt für Sicherheit in der Informationstechnik 
+3.3 Funktion: ArchiveRetrieval....23
 
-Einführung 
+3.3.1 Eingabeparameter: ArchiveRetrievalRequest....24
 
+3.3.2 Ausgabeparameter: ArchiveRetrievalResponse....26
 
-![](markdown/tr/BSI_TR_03125_Anlage_E_V1_3/BSI_TR_03125_Anlage_E_V1_3.pdf-0007-01.png)
+3.4 Funktion: ArchiveEvidence....29
 
+3.4.1 Eingabeparameter: ArchiveEvidenceRequest....29
 
-Abbildung 1: Schematische Darstellung der IT-Referenzarchitektur mit TR-S.4. 
+3.4.2 Ausgabeparameter: ArchiveEvidenceResponse....31
 
+3.5 Funktion: ArchiveDeletion....33
 
-![](markdown/tr/BSI_TR_03125_Anlage_E_V1_3/BSI_TR_03125_Anlage_E_V1_3.pdf-0007-03.png)
+3.5.1 Eingabeparameter: ArchiveDeletionRequest....34
 
+3.5.2 Ausgabeparameter: ArchiveDeletionResponse....35
 
-Abbildung 2: Schematische Darstellung der IT-Referenzarchitektur mit TR-S.512. 
+3.6 Funktion: ArchiveData....36
 
-Bundesamt für Sicherheit in der Informationstechnik 
+3.6.1 Eingabeparameter: ArchiveDataRequest....36
 
-7 
+3.6.2 Ausgabeparameter: ArchiveDataResponse....38
 
-Einführung 
+3.7 Funktion: Verify....39
 
-Die in Abbildung 1 bzw. Abbildung 2 dargestellte IT-Referenzarchitektur orientiert sich an der ArchiSafe Referenzarchitektur und soll die logische (funktionale) Interoperabilität künftiger Produkte mit den Zielen und Anforderungen der Technischen Richtlinie ermöglichen und unterstützen. 
+3.7.1 Eingabeparameter: VerifyRequest....40
 
-Sofern der optionale XML-Adapter und/oder der optionale TR-ESOR-512-Transformator[2] vorhanden sind, können beide in folgenden Ausprägungen vorliegen: 
+3.7.2 Ausgabeparameter: VerifyResponse....43
 
-- Jeweils eigenständige Komponente mit Schnittstellen zur Applikation sowie zum ArchiSafe-Modul 
+3.8 Funktion: RetrieveInfo....44
 
-- Jeweils eigenständige Komponente, jedoch Teil der Applikation mit Schnittstelle zum ArchiSafeModul 
+3.8.1 Eingabeparameter: RetrieveInfoRequest....44
 
-- XML-Adapter und TR-ESOR-512-Transformator als eine gemeinsame Komponente, die beide Teile enthält mit Schnittstellen zur Applikation sowie zum ArchiSafe-Modul 
+3.8.2 Ausgabeparameter: RetrieveInfoResponse....45
 
-- XML-Adapter und TR-ESOR-512-Transformator als eine gemeinsame Komponente, die beide Teile enthält und Teil der Applikation ist, mit Schnittstelle zum ArchiSafe-Modul. 
+3.9 Funktion: ArchiveTrace....46
 
-Der “ETSI TS119512 TR-ESOR Transformator” ermöglicht Bewahrungsdiensten gemäß [eIDAS-VO] , empfangene ETSI TS119512 (V1.1.2) Nachrichten[3] in TR-S4 Nachrichten zu transformieren. Diese Nachrichten können dann an ein angeschlossenen TR-ESOR-System[4] geschickt werden, ohne irgendwelche Änderungen dieses TR-ESOR-Systems. 
+3.9.1 Eingabeparameter: ArchiveTraceRequest....46
 
-Der Einsatz des TR-ESOR-512-Transformators wird EMPFOHLEN, sofern das TR-ESOR-Produkt mit einer TR-S.4-Schnittstelle in Europa zum Einsatz kommt und Interoperabilität mit europäischen (qualifizierten) Bewahrungsdiensten und Bewahrungsprodukten hergestellt werden soll. 
+3.9.2 Ausgabeparameter: ArchiveTraceResponse....47
 
-Diese Technische Richtlinie ist modular aufgebaut und spezifiziert in einzelnen Anlagen zum Hauptdokument die funktionalen und sicherheitstechnischen Anforderungen an die erforderlichen ITKomponenten und Schnittstellen der TR-ESOR-Middleware. Die Spezifikationen sind strikt plattform-, produkt-, und herstellerunabhängig. 
+4. Funktionen der Preservation-API gemäß ETSI TS 119 512 in der Profilierung [TR-ESOR-TRANS]......49
 
-Das vorliegende Dokument trägt die Bezeichnung „Anlage TR-ESOR-E“ und konkretisiert die TR-ESORspezifischen Schnittstellen TR-S.4 auf Basis des in der [TR-03112] spezifizierten eCard-API-Frameworks sowie die TR-S.512-Schnittstelle auf Basis von [ETSI TS 119 512] in der Profilierung [TESOR-TRANS] . 
+4.1 Vergleich der TR-S.512- mit der TR-S.4-Schnittstelle....49
 
-> 2 - Siehe ETSI TS 119512 TR ESOR Transformator unter einer Open Source Lizenz. 
+5. Funktionen der internen Schnittstellen....51
 
-> 3 In der Profilierung von [TR-ESOR-TRANS] 
+5.1 TR-S.1 (ArchiSafe-Modul – Krypto-Modul)....51
 
-> 4 - - Siehe https://www.bsi.bund.de/EN/tr esor oder https://www.bsi.bund.de/DE/tr esor 
+5.1.1 Prüfung von digitalen Signaturen, beweisrelevanten Daten, Beweisdaten und Archivdatenobjekten....51
 
-Bundesamt für Sicherheit in der Informationstechnik 
+5.1.2 Anforderung einer digitalen Signatur....51
 
-8 
+<!-- page: 3 -->
 
-Überblick 
+5.2 TR-S.2 (ArchiSig-Modul – ECM-/Langzeitspeichersystem)....53
 
-## 2. Überblick 
+5.2.1 Speichern eines Archivdatenobjektes....53
 
-- (Α2.0−1) Als ArchiSafe-Schnittstelle muss entweder die nachfolgend spezifizierte TR-S.4-Schnittstelle implementiert sein oder die TR-S.512-Schnittstelle gemäß [ETSI TS 119 512] in der Profilierung [TRESOR-TRANS] . 
+5.2.2 Ergänzen einer neuen Version eines Archivdatenobjektes....54
 
-- (Α2.0−2) Falls die TR-S.4-Schnittstelle unterstützt wird, dann müssen die im Folgenden näher aufgeführten Funktionen mit den hier beschriebenen Parameterkonstellationen unterstützt werden: 
+5.2.3 Auslesen von Archivdatenobjekten....54
 
-   - `ArchiveSubmission` (siehe Abs. 3.1) 
+5.3 TR-S.3 (ArchiSig-Modul – Krypto-Modul)....54
 
-   - `ArchiveUpdate` (siehe Abs. 3.2) 
+5.3.1 Anfordern eines (qualifizierten) Zeitstempels....54
 
-   - `ArchiveRetrieval` (siehe Abs. 3.3) 
+5.3.2 Prüfen eines (qualifizierten) Zeitstempels....56
 
-   - `ArchiveEvidence` (siehe Abs. 3.4) 
+5.3.3 Berechnung eines Hashwertes....58
 
-   - `ArchiveDeletion` (siehe Abs. 3.5) 
+5.4 TR-S.5 (ArchiSafe-Modul / Krypto-Modul – ECM-Langzeitspeichersystem)......60
 
-   - `Verify` (siehe Abs. 3.7) 
+5.4.1 Abfrage beweiswerterhaltend archivierter Daten....61
 
-   - `RetrieveInfo` (siehe Abs. 3.8). 
+5.4.2 Abfrage diskreter Datenobjekte....61
 
-Falls die TR-S.4-Schnittstelle unterstützt wird, dann sollen in der Schnittstelle TR-S.4 die folgenden im vorliegenden Dokument näher aufgeführten Funktionen mit den hier beschriebenen Parameterkonstellationen unterstützt werden: 
+5.4.3 Löschen von Archivdatenobjekten....61
 
-   - `ArchiveData` (siehe Abs. 3.6) 
+5.5 TR-ESOR-S.6 (ArchiSafe-Modul – ArchiSig-Modul)......61
 
-   - `ArchiveTrace` (siehe Abs. 3.9) 
+5.5.1 Beweiswerterhaltende Archivierung elektronischer Daten....61
 
-- (Α2.0−3) Falls die TR-S.512-Schnittstelle unterstützt wird, dann müssen die im Folgenden näher aufgeführten Funktionen mit den in [ETSI TS 119 512] in der Profilierung [TR-ESOR-TRANS] beschriebenen Parameterkonstellationen unterstützt werden: 
+5.5.2 Ergänzen einer neuen Version eines Archivdatenobjektes....61
 
-   - `PreservePO` (siehe [TR-ESOR-TRANS] , Abs. 3.2) 
+5.5.3 Rückgabe technischer Beweisdaten....61
 
-   - `UpdatePOC` (siehe [TR-ESOR-TRANS] , Abs. 3.3) 
+6. Upload/Download-Schnittstelle....62
 
-   - `RetrievePO` (siehe [TR-ESOR-TRANS] , Abs. 3.4) 
+6.1 Upload-Funktion....62
 
-   - `DeletePO` (siehe [TR-ESOR-TRANS] , Abs. 3.5) 
+6.1.1 Upload-Anfrage....62
 
-   - `ValidateEvidence` (siehe [TR-ESOR-TRANS] , Abs. 3.6) 
+6.1.2 Upload-Antwort....63
 
-   - `RetrieveInfo` (siehe [TR-ESOR-TRANS] , Abs. 3.1). 
+6.2 Download-Funktion....64
 
-Falls die TR-S.512-Schnittstelle unterstützt wird, dann sollen in der Schnittstelle TR-S.512 die folgenden im vorliegenden Dokument näher aufgeführten Funktionen mit den dort beschriebenen Parameterkonstellationen unterstützt werden: 
+6.2.1 Download-Anfrage....64
 
-- `Search` (siehe [TR-ESOR-TRANS] , Abs. 3.7) 
+6.2.2 Download-Antwort....65
 
-- `RetrieveTrace` (siehe [ETSI TS 119 512] Abs. 5.3.7). 
+7. Fehlercodes....66
 
-Bundesamt für Sicherheit in der Informationstechnik 
+8. Spezifikation einer Webservice-basierten Schnittstelle....69
 
-9 
+8.1 Spezifikation der Aufruf- und Rückgabeparameter als XML-Schema....69
 
-Überblick 
+8.2 WSDL-Spezifikation der Schnittstelle TR-S.4....74
 
+# Abbildungen
 
-![](markdown/tr/BSI_TR_03125_Anlage_E_V1_3/BSI_TR_03125_Anlage_E_V1_3.pdf-0010-01.png)
+Abbildung 1: Schematische Darstellung der IT-Referenzarchitektur mit TR-S.4....8
 
+Abbildung 2: Schematische Darstellung der IT-Referenzarchitektur mit TR-S.512....8
 
-Abbildung 3: Umsetzung der IT-Referenzarchitektur auf Basis des eCard-API-Frameworks. 
+Abbildung 3: Umsetzung der IT-Referenzarchitektur auf Basis des eCard-API-Frameworks......11
 
+Abbildung 4: Umsetzung der IT-Referenzarchitektur auf Basis [ETSI TS 119 512]......11
 
-![](markdown/tr/BSI_TR_03125_Anlage_E_V1_3/BSI_TR_03125_Anlage_E_V1_3.pdf-0010-03.png)
+# Tabellen
 
+Tabelle 1: Änderungshistorie....2
 
-Abbildung 4: Umsetzung der IT-Referenzarchitektur auf Basis [ETSI TS 119 512]. 
+Tabelle 2: Bewahrungstechniken....13
 
-Wie in Abbildung 1 und Abbildung 3 angedeutet, werden bei der vollständigen Umsetzung der ITReferenzarchitektur auf Basis des eCard-API-Frameworks 
+Tabelle 3: Aufbau des ArchiveSubmissionRequest-Elements....16
 
-1. die Schnittstellen des Krypto-Moduls gemäß des eCard-API-Frameworks (Technische Richtlinie des [TR-03112] ) realisiert undauch die Schnittstellen des ArchiSafe-, ArchiSig-Modul und ECM- 
+<!-- page: 4 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 4: Beschreibung der einzelnen Elemente des ArchiveSubmissionRequest-Elements......18
 
-10 
+Tabelle 5: Aufbau des ArchiveSubmissionResponse-Elements....19
 
-Überblick 
+Tabelle 6: Beschreibung der einzelnen Elemente des ArchiveSubmissionResponse-Elements......19
 
-/Langzeitspeichers nutzen die gleichen grundlegenden Schnittstellentypen ( `dss:RequestBaseType` und `dss:ResponseBaseType` ) aus [OASIS-DSS] , die auch bei den Signaturund Verschlüsselungsfunktionen aus [eCard-2] genutzt werden. 
+Tabelle 7: Auflistung der möglichen Statuswerte für ArchiveSubmissionResponse-Element......20
 
-Die URI-Fehlercodes in den Rückgaben der nicht bereits in der Technischen Richtlinie des [TR-03112] - definierten Funktionen haben das Präfix http://www.bsi.bund.de/tr esor/api/1.3, welches um entsprechende Bezeichner ergänzt wird. Dieser Namensraum ist in den visualisierten XML-Strukturen am Kürzel „ `tr` “ erkennbar. 
+Tabelle 8: Aufbau des ArchiveUpdateRequest-Elements....21
 
-Im Fall der Abbildung 2 und Abbildung 4 wird die obere Schnittstelle gemäß [ETSI TS 119 512] , Kap. 5 auf Basis von [OASIS DSS-X] , Core 2.0 realisiert. 
+Tabelle 9: Beschreibung der einzelnen Elemente des ArchiveUpdateRequest-Elements......22
 
-Falls die in diesem Dokument beschriebenen Schnittstellen und Funktionen asynchron genutzt werden sollen, kann dies unter Verwendung der hierfür vorgesehenen Mechanismen aus [OASIS-Async] realisiert werden. 
+Tabelle 10: Aufbau des ArchiveUpdateResponse-Elements....22
 
-In den folgenden Abschnitten findet sich eine XML-basierte Spezifikation der Funktionen zur Beweiswerterhaltung kryptographisch signierter Dokumente. Hierbei werden die Funktionen der ArchiSafeSchnittstelle (TR-S.4) in Abschnitt 3 und der TR-S.512-Schnittstelle in Abschnitt 4 spezifiziert. In Abschnitt 5 findet sich eine Beschreibung der internen Schnittstellen der TR-ESOR-Middleware, die auf die vorherige Spezifikation der Funktionen in Abschnitt 3 Bezug nimmt. In Abschnitt 6 sind die verwendeten Fehlercodes zusammengefasst und näher erläutert und in Abschnitt 7 finden sich schließlich die normativen XMLSchema- und WSDL-Spezifikationen für die in Abschnitt 3 spezifizierte ArchiSafe-Schnittstelle (TR-S.4). 
+Tabelle 11: Beschreibung der einzelnen Elemente des ArchiveUpdateResponse -Elements......22
 
-## HINWEIS 1 
+Tabelle 12: Auflistung der möglichen Statuswerte für ArchiveUpdateResponse-Element......23
 
-In der vorliegenden TR-ESOR-Version1.3 werden die drei Begriffe „(beweiswerterhaltende) Langzeitspeicherung“, „(beweiswerterhaltende) Bewahrung“ und „(beweiswerterhaltende) Archivierung“ synonym verwendet. Ebenso werden die drei Begriffe „ Archivinformationspaket (AIP) “, „ Archivinformationscontainer“ und „ Archivdatenobjekt “ sowie die Begriffe „aufbewahren“ und „archivieren“ synonym verwendet. 
+Tabelle 13: Aufbau des ArchiveRetrievalRequest -Elements....24
 
-## HINWEIS 2 
+Tabelle 14: Beschreibung der einzelnen Elemente des ArchiveRetrievalRequest -Elements......26
 
-TR-ESOR spezifiziert ein Bewahrungsprodukt (engl. Preservation Product) gemäß [ETSI SR 019 510], [ETSI TS 119511] und [ETSI TS 119512] und [eIDAS-VO] . 
+Tabelle 15: Aufbau des ArchiveRetrievalResponse-Elements....26
 
-Die TR 03125 TR-ESOR ist in [ETSI SR 019510] in dem Kapitel 4.7.3 und 5.2 und B3.2 beschrieben. Die in TRESOR erforderlichen grundlegenden Bewahrungstechniken, z. B. das Bewahrungsprotokoll, das Beweisdaten-Format Evidence Record, die Archivdatenobjekt-Format (L)XAIP und ASiC-AIP sind in der ETSI-Publikation [ETSI TS 119512] als normative Elemente enthalten. 
+Tabelle 16: Beschreibung der einzelnen Elemente des ArchiveRetrievalResponse-Elements......28
 
-## HINWEIS 3 
+Tabelle 17: Auflistung der möglichen Statuswerte für ArchiveRetrievalResponse-Element......28
 
-Die obere TR-ESOR-Eingangs-Schnittstelle TR-S.4 oder die TS119512-Eingangsschnittstelle TR-S.512 gemäß der „Preservation-API“ in [ETSI TS 119 512] in der Profilierung von [TR-ESOR-TRANS] , die logisch äquivalent zur Eingangsschnittstelle S.4 gemäß [TR-ESOR-E] ist wie in der Tabelle 2 in [TR-ESOR-E] , Kapitel 4.1dargestellt, muss benutzt werden. Eine andere Eingangs-Schnittstelle anstelle von TR-S.4 bzw. TR-S.512 ist nicht erlaubt (vgl. A7.1-1 in [TR-ESOR] ). 
+Tabelle 18: Aufbau des ArchiveEvidenceRequest - Elements....29
 
-## HINWEIS 4 
+Tabelle 19: Beschreibung der einzelnen Elemente des ArchiveEvidenceRequest - Elements......30
 
-In der vorliegenden TR-ESOR-Version 1.3 umfasst der Begriff „Archivinformationscontainer“ (AIP) in allen TR-ESOR-Anhängen: 
+Tabelle 20: Aufbau des ArchiveRetrievalResponse -Elements....31
 
-- a) das Archivdatenobjekt „XAIP“ gem. [TR-ESOR-F] , Kap. 3.1als auch 
+Tabelle 21: Beschreibung der einzelnen Elemente von ArchiveEvidenceResponse......33
 
-- b) das logische XAIP „LXAIP“ gem. [TR-ESOR V1.3] , Kap. 3.2 und 
+Tabelle 22: Auflistung der möglichen Statuswerte für ArchiveEvidenceResponse -Element......33
 
-- c) das „ASiC-AIP“ gem. [TR-ESOR-F] , Kap. 3.3auf Basis von [ETSI EN 319162-1] . 
+Tabelle 23: Aufbau des ArchiveDeletionRequest -Elements....34
 
-In TR-ESOR Version V1.3 wird zwischen XAIP, LXAIP und ASiC-AIP differenziert. 
+Tabelle 24: Beschreibung der einzelnen Elemente des ArchiveDeletionRequest - Elements......34
 
-Mit (L)XAIP wird XAIP oder LXAIP bezeichnet. 
+Tabelle 25: Aufbau des ArchiveDeletionResponse -Elements......35
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 26: Beschreibung der einzelnen Elemente des ArchiveDeletionResponse - Elements......35
 
-11 
+Tabelle 27: Auflistung der möglichen Statuswerte für ArchiveDeletionResponse -Element......35
 
-Überblick 
+Tabelle 28: Aufbau des ArchiveDataRequest -Elements......36
 
-## HINWEIS 5 
+Tabelle 29: Beschreibung der einzelnen Elemente des ArchiveDataRequest -Elements......37
 
-In dieser TR-ESOR Version 1.3 ist “BIN” beschränkt auf die folgenden Bewahrungsobjekt-Formate (engl. preservation object formats): 
+Tabelle 30: Aufbau des ArchiveDataResponse -Elements......38
 
-- CAdES gemäß [ETSI TS 119 512] , Annex A.1.1 (http://uri.etsi.org/ades/CAdES). Sofern kein MIME Type gesetzt ist, wird als Default application/cms verwendet; 
+Tabelle 31: Beschreibung der einzelnen Elemente des ArchiveDataResponse -Elements......39
 
-- XAdES gemäß [ETSI TS 119 512] , Annex A.1.2 (http://uri.etsi.org/ades/XAdES). Sofern kein MIME Type gesetzt ist, wird als Default application/xml verwendet; 
+Tabelle 32: Auflistung der möglichen Statuswerte für ArchiveDataResponse-Element......39
 
-- PAdES gemäß [ETSI TS 119 512 ], Annex A.1.3 (http://uri.etsi.org/ades/PAdES). Sofern kein MIME Type gesetzt ist, wird als Default application/pdf verwendet; 
+Tabelle 33: Aufbau des VerifyRequest -Elements......40
 
-- ASiC-E gemäß [ETSI TS 119 512] , Annex A.1.4 (http://uri.etsi.org/ades/ASiC/type/ASiC-E). Sofern kein - 
+Tabelle 34: Beschreibung der einzelnen Elemente des VerifyRequest -Elements......43
 
-- MIME Type gesetzt ist, wird als Defaultapplication/vnd.etsi.asic e+zipverwendet; 
+Tabelle 35:: Aufbau des VerifyResponse-Elements......43
 
-- ASiC-S gemäß [ETSI EN 319162] (http://uri.etsi.org/ades/ASiC/type/ASiC-S). Sofern kein MIME Type gesetzt ist, wird als Default application/vnd.etsi.asic-s+zip verwendet. 
+Tabelle 36: Beschreibung der einzelnen Elemente des VerifyRequest -Elements......44
 
-- DigestList gemäß [ETSI TS 119 512] , Annex A.1.6 (http://uri.etsi.org/19512/format/DigestList). Sofern kein MIME Type gesetzt ist, wird als Default application/xml verwendet; 
+Tabelle 37: Aufbau des RetrieveInfoRequest -Elements......44
 
-- ASiC-ERS (in TR-ESOR v1.3 mit ASiC-AIP bezeichnet) gemäß [TR-ESOR-F] , Kapitel 3.3 und gemäß - 
+Tabelle 38: Beschreibung der einzelnen Elemente des RetrieveInfoRequest -Elements......45
 
-- [ETSI TS 119 512] , Annex A.3.1 (http://uri.etsi.org/ades/ASiC/type/ASiC ERS). 
+Tabelle 39: Aufbau des RetrieveInfoResponse -Elements......45
 
-- Im Falle Upload/Download-Funktion ist zusätzlich nachfolgendes Format erlaubt: 
+Tabelle 40: Beschreibung der einzelnen Elemente des RetrieveInfoResponse-Elements......46
 
-- Binärdaten (BIN) als “Octet Stream”, die ausschließlich in den ECM-/Langzeitspeicher mit “UploadRequest” gespeichert werden, – aber nur sofern: 
+Tabelle 41: Auflistung der möglichen Statuswerte für RetrieveInfoResponse -Element......46
 
-   - a) verbunden mit einem korrespondierenden LXAIP und dort referenziert gem. [ TR-ESOR-F] , Kap. 3.2, b) ggf. mit “Download-Request“ ausgelesen werden, – verbunden mit einem korrespondierenden LXAIP, das mit der „ArchiveRetrieval“-Funktion ausgelesen wurde,– oder eingebettet in einem XAIP und ausgelesen mit der „ArchivRetrieval“-Funktion. 
+Tabelle 42: Aufbau des ArchiveTraceRequest-Elements......47
 
-   - c) Der Upload von XAIP oder LXAIP oder ASiC-AIP ist nicht zugelassen. 
+Tabelle 43: Beschreibung der einzelnen Elemente des ArchiveTraceRequest - Elements......47
 
-## HINWEIS 6 
+Tabelle 44: Aufbau des ArchiveTraceResponse -Elements......47
 
-TR-ESOR spezifiziert ein Bewahrungsprodukt (engl. Preservation Product) gemäß [ETSI SR 019 510 ], [ETSI TS 119 511] und [ETSI TS 119 512] und [eIDAS-VO] . 
+Tabelle 45: Beschreibung der einzelnen Elemente des ArchiveTraceResponse -Elements......48
 
-Die TR 03125 TR-ESOR ist in [ETSI SR 019 510 ] in dem Kapitel 4.7.3 und 5.2 und B3.2 beschrieben. Die in TRESOR erforderlichen grundlegenden Bewahrungstechniken, z.B. das Bewahrungsprotokoll, das BeweisdatenFormat Evidence Record, die Archivdatenobjekt-Format (L)XAIP und ASiC-AIP sind in der ETSI-Publikation [ETSI TS 119 512] als normative Elemente enthalten, (siehe Tabelle darunter): 
+Tabelle 46: Auflistung der möglichen Statuswerte für ArchiveTraceResponse -Element......48
 
-Tabelle 2: Bewahrungstechniken 
+<!-- page: 5 -->
 
-|Bewahrungstechnik|ETSI TS<br>119 512|Verbindlichkeitsgra<br>d<br>N=normativ<br>O=optional<br>C=conditional|TR-ESOR<br>Dokument|Verbindlichkeitsgra<br>d<br>N=normativ<br>O=optional<br>C=conditional|
-|---|---|---|---|---|
-|Bewahrungsprotokoll<br>(„Preservation<br>Protocol“):<br>TR-S.512|Kapitel<br>5.3|N|[TR-ESOR-E],<br>Kap. 4|C<br>Auswahl:<br>TR-S.512|
-|Beweisdaten-Format<br>(„Preservation<br>Evidence<br>Format“):Evidence Record|A.2.2<br>bzw.<br>A2.3|N|[TR-ESOR-F],<br>Kap. 5.5,<br>[TR-ESOR-<br>ERS]|N|
-|Archivdatenobjekt-Format<br>„…Data<br>Object<br>Format”<br>XAIP|A.1.5<br>und<br>A.3.2|N|[TR-ESOR-F],<br>Kap. 3.1 und 3.2|N|
+Tabelle 47: Vergleich ETSI TS 119 512 (prof. [TR-ESOR-TRANS]) Preservation-API mit TR-ESOR-S.4-Schnittstelle....50
 
+Tabelle 48: Aufbau des SignRequest -Elements....52
 
+Tabelle 49: Beschreibung der einzelnen Elemente des SignRequest -Elements....52
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 50: Aufbau des SignResponse -Elements....52
 
-12 
+Tabelle 51: Auflistung der möglichen Statuswerte für SignResponse -Element....53
 
-Überblick 
+Tabelle 52: Aufbau des SignRequest -Elements....54
 
-|Bewahrungstechnik|ETSI TS<br>119 512|Verbindlichkeitsgra<br>d<br>N=normativ<br>O=optional<br>C=conditional|TR-ESOR<br>Dokument|Verbindlichkeitsgra<br>d<br>N=normativ<br>O=optional<br>C=conditional|
-|---|---|---|---|---|
-|Archivdatenobjekt-Format<br>„…Data<br>Object<br>Format”<br>LXAIP|A.1.5<br>und<br>A.3.2|N|[TR-ESOR-F],<br>Kap. 3.1 und 3.2|C|
-|Archivdatenobjekt-Format<br>„…Data<br>Object<br>Format”<br>ASiC-E/ASiC-ERS|A.1.4<br>und<br>A.3.1|N|[TR-ESOR-F],<br>Kap. 3.3|C|
-|Versionierung<br>von<br>Archivinformationspaketen<br>(“Preservation<br>Object<br>Container”)|E|C|[TR-ESOR-E],<br>Kap. 3.2<br>[TR-ESOR-F],<br>Kap. 3.1.6 und<br>3.2.2|N|
+Tabelle 53: Beschreibung der einzelnen Elemente des SignRequest -Elements....55
 
+Tabelle 54: Aufbau des SignResponse -Elements mit Zeitstempel....55
 
+Tabelle 55: Beschreibung der einzelnen Elemente des SignResponse -Elements mit Zeitstempel......55
 
-## HINWEIS 7. 
+Tabelle 56: Aufbau des VerifyRequest -Elements mit Zeitstempel....56
 
-Im folgenden Text umfasst der Begriff „Digitale Signatur“ : 
+Tabelle 57: Beschreibung der einzelnen Elemente des VerifyRequest -Elements mit Zeitstempel......57
 
-- „fortgeschrittene elektronische Signaturen“ gemäß [eIDAS-VO] , Artikel 3 Nr. 11, 
+Tabelle 58: Aufbau des VerifyResponse -Elements....58
 
-- „qualifizierte elektronische Signaturen“ gemäß [eIDAS-VO] , Artikel 3 Nr. 12, 
+Tabelle 59: Beschreibung der einzelnen Elemente des VerifyResponse -Elements....58
 
-- „fortgeschrittenen elektronische Siegel“ gemäß [eIDAS-VO] , Artikel 3 Nr. 26 und 
+Tabelle 60: Aufbau des HashRequest -Elements....59
 
-- „qualifizierte elektronische Siegel“ gemäß [eIDAS-VO] , Artikel 3 Nr. 27. 
+Tabelle 61: Beschreibung der einzelnen Elemente des HashRequest -Elements....60
 
-Insofern umfasst der Begriff „digital signierte Dokumente“ sowohl solche, die fortgeschrittene elektronische Signaturen oder Siegel bzw. qualifizierte elektronische Signaturen oder Siegel tragen. 
+Tabelle 62: Aufbau des HashResponse-Elements....60
 
-Mit dem Begriff der „kryptographisch signierten Dokumente“ sind in dieser TR neben: 
+Tabelle 63: Beschreibung der einzelnen Elemente des HashResponse -Elements....60
 
-- den gemäß [eIDAS-VO] , Artikel 3 Nr. 12 qualifiziert signierten, 
+Tabelle 64: Beschreibung der einzelnen Elemente des UploadRequest -Elements....62
 
-- den gemäß [eIDAS-VO] , Artikel 3 Nr. 27 qualifiziert gesiegelten oder 
+Tabelle 65: Aufbau des UploadResponse-Elements....63
 
-- den gemäß [eIDAS-VO] , Artikel 3 Nr. 34 qualifiziert zeitgestempelten Dokumenten (im Sinne der eIDASVerordnung) 
+Tabelle 66: Beschreibung der einzelnen Elemente des UploadResponse -Elements....63
 
-## auch 
+Tabelle 67: Auflistung der möglichen Statuswerte für das UploadResponse-Element....64
 
-- Dokumente mit einer fortgeschrittenen Signatur gemäß [eIDAS-VO] , Artikel 3 Nr. 11 oder 
+Tabelle 68: Aufbau des DownLoadRequest -Elements....64
 
-- mit einem fortgeschrittenen Siegel gemäß [eIDAS-VO] , Artikel 3 Nr. 26 oder 
+Tabelle 69: Beschreibung der einzelnen Elemente des DownLoadRequest -Elements....64
 
-- mit einem elektronischen Zeitstempel gemäß [eIDAS-VO] , Artikel 3 Nr. 33 erfasst, 
+Tabelle 70: Aufbau des DownLoadResponse -Elements....65
 
-wie sie oft in der internen Kommunikation von Behörden entstehen. 
+Tabelle 71: Beschreibung der einzelnen Elemente des DownLoadResponse -Elements....65
 
-Nicht gemeint sind hier Dokumente mit einfachen Signaturen oder Siegeln basierend auf anderen (z. B. nichtkryptographischen) Verfahren. 
+Tabelle 72: Auflistung der möglichen Statuswerte für das DownLoadResponse -Element......65
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 73: Zusätzliche Fehlercodes....68
 
-13 
+<!-- page: 6 -->
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+## 1. Einführung
 
-## 3. Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+Ziel der Technischen Richtlinie „Beweiswerterhaltung kryptographisch signierter Dokumente“ ist die Spezifikation sicherheitstechnischer Anforderungen für den langfristigen Beweiswerterhalt von kryptographisch signierten elektronischen Dokumenten und Daten nebst zugehörigen elektronischen Verwaltungsdaten (Metadaten).
 
-In diesem Abschnitt findet sich eine XML-basierte Spezifikation der Funktionen und deren Eingabe- und Ausgabeparameter der TR-ESOR-Middleware an der ArchiSafe-Schnittstelle TR-S.4 : 
+Eine für diese Zwecke definierte Middleware (TR-ESOR-Middleware) im Sinn dieser Richtlinie umfasst alle diejenigen Module (M) und Schnittstellen (S), die zur Sicherung und zum Erhalt der Authentizität und zum Nachweis der Integrität der aufbewahrten Dokumente und Daten eingesetzt werden.
 
-- Funktion `ArchiveSubmission` mit den Parametern `ArchiveSubmissionRequest` und `ArchiveSubmissionResponse` (siehe Abs. 3.1) 
+Die im Hauptdokument dieser Technischen Richtlinie vorgestellte Referenzarchitektur besteht aus den nachfolgend beschriebenen Schnittstellen, Funktionen und logischen Einheiten:
 
-- • Funktion `ArchiveUpdate` mit den Parametern `ArchiveUpdateRequest` und `ArchiveUpdateResponse` (siehe Abs. 3.2) 
+- der TR-S.4 oder TS119512-Eingangs-Schnittstelle TR-S.512 in der Profilierung [TR-ESOR-TRANS] der TR-ESOR-Middleware, die dazu dient, die TR-ESOR-Middleware in die bestehende IT- und Infrastrukturlandschaft einzubetten;
 
-- • Funktion `ArchiveRetrieval` mit den Parametern `ArchiveRetrievalRequest` und `ArchiveRetrievalResponse` (siehe Abs. 3.3) 
+- dem „ArchiSafe-Modul“ (vgl. [TR-ESOR-M.1]), welches den Informationsfluss in der Middleware regelt, die Sicherheitsanforderungen an die Schnittstellen zu den IT-Anwendungen umsetzt und für eine Entkopplung von Anwendungssystemen und ECM-/Langzeitspeicher sorgt;
 
-- • Funktion `ArchiveEvidence` mit den Parametern `ArchiveEvidenceRequest` und `ArchiveEvidenceResponse` (siehe Abs. 3.4) 
+- dem „Krypto-Modul“ (vgl. [TR-ESOR-M.2]) nebst den zugehörigen Schnittstellen TR-S.1 und TR-S.3, das alle erforderlichen Funktionen zur Berechnung von Hashwerten, Prüfung elektronischer Signaturen bzw. Siegel bzw. Zeitstempel, zur Nachprüfung elektronischer Zertifikate und zum Einholen qualifizierter Zeitstempel sowie (optional) elektronischer Signaturen bzw. Siegel für die Middleware zur Verfügung stellt. Darüber hinaus kann es Funktionen zur Ver- und Entschlüsselung von Daten und Dokumenten zur Verfügung stellen;
 
-- • Funktion `ArchiveDelete` mit den Parametern `ArchiveDeletionRequest` und `ArchiveDeletionResponse` (siehe Abs. 3.5) 
+- dem „ArchiSig-Modul“ (vgl. [TR-ESOR-M.3]) mit der Schnittstelle TR-S.6, das die erforderlichen Funktionen für die Beweiswerterhaltung der digital signierten Unterlagen bereitstellt;
 
-- Funktion `ArchiveData` mit den Parametern `ArchiveDataRequest` und `ArchiveDataResponse` (siehe Abs. 3.6) 
+- einem ECM-/Langzeitspeicher mit den Schnittstellen TR-S.2 und TR-S.5, der die physische Archivierung/Aufbewahrung und auch das Speichern der beweiswerterhaltenden Zusatzdaten übernimmt.
 
-- Funktion `Verify` mit den Parametern `VerifyRequest` und `VerifyResponse` (siehe Abs. 3.7) 
+Dieser ECM-/Langzeitspeicher ist nicht mehr direkt Teil der Technischen Richtlinie, gleichwohl werden über die beiden Schnittstellen, die noch Teil der TR-ESOR-Middleware sind, Anforderungen daran gestellt.
 
-- Funktion `RetrieveInfo` mit den Parametern `RetrieveInfoRequest` und `RetrieveInfoResponse` (siehe Abs. 3.8) 
+Ebenso wenig ist die Applikationsschicht, die auch einen XML-Adapter enthalten kann, direkter Teil der Technischen Richtlinie, auch wenn dieser XML-Adapter als Teil einer Middleware implementiert werden kann.
 
-- Funktion `ArchiveTrace` mit den Parametern `ArchiveTraceRequest` und `ArchiveTraceResponse` (siehe Abs. 3.9) 
+Die empfohlene IT-Referenzarchitektur ist in Abbildung 1 und Abbildung 2 dargestellt und besteht im Wesentlichen aus den in [TR-ESOR], Kap. 7 grob beschriebenen logischen Komponenten und Schnittstellen. Die Grafik zeigt zudem die externen Komponenten und Systeme an, die das Bild vervollständigen. Grundsätzlich wird als obere Schnittstelle der TR-ESOR-Middleware entweder die TR-S.4-Schnittstelle gemäß [TR-ESOR-E], die in Abbildung 1 dargestellt ist, oder die TR-S.512-Schnittstelle gemäß [ETSI TS 119 512] in der Profilierung [TR-ESOR-TRANS], die in Abbildung 2 gezeigt wird, unterstützt.
 
-Die graphische Darstellung der Schnittstellen in diesem Kapitel wurde - analog zur Spezifikation des eCardAPI-Frameworks (siehe z. B. [eCard-2] ) - mit einem XML-Viewer erstellt und dient lediglich der Veranschaulichung der XML-Strukturen. Die normative Spezifikation der Schnittstellen ist durch das XMLSchema bzw. die darauf aufbauende WSDL-Spezifikation (siehe Abs. 7) gegeben. 
+Im ResultMessage-Element sollen nähere Informationen darüber zurückgeliefert werden, welche angeforderte Funktionalität nicht unterstützt wird.
 
-## 3.1 Funktion: ArchiveSubmission 
+Eine in [ISO 24727-3] näher beschriebene Differential Identity ermöglicht die Ausführung von kryptographischen Operationen. Der DIDName ist der logische Name, der für den Zugriff auf dieses kryptographische Objekt genutzt wird.
 
-Mit dem Funktionsparameter `ArchiveSubmissionRequest` wird dem aufgerufenen Modul ein Archivdatenobjekt zur Ablage übergeben und das aufrufende Modul erhält im Erfolgsfall in dem Ausgabeparameter `ArchiveSubmissionResponse` eine `AOID` zurück, mit der später wieder auf das archivierte Objekt oder die zugehörigen technischen Beweisdaten zugegriffen werden kann. Hierbei kann im `xaip:XAIP` - Element entweder ein physisches XAIP (siehe Abs. 3.1 in [TR-ESOR-F] ) oder ein logisches XAIP (LXAIP) (siehe Abs. 3.2 in [TR-ESOR-F] ) übergeben werden. Alternativ können im `ArchiveData` -Element binäre Nutzdaten übergeben werden. Hierbei wird der Typ des übergebenen Datenobjektes durch das Type-Attribut näher bestimmt. Dabei kann insbesondere ein `base64Binary` -codierter[5] ASiC-AIP-Container gemäß Abs. 3.3 in [TR-ESOR-F] mit einem `Type=http://uri.etsi.org/ades/ASiC/type/ASiC-ERS` Attribut übergeben werden. 
+Siehe https://www.w3.org/TR/soap12-mtom/.
 
-Wie in Abbildung 3 oder Abbildung 4 ersichtlich, wird diese Funktion neben der hier betrachteten Schnittstelle TR-S.4 auch in den Schnittstellen TR-S.2 (vgl. Abs. 5.2) und TR-S.6 (vgl. Abs. 5.5) genutzt. 
+<!-- page: 7 -->
 
-> 5 - Siehe https://www.w3.org/TR/xmlschema 2/#base64Binary. 
+![Figure](images/image_000001_b9c1da25fe6f1439.png)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+![Abbildung 1: Schematische Darstellung der IT-Referenzarchitektur mit TR-S.4.](images/image_000002_1c5f16194260c7fc.png)
 
-14 
+*Abbildung 1: Schematische Darstellung der IT-Referenzarchitektur mit TR-S.4.*
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+<!-- page: 8 -->
 
-## 3.1.1 Eingabeparameter: ArchiveSubmissionRequest 
+Die in Abbildung 1 bzw. Abbildung 2 dargestellte IT-Referenzarchitektur orientiert sich an der ArchiSafe Referenzarchitektur und soll die logische (funktionale) Interoperabilität künftiger Produkte mit den Zielen und Anforderungen der Technischen Richtlinie ermöglichen und unterstützen.
 
+Sofern der optionale XML-Adapter und/oder der optionale TR-ESOR-512-Transformator $ ^{2} $ vorhanden sind, können beide in folgenden Ausprägungen vorliegen:
 
-![](markdown/tr/BSI_TR_03125_Anlage_E_V1_3/BSI_TR_03125_Anlage_E_V1_3.pdf-0015-02.png)
+- Jeweils eigenständige Komponente mit Schnittstellen zur Applikation sowie zum ArchiSafe-Modul
 
+- Jeweils eigenständige Komponente, jedoch Teil der Applikation mit Schnittstelle zum ArchiSafe-Modul
 
-**----- Start of picture text -----**<br>
-Name  ArchiveSubmissionRequest<br>Beschreibung Durch den Aufruf der Funktion  ArchiveSubmission  mit dem Eingabeparameter<br>ArchiveSubmissionRequest  wird dem aufgerufenen Modul ein oder mehrere<br>ArchiveData -Element(e) oder ein Archivinformationspaket (XAIP, LXAIP, ASiC-<br>AIP) übergeben.<br>Hierbei kann für eine effiziente Übertragung von großen Binärdaten der<br>optimierte  Nachrichtenübertragungsmechanismus  „SOAP  Message<br>Transmission Optimization Mechanism (MTOM)“ [6]  genutzt werden.<br>Details  Der Eingabeparameter  ArchiveSubmissionRequest  weist folgenden Aufbau auf<br>und kann wie folgt parametrisiert werden.<br>Name  Beschreibung<br>**----- End of picture text -----**<br>
+- XML-Adapter und TR-ESOR-512-Transformerat als eine gemeinsame Komponente, die beide Teile enthält mit Schnittstellen zur Applikation sowie zum ArchiSafe-Modul
 
+- XML-Adapter und TR-ESOR-512-Transformerat als eine gemeinsame Komponente, die beide Teile enthält und Teil der Applikation ist, mit Schnittstelle zum ArchiSafe-Modul.
 
-> 6 - Siehe https://www.w3.org/TR/soap12 mtom/ . 
+Der “ETSI TS119512 TR-ESOR Transformerat” ermöglicht Bewahrungsdiensten gemäß [eIDAS-VO], empfangene ETSI TS119512 (V1.1.2) Nachrichten $ ^{3} $ in TR-S4 Nachrichten zu transformieren. Diese Nachrichten können dann an ein angeschlossenen TR-ESOR-System $ ^{4} $ geschickt werden, ohne irgendwelche Änderungen dieses TR-ESOR-Systems.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Der Einsatz des TR-ESOR-512-Transformators wird EMPFOHLEN, sofern das TR-ESOR-Produkt mit einer TR-S.4-Schnittstelle in Europa zum Einsatz kommt und Interoperabilität mit europäischen (qualifizierten) Bewahrungsdiensten und Bewahrungsprodukten hergestellt werden soll.
 
-15 
+Diese Technische Richtlinie ist modular aufgebaut und spezifiziert in einzelnen Anlagen zum Hauptdokument die funktionalen und sicherheitstechnischen Anforderungen an die erforderlichen IT-Komponenten und Schnittstellen der TR-ESOR-Middleware. Die Spezifikationen sind strikt plattform-, produkt-, und herstellerunabhängig.
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+Das vorliegende Dokument trägt die Bezeichnung „Anlage TR-ESOR-E“ und konkretisiert die TR-ESOR-spezifischen Schnittstellen TR-S.4 auf Basis des in der [TR-03112] spezifizierten eCard-API-Frameworks sowie die TR-S.512-Schnittstelle auf Basis von [ETSI TS 119 512] in der Profilierung [TESOR-TRANS].
 
-|Name|**_`ArchiveSubmissionRequest`_**|**_`ArchiveSubmissionRequest`_**|
-|---|---|---|
-||`dss:OptionalInputs`|Ist für optionale Eingabeelemente vorgesehen.<br>(A3.1.1-1)<br>:<br>Gemäß<br>der<br>vorliegenden<br>Spezifikation<br>sollen<br>folgende<br>Elemente<br>unterstützt werden:<br>•<br>`xaip:AOID,`<br>•<br>`vr:ReturnVerificationReport,`<br>•<br>`ImportEvidence.`<br>Dabei gilt:<br>•<br>`xaip:AOID`<br>Durch die Übergabe eines`xaip:AOID`-Elementes<br>kann<br>die<br>AOID<br>von<br>der<br>aufrufenden<br>Anwendung vergeben werden. Im Regelfall fehlt<br>dieses Element und die AOID wird vom<br>aufgerufenen Modul bereitgestellt.<br>•<br>`vr:ReturnVerificationReport`<br>Durch<br>die<br>Übergabe<br>eines<br>`ReturnVerificationReport`-Elementes gemäß<br>[OASIS<br>VR]<br>bzw.<br>[eCard-2]<br>kann<br>ein<br>ausführlicher<br>Prüfbericht<br>in<br>Form<br>eines<br>`VerificationReport`-Elementes für die im<br>`XAIP`-Element<br>oder<br>im<br>unten<br>genannten<br>`ImportEvidence`-Element<br>enthaltenen<br>Signatur- bzw. Siegel- bzw. Zeitstempelobjekte<br>oder Beweisdaten angefordert werden. Bei<br>einem übergebenen`xaip:XAIP`-Element wird<br>im`Details`-Element des`IndividualReport`-<br>Elementes des zurückgelieferten Prüfberichts<br>(vgl. Abs. 3.3 in[OASIS VR]) ein`XAIPReport`-<br>Element gemäß[TR-ESOR-VR]zurückgeliefert.<br>Sofern<br>kein<br>`xaip:XAIP`<br>sondern<br>ein<br>`ArchiveData`-Element<br>und<br>im<br>`ImportEvidence`-Element (siehe unten) ein<br>Evidence Record übergeben wird, wird für jeden<br>übergebenen<br>Evidence<br>Record<br>ein<br>`EvidenceRecordReport`gem.[TR-ESOR-VR]<br>zurückgeliefert.|
+$ ^{2} $  Siehe ETSI TS 119512 TR-ESOR Transformator unter einer Open Source Lizenz.
 
+$ ^{3} $  In der Profilierung von [TR-ESOR-TRANS]
 
+$ ^{4} $  Siehe https://www.bsi.bund.de/EN/tr-esor oder https://www.bsi.bund.de/DE/tr-esor.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 9 -->
 
-16 
+# 2. Überblick
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+(A2.0-1) Als ArchiSafe-Schnittstelle muss entweder die nachfolgend spezifizierte TR-S.4-Schnittstelle implementiert sein oder die TR-S.512-Schnittstelle gemäß [ETSI TS 119 512] in der Profilierung [TR-ESOR-TRANS].
 
-|Name|**_`ArchiveSubmissionRequest`_**|**_`ArchiveSubmissionRequest`_**|
-|---|---|---|
-|||•<br>`tr:ImportEvidence`<br>Mit<br>der<br>Übergabe<br>des<br>dargestellten<br>`ImportEvidence`-Elementeskannder Import<br>von einem oder mehreren zu einer bestimmten<br>XAIP- bzw. LXAIP-Version bzw. zu den<br>übergebenen Binärdaten gehörenden Evidence<br>Records gemäß[RFC4998]oder[RFC6283]7<br>oder[TR-ESOR-ERS] angestoßen werden. Die<br>Struktur des`xaip:evidenceRecord`-Elementes<br>ist in[TR-ESOR-F]erläutert. Um Evidence<br>Records für mehrere Versionen eines XAIPs oder<br>LXAIPs importieren zu können,kanndieses<br>Element<br>mehrmals<br>auftreten.<br>Das<br>`xaip:evidenceRecord`-Elementmusshier die<br>Attribute`AOID`und`VersionID` enthalten.<br>Sofern die zu importierenden Evidence Records<br>bereits im XAIP bzw. LXAIP enthalten sind, wird<br>statt<br>des<br>Evidence<br>Records<br>hier<br>die<br>entsprechende`CredentialID`übergeben.<br>(A3.1.1-2) : Im Zuge des Imports von Evidence<br>Recordsmüssendiese von der TR-ESOR-<br>Middleware vollständig geprüft werden.<br>Dies umfasst die im entsprechenden ERS-<br>Standard<br>vorgesehenen<br>Prüfungungsschritte8, wobei die jeweiligen<br>Zertifikate der Zeitstempel vollständig bis<br>hin zu einer vertrauenswürdigen Wurzel<br>oder Vertrauensanker gemäß der vom [TR-<br>ESOR-PEPT]<br>abgeleiteten<br>und<br>veröffentlichten Preservation Policy (PEP)<br>des<br>TR-ESOR-Produktes<br>bzw.<br>Bewahrungsdienstes<br>geprüft<br>werden<br>müssen.|
-||`xaip:XAIP`|Enthält ein XML-basiertes Archivdatenobjekt gemäß<br>[TR-ESOR-F],<br>das<br>durch<br>den<br>Aufruf<br>der<br>beweiswerterhaltenden<br>Archivierung<br>zugeführt<br>werdensoll.<br>Hierbei kann es sich entweder ein XAIP (siehe<br>Abs. 3.1 in [TR-ESOR-F]) oder ein LXAIP (siehe<br>Abs. 3.2 in[TR-ESOR-F])handeln.|
-||`ArchiveData`|Enthält ein in einem beliebigen anderen Format<br>vorliegendes<br>Archivdatenobjekt.<br>Der<br>hierfür|
+(A2.0-2) Falls die TR-S.4-Schnittstelle unterstützt wird, dann müssen die im Folgenden näher aufgeführten Funktionen mit den hier beschriebenen Parameterkonstellationen unterstützt werden:
 
+• ArchiveSubmission (siehe Abs. 3.1)
 
+• ArchiveUpdate (siehe Abs. 3.2)
 
-> 7 [RFC4998] muss, [RFC6283] und [TR-ESOR-ERS] können unterstützt werden. 
+• ArchiveRetrieval (siehe Abs. 3.3)
 
-> 8Siehe Abschnitt 3.3 in [RFC4998] und Abschnitt 2.3 in [RFC6283] sowie [TR-ESOR-ERS] . 
+• ArchiveEvidence (siehe Abs. 0)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• ArchiveDeletion (siehe Abs. 0)
 
-17 
+• Verify (siehe Abs. 0)
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+• RetrieveInfo (siehe Abs. 0).
 
-|Name|**_`ArchiveSubmissionRequest`_**|**_`ArchiveSubmissionRequest`_**|
-|---|---|---|
-|||genutzte`ArchiveDataType`ist als`anyType`mit<br>einem optionalen`Type`-Attribut definiert.<br>Durch das`Type`-Attribut<br>`http://uri.etsi.org/ades/ASiC/type/ASiC-ERS`<br>wird<br>klargestellt,<br>dass<br>es<br>sich<br>um<br>einen<br>`base64Binary`-codierten9<br>ASiC-AIP-Container<br>gemäß Abs. 3.3 in[TR-ESOR-F] handelt.<br>Darüber hinaus zugelassene binäre Datentypen mit<br>dem zugehörigen Wert für das Type-Attribut sind<br>dem HINWEIS 5 zu entnehmen.<br>Weitere Übergabetypenkönnenim Rahmen einer<br>Profilierung<br>der<br>vorliegenden<br>Spezifikation<br>spezifiziert werden.|
+Falls die TR-S.4-Schnittstelle unterstützt wird, dann sollen in der Schnittstelle TR-S.4 die folgenden im vorliegenden Dokument näher aufgeführten Funktionen mit den hier beschriebenen Parameterkonstellationen unterstützt werden:
 
+• ArchiveData (siehe Abs. 0)
 
+• ArchiveTrace (siehe Abs. 3.9)
 
-## 3.1.2 Ausgabeparameter: ArchiveSubmissionResponse 
+(A2.0-3) Falls die TR-S.512-Schnittstelle unterstützt wird, dann müssen die im Folgenden näher aufgeführten Funktionen mit den in [ETSI TS 119 512] in der Profilierung [TR-ESOR-TRANS] beschriebenen Parameterkonstellationen unterstützt werden:
 
-|Name|**_`ArchiveSubmissionResponse`_**|**_`ArchiveSubmissionResponse`_**|
-|---|---|---|
-|Beschreibung|Als Antwort auf einen`ArchiveSubmissionRequest`wird ein entsprechendes<br>`ArchiveSubmissionResponse`-Element zurückgeliefert, das im Erfolgsfall einen<br>eindeutigen Identifikator des Archivdatenobjektes,die`AOID`,enthält.||
-|Details|Der Ausgabeparameter`ArchiveSubmissionResponse`ist die Antwort zum<br>Eingabeparameter`ArchiveSubmissionRequest`und weist folgenden Aufbau||
-||Name|Beschreibung|
-||`dss:Result`|Enthält die Statusinformationen und die Fehler zu<br>einer durchgeführten Aktion. Die Struktur dieses<br>Elements ist in [eCard-1] und unten näher<br>beschrieben.|
+• PreservePO (siehe [TR-ESOR-TRANS], Abs. 3.2)
 
+- UpdatePOC (siehe [TR-ESOR-TRANS], Abs. 3.3)
 
+• RetrievePO (siehe [TR-ESOR-TRANS], Abs. 3.4)
 
-> 9 - Siehe https://www.w3.org/TR/xmlschema 2/#base64Binary . 
+- DeletePO (siehe [TR-ESOR-TRANS], Abs. 3.5)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- ValidateEvidence (siehe [TR-ESOR-TRANS], Abs. 3.6)
 
-18 
+- RetrieveInfo (siehe [TR-ESOR-TRANS], Abs. 3.1).
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+Falls die TR-S.512-Schnittstelle unterstützt wird, dann sollen in der Schnittstelle TR-S.512 die folgenden im vorliegenden Dokument näher aufgeführten Funktionen mit den dort beschriebenen Parameterkonstellationen unterstützt werden:
 
-|Name|**_`ArchiveSubmissionResponse`_**|**_`ArchiveSubmissionResponse`_**|**_`ArchiveSubmissionResponse`_**|**_`ArchiveSubmissionResponse`_**|**_`ArchiveSubmissionResponse`_**|
-|---|---|---|---|---|---|
-||`dss:OptionalOutputs`||||Ist für optionale Ausgabeelemente vorgesehen.<br>(A3.1.2-1) Gemäß<br>der<br>vorliegenden<br>Spezifikationkanndas folgende Element<br>auftreten:<br>•<br>`VerificationReport`gemäß[OASIS VR]bzw.<br>[eCard-2]<br>und<br>[TR-ESOR-VR],<br>der<br>zurückgeliefert werdenmuss, sofern er explizit<br>angefordert wurde oder bei der Prüfung der<br>übergebenen Daten ein Fehler oder eine<br>Warnung aufgetreten ist und deshalb als<br>`ResultMajor`<br>ein<br>Fehlercode<br>.../resultmajor#erroroder.../resultmajor#warning<br>zurückgeliefert wird.|
-||`AOID`||||Muss,sofern die`AOID10`vom aufgerufenen Modul<br>erzeugt oder ergänzt wurde, vorhanden sein und<br>für zukünftige Zugriffe auf das Archivdatenobjekt<br>genutzt werden.|
-||Statusinformationen und Fehler bei`ArchiveSubmissionResponse`(vgl.[eCard-<br>1]Abschnitt 4.1 und 4.2).|||||
-||Name||Fehlercode|||
-||`ResultMajor`||/resultmajor#ok<br>/resultmajor#error<br>/resultmajor#warning|||
-||`ResultMinor`||/resultminor/al/common#noPermission<br>/resultminor/al/common#internalError<br>/resultminor/al/common#parameterError<br>/resultminor/arl/lowSpaceWarning<br>/resultminor/arl/noSpaceError<br>/resultminor/arl/existingAOID<br>/resultminor/arl/notSupported<br>/resultminor/arl/unknownArchiveDataType<br>/resultminor/arl/XAIP_NOK<br>/resultminor/arl/XAIP_NOK_EXPIRED<br>/resultminor/arl/XAIP_NOK_SUBMTIME<br>/resultminor/arl/XAIP_NOK_SIG<br>/resultminor/arl/XAIP_NOK_ER<br>/resultminor/sal#invalidSignature|||
+• Search (siehe [TR-ESOR-TRANS], Abs. 3.7)
 
+• RetrieveTrace (siehe [ETSI TS 119 512] Abs. 5.3.7).
 
+<!-- page: 10 -->
 
-> 10Die AOID (Archive Object Identifier) im vorliegenden Dokument entspricht dem POID (Preservation Object Identifier) aus [ETSI TS 119 512] . 
+![Figure](images/image_000003_a71c5bc16c8f063b.png)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+![Abbildung 3: Umsetzung der IT-Referenzarchitektur auf Basis des eCard-API-Frameworks.](images/image_000004_34f4d505c6e0c95d.png)
 
-19 
+*Abbildung 3: Umsetzung der IT-Referenzarchitektur auf Basis des eCard-API-Frameworks.*
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+Wie in Abbildung 1 und Abbildung 3 angedeutet, werden bei der vollständigen Umsetzung der IT-Referenzarchitektur auf Basis des eCard-API-Frameworks
 
-## 3.2 Funktion: ArchiveUpdate 
+1. die Schnittstellen des Krypto-Moduls gemäß des eCard-API-Frameworks (Technische Richtlinie des [TR-03112]) realisiert und auch die Schnittstellen des ArchiSafe-, ArchiSig-Modul und
 
-Mit dem Funktionseingabeparameter `ArchiveUpdateRequest` wird eine neue Version für ein bereits abgelegtes Archivdatenobjekt erzeugt. Hierbei werden die bereits abgelegten Daten nicht verändert, sondern es wird lediglich zusätzlich eine neue Version hinzugefügt. 
+<!-- page: 11 -->
 
-Wie in Abbildung 3 und Abbildung 4 ersichtlich, wird diese Funktion neben der hier betrachteten Schnittstelle TR-S.4 auch in TR-S.2 (vgl. Abs. 5.2) und TR-S.6 (vgl. Abs. 5.5) genutzt. 
+ECM-/Langzeitspeichers nutzen die gleichen grundlegenden Schnittstellentypen (dss:RequestBaseType und dss:ResponseBaseType) aus [OASIS-DSS], die auch bei den Signatur- und Verschlüsselungsfunktionen aus [eCard-2] genutzt werden.
 
-## 3.2.1 Eingabeparameter: ArchiveUpdateRequest 
+Die URI-Fehlercodes in den Rückgaben der nicht bereits in der Technischen Richtlinie des [TR-03112] definierten Funktionen haben das Präfix http://www.bsi.bund.de/tr-esor/api/1.3, welches um entsprechende Bezeichner ergänzt wird. Dieser Namensraum ist in den visualisierten XML-Strukturen am Kürzel „tr“ erkennbar.
 
-|Name|**_`ArchiveUpdateRequest`_**|**_`ArchiveUpdateRequest`_**|
-|---|---|---|
-|Beschreibung|Durch den Aufruf der Funktion`ArchiveUpdate`wird eine neue Version für ein<br>bereits abgelegtes Archivdatenobjekt erzeugt (vgl.[TR-ESOR-M.1]). Die<br>Beschreibung der neuen Version wird dabei mit Hilfe des Eingabeparameters<br>`ArchiveUpdateRequest`vorgegeben.||
-|Details|Der Eingabeparameter`ArchiveUpdateRequest`weist folgenden Aufbau auf und<br>kann wie folgt parametrisiert werden.||
-||Name|Beschreibung|
-||`dss:OptionalInputs`|Ist für optionale Eingabeelemente vorgesehen.<br>**(A3.2.1-1) : **<br>Gemäß<br>der<br>vorliegenden<br>Spezifikationsollenhier die unter (A3.1.1-1)<br>spezifizierten optionalen Eingabeelemente<br>`AOID`,<br>`ReturnVerificationReport`<br>und<br>`ImportEvidence`unterstützt werden.|
-||`xaip:DXAIP`|Enthält<br>ein<br>ergänzendes<br>XML-basiertes<br>Archivdatenobjekt (Delta-XAIP) gemäß ([TR-ESOR-<br>F], Abs. 3.1.6) bzw. (Delta-LXAIP) gemäß ([TR-ESOR-<br>F], Abs. 3.2.2) das ein neues`versionManifest`, die<br>Vorgängerversion, Verweise auf unverändert aus<br>dieser übernommene Objekte und die zu ergänzenden<br>Elemente enthält, die in einer neuen Version eines<br>bereits<br>abgelegten<br>Archivdatenobjektes<br>ergänzt<br>werden sollen.|
+Im Fall der Abbildung 2 und Abbildung 4 wird die obere Schnittstelle gemäß [ETSI TS 119 512], Kap. 5 auf Basis von [OASIS DSS-X], Core 2.0 realisiert.
 
+Falls die in diesem Dokument beschriebenen Schnittstellen und Funktionen asynchron genutzt werden sollen, kann dies unter Verwendung der hierfür vorgesehenen Mechanismen aus [OASIS-Async] realisiert werden.
 
+In den folgenden Abschnitten findet sich eine XML-basierte Spezifikation der Funktionen zur Beweiswerterhaltung kryptographisch signierter Dokumente. Hierbei werden die Funktionen der ArchiSafe-Schnittstelle (TR-S.4) in Abschnitt 3 und der TR-S.512-Schnittstelle in Abschnitt 0 spezifiziert. In Abschnitt 5 findet sich eine Beschreibung der internen Schnittstellen der TR-ESOR-Middleware, die auf die vorherige Spezifikation der Funktionen in Abschnitt 3 Bezug nimmt. In Abschnitt 6 sind die verwendeten Fehlercodes zusammengefasst und näher erläutert und in Abschnitt 7 finden sich schließlich die normativen XML-Schema- und WSDL-Spezifikationen für die in Abschnitt 3 spezifizierte ArchiSafe-Schnittstelle (TR-S.4).
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## HINWEIS 1
 
-20 
+In der vorliegenden TR-ESOR-Version1.3 werden die drei Begriffe „(beweiswerterhaltende) Langzeitspeicherung“, „(beweiswerterhaltende) Bewahrung“ und „(beweiswerterhaltende) Archivierung“ synonym verwendet. Ebenso werden die drei Begriffe „Archivinformationspaket (AIP)“, „Archivinformationscontainer“ und „Archivdatenobjekt“ sowie die Begriffe „aufbewahren“ und „archivieren“ synonym verwendet.
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+## HINWEIS 2
 
-## 3.2.2 Ausgabeparameter: ArchiveUpdateResponse 
+TR-ESOR spezifiziert ein Bewahrungsprodukt (engl. Preservation Product) gemäß [ETSI SR 019 510], [ETSI TS 119511] und [ETSI TS 119512] und [eIDAS-VO].
 
-|Name|**_`ArchiveUpdateResponse`_**|**_`ArchiveUpdateResponse`_**|
-|---|---|---|
-|Beschreibung|Als Antwort auf einen`ArchiveUpdateRequest`wird ein entsprechendes<br>`ArchiveUpdateResponse`-Element zurückgeliefert, das im Erfolgsfall einen im<br>Kontext einer`AOID`eindeutigen Identifikator der neuen Version des<br>Archivdatenobjektes, die`VersionID`, enthält.||
-|Details|Der Ausgabeparameter`ArchiveUpdateResponse`weist folgenden Aufbau auf<br>und kann wie folgt parametrisiert werden.||
-||Name|Beschreibung|
-||`dss:Result`|Enthält die Statusinformationen und die Fehler zu<br>einer durchgeführten Aktion. Die Struktur dieses<br>Elements ist in[eCard-1]und unten näher<br>beschrieben.|
-||`dss:OptionalOutputs`|Ist für optionale Ausgabeelemente vorgesehen.<br>**(A3.2.2-1) :**<br>Gemäß<br>der<br>vorliegenden<br>Spezifikationkanndas folgende Element<br>auftreten:<br>•<br>`VerificationReport`gemäß[OASIS VR]<br>bzw.[eCard-2]und[TR-ESOR-VR], der<br>zurückgeliefert werdenmuss, sofern er<br>explizit angefordert wurde oder bei der<br>Prüfung der übergebenen Daten ein Fehler<br>oder eine Warnung aufgetreten ist und<br>deshalb als`ResultMajor`ein Fehlercode<br>.../resultmajor#error<br>oder<br>.../resultmajor#warningzurückgeliefert wird.|
-||`VersionID`|Ist im Erfolgsfall vorhanden und enthält den<br>bezüglich des über die<br>`AOID`identifizierten<br>Archivdatenobjektes<br>eindeutigen<br>Versions-<br>Identifikator. Die`VersionID`sollin der Form v1, v2,<br>… vxgebildet werden.|
-||Statusinformationen und Fehler bei`ArchiveUpdateResponse`(vgl.[eCard-1]<br>Abs. 4.1 und Abs. 4.2).||
+Die TR 03125 TR-ESOR ist in [ETSI SR 019510] in dem Kapitel 4.7.3 und 5.2 und B3.2 beschrieben. Die in TR-ESOR erforderlichen grundlegenden Bewahrungstechniken, z. B. das Bewahrungsprotokoll, das Beweisdaten-Format Evidence Record, die Archivdatenobjekt-Format (L)XAIP und ASiC-AIP sind in der ETSI-Publikation [ETSI TS 119512] als normative Elemente enthalten.
 
+## HINWEIS 3
 
+Die obere TR-ESOR-Eingangsschnittstelle TR-S.4 oder die TS119512-Eingangsschnittstelle TR-S.512 gemäß der „Preservation-API“ in [ETSI TS 119 512] in der Profilierung von [TR-ESOR-TRANS], die logisch äquivalent zur Eingangsschnittstelle S.4 gemäß [TR-ESOR-E] ist wie in der Tabelle 2 in [TR-ESOR-E], Kapitel 4.1 dargestellt, muss benutzt werden. Eine andere Eingangs-Schnittstelle anstelle von TR-S.4 bzw. TR-S.512 ist nicht erlaubt (vgl. A7.1-1 in [TR-ESOR]).
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## HINWEIS 4
 
-21 
+In der vorliegenden TR-ESOR-Version 1.3 umfasst der Begriff „Archivinformationscontainer“ (AIP) in allen TR-ESOR-Anhängen:
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+a) das Archivdatenobjekt „XAIP“ gem. [TR-ESOR-F], Kap. 3.1 als auch
 
-|Name||**_`ArchiveUpdateResponse`_**|**_`ArchiveUpdateResponse`_**|
-|---|---|---|---|
-||Name|Fehlercode||
-||`ResultMajor`|•<br>•<br>•|/resultmajor#ok<br>/resultmajor#error<br>/resultmajor#warning|
-||`ResultMinor`|•<br>•<br>•<br>•<br>•<br>•<br>•<br>•<br>•<br>•<br>•<br>•<br>•<br>•<br>•<br>•|/resultminor/al/common#noPermission<br>/resultminor/al/common#internalError<br>/resultminor/al/common#parameterError<br>/resultminor/arl/lowSpaceWarning<br>/resultminor/arl/noSpaceError<br>/resultminor/arl/existingPackageInfoWarning<br>/resultminor/arl/notSupported<br>/resultminor/arl/DXAIP_NOK<br>/resultminor/arl/DXAIP_NOK_AOID<br>/resultminor/arl/DXAIP_NOK_EXPIRED<br>/resultminor/arl/DXAIP_NOK_SUBMTIME<br>/resultminor/arl/DXAIP_NOK_SIG<br>/resultminor/arl/XAIP_NOK_ER<br>/resultminor/arl/DXAIP_NOK_ID<br>/resultminor/arl/DXAIP_NOK_Version<br>/resultminor/sal#invalidSignature|
+b) das logische XAIP „LXAI“ gem. [TR-ESOR V1.3], Kap. 3.2 und
 
+c) das „ASiC-AIP“ gem. [TR-ESOR-F], Kap. 3.3 auf Basis von [ETSI EN 319162-1].
 
+In TR-ESOR Version V1.3 wird zwischen XAIP, LXAIp und ASiC-AIP differenziert.
 
-## 3.3 Funktion: ArchiveRetrieval 
+Mit (L)XAIP wird XAIP oder LXAIP bezeichnet.
 
-Mit dem Funktionseingabeparameter `ArchiveRetrievalRequest` wird das zu einer übergebenen `AOID` und `VersionID` gehörende physische XAIP-Archivdatenobjekt gemäß [TR-ESOR-F ], Abs. 3.1, das logische `XAIP` gemäß [TR-ESOR-F ], Abs. 3.2, oder das ASiC-AIP gemäß [TR-ESOR-F ], Abs. 3.3 über die TR-ESORMiddleware aus dem ECM-/Langzeitspeichersystem ausgelesen. 
+<!-- page: 12 -->
 
-Wie in Abbildung 3 und Abbildung 4 ersichtlich, wird diese Funktion neben der hier betrachteten Schnittstelle TR-S.4 in ähnlicher Weise auch in den Schnittstellen TR-S.2 (vgl. Abs. 5.2) und TR-S.5 (vgl. Abs. 5.4) genutzt. 
+# HINWEIS 5
 
-Bundesamt für Sicherheit in der Informationstechnik 
+In dieser TR-ESOR Version 1.3 ist “BIN” beschränkt auf die folgenden Bewahrungsobjekt-Formate (engl. preservation object formats):
 
-22 
+- CAdES gemäß [ETSI TS 119 512], Annex A.1.1 (http://uri.etsi.org/ades/CAdES). Sofern kein MIME Type gesetzt ist, wird als Default application/cms verwendet;
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+- XAdES gemäß [ETSI TS 119 512], Annex A.1.2 (http://uri.etsi.org/ades/XAdES). Sofern kein MIME Type gesetzt ist, wird als Default application/xml verwendet;
 
-## 3.3.1 Eingabeparameter: ArchiveRetrievalRequest 
+- PAdES gemäß [ETSI TS 119 512], Annex A.1.3 (http://uri.etsi.org/ades/PAdES). Sofern kein MIME Type gesetzt ist, wird als Default application/pdf verwendet;
 
-|Name|**_`ArchiveRetrievalRequest`_**|**_`ArchiveRetrievalRequest`_**|
-|---|---|---|
-|Beschreibung|Durch den Aufruf der Funktion<br>`ArchiveRetrieval`wird ein im<br>Langzeitspeicher abgelegtes Archivdatenobjekt ausgelesen und zurückgeliefert.<br>Hierbei kann für eine effiziente Übertragung von großen Binärdaten der<br>optimierte<br>Nachrichtenübertragungsmechanismus<br>„SOAP<br>Message<br>Transmission Optimization Mechanism (MTOM)“11genutzt werden.||
-|Details|Der Eingabeparameter`ArchiveRetrievalRequest`weist folgenden Aufbau auf<br>und kann wie folgt parametrisiert werden.||
-||Name|Beschreibung|
+- ASiC-E gemäß [ETSI TS 119 512], Annex A.1.4 (http://uri.etsi.org/ades/ASiC/type/ASiC-E). Sofern kein MIME Type gesetzt ist, wird als Default application/vnd.etsi.asic-e+zip verwendet;
 
+- ASiC-S gemäß [ETSI EN 319 162] (http://uri.etsi.org/ades/ASiC/type/ASiC-S). Sofern kein MIME Type gesetzt ist, wird als Default application/vnd.etsi.asic-s+zip verwendet.
 
+- DigestList gemäß [ETSI TS 119 512], Annex A.1.6 (http://uri.etsi.org/19512/format/DigestList). Sofern kein MIME Type gesetzt ist, wird als Default application/xml verwendet;
 
-> 11 - Siehe https://www.w3.org/TR/soap12 mtom/ . 
+- ASiC-ERS (in TR-ESOR v1.3 mit ASiC-AIP bezeichnet) gemäß [TR-ESOR-F], Kapitel 3.3 und gemäß [ETSI TS 119 512], Annex A.3.1 (http://uri.etsi.org/ades/ASiC/type/ASiC-ERS).
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Im Falle Upload/Download-Funktion ist zusätzlich nachfolgendes Format erlaubt:
 
-23 
+- Binärdaten (BIN) als “Octet Stream”, die ausschließlich in den ECM-/Langzeitspeicher mit “Upload-Request” gespeichert werden, – aber nur sofern:
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+a) verbunden mit einem korrespondierenden LXAIP und dort referenziert gem. [TR-ESOR-F], Kap. 3.2, b) ggf. mit “Download-Request“ ausgelesen werden, – verbunden mit einem korrespondierenden LXAIP, das mit der „ArchiveRetrieval“-Funktion ausgelesen wurde, – oder eingebettet in einem XAIP und ausgelesen mit der „ArchivRetrieval“-Funktion.
 
-|Name|**_`ArchiveRetrievalRequest`_**|**_`ArchiveRetrievalRequest`_**|
-|---|---|---|
-||`dss:OptionalInputs`|Ist für optionale Eingabeelemente vorgesehen.<br>(A3.3.1-1) :<br>Gemäß<br>der<br>vorliegenden<br>Spezifikation<br>sollen<br>die<br>folgenden<br>optionalen Eingabeelemente unterstützt<br>werden:<br>•<br>`pres:POFormat`<br>•<br>`tr:IncludeERS.`<br>`pres:POFormat`12 – gibt das AIP-Format an, wobei<br>folgende Formate definiert sind:<br>•<br>`http://www.bsi.bund.de/tr-`<br>`esor/xaip/1.3` – für ein XAIP gem. Abs. 3.1<br>in[TR-ESOR-F],<br>•<br>`http://www.bsi.bund.de/tr-`<br>`esor/lxaip/1.3` – für ein „logisches XAIP“<br>gem. Abs. 3.2 in[TR-ESOR-F],<br>•<br>`http://uri.etsi.org/ades/ASiC/typ`<br>`e/ASiC-ERS `– für einen base64Binary-<br>codierten ASiC-AIP-Container gem. Abs. 3.3 in<br>[TR-ESOR-F]in einem`PO`-Element gemäß<br>[ETSI TS 119 512],<br>das<br>im<br>`dss:OptionalOutputs`-Element<br>des<br>`ArchiveRetrievalResponse`<br>zurückgeliefert wird.<br>Sollte das Element `POFormat` ausgelassen werden,<br>so<br>ist<br>`http://www.bsi.bund.de/tr-`<br>`esor/xaip/1.3` standardmäßig gesetzt.<br>`tr:IncludeERS`<br>–<br>gibt<br>an,<br>dass<br>das<br>zurückgelieferte XAIP oder das logische XAIP<br>(LXAIP) oder das ASiC-AIP den bzw. die<br>entsprechenden<br>Evidence<br>Record(s)<br>im<br>angegebenen Format (vgl. `ERSFormat`,Seite 28)<br>enthaltensoll.<br>Dieser bzw. diese Evidence Record(s) wird bzw.<br>werden<br>bei<br>XAIP<br>bzw.<br>LXAIP<br>im<br>dafür<br>vorgesehenen<br>`xaip:credential/xaip:EvidenceRecord`<br>Element oder im Fall ASiC-AIP im ASiC-AIP-Container<br>gem. Abs. 3.3 in[TR-ESOR-F]zurückgeliefert.<br>**(A3.3.1-2)**<br>**:**<br>Das<br>`VersionID`-Attribut des<br>`xaip:EvidenceRecord`Elementesmuss<br>auf die entsprechende Version verweisen.|
+c) Der Upload von XAIP oder LXAIP oder ASiC-AIP ist nicht zugelassen.
 
+# HINWEIS 6
 
+TR-ESOR spezifiziert ein Bewahrungsprodukt (engl. Preservation Product) gemäß [ETSI SR 019 510], [ETSI TS 119 511] und [ETSI TS 119 512] und [eIDAS-VO].
 
-> 12Das POFormat-Element ist in [ETSI TS 119 512] folgendermaßen definiert: <element name="POFormat" type="anyURI"/>. 
+Die TR 03125 TR-ESOR ist in [ETSI SR 019 510] in dem Kapitel 4.7.3 und 5.2 und B3.2 beschrieben. Die in TR-ESOR erforderlichen grundlegenden Bewahrungstechniken, z.B. das Bewahrungsprotokoll, das Beweisdaten-Format Evidence Record, die Archivdatenobjekt-Format (L)XAIP und ASiC-AIP sind in der ETSI-Publikation [ETSI TS 119 512] als normative Elemente enthalten, (siehe Tabelle darunter):
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 2: Bewahrungstechniken
 
-24 
+<table><tr><td>Bewahrungstechnik</td><td>ETSI TS 119 512</td><td>Verbindlichkeitsgrad N=normativ O=optional C=conditional</td><td>TR-ESOR Dokument</td><td>Verbindlichkeitsgrad N=normativ O=optional C=conditional</td></tr><tr><td>Bewahrungsprotokoll („Preservation Protocol“): TR-S.512</td><td>Kapite 1 5.3</td><td>N</td><td>[TR-ESOR-E], Kap. 4</td><td>C Auswahl: TR-S.512</td></tr><tr><td>Beweisdaten-Format („Preservation Evidence Format“): Evidence Record</td><td>A.2.2 bzw. A2.3</td><td>N</td><td>[TR-ESOR-F], Kap. 5.5, [TR-ESOR-ERS]</td><td>N</td></tr><tr><td>Archivdatenobjekt-Format „...Data Object Format” XAIP</td><td>A.1.5 und A.3.2</td><td>N</td><td>[TR-ESOR-F], Kap. 3.1 und 3.2</td><td>N</td></tr></table>
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+<!-- page: 13 -->
 
-|Name|**_`ArchiveRetrievalRequest`_**|**_`ArchiveRetrievalRequest`_**|**_`ArchiveRetrievalRequest`_**|
-|---|---|---|---|
-|||||
-||||Sofern<br>das<br>`versionManifest`<br>nicht<br>kryptographisch geschützt ist,mussmit einem<br>`unprotectedObjectPointer`-Element<br>im<br>entsprechenden<br>`versionManifest`<br>auf<br>die<br>`credentialID`des`xaip:credential`-Elementes<br>verwiesen werden.<br>Umgekehrtmussauf die vom Evidence Record<br>geschützten Datenobjekte im`relatedObjects`-<br>Attribut<br>des<br>`xaip:credential`-Elementes<br>verwiesen werden.|
-||`AOID`||Enthält<br>den<br>eindeutigen<br>Identifikator<br>des<br>angeforderten Archivdatenobjektes.|
-||`VersionID`||Kanneine Folge von Versions-Identifikatoren<br>enthalten, durch die angegeben wird, welche<br>Versionen des Archivdatenobjektes XAIP bzw.<br>LXAIP genau zurückgeliefert werden sollen.<br>Sofern das`VersionID`-Element nicht angegeben<br>ist, werden die zur letzten Version gehörigen<br>Datenobjekte<br>und<br>Verwaltungsinformationen<br>eines XAIPs bzw. LXAIPs zurückgeliefert.<br>Durch<br>die<br>Angabe<br>von<br>`all`<br>werden<br>alle<br>existierenden<br>Versionen<br>eines<br>Archivdatenobjektes zurückgeliefert.|
+<table><tr><td>Bewahrungstechnik</td><td>ETSI TS 119 512</td><td>Verbindlichkeitsgrad N=normativ O=optional C=conditional</td><td>TR-ESOR Dokument</td><td>Verbindlichkeitsgrad d N=normativ O=optional C=conditional</td></tr><tr><td>Archivdatenobjekt-Format „...Data Object Format” LXAIP</td><td>A.1.5 und A.3.2</td><td>N</td><td>[TR-ESOR-F], Kap. 3.1 und 3.2</td><td>C</td></tr><tr><td>Archivdatenobjekt-Format „...Data Object Format” ASiC-E/ASiC-ERS</td><td>A.1.4 und A.3.1</td><td>N</td><td>[TR-ESOR-F], Kap. 3.3</td><td>C</td></tr><tr><td>Versionierung von Archivinformationspaketen (“Preservation Object Container”)</td><td>E</td><td>C</td><td>[TR-ESOR-E], Kap. 3.2 [TR-ESOR-F], Kap. 3.1.6 und 3.2.2</td><td>N</td></tr></table>
 
+# HINWEIS 7.
 
+Im folgenden Text umfasst der Begriff „Digitale Signatur“:
 
-## 3.3.2 Ausgabeparameter: ArchiveRetrievalResponse 
+- „fortgeschrittene elektronische Signaturen“ gemäß [eIDAS-VO], Artikel 3 Nr. 11,
 
-|Name|**_`ArchiveRetrievalResponse`_**|**_`ArchiveRetrievalResponse`_**|
-|---|---|---|
-|Beschreibung|Als Antwort auf einen`ArchiveRetrievalRequest`wird ein entsprechendes<br>`ArchiveRetrievalResponse`-Element zurückgeliefert, welches im Erfolgsfall<br>das angeforderte Archivdatenobjekt (L)XAIP im`xaip:XAIP`-Format gem.[TR-<br>ESOR-F]oder in dem`PO`-element gem.[ETSI TS 119 512] (als ein base64Binary-<br>codierter ASiC-E-Container gem. Abs. 3.3 in[TR-ESOR-F])enthält.||
-|Details|Der Ausgabeparameter`ArchiveRetrievalResponse`weist folgenden Aufbau auf<br>und kann wie folgt parametrisiert werden.||
-||Name|Beschreibung|
+- „qualifizierte elektronische Signaturen“ gemäß [eIDAS-VO], Artikel 3 Nr. 12,
 
+- „fortgeschrittenen elektronische Siegel“ gemäß [eIDAS-VO], Artikel 3 Nr. 26 und
 
+- „qualifizierte elektronische Siegel“ gemäß [eIDAS-VO], Artikel 3 Nr. 27.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Insofern umfasst der Begriff „digital signierte Dokumente“ sowohl solche, die fortgeschrittene elektronische Signaturen oder Siegel bzw. qualifizierte elektronische Signaturen oder Siegel tragen.
 
-25 
+Mit dem Begriff der „kryptographisch signierten Dokumente“ sind in dieser TR neben:
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+- den gemäß [eIDAS-VO], Artikel 3 Nr. 12 qualifiziert signierten,
 
-|Name|**_`ArchiveRetrievalResponse`_**|**_`ArchiveRetrievalResponse`_**|**_`ArchiveRetrievalResponse`_**|**_`ArchiveRetrievalResponse`_**|
-|---|---|---|---|---|
-||`dss:Result`|||Enthält die Statusinformationen und die Fehler zu<br>einer durchgeführten Aktion. Die Struktur dieses<br>Elements ist in[eCard-1]und weiter unten näher<br>beschrieben.<br>Sofern nur ein Teil der angeforderten Versionen<br>des Archivdatenobjektes zurückgeliefert werden<br>konnte,<br>wird<br>dies<br>durch<br>den<br>Fehlercode<br>.../resultminor/arl/requestOnlyPartlySuccessfulWarni<br>ngangezeigt.|
-||`dss:OptionalOutputs`|||Ist für optionale Ausgabeelemente vorgesehen, die<br>im Rahmen einer Profilierung der vorliegenden<br>Spezifikation definiert werdensollen.<br>Insbesondere kann hier ein`PO`-Element gemäß<br>[ETSI TS 119 512]enthalten sein, das ein<br>base64Binary-codiertes ASiC-AIP gemäß Abs. 3.3<br>in[TR-ESOR-F]enthält, sofern dieses angefordert<br>wird.|
-||`xaip:XAIP`|||Sofern kein Fehler aufgetreten ist, wird das<br>angeforderte<br>XML-basierte<br>Archivdatenobjekt<br>(XAIP<br>oder<br>LXAIP)<br>gemäß<br>[TR-ESOR-F]<br>zurückgeliefert.|
-||Statusinformationen und Fehler bei`ArchiveRetrievalResponse`(vgl.[eCard-<br>1]).||||
-||Name|Fehlercode|||
-||`ResultMajor`|•<br>•<br>•|/resultmajor#ok<br>/resultmajor#error<br>/resultmajor#warning||
-||`ResultMinor`|•<br>•<br>•<br>•<br>•<br>•<br>•<br>•|/resultminor/al/common#noPermission<br>/resultminor/al/common#internalError<br>/resultminor/al/common#parameterError<br>/resultminor/arl/unknownAOID<br>/resultminor/arl/notSupported<br>/resultminor/arl/requestOnlyPartlySuccessfulWarning<br>/resultminor/arl/unknownVersionID13<br>/resultminor/arl/unknownPOFormat||
+- den gemäß [eIDAS-VO], Artikel 3 Nr. 27 qualifiziert gesiegelten oder
 
+- den gemäß [eIDAS-VO], Artikel 3 Nr. 34 qualifiziert zeitgestempelten Dokumenten (im Sinne der eIDAS-Verordnung)
 
+## auch
 
-> 13 Im `ResultMessage` -Element soll die problematische `VersionID` zurückgeliefert werden. 
+- Dokumente mit einer fortgeschrittenen Signatur gemäß [eIDAS-VO], Artikel 3 Nr. 11 oder
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- mit einem fortgeschrittenen Siegel gemäß [eIDAS-VO], Artikel 3 Nr. 26 oder
 
-26 
+- mit einem elektronischen Zeitstempel gemäß [eIDAS-VO], Artikel 3 Nr. 33 erfasst,
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+wie sie oft in der internen Kommunikation von Behörden entstehen.
 
-## 3.4 Funktion: ArchiveEvidence 
+Nicht gemeint sind hier Dokumente mit einfachen Signaturen oder Siegeln basierend auf anderen (z. B. nicht-kryptographischen) Verfahren.
 
-Mit dem Funktionseingabeparameter `ArchiveEvidenceRequest` werden die zugehörigen technischen Beweisdaten (Evidence Records gemäß [RFC4998] oder [RFC6283][14 ] oder mit der Profilierung aus [TR-ESORERS] ) für ein beweiswerterhaltend aufbewahrtes und über ein `AOID` -Element adressiertes Archivdatenobjekt zurückgeliefert. 
+<!-- page: 14 -->
 
-Wie in Abbildung 3 und Abbildung 4 ersichtlich, wird diese Funktion neben der hier betrachteten Schnittstelle TR-S.4 auch in TR-S.6 (vgl. Abs. 5.5) genutzt. 
+# 3. Funktionen der ArchiSafe-Schnittstelle (TR-S.4)
 
-## 3.4.1 Eingabeparameter: ArchiveEvidenceRequest 
+In diesem Abschnitt findet sich eine XML-basierte Spezifikation der Funktionen und deren Eingabe- und Ausgabeparameter der TR-ESOR-Middleware an der ArchiSafe-Schnittstelle TR-S.4:
 
-|Name|**_`ArchiveEvidenceRequest`_**|**_`ArchiveEvidenceRequest`_**|
-|---|---|---|
-|Beschreibung|Durch den Aufruf der Funktion<br>`ArchiveEvidence`können für ein<br>beweiswerterhaltend abgelegtes Archivdatenobjekt technische Beweisdaten in<br>Form von Evidence Records gemäß[RFC4998]oder[RFC6283]15oder in der<br>Profilierung gem.[TR-ESOR-ERS]angefordert werden.||
-|Details|Der Eingabeparameter`ArchiveEvidenceRequest`weist folgenden Aufbau auf<br>und kann wie folgt parametrisiert werden.||
-||Name|Beschreibung|
+- Funktion ArchiveSubmission mit den Parametern ArchiveSubmissionRequest und ArchiveSubmissionResponse (siehe Abs. 3.1)
 
+- Funktion ArchiveUpdate mit den Parametern ArchiveUpdateRequest und ArchiveUpdateResponse (siehe Abs. 3.2)
 
+- Funktion ArchiveRetrieval mit den Parametern ArchiveRetrievalRequest und ArchiveRetrievalResponse (siehe Abs. 3.3)
 
-> 14 **[RFC4998]** muss, **[RFC6283]** kann unterstützt werden. 
+- Funktion ArchiveEvidence mit den Parametern ArchiveEvidenceRequest und ArchiveEvidenceResponse (siehe Abs. 0)
 
-> 15 **[RFC4998]** muss, **[RFC6283]** kann unterstützt werden. 
+- Funktion ArchiveDelete mit den Parametern ArchiveDeletionRequest und ArchiveDeletionResponse (siehe Abs. 0)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- Funktion ArchiveData mit den Parametern ArchiveDataRequest und ArchiveDataResponse (siehe Abs. 0)
 
-27 
+- Funktion Verify mit den Parametern VerifyRequest und VerifyResponse (siehe Abs. 0)
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+- Funktion RetrieveInfo mit den Parametern RetrieveInfoRequest und RetrieveInfoResponse (siehe Abs. 0)
 
-|Name|**_`ArchiveEvidenceRequest`_**|**_`ArchiveEvidenceRequest`_**|**_`ArchiveEvidenceRequest`_**|
-|---|---|---|---|
-||`dss:OptionalInputs`||Ist für optionale Eingabeelemente vorgesehen.<br>**(A3.4.1-1):**<br>Gemäß<br>der<br>vorliegenden<br>Spezifikation<br>soll<br>das<br>folgende<br>Element<br>unterstützt werden:<br>Mit dem Element`tr:ERSFormat`vom Typ`anyURI`<br>kann das gewünschte Format der zurückgelieferten<br>Evidence<br>Records<br>angegeben<br>werden,<br>wobei<br>folgende URIs vorgesehen sind:<br>•<br>urn:ietf:rfc:4998<br>für<br>`ASN.1-`basierte<br>Evidence Records gem.[RFC4998]oder<br>•<br>urn:ietf:rfc:6283 für XML-basierte Evidence<br>Records gem.[RFC6283]oder<br>•<br>http://www.bsi.bund.de/SharedDocs/Down<br>loads/DE/BSI/Publikationen/TechnischeRi<br>chtlinien/TR03125/BSI_TR_03125_Anlage_<br>ERS_V1_2.html#Basis-ERS-Profil gem.[TR-<br>ESOR-ERS]oder<br>•<br>http://www.bsi.bund.de/SharedDocs/Down<br>loads/DE/BSI/Publikationen/TechnischeRi<br>chtlinien/TR03125/BSI_TR_03125_Anlage_<br>ERS_V1_2.html#Basis-XERS-Profil<br>gem.<br>[TR-ESOR-ERS].<br>Fehlt das `ERSFormat`-Element, so werden ASN.1-<br>basierteEvidence Recordsgemäß[RFC4998]in der<br>ProfilierungBasis-ERS-Profilegem.[TR-ESOR-<br>ERS]zurückgeliefert.|
-||`AOID`||Ist der eindeutige Identifikator des angeforderten<br>Archivdatenobjektes.|
-||`VersionID`||Kannmehrfach auftreten und angeben, für welche<br>Versionen eines über die`AOID`identifizierten<br>Archivdatenobjektes XAIP bzw. LXAIP Evidence<br>Records zurückgeliefert werden sollen.<br>Sofern das`VersionID`-Element nicht angegeben ist,<br>wird der Beweisdatensatz für die aktuelle Version<br>des XAIP bzw. des LXAIP zurückgeliefert.<br>Durch die Angabe von`all`werden Evidence Records<br>für<br>alle<br>existierenden<br>Versionen<br>eines<br>Archivdatenobjektes zurückgeliefert.|
+- Funktion ArchiveTrace mit den Parametern ArchiveTraceRequest und ArchiveTraceResponse (siehe Abs. 3.9)
 
+Die graphische Darstellung der Schnittstellen in diesem Kapitel wurde - analog zur Spezifikation des eCard-API-Frameworks (siehe z. B. [eCard-2]) - mit einem XML-Viewer erstellt und dient lediglich der Veranschaulichung der XML-Strukturen. Die normative Spezifikation der Schnittstellen ist durch das XML-Schema bzw. die darauf aufbauende WSDL-Spezifikation (siehe Abs. 8) gegeben.
 
+## 3.1 Funktion: ArchiveSubmission
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Mit dem Funktionsparameter ArchiveSubmissionRequest wird dem aufgerufenen Modul ein Archivdatenobjekt zur Ablage übergeben und das aufrufende Modul erhält im Erfolgsfall in dem Ausgabeparameter ArchiveSubmissionResponse eine AOID zurück, mit der später wieder auf das archivierte Objekt oder die zugehörigen technischen Beweisdaten zugegriffen werden kann. Hierbei kann im xaip:XAIP-Element entweder ein physisches XAIP (siehe Abs. 3.1 in [TR-ESOR-F]) oder ein logisches XAIP (LXAIP) (siehe Abs. 3.2 in [TR-ESOR-F]) übergeben werden. Alternativ können im ArchiveData-Element binäre Nutzdaten übergeben werden. Hierbei wird der Typ des übergebenen Datenobjektes durch das Type-Attribut näher bestimmt. Dabei kann insbesondere ein base64Binary-codierter $ ^{5} $ ASiC-AIP-Container gemäß Abs. 3.3 in [TR-ESOR-F] mit einem Type=http://uri.etsi.org/ades/ASiC/type/ASiC-ERS Attribut übergeben werden.
 
-28 
+Wie in Abbildung 3 oder Abbildung 4 ersichtlich, wird diese Funktion neben der hier betrachteten Schnittstelle TR-S.4 auch in den Schnittstellen TR-S.2 (vgl. Abs. 0) und TR-S.6 (vgl. Abs. 5.5) genutzt.
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+### 3.1.1 Eingabeparameter: ArchiveSubmissionRequest
 
-## 3.4.2 Ausgabeparameter: ArchiveEvidenceResponse 
+<table><tr><td>Name</td><td>Beschreibung ArchiveSubmissionRequest</td></tr><tr><td>Aufbau</td><td>Durch den Aufruf der Funktion ArchiveSubmission mit dem Eingabeparameter ArchiveSubmissionRequest wird dem aufgerufenen Modul ein oder mehrere ArchiveData-Element(e) oder ein Archivinformationspaket (XAIP, LXAIP, ASiC-AIP) übergeben.Hierbei kann für eine effiziente Übertragung von großen Binärdaten der</td></tr></table>
 
-|Name|**_`ArchiveEvidenceResponse`_**|**_`ArchiveEvidenceResponse`_**|**_`ArchiveEvidenceResponse`_**|
-|---|---|---|---|
-|Beschreibung|Als Antwort auf einen`ArchiveEvidenceRequest`wird ein entsprechendes<br>`ArchiveEvidenceResponse`-Element zurückgeliefert, das die angeforderten<br>Beweisdaten enthält.|||
-|Details|Der Ausgabeparameter`ArchiveRetrievalResponse`weist folgenden Aufbau auf<br>und kann wie folgt parametrisiert werden.|||
-||Name||Beschreibung|
-||`dss:Result`||Enthält die Statusinformationen und die Fehler zu<br>einer durchgeführten Aktion. Die Struktur dieses<br>Elements ist in Abs. 4.1.2 von[eCard-1]und unten<br>näher beschrieben.<br>Sofern nicht für alle mittels der übergebenen`AOID`<br>adressierten Archivdatenobjekte entsprechende<br>Beweisdaten (Evidence Records) zurückgeliefert<br>werden<br>konnten,<br>wird<br>dies<br>durch<br>die<br>.../resultminor/arl/requestOnlyPartly<br>SuccessfulWarningangezeigt.|
-||`dss:OptionalOutputs`||Ist für optionale Ausgabeelemente vorgesehen und<br>kannbeispielsweise entsprechende Steuerelemente<br>(`responseControls)`enthalten, die im Rahmen<br>einer Profilierung der vorliegenden Spezifikation<br>definiertwerdensollen.|
-||`xaip:evidenceRecord`||Sofern<br>vom<br>ArchiSig-Modul<br>entsprechende<br>Evidence<br>Records16<br>gemäß<br>[RFC4998]<br>bzw.<br>[RFC6283]<br>oder<br>[TR-ESOR-ERS]<br>konstruiert<br>werden können, werden diese zurückgeliefert. Die<br>detaillierte<br>Struktur<br>dieses<br>Elementes<br>ist<br>nachfolgend erläutert.|
+$ ^{5} $ Siehe https://www.w3.org/TR/xmlschema-2/#base64Binary.
 
+<!-- page: 15 -->
 
+<table><tr><td>Name</td><td>Beschreibung ArchiveSubmissionRequest</td></tr><tr><td></td><td>optimierte Nachrichtenübertragungsmechanismus „SOAP Message Transmission Optimization Mechanism (MTOM)“ genutzt werden.</td></tr><tr><td>Details</td><td>Der Eingabeparameter ArchiveSubmissionRequest weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
-> 16 Sofern die TR-ESOR-Middleware mehrere redundante Hashbäume pflegt, werden hier mehrere Evidence Records zurückgeliefert. 
+Tabelle 3: Aufbau des ArchiveSubmissionRequest-Elements
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 16 -->
 
-29 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. ArchiveSubmissionRequest</td></tr><tr><td>dss:OptionalInputs</td><td>Ist für optionale Eingabeelemente vorgesehen.(A3.1.1-1) : Gemäß der vorliegenden Spezifikationsollenfolgende Elemente unterstützt werden:xaip:AOID,vr:ReturnVerificationReport,ImportEvidence.Dabei gilt:xaip:AOIDAoudirch die Übergabe eines xaip:AOID-Elementeskanndie AOID von der aufrufenden Anwendung vergeben werden. Im Regelfall fehlt dieses Element und die AOID wird vom aufgerufenen Modul bereitgestellt.vr:ReturnVerificationReportDurch die Übergabe eines ReturnVerificationReport-Elementes gemäß [OASIS VR] bzw. [eCard-2]kannein ausführlicher Prüfbericht in Form eines VerificationReport-Elementes für die im XAIP-Element oder im unten genannten ImportEvidence-Element enthaltenen Signatur- bzw. Siegel- bzw. Zeitstempelobjekte oder Beweisdaten angefordert werden. Bei einem übergebenen xaip:XAIP-Element wird im Details-Element des IndividualReport-Elementes des zurückgelieferten Prüfberichts (vgl. Abs. 3.3 in [OASIS VR]) ein XAIPReport-Element gemäß [TR-ESOR-VR] zurückgeliefert.Sofern kein xaip:XAIP sondern ein ArchiveData-Element und im ImportEvidence-Element (siehe unten) ein Evidence Record übergeben wird, wird für jeden übergebenen Evidence Record ein EvidenceRecordReport gem. [TR-ESOR-VR] zurückgeliefert.</td></tr></table>
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+<!-- page: 17 -->
 
-|Name|**_`ArchiveEvidenceResponse`_**|**_`ArchiveEvidenceResponse`_**|**_`ArchiveEvidenceResponse`_**|**_`ArchiveEvidenceResponse`_**|
-|---|---|---|---|---|
-||<br>Das`xaip:evidenceRecord`-Element gemäß[TR-ESOR-F]ist vom Typ<br>`xaip:EvidenceRecordType`, der entsprechend den Evidence Record beinhaltet<br>und zusätzlich die Attribute`AOID`und`VersionID`, enthält, die in[TR-ESOR-F]<br>näher erläutert sind.<br>**(A3.4.2-1) :**<br>Bei<br>der<br>hier<br>beschriebenen<br>Verwendung<br>von<br>`xaip:evidenceRecord` müssendie Attribute `AOID` und`VersionID`<br>gesetzt sein.||||
-||Name|||Beschreibung|
-||`xmlEvidenceRecord`|||Enthält einen XML-basierten Evidence Record<br>gemäß[RFC6283].|
-||`asn1EvidenceRecord`|||Enthält einen ASN.1-basierten Evidence Record<br>gemäß[RFC4998].|
-||Statusinformationen und Fehler bei`ArchiveEvidenceResponse`(vgl.[eCard-<br>1]).||||
-||Name|Fehlercode|||
-||`ResultMajor`|•<br>•<br>•|/resultmajor#ok<br>/resultmajor#error<br>/resultmajor#warning||
-||`ResultMinor`|•<br>•<br>•<br>•<br>•<br>•<br>•|/resultminor/al/common#noPermission<br>/resultminor/al/common#internalError<br>/resultminor/al/common#parameterError<br>/resultminor/arl/notSupported17<br>/resultminor/arl/unknownAOID<br>/resultminor/arl/unknownVersionID/<br>resultminor/arl/requestOnlyPartlySuccessfulWarning||
+<table><tr><td></td><td>tr:ImportEvidence</td></tr><tr><td></td><td>Mit der Übergabe des dargestellten ImportEvidence-Elementes kann der Import von einem oder mehreren zu einer bestimmten XAIP- bzw. LXAIP-Version bzw. zu den übergebenen Binärdaten gehörenden Evidence Records gemäß [RFC4998] oder [RFC6283]7 oder [TR-ESOR-ERS] angestoßen werden. Die Struktur des xaip:evidenceRecord-Elementes ist in [TR-ESOR-F] erläutert. Um Evidence Records für mehrere Versionen eines XAIPs oder LXAIPs importieren zu können, kann dieses Element mehrmals auftreten. Das xaip:evidenceRecord-Element muss hier die Attribute AOID und VersionID enthalten.Sofern die zu importierenden Evidence Records bereits im XAIP bzw. LXAIP enthalten sind, wird statt des Evidence Records hier die entsprechende CredentialID übergeben.(A3.1.1-2): Im Zuge des Imports von Evidence Records müssen diese von der TR-ESOR-Middleware vollständig geprüft werden. Dies umfasst die im entsprechenden ERS-Standard vorgesehenen Prüfungungsschritte8, wobei die jeweiligen Zertifikate der Zeitstempel vollständig bis hin zu einer vertrauenswürdigen Wurzel oder Vertrauensanker gemäß der vom [TR-ESOR-PEPT] abgeleiteten und veröffentlichten Preservation Policy (PEP) des TR-ESOR-Produktes bzw. Bewahrungsdienstes geprüft werden müssen.</td></tr><tr><td>xaip:XAIP</td><td>Enthält ein XML-basiertes Archivdatenobjekt gemäß [TR-ESOR-F], das durch den Aufruf der beweiswerterhaltenden Archivierung zugeführt werden soll.Hierbei kann es sich entweder ein XAIP (siehe Abs. 3.1 in [TR-ESOR-F]) oder ein LXAIP (siehe Abs. 3.2 in [TR-ESOR-F]) handeln.</td></tr><tr><td>tr:ArchiveData</td><td>Enthält ein in einem beliebigen anderen Format vorliegendes Archivdatenobjekt. Der hierfür genutzte ArchiveDataType ist als anyType mit einem optionalen Type-Attribut definiert.Durch das Type-Attribut http://uri.etsi.org/ades/ASiC/type/ASiC-ERS wird klargestellt, dass es sich um einen base64Binary-codierten9ASiC-AIP-Container gemäß Abs. 3.3 in [TR-ESOR-F] handelt.Darüber hinaus zugelassene binäre Datentypen mit dem zugehörigen Wert für das Type-Attribut sind dem HINWEIS 5 zu entnehmen.Weitere Übergabetypen können im Rahmen einer Profilierung der vorliegenden Spezifikation spezifiziert werden.</td></tr></table>
 
+Tabelle 4: Beschreibung der einzelnen Elemente des ArchiveSubmissionRequest-Elements
 
+7[RFC4998] muss, [RFC6283] und [TR-ESOR-ERS] können unterstützt werden.
+8Siehe Abschnitt 3.3 in [RFC4998] und Abschnitt 2.3 in [RFC6283] sowie [TR-ESOR-ERS].
+9Siehe https://www.w3.org/TR/xmlschema-2/#base64Binary.
 
-> 17Im `ResultMessage` -Element sollen nähere Informationen darüber zurückgeliefert werden, welche angeforderte Funktionalität nicht unterstützt wird. 
+<!-- page: 18 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# 3.1.2 Ausgabeparameter: ArchiveSubmissionResponse
 
-30 
+<table><tr><td>Name</td><td>Beschreibung</td></tr><tr><td>Aufbau</td><td>Als Antwort auf einen ArchiveSubmissionRequest wird ein entsprechendes ArchiveSubmissionResponse-Element zurückgeliefert, das im Erfolgsfall einen eindeutigen Identifikator des Archivdatenobjektes, die AOID, enthält.</td></tr><tr><td>Details</td><td>Der Ausgabeparameter ArchiveSubmissionResponse ist die Antwort zum Eingabeparameter ArchiveSubmissionRequest und weist folgenden Aufbau auf.</td></tr></table>
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+Tabelle 5: Aufbau des ArchiveSubmissionResponse-Elements
 
-## 3.5 Funktion: ArchiveDeletion 
+<table><tr><td>Elementname</td><td>Beschreibung</td></tr><tr><td>dss:Result</td><td>Enthält die Statusinformationen und die Fehler zu einer durchgeführten Aktion. Die Struktur dieses Elements ist in [eCard-1] und unten näher beschrieben.</td></tr><tr><td>dss:OptionalOutputs</td><td>Ist für optionale Ausgabeelemente vorgesehen.(A3.1.2-1) Gemäß der vorliegenden Spezifikation kann das folgende Element auftreten:VerificationReport gemäß [OASIS VR] bzw. [eCard-2] und [TR-ESOR-VR], der zurückgeliefert werden muss, sofern er explizit angefordert wurde oder bei der Prüfung der übergebenen Daten ein Fehler oder eine Warnung aufgetreten ist und deshalb als ResultMajor ein Fehlercode .../resultmajor#error oder .../resultmajor#warning zurückgeliefert wird.</td></tr><tr><td>AOID</td><td>Muss, sofern die AOID\( ^{10} \) vom aufgerufenen Modul erzeugt oder ergänzt wurde, vorhanden sein und für zukünftige Zugriffe auf das Archivdatenobjekt genutzt werden.</td></tr></table>
 
-Mit dem Funktionseingabeparameter `ArchiveDeletionRequest` wird ein Archivdatenobjekt (inklusive aller zugehörigen Versionen und im Fall eines LXAIPs auch inklusive aller dort referenzierten Nutzdaten) über die TR-ESOR-Middleware aus dem ECM-/Langzeitspeichersystem gelöscht. 
+Tabelle 6: Beschreibung der einzelnen Elemente des ArchiveSubmissionResponse-Elements
 
-Wie in Abbildung 3 und Abbildung 4 ersichtlich, wird diese Funktion neben der hier betrachteten Schnittstelle TR-S.4 auch in der Schnittstelle TR-S.5 (vgl. Abs. 5.4) genutzt. 
+$ ^{10} $ Die AOID (Archive Object Identifier) im vorliegenden Dokument entspricht dem POID (Preservation Object Identifier) aus [ETSI TS 119 512].
 
-## 3.5.1 Eingabeparameter: ArchiveDeletionRequest 
+<!-- page: 19 -->
 
-|Name|**_`ArchiveDeletionRequest`_**|**_`ArchiveDeletionRequest`_**|
-|---|---|---|
-|Beschreibung|Durch den Aufruf der Funktion`ArchiveDeletion`kann ein im Langzeitspeicher<br>abgelegtes Archivdatenobjekt (z.B. XAIP oder LXAIP oder ASiC-AIP oder die in<br>[TR-ESOR-F],<br>HINWEIS<br>5<br>aufgezählten<br>Binärdaten),<br>inklusive<br>aller<br>dazugehörigen Versionen und referenzierten Nutzdaten, gelöscht werden.||
-|Details|Der Eingabeparameter`ArchiveDeletionRequest`weist folgenden Aufbau auf<br>und kann wie folgt parametrisiert werden.||
-||Name|Beschreibung|
-||`dss:OptionalInputs`|Ist für optionale Eingabeelemente vorgesehen.<br>Insbesondere bei einer vorzeitigen Löschungmuss<br>das folgende Element`ReasonOfDeletion`genutzt<br>und unterstützt werden:<br>**(A3.5.1-1):** Das `ReasonOfDeletion`-Element<br>muss<br>vorhanden<br>sein,<br>sofern<br>die<br>Aufbewahrungsdauer der letzten Version noch<br>nicht abgelaufen ist, und enthält neben dem<br>Namen der aufrufenden Instanz auch eine<br>Begründung für die Löschung.<br>**(A3.5.1-2):**Die gesamte Aktion einschließlich<br>der Begründungmussprotokolliert werden und<br>der übergebene `RequestorName` sollmit den<br>verwendeten<br>Authentisierungsinformationen<br>abgeglichen werden.|
-||`AOID`|Das<br>`AOID`-Element<br>gibt<br>an,<br>welches<br>Archivdatenobjekt gelöscht werden soll.|
+Statusinformationen und Fehler bei ArchiveSubmissionResponse befinden sich in ([eCard-1] Abschnitt 4.1 und 4.2).
 
+<table><tr><td>Name</td><td>Fehlercode</td></tr><tr><td>ResultMajor</td><td>/resultmajor#ok/resultmajor#error/resultmajor#warning</td></tr><tr><td>ResultMinor</td><td>/resultminor/al/common#noPermission/resultminor/al/common#internalError/resultminor/al/common#parameterError/resultminor/arllowSpaceWarning/resultminor/arll/noSpaceError/resultminor/arlexistingAOID/resultminor/arllnotSupported/resultminor/arllunknownArchiveDataType/resultminor/arllXAIP_NOK\( ^{11} \)/resultminor/arllXAIP_NOK_EXPIED/resultminor/arllXAIP_NOK_SUBMTIME/resultminor/arllXAIP_NOK_SIG/resultminor/arllXAIP_NOK_ER/resultminor/arllASIC_AIP_NOK/resultminor/arllASIC_AIP_NOK_EXPIED/resultminor/arllASIC_AIP_NOK_SUBMTIME/resultminor/arllASIC_AIP_NOK_SIG/resultminor/arllASIC_AIP_NOK_ER/resultminor/sal#invalidSignature</td></tr></table>
 
+Tabelle 7: Auflistung der möglichen Statuswerte für ArchiveSubmissionResponse-Element
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# 3.2 Funktion: ArchiveUpdate
 
-31 
+Mit dem Funktionseingabeparameter ArchiveUpdateRequest wird eine neue Version für ein bereits abgelegtes Archivdatenobjekt erzeugt. Hierbei werden die bereits abgelegten Daten nicht verändert, sondern es wird lediglich zusätzlich eine neue Version hinzugefügt.
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+Wie in Abbildung 3 und Abbildung 4 ersichtlich, wird diese Funktion neben der hier betrachteten Schnittstelle TR-S.4 auch in TR-S.2 (vgl. Abs. 0) und TR-S.6 (vgl. Abs. 5.5) genutzt.
 
-## 3.5.2 Ausgabeparameter: ArchiveDeletionResponse 
+$ ^{11} $  Ein LXAIP stellt hier eine spezielle Form vom einem XAIP.
 
-|3.5.2<br>Ausgabep|arameter: ArchiveDeletionResponse|arameter: ArchiveDeletionResponse|arameter: ArchiveDeletionResponse|arameter: ArchiveDeletionResponse|arameter: ArchiveDeletionResponse|
-|---|---|---|---|---|---|
-|Name|**`ArchiveDeletionResponse`**|||||
-|Beschreibung|Als Antwort auf einen`ArchiveDeletionRequest`wird ein entsprechendes<br>`ArchiveDeletionResponse`-Element zurückgeliefert, das Informationen über<br>den Erfolg oder Misserfolg der Anfrage enthält.|||||
-|Details|Der Ausgabeparameter`ArchiveDeletionResponse`weist folgenden Aufbau auf<br>und kann wie folgt parametrisiert werden.|||||
-||Name||||Beschreibung|
-||`dss:Result`||||Enthält die Statusinformationen und die Fehler zu<br>einer durchgeführten Aktion. Die Struktur dieses<br>Elements ist in[eCard-1]und unten näher<br>beschrieben.|
-||`dss:OptionalOutputs`||||Ist für optionale Ausgabeelemente vorgesehen und<br>kann<br>beispielsweise<br>entsprechende<br>Steuerelemente (`responseControls)`enthalten,<br>die<br>im<br>Rahmen<br>einer<br>Profilierung<br>der<br>vorliegenden<br>Spezifikation<br>definiert<br>werden|
-||Statusinformationen und Fehler bei`ArchiveDeletionResponse`(vgl.[eCard-<br>1]).|||||
-||Name|Fehlercode||||
-||`ResultMajor`|•<br>•|/resultmajor#ok<br>/resultmajor#error|||
-||`ResultMinor`|•<br>•<br>•<br>•<br>•<br>•|/resultminor/al/common#noPermission<br>/resultminor/al/common#internalError<br>/resultminor/al/common#parameterError<br>/resultminor/arl/unknownAOID<br>/resultminor/arl/notSupported<br>/resultminor/arl/missingReasonOfDeletion|||
+<!-- page: 20 -->
 
+# 3.2.1 Eingabeparameter: ArchiveUpdateRequest
 
+<table><tr><td>Name</td><td>ArchiveUpdateRequest</td></tr><tr><td>Beschreibung</td><td>Durch den Aufruf der Funktion ArchiveUpdate wird eine neue Version für ein bereits abgelegtes Archivdatenobjekt erzeugt (vgl. [TR-ESOR-M.1]). Die Beschreibung der neuen Version wird dabei mit Hilfe des Eingabeparameters ArchiveUpdateRequest vorgegeben.</td></tr><tr><td>Details</td><td>Der Eingabeparameter ArchiveUpdateRequest weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
-## 3.6 Funktion: ArchiveData 
+Tabelle 8: Aufbau des ArchiveUpdateRequest-Elements
 
-Mit dem Funktionseingabeparameter `ArchiveDataRequest` können diskrete Datenelemente aus einem bereits abgelegten Archivdatenobjekt ( `xaip:XAIP` ) ausgelesen werden. 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. ArchiveUpdateRequest</td></tr><tr><td>dss:OptionalInputs</td><td>Ist für optionale Eingabeelemente vorgesehen.(A3.2.1-1) : Gemäß der vorliegenden Spezifikation sollen hier die unter Fehler! Verweisquelle konnte nicht gefunden werden.spezifizierten optionalen Eingabeelemente AOID,ReturnVerificationReport und ImportEvidence unterstützt werden.</td></tr><tr><td>xaip:DXAIP</td><td>Enthält ein ergänzendes XML-basiertes Archivdatenobjekt Delta-XAIP gemäß [TR-ESOR-F], Abs. 3.1.6, bzw. Delta-LXAIP gemäß [TR-ESOR-F], Abs. 3.2.2, das ein neues xaip:versionManifest, die Vorgängerversion, Verweise auf unverändert aus dieser übernommene Objekte und die zu ergänzenden Elemente enthält, die in einer neuen Version eines bereits abgelegten Archivdatenobjektes ergänzt werden sollen.</td></tr><tr><td>tr:DeltaArchiveData</td><td>Enthält ein ergänzendes ASiC-E-basiertes Archivdatenobjekt, Delta-ASiC-AIP (DASiC-AIP) gem. [TR-ESOR-F], Abs. 3.3.6. Das DASiC-AIP beinhaltet das Element xaip:versionManifest der neuen Version, den Verweis auf die Vorgängerversion, die Verweise auf die aus der Vorgängerversionen übernommenen Objekte, sowie die zu ergänzenden Objekte, die in die neuer Version des Objektes abgelegt werden.Das Element tr:DeltaArchiveData ist vom Typ tr:ArchiveDataType und wurde im Abs. 3.1.1 eingeführt.Durch das Type-Attribut mit dem Wert: http://uri.etsi.org/ades/ASiC/type/DASiC-ERS wird klargestellt, dass es sich um einen base64Binary-codierten DASiC-AIP-Container gemäß Abs. 3.3.6 in [TR-ESOR-F] handelt.Dem Attribut archiveDataID muss ein Dummy-Wert zugeschrieben werden, der im weiteren Verarbeitungsprozess ignoriert werden kann.</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 21 -->
 
-32 
+Tabelle 9: Beschreibung der einzelnen Elemente des ArchiveUpdateRequest-Elements
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+3.2.2 Ausgabeparameter: ArchiveUpdateResponse
 
-Die detaillierte Ausgestaltung dieser Funktion wird dem Hersteller überlassen. Der Hersteller ist zur Dokumentation der an der Schnittstelle unterstützten Funktionalität verpflichtet. Im Zuge der Zertifizierung wird geprüft, dass die in der Dokumentation beschriebene Funktionalität umgesetzt ist. 
+<table><tr><td>Name</td><td>ArchiveUpdateResponse</td></tr><tr><td>Beschreibung</td><td>Als Antwort auf einen ArchiveUpdateRequest wird ein entsprechendes ArchiveUpdateResponse-Element zurückgeliefert, das im Erfolgsfall einen im Kontext einer AOID eindeutigen Identifikator der neuen Version des Archivdatenobjektes, die VersionID, enthält.</td></tr><tr><td>Details</td><td>Der Ausgabeparameter ArchiveUpdateResponse weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
-Wie in Abbildung 3 und Abbildung 4 ersichtlich, wird diese Funktion neben der hier betrachteten Schnittstelle TR-S.4 auch in TR-S.5 (vgl. Abs. 5.4) genutzt. 
+Tabelle 10: Aufbau des ArchiveUpdateResponse -Elements
 
-## 3.6.1 Eingabeparameter: ArchiveDataRequest 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. ArchiveUpdateResponse</td></tr><tr><td>dss:Result</td><td>Enthält die Statusinformationen und die Fehler zu einer durchgeführten Aktion. Die Struktur dieses Elements ist in [eCard-1] und unten näher beschrieben.</td></tr><tr><td>dss:OptionalOutputs</td><td>Ist für optionale Ausgabeelemente vorgesehen.(A3.2.2-1) : Gemäß der vorliegenden Spezifikation kann das folgende Element auftreten:VerificationReport gemäß [OASIS VR] bzw. [eCard-2] und [TR-ESOR-VR], der zurückgeliefert werden muss, sofern er explizit angefordert wurde oder bei der Prüfung der übergebenen Daten ein Fehler oder eine Warnung aufgetreten ist und deshalb als ResultMajor ein Fehlercode .../resultmajor#error oder .../resultmajor#warning zurückgeliefert wird.</td></tr><tr><td>VersionID</td><td>Ist im Erfolgsfall vorhanden und enthält den bezüglich des über die AOID identifizierten Archivatdenobjektes eindeutigen Versions-Identifikator. Die VersionID soll in der Form v1, v2, ... vx gebildet werden.</td></tr></table>
 
-|Name|**_`ArchiveDataRequest`_**|**_`ArchiveDataRequest`_**|**_`ArchiveDataRequest`_**|
-|---|---|---|---|
-|Beschreibung|Mit dem Aufruf der Funktion`ArchiveData`können diskrete Datenelemente aus<br>einem im zuvor abgelegten Archivinformationspaket (vgl. Abs. 3.1) ausgelesen<br>werden. Die Archivdaten-Container müssen dabei als XAIP oder LXAIP gem.<br>dieser Spezifikation vorliegen.|||
-|Details|Der Eingabeparameter`ArchiveDataRequest`weist folgenden Aufbau auf und<br>kann wie folgt parametrisiert werden.|||
-||Name||Beschreibung|
-||`dss:OptionalInputs`||Ist für optionale Eingabeelemente vorgesehen und<br>kann<br>beispielsweise<br>Steuerelemente<br>(`requestControls)`enthalten, die im Rahmen<br>einer Profilierung der vorliegenden Spezifikation<br>definiert werdensollen.<br>Die vorliegende Spezifikation definiert keine<br>solchen optionalen Eingabeelemente.|
-||`AOID`||Dieses Element enthält den Identifikator eines<br>bestimmten Archivdatenobjektes.|
+Tabelle 11: Beschreibung der einzelnen Elemente des ArchiveUpdateResponse - Elements
 
+<!-- page: 22 -->
 
+Statusinformationen und Fehler bei ArchiveUpdateResponse sind [eCard-1] Abs. 4.1 und Abs. 4.2) zu entnehmen.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Elementname</td><td>Fehlercode</td></tr><tr><td>ResultMajor</td><td>/resultmajor#ok/resultmajor#error/resultmajor#warning</td></tr><tr><td>ResultMinor</td><td>/resultminor/al/common#noPermission/resultminor/al/common#internalError/resultminor/al/common#parameterError/resultminor/arllowSpaceWarning/resultminor/arllnoSpaceError/resultminor/arllexistingPackageInfoWarning/resultminor/arllnotSupported/resultminor/arllDXAIP_NOK/resultminor/arllDXAIP_NOK_AOID/resultminor/arllDXAIP_NOK_EXPIRED/resultminor/arllDXAIP_NOK_SUBM TIME/resultminor/arllDXAIP_NOK_SIG/resultminor/arllDXAIP_NOK_ER/resultminor/arllDXAIP_NOK_ID/resultminor/arllDXAIP_NOK_Version/resultminor/arll/DASIC_AIP_NOK/resultminor/arll/DASIC_AIP_NOK_AOID/resultminor/arll/DASIC_AIP_NOK_EXPIRED/resultminor/arll/DASIC_AIP_NOK_SUBM TIME/resultminor/arll/DASIC_AIP_NOK_SIG/resultminor/arll/DASIC_AIP_NOK_ER/resultminor/arll/DASIC_AIP_NOK_ID/resultminor/arll/DASIC_AIP_NOK_Version/resultminor/sal#invalidSignature</td></tr></table>
 
-33 
+Tabelle 12: Auflistung der möglichen Statuswerte für ArchiveUpdateResponse-Element
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+# 3.3 Funktion: ArchiveRetrieval
 
-|Name|**_`ArchiveDataRequest`_**|**_`ArchiveDataRequest`_**|
-|---|---|---|
-||`tr:DataLocation`|Das`tr:DataLocation`-Element kann mehrmals<br>auftreten und bestimmt die „Lokation“ der<br>auszulesenden diskreten Datenelemente bezüglich<br>eines zumindest logisch im`xaip:XAIP`-Format<br>gemäß<br>[TR-ESOR-F]18<br>vorliegenden<br>Archivdatenobjektes.<br>Die detaillierte Ausgestaltung der hier unterstützen<br>Funktionalität bleibt dem Hersteller überlassen.<br>**(A3.6.1-1) :**Sofern der`ArchiveDataRequest`<br>unterstützt wird,mussdieser die Details der<br>an<br>der<br>Schnittstelle<br>angebotenen<br>Funktionalität dokumentieren.|
-||Das`DataLocation`-Element spezifiziert, welche Teile eines Archivobjektes<br>zurückgeliefert werden sollen und ist folgendermaßen definiert:<br>Im`Type`-Attribut wird angegeben, welche Transformation für den Zugriff auf die<br>gewünschten Daten angewandt werden soll, wobei die folgenden URIs<br>vorgesehen sind:<br>•<br>http://www.w3.org/TR/2007/REC-xpath20-20070123/ für XPath.<br>Der zugehörige XPATH-Ausdruck ist in das`XPathFilter`-Element abzulegen<br>und als Wert des`DataLocation`-Element zu übergeben.||
+Mit dem Funktionseingabeparameter ArchiveRetrievalRequest wird das zu einer übergebenen AOID und VersionID gehörende physische XAIP gemäß [TR-ESOR-F], Abs. 3.1, das logische XAIP gemäß [TR-ESOR-F], Abs. 3.2, oder das ASiC-AIP gemäß [TR-ESOR-F], Abs. 3.3 über die TR-ESOR-Middleware aus dem ECM-/Langzeitspeichersystem ausgelesen.
 
+Wie in Abbildung 3 und Abbildung 4 ersichtlich, wird diese Funktion neben der hier betrachteten Schnittstelle TR-S.4 in ähnlicher Weise auch in den Schnittstellen TR-S.2 (vgl. Abs. 0) und TR-S.5 (vgl. Abs. 0) genutzt.
 
+<!-- page: 23 -->
 
-> 18Im Falle eines XML-basierten Archivinformationspakets sind die folgenden diskreten Adressierung von XML Datenelementen möglich: XPath (siehe http://www.w3.org/TR/2007/REC-xpath20-20070123/). 
+# 3.3.1 Eingabeparameter: ArchiveRetrievalRequest
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Name</td><td>ArchiveRetrievalRequest</td></tr><tr><td>Beschreibung</td><td>Durch den Aufruf der Funktion ArchiveRetrieval wird ein im Langzeitspeicher abgelegtes Archivdatenobjekt ausgelesen und zurückgeliefert.Hierbei kann für eine effiziente Übertragung von großen Binärdaten der optimierte Nachrichtenübertragungsmechanismus „SOAP Message Transmission Optimization Mechanism (MTOM)“\( ^{12} \) genutzt werden.</td></tr><tr><td>Details</td><td>Der Eingabeparameter ArchiveRetrievalRequest weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
-34 
+Tabelle 13: Aufbau des ArchiveRetrievalRequest - Elements
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+$ ^{12} $ Siehe https://www.w3.org/TR/soap12-mtom/.
 
-## 3.6.2 Ausgabeparameter: ArchiveDataResponse 
+<!-- page: 24 -->
 
-|Name|**_`ArchiveDataResponse`_**|**_`ArchiveDataResponse`_**|**_`ArchiveDataResponse`_**|
-|---|---|---|---|
-|Beschreibung|Als Antwort auf einen`ArchiveDataRequest`wird ein entsprechendes<br>`ArchiveDataResponse`-Element<br>zurückgeliefert,<br>das<br>die<br>gewünschten<br>Informationen enthält.|||
-|Details|Der Ausgabeparameter`ArchiveDataResponse`weist folgenden Aufbau auf und<br>kann wie folgt parametrisiert werden.|||
-||Name||Beschreibung|
-||`dss:Result`||Enthält die Statusinformationen und die Fehler zu<br>einer durchgeführten Aktion. Die Struktur dieses<br>Elements ist in[eCard-1]und unten näher<br>beschrieben. Sofern nur ein Teil der angefragten<br>diskreten Datenobjekte zurückgeliefert werden<br>konnte,<br>wird<br>dies<br>durch<br>den<br>Fehlercode<br>…/resultminor/arl/requestOnlyPartlySuccessfulWarnin<br>gangezeigt.|
-||`dss:OptionalOutputs`||Ist für optionale Ausgabeelemente vorgesehen und<br>kannbeispielsweise entsprechende Steuerelemente<br>(`responseControls)`enthalten, die im Rahmen<br>einer Profilierung der vorliegenden Spezifikation<br>definiert werdensollen.|
-||`XAIPData`||Enthält im Erfolgsfall die gewünschten Daten und<br>die „Lokation“, aus der diese aus der im ECM-<br>/Langzeitspeichersystem<br>zumindest<br>logisch<br>existierenden<br>`XAIP`-<br>bzw.<br>`LXAIP`-Struktur<br>ausgelesen wurden. Die detaillierte Struktur dieses<br>Elementes ist nachfolgend dargestellt und erläutert.|
-||Das`XAIPData`-Element enthält im Erfolgsfall die gewünschten Daten.|||
-||Name|Beschreibung||
+<table><tr><td>Elementname</td><td>Beschreibung ArchiveRetrievalRequest</td></tr><tr><td>dss:OptionalInputs</td><td>Ist für optionale Eingabeelemente vorgesehen.(A3.3.1-1): Gemäß der vorliegenden Spezifikationsollen die folgenden optionalen Eingabeelemente unterstützt werden:• pres:POFormat• tr:IncludeERS.pres:POFormat\( ^{13} \) – gibt das AIP-Format an, wobei folgende Formate definiert sind:POFormathttp://www.bsi.bund.de/tr-esor/xaip/1.3 – für ein XAIP gem. Abs. 3.1 in [TR-ESOR-F],http://www.bsi.bund.de/tr-esor/lxaip/1.3 – für ein „logisches XAIP“ gem. Abs. 3.2 in [TR-ESOR-F],http://uri.etsi.org/ades/ASiC/type/ASiC-ERS – für einen base64Binary-codierten ASiC-AIP-Container gem. Abs. 3.3 in [TR-ESOR-F]. In diesem Falle muss auch das Parameter tr:IncludeERS entsprechend gesetzt werden\( ^{14} \).Sollte das Element POFformat ausgelassen werden, so isthttp://www.bsi.bund.de/tr-esor/xaip/1.3standardmäßig gesetzt.tr:IncludeERS – gibt an, dass das zurückgelieferte XAIP oder das logische XAIP (LXAIP) oder das ASiC-AIP den bzw. die entsprechenden Evidence Record(s) im angegebenen Format (vgl. ERSFormat, Seite Fehler! Textmarke nicht definiert.) enthaltensoll.</td></tr><tr><td>ERSFormatDieser bzw. diese Evidence Record(s) wird bzw. werden bei XAIP bzw. LXAIP im dafür vorgesehenen xaip:credential/xaip:EvidenceRecord Element oder im Fall ASiC-AIP im ASiC-AIP-Container gem. Abs. 3.3 in [TR-ESOR-F] zurückgeliefert.(A3.3.1-2) : Das VersionID-Attribut des xaip:EvidenceRecord Elementes muss auf die entsprechende Version verweisen.</td></tr></table>
 
+$ ^{13} $ Das POFformat-Element ist in [ETSI TS 119 512] folgendermaßen definiert: <element name="POFormat" type="anyURI"/>
 
+$ ^{14} $  Siehe hierzu [TR-ESOR-F], Abs. 3.3.3, Hinweise 9 und 10.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 25 -->
 
-35 
+<table><tr><td>Elementname</td><td>Beschreibung ArchiveRetrieva lRequest</td></tr><tr><td></td><td>Sofern das versionManifest nicht kryptographisch geschützt ist, muss mit einem unprotectedObjectPointer-Element im entsprechenden versionManifest auf die credentialID des xaip:credential-Elementes verwiesen werden.Umgekehrt muss auf die vom Evidence Record geschützten Datenobjekte im relatedObjects-Attribut des xaip:credential-Elementes verwiesen werden.</td></tr><tr><td>AOID</td><td>Enthält den eindeutigen Identifikator des angeforderten Archivdatenobjektes.</td></tr><tr><td>VersionID</td><td>Kann eine Folge von Versions-Identifikatoren enthalten, durch die angegeben wird, welche Versionen des Archivdatenobjektes XAIP bzw. LXAIP genau zurückgeliefert werden sollen.Sofern das VersionID-Element nicht angegeben ist, werden die zur letzten Version gehörigen Datenobjekte und Verwaltungsinformationen eines XAIPs bzw. LXAIPs zurückgeliefert.Durch die Angabe von all werden alle existierenden Versionen eines Archivdatenobjektes zurückgeliefert.</td></tr></table>
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+Tabelle 14: Beschreibung der einzelnen Elemente des ArchiveRetrievalRequest-Elements
 
-|Name|**_`ArchiveDataResponse`_**|**_`ArchiveDataResponse`_**|**_`ArchiveDataResponse`_**|**_`ArchiveDataResponse`_**|
-|---|---|---|---|---|
-||`dss:Result`|||Gibt an, ob die Anfrage erfolgreich durchgeführt<br>werden konnte oder nicht.<br>Als`ResultMajor`sind die beiden folgenden Werte<br>möglich:<br>•<br>.../resultmajor#ok<br>•<br>.../resultmajor#error<br>Als`ResultMinor`sind die folgenden Werte<br>möglich:<br>•<br>.../resultminor/arl/unknownLocation<br>•<br>.../resultminor/al/common#parameterError<br>•<br>.../resultminor/al/common#internalError|
-||`tr:DataLocation`|||Das`DataLocation`-Element spezifiziert, welche<br>Teile eines Archivobjektes zurückgeliefert werden.<br>Die detaillierte Ausgestaltung dieses Parameters ist<br>derSeite 33zu entnehmen.|
-||`Value`|||Enthält im Erfolgsfall diegewünschten Daten.|
-||Statusinformationen und Fehler bei`ArchiveDataResponse`(vgl.[eCard-1]).||||
-||Name|Fehlercode|||
-||`ResultMajor`|•<br>•<br>•|/resultmajor#ok<br>/resultmajor#error<br>/resultmajor#warning||
-||`ResultMinor`|•<br>•<br>•<br>•<br>•<br>•|/resultminor/al/common#noPermission<br>/resultminor/al/common#internalError<br>/resultminor/al/common#parameterError<br>/resultminor/arl/unknownAOID<br>/resultminor/arl/notSupported<br>/resultminor/arl/requestOnlyPartlySuccessfulWarning||
+# 3.3.2 Ausgabeparameter: ArchiveRetrievalResponse
 
+<table><tr><td>Name</td><td>ArchiveRetrievalResponse</td></tr><tr><td>Beschreibung</td><td>Als Antwort auf einen ArchiveRetrievalRequest wird ein entsprechendes ArchiveRetrievalResponse-Element zurückgeliefert, welches im Erfolgsfall das angeforderte Archivdatenobjekt (L)XAIP im xaip:XAIP-Format gem. [TR-ESOR-F] oder in dem P0-element gem. [ETSI TS 119 512] (als ein base64Binary-codierter ASiC-E-Container gem. Abs. 3.3 in [TR-ESOR-F]) enthält.</td></tr><tr><td>Details</td><td>Der Ausgabeparameter ArchiveRetrievalResponse weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
+Tabelle 15: Aufbau des ArchiveRetrievalResponse-Elements
 
-## 3.7 Funktion: Verify 
+<!-- page: 26 -->
 
-Mit dem Funktionseingabeparameter `VerifyRequest` werden XML-basierte Archivinformationspakete (XAIP), logische XAIP (LXAIP) oder ASiC-AIP-basierte Datencontainer oder binäre Daten gemäß HINWEIS 5 oder optional XML-basiertes Delta- Archivinformationspakete (Delta-(L)XAIP) und Beweisdaten (Evidence Records) sowie den darin enthaltenen oder zusätzlich übergebenen beweisrelevanten Daten (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) geprüft. 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. ArchiveRetrievalResponse</td></tr><tr><td>dss:Result</td><td>Enthält die Statusinformationen und die Fehler zu einer durchgeführten Aktion. Die Struktur dieses Elements ist in [eCard-1] und weiter unten näher beschrieben.Sofern nur ein Teil der angeforderten Versionen des Archivdatenobjektes zurückgeliefert werden konnte, wird dies durch den Fehlercode .../resultminor/arl/requestOnlyPartlySuccessfulWarning angezeigt.ResultMajordss:ResultMinordss:ResultMessage</td></tr><tr><td>dss:OptionalOutputs</td><td>Ist für optionale Ausgabeelemente vorgesehen, die im Rahmen einer Profilierung der vorliegenden Spezifikation definiert werden sollen.Insbesondere kann hier ein pres:P0-Element gemäß [ETSI TS 119 512] enthalten sein, das ein base64Binary-codiertes ASiC-AIP gemäß Abs. 3.3 in [TR-ESOR-F] enthält, sofern dieses angefordert wird.</td></tr><tr><td>xaip:XAI</td><td>Sofern kein Fehler aufgetreten ist, wird das angeforderte XML-basierte Archivdatenobjekt (XAIP oder LXAIP) gemäß [TR-ESOR-F] zurückgeliefert.</td></tr></table>
 
-Wie in Abbildung 3 und Abbildung 4 ersichtlich, wird diese Funktion neben der hier betrachteten Schnittstelle TR-S.4 auch in TR-S.1 (vgl. Abs. 5.1) genutzt. 
+Tabelle 16: Beschreibung der einzelnen Elemente des ArchiveRetrievalResponse-Elements
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 27 -->
 
-36 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. ArchiveRetrievalResponse</td></tr><tr><td>tr:ArchiveData</td><td>Sofern keine Fehler aufgetreten sind und ein ASiC-AIP, gem. [TRESOR-F], Abs.,3.3.6, angefordert wurde, beinhaltet das Element tr:ArchiveData das angeforderte, base64Binary-codierte Archivatdenobjekt in ASiC-AIP-Format.Das Element tr:ArchiveData ist vom Typ tr:ArchiveDataType und wurde bereits im Abs. 3.1.1 eingeführt.Das Attribut Type muss dabei stets auf den Wert http://uri.etsi.org/ades/ASiC/type/ASiC-ERS gesetzt werden.Dem Attribut archiveDataID muss ein Dummy-Wert zugewiesen werden, der ohne Interpretation bleibt.Hinweis!Sollte ein ASiC-AIP-basiertes Archivdatenobjekt nach einem erfolgreichen Aufruf der Funktion ArchiveSubmission oder ArchiveUpdate und bevor der zugehörige Evidence Record erzeugt worden ist erfolgen, so ist dieser Aufruf mit folgenden Eingaben abzuweisen1:ResultMajor:/resultmajor#errorResultMinor:/resultminor/ar1/evidenceRecordNotExistingResultMessage:„Der zugehörige ER wurde noch nicht erstellt. Bitte versuchen Sie später erneut“</td></tr></table>
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+Tabelle 16: Beschreibung der einzelnen Elemente des ArchiveRetrievalResponse-Elements
 
-## 3.7.1 Eingabeparameter: VerifyRequest 
+Statusinformationen und Fehler bei ArchiveRetrievalResponse (vgl. [eCard-1]).
 
-|Name|**_`VerifyRequest`_**|**_`VerifyRequest`_**|**_`VerifyRequest`_**|<br> <br> <br> <br> <br> <br> <br> <br> <br>|
-|---|---|---|---|---|
-||||||
-|Beschreibung<br> <br> <br> <br> <br> <br> <br>|Mit der Funktion`VerifyRequest`(vgl. Abs. 3.2.2 von[eCard-2]) werden XML-basierte<br>Archivinformationspakete<br>(XAIP),<br>logische<br>XAIP<br>oder<br>ASiC-AIP-basierte<br>Datencontainer oder optional XML-basiertes Archivinformationspakete Delta-<br>(L)XAIP), mit den darin enthaltenen beweisrelevanten Daten (Signaturen, Siegel,<br>Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.), und ebenfalls darin<br>enthalten oder zusätzlich übergebenen Beweisdaten (Evidence Records), oder<br>zusätzlich übergebenen beweisrelevanten Daten (Signaturen, Siegel, Zeitstempel,<br>Zertifikate, Sperrlisten, OCSP-Responses etc.) geprüft.||||
-|Details|Der Eingabeparameter`VerifyRequest`weist folgenden Aufbau auf und kann wie<br>folgt parametrisiert werden.||||
-||Name|Beschreibung|||
-||`dss:OptionalInputs`|Das<br>`OptionalInputs`-Element<br>kann<br>zusätzliche<br>Eingabeelemente enthalten.<br>**(A3.7.1-1)**<br>**:**Hierbei werden insbesondere die in<br>**[eCard-2]**<br>definierten<br>Elemente<br>und Aufrufoptionen<br>unterstützt.<br>Dies umfasst insbesondere die folgenden Elemente:<br>•<br>`VerifyUnderSignaturePolicy`<br>soll<br>unterstützt werden,<br>•<br>`ReturnVerificationReport`<br>muss<br>unterstützt werden.<br>Es gilt im Einzelnen:<br>•<br>`VerifyUnderSignaturePolicy`<br>Sofern in einem`dss:Document/InlineXML`-<br>Kindelement von`dss:InputDocuments`ein<br>`XAIP`-Element in Form eines gewöhnlichen<br>XAIP oder eines logischen XAIP gemäß[TR-<br>ESOR-F]enthalten ist, kann mit dem Element<br>`VerifyUnderSignaturePolicy`und der<br>im<br>`DefaultPolicy/`<br>`SignaturePolicyIdentifier`-Element<br>angegebenen Signature-Policy:<br>◦ `http://www.bsi.bund.de/DE/tr-`<br>`esor/sigpolicy/verify-xaip` oder|||
+<table><tr><td>Elementname</td><td>Fehlercode</td></tr><tr><td>ResultMajor</td><td>/resultmajor#ok/resultmajor#error/resultmajor#warning</td></tr><tr><td>ResultMinor</td><td>/resultminor/al/common#noPermission/resultminor/al/common#internalError/resultminor/al/common#parameterError/resultminor/arl/unknownAOID/resultminor/arl/notSupported/resultminor/arl/requestOnlyPartlySuccessfulWarning/resultminor/arl/unknownVersionID/resultminor/arl/unknownPOFormat/resultminor/arl/evidenceRecordNotExisting</td></tr></table>
 
+Tabelle 17: Auflistung der möglichen Statuswerte für ArchiveRetrievalResponse-Element
 
+$ ^{1} $  Siehe hierzu [TR-ESOR-F], Abs. 3.3.4, Hinweise 9 und 10.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 28 -->
 
-37 
+# 3.4 Funktion: ArchiveEvidence
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+Mit dem Funktionseingabeparameter ArchiveEvidenceRequest werden die zugehörigen technischen Beweisdaten (Evidence Records gemäß [RFC4998] oder [RFC6283] $ ^{15} $ oder mit der Profilierung aus [TR-ESOR-ERS]) für ein beweiswerterhaltend aufbewahrtes und über ein AOID-Element adressiertes Archivdatenobjekt zurückgeliefert.
 
-|Name||**_`VerifyRequest`_**|**_`VerifyRequest`_**|
-|---|---|---|---|
-|||||
-|||◦ `http://www.bsi.bund.de/DE/tr-`<br>`esor/sigpolicy/verify-`<br>`xaip/shell` oder<br>◦ `http://www.bsi.bund.de/DE/tr-`<br>`esor/sigpolicy/verify-`<br>`xaip/chain`<br>die<br>Prüfung<br>und<br>Ergänzung<br>aller<br>im<br>übergebenen XAIP- bzw. LXAIP-Container bzw.<br>ASiC-AIP enthaltenen digitalen Signaturen<br>angefordert werden.<br>(A3.7.1-2) **:**<br>Hierbei<br>müssen<br>alle<br>digitalen<br>Signaturinformationen<br>(Signaturen,<br>Siegel,<br>Zeitstempel,<br>Zertifikate,<br>Sperrlisten,<br>OCSP-<br>Responses<br>etc.)<br>bis<br>hin<br>zu<br>einer<br>vertrauenswürdigen<br>Wurzel<br>oder<br>Vertrauensanker gemäß der vom[TR-ESOR-<br>PEPT]<br>abgeleiteten<br>und<br>veröffentlichten<br>Preservation<br>Policy<br>(PEP)<br>des<br>TR-ESOR-<br>Produktes bzw. Bewahrungsdienstes geprüft<br>werden.<br>Die<br>hierbei<br>ermittelten<br>Prüfinformationen<br>(Zertifikate,<br>Sperrlisten,<br>OCSP-Responses)<br>müssen<br>nach<br>Möglichkeit<br>als<br>unsignierte<br>Attribute bzw. Properties in den entsprechenden<br>digitalen Signaturen bzw. in den Kind-Elementen<br>`certificateValues`<br>bzw.<br>`revocationValues`<br>des<br>`credential`-<br>Elementes abgelegt werden.<br>Wenn sowohl die Signature-Policy:<br>◦ `http://www.bsi.bund.de/DE/tr-`<br>`esor/sigpolicy/verify-xaip` oder<br>◦ `http://www.bsi.bund.de/DE/tr-`<br>`esor/sigpolicy/verify-`<br>`xaip/shell` oder<br>◦ `http://www.bsi.bund.de/DE/tr-`<br>`esor/sigpolicy/verify-`<br>`xaip/chain`<br>als<br>auch<br>das<br>Element<br>`ReturnVerificationReport`<br>übergeben<br>werden,<br>dann<br>muss<br>der<br>dann<br>erzeugte<br>Prüfbericht<br>in<br>das<br>Kind-Element<br>`vr:VerificationReport`des`credential`-<br>Elements abgelegt werden.<br>(A3.7.1-3) **:**Sofern in der `credentialsSection`<br>des übergebenen XAIP-, LXAIP- oder Delta-<br>(L)XAIP oder ASiC-AIP-Containers ein oder<br>mehrere<br>`xaip:EvidenceRecord`-Elemente<br>gemäß[TR-ESOR-F]enthalten sind,müssen<br>diese entsprechendgeprüft werden.||
-|||||
+Wie in Abbildung 3 und Abbildung 4 ersichtlich, wird diese Funktion neben der hier betrachteten Schnittstelle TR-S.4 auch in TR-S.6 (vgl. Abs. 5.5) genutzt.
 
+## 3.4.1 Eingabeparameter: ArchiveEvidenceRequest
 
+<table><tr><td>Name</td><td>ArchiveEvidenceRequest</td></tr><tr><td>Beschreibung</td><td>Durch den Aufruf der Funktion ArchiveEvidence können für ein beweiswerterhaltend abgelegtes Archivdatenobjekt technische Beweisdaten in Form von Evidence Records gemäß [RFC4998] oder [RFC6283]\( ^{16} \) oder in der Profilierung gem. [TR-ESOR-ERS] angefordert werden.</td></tr><tr><td>Details</td><td>Der Eingabeparameter ArchiveEvidenceRequest weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 18: Aufbau des ArchiveEvidenceRequest - Elements
 
-38 
+$ ^{15} $  Siehe hierzu [TR-ESOR-F], Abs. 3.3.4, Hinweise 9 und 10.
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+$ ^{16} $  Hier handelt sich um einen Vorschlag, der die Semantik der Fehlermeldung verdeutlichen soll und durch den Hersteller angepasst werden darf.
 
-|Name||**_`VerifyRequest`_**|**_`VerifyRequest`_**|
-|---|---|---|---|
-|||||
-|||Die<br>hierbei<br>ermittelten<br>Prüfinformationen<br>(Zertifikate,<br>Sperrlisten,<br>OCSP-Responses)<br>müssen<br>nach Möglichkeit<br>als<br>unsignierte<br>Attribute bzw. Properties in den entsprechenden<br>digitalen<br>Signaturen<br>bzw.<br>in<br>den<br>Kind-<br>Elementen<br>`certificateValues`<br>bzw.<br>`revocationValues`<br>des<br>`credential`-<br>Elementes mit Bezug auf den entsprechenden<br>Evidence Record abgelegt werden.<br>•<br>`ReturnVerificationReport`<br>Durch<br>die<br>Übergabe<br>eines<br>`ReturnVerificationReport`-Elementes<br>gemäß[OASIS VR]bzw.[eCard-2]und[TR-<br>ESOR-VR] kannein ausführlicher Prüfbericht in<br>Form eines`VerificationReport`-Elementes<br>für die übergebenen Objekte (Signaturen, Siegel,<br>Zeitstempel,<br>Zertifikate,<br>Sperrinformationen,<br>Evidence Records, XAIP, LXAIP, ASiC-AIP mit den<br>vorgenannten Daten) angefordert werden. Wenn<br>nur<br>das<br>Element<br>`ReturnVerificationReport`<br>übergeben<br>wird ohne Angabe der Signature-Policy, dannist<br>im Rahmen des`VerifyResponse`-Elements<br>nur<br>das<br>erzeugte<br>`VerificationReport`-<br>Element zurück zu geben.||
-||`dss:InputDocuments`|Das<br>`dss:InputDocuments`-Element enthält die zur<br>Prüfung benötigten Dokumente, sofern diese nicht<br>bereits im unten erläuterten`SignatureObject`-Element<br>enthalten sind.<br>Außerdemkannin einem`dss:Document/InlineXML`-<br>Kindelement ein`XAIP`-Element mit einem XAIP gemäß<br>[TR-ESOR-F](Abs. 3.1) oder einem LXAIP-Element<br>gemäß<br>[TR-ESOR-F]<br>(Abs. 3.2)<br>bzw.<br>in<br>einem<br>`dss:Document/dss:Base64Data`-Kindelement ein ASiC-<br>AIP gemäß[TR-ESOR-F](Abs. 3.3) übergeben werden, so<br>dass alle darin enthaltenen digitalen Signaturen in<br>Verbindung mit der oben angegebenen Signature-Policy<br>geprüft und ergänzt werden oder die Prüfung der darin<br>enthaltenen Evidence Records angestoßen wird.||
-||`dss:SignatureObject`|**(A3.7.1-4) :**<br>Als<br>Kindelement<br>von<br>`dss:SignatureObject/Other` kannauch ein<br>`xaip:EvidenceRecord`-Element<br>übergeben<br>werden, um die entsprechende Prüfung des<br>Evidence Record anzustoßen. In diesem Fall<br>müssendie Attribute `AOID` und`VersionID`<br>vorhanden sein und das zugehörige`XAIP`-bzw.<br>`LXAIP`-<br>muss<br>als<br>Kindelement<br>von<br>`dss:InputDocuments/`<br>`dss:Document/dss:InlineXML` und im Falle von<br>ASiC-AIP-Elementmussals Kindelement von||
+<!-- page: 29 -->
 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. ArchiveEvidenceRequest</td></tr><tr><td>dss:OptionalInputs</td><td>Ist für optionale Eingabeelemente vorgesehen.(A3.4.1-1): Gemäß der vorliegenden Spezifikation soll das folgende Element unterstützt werden:Mit dem Element tr:ERSFormat vom Typ anyURI kann dasERSFormatgewünschte Format der zurückgelieferten Evidence Records angegeben werden, wobei folgende URIs vorgesehen sind:urn:ietf:rfc:4998 für ASN.1-basierte Evidence Records gem. [RFC4998] oderurn:ietf:rfc:6283 für XML-basierte Evidence Records gem. [RFC6283] oderhttp://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03125/BSI_TR_03125_Anlage_ERS_V1_2.html#Basis-ERS-Profilgem. [TR-ESOR-ERS] oderhttp://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03_125/BSI_TR_03125_Anlage_ERS_V1_2.html#Basis-ERS-Profilgem. [TR-ESOR-ERS].Fehlt das ERSFormat-Element, so werden ASN.1-basierte Evidence Records gemäß [RFC4998] in der Profilierung Basis-ERS-Profile gem. [TR-ESOR-ERS] zurückgeliefert.</td></tr><tr><td>AOID</td><td>Ist der eindeutige Identifikator des angeforderten Archivdatenobjektes.</td></tr><tr><td>VersionID</td><td>Kann mehrfach auftreten und angeben, für welche Versionen eines über die AOID identifizierten Archivdatenobjektes XAIP bzw. LXAIP Evidence Records zurückgeliefert werden sollen.Sofern das VersionID-Element nicht angegeben ist, wird der Beweisdatensatz für die aktuelle Version des XAIP bzw. des LXAIP zurückgeliefert.Durch die Angabe von all werden Evidence Records für alle existierenden Versionen eines Archivdatenobjektes zurückgeliefert.</td></tr></table>
 
+Tabelle 19: Beschreibung der einzelnen Elemente des ArchiveEvidenceRequest - Elements
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 30 -->
 
-39 
+# 3.4.2 Ausgabeparameter: ArchiveEvidenceResponse
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+<table><tr><td>Name</td><td>ArchiveEvidenceResponse</td></tr><tr><td>Beschreibung</td><td>Als Antwort auf einen ArchiveEvidenceRequest wird ein entsprechendes ArchiveEvidenceResponse-Element zurückgeliefert, das die angeforderten Beweisdaten enthält.</td></tr><tr><td>Details</td><td>Der Ausgabeparameter ArchiveRetrievalResponse weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
-|Name||**_`VerifyRequest`_**||
-|---|---|---|---|
-|||||
-|||`dss:InputDocuments/dss:Document`<br>`/dss:Base64Data`übergeben werden.<br>Sofern das`dss:SignatureObject`-Element fehlt,muss<br>genau ein`dss:InputDocuments`-Element vorhanden<br>sein, das die zu prüfenden digitalen Signaturobjekte<br>enthält.|muss|
+Tabelle 20: Aufbau des ArchiveRetrievalResponse -Elements
 
+<!-- page: 31 -->
 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. ArchiveEvidenceResponse</td></tr><tr><td>dss:Result</td><td>Enthält die Statusinformationen und die Fehler zu einer durchgeführten Aktion. Die Struktur dieses Elements ist in Abs. 4.1.2 von [eCard-1] und unten näher beschrieben.Sofern nicht für alle mittels der übergebenen AOID adressierten Archivdatenobjekte entsprechende Beweisdaten (Evidence Records) zurückgeliefert werden konnten, wird dies durch die .../resultminor/arl/requestOnlyPartly SuccessfulWarning angezeigt.</td></tr><tr><td>dss:OptionalOutputs</td><td>Ist für optionale Ausgabeelemente vorgesehen und kann beispielsweise entsprechende Steuerelemente (responseControls) enthalten, die im Rahmen einer Profilierung der vorliegenden Spezifikation definiert werden sollen.</td></tr><tr><td>xaip:evidenceRecord</td><td>Sofern vom ArchiSig-Modul entsprechende Evidence Records gemäß [RFC4998] bzw. [RFC6283] oder [TR-ESOR-ERS] konstruiert werden können, werden diese zurückgeliefert. Die detaillierte Struktur dieses Elementes ist nachfolgend erläutert.Das xaip:evidenceRecord-Element gemäß [TR-ESOR-F] ist vom Typ xaip:EvidenceRecordType, der entsprechend den Evidence Record beinhaltet und zusätzlich die Attribute AOID und VersionID, enthält, die in [TR-ESOR-F] näher erläutert sind.(A3.4.2-1) : Bei der hier beschriebenen Verwendung von xaip:evidenceRecord müssen die Attribute AOID und VersionID gesetzt sein.</td></tr></table>
 
-## 3.7.2 Ausgabeparameter: VerifyResponse 
+<!-- page: 32 -->
 
-|Name|**_`VerifyResponse`_**|**_`VerifyResponse`_**|
-|---|---|---|
-|Beschreibung|Als<br>Antwort<br>auf<br>einen<br>`VerifyRequest`<br>wird<br>ein<br>entsprechendes<br>`VerifyResponse`-Element gemäß Abs. 3.2.2 von[eCard-2]zurückgeliefert.||
-|Details|Der Ausgabeparameter`ArchiveDataResponse`weist folgenden Aufbau auf<br>und kann wie folgt parametrisiert werden.||
-||Name|Beschreibung|
-||`dss:Result`|Enthält die Statusinformationen und die Fehler<br>zu einer durchgeführten Aktion. Die Struktur<br>dieses Elements und die möglichen Fehlercodes<br>sind in Abs. 4.1.2 von[eCard-1]und Abs. 3.2.2<br>von[eCard-2]beschrieben.|
-||`dss:OptionalOutputs`|Sofern ein VerificationReport angefordert wurde<br>oder ein Fehler aufgetreten ist, enthält dieses<br>Element den Prüfbericht in Form eines<br>`VerificationReport`-Elementes oder das um<br>diese<br>Prüfinformationen<br>ergänzte<br>Archivdatenobjekt in Form eines`xaip:XAIP`-<br>Elements.<br>Die grundsätzliche Struktur des Prüfberichtes ist<br>in<br>[OASIS-VR]<br>näher<br>beschrieben.<br>In<br>[TR-ESOR-VR]<br>finden<br>sich<br>entsprechende<br>Korrekturen für den`EvidenceRecordReport`<br>sowie die Beschreibung des`XAIPReport`.<br>Details zur Ablage dieser Prüfinformationen im<br>XAIP- bzw. LXAIP-Container finden sich in[TR-<br>ESOR-F].|
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. ArchiveEvidenceResponse</td></tr><tr><td>xmlEvidenceRecord</td><td>Enthält einen XML-basierten Evidence Record gemäß [RFC6283].</td></tr><tr><td>asn1EvidenceRecord</td><td>Enthält einen ASN.1-basierten Evidence Record gemäß [RFC4998].</td></tr></table>
 
+Tabelle 21: Beschreibung der einzelnen Elemente von ArchiveEvidenceResponse
 
+Statusinformationen und Fehler bei ArchiveEvidenceResponse befinden sich in [eCard-1].
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Elementname</td><td>Fehlercode bzgl. ArchiveEvidenceResponse</td></tr><tr><td>ResultMajor</td><td>/resultmajor#ok/resultmajor#error/resultmajor#warning</td></tr><tr><td>ResultMinor</td><td>/resultminor/al/common#noPermission/resultminor/al/common#internalError/resultminor/al/common#parameterError/resultminor/arl/notSupported17/resultminor/arl/unknownAOID/resultminor/arl/unknownVersionID/resultminor/arl/requestOnlyPartlySuccessfulWarning</td></tr></table>
 
-40 
+Tabelle 22: Auflistung der möglichen Statuswerte für ArchiveEvidenceResponse -Element
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+# 3.5 Funktion: ArchiveDeletion
 
-## 3.8 Funktion: RetrieveInfo 
+Mit dem Funktionseingabeparameter ArchiveDeletionRequest wird ein Archivdatenobjekt (inklusive aller zugehörigen Versionen und im Fall eines LXAIPs auch inklusive aller dort referenzierten Nutzdaten) über die TR-ESOR-Middleware aus dem ECM-/Langzeitspeichersystem gelöscht.
 
-Mit dem Aufruf der Funktion `RetrieveInfo` ist es möglich, die in Form eines Profils verfasste Beschreibung der Fähigkeiten des Bewahrungsproduktes bzw. -dienstes zu erfragen. Da es im Laufe der Zeit dazu kommen kann, dass ein Bewahrungsdienst bzw. –produkt mehrere solcher Profile unterstützt, ist es mit Hilfe entsprechenden Parametrisierung der Funktionseingabe ( `RetrieveInfoRequest` ) möglich, nach gewünschten Profilen zu filtern. Die durch das Bewahrungsprodukt bzw. den Bewahrungsdienst ermittelten Ergebnisse werden mit Hilfe des Ausgabeparameters `RetrieveInfoReponse` zurückgeliefert. 
+Wie in Abbildung 3 und Abbildung 4 ersichtlich, wird diese Funktion neben der hier betrachteten Schnittstelle TR-S.4 auch in der Schnittstelle TR-S.5 (vgl. Abs. 0) genutzt.
 
-Wie in Abbildung 3 und Abbildung 4 ersichtlich, wird diese Funktion ausschließlich an der hier betrachteten Schnittstelle TR-S.4 angeboten. 
+$ ^{17} $  Im ResultMessage-Element soll die problematische VersionID zurückgeliefert werden.
 
-## 3.8.1 Eingabeparameter: RetrieveInfoRequest 
+<!-- page: 33 -->
 
-|Name|**_`RetrieveInfoRequest`_**|**_`RetrieveInfoRequest`_**|**_`RetrieveInfoRequest`_**|
-|---|---|---|---|
-|||||
-|Beschreibung<br><br>|Mit dem Eingabeparameter`RetrieveInfoRequest`wird beim Aufruf der Funktion<br>`RetrieveInfo`vorgegeben, nach welchen Profilen eines Bewahrungsprodukts bzw.<br>-dienstes gesucht wird.|||
-|Details<br>|Der Eingabeparameter`RetrieveInfoRequest`weist folgenden Aufbau auf und<br>kann wie folgt parametrisiert werden.|||
-||Name|Beschreibung||
-||`dss:OptionalInputs`<br>|Es<br>werden<br>standardmäßig<br>Eingabeelemente unterstützt.|keine<br>optionalen|
-||`tr:ProfileIdentifier`<br> <br> <br>|Mit Hilfe dieses Parameterskannein durch die Eingabe<br>einer URI (gem.[RFC3986]) spezifizierte Profile gezielt<br>angefragt werden.<br>Gegenwärtig werden durch diese TR-ESOR-Spezifikation<br>V1.3 folgende URIs unterstützt:<br>•<br>`http://www.bsi.bund.de/tr-`<br>`esor/V1.3.0/profile/S.4/V1.0`<br>oder<br>•<br>`http://www.bsi.bund.de/tr-`<br>`esor/V1.3.0/profile/preservation-`<br>`api/v1.1.2` - Verweis auf die aktuelle TR-ESOR-<br>S.512-Schnittstelle||
+# 3.5.1 Eingabeparameter: ArchiveDeletionRequest
 
+<table><tr><td>Name</td><td>ArchiveDeletionRequest</td></tr><tr><td>Beschreibung</td><td>Durch den Aufruf der Funktion ArchiveDeletion kann ein im Langzeitspeicher abgelegtes Archivdatenobjekt (z.B. XAIP oder LXAIP oder ASiC-AIP oder die in [TR-ESOR-F], HINWEIS 5 aufgezählten Binärdaten), inklusive aller dazugehörigen Versionen und referenzierten Nutzdaten, gelöscht werden.</td></tr><tr><td>Details</td><td>Der Eingabeparameter ArchiveDeletionRequest weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
+Tabelle 23: Aufbau des ArchiveDeletionRequest -Elements
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. des ArchiveDeletionRequest</td></tr><tr><td>dss:OptionalInputs</td><td>Ist für optionale Eingabeelemente vorgesehen. Insbesondere bei einer vorzeitigen Löschung muss das folgende Element ReasonOfDeletion genutzt und unterstützt werden:(A3.5.1-1): Das ReasonOfDeletion-Element muss vorhanden sein, sofern die Aufbewahrungsdauer der letzten Version noch nicht abgelaufen ist, und enthält neben dem Namen der aufrufenden Instanz auch eine Begründung für die Löschung.(A3.5.1-2): Die gesamte Aktion einschließlich der Begründung muss protokolliert werden und der übergebene RequestorName soll mit den verwendeten Authentisierungsinformationen abgeglichen werden.ReasonOfDeletion → ←→ ←→ ←→ ←→ ←→ ←→ ←→ ←→ ←→ ←→ ←→ ←→ ←→ ←→ ←→ ←→ ←→ ←→ →</td></tr><tr><td>AOID</td><td>Das AOID-Element gibt an, welches Archivdatenobjekt gelöscht werden soll.</td></tr></table>
 
-41 
+Tabelle 24: Beschreibung der einzelnen Elemente des ArchiveDeletionRequest - Elements
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+<!-- page: 34 -->
 
-|Name||**_`RetrieveInfoRequest`_**|**_`RetrieveInfoRequest`_**|
-|---|---|---|---|
-|||||
-||`tr:Status`<br> <br>|Mit Hilfe dieses Parameterskannzwischen:<br>•<br>aktiven (Wert: `active`),<br>•<br>nicht aktiven (Wert: `inactive`) oder<br>•<br>beiden (Wert: `all`)<br>Profilen bei der Suche unterschieden werden (vgl. Kap.<br>5.4.8[ETSI TS 119 512]).<br>Sollte dieser Parameter ungesetzt bleiben, so gilt die<br>Standardbelegung:`active`.||
+# 3.5.2 Ausgabeparameter: ArchiveDeletionResponse
 
+<table><tr><td>Name</td><td>ArchiveDeletionResponse</td></tr><tr><td>Beschreibung</td><td>Als Antwort auf einen ArchiveDeletionRequest wird ein entsprechendes ArchiveDeletionResponse-Element zurückgeliefert, das Informationen über den Erfolg oder Misserfolg der Anfrage enthält.</td></tr><tr><td>Details</td><td>Der Ausgabeparameter ArchiveDeletionResponse weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
+Tabelle 25: Aufbau des ArchiveDeletionResponse -Elements
 
-## 3.8.2 Ausgabeparameter: RetrieveInfoResponse 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. ArchiveDeletionResponse</td></tr><tr><td>dss:Result</td><td>Enthält die Statusinformationen und die Fehler zu einer durchgeführten Aktion. Die Struktur dieses Elements ist in [eCard-1] und unten näher beschrieben.</td></tr><tr><td>dss:OptionalOutputs</td><td>Ist für optionale Ausgabeelemente vorgesehen und kann beispielsweise entsprechende Steuerelemente (responseControls) enthalten, die im Rahmen einer Profilierung der vorliegenden Spezifikation definiert werden sollen.</td></tr></table>
 
-|Name|**_`RetriveInfoResponse`_**|**_`RetriveInfoResponse`_**|**_`RetriveInfoResponse`_**|
-|---|---|---|---|
-|||||
-|Beschreibung|Als Antwort auf`RetrieveInfoRequest`wird ein`RetrieveInfoResponse`-<br>Element zurückgeliefert, das die ermittelten Profile des Bewahrungsproduktes<br>bzw. -dienstes beinhaltet.|||
-|Details|Der Ausgabeparameter`RetrieveInfoResponse`weist folgenden Aufbau auf und<br>kann wie folgt parametrisiert werden.|||
-||Name|Beschreibung||
-||`dss:Result`|Das Element enthält die Statusinformationen und<br>die Fehler zu einer durchgeführten Aktion. Die<br>Struktur dieses Elements ist in[eCard-1]und unten<br>näher beschrieben.||
-||`dss:OptionalOutputs`|Es<br>werden<br>standardmäßig<br>Ausgabeelemente unterstützt.|keine<br>optionalen|
-||`pres:Profile`|Eine Liste der ermittelten Profile, die entsprechend<br>der Parametrisierung der Eingabe ermittelt wurden.<br>Die Liste kann auch u.U. leer sein.<br>Die<br>Inhalte<br>der<br>Profile<br>entsprechend<br>der<br>Spezifikation des Elements`pres:Profile`in[ETSI<br>TS 119 512], Kap. 5.4.7.||
+Tabelle 26: Beschreibung der einzelnen Elemente des ArchiveDeletionResponse - Elements
 
+Statusinformationen und Fehler bei ArchiveDeletionResponse siehe [eCard-1].
 
+<table><tr><td>Elementname</td><td>Fehlercode bzgl. ArchiveDeletionResponse</td></tr><tr><td>ResultMajor</td><td>/resultmajor#ok/resultmajor#error</td></tr><tr><td>ResultMinor</td><td>/resultminor/al/common#noPermission/resultminor/al/common#internalError/resultminor/al/common#parameterError/resultminor/arl/unknownA0ID/resultminor/arl/notSupported/resultminor/arl/missingReasonOfDeletion</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 27: Auflistung der möglichen Statuswerte für ArchiveDeletionResponse -Element
 
-42 
+<!-- page: 35 -->
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+# 3.6 Funktion: ArchiveData
 
-|Name|**_`RetriveInfoResponse`_**|**_`RetriveInfoResponse`_**|**_`RetriveInfoResponse`_**|
-|---|---|---|---|
-|||||
-||Statusinformationen und Fehler beim Aufruf der Funktion`RetrieveInfo`(vgl.<br>[eCard-1]Abs. 4.1 und Abs. 4.2).|||
-||Name|Fehlercode||
-||`dss:ResultMajor`|•<br>•|/resultmajor#ok<br>/resultmajor#error|
-||`dss:ResultMinor`|•<br>•<br>•<br>•|/resultminor/al/common#noPermission<br>/resultminor/al/common#internalError<br>/resultminor/al/common#parameterError<br>/resultminor/arl/notSupported19|
+Mit dem Funktionseingabeparameter ArchiveDataRequest können diskrete Datenelemente aus einem bereits abgelegten Archivdatenobjekt (xaip:XAIP) ausgelesen werden.
 
+Die detaillierte Ausgestaltung dieser Funktion wird dem Hersteller überlassen. Der Hersteller ist zur Dokumentation der an der Schnittstelle unterstützten Funktionalität verpflichtet. Im Zuge der Zertifizierung wird geprüft, dass die in der Dokumentation beschriebene Funktionalität umgesetzt ist.
 
+Wie in Abbildung 3 und Abbildung 4 ersichtlich, wird diese Funktion neben der hier betrachteten Schnittstelle TR-S.4 auch in TR-S.5 (vgl. Abs. 0) genutzt.
 
-## 3.9 Funktion: ArchiveTrace 
+## 3.6.1 Eingabeparameter: ArchiveDataRequest
 
-Die Funktion `ArchiveTrace` erlaubt es, eine Dokumentation der bei der Verarbeitung eines Archivdatenobjekts innerhalb des Bewahrungsproduktes bzw. -diensts ausgeführten Schritte abzurufen. Diese Dokumentation kann beispielweise im Zuge eines Audits verwendet werden. 
+<table><tr><td>Name</td><td>ArchiveDataRequest</td></tr><tr><td>Beschreibung</td><td>Mit dem Aufruf der Funktion ArchiveData können diskrete Datenelemente aus einem im zuvor abgelegten Archivinformationspaket (vgl. Abs. 3.1) ausgelesen werden. Die Archivdaten-Container müssen dabei als XAIP oder LXAIP gem. dieser Spezifikation vorliegen.</td></tr><tr><td>Details</td><td>Der Eingabeparameter ArchiveDataRequest weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
-## 3.9.1 Eingabeparameter: ArchiveTraceRequest 
+Tabelle 28: Aufbau des ArchiveDataRequest -Elements
 
-|Name|**_`ArchiveTraceRequest`_**|**_`ArchiveTraceRequest`_**|
-|---|---|---|
-||||
-|Beschreibung|Mit dem Eingabeparameter`ArchiveTraceRequest`wird beim Aufruf der<br>Funktion`ArchiveTrace`vorgegeben, nach welcher Verarbeitungsdokumentation<br>(z.B. Logdateien) für welches Archivdatenobjekt eines Bewahrungsproduktes bzw.<br>-dienstes gesucht wird.||
-|Details|Der Eingabeparameter`ArchiveTraceRequest`weist folgenden Aufbau auf und<br>kann wie folgt parametrisiert werden.||
-||Name<br>|Beschreibung|
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. ArchivDataRequest</td></tr><tr><td>dss:OptionalInputs</td><td>Ist für optionale Eingabeelemente vorgesehen und kann beispielsweise Steuerelemente (requestControls) enthalten, die im Rahmen einer Profilierung der vorliegenden Spezifikation definiert werden sollen.Die vorliegende Spezifikation definiert keine solchen optionalen Eingabeelemente.</td></tr></table>
 
+<!-- page: 36 -->
 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. ArchivDataRequest</td></tr><tr><td>A0ID</td><td>Dieses Element enthält den Identifikator eines bestimmten Archivatdenobjektes.</td></tr><tr><td>tr:DataLocation</td><td>Das tr:DataLocation-Element kann mehrmals auftreten und bestimmt die „Lokation“ der auszulesenden diskreten Datenelemente bezüglich eines zumindest logisch im xaip:XAI P-Format gemäß [TR-ESOR-F]\( ^{18} \) vorliegenden Archivdatenobjektes.Die detaillierte Ausgestaltung der hier unterstützen Funktionalität bleibt dem Hersteller überlassen.(A3.6.1-1):Sofern der ArchiveDataRequest unterstützt wird, muss dieser die Details der an der Schnittstelle angebotenen Funktionalität dokumentieren.</td></tr><tr><td></td><td>Das DataLocation-Element spezifiziert, welche Teile eines Archivobjektes zurückgeliefert werden sollen und ist folgendermaßen definiert:Im Type-Attribut wird angegeben, welche Transformation für den Zugriff auf die gewünschten Daten angewandt werden soll, wobei die folgenden URIs vorgesehen sind:http://www.w3.org/TR/2007/REC-xpath20-20070123/ für XPath.Der zugehörige XPATH-Ausdruck ist in das XPathFilter-Element abzulegen und als Wert des DataLocation-Element zu übergeben.</td></tr></table>
 
-- 19 Im ResultMessage-Element sollen nähere Informationen darüber zurückgeliefert werden, welche angeforderte Funktionalität nicht unterstützt wird. 
+Tabelle 29: Beschreibung der einzelnen Elemente des ArchiveDataRequest -Elements
 
-Bundesamt für Sicherheit in der Informationstechnik 
+$ ^{18} $ [RFC4998] muss, [RFC6283] kann unterstützt werden.
 
-43 
+<!-- page: 37 -->
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+# 3.6.2 Ausgabeparameter: ArchiveDataResponse
 
-|Name|**_`ArchiveTraceRequest`_**|**_`ArchiveTraceRequest`_**|||
-|---|---|---|---|---|
-||||||
-||`dss:OptionalInputs`|Es werden standardmäßig<br>Eingabeelemente unterstützt.|keine|optionalen|
-||`tr:AOID`|Mit<br>Hilfe<br>dieses<br>Parameters<br>muss<br>das<br>Archivdatenobjekt,<br>dessen<br>Verarbeitungsdokumentation ermittelt werden<br>soll, referenziert werden.|||
+<table><tr><td>Name</td><td>ArchiveDataResponse</td></tr><tr><td>Beschreibung</td><td>Als Antwort auf einen ArchiveDataRequest wird ein entsprechendes ArchiveDataResponse-Element zurückgeliefert, das die gewünschten Informationen enthält.</td></tr><tr><td>Details</td><td>Der Ausgabeparameter ArchiveDataResponse weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
+Tabelle 30: Aufbau des ArchiveDataResponse -Elements
 
+<table><tr><td>Elemenname</td><td>Beschreibung bzgl. ArchiveDataResponse</td></tr><tr><td>dss:Result</td><td>Enthält die Statusinformationen und die Fehler zu einer durchgeführten Aktion. Die Struktur dieses Elements ist in [eCard-1] und unten näher beschrieben. Sofern nur ein Teil der angefragten diskreten Datenobjekte zurückgeliefert werden konnte, wird dies durch den Fehlercode .../resultminor/ar1/requestOnlyPartlySuccessfulWarning_angezeigt.</td></tr><tr><td>dss:OptionalOutputs</td><td>Ist für optionale Ausgabeelemente vorgesehen und kann beispielsweise entsprechende Steuerelemente (responseControls) enthalten, die im Rahmen einer Profilierung der vorliegenden Spezifikation definiert werden sollen.</td></tr><tr><td>XAIPData</td><td>Enthält im Erfolgsfall die gewünschten Daten und die „Lokation“, aus der diese aus der im ECM-/Langzeitspeichersystem zumindest logisch existierenden XAIP- bzw. LXAIP-Struktur ausgelesen wurden. Die detaillierte Struktur dieses Elementes ist nachfolgend dargestellt und erläutert.</td></tr><tr><td></td><td>Das XAIPData-Element enthält im Erfolgsfall die gewünschtenDaten.</td></tr></table>
 
-## 3.9.2 Ausgabeparameter: ArchiveTraceResponse 
+<!-- page: 38 -->
 
-|Name|**_`ArchiveTraceResponse`_**|**_`ArchiveTraceResponse`_**|**_`ArchiveTraceResponse`_**|
-|---|---|---|---|
-|||||
-|Beschreibung|Als Antwort auf den Eingabeparameter`ArchiveTraceRequest`wird ein<br>`ArchiveTraceReponse`-Element<br>zurückgeliefert,<br>das<br>die<br>angeforderte<br>Verarbeitungsdokumentation des gewünschten Archivdatenobjekts beinhaltet.|||
-|Details|Der Ausgabeparameter`ArchiveTraceResponse`weist folgenden Aufbau auf und<br>kann wie folgt parametrisiert werden.|||
-||Name|Beschreibung||
-||`dss:Result`|Das Element enthält die Statusinformationen und<br>die Fehler zu einer durchgeführten Aktion. Die<br>Struktur dieses Elements ist in[eCard-1]und unten<br>näher beschrieben.||
-||`dss:OptionalOutputs`|Es<br>werden<br>standardmäßig<br>Ausgabeelemente unterstützt.|keine<br>optionalen|
-||`pres:Trace`|Die Rückgabe der Funktionmussdas`pres:Trace`-<br>Element enthalten.<br>Im Erfolgsfallmussdieses Element zumindest ein<br>Unterelement`pres:Event`beinhalten. Die genaue<br>Ausgestaltung des`pre:Event`-Elements ist dem Kap.<br>5.4.10 in[ETSI TS 119 512]zu entnehmen.<br>In einem Fehlerfall kann das`pres:Trace`-Element<br>leer sein.||
+<table><tr><td>Elemenname</td><td>Beschreibung bzgl. ArchiveDataResponse</td></tr><tr><td>dss:Result</td><td>Gibt an, ob die Anfrage erfolgreich durchgeführt werden konnte oder nicht.Als ResultMajor sind die beiden folgenden Werte möglich:.../resultmajor#ok.../resultmajor#errorAls ResultMinor sind die folgenden Werte möglich:.../resultminor/arl/unknownLocation.../resultminor/al/common#parameterError.../resultminor/al/common#internalError</td></tr><tr><td>tr:DataLocation</td><td>Das DataLocation-Element spezifiziert, welche Teile eines Archivobjektes zurückgeliefert werden. Die detaillierte Ausgestaltung dieses Parameters ist der Seite 33 zu entnehmen.</td></tr><tr><td>Value</td><td>Enthält im Erfolgsfall die gewünschten Daten.</td></tr></table>
 
+Tabelle 31: Beschreibung der einzelnen Elemente des ArchiveDataResponse-Elements
 
+Zu Statusinformationen und Fehler bei ArchiveDataResponse siehe [eCard-1].
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Name</td><td>Fehlercode</td></tr><tr><td>ResultMajor</td><td>/resultmajor#ok/resultmajor#error/resultmajor#warning</td></tr><tr><td>ResultMinor</td><td>/resultminor/al/common#noPermission/resultminor/al/common#internalError/resultminor/al/common#parameterError/resultminor/arl/unknownAOID/resultminor/ar/notSupported/resultminor/arl/requestOnlyPartlySuccessfulWarning</td></tr></table>
 
-44 
+Tabelle 32: Auflistung der möglichen Statuswerte für ArchiveDataResponse-Element
 
-Funktionen der ArchiSafe-Schnittstelle (TR-S.4) 
+## 3.7 Funktion: Verify
 
-Name _**`ArchiveTraceResponse`**_ Statusinformationen und Fehler beim Aufruf der Funktion `ArchiveTrace` (vgl. [eCard-1] Abs. 4.1 und Abs. 4.2). 
+Mit dem Funktionseingabeparameter VerifyRequest werden XML-basierte Archivinformationspakete (XAIP), logische XAIP (XLAIP) oder ASiC-AIP-basierte Datencontainer oder binäre Daten gemäß HINWEIS 5 oder optional XML-basiertes Delta- Archivinformationspakete (Delta-(L)XAIP) und Beweisdaten (Evidence Records) sowie den darin enthaltenen oder zusätzlich übergebenen beweisrelevanten Daten (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) geprüft.
 
-|Name|Fehlercode|Fehlercode|
-|---|---|---|
-|`dss:ResultMajor`|•|/resultmajor#ok|
-||•|/resultmajor#error|
-|`dss:ResultMinor`|•|/resultminor/al/common#noPermission|
-||•|/resultminor/al/common#internalError|
-||•|/resultminor/al/common#parameterError|
-||•|/resultminor/arl/notSupported20|
-||•|/resultminor/arl/unknownAOID|
+<!-- page: 39 -->
 
+Wie in Abbildung 3 und Abbildung 4 ersichtlich, wird diese Funktion neben der hier betrachteten Schnittstelle TR-S.4 auch in TR-S.1 (vgl. Abs. 5.1) genutzt.
 
+## 3.7.1 Eingabeparameter: VerifyRequest
 
-> 20Im ResultMessage-Element sollen nähere Informationen darüber zurückgeliefert werden, welche angeforderte Funktionalität nicht unterstützt wird. 
+<table><tr><td>Name</td><td>VerifyRequest</td></tr><tr><td>Beschreibung</td><td>Mit der Funktion VerifyRequest (vgl. Abs. 3.2.2 von [eCard-2]) werden XML-basierte Archivinformationspakete (XAIP), logische XAIP oder ASiC-AIP-basierte Datencontainer oder optional XML-basiertes Archivinformationspakete Delta-(L)XAIP), mit den darin enthaltenen beweisrelevanten Daten (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.), und ebenfalls darin enthalten oder zusätzlich übergebenen Beweisdaten (Evidence Records), oder zusätzlich übergebenen beweisrelevanten Daten (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) geprüft.</td></tr><tr><td>Details</td><td>Der Eingabeparameter VerifyRequest weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 33: Aufbau des VerifyRequest -Elements
 
-45 
+<!-- page: 40 -->
 
-Funktionen der Preservation-API gemäß ETSI TS 119 512 in der Profilierung [TR-ESOR-TRANS] 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. VerifyRequest</td></tr><tr><td>dss:OptionalInputs</td><td>Das OptionalInputs-Element kann zusätzliche Eingabeelemente enthalten.(A3.7.1-1) : Hierbei werden insbesondere die in [eCard-2] definierten Elemente und Aufrufoptionen unterstützt.Dies umfasst insbesondere die folgenden Elemente:VerifyUnderSignaturePolicy soll unterstützt werden,ReturnVerificationReport muss unterstützt werden.Es gilt im Einzelnen:VerifyUnderSignaturePolicySofern in einem dss:Document/InlineXML-Kindelement von dss:InputDocuments ein XAIP-Element in Form eines gewöhnlichen XAIP oder eines logischen XAIP gemäß [TR-ESOR-F] enthalten ist, kann mit dem Element VerifyUnderSignaturePolicy und der im DefaultPolicy/SignaturePolicyIdentifier-Element angegebenen Signature-Policy:http://www.bsi.bund.de/DE/tr-esor/sigpolicy/verify-xaip oderhttp://www.bsi.bund.de/DE/tr-esor/sigpolicy/verify-xaip/shelloderhttp://www.bsi.bund.de/DE/tr-esor/sigpolicy/verify-xaip/chaindie Prüfung und Ergänzung aller im übergebenen XAIP-bzw. LXAIP-Container bzw. ASiC-AIP enthaltenen digitalen Signaturen angefordert werden.(A3.7.1-2):Hierbei müssen alle digitalen Signaturinformationen (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) bis hin zu einer vertrauenswürdigen Wurzel oder Vertrauensanker gemäß der vom [TR-ESOR-PEPT] abgeleiteten und veröffentlichten Preservation Policy (PEP) des TR-ESOR-Produktes bzw. Bewahrungsdienstes geprüft werden.Die hierbei ermittelten Prüfinformationen (Zertifikate, Sperrlisten, OCSP-Responses) müssen nach Möglichkeit als unsignierte Attribute bzw. Properties in den entsprechenden digitalen Signaturen bzw. in den Kind-Elementen certificateValues bzw. revocationValues des credential-Elementes abgelegt werden.Wenn sowohl die Signature-Policy:http://www.bsi.bund.de/DE/tr-esor/sigpolicy/verify-xaip oderhttp://www.bsi.bund.de/DE/tr-esor/sigpolicy/verify-xaip/shell oderhttp://www.bsi.bund.de/DE/tr-esor/</td></tr></table>
 
-## 4. Funktionen der Preservation-API gemäß ETSI TS 119 512 in der Profilierung [TR-ESOR-TRANS] 
+<!-- page: 41 -->
 
-Neben der in Abs. 3 spezifizierten TR-ESOR-S.4 Schnittstelle steht mit der „Preservation-API“ aus [ETSI TS 119 512] in der Profilierung [TR-ESOR-TRANS] eine funktional weitgehend äquivalente, international standardisierte Alternative zur Verfügung, die zusätzlich oder anstatt der TR-ESOR-S.4-Schnittstelle als Eingangsschnittstelle zur TR-ESOR-Middleware genutzt werden kann. 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. VerifyRequest</td></tr><tr><td>dss:OptionalInputs</td><td>sigpolicy/verify-xaip/chainals auch das Element ReturnVerificationReport übergeben werden, dann muss der dann erzeugte Prüfbericht in das Kind-Element vr:VerificationReport des credential-Elements abgelegt werden.(A3.7.1-3) : Sofern in der credentialsSection des übergebenen XAIP-, LXAIP- oder Delta-(L)XAIP oder ASiC-AIP-Containers ein oder mehrere xaip:EvidenceRecord-Elemente gemäß [TR-ESOR-F] enthalten sind, müssen diese entsprechend geprüft werden.Die hierbei ermittelten Prüfinformationen (Zertifikate, Sperrlisten, OCSP-Responses) müssen nach Möglichkeit als unsignierte Attribute bzw. Properties in den entsprechenden digitalen Signaturen bzw. in den Kind-Elementen certificateValues bzw. revocationValues des credential-Elementes mit Bezug auf den entsprechenden Evidence Record abgelegt werden.ReturnVerificationReportDurch die Übergabe eines ReturnVerificationReport-Elementes gemäß [OASIS VR] bzw. [eCard-2] und [TR-ESOR-VR] kann ein ausführlicher Prüfbericht in Form eines VerificationReport-Elementes für die übergebenen Objekte (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrinformationen, Evidence Records, XAIP, LXAIP, ASiC-AIP mit den vorgenannten Daten) angefordert werden. Wenn nur das Element ReturnVerificationReport übergeben wird ohne Angabe der Signature-Policy, dann ist im Rahmen des VerifyResponse-Elements nur das erzeugte VerificationReport- Element zurück zu geben.</td></tr><tr><td>dss:InputDocuments</td><td>Das dss:InputDocuments-Element enthält die zur Prüfung benötigten Dokumente, sofern diese nicht bereits im unten erläuterten SignatureObject-Element enthalten sind.Außerdem kann in einem dss:Document/InlineXML-Kindelement ein XAIP-Element mit einem XAIP gemäß [TR-ESOR-F] (Abs. 3.1) oder einem LXAIP-Element gemäß [TR-ESOR-F] (Abs. 3.2) bzw. in einem dss:Document/dss:Base64Data-Kindelement ein ASiC-AIP gemäß [TR-ESOR-F] (Abs. 3.3) übergeben werden, so dass alle darin enthaltenen digitalen Signaturen in Verbindung mit der oben angegebenen Signature-Policy geprüft und ergänzt werden oder die Prüfung der darin enthaltenen Evidence Records angestoßen wird.</td></tr><tr><td>dss:SignatureObject</td><td>(A3.7.1-4) : Als Kindelement von dss:SignatureObject/Other kann auch ein xaip:EvidenceRecord-Element übergeben werden, um</td></tr></table>
 
-- (Α4.0−1) Für den Einsatz der „Preservation-API“ gemäß [ETSI TS 119 512] in der Profilierung [TRESOR-TRANS] im Rahmen der vorliegenden Technischen Richtlinie müssen die folgenden Mindestanforderungen unterstützt werden: • `RetrieveInfo` gemäß Abs. 3.1 von **[TR-ESOR-TRANS]** muss unterstützt werden. Hierbei muss zumindest ein Bewahrungsprofil unterstützt werden, welches das Bewahrungsschema `http://uri.etsi.org/19512/scheme/pds+pgd+aug+wst+ers` gemäß Annex F.1 von **[ETSI TS 119 512]** umsetzt. 
+<!-- page: 42 -->
 
-   - `PreservePO` gemäß Abs. 3.2 von [TR-ESOR-TRANS] muss unterstützt werden, wobei zumindest eines der in [TR-ESOR-F] definierten Archivdatenobjekt-Formate (XAIP, LXAIP oder ASiC-AIP) unterstützt werden muss. 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. VerifyRequest</td></tr><tr><td></td><td>die entsprechende Prüfung des Evidence Record anzustoßen. In diesem Fallmüssen die Attribute AOID und VersionID vorhanden sein und das zugehörige XAIP-bzw. LXAIP-muss als Kindelement von dss:InputDocuments/ dss:Document/dss:InlineXML und im Falle von ASiC-AIP-Elementmuss als Kindelement von dss:InputDocuments/dss:Document/dss:Base64Data übergeben werden.Sofern das dss:SignatureObject-Element fehlt,muss genau ein dss:InputDocuments-Element vorhanden sein, das die zu prüfenden digitalen Signaturobjekte enthält.</td></tr></table>
 
-   - `RetrievePO` gemäß Abs. 3.4 von [TR-ESOR-TRANS] muss unterstützt werden, wobei zumindest eines der in [TR-ESOR-F] definierten Archivdatenobjekt-Formate (XAIP, LXAIP oder ASiC-AIP) sowie Evidence Records gemäß [RFC4998] bzw. gemäß [RFC4998] in der Profilierung gemäß [TRESOR-ERS] unterstützt werden müssen. 
+Tabelle 34: Beschreibung der einzelnen Elemente des VerifyRequest -Elements
 
-   - `DeletePO` gemäß Abs. 3.5 von [TR-ESOR-TRANS] muss unterstützt werden. 
+# 3.7.2 Ausgabeparameter: VerifyResponse
 
-   - `UpdatePOC` gemäß Abs. 3.3 von [TR-ESOR-TRANS] muss unterstützt werden. 
+<table><tr><td>Name</td><td colspan="2">VerifyResponse</td></tr><tr><td>Beschreibung</td><td colspan="2">Als Antwort auf einen VerifyRequest wird ein entsprechendes VerifyResponse-Element gemäß Abs. 3.2.2 von [eCard-2] zurückgeliefert.</td></tr><tr><td rowspan="2">Details</td><td colspan="2">Der Ausgabeparameter ArchiveDataResponse weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr><tr><td>Name</td><td>Beschreibung</td></tr></table>
 
-   - `RetrieveTrace` gemäß Abs. 5.3.7 von [ETSI TS 119 512] kann unterstützt werden. 
+Tabelle 35:: Aufbau des VerifyResponse-Elements
 
-   - `ValidateEvidence` gemäß Abs. 3.6 von [TR-ESOR-TRANS] muss unterstützt werden. Sofern diese Operation unterstützt wird, muss zumindest die Validierung von Evidence Records gemäß [RFC4998] oder gemäß [RFC4998] in der Profilierung gemäß [TR-ESOR-ERS] , Basic-ERS-Profile und die Validierung der in [TR-ESOR-F] definierten Archivdatenobjekt-Formate (XAIP, LXAIP oder ASiC-AIP) unterstützt werden. Darüber hinaus kann die Validierung von Evidence Records gemäß [RFC6283] unterstützt werden. 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. VerifyResponse</td></tr><tr><td>dss:Result</td><td>Enthält die Statusinformationen und die Fehler zu einer durchgeführten Aktion. Die Struktur dieses Elements und die möglichen Fehlercodes sind in Abs. 4.1.2 von [eCard-1] und Abs. 3.2.2 von [eCard-2] beschrieben.</td></tr></table>
 
-   - `Search` gemäß Abs. 3.7 von [TR-ESOR-TRANS] kann unterstützt werden. 
+<!-- page: 43 -->
 
-- (Α4.0−2) Die Belegung der Eingabe- und Ausgabe-Parameter der unterstützten Funktionen im Rahmen des „Preservation-APIs“ muss gemäß dem TR-ESOR-Anlage [TR-ESOR-TRANS] erfolgen, der eine geeignet profilierte Ausprägung der Preservation-API gemäß [ETSI TS 119 512] spezifiziert, die auf die TR-S.4-Schnittstelle gemäß [TR-ESOR-E] abgebildet werden kann. 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. VerifyResponse</td></tr><tr><td>dss:OptionalOutputs</td><td>Sofern ein VerificationReport angefordert wurde oder ein Fehler aufgetreten ist, enthält dieses Element den Prüfbericht in Form eines VerificationReport-Elementes oder das um diese Prüfinformationen ergänzte Archivdatenobjekt in Form eines xaip:XAIP-Elements.Die grundsätzliche Struktur des Prüfberichtes ist in [OASIS-VR] näher beschrieben. In [TR-ESOR-VR] finden sich entsprechende Korrekturen für den EvidenceRecordReport sowie die Beschreibung des XAIPReport.Details zur Ablage dieser Prüfinformationen im XAIP- bzw. LXAIP-Container finden sich in [TR-ESOR-F].</td></tr></table>
 
-- (Α4.0−3) Für den Einsatz der „Preservation-API“ gemäß [ETSI TS 119 512] in der Profilierung [TRESOR-TRANS] im Rahmen der vorliegenden Technischen Richtlinie müssen die folgenden Basistypen für „Request“ und „Response“ unterstützt werden: 
+Tabelle 36: Beschreibung der einzelnen Elemente des VerifyRequest -Elements
 
-   - Falls das `OptionalInputs` Element vorhanden ist, dann muss es eine Sub-Komponente, wie definiert in ( [OASIS DSS-X] , Kapitel 4.1.8), enthalten. 
+# 3.8 Funktion: RetrieveInfo
 
-- Falls das `OptionalOutputs` Element vorhanden ist, dann muss es eine Sub-Komponente, wie definiert in ( [OASIS DSS-X] , Kapitel 4.1.9), enthalten. 
+Mit dem Aufruf der Funktion RetrieveInfo ist es möglich, die in Form eines Profils verfasste Beschreibung der Fähigkeiten des Bewahrungsproduktes bzw. -dienstes zu erfragen. Da es im Laufe der Zeit dazu kommen kann, dass ein Bewahrungsdienst bzw. -produkt mehrere solcher Profile unterstützt, ist es mit Hilfe entsprechenden Parametrisierung der Funktionseingabe (RetrieveInfoRequest) möglich, nach gewünschten Profilen zu filtern. Die durch das Bewahrungsprodukt bzw. den Bewahrungsdienst ermittelten Ergebnisse werden mit Hilfe des Ausgabeparameters RetrieveInfoResponse zurückgeliefert.
 
-- 4.1 Vergleich der TR-S.512- mit der TR-S.4-Schnittstelle 
+Wie in Abbildung 3 und Abbildung 4 ersichtlich, wird diese Funktion ausschließlich an der hier betrachteten Schnittstelle TR-S.4 angeboten.
 
-Hierbei entspricht die Preservation-API gemäß [ETSI TS 119 512] in der Profilierung [TR-ESOR-TRANS] – TR-S.512 – der Eingangs-Schnittstelle TR-S.4 zur TR-ESOR-Middleware [TR-ESOR-E], wie in der folgenden Tabelle dargestellt. 
+## 3.8.1 Eingabeparameter: RetrieveInfoRequest
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Name</td><td>RetrieveInfoRequest</td></tr><tr><td>Beschreibung</td><td>Mit dem Eingabeparameter RetrieveInfoRequest wird beim Aufruf der Funktion RetrieveInfo vorgegeben, nach welchen Profilen eines Bewahrungsprodukts bzw. -dienstes gesucht wird.</td></tr><tr><td>Details</td><td>Der Eingabeparameter RetrieveInfoRequest weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
-46 
+Tabelle 37: Aufbau des RetrieveInfoRequest -Elements
 
-Funktionen der Preservation-API gemäß ETSI TS 119 512 in der Profilierung [TR-ESOR-TRANS] 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. RetrieveInfoRequest</td></tr><tr><td>dss:OptionalInputs</td><td>Es werden standardmäßig keine optionalen Eingabeelemente</td></tr></table>
 
-Tabelle 3: Vergleich ETSI TS 119 512 (prof. [TR-ESOR-TRANS]) Preservation-API mit TR-ESOR-S.4-Schnittstelle 
+<!-- page: 44 -->
 
-|ETSI TS 119 512|Verbindlichkeitsgrad|TR-ESOR V1.3 ff|Verbindlichkeitsgrad|
-|---|---|---|---|
-|(prof. [TR-ESOR-||||
-|||||
-|TRANS])||||
-|`PreservePO`|verpflichtend|`ArchiveSubmission`|verpflichtend|
-|`DeletePO`|verpflichtend|`ArchiveDeletion`|verpflichtend|
-|`RetrievePO`|verpflichtend|`ArchiveEvidence`|verpflichtend|
-|`RetrievePO`|verpflichtend|`ArchiveRetrieval`|verpflichtend|
-|`UpdatePOC`|verpflichtend|`ArchiveUpdate`|verpflichtend|
-|`ValidateEvidence`|verpflichtend|`Verify`|verpflichtend|
-|`RetrieveInfo`|verpflichtend|`RetrieveInfo`|verpflichtend|
-|`RetrieveTrace`|optional|`ArchiveTrace`|optional|
-|`Search`|optional|`ArchiveData`|optional|
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. RetrieveInfoRequest</td></tr><tr><td></td><td>unterstützt.</td></tr><tr><td>tr:ProfileIdentifier</td><td>Mit Hilfe dieses Parameterskannein durch die Eingabe einer URI (gem. [RFC3986]) spezifizierte Profile gezielt angefragt werden.Gegenwärtig werden durch diese TR-ESOR-Spezifikation V1.3 folgende URIs unterstützt:http://www.bsi.bund.de/tr-esor/V1.3.0/profile/S.4/V1.0oderhttp://www.bsi.bund.de/tr-esor/V1.3.0/profile/preservation-api/v1.1.2-Verweis auf die aktuelle TR-ESOR-S.512-Schnittstelle</td></tr><tr><td>tr:Status</td><td>Mit Hilfe dieses Parameterskannzwischen:aktiven (Wert: active),nicht aktiven (Wert: inactive) oderbeiden (Wert: all)Profilen bei der Suche unterschieden werden (vgl. Kap. 5.4.8 [ETSI TS 119 512]).Sollte dieser Parameter ungesetzt bleiben, so gilt die Standardbelegung: active.</td></tr></table>
 
+Tabelle 38: Beschreibung der einzelnen Elemente des RetrieveInfoRequest -Elements
 
+# 3.8.2 Ausgabeparameter: RetrieveInfoResponse
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Name</td><td>RetrieveInfoResponse</td></tr><tr><td>Beschreibung</td><td>Als Antwort auf RetrieveInfoRequest wird ein RetrieveInfoResponse-Element zurückgeliefert, das die ermittelten Profile des Bewahrungsproduktes bzw. -dienstes beinhaltet.</td></tr><tr><td>Details</td><td>Der Ausgabeparameter RetrieveInfoResponse weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
-47 
+Tabelle 39: Aufbau des RetrieveInfoResponse -Elements
 
-Funktionen der internen Schnittstellen 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. RetrieveInfoResponse</td></tr><tr><td>dss:Result</td><td>Das Element enthält die Statusinformationen und die Fehler zu einer</td></tr></table>
 
-## 5. Funktionen der internen Schnittstellen 
+<!-- page: 45 -->
 
-In diesem Abschnitt werden die internen Schnittstellen der Referenzarchitektur TR-S.1 bis TR-S.3 und TRS.5 bis TR-S.6 (vgl. Abbildung 3 und Abbildung 4) erläutert: 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. RetrieveInfoResponse</td></tr><tr><td></td><td>durchgeführten Aktion. Die Struktur dieses Elements ist in [eCard-1] und unten näher beschrieben.</td></tr><tr><td>dss:OptionalOutputs</td><td>Es werden standardmäßig keine optionalen Ausgabeelemente unterstützt.</td></tr><tr><td>pres:Profile</td><td>Eine Liste der ermittelten Profile, die entsprechend der Parametrisierung der Eingabe ermittelt wurden. Die Liste kann auch u.U. leer sein.Die Inhalte der Profile entsprechend der Spezifikation des Elements pres:Profile in [ETSI TS 119 512], Kap. 5.4.7.</td></tr></table>
 
-- TR-S.1 (ArchiSafe-Modul – Krypto-Modul) (siehe Abs. 5.1) 
+Tabelle 40: Beschreibung der einzelnen Elemente des RetrieveInfoResponse-Elements
 
-- TR-S.2 (ArchiSig-Modul – ECM-/Langzeitspeichersystem) (siehe Abs. 5.2) 
+Statusinformationen und Fehler beim Aufruf der Funktion RetrieveInfo sind zu finden in ([eCard-1] Abs. 4.1 und Abs. 4.2).
 
-- TR-S.3 (ArchiSig-Modul – Krypto-Modul) (siehe Abs. 5.3) 
+<table><tr><td>Elementname</td><td>Fehlercode</td></tr><tr><td>dss:ResultMajor</td><td>/resultmajor#ok/resultmajor#error</td></tr><tr><td>dss:ResultMinor</td><td>/resultminor/al/common#noPermission/resultminor/al/common#internalError/resultminor/al/common#parameterError/resultminor/ar1/notSupported\( ^{19} \)</td></tr></table>
 
-- TR-S.5 (ArchiSafe-Modul – ECM-/Langzeitspeichersystem) (siehe Abs. 5.4) 
+Tabelle 41: Auflistung der möglichen Statuswerte für RetrieveInfoResponse -Element
 
-- TR-S.6 (ArchiSafe-Modul – ArchiSig-Modul) (siehe Abs. 5.5). 
+# 3.9 Funktion: ArchiveTrace
 
-## 5.1 TR-S.1 (ArchiSafe-Modul – Krypto-Modul) 
+Die Funktion ArchiveTrace erlaubt es, eine Dokumentation der bei der Verarbeitung eines Archivdatenobjekts innerhalb des Bewahrungsproduktes bzw. -diensst ausgeführten Schritte abzurufen. Diese Dokumentation kann beispielweise im Zuge eines Audits verwendet werden.
 
-Dieser Abschnitt beschreibt, wie die Abbildung 3 und Abbildung 4 dargestellte Schnittstelle TR-S.1 auf Basis des eCard-API-Frameworks (vgl. [TR-03112] ) umgesetzt werden kann. 
+## 3.9.1 Eingabeparameter: ArchiveTraceRequest
 
-Diese Schnittstelle TR-S.1 umfasst zwei wesentliche Funktionen: 
+<table><tr><td>Name</td><td>ArchiveTraceRequest</td></tr><tr><td>Beschreibung</td><td>Mit dem Eingabeparameter ArchiveTraceRequest wird beim Aufruf der Funktion ArchiveTrace vorgegeben, nach welcher Verarbeitungsdokumentation (z.B. Logdateien) für welches Archivdatenobjekt eines Bewahrungsproduktes bzw. -dienstes gesucht wird.</td></tr><tr><td>Details</td><td>Der Eingabeparameter ArchiveTraceRequest weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
-   - Prüfung von digitalen Signaturen, beweisrelevanten Daten, Beweisdaten und Archivdatenobjekten (Funktion `VerifyRequest` ) 
+$ ^{19} $ [RFC4998] muss, [RFC6283] kann unterstützt werden.
 
-   - Anforderung von digitalen Signaturen (optional) (Funktion `SignRequest` ) 
+<!-- page: 46 -->
 
-- 5.1.1 Prüfung von digitalen Signaturen, beweisrelevanten Daten, Beweisdaten und Archivdatenobjekten 
+<table><tr><td>Name</td><td>ArchiveTraceRequest</td></tr><tr><td></td><td></td></tr></table>
 
-Für die Prüfung von digitalen Signaturen, beweisrelevanten Daten (Zertifikaten, Zertifikatstatusinformationen, Zeitstempeln, etc.), Beweisdaten (Evidence Records) und Archivdatenobjekten (XAIPs bzw. LXAIPs bzw. ASiC-AIP) ist in [OASIS-DSS] und [eCard-2] der Funktionsaufruf `VerifyRequest` und die zugehörige Antwort `VerifyResponse` definiert. Entsprechende Korrekturen und Ergänzungen sind darüber hinaus in [TR-ESOR-VR] bzw. in Abs. 3.7 erläutert. 
+Tabelle 42: Aufbau des ArchiveTraceRequest-Elements
 
-- (Α5.1.1−1) Die Durchführung der eigentlichen Prüffunktion von beweisrelevanten Daten sowie Beweisdaten muss im Krypto-Modul (siehe Anlage [TR-ESOR-M.2] ) als Komponente der TR-ESORMiddleware oder in einem vom Krypto-Modul aufgerufenen, (qualifizierten) Vertrauensdienst erfolgen. Die für die Prüfung notwendiger Prüfinformationen (z. B. OCSP-Antworten oder Sperrlisten) müssen von den Vertrauensdiensteanbietern abgerufen werden. 
+<table><tr><td>Elementname</td><td>Beschreibung</td></tr><tr><td>dss:OptionalInputs</td><td>Es werden standardmäßig keine optionalen Eingabeelemente unterstützt.</td></tr><tr><td>tr:AOID</td><td>Mit Hilfe dieses Parameters muss das Archivdatenobjekt, dessen Verarbeitungsdokumentation ermittelt werden soll, referenziert werden.</td></tr></table>
 
-## 5.1.2 Anforderung einer digitalen Signatur 
+Tabelle 43: Beschreibung der einzelnen Elemente des ArchiveTraceRequest-Elements
 
-Für die Anforderung einer digitalen Signatur ist in [OASIS-DSS] und [eCard-2] die Anfrage `SignRequest` und die zugehörige Antwort `SignResponse` definiert. 
+# 3.9.2 Ausgabeparameter: ArchiveTraceResponse
 
-## 5.1.2.1 SignRequest (Anforderung einer digitalen Signatur) 
+<table><tr><td>Name</td><td>ArchiveTraceResponse</td></tr><tr><td>Beschreibung</td><td>Als Antwort auf den Eingabeparameter ArchiveTraceRequest wird ein ArchiveTraceResponse-Element zurückgeliefert, das die angeforderte Verarbeitungsdokumentation des gewünschten Archivdatenobjekts beinhaltet.</td></tr><tr><td>Details</td><td>Der Ausgabeparameter ArchiveTraceResponse weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
-Ein `SignRequest` im Kontext der Schnittstelle S.1 übergibt ein Archivdatenobjekt (XAIP- bzw. LXAIP- bzw. ASiC-AIP-Dokument) an das Krypto-Modul zur Anforderung einer digitalen Signatur. 
+Tabelle 44: Aufbau des ArchiveTraceResponse -Elements
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 47 -->
 
-48 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. ArchiveTraceResponse</td></tr><tr><td>dss:Result</td><td>Das Element enthält die Statusinformationen und die Fehler zu einer durchgeführten Aktion. Die Struktur dieses Elements ist in [eCard-1] und unten näher beschrieben.</td></tr><tr><td>dss:OptionalOutputs</td><td>Es werden standardmäßigkeineoptionalen Ausgabeelemente unterstützt.</td></tr><tr><td>pres:Trace</td><td>Die Rückgabe der Funktionmussdas pres:Trace-Element enthalten.Im Erfolgsfallmussdieses Element zumindest ein Unterelement pres:Event beinhalten. Die genaue Ausgestaltung des pre:Event-Elements ist dem Kap. 5.4.10 in [ETSI TS 119 512] zu entnehmen.In einem Fehlerfall kann das pres:Trace-Element leer sein.</td></tr></table>
 
-Funktionen der internen Schnittstellen 
+Tabelle 45: Beschreibung der einzelnen Elemente des ArchiveTraceResponse -Elements
 
-|Name|**_`SignRequest`_**|**_`SignRequest`_**|**_`SignRequest`_**|
-|---|---|---|---|
-|Beschreibung|(Α5.1.2−1)<br>Mit dem Funktionseingabeparameter`SignRequest` aus[eCard-<br>2] kannfür das übergebene Archivdatenobjekt eine digitale Signatur von<br>einem (qualifizierten) Vertrauensdiensteanbieter gemäß[eIDAS-VO],<br>Artikel 3 Nr. 19 bzw. Nr. 20 angefordert werden.|||
-|Details|Der Eingabeparameter`SignRequest`weist folgenden Aufbau auf und kann wie<br>folgt parametrisiert werden.|||
-||Name||Beschreibung|
-||`dss:OptionalInputs`||Kanneines oder mehrere der in[eCard-2]<br>definierten<br>optionalen<br>Eingabeelemente<br>|
-||`dss:InputDocuments`||~~th lt~~<br>Enthält die zu signierenden Dokumente oder<br>Datenstrukturen. Weitere Informationen hierzu<br>finden sich in[OASIS-DSS]und[eCard-2].|
+Statusinformationen und Fehler beim Aufruf der Funktion ArchiveTrace sind zu finden in ( [eCard-1] Abs. 4.1 und Abs. 4.2).
 
+<table><tr><td>Elementname</td><td>Fehlercode</td></tr><tr><td>dss:ResultMajor</td><td>/resultmajor#ok/resultmajor#error</td></tr><tr><td>dss:ResultMinor</td><td>/resultminor/al/common#noPermission/resultminor/al/common#internalError/resultminor/al/common#parameterError/resultminor/arl/notSupported20/resultminor/arl/unknownAOID</td></tr></table>
 
+Tabelle 46: Auflistung der möglichen Statuswerte für ArchiveTraceResponse -Element
 
-## 5.1.2.2 SignResponse 
+$ ^{20} $ Im ResultMessage-Element sollen nähere Informationen darüber zurückgeliefert werden, welche angeforderte Funktionalität nicht unterstützt wird.
 
-|Name|**_`SignResponse`_**|**_`SignResponse`_**|
-|---|---|---|
-|Beschreibung|Als Antwort auf einen<br>`SignRequest`<br>wird vom Krypto-Modul ein<br>entsprechendes`SignResponse`-Element gemäß Abs. 3.2.1 von[eCard-2]<br>zurückgeliefert.||
-|Details|Der Ausgabeparameter`SignResponse` weist folgenden Aufbau auf und kann wie<br>folgt parametrisiert werden.||
-||Name|Beschreibung|
-||`dss:Result`|Dieses Element enthält die Statusinformationen<br>und die Fehler zu einer durchgeführten Aktion. Die<br>Struktur dieses Elements und die möglichen<br>Fehlercodes sind in Abs. 4.1.2 von[eCard-1]und in<br>Abs. 3.2.1 von[eCard-2]beschrieben.|
+<!-- page: 48 -->
 
+# 4. Funktionen der Preservation-API gemäß ETSI TS 119 512 in der Profilierung [TR-ESOR-TRANS]
 
+Neben der in Abs. 3 spezifizierten TR-ESOR-S.4 Schnittstelle steht mit der „Preservation-API“ aus [ETSI TS 119 512] in der Profilierung [TR-ESOR-TRANS] eine funktional weitgehend äquivalente, international standardisierte Alternative zur Verfügung, die zusätzlich oder anstatt der TR-ESOR-S.4-Schnittstelle als Eingangsschnittstelle zur TR-ESOR-Middleware genutzt werden kann.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+(A4.0-1) Für den Einsatz der „Preservation-API“ gemäß [ETSI TS 119 512] in der Profilierung [TR-ESOR-TRANS] im Rahmen der vorliegenden Technischen Richtlinie müssen die folgenden Mindestanforderungen unterstützt werden:
 
-49 
+- RetrieveInfo gemäß Abs. 3.1 von [TR-ESOR-TRANS] muss unterstützt werden. Hierbei muss zumindest ein Bewahrungsprofil unterstützt werden, welches das Bewahrungsschema http://uri.etsi.org/19512/scheme/pds+pgd+aug+wst+ers gemäß Annex F.1 von [ETSI TS 119 512] umsetzt.
 
-Funktionen der internen Schnittstellen 
+- PreservePO gemäß Abs. 3.2 von [TR-ESOR-TRANS] muss unterstützt werden, wobei zumindest eines der in [TR-ESOR-F] definierten Archivdatenobjekt-Formate (XAIP, LXAIP oder ASiC-AIP) unterstützt werden muss.
 
-|Name|||**_`SignResponse`_**|
-|---|---|---|---|
-||`dss:OptionalOutputs`||Kann<br>ein<br>`DocumentWithSignature`-Element<br>enthalten, in denen z.B. ein`XAIP`-Element mit der<br>eingebetteten digitalen Signatur enthalten ist.<br>Details finden sich in Abs. 3.2.1 von[eCard-2].|
-||`dss:SignatureObject`||Kanneine erzeugte digitale Signatur in Form eines<br>`dss:SignatureObject`-Elementes<br>enthalten.<br>Details finden sich in Abs. 3.2.1 von[eCard-2].<br>Sofern die erstellte digitale Signatur bereits im<br>oben<br>genannten<br>`DocumentWithSignature`-<br>Element<br>vorhanden<br>ist,<br>wird<br>kein<br>`dss:SignatureObject`-Element zurückgeliefert.|
+- RetrievePO gemäß Abs. 3.4 von [TR-ESOR-TRANS] muss unterstützt werden, wobei zumindest eines der in [TR-ESOR-F] definierten Archivdatenobjekt-Formate (XAIP, LXAIP oder ASiC-AIP) sowie Evidence Records gemäß [RFC4998] bzw. gemäß [RFC4998] in der Profilierung gemäß [TR-ESOR-ERS] unterstützt werden müssen.
 
+- DeletePO gemäß Abs. 3.5 von [TR-ESOR-TRANS] muss unterstützt werden.
 
+- UpdatePOC gemäß Abs. 3.3 von [TR-ESOR-TRANS] muss unterstützt werden.
 
-## 5.2 TR-S.2 (ArchiSig-Modul – ECM-/Langzeitspeichersystem) 
+- RetrieveTrace gemäß Abs. 5.3.7 von [ETSI TS 119 512] kann unterstützt werden.
 
-Dieser Abschnitt beschreibt in den folgenden Unterkapiteln, wie die in Abbildung 3 und Abbildung 4 dargestellte Schnittstelle TR-S.2 auf Basis der auch dem eCard-API-Frameworks (vgl. [TR-03112] zu Grunde liegenden Basistypen aus [OASIS-DSS] umgesetzt werden kann. 
+- ValidateEvidence gemäß Abs. 3.6 von [TR-ESOR-TRANS] muss unterstützt werden. Sofern diese Operation unterstützt wird, muss zumindest die Validierung von Evidence Records gemäß [RFC4998] oder gemäß [RFC4998] in der Profilierung gemäß [TR-ESOR-ERS], Basic-ERS-Profile und die Validierung der in [TR-ESOR-F] definierten Archivdatenobjekt-Formate (XAIP, LXAIP oder ASiC-AIP) unterstützt werden. Darüber hinaus kann die Validierung von Evidence Records gemäß [RFC6283] unterstützt werden.
 
-Diese Schnittstelle umfasst drei wesentliche Funktionen: 
+- Search gemäß Abs. 3.7 von [TR-ESOR-TRANS] kann unterstützt werden.
 
-- Speichern eines Archivdatenobjektes (Funktion `ArchiveSubmission` ) 
+(A4.0-2) Die Belegung der Eingabe- und Ausgabe-Parameter der unterstützten Funktionen im Rahmen des „Preservation-APIs“ muss gemäß dem TR-ESOR-Anlage [TR-ESOR-TRANS] erfolgen, der eine geeignet profilierte Ausprägung der Preservation-API gemäß [ETSI TS 119 512] spezifiziert, die auf die TR-S.4-Schnittstelle gemäß [TR-ESOR-E] abgebildet werden kann.
 
-- Ergänzen einer neuen Version eines Archivdatenobjektes (Funktion `ArchiveUpdate` ) 
+(A4.0-3) Für den Einsatz der „Preservation-API“ gemäß [ETSI TS 119 512] in der Profilierung [TR-ESOR-TRANS] im Rahmen der vorliegenden Technischen Richtlinie müssen die folgenden Basistypen für „Request“ und „Response“ unterstützt werden:
 
-Auslesen eines Archivdatenobjektes (Funktion `ArchiveRetrieval` ). 
+- Falls das OptionalInputs Element vorhanden ist, dann muss es eine Sub-Komponente, wie definiert in ([OASIS DSS-X], Kapitel 4.1.8), enthalten.
 
-- (Α5.2−1) Neben der Umsetzung der Funktion „Speichern eines Archivdatenobjektes“ ( `ArchiveSubmission` ) auf Basis der, auch dem eCard-API-Frameworks [TR-03112] zu Grunde liegenden, Basistypen aus [OASIS-DSS] kann diese Funktion auch als „UploadRequest“ beliebig anders technisch umgesetzt werden, um den Upload von Datenobjekten im Rahmen eines logischen XAIP (LXAIP) gemäß [TR-ESOR-F] , Abs. 3.2 technisch performant zu ermöglichen. Dabei müssen die Anforderungen gemäß [TR-ESOR] , Abs. 7, insbesondere Abs. 7.2 und Abs. 7.4.4 erfüllt werden. 
+- Falls das OptionalOutputs Element vorhanden ist, dann muss es eine Sub-Komponente, wie definiert in ([OASIS DSS-X], Kapitel 4.1.9), enthalten.
 
-- (Α5.2−2) Laut [ETSI TS 119 511] muss die folgende Anforderung erfüllt sein: „OVR-7.8-02 [WST] The preservation service shall be integrated in the IT environment implemented in such a way that all storage access by the preservation client changing the content of the storage shall only be done by the preservation service“. Daher ist es erforderlich, dass die eigentliche „Upload-Komponente“ ein (eigenständiges) Modul der TR-ESOR-Middleware darstellen muss und logisch als Teil des TR-ESORSystems zu betrachten sein muss. 
+## 4.1 Vergleich der TR-S.512- mit der TR-S.4-Schnittstelle
 
-## 5.2.1 Speichern eines Archivdatenobjektes 
+Hierbei entspricht die Preservation-API gemäß [ETSI TS 119 512] in der Profilierung [TR-ESOR-TRANS] – TR-S.512 – der Eingangsschnittstelle TR-S.4 zur TR-ESOR-Middleware [TR-ESOR-E], wie in der folgenden Tabelle dargestellt.
 
-Für das Speichern eines Archivdatenobjektes ist in Abbildung 3 und Abbildung 4 die Anfrage `ArchiveSubmissionRequest` und die zugehörige Antwort `ArchiveSubmissionResponse` gemäß Abs. 3.1 vorgesehen. 
+<!-- page: 49 -->
 
-## 5.2.2 Ergänzen einer neuen Version eines Archivdatenobjektes 
+Tabelle 47: Vergleich ETSI TS 119 512 (prof. [TR-ESOR-TRANS]) Preservation-API mit TR-ESOR-S.4-Schnittstelle
 
-Für das Ergänzen einer neuen Version eines Archivdatenobjektes ist in Abbildung 3 und Abbildung 4 die Anfrage `ArchiveUpdateRequest` und die zugehörige Antwort `ArchiveUpdateResponse` gemäß Abs. 3.2 vorgesehen. 
+<table><tr><td>ETSI TS 119 512 (prof. [TR-ESOR-TRANS])</td><td>Verbindlichkeitsgrad</td><td>TR-ESOR V1.3 ff</td><td>Verbindlichkeitsgrad</td></tr><tr><td>PreservePO</td><td>verpflichtend</td><td>ArchiveSubmission</td><td>verpflichtend</td></tr><tr><td>DeletePO</td><td>verpflichtend</td><td>ArchiveDeletion</td><td>verpflichtend</td></tr><tr><td>RetrievePO</td><td>verpflichtend</td><td>ArchiveEvidence</td><td>verpflichtend</td></tr><tr><td>RetrievePO</td><td>verpflichtend</td><td>ArchiveRetrieval</td><td>verpflichtend</td></tr><tr><td>UpdatePOC</td><td>verpflichtend</td><td>ArchiveUpdate</td><td>verpflichtend</td></tr><tr><td>ValidateEvidence</td><td>verpflichtend</td><td>Verify</td><td>verpflichtend</td></tr><tr><td>RetrieveInfo</td><td>verpflichtend</td><td>RetrieveInfo</td><td>verpflichtend</td></tr><tr><td>RetrieveTrace</td><td>optional</td><td>ArchiveTrace</td><td>optional</td></tr><tr><td>Search</td><td>optional</td><td>ArchiveData</td><td>optional</td></tr></table>
 
-## 5.2.3 Auslesen von Archivdatenobjekten 
+<!-- page: 50 -->
 
-Für das Auslesen von Archivdatenobjekten ist in Abbildung 3 und Abbildung 4 die Anfrage `ArchiveRetrievalRequest` und `ArchiveRetrievalResponse` gemäß Abs. 3.3 vorgesehen. 
+# 5. Funktionen der internen Schnittstellen
 
-Bundesamt für Sicherheit in der Informationstechnik 
+In diesem Abschnitt werden die internen Schnittstellen der Referenzarchitektur TR-S.1 bis TR-S.3 und TR-S.5 bis TR-S.6 (vgl. Abbildung 3 und Abbildung 4) erläutert:
 
-50 
+• TR-S.1 (ArchiSafe-Modul – Krypto-Modul) (siehe Abs. 5.1)
 
-Funktionen der internen Schnittstellen 
+• TR-S.2 (ArchiSig-Modul – ECM-/Langzeitspeichersystem) (siehe Abs. 0)
 
-## 5.3 TR-S.3 (ArchiSig-Modul – Krypto-Modul) 
+• TR-S.3 (ArchiSig-Modul – Krypto-Modul) (siehe Abs. 5.3)
 
-Dieser Abschnitt beschreibt, wie die in Abbildung 3 und Abbildung 4 dargestellte Schnittstelle TR-S.3 auf Basis des eCard-API-Frameworks [TR-03112] umgesetzt werden kann. 
+• TR-S.5 (ArchiSafe-Modul – ECM-/Langzeitspeichersystem) (siehe Abs. 0)
 
-Die Schnittstelle TR-S.3 umfasst drei wesentliche Funktionen: 
+• TR-S.6 (ArchiSafe-Modul – ArchiSig-Modul) (siehe Abs.5.5.
 
-   - Anfordern eines (qualifizierten) Zeitstempels (Funktion `SignRequest` ) 
+## 5.1 TR-S.1 (ArchiSafe-Modul – Krypto-Modul)
 
-   - Prüfen eines (qualifizierten) Zeitstempels (Funktion `VerifyRequest` ) 
+Dieser Abschnitt beschreibt, wie die Abbildung 3 und Abbildung 4 dargestellte Schnittstelle TR-S.1 auf Basis des eCard-API-Frameworks (vgl. [TR-03112]) umgesetzt werden kann.
 
-   - Berechnung eines Hashwertes (Funktion `HashRequest` ) 
+Diese Schnittstelle TR-S.1 umfasst zwei wesentliche Funktionen:
 
-- 5.3.1 Anfordern eines (qualifizierten) Zeitstempels 
+- Prüfung von digitalen Signaturen, beweisrelevanten Daten, Beweisdaten und Archivdatenobjekten (Funktion VerifyRequest)
 
-Zum Anfordern eines (qualifizierten) Zeitstempels kann eine geeignet profilierte Anfrage `SignRequest` mit entsprechender Antwort `SignResponse` gemäß [OASIS-DSS] bzw. [eCard-2] genutzt werden. 
+• Anforderung von digitalen Signaturen (optional) (Funktion SignRequest)
 
-- (Α5.3.1−1) Der qualifizierte Zeitstempel muss von einem qualifizierten Vertrauensdiensteanbieter gemäß [eIDAS-VO] , Artikel 3 Nr. 20 durch das Krypto-Modul (siehe Anlage [TR-ESOR-M.2] ) als eine Komponente der Middleware angefordert werden. 
+### 5.1.1 Prüfung von digitalen Signaturen, beweisrelevanten Daten, Beweisdaten und Archivdatenobjekten
 
-- 5.3.1.1 SignRequest für das Anfordern eines Zeitstempels 
+Für die Prüfung von digitalen Signaturen, beweisrelevanten Daten (Zertifikaten, Zertifikatstatusinformationen, Zeitstempeln, etc.), Beweisdaten (Evidence Records) und Archivdatenobjekten (XAIPs bzw. LXAIPs bzw. ASiC-AIP) ist in [OASIS-DSS] und [eCard-2] der Funktionsaufruf VerifyRequest und die zugehörige Antwort VerifyResponse definiert. Entsprechende Korrekturen und Ergänzungen sind darüber hinaus in [TR-ESOR-VR] bzw. in Abs. 0 erläutert.
 
-|Name|**_`SignRequest`_**|**_`SignRequest`_**|
-|---|---|---|
-|Beschreibung|Ein`SignRequest`im Kontext der Schnittstelle S.3 übergibt einen Hashwert, zu<br>dem ein (qualifizierter) Zeitstempel erstellt werden soll, an das Krypto-Modul.||
-|Details|Der Eingabeparameter`SignRequest`weist folgenden Aufbau auf und kann wie<br>folgt parametrisiert werden.||
-||Name|Beschreibung|
-||`dss:OptionalInputs`|Enthält genau ein Element`SignatureType` mit der<br>URIurn:ietf:rfc:3161, durch die klargestellt wird,<br>dass ein Zeitstempel gemäß[RFC3161]erzeugt<br>werden soll.|
-||`dss:InputDocuments`|**(A5.3.1-2)**<br>Während<br>das<br>Element<br>`dss:InputDocuments` in[OASIS-DSS]und<br>[eCard-2]optional ist,musses hier vorhanden<br>sein und genau ein `dss:Document`-Elementin<br>der<br>`DocumentHash`-Ausprägung<br>enthalten.<br>Dieses Element enthält den Hashwert, aus dem<br>ein (qualifizierter) Zeitstempel erzeugt werden<br>soll.|
+(A5.1.1-1) Die Durchführung der eigentlichen Prüffunktion von beweisrelevanten Daten sowie Beweisdaten muss im Krypto-Modul (siehe Anlage [TR-ESOR-M.2]) als Komponente der TR-ESOR-Middleware oder in einem vom Krypto-Modul aufgerufenen, (qualifizierten) Vertrauensdienst erfolgen. Die für die Prüfung notwendiger Prüfinformationen (z. B. OCSP-Antworten oder Sperrlisten) müssen von den Vertrauensdiensteanbietern abgerufen werden.
 
+## 5.1.2 Anforderung einer digitalen Signatur
 
+Für die Anforderung einer digitalen Signatur ist in [OASIS-DSS] und [eCard-2] die Anfrage SignRequest und die zugehörige Antwort SignResponse definiert.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+### 5.1.2.1 SignRequest (Anforderung einer digitalen Signatur)
 
-51 
+Ein SignRequest im Kontext der Schnittstelle S.1 übergibt ein Archivdatenobjekt (XAIP- bzw. LXAIP- bzw. ASiC-AIP-Dokument) an das Krypto-Modul zur Anforderung einer digitalen Signatur.
 
-Funktionen der internen Schnittstellen 
+<!-- page: 51 -->
 
-## 5.3.1.2 SignResponse mit Zeitstempel 
+<table><tr><td>Name</td><td>SignRequest</td></tr><tr><td>Beschreibung</td><td>(A5.1.2-1) Mit dem Funktionseingabeparameter SignRequest aus [eCard-2] kann für das übergebene Archivdatenobjekt eine digitale Signatur von einem (qualifizierten) Vertrauensdiensteanbieter gemäß [eIDAS-VO], Artikel 3 Nr. 19 bzw. Nr. 20 angefordert werden.</td></tr><tr><td>Details</td><td>Der Eingabeparameter SignRequest weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
-|Name|**_`SignResponse`_**|**_`SignResponse`_**|
-|---|---|---|
-|Beschreibung|Als Antwort auf einen<br>`SignRequest`<br>wird vom Krypto-Modul ein<br>entsprechendes`SignResponse`-Element gemäß Abs. 3.2.1 von[eCard-2]<br>zurückgeliefert. Im Kontext der Schnittstelle S.3 wird hier ein (qualifizierter)<br>Zeitstempel zurückgeliefert.||
-|Details|Der Ausgabeparameter`SignResponse` weist folgenden Aufbau auf und kann wie<br>folgt parametrisiert werden.||
-||Name|Beschreibung|
-||`dss:Result`|Enthält die Statusinformationen und die Fehler<br>zu einer durchgeführten Aktion. Die Struktur<br>dieses Elements und die möglichen Fehlercodes<br>sind in Abs. 4.1.2 von[eCard-1]und in Abs. 3.2.1<br>von[eCard-2]beschrieben.|
-||`dss:OptionalOutputs`|Das optionale Element`dss:OptionalOutputs` ist<br>nicht vorhanden.|
-||`dss:SignatureObject`|Enthält – sofern kein Fehler aufgetreten ist –<br>genau ein`dss:SignatureObject`-Element, das<br>ein`dss:Timestamp`-Element enthält, in dem der<br>Zeitstempel<br>in<br>Form<br>eines<br>`RFC3161TimeStampToken`-Elementes<br>enthalten<br>ist.|
+Tabelle 48: Aufbau des SignRequest -Elements
 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. SignRequest</td></tr><tr><td>dss:OptionalInputs</td><td>Kann eines oder mehrere der in [eCard-2] definierten optionalen Eingabeelemente enthalten.</td></tr><tr><td>dss:InputDocuments</td><td>Enthält die zu signierenden Dokumente oder Datenstrukturen. Weitere Informationen hierzu finden sich in [OASIS-DSS] und [eCard-2].</td></tr></table>
 
+Tabelle 49: Beschreibung der einzelnen Elemente des SignRequest -Elements
 
-## 5.3.2 Prüfen eines (qualifizierten) Zeitstempels 
+5.1.2.2 SignResponse
 
-Zum Prüfen eines (qualifizierten) Zeitstempels ist in TR-S.3 (vgl. Abbildung 3 und Abbildung 4) die Anfrage `VerifyRequest` und die Antwort `VerifyResponse` gemäß [OASIS-DSS] und [eCard-2] vorgesehen. 
+<table><tr><td>Name</td><td>SignResponse</td></tr><tr><td>Beschreibung</td><td>Als Antwort auf einen SignRequest wird vom Krypto-Modul ein entsprechendes SignResponse-Element gemäß Abs. 3.2.1 von [eCard-2] zurückgeliefert.</td></tr><tr><td>Details</td><td>Der Ausgabeparameter SignResponse weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
-(Α5.3.2−1) Die Durchführung der eigentlichen Prüffunktion eines (qualifizierten Zeitstempels) muss im Krypto-Modul (siehe Anlage [TR-ESOR-M.2] ) als Komponente der TR-ESOR-Middleware oder in einem, vom Krypto-Modul aufgerufen, externen Validierungsdienst eines (qualifizierten) Vertrauensdiensteanbieters erfolgen. Die für die Prüfung notwendigen Prüfinformationen (z. B. OCSPAntworten oder Sperrlisten) müssen von den (qualifizierten) Vertrauensdiensteanbietern abgerufen werden. 
+Tabelle 50: Aufbau des SignResponse -Elements
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 52 -->
 
-52 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. SignResponse</td></tr><tr><td>dss:Result</td><td>Dieses Element enthält die Statusinformationen und die Fehler zu einer durchgeführten Aktion. Die Struktur dieses Elements und die möglichen Fehlercodes sind in Abs. 4.1.2 von [eCard-1] und in Abs. 3.2.1 von [eCard-2] beschrieben.</td></tr><tr><td>dss:OptionalOutputs</td><td>Kann ein DocumentwithSignature-Element enthalten, in denen z.B. ein XAIP-Element mit der eingebetteten digitalen Signatur enthalten ist. Details finden sich in Abs. 3.2.1 von [eCard-2].</td></tr><tr><td>dss:SignatureObject</td><td>Kann eine erzeugte digitale Signatur in Form eines dss:SignatureObject-Elementes enthalten. Details finden sich in Abs. 3.2.1 von [eCard-2]. Sofern die erstellte digitale Signatur bereits im oben genannten DocumentwithSignature-Element vorhanden ist, wird kein dss:SignatureObject-Element zurückgeliefert.</td></tr></table>
 
-Funktionen der internen Schnittstellen 
+Tabelle 51: Auflistung der möglichen Statuswerte für SignResponse -Element
 
-## 5.3.2.1 VerifyRequest 
+# 5.2 TR-S.2 (ArchiSig-Modul – ECM-/Langzeitspeichersystem)
 
-|Name|**_`VerifyRequest`_**|**_`VerifyRequest`_**|**_`VerifyRequest`_**|
-|---|---|---|---|
-|Beschreibung|Ein<br>`VerifyRequest` im Kontext der Schnittstelle S.3 übergibt einen<br>(qualifizierten) Zeitstempel an das Krypto-Modul zur Verifikation der darin<br>enthaltenen digitalen Signatur. Außerdem werden die für die Prüfung genutzten<br>Zertifikate und Sperrinformationen in den zurück gelieferten Zeitstempel<br>eingefügt. Entsprechende Empfehlungen für die Ablage dieser Informationen<br>finden sich in[TR-ESOR-F].|||
-|Details|Der Eingabeparameter`VerifyRequest` weist folgenden Aufbau auf und kann wie<br>folgt parametrisiert werden.|||
-||Name||Beschreibung|
-||`dss:OptionalInputs`||Kannoptionale Eingabeelemente enthalten.<br>(Α5.3.2−2)<br>Gemäß der vorliegenden Spezifikation<br>muss<br>das<br>optionale<br>Eingabeelement<br>`ReturnUpdatedSignature`<br>aus<br>Abs. 4.5.8<br>von<br>[OASIS-DSS]unterstützt werden, bei dem mit dem<br>Type-Attribut:<br>•<br>`http://www.bsi.bund.de/DE/tr-`<br>`esor/sigpolicy/verify-timestamp`<br>•<br>`http://www.bsi.bund.de/DE/tr-`<br>`esor/sigpolicy/verify-timestamp/shell`<br>oder<br>•<br>`http://www.bsi.bund.de/DE/tr-`<br>`esor/sigpolicy/verify-timestamp/chain`<br>klargestellt wird, dass:<br>1)<br>alle bei der Prüfung verwendeten Zertifikate und<br>Sperrinformationen und Prüfinformationen, wie in<br>[TR-ESOR-F]spezifiziert, in den Zeitstempel<br>eingefügt werdenmüssen.<br>2)<br>alle digitalen Signaturinformationen (Signaturen,<br>Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-<br>Responses etc.) bis hin zu einer vertrauenswürdigen<br>Wurzel bzw. Vertrauensanker gemäß der vom[TR-<br>ESOR-PEPT]abgeleiteten und veröffentlichten<br>Preservation Policy (PEP) des TR-ESOR-Produktes<br>bzw. Bewahrungsdienstes geprüft werdenmüssen.<br>(A5.3.2-3)<br>Darüber<br>hinaus<br>soll<br>das<br>optionale<br>Eingabeelement<br>`ReturnVerificationReport`<br>unterstützt werden, sodass für den entsprechenden<br>Zeitstempel<br>ein<br>Prüfbericht<br>gemäß<br>[OASIS-VR]<br>zurückgeliefert werden kann.|
+Dieser Abschnitt beschreibt in den folgenden Unterkapiteln, wie die in Abbildung 3 und Abbildung 4 dargestellte Schnittstelle TR-S.2 auf Basis der auch dem eCard-API-Frameworks (vgl. [TR-03112] zu Grunde liegenden Basistypen aus [OASIS-DSS] umgesetzt werden kann.
 
+Diese Schnittstelle umfasst drei wesentliche Funktionen:
 
+- Speichern eines Archivdatenobjektes (Funktion ArchiveSubmission)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- Ergänzen einer neuen Version eines Archivdatenobjektes (Funktion ArchiveUpdate)
 
-53 
+Auslesen eines Archivdatenobjektes (Funktion ArchiveRetrieval).
 
-Funktionen der internen Schnittstellen 
+(A5.2-1) Neben der Umsetzung der Funktion „Speichern eines Archivdatenobjektes“ (ArchiveSubmission) auf Basis der, auch dem eCard-API-Frameworks [TR-03112] zu Grunde liegenden, Basistypen aus [OASIS-DSS] kann diese Funktion auch als „Upload-Request“ beliebig anders technisch umgesetzt werden, um den Upload von Datenobjekten im Rahmen eines logischen XAIP (LXAIP) gemäß [TR-ESOR-F], Abs. 3.2 technisch performant zu ermöglichen. Dabei müssen die Anforderungen gemäß [TR-ESOR], Abs. 7, insbesondere Abs. 7.2 und Abs. 7.4.4 erfüllt werden.
 
-|Name|||**_`VerifyRequest`_**|
-|---|---|---|---|
-|||||
-||`dss:InputDocuments`||Das optionale Element`dss:InputDocuments` soll<br>nichtvorhanden sein und wird ignoriert.|
-||`dss:SignatureObject`||Es ist genau ein`dss:SignatureObject`-Element in der<br>`dss:TimeStamp/RFC3161TimeStampToken`<br>Ausprägung vorhanden, das den zu prüfenden<br>Zeitstempel enthält.|
+(A5.2-2) Laut [ETSI TS 119 511] muss die folgende Anforderung erfüllt sein: „OVR-7.8-02 [WST] The preservation service shall be integrated in the IT environment implemented in such a way that all storage access by the preservation client changing the content of the storage shall only be done by the preservation service“. Daher ist es erforderlich, dass die eigentliche „Upload-Komponente“ ein (eigenständiges) Modul der TR-ESOR-Middleware darstellen muss und logisch als Teil des TR-ESOR-Systems zu betrachten sein muss.
 
+## 5.2.1 Speichern eines Archivdatenobjektes
 
+Für das Speichern eines Archivdatenobjektes ist in Abbildung 3 und Abbildung 4 die Anfrage ArchiveSubmissionRequest und die zugehörige Antwort ArchiveSubmissionResponse gemäß Abs. 3.1 vorgesehen.
 
-## 5.3.2.2 VerifyResponse 
+<!-- page: 53 -->
 
-|Name|**_`VerifyResponse`_**|**_`VerifyResponse`_**|
-|---|---|---|
-|Beschreibung|Als Antwort auf einen`VerifyRequest` wird vom Krypto-Modul ein<br>entsprechendes`VerifyResponse`-Element gemäß Abs. 3.2.2 von[eCard-2]<br>zurückgeliefert.||
-|Details|Der Ausgabeparameter`ArchiveDataResponse` weist folgenden Aufbau auf<br>und kann wie folgt parametrisiert werden.||
-||Name|Beschreibung|
-||`dss:Result`|Enthält die Statusinformationen und die Fehler<br>zu einer durchgeführten Aktion. Die Struktur<br>dieses Elements und die möglichen Fehlercodes<br>sind in Abs. 4.1.2 von[eCard-1]und in Abs. 3.2.2<br>von[eCard-2]beschrieben.|
-||`dss:OptionalOutputs`|Sofern nicht ein Fehler aufgetreten ist,mussein<br>`UpdatedSignature`-Element vorhanden sein,<br>das ein`dss:SignatureObject`-Element in der<br>`dss:TimeStamp/`<br>`RFC3161TimeStampToken`-<br>Ausprägung enthält, in dem sich der um die bei<br>der<br>Prüfung<br>genutzten<br>Zertifikate<br>und<br>Sperrinformationen<br>ergänzte<br>Zeitstempel<br>befindet.<br>Darüber hinauskannein`VerificationReport`-<br>Element gemäß[OASIS VR]vorhanden sein, das<br>im`IndividualReport/Details`-Element ein<br>`IndividualTimeStampReport`-Element enthält.|
+# 5.2.2 Ergänzen einer neuen Version eines Archivdatenobjektes
 
+Für das Ergänzen einer neuen Version eines Archivdatenobjektes ist in Abbildung 3 und Abbildung 4 die Anfrage ArchiveUpdateRequest und die zugehörige Antwort ArchiveUpdateResponse gemäß Abs.3.2 vorgesehen.
 
+# 5.2.3 Auslesen von Archivdatenobjekten
 
-## 5.3.3 Berechnung eines Hashwertes 
+Für das Auslesen von Archivdatenobjekten ist in Abbildung 3 und Abbildung 4 die Anfrage ArchiveRetrievalRequest und ArchiveRetrievalResponse gemäß Abs. 3.3 vorgesehen.
 
-Zur Berechnung eines Hashwertes ist in TR-S.3 (vgl. Abbildung 3 und Abbildung 4) die Anfrage `HashRequest` und die Antwort `HashResponse` aus [eCard-4] in Verbindung mit dem Generic Cryptography-Protokoll aus [eCard-7] vorgesehen. 
+# 5.3 TR-S.3 (ArchiSig-Modul – Krypto-Modul)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Dieser Abschnitt beschreibt, wie die in Abbildung 3 und Abbildung 4 dargestellte Schnittstelle TR-S.3 auf Basis des eCard-API-Frameworks [TR-03112] umgesetzt werden kann.
 
-54 
+Die Schnittstelle TR-S.3 umfasst drei wesentliche Funktionen:
 
-Funktionen der internen Schnittstellen 
+• Anfordern eines (qualifizierten) Zeitstempels (Funktion SignRequest)
 
-## 5.3.3.1 HashRequest 
+- Prüfen eines (qualifizierten) Zeitstempels (Funktion VerifyRequest)
 
-|Name|**_`HashRequest`_**|**_`HashRequest`_**|
-|---|---|---|
-|Beschreibung|Bei einem`Hash`-Aufruf im Kontext der Schnittstelle TR-S.3 wird für die<br>übergebenen Daten ein Hashwert berechnet.||
-|Details|Der Eingabeparameter`HashRequest` weist folgenden Aufbau auf und kann wie folgt<br>parametrisiert werden.||
-||Name|Beschreibung|
-||`ConnectionHandle`|Das<br>`ConnectionHandle`-Element<br>(vgl.<br>[eCard-4],<br>Abs. 3.1.3)<br>gibt<br>bei<br>Bedarf<br>an,<br>auf<br>welchem<br>Hardwaremodul<br>oder<br>entfernten<br>eCard-API-<br>Framework die Berechnung des Hashwertes erfolgen<br>soll. Sofern die Berechnung des Hashwertes durch das<br>lokale<br>Software-Modul<br>erfolgen<br>soll,<br>soll<br>das<br>`ConnectionHandle`-Element leer sein.|
-||`DIDName21`|Dieser Parameter spezifiziert den zu verwendenden<br>Hashalgorithmus.<br>Welche<br>kryptographischen<br>Algorithmen zu einem bestimmten Zeitpunkt als<br>geeignet erachtet werden, ist Gegenstand von[ETSI TS<br>119 312]und[SOG-IS].|
-||`DIDScope`|Löst im[ISO 24727-3]Standard Mehrdeutigkeiten<br>zwischen lokalen und globalen DIDs mit gleichem<br>Namen auf. Dieser Parameter wird hier nicht verwendet<br>und sofern vorhanden ignoriert.|
-||`Message`|Enthält die Nachricht (bzw. einen Teil derselben, siehe<br>[eCard-7]), aus der ein Hashwert berechnet werden soll.<br>Wird<br>als<br>Inhalt<br>von<br>`Message`-Feld<br>ein<br>`asic:DataObjectReference`-Element<br>gem.<br>[TR-<br>ESOR-F], Kap. 3.2.1 übergeben, so wird der Hashwert<br>nicht über den Elementinhalt selbst, sondern über die<br>aus dem Element referenzierten Daten berechnet. Die<br>referenzierten Daten sind entsprechend anhand der<br>mitgeführten Referenz zu ermitteln|
+• Berechnung eines Hashwertes (Funktion HashSet)
 
+## 5.3.1 Anfordern eines (qualifizierten) Zeitstempels
 
+Zum Anfordern eines (qualifizierten) Zeitstempels kann eine geeignet profilierte Anfrage SignRequest mit entsprechender Antwort SignResponse gemäß [OASIS-DSS] bzw. [eCard-2] genutzt werden.
 
-> 21Eine in [ISO 24727-3] näher beschriebene Differential Identity ermöglicht die Ausführung von kryptographischen Operationen. Der `DIDName` ist der logische Name, der für den Zugriff auf dieses kryptographische Objekt genutzt wird. 
+(A5.3.1-1) Der qualifizierte Zeitstempel muss von einem qualifizierten Vertrauensdiensteanbieter gemäß [eIDAS-VO], Artikel 3 Nr. 20 durch das Krypto-Modul (siehe Anlage [TR-ESOR-M.2]) als eine Komponente der Middleware angefordert werden.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+### 5.3.1.1 SignRequest für das Anfordern eines Zeitstempels
 
-55 
+<table><tr><td>Name</td><td>SignRequest</td></tr><tr><td>Beschreibung</td><td>Ein SignRequest im Kontext der Schnittstelle S.3 übergibt einen Hashwert, zu dem ein (qualifizierter) Zeitstempel erstellt werden soll, an das Krypto-Modul.</td></tr><tr><td>Details</td><td>Der Eingabeparameter SignRequest weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
-Funktionen der internen Schnittstellen 
+Tabelle 52: Aufbau des SignRequest -Elements
 
-## 5.3.3.2 HashResponse 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. SignRequest</td></tr><tr><td>dss:OptionalInputs</td><td>Enthält genau ein Element SignatureType mit der URI urn:ietf:rfc:3161, durch die klargestellt wird, dass ein Zeitstempel gemäß [RFC3161] erzeugt werden soll.</td></tr></table>
 
-|Name|**_`HashResponse`_**|**_`HashResponse`_**|
-|---|---|---|
-|Beschreibung|Als Antwort auf einen<br>`Hash`-Aufruf wird vom Krypto-Modul ein<br>entsprechendes`HashResponse`-Element gemäß Abs. 3.5.4 von[eCard-4]<br>zurückgeliefert.||
-|Details|Der Ausgabeparameter`HashResponse` weist folgenden Aufbau auf und kann<br>wie folgt parametrisiert werden.||
-||Name|Beschreibung|
-||`dss:Result`|Enthält die Statusinformationen und die<br>Fehler zu einer durchgeführten Aktion. Die<br>Struktur dieses Elements und die möglichen<br>Fehlercodes sind in Abs. 4.1.2 von[eCard-1]<br>und in Abs. 3.5.4 von[eCard-4]beschrieben.|
-||`Hash`|Enthält den Hashwert, sofern ein solcher<br>berechnet werden konnte.|
-|5.4<br>TR-S.5<br>(ArchiSafe-Modul<br>Langzeitspeichersystem)|||
+<!-- page: 54 -->
 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. SignRequest</td></tr><tr><td>dss:InputDocuments</td><td>(A5.3.1-2) Während das Element dss:InputDocuments in [OASIS-DSS] und [eCard-2] optional ist, muss es hier vorhanden sein und genau ein dss:Document-Element in der DocumentHash-Ausprägung enthalten. Dieses Element enthält den Hashwert, aus dem ein (qualifizierter) Zeitstempel erzeugt werden soll.</td></tr></table>
 
+Tabelle 53: Beschreibung der einzelnen Elemente des SignRequest -Elements
 
-Dieser Abschnitt beschreibt in den folgenden Unterkapiteln, wie die in TR-S.5 (vgl. Abbildung 3 und Abbildung 4) skizzierte Schnittstelle auf Basis der auch dem eCard-API-Framework [TR-03112] zu Grunde liegenden Basistypen aus [OASIS-DSS] umgesetzt werden kann. 
+5.3.1.2 SignResponse mit Zeitstempel
 
-Die in TR-S.5 definierte Schnittstelle umfasst die folgenden Funktionen: 
+<table><tr><td>Name</td><td>SignResponse</td></tr><tr><td>Beschreibung</td><td>Als Antwort auf einen SignRequest wird vom Krypto-Modul ein entsprechendes SignResponse-Element gemäß Abs. 3.2.1 von [eCard-2] zurückgeliefert. Im Kontext der Schnittstelle S.3 wird hier ein (qualifizierter) Zeitstempel zurückgeliefert.</td></tr><tr><td>Details</td><td>Der Ausgabeparameter SignResponse weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
-   - Abfrage beweiswerterhaltend archivierter Daten (Funktion `ArchiveRetrieval` ) 
+Tabelle 54: Aufbau des SignResponse -Elements mit Zeitstempel
 
-   - Löschen von Archivdatenobjekten (Funktion `ArchiveDeletion` ) 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. SignResponse -Elements mit Zeitstempel</td></tr><tr><td>dss:Result</td><td>Enthält die Statusinformationen und die Fehler zu einer durchgeführten Aktion. Die Struktur dieses Elements und die möglichen Fehlercodes sind in Abs. 4.1.2 von [eCard-1] und in Abs. 3.2.1 von [eCard-2] beschrieben.</td></tr><tr><td>dss:OptionalOutputs</td><td>Das optionale Element dss:OptionalOutputs ist nicht vorhanden.</td></tr><tr><td>dss:SignatureObject</td><td>Enthält - sofern kein Fehler aufgetreten ist - genau ein dss:SignatureObject-Element, das ein dss:Timestamp-Element enthält, in dem der Zeitstempel in Form eines RFC3161TimeStampToken-Elementes enthalten ist.</td></tr></table>
 
-   - Abfrage diskreter Datenobjekte (Funktion `ArchiveData` ) 
+Tabelle 55: Beschreibung der einzelnen Elemente des SignResponse -Elements mit Zeitstempel
 
-- (Α5.4−1) Neben der Umsetzung der Funktion „Abfrage beweiswerterhaltend archivierter Daten ( `ArchiveRetrieval` )“ auf Basis der, auch dem eCard-API-Frameworks [TR-03112] zu Grunde liegenden, Basistypen aus [OASIS-DSS] kann diese Funktion auch mittels eines „Download-Requests“ beliebig anders technisch umgesetzt werden, um den Download von Datenobjekten im Rahmen eines LXAIP gemäß [TR-ESOR-F] , Abs. 3.2 technisch performant zu ermöglichen. In diesem Fall müssen die Anforderungen gemäß [TR-ESOR] , Abs. 7 und insbesondere Abs. 7.2 und Abs. 7.4.5 erfüllt werden. 
+<!-- page: 55 -->
 
-- 5.4.1 Abfrage beweiswerterhaltend archivierter Daten 
+# 5.3.2 Prüfen eines (qualifizierten) Zeitstempels
 
-Für die Abfrage beweiswerterhaltend archivierter Daten ist die Anfrage `ArchiveRetrievalRequest` und die Antwort `ArchiveRetrievalResponse` gemäß Abs. 3.3 vorgesehen. 
+Zum Prüfen eines (qualifizierten) Zeitstempels ist in TR-S.3 (vgl. Abbildung 3 und Abbildung 4) die Anfrage VerifyRequest und die Antwort VerifyResponse gemäß [OASIS-DSS] und [eCard-2] vorgesehen.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+(A5.3.2-1) Die Durchführung der eigentlichen Prüffunktion eines (qualifizierten Zeitstempels) muss im Krypto-Modul (siehe Anlage [TR-ESOR-M.2]) als Komponente der TR-ESOR-Middleware oder in einem, vom Krypto-Modul aufgerufen, externen Validierungsdienst eines (qualifizierten) Vertrauensdiensteanbieters erfolgen. Die für die Prüfung notwendigen Prüfinformationen (z. B. OCSP-Antworten oder Sperrlisten) müssen von den (qualifizierten) Vertrauensdiensteanbietern abgerufen werden.
 
-56 
+## 5.3.2.1 VerifyRequest
 
-Funktionen der internen Schnittstellen 
+<table><tr><td>Name</td><td>VerifyRequest</td></tr><tr><td>Beschreibung</td><td>Ein VerifyRequest im Kontext der Schnittstelle S.3 übergibt einen (qualifizierten) Zeitstempel an das Krypto-Modul zur Verifikation der darin enthaltenen digitalen Signatur. Außerdem werden die für die Prüfung genutzten Zertifikate und Sperrinformationen in den zurück gelieferten Zeitstempel eingefügt. Entsprechende Empfehlungen für die Ablage dieser Informationen finden sich in [TR-ESOR-F].</td></tr><tr><td>Details</td><td>Der Eingabeparameter VerifyRequest weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
-## 5.4.2 Abfrage diskreter Datenobjekte 
+Tabelle 56: Aufbau des VerifyRequest -Elements mit Zeitstempel
 
-Für die Abfrage diskreter Datenobjekte ist die Anfrage `ArchiveDataRequest` und `ArchiveDataResponse` gemäß Abs. 3.6 vorgesehen. 
+<!-- page: 56 -->
 
-## 5.4.3 Löschen von Archivdatenobjekten 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. VerifyRequest -Elements mit Zeitstempel</td></tr><tr><td>dss:OptionalInputs</td><td>Kann optionale Eingabeelemente enthalten.(A5.3.2-2) Gemäß der vorliegenden Spezifikation muss das optionale Eingabeelement ReturnUpdatedSignature aus Abs. 4.5.8 von [OASIS-DSS] unterstützt werden, bei dem mit dem Type-Attribut:http://www.bsi.bund.de/DE/tr-esor/sigpolicy/verify-timestamphttp://www.bsi.bund.de/DE/tr-esor/sigpolicy/verify-timestamp/shell oderhttp://www.bsi.bund.de/DE/tr-esor/sigpolicy/verify-timestamp/chainklargestellt wird, dass:1) alle bei der Prüfung verwendeten Zertifikate und Sperrinformationen und Prüfinformationen, wie in [TR-ESOR-F] spezifiziert, in den Zeitstempel eingefügt werdenmüssen.2) alle digitalen Signaturinformationen (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrilisten, OCSP-Responses etc.) bis hin zu einer vertrauenswürdigen Wurzel bzw. Vertrauensanker gemäß der vom [TR-ESOR-PEPT] abgeleiteten und veröffentlichten Preservation Policy (PEP) des TR-ESOR-Produktes bzw. Bewahrungsdienstes geprüft werdenmüssen.(A5.3.2-3) Darüber hinaussoll das optionale Eingabeelement ReturnVerificationReport unterstützt werden, sodass für den entsprechenden Zeitstempel ein Prüfbericht gemäß [OASIS-VR] zurückgeliefert werden kann.</td></tr><tr><td>dss:InputDocuments</td><td>Das optionale Element dss:InputDocumentssollnichtvorhandensein und wird ignoriert.</td></tr><tr><td>dss:SignatureObject</td><td>Es ist genau ein dss:SignatureObject-Element in der dss:TimeStamp/RFC3161TimeStampToken Ausprägung vorhanden, das den zu prüfenden Zeitstempel enthält.</td></tr></table>
 
-Für das Löschen von Archivdatenobjekten ist die Anfrage `ArchiveDeletionRequest` und `ArchiveDeletionResponse` gemäß Abs. 3.5 vorgesehen. 
+Tabelle 57: Beschreibung der einzelnen Elemente des VerifyRequest - Elements mit Zeitstempel
 
-## 5.5 TR-ESOR-S.6 (ArchiSafe-Modul – ArchiSig-Modul) 
+<!-- page: 57 -->
 
-Dieser Abschnitt beschreibt, wie die in Abbildung 3 und Abbildung 4 dargestellte Schnittstelle TR-S.6 auf Basis der auch dem eCard-API-Framework [TR-03112] zu Grunde liegenden Basistypen aus [OASIS-DSS] umgesetzt werden kann. 
+# 5.3.2.2 VerifyResponse
 
-Die in Abbildung 3 und Abbildung 4 dargestellte Schnittstelle TR-S.6 umfasst die folgenden Funktionen: 
+<table><tr><td>Name</td><td>VerifyResponse</td></tr><tr><td>Beschreibung</td><td>Als Antwort auf einen VerifyRequest wird vom Krypto-Modul ein entsprechendes VerifyResponse-Element gemäß Abs. 3.2.2 von [eCard-2] zurückgeliefert.</td></tr><tr><td>Details</td><td>Der Ausgabeparameter VerifyResponse weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
-   - Beweiswerterhaltende Archivierung elektronischer Daten (Funktion `ArchiveSubmission` ) 
+Tabelle 58: Aufbau des VerifyResponse -Elements
 
-   - Ergänzen einer neuen Version eines Archivdatenobjektes (Funktion `ArchiveUpdate` ) 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. VerifyResponse</td></tr><tr><td>dss:Result</td><td>Enthält die Statusinformationen und die Fehler zu einer durchgeführten Aktion. Die Struktur dieses Elements und die möglichen Fehlercodes sind in Abs. 4.1.2 von [eCard-1] und in Abs. 3.2.2 von [eCard-2] beschrieben.</td></tr><tr><td>dss:OptionalOutputs</td><td>Sofern nicht ein Fehler aufgetreten ist, muss ein UpdatedSignature-Element vorhanden sein, das ein dss:SignatureObject-Element in der dss:TimeStamp/RFC3161TimeStampToken-Ausprägung enthält, in dem sich der um die bei der Prüfung genutzten Zertifikate und Sperrinformationen ergänzte Zeitstempel befindet.Darüber hinaus kann ein VerificationReport-Element gemäß [OASIS VR] vorhanden sein, das im IndividualReport/Details-Element ein IndividualTimeStampReport-Element enthält.</td></tr></table>
 
-   - Rückgabe technischer Beweisdaten (Funktion `ArchiveEvidence` ) 
+Tabelle 59: Beschreibung der einzelnen Elemente des VerifyResponse -Elements
 
-- 5.5.1 Beweiswerterhaltende Archivierung elektronischer Daten 
+# 5.3.3 Berechnung eines Hashwertes
 
-Für die beweiswerterhaltende Archivierung elektronischer Daten ist die Anfrage `ArchiveSubmissionRequest` und die Antwort `ArchiveSubmissionResponse` gemäß Abs. 3.1 vorgesehen. 
+Zur Berechnung eines Hashwertes ist in TR-S.3 (vgl. Abbildung 3 und Abbildung 4) die Anfrage HashRequest und die Antwort HashResponse aus [eCard-4] in Verbindung mit dem Generic Cryptography-Protokoll aus [eCard-7] vorgesehen.
 
-## 5.5.2 Ergänzen einer neuen Version eines Archivdatenobjektes 
+<!-- page: 58 -->
 
-Für das Ergänzen einer neuen Version eines Archivdatenobjektes ist die Anfrage `ArchiveUpdateRequest` und die Antwort `ArchiveUpdateResponse` gemäß Abs. 3.2 vorgesehen. 
+# 5.3.3.1 HashRequest
 
-## 5.5.3 Rückgabe technischer Beweisdaten 
+<table><tr><td>Name</td><td>HashRequest</td></tr><tr><td>Beschreibung</td><td>Bei einem Hash-Aufruf im Kontext der Schnittstelle TR-S.3 wird für die übergebenen Daten ein Hashwert berechnet.</td></tr><tr><td>Details</td><td>Der Eingabeparameter HashRequest weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
-Für die Rückgabe technischer Beweisdaten ist die Anfrage `ArchiveEvidenceRequest` und die Antwort `ArchiveEvidenceResponse` gemäß Abs. 3.4 vorgesehen. 
+Tabelle 60: Aufbau des HashRequest -Elements
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. HashRequest</td></tr><tr><td>ConnectionHandle</td><td>Das ConnectionHandle-Element (vgl. [eCard-4], Abs. 3.1.3) gibt bei Bedarf an, auf welchem Hardwaremodul oder entfernten eCard-API-Framework die Berechnung des Hashwertes erfolgen soll. Sofern die Berechnung des Hashwertes durch das lokale Software-Modul erfolgen soll, soll das ConnectionHandle-Element leer sein.</td></tr><tr><td>DIDName21</td><td>Dieser Parameter spezifiziert den zu verwendenden Hashalgorithmus. Welche kryptographischen Algorithmen zu einem bestimmten Zeitpunkt als geeignet erachtet werden, ist Gegenstand von [ETSI TS 119 312] und [SOG-IS].</td></tr><tr><td>DIDScope</td><td>Löst im [ISO 24727-3] Standard Mehrdeutigkeiten zwischen lokalen und globalen DIDs mit gleichem Namen auf. Dieser Parameter wird hier nicht verwendet und sofern vorhanden ignoriert.</td></tr><tr><td>Message</td><td>Enthält die Nachricht (bzw. einen Teil derselben, siehe [eCard-7]), aus der ein Hashwert berechnet werden soll.Wird als Inhalt von Message-Feld ein asic:DataObjectReference-Element gem. [TR-ESOR-F], Kap. 3.2.1 übergeben, so wird der Hashwert nicht über den Elementinhalt selbst, sondern über die aus dem Element referenzierten Daten berechnet. Die referenzierten Daten sind entsprechend anhand der mitgeführten Referenz zu ermitteln</td></tr></table>
 
-57 
+$ ^{21} $ Im Falle eines XML-basierten Archivinformationspakets sind die folgenden diskreten Adressierung von XML Datenelementen möglich: XPath (siehe http://www.w3.org/TR/2007/REC-xpath20-20070123/).
 
-Upload/Download-Schnittstelle 
+<!-- page: 59 -->
 
-## 6. Upload/Download-Schnittstelle 
+Tabelle 61: Beschreibung der einzelnen Elemente des HashRequest -Elements
 
-Die genaue Ausgestaltung der Upload/Download-Schnittstelle wird grundsätzlich dem einzelnen Hersteller überlassen. Die bereits genannten Anforderungen an die Upload/Download-Schnittstelle müssen aber stets eingehalten werden, darüber hinaus werden in den nachfolgenden Kapiteln einige wichtige Aspekte der Schnittstelle präzisiert, die bei der Umsetzung zwingend zu beachten sind. 
+5.3.3.2 HashResponse
 
-## 6.1 Upload-Funktion 
+<table><tr><td>Name</td><td>HashResponse</td></tr><tr><td>Beschreibung</td><td>Als Antwort auf einen Hash-Aufruf wird vom Krypto-Modul ein entsprechendes HashResponse-Element gemäß Abs. 3.5.4 von [eCard-4] zurückgeliefert.</td></tr><tr><td>Details</td><td>Der Ausgabeparameter HashResponse weist folgenden Aufbau auf und kann wie folgt parametrisiert werden.</td></tr></table>
 
-Mit Hilfe der Upload-Funktion können binäre Daten (BIN gem. HINWEIS 5) an die Middleware initial übermittelt werden, die erst im Nachgang mit Hilfe der Funktionen `ArchiveSubmission` (vgl. Kap. 3.1) bzw. `ArchiveUpdate` (vgl. Kap. 3.2) unter Verwendung des korrespondierenden `LXAIP` bzw. `DLXAIP` in die beweiswerterhaltende Bewahrung aufgenommen werden (vgl. auch hierzu [TR-ESOR] , Kap. 7.5.1 und Kap. 7.5.2). Ohne diesen Aufruf der Funktionen `ArchiveSubmission` (vgl. Kap. 3.1) bzw. `ArchiveUpdate` (vgl. Kap. 3.2) erfolgt keine beweiswerterhaltende Bewahrung der zuvor übermittelten Daten und diese binären Daten werden nach Ablauf einer Frist unwiderruflich gelöscht . 
+Tabelle 62: Aufbau des HashResponse-Elements
 
-## 6.1.1 Upload-Anfrage 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. HashResponse</td></tr><tr><td>dss:Result</td><td>Enthält die Statusinformationen und die Fehler zu einer durchgeführten Aktion. Die Struktur dieses Elements und die möglichen Fehlercodes sind in Abs. 4.1.2 von [eCard-1] und in Abs. 3.5.4 von [eCard-4] beschrieben.</td></tr><tr><td>Hash</td><td>Enthält den Hashwert, sofern ein solcher berechnet werden konnte.</td></tr></table>
 
-|Name|**_`Upload-Anfrage`_**|
-|---|---|
-|Beschreibung|Upload-Anfrage kann binäre Daten in die Middleware übermitteln.|
-|Details|(A6.1-1)<br>Esdürfenausschließlich die im HINWEIS 5 als BIN definierten<br>Datenformate angenommen werden.Ausgeschlossensind explizit<br>folgende Formate:<br>•<br>XAIP gem. [TR-ESOR-F], Kap. 3.1<br>•<br>LXAIP gem. [TR-ESOR-F, Kap. 3.2<br>•<br>ASiC-AIP gem. [TR-ESOR-F], Kap. 3.3.<br>(A6.1-2)<br>Die übermittelten Datenobjektemüssenin einer Relation mit<br>einem LXAIP gem. [TR-ESOR-F] Kap. 3.2 stehen.|
+Tabelle 63: Beschreibung der einzelnen Elemente des HashResponse -Elements
 
+## 5.4 TR-S.5 (ArchiSafe-Modul / Krypto-Modul - ECM-Langzeitspeichersystem)
 
+Dieser Abschnitt beschreibt in den folgenden Unterkapiteln, wie die in TR-S.5 (vgl. Abbildung 3 und Abbildung 4) skizzierte Schnittstelle auf Basis der auch dem eCard-API-Framework [TR-03112] zu Grunde liegenden Basistypen aus [OASIS-DSS] umgesetzt werden kann.
 
-## 6.1.2 Upload-Antwort 
+Die in TR-S.5 definierte Schnittstelle umfasst die folgenden Funktionen:
 
-|Name|**_`Upload-Antwort`_**|**_`Upload-Antwort`_**|
-|---|---|---|
-|Beschreibung|Als Antwort auf eine Upload-Anfrage wird von der Upload/Download-<br>Schnittstelle<br>für<br>je<br>ein<br>übermitteltes<br>Datenobjekt<br>eine<br>`asic:DataObjectReference`zurückgeliefert. Im Falle eines Fehlermussder<br>Zustand an die übermittelnde Instanz deutlich signalisiert werden.||
-|Details|Folgende Darstellung einer möglichen Upload-Antwort in Form des<br>`UploadResponse`stellt eine Empfehlung für die Umsetzung dar.|Elements|
+- Abfrage beweiswerterhaltend archivierter Daten (Funktion ArchiveRetrieval)
 
+- Löschen von Archivdatenobjekten (Funktion ArchiveDeletion)
 
+• Abfrage diskreter Datenobjekte (Funktion ArchiveData)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+(A5.4-1) Neben der Umsetzung der Funktion „Abfrage beweiswerterhaltend archivierter Daten (ArchiveRetrieval)“ auf Basis der, auch dem eCard-API-Frameworks [TR-03112] zu Grunde liegenden, Basistypen aus [OASIS-DSS] kann diese Funktion auch mittels eines „Download-Requests“ beliebig anders technisch umgesetzt werden, um den Download von Datenobjekten im Rahmen eines LXAIP gemäß [TR-ESOR-F], Abs. 3.2 technisch performant zu ermöglichen. In diesem Fall müssen die Anforderungen gemäß [TR-ESOR], Abs. 7 und insbesondere Abs. 7.2 und Abs. 7.4.5 erfüllt werden.
 
-58 
+<!-- page: 60 -->
 
-Upload/Download-Schnittstelle 
+# 5.4.1 Abfrage beweiswerterhaltend archivierter Daten
 
-|Name|**_`Upload-Antwort`_**|**_`Upload-Antwort`_**|**_`Upload-Antwort`_**|
-|---|---|---|---|
-||Name|Beschreibung||
-||`dss:Result`|Enthält die Statusinformationen und die Fehler<br>zu einer durchgeführten Aktion. Die Struktur<br>dieses Elements und die möglichen Fehlercodes<br>sind in Abs. 4.1.2 von[eCard-1]und in Abs. 3.2.1<br>von[eCard-2]beschrieben.||
-||`dss:OptionalOutputs`|Das optionale Element`dss:OptionalOutputs` ist<br>nicht vorhanden.||
-||`asic:DataObjectReferenc`<br>`e`|Enthält – sofern kein Fehler aufgetreten ist –<br>mindestens<br>eine<br>Instanz<br>des<br>Elements<br>`asic:DataObjectReference`<br>gem.<br>[TR-<br>ESOR-F], Kap. 3.2.1, die das übermittelte<br>Datenobjekt eindeutig referenziert.||
-||Statusinformationen und Fehler beim Aufruf der Funktion`Upload`(vgl.[eCard-<br>1]Abs. 4.1 und Abs. 4.2).|||
-||Name|Fehlercode||
-||`ResultMajor`|•<br>•|/resultmajor#ok<br>/resultmajor#error|
-||`ResultMinor`|•|/resultminor/arl/uploadDataFormatNotSup<br>ported|
+Für die Abfrage beweiswerterhaltend archivierter Daten ist die Anfrage ArchiveRetrievalRequest und die Antwort ArchiveRetrievalResponse gemäß Abs. 3.3 vorgesehen.
 
+# 5.4.2 Abfrage diskreter Datenobjekte
 
+Für die Abfrage diskreter Datenobjekte ist die Anfrage ArchiveDataRequest und ArchiveDataResponse gemäß Abs. 0 vorgesehen.
 
-## 6.2 Download-Funktion 
+# 5.4.3 Löschen von Archivdatenobjekten
 
-Mit Hilfe der Download-Funktion können in einem zuvor bewahrten `LXAIP` bzw. `DLXAIP` referenzierten Datenobjekte ausgelesen werden. 
+Für das Löschen von Archivdatenobjekten ist die Anfrage ArchiveDeletionRequest und ArchiveDeletionResponse gemäß Abs. 0 vorgesehen.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# 5.5 TR-ESOR-S.6 (ArchiSafe-Modul – ArchiSig-Modul)
 
-59 
+Dieser Abschnitt beschreibt, wie die in Abbildung 3 und Abbildung 4 dargestellte Schnittstelle TR-S.6 auf Basis der auch dem eCard-API-Framework [TR-03112] zu Grunde liegenden Basistypen aus [OASIS-DSS] umgesetzt werden kann.
 
-Upload/Download-Schnittstelle 
+Die in Abbildung 3 und Abbildung 4 dargestellte Schnittstelle TR-S.6 umfasst die folgenden Funktionen:
 
-## 6.2.1 Download-Anfrage 
+- Beweiswerterhaltende Archivierung elektronischer Daten (Funktion ArchiveSubmission)
 
-|Name|**`Download-Anfrage`**|**`Download-Anfrage`**|
-|---|---|---|
-|Beschreibung|Mit Hilfe der Download-Anfrage wird ein (oder mehrere) zuvor im<br>Langzeitspeicher und in einem LXAIP referenziertes/-en Datenobjekt(e)<br>ausgelesen werden.||
-|Details|Folgende Darstellung einer möglichen Download-Anfrage in Form des Elements<br>`DownloadRequest`stellt eine Empfehlung für die Umsetzung dar.||
-||Name|Beschreibung|
-||`dss:OptionalInputs`|Das optionale Element`dss:OptionalInputs` ist<br>nicht vorhanden.|
-||`asic:DataObjectReferenc`<br>`e`|Enthält mindestens eine Instanz des Elements<br>`asic:DataObjectReference`<br>gem.<br>[TR-<br>ESOR-F], Kap. 3.2.1, die das zuvor übermittelte<br>und<br>im<br>zugehörigen<br>`LXAIP`<br>referenzierte<br>Datenobjekt eindeutig beschreibt.|
+- Ergänzen einer neuen Version eines Archivdatenobjektes (Funktion ArchiveUpdate)
 
+- Rückgabe technischer Beweisdaten (Funktion ArchiveEvidence)
 
+## 5.5.1 Beweiswerterhaltende Archivierung elektronischer Daten
 
-## 6.2.2 Download-Antwort 
+Für die beweiswerterhaltende Archivierung elektronischer Daten ist die Anfrage ArchiveSubmissionRequest und die Antwort ArchiveSubmissionResponse gemäß Abs. 3.1 vorgesehen.
 
-|Name|**_`Download-Antwort`_**|
-|---|---|
-|Beschreibung|Als Antwort auf eine Download-Anfrage wird von der Upload/Download-<br>Schnittstelle<br>zu<br>jedem<br>mit<br>einer<br>Instanz<br>des<br>Elements<br>`asic:DataObjectReference`<br>angefragten<br>Datenobjekt<br>dieses<br>auch<br>ausgeliefert.<br>Wenn die Anfrage nicht erfolgreich ausgeführt werden kann, muss eine<br>Fehlermeldung zurückgegeben werden|
-|Details|Folgende Darstellung einer möglichen Download-Antwort in Form des<br>Elements`DownloadResponse`stellt eine Empfehlung für die Umsetzungim<br>Falle eines Fehlersdar.|
+## 5.5.2 Ergänzen einer neuen Version eines Archivdatenobjektes
 
+Für das Ergänzen einer neuen Version eines Archivdatenobjektes ist die Anfrage ArchiveUpdateRequest und die Antwort ArchiveUpdateResponse gemäß Abs. 3.2.2 vorgesehen.
 
+## 5.5.3 Rückgabe technischer Beweisdaten
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Für die Rückgabe technischer Beweisdaten ist die Anfrage ArchiveEvidenceRequest und die Antwort ArchiveEvidenceResponse gemäß Abs. 0 vorgesehen.
 
-60 
+<!-- page: 61 -->
 
-Upload/Download-Schnittstelle 
+## 6. Upload/Download-Schnittstelle
 
-|Name|**_`Download-Antwort`_**|**_`Download-Antwort`_**|**_`Download-Antwort`_**|
-|---|---|---|---|
-||Name|Beschreibung||
-||`dss:Result`|Enthält die Statusinformationen und die Fehler<br>zu einer durchgeführten Aktion. Die Struktur<br>dieses Elements und die möglichen Fehlercodes<br>sind in Abs. 4.1.2 von[eCard-1]und in Abs. 3.2.1<br>von[eCard-2]beschrieben.||
-||`dss:OptionalOutputs`|Das optionale Element`dss:OptionalOutputs` ist<br>nicht vorhanden.||
-||Statusinformationen und Fehler beim Aufruf der Funktion`ArchiveTrace`(vgl.<br>[eCard-1]Abs. 4.1 und Abs. 4.2).|||
-||Name|Fehlercode||
-||`ResultMajor`|•<br>•|/resultmajor#ok<br>/resultmajor#error|
-||`ResultMinor`|•|/resultminor/arl/unknownDataObjectRefere<br>nce|
+Die genaue Ausgestaltung der Upload/Download-Schnittstelle wird grundsätzlich dem einzelnen Hersteller überlassen. Die bereits genannten Anforderungen an die Upload/Download-Schnittstelle müssen aber stets eingehalten werden, darüber hinaus werden in den nachfolgenden Kapiteln einige wichtige Aspekte der Schnittstelle präzisiert, die bei der Umsetzung zwingend zu beachten sind.
 
+## 6.1 Upload-Funktion
 
+Mit Hilfe der Upload-Funktion können binäre Daten (BIN gem. HINWEIS 5) an die Middleware initial übermittelt werden, die erst im Nachgang mit Hilfe der Funktionen ArchiveSubmission (vgl. Kap. 3.1) bzw. ArchiveUpdate (vgl. Kap. 3.2) unter Verwendung des korrespondierenden LXAIP bzw. DLXAIP in die beweiswerterhaltende Bewahrung aufgenommen werden (vgl. auch hierzu [TR-ESOR], Kap. 7.5.1 und Kap. 7.5.2). Ohne diesen Aufruf der Funktionen ArchiveSubmission (vgl. Kap. 3.1) bzw. ArchiveUpdate (vgl. Kap. 3.2) erfolgt keine beweiswerterhaltende Bewahrung der zuvor übermittelten Daten und diese binären Daten werden nach Ablauf einer Frist unwiderruflich gelöscht.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 6.1.1 Upload-Anfrage
 
-61 
+<table><tr><td>Name</td><td>Upload-Anfrage</td></tr><tr><td>Beschreibung</td><td>Upload-Anfrage kann binäre Daten in die Middleware übermitteln.</td></tr><tr><td>Details</td><td>(A6.1-1) Es dürfen ausschließlich die im HINWEIS 5 als BIN definierten Datenformate angenommen werden. Ausgeschlossen sind explizit folgende Formate:XAIP gem. [TR-ESOR-F], Kap. 3.1LXAIP gem. [TR-ESOR-F, Kap. 3.2ASiC-AIP gem. [TR-ESOR-F], Kap. 3.3.(A6.1-2) Die übermittelten Datenobjekte müssen in einer Relation mit einem LXAIP gem. [TR-ESOR-F] Kap. 3.2 stehen.</td></tr></table>
 
-Fehlercodes 
+Tabelle 64: Beschreibung der einzelnen Elemente des UploadRequest - Elements
 
-## 7. Fehlercodes 
+<!-- page: 62 -->
 
-Die vorliegende Spezifikation nutzt die folgenden generellen Fehlercodes aus [eCard-1] : 
+# 6.1.2 Upload-Antwort
 
-- .../resultmajor#ok 
+<table><tr><td>Name</td><td>Upload-Antwort</td></tr><tr><td>Beschreibung</td><td>Als Antwort auf eine Upload-Anfrage wird von der Upload/Download-Schnittstelle für je ein übermitteltes Datenobjekt eine asic:DataObjectReference zurückgeliefert. Im Falle eines Fehlers muss der Zustand an die übermittelnde Instanz deutlich signalisiert werden.</td></tr><tr><td>Details</td><td>Folgende Darstellung einer möglichen Upload-Antwort in Form des Elements UploadResponse stellt eine Empfehlung für die Umsetzung</td></tr></table>
 
-- .../resultmajor#error 
+Tabelle 65: Aufbau des UploadResponse-Elements
 
-- .../resultmajor#warning 
+<table><tr><td>Elementname</td><td>Beschreibung bzgl. des UploadResponse -Elements</td></tr><tr><td>dss:Result</td><td>Enthält die Statusinformationen und die Fehler zu einer durchgeführten Aktion. Die Struktur dieses Elements und die möglichen Fehlercodes sind in Abs. 4.1.2 von [eCard-1] und in Abs. 3.2.1 von [eCard-2] beschrieben.</td></tr><tr><td>dss:OptionalOutputs</td><td>Das optionale Element dss:OptionalOutputs ist nicht vorhanden.</td></tr><tr><td>asic:DataObjectReference</td><td>Enthält – sofern kein Fehler aufgetreten ist – mindestens eine Instanz des Elements asic:DataObjectReference gem. [TR-ESOR-F], Kap. 3.2.1, die das übermittelte Datenobjekt eindeutig referenziert.</td></tr></table>
 
-- .../resultminor/al/common#noPermission 
+Tabelle 66: Beschreibung der einzelnen Elemente des UploadResponse -Elements
 
-- .../resultminor/al/common#internalError 
+Statusinformationen und Fehler beim Aufruf der Funktion UploadResponse (vgl. [eCard-1] Abs. 4.1 und Abs. 4.2).
 
-- .../resultminor/al/common#parameterError 
+<!-- page: 63 -->
 
-Darüber hinaus werden zusätzlich die folgenden Fehlercodes definiert: 
+<table><tr><td>Elementname</td><td>Fehlercode</td></tr><tr><td>ResultMajor</td><td>/resultmajor#ok/resultmajor#error</td></tr><tr><td>ResultMinor</td><td>/resultminor/arli/uploadDataFormatNotSupported</td></tr></table>
 
-|Fehlercode|Beschreibung|
-|---|---|
-|.../resultminor/arl/DXAIP_NOK|Die<br>Syntax<br>des<br>beim<br>`ArchiveUpdateRequest`<br>übergebenen Delta-XAIP-Elements ist nicht korrekt.|
-|.../resultminor/arl/DXAIP_NOK_AOID|Die AOID in dem beim`ArchiveUpdateRequest`<br>übergebenen Delta-XAIP ist nicht bekannt.|
-|.../resultminor/arl/DXAIP_NOK_EXPIRED|Das beim`ArchiveUpdateRequest`übergebene Delta-<br>XAIP-Element kann nicht abgelegt werden, da die<br>Aufbewahrungsfrist abgelaufen ist.|
-|.../resultminor/arl/DXAIP_NOK_SUBMTI<br>ME|Die beim`ArchiveUpdateRequest`im übergebenen<br>Delta-XAIP-Element angegebene`submissionTime`ist<br>nicht korrekt, da sie in der Zukunft liegt.|
-|.../resultminor/arl/DXAIP_NOK_SIG|Das beim`ArchiveUpdateRequest`übergebene Delta-<br>XAIP-Element enthält zumindest eine ungültige digitale<br>Signatur.|
-|.../resultminor/arl/DXAIP_NOK_ER|Das beim`ArchiveUpdateRequest`übergebene Delta-<br>XAIP-Element enthält zumindest einen ungültigen<br>Evidence Record.|
-|.../resultminor/arl/DXAIP_NOK_ID|Die beim ArchiveUpdateRequest in einem `placeHolder`-<br>Element übergebene`XML-ID`ist im bereits abgelegten<br>XAIP-Element nicht vorhanden.|
-|.../resultminor/arl/DXAIP_NOK_Version|Die beim ArchiveUpdateRequest im<br>`prevVersion`-<br>Element übergebene Version ist nicht die aktuellste<br>Version.|
-|.../resultminor/arl/existingAOID|Die<br>im<br>Rahmen<br>des<br>`ArchiveSubmissionRequest`<br>übergebene`AOID`existiert bereits.|
-|.../resultminor/arl/existingPackage<br>InfoWarning|Bei der `ArchiveUpdateRequest`-Funktion wird ein Delta-<br>XAIP-Element übergeben, das ein`packageInfo`-Element<br>enthält. Da im vorher existierenden XAIP bereits das<br>`packageInfo`-Element belegt war, wird das übergebene<br>`packageInfo`-Element ignoriert und eine entsprechende<br>Warnung zurückgeliefert.|
-|.../resultminor/arl/lowSpaceWarning|Diese Warnung gibt an, dass der verfügbare Speicherplatz<br>einen kritischen Wert unterschritten hat.|
+Tabelle 67: Auflistung der möglichen Statuswerte für das UploadResponse-Element
 
+# 6.2 Download-Funktion
 
+Mit Hilfe der Download-Funktion können in einem zuvor bewahrten LXAIP bzw. DLXAIP referenzierten Datenobjekte ausgelesen werden.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 6.2.1 Download-Anfrage
 
-62 
+<table><tr><td>Name</td><td>Download-Anfrage</td></tr><tr><td>Beschreibung</td><td>Mit Hilfe der Download-Anfrage wird ein (oder mehrere) zuvor im Langzeitspeicher und in einem LXAIP referenziertes/-en Datenobjekt(e) ausgelesen werden.</td></tr><tr><td>Details</td><td>Folgende Darstellung einer möglichen Download-Anfrage in Form des Elements DownloadRequest stellt eine Empfehlung für die Umsetzung dar.</td></tr></table>
 
-Fehlercodes 
+Tabelle 68: Aufbau des DownloadRequest -Elements
 
-|Fehlercode|Beschreibung|
-|---|---|
-|.../resultminor/arl/missingReasonOf<br>Deletion|Da<br>beim<br>`ArchiveDeletionRequest`<br>kein<br>`ReasonOfDeletion`-Element übergeben wurde, muss<br>der Löschvorgang abgewiesen werden.|
-|.../resultminor/arl/noSpaceError|Diese Fehlermeldung gibt an, dass kein Speicherplatz<br>verfügbar war und deshalb das Archivdatenobjekt nicht<br>abgelegt werden konnte.|
-|.../resultminor/arl/notSupported|Diese Fehlermeldung gibt an, dass eine angeforderte<br>Funktion, ein angefordertes Format oder ein übergebener<br>optionaler Eingabeparameter nicht unterstützt wird.|
-|.../resultminor/arl/requestOnlyPartly<br>SuccessfulWarning|Diese Warnung gibt an, dass nicht alle angeforderten<br>Daten zurückgeliefert werden konnten.|
-|.../resultminor/arl/unknownArchiveData<br>Type|Es wird ein binäres Datenobjekt mit einem nicht<br>unterstützten Datenformat übergeben.|
-|.../resultminor/arl/unknownLocation|Die<br>im<br>`ArchiveDataRequest`<br>angegebene<br>`DataLocation` ist nicht vorhanden bzw. fehlerhaft.|
-|.../resultminor/arl/unknownAOID|Die übergebene `AOID` existiert nicht.|
-|.../resultminor/arl/unknownVersionID|Die übergebene `VersionID`ist im entsprechenden XAIP<br>nicht bekannt.|
-|.../resultminor/arl/XAIP_NOK|Die Syntax des übergebenen AIP-Containers (d. h. XAIP,<br>LXAIP, ASiC-AIP) ist nicht korrekt.|
-|.../resultminor/arl/XAIP_NOK_ER|Der übergebene AIP-Container (d. h. XAIP, LXAIP, ASiC-<br>AIP) enthält zumindest einen ungültigen Evidence<br>Record.|
-|.../resultminor/arl/XAIP_NOK_EXPIRED|Der übergebene AIP-Container (d. h. XAIP, LXAIP, ASiC-<br>AIP)<br>kann<br>nicht<br>abgelegt<br>werden,<br>da<br>die<br>Aufbewahrungsfrist abgelaufen ist.|
-|.../resultminor/arl/XAIP_NOK_SIG|Der übergebene AIP-Container (d. h. XAIP, LXAIP, ASiC-<br>AIP) enthält zumindest eine ungültige Signatur.|
-|.../resultminor/arl/XAIP_NOK_SUBMTIM<br>E|Die im übergebenen AIP-Container (d. h. XAIP, LXAIP,<br>ASiC-AIP) angegebene `submissionTime` ist nicht<br>korrekt, da sie in der Zukunft liegt.|
-|.../resultminor/arl/noDataAccessWarning|Der Zugriff auf die in einem übergebenen LXAIP<br>referenzierten Daten ist nicht möglich.|
-|.../resultminor/arl/unknownPOFormat|Der angeforderte`POFormat`- Typ ist nicht bekannt.|
-|.../resultminor/arl/uploadDataFormatNot<br>Supported|Das Datenformat ist für den Upload nicht zugelassen.|
-|.../resultminor/arl/unknownDataObjectR<br>eference|Das<br>durch<br>eine<br>Instanz<br>von<br>`asic:DataObjectReference`<br>beschriebene<br>Datenobjekt ist nicht bekannt.|
-|.../resultminor/sal#invalidSignature|Die übergebene  Signatur ist falsch.|
+<table><tr><td>Elementname</td><td>Beschreibung des DownloadRequest -Elements</td></tr><tr><td>dss:OptionalInputs</td><td>Das optionale Element dss:OptionalInputs ist nicht vorhanden.</td></tr><tr><td>asic:DataObjectReference</td><td>Enthält mindestens eine Instanz des Elements asic:DataObjectReference gem. [TR-ESOR-F], Kap. 3.2.1, die das zuvor übermittelte und im zugehörigen LXAIP referenzierte Datenobjekt eindeutig beschreibt.</td></tr></table>
 
+Tabelle 69: Beschreibung der einzelnen Elemente des Down loadRequest -Elements
 
+<!-- page: 64 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# 6.2.2 Download-Antwort
 
-63 
+<table><tr><td>Name</td><td>Download-Antwort</td></tr><tr><td>Beschreibung</td><td>Als Antwort auf eine Download-Anfrage wird von der Upload/Download-Schnittstelle zu jedem mit einer Instanz des Elements asic:DataObjectReference angefragten Datenobjekt dieses auch ausgeliefert.Wenn die Anfrage nicht erfolgreich ausgeführt werden kann, muss eine Fehlermeldung zurückgegeben werden</td></tr><tr><td>Details</td><td>Folgende Darstellung einer möglichen Download-Antwort in Form des Elements DownloadResponse stellt eine Empfehlung für die Umsetzung im Falle eines Fehlers dar.</td></tr></table>
 
-Fehlercodes 
+Tabelle 70: Aufbau des DownloadResponse -Elements
 
-## Tabelle 4: Zusätzliche Fehlercodes. 
+<table><tr><td>Name</td><td>Beschreibung</td></tr><tr><td>dss:Result</td><td>Enthält die Statusinformationen und die Fehler zu einer durchgeführten Aktion. Die Struktur dieses Elements und die möglichen Fehlercodes sind in Abs. 4.1.2 von [eCard-1] und in Abs. 3.2.1 von [eCard-2] beschrieben.</td></tr><tr><td>dss:OptionalOutputs</td><td>Das optionale Element dss:OptionalOutputs ist nicht vorhanden.</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 71: Beschreibung der einzelnen Elemente des DownloadResponse -Elements
 
-64 
+Statusinformationen und Fehler beim Aufruf der Funktion DownloadResponse befinden sich in ([eCard-1] Abs. 4.1 und Abs. 4.2).
 
-Spezifikation einer Webservice-basierten Schnittstelle 
+<table><tr><td>Elementname</td><td>Fehlercode</td></tr><tr><td>ResultMajor</td><td>/resultmajor#ok/resultmajor#error</td></tr><tr><td>ResultMinor</td><td>/resultminor/arL/unknownDataObjectReference</td></tr></table>
 
-## 8. Spezifikation einer Schnittstelle 
+Tabelle 72: Auflistung der möglichen Statuswerte für das DownloadResponse -Element
 
-## Webservice-basierten 
+<!-- page: 65 -->
 
-Die Spezifikation der Webservice-basierten Schnittstelle besteht aus zwei Bestandteilen: Zunächst werden die Aufruf- und Rückgabeparameter als XML-Schema [XSD] spezifiziert (vgl. Abs. 7.1). Darauf aufbauend wird in einem zweiten Schritt eine Webservice-Spezifikation gemäß [WSDL] entwickelt. 
+# 7. Fehlercodes
 
-Abschnitt 7.2 enthält die Webservice-Spezifikation der Schnittstelle TR-S.4 (vgl. Abs. 3). Die internen Schnittstellen der TR-ESOR-Middleware können bei Bedarf leicht daraus abgeleitet werden, indem nur die benötigte Teilmenge der Funktionen genutzt wird. 
+Die vorliegende Spezifikation nutzt die folgenden generellen Fehlercodes aus [eCard-1]:
 
-   - (A8.0-1) Die Unterstützung des optimierten Nachrichtenübertragungsmechanismus „SOAP Message Transmission Optimization Mechanism (MTOM)“[22] kann durch den Import des geringfügig angepassten XAIP-Schema ( `tr-esor-xaip-v1.3.xsd` ) erfolgen. 
+- .../resultmajor#ok
 
-- 8.1 Spezifikation der Aufruf- und Rückgabeparameter als XMLSchema 
+- .../resultmajor#error
 
-```
+- .../resultmajor#warning
+
+- .../resultminor/al/common#noPermission
+
+- .../resultminor/al/common#internalError
+
+- .../resultminor/al/common#parameterError
+
+Darüber hinaus werden zusätzlich die folgenden Fehlercodes definiert:
+
+<table><tr><td>Fehlercode</td><td>Beschreibung</td></tr><tr><td>.../resultminor/arl/DXAIP_NOK</td><td>Die Syntax des beim ArchiveUpdateRequest übergebenen Delta-XAIP-Elements ist nicht korrekt.</td></tr><tr><td>.../resultminor/arl/DXAIP_NOK_AOID</td><td>Die AOID in dem beim ArchiveUpdateRequest übergebenen Delta-XAIP ist nicht bekannt.</td></tr><tr><td>.../resultminor/arl/DXAIP_NOK_EXPIRED</td><td>Das beim ArchiveUpdateRequest übergebene Delta-XAIP-Element kann nicht abgelegt werden, da die Aufbewahrungsfrist abgelaufen ist.</td></tr><tr><td>.../resultminor/arl/DXAIP_NOK_SUBMITME</td><td>Die beim ArchiveUpdateRequest im übergebenen Delta-XAIP-Element angegebene submissionTime ist nicht korrekt, da sie in der Zukunft liegt.</td></tr><tr><td>.../resultminor/arl/DXAIP_NOK_SIG</td><td>Das beim ArchiveUpdateRequest übergebene Delta-XAIP-Element enthält zumindest eine ungültige digitale Signatur.</td></tr><tr><td>.../resultminor/arl/DXAIP_NOK_ER</td><td>Das beim ArchiveUpdateRequest übergebene Delta-XAIP-Element enthält zumindest einen ungültigen Evidence Record.</td></tr><tr><td>.../resultminor/arl/DXAIP_NOK_ID</td><td>Die beim ArchiveUpdateRequest in einem placeholder-Element übergebene XML-ID ist im bereits abgelegten XAIP-Element nicht vorhanden.</td></tr><tr><td>.../resultminor/arl/DXAIP_NOK_Version</td><td>Die beim ArchiveUpdateRequest im prevVersion-Element übergebene Version ist nicht die aktuellste Version.</td></tr><tr><td>.../resultminor/arl/DASiC_AIP_NOK</td><td>Die Syntax des beim ArchiveUpdateRequest übergebenen Delta-ASiC-AIP-Containers ist nicht korrekt.</td></tr><tr><td>.../resultminor/arl/DASiC_AIP_NOK_AOID</td><td>Die AOID in dem beim ArchiveUpdateRequest übergebenen Delta-ASiC-AIP ist nicht bekannt.</td></tr><tr><td>.../resultminor/arl/DASiC_AIP_NOK_EXPIRED</td><td>Das beim ArchiveUpdateRequest übergebene Delta-ASiC-AIP-Container kann nicht abgelegt werden, da die Aufbewahrungsfrist abgelaufen ist.</td></tr><tr><td>.../resultminor/arl/DASiC_AIP_NOK_SUBMTIME</td><td>Die beim ArchiveUpdateRequest im übergebenen Delta-ASiC-AIP-Container angegebene submissionTime ist nicht korrekt, da sie in der Zukunft liegt.</td></tr></table>
+
+<!-- page: 66 -->
+
+<table><tr><td>Fehlercode</td><td>Beschreibung</td></tr><tr><td>.../resultminor/arl/DASiC AIP_NOK_SIG</td><td>Das beim ArchiveUpdateRequest übergebene Delta-ASiC-AIP-Element enthält zumindest eine ungültige digitale Signatur.</td></tr><tr><td>.../resultminor/arl/DASiC AIP_NOK_ER</td><td>Das beim ArchiveUpdateRequest übergebene Delta-ASiC-AIP-Element enthält zumindest einen ungültigen Evidence Record.</td></tr><tr><td>.../resultminor/arl/DASiC AIP_NOK_ID</td><td>Die beim ArchiveUpdateRequest in einem placeHolder-Element übergebene XML -ID ist im bereits abgelegten ASiC-AIP-Container nicht vorhanden.</td></tr><tr><td>.../resultminor/arl/DASiC AIP_NOK_Version</td><td>Die beim ArchiveUpdateRequest im prevVersion-Element übergebene Version ist nicht die aktuellste Version.</td></tr><tr><td>.../resultminor/arl/existingAOID</td><td>Die im Rahmen des ArchiveSubmissionRequest übergebene AOID existiert bereits.</td></tr><tr><td>.../resultminor/arl/existingPackage InfoWarning</td><td>Bei der ArchiveUpdateRequest-Funktion wird ein Delta-XAIP-Element übergeben, das ein packageInfo-Element enthält. Da im vorher existierenden XAIP bereits das packageInfo-Element belegt war, wird das übergebene packageInfo-Element ignoriert und eine entsprechende Warnung zurückgeliefert.</td></tr><tr><td>.../resultminor/arl/lowSpaceWarning</td><td>Diese Warnung gibt an, dass der verfügbare Speicherplatz einen kritischen Wert unterschritten hat.</td></tr><tr><td>.../resultminor/arl/missingReasonOf Deletion</td><td>Da beim ArchiveDeletionRequest kein ReasonOfDeletion-Element übergeben wurde, muss der Löschvorgang abgewiesen werden.</td></tr><tr><td>.../resultminor/arl/noSpaceError</td><td>Diese Fehlermeldung gibt an, dass kein Speicherplatz verfügbar war und deshalb das Archivdatenobjekt nicht abgelegt werden konnte.</td></tr><tr><td>.../resultminor/arl/notSupported</td><td>Diese Fehlermeldung gibt an, dass eine angeforderte Funktion, ein angefordertes Format oder ein übergebener optionaler Eingabeparameter nicht unterstützt wird.</td></tr><tr><td>.../resultminor/arl/requestOnlyPartly SuccessfulWarning</td><td>Diese Warnung gibt an, dass nicht alle angeforderten Daten zurückgeliefert werden konnten.</td></tr><tr><td>.../resultminor/arl/unknownArchiveDataType</td><td>Es wird ein binäres Datenobjekt mit einem nicht unterstützten Datenformat übergeben.</td></tr><tr><td>.../resultminor/arl/unknownLocation</td><td>Die im ArchiveDataRequest angegebene DataLocation ist nicht vorhanden bzw. fehlerhaft.</td></tr><tr><td>.../resultminor/arl/unknownAOID</td><td>Die übergebene AOID existiert nicht.</td></tr><tr><td>.../resultminor/arl/unknownVersionID</td><td>Die übergebene VersionID ist im entsprechenden XAIP nicht bekannt.</td></tr><tr><td>.../resultminor/arl/XAIP_NOK</td><td>Die Syntax des übergebenen (L)XAIP-Containers ist nicht korrekt.</td></tr></table>
+
+<!-- page: 67 -->
+
+<table><tr><td>Fehlercode</td><td>Beschreibung</td></tr><tr><td>.../resultminor/arl/XAIP_NOK_ER</td><td>Der übergebene (L)XAIP-Container enthält zumindest einen ungültigen Evidence Record.</td></tr><tr><td>.../resultminor/arl/XAIP_NOK_EXPIRED</td><td>Der übergebene (L)XAIP-Container kann nicht abgelegt werden, da die Aufbewahrungsfrist abgelaufen ist.</td></tr><tr><td>.../resultminor/arl/XAIP_NOK_SIG</td><td>Der übergebene (L)XAIP-Container enthält zumindest eine ungültige Signatur.</td></tr><tr><td>.../resultminor/arl/XAIP_NOK_SUBM TIME</td><td>Die im übergebenen (L)XAIP-Container angegebene submissionTime ist nicht korrekt, da sie in der Zukunft liegt.</td></tr><tr><td>.../resultminor/arl/ASiC_AIP_NOK</td><td>Die Syntax des übergebenen ASiC-AIP-Containers ist nicht korrekt.</td></tr><tr><td>.../resultminor/arl/ASiC_AIP_NOK_ER</td><td>Der übergebene ASiC-AIP-Container enthält zumindest einen ungültigen Evidence Record.</td></tr><tr><td>.../resultminor/arl/ASiC_AIP_NOK_EXPIRED</td><td>Der übergebene ASiC-AIP-Container kann nicht abgelegt werden, da die Aufbewahrungsfrist abgelaufen ist.</td></tr><tr><td>.../resultminor/arl/ASiC_AIP_NOK_SIG</td><td>Der übergebene ASC-AIP-Container enthält zumindest eine ungültige Signatur.</td></tr><tr><td>.../resultminor/arl/ASiC_AIP_NOK_SUBMTIME</td><td>Die im übergebenen ASiC-AIP-Container angegebene submissionTime ist nicht korrekt, da sie in der Zukunft liegt.</td></tr><tr><td>.../resultminor/arl/noDataAccessWarning</td><td>Der Zugriff auf die in einem übergebenen LXAIP referenzierten Daten ist nicht möglich.</td></tr><tr><td>.../resultminor/arl/unknownPOFormat</td><td>Der angeforderte POFormat- Typ ist nicht bekannt.</td></tr><tr><td>.../resultminor/arl/uploadDataFormatNotSupported</td><td>Das Datenformat ist für den Upload nicht zugelassen.</td></tr><tr><td>.../resultminor/arl/unknownDataObjectReference</td><td>Das durch eine Instanz von asic:DataObjectReference beschriebene Datenobjekt ist nicht bekannt.</td></tr><tr><td>.../resultminor/sal#invalidSignature</td><td>Die übergebene Signatur ist falsch.</td></tr></table>
+
+Tabelle 73: Zusätzliche Fehlercodes.
+
+<!-- page: 68 -->
+
+# 8. Spezifikation einer Webservice-basierten Schnittstelle
+
+Die Spezifikation der Webservice-basierten Schnittstelle besteht aus zwei Bestandteilen: Zunächst werden die Aufruf- und Rückgabeparameter als XML-Schema [XSD] spezifiziert (vgl. Abs. 8.1). Darauf aufbauend wird in einem zweiten Schritt eine Webservice-Spezifikation gemäß [WSDL] entwickelt.
+
+Abschnitt 8.2 enthält die Webservice-Spezifikation der Schnittstelle TR-S.4 (vgl. Abs. 3). Die internen Schnittstellen der TR-ESOR-Middleware können bei Bedarf leicht daraus abgeleitet werden, indem nur die benötigte Teilmenge der Funktionen genutzt wird.
+
+(A8.0-1) Die Unterstützung des optimierten Nachrichtenübertragungsmechanismus „SOAP Message Transmission Optimization Mechanism (MTOM)“ $ ^{22} $ kann durch den Import des geringfügig angepassten XAIP-Schema (tr-esor-xaip-v1.3.xsd) erfolgen.
+
+## 8.1 Spezifikation der Aufruf- und Rückgabeparameter als XML-Schema
+
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <schema xmlns="http://www.w3.org/2001/XMLSchema"
-xmlns:tr="http://www.bsi.bund.de/tr-esor/api/1.3"
-xmlns:xaip="http://www.bsi.bund.de/tr-esor/xaip"
-xmlns:ers="urn:ietf:params:xml:ns:ers"
-xmlns:ec="http://www.bsi.bund.de/ecard/api/1.1"
-xmlns:dss="urn:oasis:names:tc:dss:1.0:core:schema"
-xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion"
-xmlns:xmime="http://www.w3.org/2005/05/xmlmime"
-xmlns:pres="http://uri.etsi.org/19512/v1.1.2#"
-xmlns:asic="http://uri.etsi.org/02918/v1.2.1#"
-targetNamespace="http://www.bsi.bund.de/tr-esor/api/1.3"
-elementFormDefault="qualified" attributeFormDefault="unqualified"
-version="1.3.0">
-<!-- ======================================= -->
- <!-- Version 1.3.0 vom 14.03.2022            -->
- <!-- ======================================= -->
-<import namespace="http://www.bsi.bund.de/tr-esor/xaip"
-schemaLocation="tr-esor-xaip-v1.3.xsd"/>
- <import namespace="urn:oasis:names:tc:dss:1.0:core:schema"
-schemaLocation="./deps/oasis-dss-core-schema-v1.0-os.xsd"/>
- <import namespace="urn:ietf:params:xml:ns:ers"
-schemaLocation="./deps/xml-ers-rfc6283.xsd"/>
- <import namespace="http://www.bsi.bund.de/ecard/api/1.1"
-schemaLocation="./deps/eCard.xsd"/>
- <import namespace="urn:oasis:names:tc:SAML:2.0:assertion"
-schemaLocation="./deps/saml-schema-assertion-2.0.xsd"/>
- <import namespace="http://www.w3.org/2005/05/xmlmime"
-schemaLocation="./deps/xmlmime.xsd"/>
- <import namespace="http://uri.etsi.org/19512/v1.1.2#"
-schemaLocation="19512-Preservation-API_V.1.1.2.xsd"/>
- <import namespace="http://uri.etsi.org/02918/v1.2.1#"
-schemaLocation="./deps/en_31916201v010101.xsd"/>
-<!-- =================================== -->
- <!--     Uebergreifende Definitionen     -->
- <!-- =================================== -->
-<complexType name="RequestType">
-  <complexContent>
-   <restriction base="dss:RequestBaseType">
+    xmlns:tr="http://www.bsi.bund.de/tr-esor/api/1.3"
+    xmlns:xaip="http://www.bsi.bund.de/tr-esor/xaip"
+    xmlns:ers="urn:ietf:params:xml:ns:ers"
+    xmlns:ec="http://www.bsi.bund.de/ecard/api/1.1"
+    xmlns:dss="urn:oasis:names:tc:dss:1.0:core:schema"
+    xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion"
+    xmlns:xmime="http://www.w3.org/2005/05/xmlime"
+    xmlns:pres="http://uri.etsi.org/19512/v1.1.2#"
+    xmlns:asic="http://uri.etsi.org/02918/v1.2.1#"
+    targetNamespace="http://www.bsi.bund.de/tr-esor/api/1.3"
+    elementFormDefault="qualified" attributeFormDefault="unqualified"
+    version="1.3.0">
+    <!-- ====== -->
+    <!-- Version 1.3.0 vom 14.03.2022 -->
+    <!-- ====== -->
+    <import namespace="http://www.bsi.bund.de/tr-esor/xaip"
+    schemaLocation="tr-esor-xaip-v1.3.xsd"/>
+    <import namespace="urn:oasis:names:tc:dss:1.0:core:schema"
+    schemaLocation="./deps/oasis-dss-core-schema-v1.0-os.xsd"/>
+    <import namespace="urn:ietf:params:xml:ns:ers"
+    schemaLocation="./deps/xml-ers-rfc6283.xsd"/>
+    <import namespace="http://www.bsi.bund.de/ecard/api/1.1"
+    schemaLocation="./deps/eCard.xsd"/>
+    <import namespace="urn:oasis:names:tc:SAML:2.0:assertion"
+    schemaLocation="./deps/saml-schema-assertion-2.0.xsd"/>
+    <import namespace="http://www.w3.org/2005/05/xmlmime"
+    schemaLocation="./deps/xmlmime.xsd"/>
+    <import namespace="http://uri.etsi.org/19512/v1.1.2#"
+    schemaLocation="19512-Preservation-API_V.1.1.2.xsd"/>
+    <import namespace="http://uri.etsi.org/02918/v1.2.1#"
+    schemaLocation="./deps/en_31916201v010101.xsd"/>
+    <!-- ===================== -->
+    <!-- Uebergreifende Definitionen -->
+    <!-- ===================== -->
+    <complexType name="RequestType">
+    <complexContent>
+    <restriction base="dss:RequestBaseType">
     <sequence>
-     <element ref="dss:OptionalInputs" minOccurs="0"/>
+    <element ref="dss:OptionalInputs" minOccurs="0"/>
     </sequence>
-   </restriction>
+    </restriction>
+    </complexContent>
 ```
 
-> 22Siehe https://www.w3.org/TR/soap12-mtom/ . 
+$ ^{22} $  Im ResultMessage-Element sollen nähere Informationen darüber zurückgeliefert werden, welche angeforderte Funktionalität nicht unterstützt wird.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 69 -->
 
-65 
-
-Spezifikation einer Webservice-basierten Schnittstelle 
-
-```
-  </complexContent>
-```
-
-```
- </complexType>
-```
-
-```
- <complexType name="ResponseType">
-```
-
-```
+```xml
+</complexType>
+<complexType name="ResponseType">
   <complexContent>
-```
-
-```
-   <restriction base="dss:ResponseBaseType">
-```
-
-```
-    <sequence>
-```
-
-```
-     <element ref="dss:Result"/>
-```
-
-```
-     <element ref="dss:OptionalOutputs" minOccurs="0"/>
-```
-
-```
-    </sequence>
-```
-
-```
-   </restriction>
-```
-
-```
-  </complexContent>
-```
-
-```
- </complexType>
-```
-
-```
- <element name="AOID" type="string"/>
-```
-
-```
- <element name="VerifyUnderSignaturePolicy" type="anyURI"/>
- <element name="XPathFilter" type="string"/>
-```
-
-```
-<!-- ================================ -->
-```
-
-```
- <!--    RetrieveInfo                  -->
-```
-
-```
- <!-- ================================ -->
-```
-
-```
+    <restriction base="dss:ResponseBaseType">
+      <sequence>
+        <element ref="dss:Result"/>
+        <element ref="dss:OptionalOutputs" minOccurs="0"/>
+      </sequence>
+    </restriction>
+</complexContent>
+</complexType>
+<element name="AODI" type="string"/>
+<element name="VerifyUnderSignaturePolicy" type="anyURI"/>
+<element name="XPathFilter" type="string"/>
+<!-- =====================-->
+<!-- RetrieveInfo =====================-->
+<!-- =====================-->
 <element name="RetrieveInfoRequest">
-```
-
-```
   <complexType>
-```
-
-```
-   <complexContent>
-```
-
-```
-    <extension base="tr:RequestType">
-```
-
-```
-     <sequence>
-```
-
-```
-      <element name="ProfileIdentifier" type="anyURI" minOccurs="0"/>
-```
-
-```
-      <element name="Status" type="pres:StatusType" minOccurs="0"/>
-```
-
-```
-     </sequence>
-```
-
-```
-    </extension>
-```
-
-```
-   </complexContent>
-```
-
-```
-  </complexType>
-```
-
-```
- </element>
-```
-
-```
- <element name="RetrieveInfoResponse">
-```
-
-```
+    <complexContent>
+      <extension base="tr:RequestType">
+        <sequence>
+          <element name="ProfileIdentifier" type="anyURI" minOccurs="0"/>
+          <element name="Status" type="pres:StatusType" minOccurs="0"/>
+        </sequence>
+      </extension>
+    </complexContent>
+</complexType>
+</element>
+<element name="RetrieveInfoResponse">
   <complexType>
-```
-
-```
-   <complexContent>
-```
-
-```
-    <extension base="tr:ResponseType">
-```
-
-```
-     <sequence>
-```
-
-```
-      <element ref="pres:Profile" minOccurs="0" maxOccurs="unbounded"/>
-```
-
-```
-     </sequence>
-```
-
-```
-    </extension>
-```
-
-```
-   </complexContent>
-```
-
-```
-  </complexType>
-```
-
-```
- </element>
-```
-
-```
-<!-- ================================ -->
-```
-
-```
- <!--    ArchiveSubmission             -->
-```
-
-```
- <!-- ================================ -->
-```
-
-```
+    <complexContent>
+      <extension base="tr:ResponseType">
+        <sequence>
+          <element ref="pres:Profile" minOccurs="0" maxOccurs="unbounded"/>
+        </sequence>
+      </extension>
+    </complexContent>
+</complexType>
+</element>
+<!-- ArchiveSubmission -->
+<!-- ArchiveSubmission -->
 <complexType name="ArchiveDataType" xmime:expectedContentTypes="*/*">
-```
-
-```
   <simpleContent>
-```
-
-```
-   <extension base="base64Binary">
-```
-
-```
-    <attribute name="Type" type="anyURI" use="required"/>
-```
-
-```
-    <attribute name="archiveDataID" type="ID" use="required"/>
-```
-
-```
-    <attribute name="MimeType" type="string" use="optional"/>
-```
-
-```
-    <attribute name="relatedObjects" type="IDREFS" use="optional"/>
-```
-
-```
-   </extension>
-```
-
-```
-  </simpleContent>
-```
-
-```
- </complexType>
-```
-
-```
- <element name="ImportEvidence" type="tr:ImportEvidenceType"/>
-```
-
-```
- <complexType name="ImportEvidenceType">
-```
-
-```
+    <extension base="base64Binary">
+      <attribute name="Type" type="anyURI" use="required"/>
+      <attribute name="archiveDataType" type="ID" use="required"/>
+      <attribute name="MimeType" type="string" use="optional"/>
+      <attribute name="relatedObjects" type="IDREFS" use="optional"/>
+      </extension>
+    </simpleContent>
+</complexType>
+<element name="ImportEvidence" type="tr:ImportEvidenceType"/>
+<complexType name="ImportEvidenceType">
   <choice>
-```
-
-```
-   <element ref="xaip:evidenceRecord" maxOccurs="unbounded"/>
-   <element name="CredentialID" type="string" maxOccurs="unbounded"/>
-```
-
-```
+    <element ref="xaip:evidenceRecord" maxOccurs="unbounded"/>
+    <element name="CredentialID" type="string" maxOccurs="unbounded"/>
   </choice>
-```
-
-```
- </complexType>
-```
-
-```
- <element name="ArchiveSubmissionRequest">
-```
-
-```
+</complexType>
+<element name="ArchiveSubmissionRequest">
   <complexType>
+    <complexContent>
+      <extension base="tr:RequestType">
+        <choice>
+          <element ref="xaip:XAIP"/>
+          <element name="ArchiveData" type="tr:ArchiveDataType" maxOccurs="unbounded"/>
+        </choice>
+      </extension>
+    </complexContent>
+</complexType>
 ```
 
-```
-   <complexContent>
-```
+<!-- page: 70 -->
 
-```
-    <extension base="tr:RequestType">
-```
-
-```
-     <choice>
-```
-
-```
-      <element ref="xaip:XAIP"/>
-```
-
-```
-      <element name="ArchiveData" type="tr:ArchiveDataType" maxOccurs="unbounded"/>
-     </choice>
-    </extension>
-   </complexContent>
-```
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-66 
-
-Spezifikation einer Webservice-basierten Schnittstelle 
-
-```
-  </complexType>
- </element>
- <element name="ArchiveSubmissionResponse">
+```xml
+</element>
+<element name="ArchiveSubmissionResponse">
   <complexType>
-   <complexContent>
-    <extension base="tr:ResponseType">
-     <sequence>
-      <element name="AOID" type="string" minOccurs="0"/>
-     </sequence>
+    <complexContent>
+      <extension base="tr:ResponseType">
+        <sequence>
+          <element name="AOID" type="string" minOccurs="0"/>
+      </sequence>
     </extension>
-   </complexContent>
-  </complexType>
- </element>
-<!-- ========================== -->
- <!--    ArchiveUpdate           -->
- <!-- ========================== -->
+  </complexContent>
+</complexType>
+</element>
+<!-- ===================== -->
+<!-- ===================== -->
+<!-- ===================== -->
 <element name="ArchiveUpdateRequest">
   <complexType>
-   <complexContent>
-    <extension base="tr:RequestType">
-     <sequence>
-      <element ref="xaip:DXAIP"/>
-     </sequence>
-    </extension>
-   </complexContent>
-  </complexType>
- </element>
- <element name="ArchiveUpdateResponse">
+    <complexContent>
+      <extension base="tr:RequestType">
+        <choice>
+          <element ref="xaip:DXAIP"/>
+          <element name="DeltaArchiveData" type="tr:ArchiveDataType"/>
+        </choice>
+      </extension>
+    </complexContent>
+</complexType>
+</element>
+<element name="ArchiveUpdateResponse">
   <complexType>
-   <complexContent>
-    <extension base="tr:ResponseType">
-     <sequence>
-      <element name="VersionID" type="string" minOccurs="0"/>
-     </sequence>
-```
-
-```
-    </extension>
-```
-
-```
-   </complexContent>
-```
-
-```
-  </complexType>
-```
-
-```
- </element>
-```
-
-```
-<!-- ================================ -->
-```
-
-```
- <!--    ArchiveRetrieval              -->
-```
-
-```
- <!-- ================================ -->
-```
-
-```
-<element name="ArchiveRetrievalRequest">
-```
-
-```
-  <complexType>
-```
-
-```
-   <complexContent>
-```
-
-```
-    <extension base="tr:RequestType">
-```
-
-```
-     <sequence>
-      <element name="AOID" type="string"/>
-```
-
-```
-      <element name="VersionID" type="string" minOccurs="0" maxOccurs="unbounded"/>
-     </sequence>
-```
-
-```
-    </extension>
-```
-
-```
-   </complexContent>
-```
-
-```
-  </complexType>
-```
-
-```
- </element>
-```
-
-```
- <element name="IncludeERS" type="anyURI"/>
- <element name="ArchiveRetrievalResponse">
-```
-
-```
-  <complexType>
-```
-
-```
-   <complexContent>
-```
-
-```
-    <extension base="tr:ResponseType">
-```
-
-```
-     <sequence>
-```
-
-```
-      <element ref="xaip:XAIP" minOccurs="0"/>
-```
-
-```
-     </sequence>
-```
-
-```
-    </extension>
-```
-
-```
-   </complexContent>
-```
-
-```
-  </complexType>
-```
-
-```
- </element>
-```
-
-```
-<!-- ================================ -->
-```
-
-```
- <!--    ArchiveEvidence               -->
-```
-
-```
- <!-- ================================ -->
-```
-
-```
-<element name="ArchiveEvidenceRequest">
-  <complexType>
-```
-
-```
-   <complexContent>
-```
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-67 
-
-Spezifikation einer Webservice-basierten Schnittstelle 
-
-```
-    <extension base="tr:RequestType">
-```
-
-```
-     <sequence>
-      <element name="AOID" type="string"/>
-```
-
-```
-      <element name="VersionID" type="string" minOccurs="0" maxOccurs="unbounded"/>
-     </sequence>
-    </extension>
-   </complexContent>
-  </complexType>
- </element>
- <element name="ERSFormat" type="anyURI"/>
- <element name="ArchiveEvidenceResponse">
-  <complexType>
-   <complexContent>
-    <extension base="tr:ResponseType">
-     <sequence>
-      <element ref="xaip:evidenceRecord" minOccurs="0" maxOccurs="unbounded"/>
-     </sequence>
-    </extension>
-   </complexContent>
-  </complexType>
- </element>
-```
-
-```
-<!-- ================================ -->
-```
-
-```
- <!--    ArchiveDeletion               -->
- <!-- ================================ -->
-<element name="ArchiveDeletionRequest">
-```
-
-```
-  <complexType>
-```
-
-```
-   <complexContent>
-    <extension base="tr:RequestType">
-     <sequence>
-      <element name="AOID" type="string"/>
-     </sequence>
-    </extension>
-```
-
-```
-   </complexContent>
-```
-
-```
-  </complexType>
-```
-
-```
- </element>
- <element name="ReasonOfDeletion">
-```
-
-```
-  <complexType>
-   <sequence>
-    <element name="RequestorName" type="saml:NameIDType"/>
-    <element name="RequestInfo" type="string"/>
-   </sequence>
-  </complexType>
- </element>
- <element name="ArchiveDeletionResponse" type="tr:ResponseType"/>
-<!-- ========================== -->
- <!--    ArchiveData             -->
- <!-- ========================== -->
-<element name="ArchiveDataRequest">
-  <complexType>
-   <complexContent>
-    <extension base="tr:RequestType">
-```
-
-```
-     <sequence>
-      <element name="AOID" type="string"/>
-      <element ref="tr:DataLocation" maxOccurs="unbounded"/>
-     </sequence>
-```
-
-```
-    </extension>
-```
-
-```
-   </complexContent>
-```
-
-```
-  </complexType>
-```
-
-```
- </element>
-```
-
-```
- <element name="DataLocation">
-  <complexType>
-   <complexContent>
-    <extension base="anyType">
-     <attribute name="Type" type="anyURI"/>
-    </extension>
-```
-
-```
-   </complexContent>
-```
-
-```
-  </complexType>
-```
-
-```
- </element>
- <element name="ArchiveDataResponse">
-  <complexType>
-   <complexContent>
-```
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-68 
-
-Spezifikation einer Webservice-basierten Schnittstelle 
-
-```
-    <extension base="tr:ResponseType">
-     <sequence>
-      <element name="XAIPData" maxOccurs="unbounded">
-       <complexType>
+    <complexContent>
+      <extension base="tr:ResponseType">
         <sequence>
-         <element ref="dss:Result"/>
-         <element ref="tr:DataLocation"/>
-         <element name="Value" type="anyType" minOccurs="0"/>
+          <element name="VersionID" type="string" minOccurs="0"/>
         </sequence>
-       </complexType>
-      </element>
-     </sequence>
-    </extension>
-   </complexContent>
+      </extension>
+    </complexContent>
+</complexType>
+</element>
+<!-- ===================== -->
+<!-- ArchiveRetrieval -->
+<!-- ===================== -->
+<element name="ArchiveRetrievalRequest">
+  <complexType>
+    <complexContent>
+      <extension base="tr:RequestType">
+        <sequence>
+          <element name="AOID" type="string"/>
+          <element name="VersionID" type="string" minOccurs="0" maxOccurs="unbounded"/>
+        </sequence>
+      </complexContent>
+    </complexType>
+</element>
+<element name="IncludeERS" type="anyURI"/>
+<element name="ArchiveRetrievalResponse">
+  <complexType>
+    <complexContent>
+      <extension base="tr:ResponseType">
+        <choice minOccurs="0">
+          <element ref="xaip:XAIP" minOccurs="0"/>
+          <element name="ArchiveData" type="tr:ArchiveDataType"/>
+        </sequence>
+      </extension>
+    </complexContent>
+</complexType>
+</element>
+<!-- ArchiveEvidence -->
+<!-- <element name="ArchiveEvidenceRequest">
+  <complexType>
+
+<!-- page: 71 -->
+
+```
+```xml
+<complexContent>
+  <extension base="tr:RequestType">
+    <sequence>
+      <element name="AOID" type="string"/>
+      <element name="VersionID" type="string" minOccurs="0" maxOccurs="unbounded"/>
+    </sequence>
+  </extension>
+</complexContent>
+</complexType>
+</element>
+<element name="ERSFormat" type="anyURI"/>
+<element name="ArchiveEvidenceResponse">
+  <complexType>
+    <complexContent>
+      <extension base="tr:ResponseType">
+        <sequence>
+          <element ref="xaip:evidenceRecord" minOccurs="0" maxOccurs="unbounded"/>
+        </sequence>
+      </extension>
+    </complexContent>
+</complexType>
+</element>
+<element name="AIDD" type="string"/>
+  </sequence>
+  </extension>
+</complexContent>
+</complexType>
+</element>
+<element name="ReasonOfDeletion">
+  <complexType>
+    <sequence>
+      <element name="RequestorName" type="saml:NameIDType"/>
+      <element name="RequestInfo" type="string"/>
+    </sequence>
   </complexType>
- </element>
-<!-- ========================== -->
- <!--    ArchiveTrace            -->
- <!-- ========================== -->
+</element>
+<element name="ArchiveDeletionResponse" type="tr:ResponseType"/>
+  <!--
+    ArchiveData
+  <!--
+    <element name="ArchiveDataRequest">
+      <complexType>
+        <complexContent>
+          <extension base="tr:RequestType">
+            <sequence>
+              <element name="AOID" type="string"/>
+          </sequence>
+          <element ref="tr:DataLocation" maxOccurs="unbounded"/>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+</element>
+<element name="DataLocation">
+  <complexType>
+    <complexContent>
+      <extension base="anyType">
+        <attribute name="Type" type="anyURI"/>
+      </extension>
+    </complexContent>
+  </complexType>
+</element>
+<element name="ArchiveDataResponse">
+  <complexType>
+
+<!-- page: 72 -->
+
+```
+```xml
+<complexContent>
+  <extension base="tr:ResponseType">
+    <sequence>
+      <element name="XAIPData" maxOccurs="unbounded">
+        <complexType>
+          <sequence>
+            <element ref="dss:Result"/>
+            <element ref="tr:DataLocation"/>
+            <element name="Value" type="anyType" minOccurs="0"/>
+        </sequence>
+      </complexType>
+    </element>
+  </sequence>
+</extension>
+</complexContent>
+</complexType>
+</element>
+<!-- ===================== -->
+<!-- ArchiveTrace -->
+<!-- ===================== -->
 <element name="ArchiveTraceRequest">
   <complexType>
-   <complexContent>
     <extension base="tr:RequestType">
-     <sequence>
-      <element ref="tr:AOID"/>
-     </sequence>
+      <sequence>
+        <element ref="tr:AOID"/>
+      </sequence>
     </extension>
-   </complexContent>
-  </complexType>
- </element>
- <element name="ArchiveTraceResponse">
+  </complexContent>
+</complexType>
+</element>
+<element name="ArchiveTraceResponse">
   <complexType>
-   <complexContent>
-    <extension base="tr:ResponseType">
-```
-
-```
-     <sequence>
-      <element ref="pres:Trace"/>
-```
-
-```
-     </sequence>
-```
-
-```
-    </extension>
-```
-
-```
-   </complexContent>
-```
-
-```
-  </complexType>
-```
-
-```
- </element>
-```
-
-```
-<!-- ========================== -->
-```
-
-```
- <!--    Upload                  -->
-```
-
-```
- <!-- ========================== -->
-```
-
-```
+    <complexContent>
+      <extension base="tr:ResponseType">
+        <sequence>
+          <element ref="pres:Trace"/>
+        </sequence>
+      </extension>
+    </complexContent>
+</complexType>
+</element>
+<!-- ===================== -->
+<!-- Upload -->
+<!-- ===================== -->
 <element name="UploadResponse">
-```
-
-```
   <complexType>
-```
-
-```
-   <complexContent>
-```
-
-```
-    <extension base="tr:ResponseType">
-```
-
-```
-     <sequence>
-      <element ref="asic:DataObjectReference" minOccurs="0" maxOccurs="unbounded"/>
-     </sequence>
-    </extension>
-```
-
-```
-   </complexContent>
-```
-
-```
-  </complexType>
-```
-
-```
- </element>
-```
-
-```
-<!-- ========================== -->
-```
-
-```
- <!--    Download                -->
-```
-
-```
- <!-- ========================== -->
-```
-
-```
+    <complexContent>
+      <extension base="tr:ResponseType">
+        <sequence>
+          <element ref="asic:DataObjectReference" minOccurs="0" maxOccurs="unbounded"/>
+        </sequence>
+      </extension>
+    </complexType>
+</element>
+<!-- ===================== -->
+<!-- ===================== -->
+<!-- ===================== -->
 <element name="DownloadRequest">
-```
-
-```
   <complexType>
-```
+    <complexContent>
+      <extension base="tr:RequestType">
+        <sequence>
+          <element ref="asic:DataObjectReference" maxOccurs="unbounded"/>
+        </sequence>
+      </extension>
+    </complexContent>
+</complexType>
+</element>
+<element name="DownloadResponse">
+
+<!-- page: 73 -->
 
 ```
-   <complexContent>
-```
-
-```
-    <extension base="tr:RequestType">
-```
-
-```
-     <sequence>
-```
-
-```
-      <element ref="asic:DataObjectReference" maxOccurs="unbounded"/>
-     </sequence>
-```
-
-```
-    </extension>
-```
-
-```
-   </complexContent>
-```
-
-```
-  </complexType>
- </element>
- <element name="DownloadResponse">
-  <complexType>
-```
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-69 
-
-Spezifikation einer Webservice-basierten Schnittstelle 
-
-```
-   <complexContent>
-```
-
-```
+```xml
+<complexType>
+  <complexContent>
     <extension base="tr:ResponseType"/>
-```
-
-```
-   </complexContent>
-```
-
-```
-  </complexType>
- </element>
+  </complexContent>
+</complexType>
+</element>
 </schema>
 ```
 
-## 8.2 WSDL-Spezifikation der Schnittstelle TR-S.4 
+## 8.2 WSDL-Spezifikation der Schnittstelle TR-S.4
 
-
-![](markdown/tr/BSI_TR_03125_Anlage_E_V1_3/BSI_TR_03125_Anlage_E_V1_3.pdf-0070-06.png)
-
-
-**----- Start of picture text -----**<br>
-<?xml version="1.0" encoding="UTF-8"?><br><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"<br>xmlns:xsd="http://www.w3.org/2001/XMLSchema"<br>xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"<br>xmlns:dss="urn:oasis:names:tc:dss:1.0:core:schema"<br>xmlns:tr="http://www.bsi.bund.de/tr-esor/api/1.3"<br>targetNamespace="http://www.bsi.bund.de/tr-esor/api/1.3"><br><!--============================================================--><br>  <!-- Version 1.3.0 of 14.03.2022                                --><br>  <!--============================================================--><br>  <!-- ======================== --><br>  <!-- Definition of types      --><br>  <!-- (only include XSDs)      --><br>  <!-- ======================== --><br><wsdl:types><br>    <xsd:schema targetNamespace="http://www.bsi.bund.de/tr-esor/api/1.3"<br>xmlns:xsd="http://www.w3.org/2001/XMLSchema"<br>xmlns:xaip="http://www.bsi.bund.de/tr-esor/xaip"<br>xmlns:dss="urn:oasis:names:tc:dss:1.0:core:schema"<br>elementFormDefault="qualified"><br>      <xsd:include schemaLocation="tr-esor-interfaces-v1.3.xsd"/><br>    </xsd:schema><br>  </wsdl:types><br><!-- ======================== --><br>  <!-- Definition of messages   --><br>  <!-- ======================== --><br>  <!-- RetrieveInfo --><br><wsdl:message name="RetrieveInfoRequest"><br>    <wsdl:part name="parameters" element="tr:RetrieveInfoRequest"/><br>  </wsdl:message><br>  <wsdl:message name="RetrieveInfoResponse"><br>    <wsdl:part name="parameters" element="tr:RetrieveInfoResponse"/><br>  </wsdl:message><br><!-- Archivesubmission --><br><wsdl:message name="ArchiveSubmissionRequest"><br>    <wsdl:part name="parameters" element="tr:ArchiveSubmissionRequest"/><br>  </wsdl:message><br>  <wsdl:message name="ArchiveSubmissionResponse"><br>    <wsdl:part name="parameters" element="tr:ArchiveSubmissionResponse"/><br>  </wsdl:message><br><!-- ArchiveUpdate --><br><wsdl:message name="ArchiveUpdateRequest"><br>    <wsdl:part name="parameters" element="tr:ArchiveUpdateRequest"/><br>  </wsdl:message><br>  <wsdl:message name="ArchiveUpdateResponse"><br>    <wsdl:part name="parameters" element="tr:ArchiveUpdateResponse"/><br>  </wsdl:message><br><!-- ArchiveRetrieval --><br><wsdl:message name="ArchiveRetrievalRequest"><br>    <wsdl:part name="parameters" element="tr:ArchiveRetrievalRequest"/><br>  </wsdl:message><br>  <wsdl:message name="ArchiveRetrievalResponse"><br>    <wsdl:part name="parameters" element="tr:ArchiveRetrievalResponse"/><br>  </wsdl:message><br><!-- ArchiveEvidence --><br><wsdl:message name="ArchiveEvidenceRequest"><br>    <wsdl:part name="parameters" element="tr:ArchiveEvidenceRequest"/><br>  </wsdl:message><br>  <wsdl:message name="ArchiveEvidenceResponse"><br>    <wsdl:part name="parameters" element="tr:ArchiveEvidenceResponse"/><br>**----- End of picture text -----**<br>
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-70 
-
-Spezifikation einer Webservice-basierten Schnittstelle 
-
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+         xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+         xmlns:dss="urn:oasis:names:tc:dss:1.0:core:schema"
+         xmlns:tr="http://www.bsi.bund.de/tr-esor/api/1.3"
+         targetNamespace="http://www.bsi.bund.de/tr-esor/api/1.3">
 ```
-  </wsdl:message>
+
+<!-- page: 74 -->
+
+```xml
+<wsdl:part name="parameters" element="tr:ArchiveEvidenceResponse"/>
+</wsdl:message>
 <!-- ArchiveDeletion -->
-```
-
-```
 <wsdl:message name="ArchiveDeletionRequest">
     <wsdl:part name="parameters" element="tr:ArchiveDeletionRequest"/>
-  </wsdl:message>
-  <wsdl:message name="ArchiveDeletionResponse">
+</wsdl:message>
+<wsdl:message name="ArchiveDeletionResponse">
     <wsdl:part name="parameters" element="tr:ArchiveDeletionResponse"/>
-  </wsdl:message>
+</wsdl:message>
 <!-- ArchiveData -->
 <wsdl:message name="ArchiveDataRequest">
     <wsdl:part name="parameters" element="tr:ArchiveDataRequest"/>
-  </wsdl:message>
-```
-
-```
-  <wsdl:message name="ArchiveDataResponse">
+</wsdl:message>
+<wsdl:message name="ArchiveDataResponse">
     <wsdl:part name="parameters" element="tr:ArchiveDataResponse"/>
-  </wsdl:message>
+</wsdl:message>
 <!-- Verify -->
 <wsdl:message name="VerifyRequest">
     <wsdl:part name="parameters" element="dss:VerifyRequest"/>
-  </wsdl:message>
-```
-
-```
-  <wsdl:message name="VerifyResponse">
-    <wsdl:part name="parameters" element="dss:VerifyResponse"/>
-  </wsdl:message>
+</wsdl:message>
+<wsdl:part name="parameters" element="dss:VerifyResponse"/>
+</wsdl:message>
 <!-- ArchiveTrace -->
-```
-
-```
 <wsdl:message name="ArchiveTraceRequest">
     <wsdl:part name="parameters" element="tr:ArchiveTraceRequest"/>
-  </wsdl:message>
-  <wsdl:message name="ArchiveTraceResponse">
+</wsdl:message>
+<wsdl:message name="ArchiveTraceResponse">
     <wsdl:part name="parameters" element="tr:ArchiveTraceResponse"/>
-  </wsdl:message>
-```
-
-```
-<!-- ====================== -->
-```
-
-```
-  <!-- Definition of portType -->
-  <!-- ====================== -->
-```
-
-```
+</wsdl:message>
+<!-- Definition of portType -->
+<!--
 <wsdl:portType name="S4">
-```
-
-```
     <wsdl:operation name="RetrieveInfo">
-      <wsdl:input message="tr:RetrieveInfoRequest"/>
-      <wsdl:output message="tr:RetrieveInfoResponse"/>
+        <wsdl:input message="tr:RetrieveInfoRequest"/>
+        <wsdl:output message="tr:RetrieveInfoResponse"/>
     </wsdl:operation>
-```
-
-```
     <wsdl:operation name="ArchiveSubmission">
-      <wsdl:input message="tr:ArchiveSubmissionRequest"/>
-      <wsdl:output message="tr:ArchiveSubmissionResponse"/>
+        <wsdl:input message="tr:ArchiveSubmissionRequest"/>
+        <wsdl:output message="tr:ArchiveSubmissionResponse"/>
     </wsdl:operation>
-```
-
-```
     <wsdl:operation name="ArchiveUpdate">
-```
-
-```
-      <wsdl:input message="tr:ArchiveUpdateRequest"/>
-```
-
-```
-      <wsdl:output message="tr:ArchiveUpdateResponse"/>
+        <wsdl:input message="tr:ArchiveUpdateRequest"/>
+        <wsdl:output message="tr:ArchiveUpdateResponse"/>
     </wsdl:operation>
-```
-
-```
     <wsdl:operation name="ArchiveRetrieval">
-      <wsdl:input message="tr:ArchiveRetrievalRequest"/>
-      <wsdl:output message="tr:ArchiveRetrievalResponse"/>
+        <wsdl:input message="tr:ArchiveRetrievalRequest"/>
+        <wsdl:output message="tr:ArchiveRetrievalResponse"/>
     </wsdl:operation>
     <wsdl:operation name="ArchiveEvidence">
-      <wsdl:input message="tr:ArchiveEvidenceRequest"/>
-      <wsdl:output message="tr:ArchiveEvidenceResponse"/>
+        <wsdl:input message="tr:ArchiveEvidenceRequest"/>
+        <wsdl:output message="tr:ArchiveEvidenceResponse"/>
     </wsdl:operation>
-```
-
-```
     <wsdl:operation name="ArchiveDeletion">
-      <wsdl:input message="tr:ArchiveDeletionRequest"/>
-      <wsdl:output message="tr:ArchiveDeletionResponse"/>
+        <wsdl:input message="tr:ArchiveDeletionRequest"/>
+        <wsdl:output message="tr:ArchiveDeletionResponse"/>
     </wsdl:operation>
-```
-
-```
     <wsdl:operation name="ArchiveData">
-      <wsdl:input message="tr:ArchiveDataRequest"/>
-      <wsdl:output message="tr:ArchiveDataResponse"/>
+        <wsdl:input message="tr:ArchiveDataRequest"/>
+        <wsdl:output message="tr:ArchiveDataResponse"/>
     </wsdl:operation>
     <wsdl:operation name="Verify">
-      <wsdl:input message="tr:VerifyRequest"/>
-      <wsdl:output message="tr:VerifyResponse"/>
+        <wsdl:input message="tr:VerifyRequest"/>
+        <wsdl:output message="tr:VerifyResponse"/>
     </wsdl:operation>
     <wsdl:operation name="ArchiveTrace">
-      <wsdl:input message="tr:ArchiveTraceRequest"/>
-      <wsdl:output message="tr:ArchiveTraceResponse"/>
+        <wsdl:input message="tr:ArchiveTraceRequest"/>
+        <wsdl:output message="tr:ArchiveTraceResponse"/>
     </wsdl:operation>
-  </wsdl:portType>
+</wsdl:portType>
+```
+
+<!-- page: 75 -->
+
 <!-- ===================== -->
-```
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-71 
-
-Spezifikation einer Webservice-basierten Schnittstelle 
-
-```
-  <!-- Definition of Binding -->
-  <!-- ===================== -->
-```
-
-```
+<!-- Definition of Binding -->
+<!-- ===================== -->
 <wsdl:binding name="S4" type="tr:S4">
-```
+<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+<wsdl:operation name="RetrieveInfo">
+<soap:operation soapAction="http://www.bsi.bund.de/tr-esor/RetrieveInfo"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="ArchiveSubmission">
+<soap:operation soapAction="http://www.bsi.bund.de/tr-esor/ArchiveSubmission"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use=literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="ArchiveUpdate">
+<soap:operation soapAction="http://www.bsi.bund.de/tr-esor/ArchiveUpdate"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="ArchiveRetrieval">
+<soap:operation soapAction="http://www.bsi.bund.de/tr-esor/ArchiveRetrieval"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="/literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="ArchiveEvidence">
+<soap:operation soapAction="http://www.bsi.bund.de/tr-esor/ArchiveEvidence"/>
+<wsdl:input>
+<soap:body use="/literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="/literal"/>
+</wsdl:output>
+</wsdl:operation/>
+<wsdl:operation name="ArchiveDeletion">
+<soap:operation soapAction="http://www.bsi.bund.de/tr-esor/ArchiveDeletion"/>
+<wsdl:input>
+<soap:body use="/literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="ArchiveData">
+<soap:operation soapAction="http://www.bsi.bund.de/tr-esor/ArchiveData"/>
+<wsdl:input>
+<soap:body use="/literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="/literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="Verify">
+<soap:operation soapAction="http://www.bsi.bund.de/tr-esor/Verify"/>
+<wsdl:input>
 
-```
-    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
-    <wsdl:operation name="RetrieveInfo">
-      <soap:operation soapAction="http://www.bsi.bund.de/tr-esor/RetrieveInfo"/>
-      <wsdl:input>
-        <soap:body use="literal"/>
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal"/>
-      </wsdl:output>
-```
+<!-- page: 76 -->
 
+```xml
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="ArchiveTrace">
+<soap:operation soapAction="http://www.bsi.bund.de/tr-esor/ArchiveTrace"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl: output>
+</wsdl:operation>
+</wsdl:binding>
+<!-- ===================== -->
+<!-- Definition of Service -->
+<!-- ===================== -->
+<wsdl:service name="S4">
+<wsdl:port name="S4" binding="tr:S4">
+<soap:address location="http://127.0.0.1:18080"/>
+</wsdl:port>
+</wsdl:service>
+</wsdl:definitions>
 ```
-    </wsdl:operation>
-```
-
-```
-    <wsdl:operation name="ArchiveSubmission">
-```
-
-```
-      <soap:operation soapAction="http://www.bsi.bund.de/tr-esor/ArchiveSubmission"/>
-      <wsdl:input>
-```
-
-```
-        <soap:body use="literal"/>
-```
-
-```
-      </wsdl:input>
-```
-
-```
-      <wsdl:output>
-        <soap:body use="literal"/>
-      </wsdl:output>
-    </wsdl:operation>
-```
-
-```
-    <wsdl:operation name="ArchiveUpdate">
-```
-
-```
-      <soap:operation soapAction="http://www.bsi.bund.de/tr-esor/ArchiveUpdate"/>
-      <wsdl:input>
-```
-
-```
-        <soap:body use="literal"/>
-```
-
-```
-      </wsdl:input>
-```
-
-```
-      <wsdl:output>
-```
-
-```
-        <soap:body use="literal"/>
-```
-
-```
-      </wsdl:output>
-```
-
-```
-    </wsdl:operation>
-```
-
-```
-    <wsdl:operation name="ArchiveRetrieval">
-```
-
-```
-      <soap:operation soapAction="http://www.bsi.bund.de/tr-esor/ArchiveRetrieval"/>
-      <wsdl:input>
-```
-
-```
-        <soap:body use="literal"/>
-```
-
-```
-      </wsdl:input>
-```
-
-```
-      <wsdl:output>
-```
-
-```
-        <soap:body use="literal"/>
-```
-
-```
-      </wsdl:output>
-```
-
-```
-    </wsdl:operation>
-```
-
-```
-    <wsdl:operation name="ArchiveEvidence">
-```
-
-```
-      <soap:operation soapAction="http://www.bsi.bund.de/tr-esor/ArchiveEvidence"/>
-      <wsdl:input>
-```
-
-```
-        <soap:body use="literal"/>
-```
-
-```
-      </wsdl:input>
-```
-
-```
-      <wsdl:output>
-```
-
-```
-        <soap:body use="literal"/>
-```
-
-```
-      </wsdl:output>
-```
-
-```
-    </wsdl:operation>
-```
-
-```
-    <wsdl:operation name="ArchiveDeletion">
-```
-
-```
-      <soap:operation soapAction="http://www.bsi.bund.de/tr-esor/ArchiveDeletion"/>
-```
-
-```
-      <wsdl:input>
-```
-
-```
-        <soap:body use="literal"/>
-```
-
-```
-      </wsdl:input>
-```
-
-```
-      <wsdl:output>
-```
-
-```
-        <soap:body use="literal"/>
-```
-
-```
-      </wsdl:output>
-```
-
-```
-    </wsdl:operation>
-```
-
-```
-    <wsdl:operation name="ArchiveData">
-```
-
-```
-      <soap:operation soapAction="http://www.bsi.bund.de/tr-esor/ArchiveData"/>
-      <wsdl:input>
-```
-
-```
-        <soap:body use="literal"/>
-```
-
-```
-      </wsdl:input>
-```
-
-```
-      <wsdl:output>
-```
-
-```
-        <soap:body use="literal"/>
-```
-
-```
-      </wsdl:output>
-    </wsdl:operation>
-```
-
-```
-    <wsdl:operation name="Verify">
-```
-
-```
-      <soap:operation soapAction="http://www.bsi.bund.de/tr-esor/Verify"/>
-      <wsdl:input>
-```
-
-```
-        <soap:body use="literal"/>
-```
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-72 
-
-Spezifikation einer Webservice-basierten Schnittstelle 
-
-
-![](markdown/tr/BSI_TR_03125_Anlage_E_V1_3/BSI_TR_03125_Anlage_E_V1_3.pdf-0073-01.png)
-
-
-**----- Start of picture text -----**<br>
-      </wsdl:input><br>      <wsdl:output><br>        <soap:body use="literal"/><br>      </wsdl:output><br>    </wsdl:operation><br>    <wsdl:operation name="ArchiveTrace"><br>      <soap:operation soapAction="http://www.bsi.bund.de/tr-esor/ArchiveTrace"/><br>      <wsdl:input><br>        <soap:body use="literal"/><br>      </wsdl:input><br>      <wsdl:output><br>        <soap:body use="literal"/><br>      </wsdl:output><br>    </wsdl:operation><br>  </wsdl:binding><br><!-- ===================== --><br>  <!-- Definition of Service --><br>  <!-- ===================== --><br><wsdl:service name="S4"><br>    <wsdl:port name="S4" binding="tr:S4"><br>      <soap:address location="http://127.0.0.1:18080"/><br>    </wsdl:port><br>  </wsdl:service><br></wsdl:definitions><br>**----- End of picture text -----**<br>
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-73 
-

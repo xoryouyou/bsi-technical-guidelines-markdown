@@ -1,822 +1,1166 @@
+---
+source: "tr/BSI_TR_03125_Anlage_VR_V1_2_1.pdf"
+doc: "BSI_TR_03125_Anlage_VR_V1_2_1"
+pages: 27
+sha256: "d5bbde15faad86648a2caac0817a57324d01f9edb76d8d58e06259e4ecfabe39"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 1
+converted: 2026-12-06
+---
 
-![](markdown/tr/BSI_TR_03125_Anlage_VR_V1_2_1/BSI_TR_03125_Anlage_VR_V1_2_1.pdf-0001-00.png)
+## Inhaltsverzeichnis
 
+- [Annex TR-ESOR-VR:](#annex-tr-esor-vr)
+- [Verification Reports for Selected Data Structures](#verification-reports-for-selected-data-structures)
+- [3.1 EvidenceRecordValidityType](#3-1-evidencerecordvaliditytype)
+- [3.2 ArchiveTimeStampValidityType](#3-2-archivetimestampvaliditytype)
+- [4.1 XAIPValidityType](#4-1-xaipvaliditytype)
+- [4.2 packageHeaderValidityType](#4-2-packageheadervaliditytype)
+- [4.3 versionManifestValidityType](#4-3-versionmanifestvaliditytype)
+- [4.6 metaDataSectionValidityType](#4-6-metadatasectionvaliditytype)
+- [4.7 dataObjectsSectionValidityType](#4-7-dataobjectssectionvaliditytype)
+- [4.8 credentialsSectionValidityType](#4-8-credentialssectionvaliditytype)
+- [4.9 updateSectionValidityType](#4-9-updatesectionvaliditytype)
 
-BSI Technical Guideline 03125 Preservation of Evidence of Cryptographically Signed Documents 
+<!-- page: 0 -->
 
-## **Annex TR-ESOR-VR: Verification Reports for Selected Data Structures** 
+# BSI Technical Guideline 03125
 
-Designation Verification Reports for Selected Data Structures Abbreviation BSI TR-ESOR-VR Version 1.2.1 (on base of the eIDAS-Regulation) Datum 15.03.2018 
+# Preservation of Evidence of Cryptographically Signed Documents
 
-Preservation of Evidence of Cryptographically Signed Documents (TR-ESOR) 
+## Annex TR-ESOR-VR:
 
-BSI TR 03125 
+## Verification Reports for Selected Data Structures
 
-Federal Office for Information Security Post Box 20 03 63 53133 Bonn Phone: +49 228 99 9582-0 E-Mail: tr  esor@bsi.bund.de Internet: https://www.bsi.bund.de © Federal Office for Information Security 2018 
+Designation Verification Reports for Selected Data Structures
 
-Federal Office for Information Security 
+Abbreviation BSI TR-ESOR-VR
 
-Verification Reports for Selected Data Structures 
+Version 1.2.1 (on base of the eIDAS-Regulation)
 
-## **Table of Contents** 
+Datum 15.03.2018
 
-|1. Introduction<br>4|
-|---|
-|2. Overview<br>6|
-|3. Evidence Record<br>7|
-|3.1 EvidenceRecordValidityType................................................................................................7|
-|3.2 ArchiveTimeStampValidityType...........................................................................................9|
-|4. XAIP<br>12|
-|4.1 XAIPValidityType...............................................................................................................12|
-|4.2 packageHeaderValidityType...............................................................................................13|
-|4.3 versionManifestValidityType..............................................................................................14|
-|4.4 submissionInfoValidityType...............................................................................................15|
-|4.5 packageInfoUnitValidityType.............................................................................................15|
-|4.6 metaDataSectionValidityType.............................................................................................16|
-|4.7 dataObjectsSectionValidityType.........................................................................................17|
-|4.8 credentialsSectionValidityType...........................................................................................19|
-|4.9 updateSectionValidityType.................................................................................................20|
-|5. Appendix - XML-Schema-Definition<br>22|
+<!-- page: 1 -->
 
+Federal Office for Information Security
 
+Post Box 20 03 63
 
-## **Table of Figures** 
+53133 Bonn
 
-Figure 1: Schematic Depiction of the IT Reference Architecture..............................................5 
+Phone: +49 228 99 9582-0
 
-## **Index of Tables** 
+E-Mail: tresor@bsi.bund.de
 
-Federal Office for Information Security 
+Internet: https://www.bsi.bund.de
 
-3 
+© Federal Office for Information Security 2018
 
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
+<!-- page: 2 -->
 
-## **1. Introduction** 
+# Table of Contents
 
-The goal of the Technical Guideline “Preservation of Evidence of Cryptographically Signed Documents” is to specify technical security requirements for the long-term preservation of evidence of cryptographically signed electronic documents and data along with associated electronic administrative data (meta data). 
+1. Introduction 4
 
-A Middleware defined for this purpose (TR-ESOR-Middleware) in the sense of this Guideline includes all of the modules ( **M** ) and interfaces ( **S** ) [for the German ” _Schnittstellen”_ ] used for securing and preserving the authenticity and proving the integrity of the stored documents and data. 
+2. Overview 6
 
-The Reference Architecture introduced in the Main Document of this Technical Guideline consists of the functions and logical units described in the following: 
+3. Evidence Record 7
 
-- The input interface S.4 of the TR-ESOR-Middleware serves to embed the TR-ESORMiddleware in the existing IT and infrastructure landscape; 
+3.1 EvidenceRecordValidityType....7
 
-- The central Middleware module “ArchiSafe” (see **[TR-ESOR-M.1]** ), which regulates the flow of information in the Middleware, that implements the security requirements for the interfaces with the IT applications and which ensures that the application systems are decoupled from the ECM/long-term storage; 
+3.2 ArchiveTimeStampValidityType....9
 
-- The “Cryptographic” module (see **[TR-ESOR-M.2]** ) and the associated interfaces S.1 and S.3 that provide the functions needed for the calculation of hash values, the verification  of electronic  signatures, seals  or timestamps, the post-verification  of electronic certificates, and for the obtainment of qualified time stamps and (optional) of electronic signatures and seals for the Middleware. Furthermore, it can provide the functions for the encryption and decryption of data and documents; 
+4. XAIP 12
 
-- The “ArchiSig” module (see **[TR-ESOR-M.3]** ) with the interface S.6 that provides the  functions  needed  for  the  preservation  of  evidence  of  the  digitally  signed documents; 
+4.1 XAIPValidityType....12
 
-- An ECM/long-term storage with the interfaces S.2 and S.5 that assumes the physical archiving/storage and also the storage of the meta data that preserve evidence. _This ECM/long-term storage is no longer directly a part of the Technical Guideline, but requirements may be induced through the two interfaces that are still part of the TRESOR-Middleware._ 
+4.2 packageHeaderValidityType....13
 
-   - _The application layer that can include an XML-adapter is not a direct part of this Technical Guideline, either, even though this XML-adapter can be implemented as part of a Middleware._ 
+4.3 versionManifestValidityType....14
 
-The IT Reference Architecture depicted in Figure 1 is based on the ArchiSafe[1] Reference Architecture  and  is  supposed  to  make  possible  and  support  the  logical  (functional) interoperability of future products with the goals and requirements of the Technical Guideline. 
+4.4 submissionInfoValidityType....15
 
-> 1 For more information, see http://www.archisafe.de. 
+4.5 packageInfoUnitValidityType....15
 
-Federal Office for Information Security 
+4.6 metaDataSectionValidityType....16
 
-4 
+4.7 dataObjectsSectionValidityType....17
 
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
+4.8 credentialsSectionValidityType....19
 
+4.9 updateSectionValidityType....20
 
-![](markdown/tr/BSI_TR_03125_Anlage_VR_V1_2_1/BSI_TR_03125_Anlage_VR_V1_2_1.pdf-0005-01.png)
+5. Appendix - XML-Schema-Definition 22
 
+# Table of Figures
 
-_Figure 1: Schematic Depiction of the IT Reference Architecture_ 
+Figure 1: Schematic Depiction of the IT Reference Architecture....5
 
-This Technical Guideline is modularly structured, and the individual annexes to the Main Document specify the functional and technological security requirements for the needed IT components  and interfaces  of the  TR-ESOR-Middleware.  The  specifications  are  strictly platform, product and manufacturer independent. 
+# Index of Tables
 
-The  document  at  hand  bears  the  designation  “Annex  TR-ESOR-VR”  and  specifies verification reports for selected data structures. 
+<!-- page: 3 -->
 
-Federal Office for Information Security 
+# 1. Introduction
 
-5 
+The goal of the Technical Guideline “Preservation of Evidence of Cryptographically Signed Documents” is to specify technical security requirements for the long-term preservation of evidence of cryptographically signed electronic documents and data along with associated electronic administrative data (meta data).
 
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
+A Middleware defined for this purpose (TR-ESOR-Middleware) in the sense of this Guideline includes all of the modules (M) and interfaces (S) [for the German "Schnittstellen"] used for securing and preserving the authenticity and proving the integrity of the stored documents and data.
 
-## **2. Overview** 
+The Reference Architecture introduced in the Main Document of this Technical Guideline consists of the functions and logical units described in the following:
 
-The present section defines verification report structures for 
+- The input interface S.4 of the TR-ESOR-Middleware serves to embed the TR-ESOR-Middleware in the existing IT and infrastructure landscape;
 
-- Evidence Records (see section 3) and 
+- The central Middleware module “ArchiSafe” (see [TR-ESOR-M.1]), which regulates the flow of information in the Middleware, that implements the security requirements for the interfaces with the IT applications and which ensures that the application systems are decoupled from the ECM/long-term storage;
 
-- XAIP (see section 4). 
+- The “Cryptographic” module (see [TR-ESOR-M.2]) and the associated interfaces S.1 and S.3 that provide the functions needed for the calculation of hash values, the verification of electronic signatures, seals or timestamps, the post-verification of electronic certificates, and for the obtainment of qualified time stamps and (optional) of electronic signatures and seals for the Middleware. Furthermore, it can provide the functions for the encryption and decryption of data and documents;
 
-Unless otherwise specified the following identifier may appear in any ResultMajor-element: 
+- The “ArchiSig” module (see [TR-ESOR-M.3]) with the interface S.6 that provides the functions needed for the preservation of evidence of the digitally signed documents;
 
-   - http://www.bsi.bund.de/ecard/api/1.1/resultmajor#ok 
+- An ECM/long-term storage with the interfaces S.2 and S.5 that assumes the physical archiving/storage and also the storage of the meta data that preserve evidence.
 
-   - http://www.bsi.bund.de/ecard/api/1.1/resultmajor#warning 
+This ECM/long-term storage is no longer directly a part of the Technical Guideline, but requirements may be induced through the two interfaces that are still part of the TR-ESOR-Middleware.
 
-   - http://www.bsi.bund.de/ecard/api/1.1/resultmajor#error 
+The application layer that can include an XML-adapter is not a direct part of this Technical Guideline, either, even though this XML-adapter can be implemented as part of a Middleware.
 
-- Furthermore following identifier may always appear in any ResultMinor-element: 
+The IT Reference Architecture depicted in Figure 1 is based on the ArchiSafe $ ^{1} $ Reference Architecture and is supposed to make possible and support the logical (functional) interoperability of future products with the goals and requirements of the Technical Guideline.
 
-   - http://www.bsi.bund.de/ecard/api/1.1/resultminor/al/common#noPermission 
+$ ^{1} $  For more information, see http://www.archisafe.de.
 
-   - http://www.bsi.bund.de/ecard/api/1.1/resultminor/al/common#internalError 
+<!-- page: 4 -->
 
-   - http://www.bsi.bund.de/ecard/api/1.1/resultminor/al/common#parameterError 
+![Figure](images/image_000000_0083ba81bb4fead3.png)
 
-   - http://www.bsi.bund.de/ecard/tr-esor/1.2/resultminor/arl/notSupported 
+This Technical Guideline is modularly structured, and the individual annexes to the Main Document specify the functional and technological security requirements for the needed IT components and interfaces of the TR-ESOR-Middleware. The specifications are strictly platform, product and manufacturer independent.
 
-_**NOTICE 1** : Please consider, the official scheme definition of the OASIS verification report[2 ] provided by OASIS on the web page doesn't fully match the corresponding specification document[3] .  According  to  the  specification,  the  element  <vr:ChainingOK>  of  the  type <vr:CertificateValidityType> must be optional and not required._ 
+The document at hand bears the designation “Annex TR-ESOR-VR” and specifies verification reports for selected data structures.
 
-_**NOTICE 2:** In the following text „_ _**digital signature** “ subsumes „advanced electronic signature“ according to_ _**[eIDAS-VO, Article 3 (11)]** , „qualified electronic signature“ according to_ _**[eIDAS-VO, Article 3(12)]** , „advanced electronic seal“ according to_ _**[eIDAS-VO, Article 3(26)]** and „qualified electronic seal“ according to_ _**[eIDAS-VO, Article 3(27)].**_ 
+<!-- page: 5 -->
 
-_The term “_ _**cryptographically signed documents** ” means qualified digital signed documents according to_ _**[eIDAS-VO Article 3(12)]** as well as qualified digital sealed documents_ _**[eIDAS-VO Article 3(27)]** and qualified electronically time-stamped documents_ _**[eIDAS-VO 3 (34)]** but also documents with advanced digital signatures_ _**[eIDAS-VO, Article 3(11)],** advanced digital seals_ _**[eIDAS-VO, Article 3(26)]** or electronic time-stamps_ _**[eIDAS-VO, Article 3(33)]** which are often used in the internal communication of public administrations. Not mentioned in this text are documents with simple electronic signatures or seals based on other (e.g. non-cryptographical) procedures._ 
+# 2. Overview
 
-> 2 http://docs.oasis-open.org/dss-x/profiles/verificationreport/oasis-dssx-1.0-profiles-vr-cd02.xsd 
+The present section defines verification report structures for
 
-> 3 http://docs.oasis-open.org/dss-x/profiles/verificationreport/oasis-dssx-1.0-profiles-vr-cs01.pdf 
+• Evidence Records (see section 3) and
 
-Federal Office for Information Security 
+• XAIP (see section 4).
 
-6 
+Unless otherwise specified the following identifier may appear in any ResultMajor-element:
 
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
+- http://www.bsi.bund.de/ecard/api/1.1/resultmajor#ok
 
-## **3. Evidence Record** 
+- http://www.bsi.bund.de/ecard/api/1.1/resultmajor#warning
 
-In order to verify the conformity of evidence records according to **[RFC4998]** or **[RFC6283]** the VerifyRequest returns  an <EvidenceRecordReport>-element  in  the <Details>-element within the <IndividualReport>-element defined in section 3.3 of **[OASIS VR]** . 
+- http://www.bsi.bund.de/ecard/api/1.1/resultmajor#error
 
-This element is defined as follows, where changes to **[OASIS VR]** are marked yellow: 
+Furthermore following identifier may always appear in any ResultMinor-element:
 
-<element name="EvidenceRecordReport" type="tr:EvidenceRecordValidityType" /> 
+- http://www.bsi.bund.de/ecard/api/1.1/resultminor/al/common#noPermission
 
-## **3.1 EvidenceRecordValidityType** 
+- http://www.bsi.bund.de/ecard/api/1.1/resultminor/al/common#internalError
 
-The **tr:EvidenceRecordValidityType** is based on the definition of the EvidenceRecordelement in **[RFC4998]** defined as follows: 
+- http://www.bsi.bund.de/ecard/api/1.1/resultminor/al/common#parameterError
 
-<complexType name="EvidenceRecordValidityType"> <sequence> <element name="FormatOK" type="vr:VerificationResultType" /> <element name="Version" type="anyURI" maxOccurs="1" minOccurs="0" /> <element name="DigestAlgorithm" type="vr:AlgorithmValidityType" maxOccurs="unbounded" minOccurs="0" /> <element name="CryptoInfos" maxOccurs="1" minOccurs="0"> <complexType> <sequence> <element name="Attribute" type="vr:AttributeType" maxOccurs="unbounded" minOccurs="1" /> </sequence> </complexType> </element> <element name="EncryptionInfo" maxOccurs="1" minOccurs="0"> <complexType> <sequence> <element name="EncryptionInfoType" type="vr:AlgorithmValidityType" /> <element name="EncryptionInfoValue" type="dss:AnyType" /> </sequence> </complexType> </element> <element name="ArchiveTimeStampSequence" maxOccurs="1" minOccurs="1"> <complexType> <sequence maxOccurs="unbounded" minOccurs="0"> <element name="ArchiveTimeStampChain"> <complexType> <sequence maxOccurs="unbounded" minOccurs="0"> <element name="ArchiveTimeStamp" type="vr:ArchiveTimeStampValidityType" /> </sequence> </complexType> </element> </sequence> </complexType> </element> 
+- http://www.bsi.bund.de/ecard/tr-esor/1.2/resultminor/arl/notSupported
 
-</sequence> 
+NOTICE 1: Please consider, the official scheme definition of the OASIS verification report $ ^{2} $ provided by OASIS on the web page doesn't fully match the corresponding specification document $ ^{3} $. According to the specification, the element <vr:ChainingOK> of the type <vr:CertificateValidityType> must be optional and not required.
 
-Federal Office for Information Security 
+NOTICE 2: In the following text „digital signature“ subsumes „advanced electronic signature“ according to [eIDAS-VO, Article 3 (11)], „qualified electronic signature“ according to [eIDAS-VO, Article 3(12)], „advanced electronic seal“ according to [eIDAS-VO, Article 3(26)] and „qualified electronic seal“ according to [eIDAS-VO, Article 3(27)].
 
-7 
+The term “cryptographically signed documents” means qualified digital signed documents according to [eIDAS-VO Article 3(12)] as well as qualified digital sealed documents [eIDAS-VO Article 3(27)] and qualified electronically time-stamped documents [eIDAS-VO 3(34)] but also documents with advanced digital signatures [eIDAS-VO, Article 3(11)], advanced digital seals [eIDAS-VO, Article 3(26)] or electronic time-stamps [eIDAS-VO, Article 3(33)] which are often used in the internal communication of public administrations.
 
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
+Not mentioned in this text are documents with simple electronic signatures or seals based on other (e.g. non-cryptographical) procedures.
 
-<attribute name="Id" type="ID" use="optional" /> 
+2 http://docs.oasis-open.org/dss-x/profiles/verificationreport/oasis-dssx-1.0-profiles-vr-cd02.xsd
 
-</complexType> 
+3 http://docs.oasis-open.org/dss-x/profiles/verificationreport/oasis-dssx-1.0-profiles-vr-cs01.pdf
 
-It contains the following elements and attributes: 
+<!-- page: 6 -->
 
-- @Id [optional] 
+# 3. Evidence Record
 
-This attribute contains an optional identifier for the element. 
+In order to verify the conformity of evidence records according to [RFC4998] or [RFC6283] the VerifyRequest returns an <EvidenceRecordReport>-element in the <Details>-element within the <IndividualReport>-element defined in section 3.3 of [OASIS VR].
 
-- <FormatOK> [required] 
+This element is defined as follows, where changes to [OASIS VR] are marked yellow:
 
-This element indicates, whether the format of the evidence record according to **[RFC4998]** or **[RFC6283]** is ok or not. More information on the use of the **vr:VerificationResultType** may be found in section 3.4 of **[OASIS VR]** .The following identifier for ResultMinor may occur in case of an error: 
+<element name="EvidenceRecordReport" type="tr:EvidenceRecordValidityType" />
 
-- http://www.bsi.bund.de/ecard/api/1.1/resultminor/al/common#parameterError 
+## 3.1 EvidenceRecordValidityType
 
-- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/arl/notSupported 
+The tr:EvidenceRecordValidityType is based on the definition of the EvidenceRecord-element in [RFC4998] defined as follows:
 
-- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/invalidFormat 
+```xml
+<complexType name="EvidenceRecordValidityType">
+    <sequence>
+    <element name="FormatOK" type="vr:VerificationResultType" />
+    <element name="Version" type="anyURI" maxOccurs="1"
+    minOccurs="0" />
+    <element name="DigestAlgorithm"
+    type="vr:AlgorithmValidityType" maxOccurs="unbounded"
+    minOccurs="0" />
+    <element name="CryptoInfos" maxOccurs="1" minOccurs="0">
+    <complexType>
+    <sequence>
+    <element name="Attribute"
+    type="vr:AttributeType"
+    maxOccurs="unbounded" minOccurs="1" />
+    </sequence>
+    </complexType>
+    </element>
+    <element name="EncryptionInfo" maxOccurs="1"
+    minOccurs="0">
+    <complexType>
+    <sequence>
+    <element name="EncryptionInfoType"
+    type="vr:AlgorithmValidityType" />
+    <element name="EncryptionInfoValue"
+    type="dss:AnyType" />
+    </sequence>
+    </complexType>
+    </element>
+    <element name="ArchiveTimeStampSequence" maxOccurs="1"
+    minOccurs="1">
+    <complexType>
+    <sequence maxOccurs="unbounded" minOccurs="0">
+    <element name="ArchiveTimeStampChain">
+    <complexType>
+    <sequence maxOccurs="unbounded"
+    minOccurs="0">
+    <element name="ArchiveTimeStamp"
+    type="vr:ArchiveTimeStampValidityType" />
+    </sequence>
+    </complexType>
+    </element>
+    </sequence>
+</sequence>
+```
 
-<Version> [optional] 
+<!-- page: 7 -->
 
-This element contains, if present, the format and version of the Evidence Record Syntax, where the following values are supported: 
+<attribute name="Id" type="ID" use="optional" />
+</complexType>
 
-- urn:ietf:rfc:4998 for Evidence Records according to **[RFC4998]** 
+It contains the following elements and attributes:
 
-- urn:ietf:rfc:6283 for Evidence Records according to **[RFC6283]** 
+@Id [optional]
 
-A missing <Version> element indicates that an ASN.1-based Evidence Record according to **[RFC4998]** is used. 
+This attribute contains an optional identifier for the element.
 
-<DigestAlgorithm> [optional[4] , unbounded] 
+<FormatOK> [required]
 
-This element appears for each hash algorithm used to produce the evidence record and contains  information  about  the  hash  algorithm  and  possibly  its  suitability.  The **vr:AlgorithmValidityType** is defined in section 3.5.2 of **[OASIS VR]** . 
+This element indicates, whether the format of the evidence record according to [RFC4998] or [RFC6283] is ok or not. More information on the use of the vr:VerificationResultType may be found in section 3.4 of [OASIS VR]. The following identifier for ResultMinor may occur in case of an error:
 
-The currently supported digest algorithms are listed in **[TR-ESOR-ERS]** . 
+- http://www.bsi.bund.de/ecard/api/1.1/resultminor/al/common#parameterError
 
-For DigestAlgorithm/Suitability/ResultMinor the following URI may appear in case of an error: 
+- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/arl/notSupported
 
-- http://www.bsi.bund.de/ecard/api/1.1/resultminor/il/algorithm#hashAlgorithmNotSuita ble 
+- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/invalidFormat
 
-- http://www.bsi.bund.de/ecard/api/1.1/resultminor/il/algorithm#hashAlgorithmNotSupp orted 
+<Version> [optional]
 
-<CryptoInfos> [optional] 
+This element contains, if present, the format and version of the Evidence Record Syntax, where the following values are supported:
 
-In  general this  element MAY contain  further  data  useful  in  the  validation  of  the <ArchiveTimeStampSequence>-element. As explained in **[RFC4998]** and **[RFC6283]** (cf. <SupportingInformationList>-element) this MAY include  possible Trust  Anchors, certificates,  revocation  information,  or  the  information  concerning  the  suitability  of 
+urn:ietf:rfc:4998 for Evidence Records according to [RFC4998]
 
-> 4 Note! In case an evidence record according to [RFC4998] is about to be verified, than is this element required  and has  to be contained in the verification report. In  case an evidence  record  according to [RFC6283] is verified, the element remains optional and can be omitted in the verification report. 
+urn:ietf:rfc:6283 for Evidence Records according to [RFC6283]
 
-Federal Office for Information Security 
+A missing <Version> element indicates that an ASN.1-based Evidence Record according to [RFC4998] is used.
 
-8 
+<DigestAlgorithm> [optional $ ^{4} $ , unbounded]
 
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
+This element appears for each hash algorithm used to produce the evidence record and contains information about the hash algorithm and possibly its suitability. The vr:AlgorithmValidityType is defined in section 3.5.2 of [OASIS VR].
 
-cryptographic algorithms. In the present profile of the EvidenceRecordReport-structure[5] this element MUST be omitted. 
+The currently supported digest algorithms are listed in [TR-ESOR-ERS].
 
-<EncryptionInfo> [optional] 
+For DigestAlgorithm/Suitability/ResultMinor the following URI may appear in case of an error:
 
-In general this element MAY contain the necessary information to support encrypted content (cf. **[RFC4998]** , section 6.1 and **[RFC6283]** , sections 2.1 and 6, 
+- http://www.bsi.bund.de/ecard/api/1.1/resultminor/il/algorithm#hashAlgorithmNotSuitable
 
-<EncryptionInformation>-element). In the present profile of the EvidenceRecordReportstructure[6] this element MUST be omitted. 
+- http://www.bsi.bund.de/ecard/api/1.1/resultminor/il/algorithm#hashAlgorithmNotSupported
 
-<ArchiveTimeStampSequence> [required] 
+<CryptoInfos> [optional]
 
-This element is required and MAY contain a sequence of <ArchiveTimeStampChain>elements (cf. **[RFC4998]** , section 5 and **[RFC6283]** , section 4), which in turn MAY contain a sequence of <ArchiveTimeStamp>-elements, which are of type **vr:ArchiveTimeStampValidityType** defined below. 
+In general this element MAY contain further data useful in the validation of the <ArchiveTimeStampSequence>-element. As explained in [RFC4998] and [RFC6283] (cf. <SupportingInformationList>-element) this MAY include possible Trust Anchors, certificates, revocation information, or the information concerning the suitability of
 
-## **3.2 ArchiveTimeStampValidityType** 
+4 Note! In case an evidence record according to [RFC4998] is about to be verified, than is this element required and has to be contained in the verification report. In case an evidence record according to [RFC6283] is verified, the element remains optional and can be omitted in the verification report.
 
-The **vr:ArchiveTimeStampValidityType** is based on the definition of the ArchiveTimeStampelement in **[RFC4998]** defined as follows: 
+<!-- page: 8 -->
 
-<complexType name="ArchiveTimeStampValidityType"> <sequence> <element name="FormatOK" type="vr:VerificationResultType" /> <element name="DigestAlgorithm" type="vr:AlgorithmValidityType" maxOccurs="1" minOccurs="0" /> <element name="Attributes" maxOccurs="1" minOccurs="0"> <complexType> <sequence> <element name="Attribute" type="vr:AttributeType" maxOccurs="unbounded" minOccurs="1" /> </sequence> </complexType> </element> <element name="ReducedHashTree" maxOccurs="1" minOccurs="0"> <complexType> <sequence maxOccurs="unbounded" minOccurs="1"> <element name="PartialHashTree"> <complexType> <sequence maxOccurs="unbounded" minOccurs="1"> <element name="HashValue" type="vr:HashValueType" /> </sequence> </complexType> </element> </sequence> </complexType> </element> <element name="TimeStamp" type="vr:TimeStampValidityType" /> </sequence> <attribute name="Id" type="ID" use="optional" /> </complexType> 
+cryptographic algorithms. In the present profile of the EvidenceRecordReport-structure $ ^{5} $ this element MUST be omitted.
 
-It contains the following elements and attributes: 
+<EncryptionInfo> [optional]
 
-> 5 See BSI, [TR-ESOR-ERS] 
+In general this element MAY contain the necessary information to support encrypted content (cf. [RFC4998], section 6.1 and [RFC6283], sections 2.1 and 6, <EncryptionInformation>-element). In the present profile of the EvidenceRecordReport-structure $ ^{6} $ this element MUST be omitted.
 
-> 6 See BSI, [TR-ESOR-ERS] 
+<ArchiveTimeStampSequence> [required]
 
-Federal Office for Information Security 
+This element is required and MAY contain a sequence of <ArchiveTimeStampChain>-elements (cf. [RFC4998], section 5 and [RFC6283], section 4), which in turn MAY contain a sequence of <ArchiveTimeStamp>-elements, which are of type vr:ArchiveTimeStampValidityType defined below.
 
-9 
+## 3.2 ArchiveTimeStampValidityType
 
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
+The vr:ArchiveTimeStampValidityType is based on the definition of the ArchiveTimeStamp-element in [RFC4998] defined as follows:
 
-## @Id [optional] 
+```xml
+<complexType name="ArchiveTimeStampValidityType">
+    <sequence>
+    <element name="FormatOK" type="vr:VerificationResultType" />
+    <element name="DigestAlgorithm" type="vr:AlgorithmValidityType" maxOccurs="1" minOccurs="0" />
+    <element name="Attributes" maxOccurs="1" minOccurs="0">
+    <complexType>
+    <sequence>
+    <element name="Attribute" type="vr:AttributeType" maxOccurs="unbounded" minOccurs="1" />
+    </sequence>
+    </complexType>
+    </element>
+    <element name="ReducedHashTree" maxOccurs="1" minOccurs="0">
+    <complexType>
+    <sequence maxOccurs="unbounded" minOccurs="1">
+    <element name="PartialHashTree">
+    <complexType>
+    <sequence maxOccurs="unbounded" minOccurs="1">
+    <element name="HashValue" type="vr:HashValueType" />
+    </sequence>
+    </complexType>
+    </element>
+    </sequence>
+    </complexType>
+    </element>
+    <element name="TimeStamp" type="vr:TimeStampValidityType" />
+    </sequence>
+    <attribute name="Id" type="ID" use="optional" />
+</complexType>
+```
 
-This attribute contains an optional identifier for the element. 
+It contains the following elements and attributes:
 
-- <FormatOK> [required] 
+$ ^{5} $  See BSI, [TR-ESOR-ERS]
 
-This element indicates, whether the format of the evidence record according to **[RFC4998]** or **[RFC6283]** is ok or not. More information on the use of the **vr:VerificationResultType** MAY be found in section 3.4 of **[OASIS VR]** . 
+$ ^{6} $  See BSI, [TR-ESOR-ERS]
 
-The following identifier may appear in ResultMinor in case of an error: 
+<!-- page: 9 -->
 
-- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/invalidFormat 
+@Id [optional]
 
-- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/hashValueMismatch 
+This attribute contains an optional identifier for the element.
 
-This error code indicates that the hash value in the time stamp (MessageImprint) under consideration is not equal to the hash value of the data (user provided content data or previous time stamps in a time stamp chain / sequence), which is meant to be protected by the given time stamp. 
+<FormatOK> [required]
 
-- http://www.bsi.bund.de/ecard/api/1.1/resultminor/il/signature#signatureFormatNot Supported 
+This element indicates, whether the format of the evidence record according to [RFC4998] or [RFC6283] is ok or not. More information on the use of the vr:VerificationResultType MAY be found in section 3.4 of [OASIS VR].
 
-- http://www.bsi.bund.de/ecard/api/1.1/resultminor//il/algorithm#signatureAlgorithm NotSupported 
+The following identifier may appear in ResultMinor in case of an error:
 
-- http://www.bsi.bund.de/ecard/api/1.1/resultminor//il/algorithm#signatureAlgorithm NotSuitable 
+- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/invalidFormat
 
-- http://www.bsi.bund.de/tr-esor/api/1.1/resultminor/unknownAttribute 
+- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/hashValueMismatch
 
-- http://www.bsi.bund.de/ecard/api/1.1/resultminor/al/common#parameterError 
+This error code indicates that the hash value in the time stamp (MessageImprint) under consideration is not equal to the hash value of the data (user provided content data or previous time stamps in a time stamp chain / sequence), which is meant to be protected by the given time stamp.
 
-- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/arl/notSupported 
+- http://www.bsi.bund.de/ecard/api/1.1/resultminor/il/signature#signatureFormatNot Supported
 
-<DigestAlgorithm> [optional] 
+- http://www.bsi.bund.de/ecard/api/1.1/resultminor//il/algorithm#signatureAlgorithm NotSupported
 
-This element contains, if present, information about the hash algorithm and possibly its suitability. The **vr:AlgorithmValidityType** is defined in section 3.5.2 of **[OASIS VR]** . 
+- http://www.bsi.bund.de/ecard/api/1.1/resultminor//il/algorithm#signatureAlgorithm NotSuitable
 
-For DigestAlgorithm/Suitability/ResultMinor the following URI may appear in case of an error: 
+- http://www.bsi.bund.de/tr-esor/api/1.1/resultminor/unknownAttribute
 
-- http://www.bsi.bund.de/ecard/api/1.1/resultminor/il/algorithm#hashAlgorithmNotS uitable 
+- http://www.bsi.bund.de/ecard/api/1.1/resultminor/al/common#parameterError
 
-- http://www.bsi.bund.de/ecard/api/1.1/resultminor/il/algorithm#hashAlgorithmNotS upported 
+- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/arl/notSupported
 
-<Attributes> [optional] 
+<DigestAlgorithm> [optional]
 
-This element contains, if present, information  about further attributes  related  to the archive time stamp.  In the present profile of the  EvidenceRecordReport-structure[7] this element MUST be omitted. 
+This element contains, if present, information about the hash algorithm and possibly its suitability. The vr:AlgorithmValidityType is defined in section 3.5.2 of [OASIS VR].
 
-<ReducedHashTree> [optional] 
+For DigestAlgorithm/Suitability/ResultMinor the following URI may appear in case of an error:
 
-> 7 See BSI TR-ESOR-ERS 
+- http://www.bsi.bund.de/ecard/api/1.1/resultminor/il/algorithm#hashAlgorithmNotSuitable
 
-Federal Office for Information Security 
+- http://www.bsi.bund.de/ecard/api/1.1/resultminor/il/algorithm#hashAlgorithmNotS supported
 
-10 
+<Attributes> [optional]
 
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
+This element contains, if present, information about further attributes related to the archive time stamp. In the present profile of the EvidenceRecordReport-structure $ ^{7} $ this element MUST be omitted.
 
-This element  MAY contain a sequence of  <PartialHashTree>-elements, which in turn contain a list of <HashValue>-elements of type **vr:HashValueType** defined below. 
+<ReducedHashTree> [optional]
 
-- <TimeStamp> [required] 
+$ ^{7} $  See BSI TR-ESOR-ERS
 
-This element is of type **vr:TimeStampValidityType** (cf. section 3.5.4.4 of **[OASIS VR]** ) and contains information about the validity of the conventional time stamp, which is included in the present archive time stamp. 
+<!-- page: 10 -->
 
-Federal Office for Information Security 
+This element MAY contain a sequence of <PartialHashTree>-elements, which in turn contain a list of <HashValue>-elements of type vr:HashValueType defined below.
 
-11 
+<TimeStamp> [required]
 
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
+This element is of type vr:TimeStampValidityType (cf. section 3.5.4.4 of [OASIS VR]) and contains information about the validity of the conventional time stamp, which is included in the present archive time stamp.
 
-## **4. XAIP** 
+<!-- page: 11 -->
 
-To verify  the  conformity  of  an  XAIP  according  to **[TR-ESOR-F]** one  may  use  the VerifyRequest function, which returns an  <XAIPReport>-element in the  <Details>-element within the <IndividualReport>-element defined in section 3.3 of **[OASIS VR]** . This element is defined as follows: 
+# 4. XAIP
 
-<element name="XAIPReport" type="tr:XAIPValidityType" /> 
+To verify the conformity of an XAIP according to [TR-ESOR-F] one may use the VerifyRequest function, which returns an <XAIPReport>-element in the <Details>-element within the <IndividualReport>-element defined in section 3.3 of [OASIS VR].
 
-## **4.1 XAIPValidityType** 
+This element is defined as follows:
 
-The **tr:XAIPValidityType** is defined as follows: 
+<element name="XAIPReport" type="tr:XAIPValidityType" />
 
-<complexType name="XAIPValidityType"> <sequence> <element name="FormatOK" type="vr:VerificationResultType" /> <element name="packageHeader" type="tr:packageHeaderValidityType" > </element> <element name="metaDataSection" type="tr:metaDataSectionValidityType" maxOccurs="1" minOccurs="0"> </element> <element name="dataObjectsSection" type="tr:dataObjectsSectionValidityType" maxOccurs="1" minOccurs="0"> </element> <element name="credentialsSection" type="tr:credentialsSectionValidityType" maxOccurs="1" minOccurs="0"> </element> <element name="updateSection" type="tr:updateSectionValidityType" maxOccurs="1" minOccurs="0"> </element> </sequence> </complexType> 
+## 4.1 XAIPValidityType
 
-<FormatOK> [required] 
+The tr:XAIPValidityType is defined as follows:
 
-This element indicates, whether the format of the XAIP according to **[TR-ESOR-F]** is syntactically correct or not. More information on the use of the **vr:VerificationResultType** may be found in section 3.4 of **[OASIS VR]** . 
+```xml
+<complexType name="XAIPValidityType">
+    <sequence>
+    <element name="FormatOK" type="vr:VerificationResultType" />
+    <element name="packageHeader" type="tr:packageHeaderValidityType" />
+    </element>
+    <element name="metaDataSection" type="tr:metaDataSectionValidityType" maxOccurs="1" minOccurs="0">
+    </element>
+    <element name="dataObjectsSection" type="tr:dataObjectsSectionValidityType" maxOccurs="1" minOccurs="0">
+    </element>
+    <element name="credentialsSection" type="tr:credentialsSectionValidityType" maxOccurs="1" minOccurs="0">
+    </element>
+    <element name="updateSection" type="tr:updateSectionValidityType" maxOccurs="1" minOccurs="0">
+    </element>
+</complexType>
+<FormatOK> [required]
+```
 
-The following identifier MAY appear in ResultMinor in case of an error: 
+This element indicates, whether the format of the XAIP according to [TR-ESOR-F] is syntactically correct or not. More information on the use of the vr:VerificationResultType may be found in section 3.4 of [OASIS VR].
 
- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/invalidFormat 
+The following identifier MAY appear in ResultMinor in case of an error:
 
-<packageHeader> [optional] 
+- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/invalidFormat
 
-This element provides information about the result of the verification of the packageHeader-element of the XAIP as specified in **[TR-ESOR-F]** . More details about the **tr:packageHeaderValidityType** are provided below (see section 4.2, page 13). 
+<packageHeader> [optional]
 
-<metaDataSection> [optional] 
+This element provides information about the result of the verification of the packageHeader-element of the XAIP as specified in [TR-ESOR-F]. More details about the tr:packageHeaderValidityType are provided below (see section 4.2, page 13).
 
-This element provides information about the result of the verification of the metaDataSection-element of the XAIP as specified in **[TR-ESOR-F]** . More details about the **tr:metaDataSectionValidityType** are provided below (see section 4.6, page 16). 
+<metaDataSection> [optional]
 
-<dataObjectSection> [optional] 
+This element provides information about the result of the verification of the metaDataSection-element of the XAIP as specified in [TR-ESOR-F]. More details about the tr:metaDataSectionValidityType are provided below (see section 4.6, page 16).
 
-Federal Office for Information Security 
+<dataObjectSection> [optional]
 
-12 
+<!-- page: 12 -->
 
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
+This element provides information about the result of the verification of the dataObjectSection-element of the XAIP as specified in [TR-ESOR-F]. More details about the tr:dataObjectSectionValidityType are provided below (see section 4.7, page 17).
 
-This element provides information about the result of the verification of the dataObjectSection-element of the XAIP as specified in **[TR-ESOR-F]** . More details about the **tr:dataObjectSectionValidityType** are provided below (see section 4.7, page 17). 
+<credentialSection> [optional]
 
-## <credentialSection> [optional] 
+This element provides information about the result of the verification of the credentialSection-element of the XAIP as specified in [TR-ESOR-F]. More details about the tr:credentialSectionValidityType are provided below (see section 4.8, page 19).
 
-This element provides information about the result of the verification of the credentialSection-element of the XAIP as specified in **[TR-ESOR-F]** . More details about the **tr:redentialSectionValidityType** are provided below (see section 4.8, page 19). 
+## 4.2 packageHeaderValidityType
 
-## **4.2 packageHeaderValidityType** 
+The tr:packageHeaderValidityType is based on the definition of the packageHeader-element in [TR-ESOR-F] defined as follows:
 
-The **tr:packageHeaderValidityType** is based on the definition of the packageHeader-element in **[TR-ESOR-F]** defined as follows: 
+```xml
+<complexType name="packageHeaderValidityType">
+    <sequence>
+    <element name="AOID" type="string" maxOccurs="1" minOccurs="0"/>
+    <element name="versionManifest"
+    type="tr:versionManifestValidityType"
+    maxOccurs="unbounded" minOccurs="0" />
+    <element name="canonicalizationMethod"
+    type="vr:VerificationResultType" maxOccurs="1"
+    minOccurs="0" />
+    <element name="extension" type="vr:VerificationResultType"
+    maxOccurs="1" minOccurs="0" />
+    </sequence>
+    <attribute name="packageID" type="string" use="required"/>
+</complexType>
+```
 
-<complexType name="packageHeaderValidityType"> <sequence> <element name="AOID" type="string" maxOccurs="1" minOccurs="0"/> <element name="versionManifest" type="tr:versionManifestValidityType" maxOccurs="unbounded" minOccurs="0" /> <element name="canonicalizationMethod" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0" /> <element name="extension" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0" /> </sequence> <attribute name="packageID" type="string" use="required"/> </complexType> 
+It contains the following elements and attributes:
 
-It contains the following elements and attributes: 
+@packageID [required]
 
-@packageID [required] 
+Contains the packageID-attribute of the XAIP for informational purposes.
 
-Contains the packageID-attribute of the XAIP for informational purposes. 
+<AOID> [optional]
 
-- <AOID> [optional] 
+Contains the AOID-element of the XAIP for informational purposes, if it is present.
 
-Contains the AOID-element of the XAIP for informational purposes, if it is present. 
+<versionManifest> [optional, unbounded]
 
-<versionManifest> [optional, unbounded] 
+This element is present for each version of the XAIP and provides information about the result of the verification step. The tr:versionManifestValidityType is described below (see section 4.3, page 14).
 
-This element is present for each version of the XAIP and provides information about the result of the verification step. The **tr:versionManifestValidityType** is described below (see section 4.3, page 14). 
+<canonicalizationMethod> [optional]
 
-<canonicalizationMethod> [optional] 
+This element indicates, whether the provided canonicalizationMethod-URI is among the admissible values, which are currently specified as follows (see [XML-SACR]):
 
-This element indicates, whether the provided canonicalizationMethod-URI is among the admissible values, which are currently specified as follows (see **[XML-SACR]** ): 
+- http://www.w3.org/TR/2001/REC-xml-c14n-20010315
 
-- http://www.w3.org/TR/2001/REC-xml-c14n-20010315 
+- http://www.w3.org/2001/10/xml-exc-c14n#
 
-- http://www.w3.org/2001/10/xml-exc-c14n# 
+More information on the use of the vr:VerificationResultType may be found in section 3.4 of [OASIS VR]. If the provided URI is not among the admissible values the following error code is provided in ResultMinor:
 
-More information on the use of the **vr:VerificationResultType** may be found in section 3.4 of **[OASIS VR]** . If the provided URI is not among the admissible values the following error code is provided in ResultMinor: 
+- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/unknownCanonicalizationMethod
 
-- http://www.bsi.bund.de/tresor/api/1.2/resultminor/unknownCanonicalizationMethod 
+<!-- page: 13 -->
 
-Federal Office for Information Security 
+<extension> [optional]
 
-13 
+This element indicates, whether the content of the extension-element is correct or not. More information on the use of the vr:VerificationResultType may be found in section 3.4 of [OASIS VR]. In the present profile of the XAIP-structure the extension element MUST be omitted.
 
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
+## 4.3 versionManifestValidityType
 
-<extension> [optional] 
+The tr:versionManifestValidityType is based on the definition of the versionManifest-element in [TR-ESOR-F] defined as follows:
 
-This element indicates, whether the content of the  extension-element is correct or not. More information on the use of the **vr:VerificationResultType** may be found in section 3.4  of **[OASIS  VR]** . In the present profile of the  XAIP-structure the extension element MUST be omitted. 
+```xml
+<complexType name="versionManifestValidityType">
+    <sequence>
+    <element name="preservationInfo" type="vr:VerificationResultType"/>
+    <element name="submissionInfo" type="tr:submissionInfoValidityType"
+    maxOccurs="1" minOccurs="0" />
+    <element name="packageInfoUnit" type="tr:packageInfoUnitValidityType"
+    maxOccurs="unbounded" minOccurs="0" />
+    <element name="extension" type="vr:VerificationResultType"
+    maxOccurs="1" minOccurs="0"/>
+    </sequence>
+    <attribute name="VersionID" type="string" use="required"/>
+</complexType>
+```
 
-## **4.3 versionManifestValidityType** 
+It contains the following elements and attributes:
 
-The **tr:versionManifestValidityType** is based on the definition of the versionManifestelement in **[TR-ESOR-F]** defined as follows: 
+@VersionID [required]
 
-<complexType name="versionManifestValidityType"> <sequence> <element name="preservationInfo" type="vr:VerificationResultType"/> <element name="submissionInfo" type="tr:submissionInfoValidityType" maxOccurs="1" minOccurs="0" /> 
+Contains the VersionID-attribute of the archive data object for informational purposes.
 
-<element name="packageInfoUnit" type="tr:packageInfoUnitValidityType" maxOccurs="unbounded" minOccurs=”0” /> <element name="extension" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/> </sequence> 
+<preservationInfo> [required]
 
-<attribute name="VersionID" type="string" use="required"/> </complexType> 
+Contains the result of the verification process for the preservationInfo-element. Within this check, which is applied within the execution of ArchiveSubmissionRequest for example, it is verified that the preservation period of the XAIP is not yet expired. The result is structured as vr:VerificationResultType according to section 3.4 of [OASIS VR] where the following identifier may appear in ResultMinor in case of an error:
 
-It contains the following elements and attributes: 
+- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/preservationPeriodExpired
 
-## @VersionID [required] 
+<submissionInfo> [optional]
 
-Contains the VersionID-attribute of the archive data object  for informational purposes. 
+This element provides information about the result of the verification of the submissionInfo-element of the XAIP as specified in [TR-ESOR-F]. More details about the tr:submissionInfoValidityType are provided below (see section 4.4, page 15).
 
-<preservationInfo> [required] 
+<packageInfoUnit> [optional, unbounded]
 
-Contains the result of the verification process for the preservationInfo-element. Within this  check,  which  is  applied  within  the  execution  of ArchiveSubmissionRequest for example, it is verified that  the preservation period of the XAIP is not yet expired. The result is structured as **vr:VerificationResultType** according to section 3.4 of **[OASIS VR]** where the following identifier may appear in ResultMinor in case of an error: 
+This element provides information about the result of the verification of the packageInfoUnit-element of the XAIP as specified in [TR-ESOR-F]. More details about the tr:packageInfoUnitValidityType are provided below (see section 4.5, page 15).
 
-- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/preservationPeriodExpired 
+<extension> [optional]
 
-## <submissionInfo> [optional] 
+This element indicates, whether the content of the extension-element is correct or not. More information on the use of the vr:VerificationResultType may be found in section 3.4 of [OASIS VR]. In the present profile of the XAIP-structure the extension element MUST be omitted.
 
-This  element  provides  information  about  the  result  of  the  verification  of  the submissionInfo-element of the XAIP as specified in **[TR-ESOR-F]** . More details about the **tr:submissionInfoValidityType** are provided below (see section 4.4, page 15). 
+<!-- page: 14 -->
 
-<packageInfoUnit> [optional, unbounded] 
+# 4.4 submissionInfoValidityType
 
-This  element  provides  information  about  the  result  of  the  verification  of  the packageInfoUnit-element of the XAIP as specified in **[TR-ESOR-F]** . More details about the **tr:packageInfoUnitValidityType** are provided below (see section 4.5, page 15). 
+The tr:SubmissionInfoValidityType is based on the definition of the submissionInfo-element in [TR-ESOR-F] defined as follows:
 
-## <extension> [optional] 
+```xml
+<complexType name="submissionInfoValidityType">
+    <sequence>
+    <element name="submissionTime" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0" />
+    <element name="extension" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/>
+    </sequence>
+</complexType>
+```
 
-This element indicates, whether the content of the  extension-element is correct or not. More information on the use of the **vr:VerificationResultType** may be found in section 3.4  of **[OASIS  VR]** . In the present profile of the  XAIP-structure the extension element MUST be omitted. 
+It contains the following elements and attributes:
 
-Federal Office for Information Security 
+<submissionTime> [optional]
 
-14 
+Contains the result of the verification process for the submissionTime/generalTime-element. Within this check, which is applied within the execution of ArchiveSubmissionRequest for example, it is verified that the submission time is equal to the system time of the TR-ESOR-middleware modulo a specified tolerance range. The result is structured as vr:VerificationResultType according to section 3.4 of [OASIS VR] where the following identifier may appear in ResultMinor in case of an error:
 
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
+- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/submissionTimeDeviationBeyondLimit
 
-## **4.4 submissionInfoValidityType** 
+<extension> [optional]
 
-The **tr:SubmissionInfoValidityType** is based on the definition of the submissionInfoelement in **[TR-ESOR-F]** defined as follows: 
+This element indicates, whether the content of the extension-element is correct or not. More information on the use of the vr:VerificationResultType may be found in section 3.4 of [OASIS VR]. In the present profile of the XAIP-structure the extension element MUST be omitted.
 
-<complexType name="submissionInfoValidityType"> <sequence> 
+# 4.5 packageInfoUnitValidityType
 
-<element name="submissionTime" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0" /> 
+The tr:packageInfoUnitValidityType is based on the definition of the packageInfoUnit-element in [TR-ESOR-F] defined as follows:
 
-<element name="extension" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/> 
+```xml
+<complexType name="packageInfoUnitValidityType">
+    <sequence>
+    <element name="objectPointer" type="vr:VerificationResultType"/>
+    <element name="extension" type="vr:VerificationResultType"
+    maxOccurs="1" minOccurs="0"/>
+    </sequence>
+    <attribute name="packageUnitID" type="string" use="required"/>
+</complexType>
+```
 
-</sequence> 
+It contains the following elements and attributes:
 
-</complexType> 
+@packageUnitID [required]
 
-It contains the following elements and attributes: 
+Contains the packageUnitID-attribute of this content data unit for informational purposes.
 
-<submissionTime> [optional] 
+<objectPointer> [required]
 
-Contains  the  result  of  the  verification  process  for  the submissionTime/generalTimeelement. Within this check, which is applied within the execution of ArchiveSubmissionRequest for example, it is verified that the submission time is equal to the system time of the TR-ESOR-middleware modulo a specified tolerance range. The result is structured as **vr:VerificationResultType** according to section 3.4 of **[OASIS VR]** where the following identifier may appear in ResultMinor in case of an error: 
+Contains the result of the verification process for the protectedObjectPointer and unprotectedObjectPointer elements. Within this check it is verified that there is no object,
 
- http://www.bsi.bund.de/tresor/api/1.2/resultminor/submissionTimeDeviationBeyondLimit 
+<!-- page: 15 -->
 
-## <extension> [optional] 
+which is protected and unprotected. The result is structured as vr:VerificationResultType according to section 3.4 of [OASIS VR] where the following identifier may appear in ResultMinor in case of an error:
 
-This element indicates, whether the content of the  extension-element is correct or not. More information on the use of the **vr:VerificationResultType** may be found in section 3.4  of **[OASIS  VR]** . In the present profile of the  XAIP-structure the extension element MUST be omitted. 
+- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/ambiguousObjectPointerStatus
 
-## **4.5 packageInfoUnitValidityType** 
+<extension> [optional]
 
-The **tr:packageInfoUnitValidityType** is based on the definition of the packageInfoUnitelement in **[TR-ESOR-F]** defined as follows: 
+This element indicates, whether the content of the extension-element is correct or not. More information on the use of the vr:VerificationResultType may be found in section 3.4 of [OASIS VR]. In the present profile of the XAIP-structure the extension-element MUST be omitted.
 
-<complexType name="packageInfoUnitValidityType"> <sequence> <element name="objectPointer" type="vr:VerificationResultType"/> <element name="extension" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/> </sequence> <attribute name="packageUnitID" type="string" use="required"/> </complexType> 
+## 4.6 metaDataSectionValidityType
 
-It contains the following elements and attributes: 
+The tr:metaDataSectionValidityType is based on the definition of the metadataSection-element in [TR-ESOR-F] defined as follows:
 
-@packageUnitID [required] 
+```xml
+<complexType name="metaDataSectionValidityType">
+    <sequence>
+    <element name="metaDataObject" type="tr:metaDataObjectValidityType" maxOccurs="unbounded">
+    </element>
+    </sequence>
+</complexType>
+```
 
-Contains the packageUnitID-attribute of this content data unit for informational purposes. 
+It contains the following sequence of elements:
 
-## <objectPointer> [required] 
+<metaDataObject> [required, unbounded]
 
-Contains  the  result  of  the  verification  process  for  the protectedObjectPointer and unprotectedObjectPointer elements. Within this check it is verified that there is no object, 
+Contains the result of the verification procedure for a metaDataObject-element, which is of type tr:metaDataObjectValidityType.
 
-Federal Office for Information Security 
+The tr:metaDataObjectValidityType is defined as follows:
 
-15 
+```xml
+<complexType name="metaDataObjectValidityType">
+    <sequence>
+    <element name="dataObjectCheckSum" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/>
+    <element name="category" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/>
+    <element name="classification" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/>
+    <element name="content" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/>
+    </sequence>
+    <attribute name="metaDataID" type="string" use="required"/>
+    <attribute name="dataObjectID" type="string" use="required"/>
+</complexType>
+@metaDataID [required]
+```
 
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
+This attribute contains a unique identifier of current meta data object.
 
-which is protected and unprotected. The result is structured as **vr:VerificationResultType** according to section 3.4 of **[OASIS VR]** where the following identifier may appear in ResultMinor in case of an error: 
+@dataObjectID [required]
 
-- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/ambiguousObjectPointerStatus 
+The value of this attribute describes the element, which the meta data is pointing to.
 
-<extension> [optional] 
+<dataObjectCheckSum> [optional]
 
-This element indicates, whether the content of the  extension-element is correct or not. More information on the use of the **vr:VerificationResultType** may be found in section 3.4  of **[OASIS  VR]** . In the present profile of the  XAIP-structure the  extension-element MUST be omitted. 
+If the metaDataObject-element contains a dataObjectCheckSum-element there will be a
 
-## **4.6 metaDataSectionValidityType** 
+<!-- page: 16 -->
 
-The **tr:metaDataSectionValidityType** is based on the definition of the metadataSectionelement in **[TR-ESOR-F]** defined as follows: 
+corresponding element within the verification report, which contains the result of the corresponding verification procedure. More information on the use of the vr:VerificationResultType may be found in section 3.4 of [OASIS VR].
 
-<complexType name="metaDataSectionValidityType"> <sequence> <element name="metaDataObject" type="tr:metaDataObjectValidityType" maxOccurs="unbounded"> </element> </sequence> </complexType> 
+The following identifier may appear in the dataObjectCheckSum/ResultMinor-element:
 
-It contains the following sequence of elements: 
+- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/checkSumAlgorithmNotSupportedWarning
 
-<metaDataObject> [required, unbounded] 
+- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/checkSumInvalid
 
-Contains the result of the verification procedure for a metaDataObject-element, which is of type **tr:metaDataObjectValidityType** . 
+<category> [optional]
 
-The **tr:metaDataObjectValidityType** is defined as follows: 
+This element indicates, whether the specified category-attribute is among the admissible or recommended values as specified in [TR-ESOR-F] or not. More information on the use of the vr:VerificationResultType may be found in section 3.4 of [OASIS VR].
 
-<complexType name="metaDataObjectValidityType"> <sequence> <element name="dataObjectCheckSum" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/> <element name="category" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/> <element name="classification" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/> <element name="content" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/> </sequence> <attribute name="metaDataID" type="string" use="required"/> <attribute name="dataObjectID" type="string" use="required"/> </complexType> 
+<classification> [optional]
 
-@metaDataID [required] 
+This element indicates, whether the specified classification-attribute is among the admissible or recommended values as specified in [TR-ESOR-F] or not. More information on the use of the vr:VerificationResultType may be found in section 3.4 of [OASIS VR].
 
-This attribute contains a unique identifier of current meta data object. 
+<content> [optional]
 
-@dataObjectID [required] 
+This element indicates, whether the content of the provided metaDataObject-element is as specified by a certain profile. Unless the verification of the XAIP is performed with respect to a specific profile, this element is omitted. More information on the use of the vr:VerificationResultType may be found in section 3.4 of [OASIS VR].
 
-The value of this attribute describes the element, which the meta data is pointing to. 
+## 4.7 dataObjectsSectionValidityType
 
-<dataObjectCheckSum> [optional] 
+The tr:dataObjectsSectionValidityType is based on the definition of the dataObjectSection-element in [TR-ESOR-F] defined as follows:
 
-If the  metaDataObject-element contains a  dataObjectCheckSum-element there will be a 
+```xml
+<complexType name="dataObjectsSectionValidityType">
+    <sequence>
+    <element name="dataObject" type="tr:dataObjectValidityType" maxOccurs="unbounded" />
+    </sequence>
+</complexType>
+```
 
-Federal Office for Information Security 
+It contains the following sequence of elements:
 
-16 
+<dataObject> [required, unbounded]
 
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
+Contains the result of the verification procedure for a dataObject-element, which is of type tr:dataObjectValidityType.
 
-corresponding element within the verification report, which contains the result of the corresponding verification procedure. More information on the use of the **vr:VerificationResultType** may be found in section 3.4 of **[OASIS VR]** . 
+The tr:dataObjectValidityType is defined as follows:
 
-The following identifier may appear in the dataObjectCheckSum/ResultMinor-element: 
+```xml
+<complexType name="dataObjectValidityType">
+    <sequence>
+    <element name="FormatOK" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/>
+    <element name="checkSum" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/>
+    <element name="transformInfo" type="tr:transformInfoValidityType" maxOccurs="1" minOccurs="0"/>
+```
 
-   - http://www.bsi.bund.de/tr- 
+<!-- page: 17 -->
 
-      - esor/api/1.2/resultminor/checkSumAlgorithmNotSupportedWarning 
+```xml
+</sequence>
+<attribute name="dataObjectID" type="string" use="required"/>
+</complexType>
+@dataObjectID [required]
+```
 
-   - http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/checkSumInvalid 
+The value of this attribute describes the unique id of this data object.
 
-- <category> [optional] 
+<FormatOK> [optional]
 
-This element indicates, whether the specified category-attribute is among the admissible or recommended values as specified in **[TR-ESOR-F]** or not. More information on the use of the **vr:VerificationResultType** may be found in section 3.4 of **[OASIS VR]** . 
+If present, this element indicates, whether the format of the dataObject-element is syntactically correct or not. For data provided in the binaryData alternative this check SHOULD include a validation according to the document format specified by the MimeType-attribute within the binaryData-element. For XML-based data within xmlData-element this check MUST ensure that the contained data is well formed XML. Furthermore an implementation MAY support additional XML-schema validation steps. More information on the use of the vr:VerificationResultType may be found in section 3.4 of [OASIS VR].
 
-<classification> [optional] 
+The following identifier may appear in the FormatOK/ResultMinor-element:
 
-This  element  indicates,  whether  the  specified classification-attribute  is  among  the admissible  or  recommended  values  as  specified  in **[TR-ESOR-F]** or  not.  More information on the use of the **vr:VerificationResultType** may be found in section 3.4 of **[OASIS VR]** . 
+- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/invalidFormat
 
-<content> [optional] 
+- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/uncheckedFormatWarning
 
-This element indicates, whether the content of the provided metaDataObject-element is as specified by a certain profile. Unless the verification of the XAIP is performed with respect to  a  specific  profile,  this  element  is  omitted.  More  information  on  the  use  of  the **vr:VerificationResultType** may be found in section 3.4 of **[OASIS VR]** . 
+<checkSum> [optional]
 
-## **4.7 dataObjectsSectionValidityType** 
+If the dataObject-element contains a checkSum-element there will be a checkSum-element within the verification report, which contains the result of the corresponding verification procedure. More information on the use of the vr:VerificationResultType may be found in section 3.4 of [OASIS VR].
 
-The **tr:dataObjectsSectionValidityType** is based on the definition of the dataObjectSectionelement in **[TR-ESOR-F]** defined as follows: 
+The following identifier may appear in the checkSum/ResultMinor-element:
 
-<complexType name="dataObjectsSectionValidityType"> <sequence> <element name="dataObject" type="tr:dataObjectValidityType" maxOccurs="unbounded" /> 
+- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/checksumAlgorithmNotSupportedWarning
 
-</sequence> 
+- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/checksumInvalid
 
-</complexType> 
+<transformInfo> [optional]
 
-It contains the following sequence of elements: 
+If present contains this element the verification for the transformation objects. The element is of type tr:transformInfoValidityType.
 
-<dataObject> [required, unbounded] 
+The tr:transformInfoValidityType is defined as follows:
 
-Contains the result of the verification procedure for a dataObject-element, which is of type **tr:dataObjectValidityType** . 
+```xml
+<complexType name="TransformInfoValidityType">
+    <sequence>
+    <element name="transformObject" type="vr:VerificationResultType" maxOccurs="unbounded" />
+    </sequence>
+    <attribute name="transformObjectID" type="string" use="required"/>
+</complexType>
+@transformObjectID [required]
+```
 
-The **tr:dataObjectValidityType** is defined as follows: 
+This attribute allows to unique reference given transformation object.
 
-<complexType name="dataObjectValidityType"> <sequence> <element name="FormatOK" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/> 
+<transformObject> [required]
 
-<element name="checkSum" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/> 
+For each transformObject-element contained in the XAIP there will be transformObject within the verification report, which contains the result of the corresponding verification
 
-<element name="transformInfo" type="tr:transformInfoValidityType" maxOccurs="1" minOccurs="0"/> 
+<!-- page: 18 -->
 
-Federal Office for Information Security 
+procedure. More information on the use of the vr:VerificationResultType may be found in section 3.4 of [OASIS VR]. In the present profile of the XAIP-structure the transformInfo-element MUST be omitted.
 
-17 
+## 4.8 credentialsSectionValidityType
 
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
+The tr:credentialsSectionValidityType is based on the definition of the credentialsSection-element in [TR-ESOR-F] defined as follows:
 
-</sequence> 
+```xml
+<complexType name="credentialsSectionValidityType">
+    <sequence>
+    <element name="credential" type="tr:credentialValidityType" maxOccurs="unbounded" minOccurs="1">
+    </element>
+    </sequence>
+</complexType>
+```
 
-<attribute name="dataObjectID" type="string" use="required"/> </complexType> 
+It contains the following sequence of elements:
 
-## @dataObjectID [required] 
+<credential> [required, unbounded]
 
-The value of this attribute describes the unique id of this data object. 
+Contains the result of the verification procedure for a credential-element, which is of type tr:credentialValidityType.
 
-- <FormatOK> [optional] 
+The tr:credentialValidityType is defined as follows:
 
-If  present,  this  element  indicates,  whether  the  format  of  the  dataObject-element  is syntactically correct or not. For data provided in the  binaryData alternative this check SHOULD include  a  validation  according  to  the  document  format  specified  by  the MimeType-attribute within the binaryData-element. For XML-based data within xmlDataelement  this  check MUST ensure  that  the  contained  data  is  well  formed  XML. Furthermore an implementation  MAY support additional XML-schema validation steps. More information on the use of the **vr:VerificationResultType** may be found in section 3.4 of **[OASIS VR]** . 
+```xml
+<complexType name="credentialValidityType">
+    <sequence>
+    <element name="relatedObjects" maxOccurs="1" minOccurs="0">
+    <complexType>
+    <sequence>
+    <element name="XPath" type="string" maxOccurs="unbounded" minOccurs="1" />
+    </sequence>
+    </complexType>
+    </element>
+    <choice>
+    <element ref="vr:DetailedSignatureReport" />
+    <element ref="vr:IndividualCertificateReport" />
+    <element ref="vr:IndividualAttributeCertificateReport" />
+    <element ref="vr:IndividualCRLReport" />
+    <element ref="vr:IndividualOCSPReport" />
+    <element ref="vr:IndividualTimeStampReport" />
+    <element ref="tr:EvidenceRecordReport" />
+    <element name="other" type="vr:VerificationResultType" />
+    </choice>
+    </sequence>
+    <attribute name="credentialID" type="string" use="required"/>
+</complexType>
+```
 
-The following identifier may appear in the FormatOK/ResultMinor-element: 
+Contains the credentialID-attribute of the current credential object for informational purposes.
 
-   - http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/invalidFormat 
+<relatedObjects> [optional]
 
-   - http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/uncheckedFormatWarning 
+If the credential-element in the XAIP contains a relatedObjects-attribute there will be a relatedObjects-element in the verification report, which point to the elements in the XAIP using corresponding XPath-expressions.
 
-- <checkSum> [optional] 
+<DetailedSignatureReport> [choice]
 
-If the dataObject-element contains a checkSum-element there will be a checkSum-element within the verification report, which contains the result of the corresponding verification procedure. More information on the use of the **vr:VerificationResultType** may be found in section 3.4 of **[OASIS VR]** . 
+<!-- page: 19 -->
 
-The following identifier may appear in the checkSum/ResultMinor-element: 
+If the credential-element in the XAIP contains a dss:SignatureObject-element with an included ds:Signature, dss:Base64Signature or dss:SignaturePtr there will be a vr:DetailedSignatureReport-element according to [OASIS VR] (section 3.5) in the verification report.
 
-- http://www.bsi.bund.de/tr- 
+<IndividualCertificateReport> [choice]
 
-   - esor/api/1.2/resultminor/checksumAlgorithmNotSupportedWarning 
+If the credential-element in the XAIP contains a certificateValues- or certificateRefs-element with an X.509-based public key certificate there will be a vr:IndividualCertificateReport-element according to [OASIS VR] (section 3.5.6) in the verification report.
 
-- http://www.bsi.bund.de/tr-esor/api/1.2/resultminor/checksumInvalid 
+<IndividualAttributeCertificateReport> [choice]
 
-<transformInfo> [optional] 
+If the credential-element in the XAIP contains a certificateValues- or certificateRefs-element with an X.509-based attribute certificate there will be a vr:IndividualAttributeCertificateReport-element according to [OASIS VR] (section 3.5.7) in the verification report.
 
-If present contains this element the verification for the transformation objects. The element is of type **tr:transformInfoValidityType** . 
+<IndividualCRLReport> [choice]
 
-## The **tr:transformInfoValidityType** is defined as follows: 
+If the credential-element in the XAIP contains a revocationValues- or revocationsRefs-element with an X.509-based certificate revocation list there will be a vr:IndividualCRLReport-element according to [OASIS VR] (section 3.5.8) in the verification report.
 
-<complexType name="TransformInfoValidityType"> <sequence> <element name="transformObject" type="vr:VerificationResultType" maxOccurs="unbounded" /> </sequence> <attribute name="transformObjectID" type="string" use="required"/> </complexType> 
+<IndividualOCSPReport> [choice]
 
-@transformObjectID [required] 
+If the credential-element in the XAIP contains a revocationValues- or revocationsRefs-element with an OCSP response according to [RFC2560] there will be a vr:IndividualOCSPReport-element according to [OASIS VR] (section 3.5.8) in the verification report.
 
-This attribute allows to unique reference given transformation object. 
+<IndividualTimeStampReport> [choice]
 
-<transformObject> [required] 
+If the credential-element in the XAIP contains a dss:SignatureObject-element with an included dss:Timestamp-element there will be a vr:IndividualTimeStampReport-element according to [OASIS VR] (section 3.5.5) in the verification report.
 
-For each transformObject-element contained in the XAIP there will be transformObject within the verification report, which contains the result of the corresponding verification 
+<EvidenceRecordReport> [choice]
 
-Federal Office for Information Security 
+If the credential-element in the XAIP contains an evidenceRecord-element there will be an tr:EvidenceRecordReport-element according to section 3.1 in the verification report.
 
-18 
+<other> [choice]
 
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
+If the credential-element in the XAIP contains an other-element there will be other verification information. More information on the use of the vr:VerificationResultType may be found in section 3.4 of [OASIS VR]. In the present profile of the XAIP-structure the other-element MUST be omitted.
 
-procedure. More information on the use of the **vr:VerificationResultType** may be found in  section  3.4 of **[OASIS  VR]** . In  the  present  profile  of  the XAIP-structure  the transformInfo-element MUST be omitted. 
+## 4.9 updateSectionValidityType
 
-## **4.8 credentialsSectionValidityType** 
+The tr:updateSectionValidityType is based on the definition of the updateSection-element in [TR-ESOR-F] defined as follows:
 
-The **tr:credentialsSectionValidityType** is based on the definition of the credentialsSectionelement in **[TR-ESOR-F]** defined as follows: 
+<!-- page: 20 -->
 
-<complexType name="credentialsSectionValidityType"> <sequence> <element name="credential" type="tr:credentialValidityType" maxOccurs="unbounded" minOccurs="1"> </element> </sequence> </complexType> 
+```xml
+<complexType name="updateSectionValidityType">
+    <sequence>
+    <element name="prevVersion" type="vr:VerificationResultType" />
+    <element name="placeHolder" type="vr:VerificationResultType" maxOccurs="unbounded" minOccurs="0" />
+    </sequence>
+</complexType>
+```
 
-It contains the following sequence of elements: 
+It contains the following sequence of elements:
 
-<credential> [required, unbounded] 
+<prevVersion> [required]
 
-Contains the result of the verification procedure for a credential-element, which is of type **tr:credentialValidityType** . 
+Indicates whether the indicated previous version exists and is the most recent version within the existing XAIP. More information on the use of the vr:VerificationResultType may be found in section 3.4 of [OASIS VR].
 
-The **tr:credentialValidityType** is defined as follows: 
+<placeHolder> [optional, unbounded]
 
-<complexType name="credentialValidityType"> <sequence> <element name="relatedObjects" maxOccurs="1" minOccurs="0"> <complexType> <sequence> <element name="XPath" type="string" maxOccurs="unbounded" minOccurs="1" /> </sequence> </complexType> </element> <choice> <element ref="vr:DetailedSignatureReport" /> <element ref="vr:IndividualCertificateReport" /> <element ref="vr:IndividualAttributeCertificateReport" /> <element ref="vr:IndividualCRLReport" /> <element ref="vr:IndividualOCSPReport" /> <element ref="vr:IndividualTimeStampReport" /> <element ref="tr:EvidenceRecordReport" /> <element name="other" type="vr:VerificationResultType" /> </choice> </sequence> <attribute name="credentialID" type="string" use=”required”/> </complexType> 
+Indicates whether the corresponding element, which is specified by the placeHolder-element exists within the existing XAIP. More information on the use of the vr:VerificationResultType may be found in section 3.4 of [OASIS VRI].
 
-@credentialID [required] 
+<!-- page: 21 -->
 
-Contains the credentialID-attribute of the current credential object for informational purposes. 
+5. Appendix - XML-Schema-Definition
 
-<relatedObjects> [optional] 
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<schema targetNamespace="http://www.bsi.bund.de/tr-esor/vr/1.2"
+    xmlns="http://www.w3.org/2001/XMLSchema"
+    xmlns:tr="http://www.bsi.bund.de/tr-esor/vr/1.2"
+    xmlns:vr="urn:oasis:names:tc:dss-x:1.0:profiles:verificatioreport:schema#"
+    xmlns:xaip="http://www.bsi.bund.de/tr-esor/xaip/1.2"
+    xmlns:ec="http://www.bsi.bund.de/ecard/api/1.1"
+    xmlns:dss="urn:oasis:names:tc:dss:1.0:core:schema"
+    elementFormDefault="qualified" attributeFormDefault="unqualified">
+    <!-- ===================== -->
+    <!-- Version 1.2 vom 08.07.2016 -->
+    <!-- ===================== -->
+    <import namespace="http://www.bsi.bund.de/ecard/api/1.1"
+    schemaLocation="./deps/eCard.xsd" />
+    <import namespace="urn:oasis:names:tc:dss:1.0:core:schema"
+    schemaLocation="./deps/oasis-dss-core-schema-v1.0-os.xsd" />
+    <import namespace="urn:oasis:names:tc:dss-x:1.0:profiles:verificationreport:schema#" schemaLocation="./deps/oasis-dssx-1.0-profiles-verification-report-csl.xsd" />
+    <!-- ===================== -->
+    <!-- EvidenceRecordValidityType -->
+    <!-- ===================== -->
+    <element name="EvidenceRecordReport"
+    type="tr:EvidenceRecordValidityType" />
+    <complexType name="EvidenceRecordValidityType">
+    <sequence>
+    <element name="FormatOK" type="vr:VerificationResultType" />
+    </element>
+    <element name="Version" type="anyURI" maxOccurs="1"
+    minOccurs="0" />
+    <element name="DigestAlgorithm"
+    type="vr:AlgorithmValidityType"
+    maxOccurs="unbounded"
+    minOccurs="0" />
+    <element name="CryptoInfos" maxOccurs="1" minOccurs="0">
+    <complexType>
+    <sequence>
+    <element name="Attribute"
+    type="vr:AttributeType"
+    maxOccurs="unbounded" minOccurs="1" />
+    </sequence>
+    </complexType>
+    </element>
+    <element name="EncryptionInfo" maxOccurs="1"
+    minOccurs="0">
+    <complexType>
+    <sequence>
+    <element name="EncryptionInfoType"
+```
 
-If the credential-element in the XAIP contains a relatedObjects-attribute there will be a relatedObjects-element in the verification report, which point to the elements in the XAIP using corresponding XPath-expressions. 
+<!-- page: 22 -->
 
-<DetailedSignatureReport> [choice] 
+```xml
+type="vr:AlgorithmValidityType"
+/>
+<element name="EncryptionInfoValue"
+type="dss:AnyType" />
+</sequence>
+</complexType>
+</element>
+<element name="ArchiveTimeStampSequence" maxOccurs="1"
+minOccurs="1">
+<complexType>
+<sequence maxOccurs="unbounded"
+minOccurs="0">
+<element name="ArchiveTimeStampChain">
+<complexType>
+<sequence
+maxOccurs="unbounded"
+minOccurs="0">
+<element
+name="ArchiveTimeStamp"
+type="vr:ArchiveTimeStampValidityType" />
+</sequence>
+</complexType>
+</element>
+</sequence>
+</complexType>
+</element>
+</sequence>
+<attribute name="Id" type="ID" use="optional" />
+</complexType>
+<complexType name="ArchiveTimeStampValidityType">
+<sequence>
+<element name="FormatOK" type="vr:VerificationResultType"
+/>
+<element name="DigestAlgorithm"
+type="vr:AlgorithmValidityType" maxOccurs="1"
+minOccurs="0" />
+<element name="Attributes" maxOccurs="1" minOccurs="0">
+<complexType>
+<sequence>
+<element name="Attribute"
+type="vr:AttributeType"
+maxOccurs="unbounded" minOccurs="1" />
+</sequence>
+</complexType>
+</element>
+<element name="ReducedHashTree" maxOccurs="1"
+minOccurs="0">
+<complexType>
+<sequence maxOccurs="unbounded"
+minOccurs="1">
+<element name="PartialHashTree">
+<complexType>
+<sequence
+maxOccurs="unbounded"
+minOccurs="1">
+<element name="PartialHashTree">
+<complexType>
+<sequence
+minOccurs="1">
+<element
+```
 
-Federal Office for Information Security 
+<!-- page: 23 -->
 
-19 
+```xml
+type="vr:HashValueType" />
+</sequence>
+</complexType>
+</element>
+</sequence>
+</complexType>
+</element>
+<element name="TimeStamp" type="vr:TimeStampValidityType" />
+</sequence>
+<attribute name="Id" type="ID" use="optional" />
+</complexType>
+<complexType name="HashValueType">
+<sequence>
+<element name="HashValue" type="hexBinary" />
+</sequence>
+<attribute name="HashedObject" type="IDREF" use="optional" />
+</complexType>
+<!-- =================== -->
+<!-- XAIPValidityType -->
+<!-- =================== -->
+<element name="XAIPReport" type="tr:XAIPValidityType" />
+<complexType name="XAIPValidityType">
+<sequence>
+<element name="FormatOK" type="vr:VerificationResultType" />
+<element name="packageHeader"
+type="tr:packageHeaderValidityType">
+</element>
+<element name="metaDataSection"
+type="tr:metaDataSectionValidityType" maxOccurs="1"
+minOccurs="0">
+</element>
+<element name="dataObjectsSection"
+type="tr:dataObjectsSectionValidityType" maxOccurs="1"
+minOccurs="0">
+</element>
+<element name="credentialsSection"
+type="tr:credentialsSectionValidityType" maxOccurs="1"
+minOccurs="0">
+</element>
+<element name="updateSection"
+type="tr:updateSectionValidityType" maxOccurs="1"
+minOccurs="0">
+</element>
+</sequence>
+</complexType>
+<complexType name="packageHeaderValidityType">
+<sequence>
+<element name="AOID" type="string" maxOccurs="1" minOccurs="0"
+/>
+```
 
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
+<!-- page: 24 -->
 
-If the credential-element in the XAIP contains a dss:SignatureObject-element with an included ds:Signature, dss:Base64Signature or dss:SignaturePtr there will be a 
+```xml
+<element name="versionManifest" type="tr:versionManifestValidityType" maxOccurs="unbounded" minOccurs="0" />
+    <element name="canonicalizationMethod" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0" />
+    <element name="extension" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0" />
+    </sequence>
+    <attribute name="packageID" type="string" use="required"/>
+</complexType>
+<complexType name="versionManifestValidityType">
+    <sequence>
+    <element name="preservationInfo" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0" />
+    <element name="submissionInfo" type="tr:submissionInfoValidityType" maxOccurs="1" minOccurs="0" />
+    <element name="packageInfoUnit" type="tr:packageInfoUnitValidityType" maxOccurs="unbounded" minOccurs="0"/>
+    <element name="extension" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/>
+    </sequence>
+    <attribute name="VersionID" type="string" use="required"/>
+</complexType>
+<complexType name="submissionInfoValidityType">
+    <sequence>
+    <element name="submissionTime" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0" />
+    <element name="extension" type="vr:VerificationReportType" maxOccurs="1" minOccurs="0">
+    </element>
+    </sequence>
+</complexType>
+<complexType name="packageInfoUnitValidityType">
+    <sequence>
+    <element name="objectPointer" type="vr:VerificationResultType" />
+    <element name="extension" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/>
+    </sequence>
+    <attribute name="packageUnitID" type="string" use="required" />
+</complexType>
+<complexType name="metaDataSectionValidityType">
+    <sequence>
+    <element name="metaDataObject" type="tr:metaDataObjectValidityType" maxOccurs="unbounded">
+    </element>
+    </sequence>
+</complexType>
+<complexType name="metaDataObjectValidityType">
+    <sequence>
+    <element name="dataObjectCheckSum" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/>
+```
 
-vr:DetailedSignatureReport-element according to **[OASIS VR]** (section 3.5) in the verification report. 
+<!-- page: 25 -->
 
-## <IndividualCertificateReport> [choice] 
+```xml
+<element name="category" type="vr:VerificationResultType"
+maxOccurs="1" minOccurs="0"/>
+    <element name="classification" type="vr:VerificationResultType"
+maxOccurs="1" minOccurs="0"/>
+    <element name="content" type="vr:VerificationResultType"
+maxOccurs="1" minOccurs="0"/>
+    </sequence>
+    <attribute name="metaDataID" type="string" use="required" />
+    <attribute name="dataObjectID" type="string" use="required" />
+</complexType>
+<complexType name="dataObjectsSectionValidityType">
+    <sequence>
+    <element name="dataObject" type="tr:dataObjectValidityType"
+maxOccurs="unbounded" />
+    </sequence>
+</complexType>
+<complexType name="dataObjectValidityType">
+    <sequence>
+    <element name="FormatOK" type="vr:VerificationResultType"
+maxOccurs="1" minOccurs="0"/>
+    <element name="checksum" type="vr:VerificationResultType"
+maxOccurs="1" minOccurs="0"/>
+    <element name="transformInfo"
+type="tr:transformInfoValidityType" maxOccurs="1" minOccurs="0"/>
+    </sequence>
+    <attribute name="dataObjectID" type="string" use="required" />
+</complexType>
+<complexType name="transformInfoValidityType">
+    <sequence>
+    <element name="transformObject"
+type="vr:VerificationResultType" maxOccurs="unbounded" />
+    </sequence>
+    <attribute name="transformObjectID" type="string" use="required"/>
+</complexType>
+<complexType name="credentialsSectionValidityType">
+    <sequence>
+    <element name="credential" type="tr:credentialValidityType"
+    maxOccurs="unbounded" minOccurs="1">
+    </element>
+    </sequence>
+</complexType>
+<complexType name="credentialValidityType">
+    <sequence>
+    <element name="relatedObjects" maxOccurs="1" minOccurs="0">
+    <complexType>
+    <sequence>
+    <element name="XPath" type="string"
+    maxOccurs="unbounded" minOccurs="1"></element>
+    </sequence>
+    </complexType>
+</element>
+```
 
-If the credential-element in the XAIP contains a certificateValues- or certificateRefs-element with an X.509-based public key certificate there will be a vr:IndividualCertificateReport-element according to **[OASIS VR]** (section 3.5.6) in the verification report. 
+<!-- page: 26 -->
 
-<IndividualAttributeCertificateReport> [choice] 
-
-If the credential-element in the XAIP contains a certificateValues- or 
-
-certificateRefs-element with an X.509-based attribute certificate there will be a 
-
-vr:IndividualAttributeCertificateReport-element according to **[OASIS VR]** (section 3.5.7) in the verification report. 
-
-## <IndividualCRLReport> [choice] 
-
-If the credential-element in the XAIP contains a revocationValues- or revocationsRefs-element with an X.509-based certificate revocation list there will be a vr:IndividualCRLReport-element according to **[OASIS VR]** (section 3.5.8) in the verification report. 
-
-<IndividualOCSPReport> [choice] 
-
-If the credential-element in the XAIP contains a revocationValues- or revocationsRefs-element with an OCSP response according to **[RFC2560]** there will be a vr:IndividualOCSPReport-element according to **[OASIS VR]** (section 3.5.8) in the verification report. 
-
-<IndividualTimeStampReport> [choice] 
-
-If the credential-element in the XAIP contains a dss:SignatureObject-element with an included dss:Timestamp-element there will be a vr:IndividualTimeStampReport-element according to **[OASIS VR]** (section 3.5.5) in the verification report. 
-
-<EvidenceRecordReport> [choice] 
-
-If the credential-element in the XAIP contains an evidenceRecord-element there will be an tr:EvidenceRecordReport-element according to section 3.1 in the verification report. 
-
-<other> [choice] 
-
-If the credential-element in the XAIP contains an other-element there will be other verification information. More information on the use of the **vr:VerificationResultType** may be found in section 3.4 of **[OASIS VR]** . In the present profile of the XAIP-structure the other-element MUST be omitted. 
-
-## **4.9 updateSectionValidityType** 
-
-The **tr:updateSectionValidityType** is based on the definition of the updateSection-element in **[TR-ESOR-F]** defined as follows: 
-
-Federal Office for Information Security 
-
-20 
-
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
-
-<complexType name="updateSectionValidityType"> <sequence> <element name="prevVersion" type="vr:VerificationResultType" /> <element name="placeHolder" type="vr:VerificationResultType" maxOccurs="unbounded" minOccurs="0" /> 
-
-</sequence> 
-
-</complexType> 
-
-It contains the following sequence of elements: 
-
-<prevVersion> [required] 
-
-Indicates whether the indicated previous version exists and is the most recent version within the existing XAIP.  More information on the use of the **vr:VerificationResultType** may be found in section 3.4 of **[OASIS VR]** . 
-
-<placeHolder> [optional, unbounded] 
-
-Indicates whether the corresponding element, which is specified by the  placeHolderelement  exists  within  the  existing  XAIP.   More  information  on  the  use  of  the **vr:VerificationResultType** may be found in section 3.4 of **[OASIS VR]** . 
-
-Federal Office for Information Security 
-
-21 
-
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
-
-## **5. Appendix - XML-Schema-Definition** 
-
-<?xml version="1.0" encoding="UTF-8"?> 
-
-<schema targetNamespace="http://www.bsi.bund.de/tr-esor/vr/1.2" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tr="http://www.bsi.bund.de/tr-esor/vr/1.2" xmlns:vr="urn:oasis:names:tc:dss- 
-
-x:1.0:profiles:verificationreport:schema#" xmlns:xaip="http://www.bsi.bund.de/tr-esor/xaip/1.2" xmlns:ec="http://www.bsi.bund.de/ecard/api/1.1" xmlns:dss="urn:oasis:names:tc:dss:1.0:core:schema" elementFormDefault="qualified" attributeFormDefault="unqualified"> 
-
-<!-- ======================================= --> <!-- Version 1.2 vom 08.07.2016              --> <!-- ======================================= --> 
-
-<import namespace="http://www.bsi.bund.de/ecard/api/1.1" schemaLocation="./deps/eCard.xsd" /> <import namespace="urn:oasis:names:tc:dss:1.0:core:schema" schemaLocation="./deps/oasis-dss-core-schema-v1.0-os.xsd" /> <import namespace="urn:oasis:names:tc:dssx:1.0:profiles:verificationreport:schema#" schemaLocation="./deps/oasisdssx-1.0-profiles-verification-report-cs1.xsd" /> 
-
-<!-- ========================== --> <!-- EvidenceRecordValidityType --> <!-- ========================== --> 
-
-<element name="EvidenceRecordReport" type="tr:EvidenceRecordValidityType" /> 
-
-<complexType name="EvidenceRecordValidityType"> <sequence> <element name="FormatOK" type="vr:VerificationResultType" /> <element name="Version" type="anyURI" maxOccurs="1" minOccurs="0" /> <element name="DigestAlgorithm" type="vr:AlgorithmValidityType" maxOccurs="unbounded" minOccurs="0" /> <element name="CryptoInfos" maxOccurs="1" minOccurs="0"> <complexType> <sequence> <element name="Attribute" type="vr:AttributeType" 
-
-maxOccurs="unbounded" minOccurs="1" /> </sequence> </complexType> </element> <element name="EncryptionInfo" maxOccurs="1" minOccurs="0"> <complexType> <sequence> <element name="EncryptionInfoType" 
-
-Federal Office for Information Security 
-
-22 
-
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
-
-type="vr:AlgorithmValidityType" 
-
-/> 
-
-<element name="EncryptionInfoValue" type="dss:AnyType" /> </sequence> </complexType> </element> <element name="ArchiveTimeStampSequence" maxOccurs="1" minOccurs="1"> <complexType> <sequence maxOccurs="unbounded" 
-
-minOccurs="0"> 
-
-maxOccurs="unbounded" name="ArchiveTimeStamp" 
-
-<element name="ArchiveTimeStampChain"> <complexType> <sequence minOccurs="0"> <element 
-
-type="vr:ArchiveTimeStampValidityType" /> 
-
-</sequence> </complexType> </element> </sequence> </complexType> </element> </sequence> <attribute name="Id" type="ID" use="optional" /> </complexType> <complexType name="ArchiveTimeStampValidityType"> <sequence> <element name="FormatOK" type="vr:VerificationResultType" /> <element name="DigestAlgorithm" type="vr:AlgorithmValidityType" maxOccurs="1" minOccurs="0" /> <element name="Attributes" maxOccurs="1" minOccurs="0"> <complexType> <sequence> <element name="Attribute" type="vr:AttributeType" maxOccurs="unbounded" minOccurs="1" /> </sequence> </complexType> </element> <element name="ReducedHashTree" maxOccurs="1" minOccurs="0"> <complexType> <sequence maxOccurs="unbounded" minOccurs="1"> <element name="PartialHashTree"> <complexType> <sequence maxOccurs="unbounded"="unbounded""unbounded" minOccurs="1"> <element 
-
-maxOccurs="unbounded"="unbounded""unbounded" name="HashValue" 
-
-Federal Office for Information Security 
-
-23 
-
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
-
-type="vr:HashValueType" /> </sequence> </complexType> </element> </sequence> </complexType> </element> <element name="TimeStamp" type="vr:TimeStampValidityType" /> </sequence> <attribute name="Id" type="ID" use="optional" /> </complexType> <complexType name="HashValueType"> <sequence> <element name="HashValue" type="hexBinary" /> </sequence> <attribute name="HashedObject" type="IDREF" use="optional" /> </complexType> <!-- ================ --> <!-- XAIPValidityType --> <!-- ================ --> <element name="XAIPReport" type="tr:XAIPValidityType" /> <complexType name="XAIPValidityType"> <sequence> <element name="FormatOK" type="vr:VerificationResultType" /> <element name="packageHeader" type="tr:packageHeaderValidityType"> </element> <element name="metaDataSection" type="tr:metaDataSectionValidityType" maxOccurs="1" minOccurs="0"> </element> <element name="dataObjectsSection" type="tr:dataObjectsSectionValidityType" maxOccurs="1" minOccurs="0"> </element> <element name="credentialsSection" type="tr:credentialsSectionValidityType" maxOccurs="1" minOccurs="0"> </element> <element name="updateSection" type="tr:updateSectionValidityType" maxOccurs="1" minOccurs="0"> </element> </sequence> </complexType> <complexType name="packageHeaderValidityType"> <sequence> <element name="AOID" type="string" maxOccurs="1" minOccurs="0" /> 
-
-Federal Office for Information Security 
-
-24 
-
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
-
-<element name="versionManifest" type="tr:versionManifestValidityType" maxOccurs="unbounded" minOccurs="0" /> <element name="canonicalizationMethod" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0" /> <element name="extension" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0" /> </sequence> <attribute name="packageID" type="string" use="required"/> </complexType> <complexType name="versionManifestValidityType"> <sequence> <element name="preservationInfo" type="vr:VerificationResultType"  maxOccurs="1" minOccurs="0" /> <element name="submissionInfo" type="tr:submissionInfoValidityType" maxOccurs="1" minOccurs="0" /> <element name="packageInfoUnit" type="tr:packageInfoUnitValidityType" maxOccurs="unbounded" minOccurs="0"/> <element name="extension" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/> </sequence> <attribute name="VersionID" type="string" use="required"/> </complexType> <complexType name="submissionInfoValidityType"> <sequence> <element name="submissionTime" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0" /> <element name="extension" type="vr:VerificationReportType" maxOccurs="1" minOccurs="0"> </element> </sequence> </complexType> 
-
-<complexType name="packageInfoUnitValidityType"> <sequence> <element name="objectPointer" type="vr:VerificationResultType"/> <element name="extension" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/> </sequence> <attribute name="packageUnitID" type="string" use="required" /> </complexType> 
-
-<complexType name="metaDataSectionValidityType"> <sequence> <element name="metaDataObject" type="tr:metaDataObjectValidityType" maxOccurs="unbounded"> </element> </sequence> </complexType> <complexType name="metaDataObjectValidityType"> <sequence> <element name="dataObjectCheckSum" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/> 
-
-Federal Office for Information Security 
-
-25 
-
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
-
-<element name="category" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/> <element name="classification" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/> <element name="content" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/> </sequence> <attribute name="metaDataID" type="string" use="required" /> <attribute name="dataObjectID" type="string" use="required" /> </complexType> <complexType name="dataObjectsSectionValidityType"> <sequence> <element name="dataObject" type="tr:dataObjectValidityType" maxOccurs="unbounded" /> </sequence> </complexType> <complexType name="dataObjectValidityType"> <sequence> <element name="FormatOK" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/> <element name="checksum" type="vr:VerificationResultType" maxOccurs="1" minOccurs="0"/> <element name="transformInfo" type="tr:transformInfoValidityType" maxOccurs="1" minOccurs="0"/> </sequence> <attribute name="dataObjectID" type="string" use="required" /> </complexType> 
-
-<complexType name="transformInfoValidityType"> <sequence> <element name="transformObject" type="vr:VerificationResultType" maxOccurs="unbounded" /> </sequence> <attribute name="transformObjectID" type="string" use="required"/> </complexType> 
-
-<complexType name="credentialsSectionValidityType"> <sequence> <element name="credential" type="tr:credentialValidityType" maxOccurs="unbounded" minOccurs="1"> </element> </sequence> </complexType> 
-
-<complexType name="credentialValidityType"> <sequence> <element name="relatedObjects" maxOccurs="1" minOccurs="0"> <complexType> <sequence> <element name="XPath" type="string" maxOccurs="unbounded" minOccurs="1"></element> </sequence> </complexType> </element> 
-
-Federal Office for Information Security 
-
-26 
-
-BSI TR-ESOR-VR: Verification Reports for Selected Data Structures 
-
-<choice> <element ref="vr:DetailedSignatureReport" /> <element ref="vr:IndividualCertificateReport" /> <element ref="vr:IndividualAttributeCertificateReport" /> <element ref="vr:IndividualCRLReport" /> <element ref="vr:IndividualOCSPReport" /> <element ref="vr:IndividualTimeStampReport" /> <element ref="tr:EvidenceRecordReport" /> <element name="other" type="vr:VerificationResultType" /> </choice> </sequence> <attribute name="credentialID" type="string" use="required" /> </complexType> <complexType name="updateSectionValidityType"> <sequence> <element name="prevVersion" type="vr:VerificationResultType" /> <element name="placeHolder" type="vr:VerificationResultType" maxOccurs="unbounded" minOccurs="0" /> </sequence> </complexType> </schema> 
-
-Federal Office for Information Security 
-
-27 
-
+```xml
+<choice>
+    <element ref="vr:DetailedSignatureReport" />
+    <element ref="vr:IndividualCertificateReport" />
+    <element ref="vr:IndividualAttributeCertificateReport" />
+    <element ref="vr:IndividualCRIReport" />
+    <element ref="vr:IndividualOCSPReport" />
+    <element ref="vr:IndividualTimeStampReport" />
+    <element ref="tr:EvidenceRecordReport" />
+    <element name="other" type="vr:VerificationResultType" />
+    </choice>
+</sequence>
+<attribute name="credentialID" type="string" use="required" />
+</complexType>
+<complexType name="updateSectionValidityType">
+    <sequence>
+    <element name="prevVersion" type="vr:VerificationResultType" />
+    <element name="placeHolder" type="vr:VerificationResultType" maxOccurs="unbounded" minOccurs="0" />
+    </sequence>
+</complexType>
+</schema>
+```

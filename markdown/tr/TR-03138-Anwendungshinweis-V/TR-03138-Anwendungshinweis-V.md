@@ -1,711 +1,751 @@
-## BSI Technische Richtlinie 03138 Ersetzendes Scannen 
+---
+source: "tr/TR-03138-Anwendungshinweis-V.pdf"
+doc: "TR-03138-Anwendungshinweis-V"
+pages: 19
+sha256: "46edbef1a0faacc32ed008fbc69c3cff65c5b2df03ea587bfa47cc03b83f338e"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 1
+converted: 2026-12-06
+---
 
-Bezeichnung: Ersetzendes Scannen (RESISCAN) Anwendungshinweis V – Exemplarische Verfahrensanweisung Kürzel: BSI TR-03138-V Version: 1.2.1 Datum: 24.06.2020 
+## Inhaltsverzeichnis
 
-Bundesamt für Sicherheit in der Informationstechnik Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 Postfach 20 03 63 53133 Bonn 53133 Bonn Tel.: +49 22899 9582-0 Tel.: +49 228 99 9582-0 E-Mail: resiscan@bsi.bund.de Internet: E-Mail: resiscan@bsi.bund.dehttps://www.bsi.bund.de © Bundesamt für Sicherheit in der Informationstechnik 2020Internet: https://www.bsi.bund.de © Bundesamt für Sicherheit in der Informationstechnik 2016 
+- [Inhaltsverzeichnis](#inhaltsverzeichnis)
+- [1 Einleitung](#1-einleitung)
+- [2.1 Organisatorisches Umfeld](#2-1-organisatorisches-umfeld)
+- [2.2 Rechtliche Rahmenbedingungen](#2-2-rechtliche-rahmenbedingungen)
+- [2.3 Verarbeitete Dokumente](#2-3-verarbeitete-dokumente)
+- [2.4 Nicht verarbeitete Dokumente](#2-4-nicht-verarbeitete-dokumente)
+- [2.5 Der Scanprozess](#2-5-der-scanprozess)
+- [2.5.2.2 Identifikation der zu scannenden Belege (rechtliche bzw. faktische Prüfung)](#2-5-2-2-identifikation-der-zu-scannenden-belege-rechtliche-bzw-faktische-pr-fung)
+- [2.5.2.3 Vorbereitung der zu digitalisierenden Dokumente (technische Prüfung)](#2-5-2-3-vorbereitung-der-zu-digitalisierenden-dokumente-technische-pr-fung)
+- [2.5.3 Scannen](#2-5-3-scannen)
+- [2.5.4 Nachverarbeitung](#2-5-4-nachverarbeitung)
+- [2.6.1 Digitalisierung](#2-6-1-digitalisierung)
+- [2.6.2 Integritätssicherung](#2-6-2-integrit-tssicherung)
+- [2.6.3 Aufbewahrung [bis zur Übergabe an Langzeitspeicher]](#2-6-3-aufbewahrung-bis-zur-bergabe-an-langzeitspeicher)
+- [2.6.4 Umgebung](#2-6-4-umgebung)
+- [3.1 Organisatorische Maßnahmen](#3-1-organisatorische-ma-nahmen)
+- [3.1.3 Abnahme- und Freigabe-Verfahren für Hardware und Software](#3-1-3-abnahme-und-freigabe-verfahren-f-r-hardware-und-software)
+- [3.1.4 Aufrechterhaltung der Informationssicherheit](#3-1-4-aufrechterhaltung-der-informationssicherheit)
+- [3.1.5 Anforderungen beim Outsourcing des Scanprozesses](#3-1-5-anforderungen-beim-outsourcing-des-scanprozesses)
+- [3.2.1 Grundlegende Anforderungen](#3-2-1-grundlegende-anforderungen)
+- [3.2.2 Verpflichtung der Mitarbeiter](#3-2-2-verpflichtung-der-mitarbeiter)
+- [3.2.3 Maßnahmen zur Qualifizierung und Sensibilisierung](#3-2-3-ma-nahmen-zur-qualifizierung-und-sensibilisierung)
+- [3.2.3.3 Schulung des Wartungs- und Administrationspersonals](#3-2-3-3-schulung-des-wartungs-und-administrationspersonals)
+- [3.2.3.4 Sensibilisierung der Mitarbeiter für Informationssicherheit](#3-2-3-4-sensibilisierung-der-mitarbeiter-f-r-informationssicherheit)
+- [3.3 Technische Maßnahmen](#3-3-technische-ma-nahmen)
+- [3.3.1 Grundlegende Sicherheitsmaßnahmen für IT-Systeme](#3-3-1-grundlegende-sicherheitsma-nahmen-f-r-it-systeme)
+- [3.3.2 Zulässige Kommunikationsverbindungen](#3-3-2-zul-ssige-kommunikationsverbindungen)
+- [3.3.3 Schutz vor Schadprogrammen](#3-3-3-schutz-vor-schadprogrammen)
+- [Literaturverzeichnis](#literaturverzeichnis)
 
-Inhaltsverzeichnis 
+<!-- page: 0 -->
 
-## Inhaltsverzeichnis 
+# BSI Technische Richtlinie 03138 Ersetzendes Scannen
 
-|1|Einleitung............................................................................................................................................................................................... 4|
-|---|---|
-|2|Überblick................................................................................................................................................................................................ 5|
-|2.1|Organisatorisches Umfeld....................................................................................................................................................... 5|
-|2.2|Rechtliche Rahmenbedingungen........................................................................................................................................5|
-|2.3|Verarbeitete Dokumente......................................................................................................................................................... 5|
-|2.4|Nicht verarbeitete Dokumente.............................................................................................................................................5|
-|2.5|Der Scanprozess........................................................................................................................................................................... 6|
-|2.5.1|Eingang des Dokumentes.................................................................................................................................................6|
-|2.5.2|Dokumentenvorbereitung...............................................................................................................................................6|
-|2.5.3|Scannen..................................................................................................................................................................................... 7|
-|2.5.4|Nachverarbeitung................................................................................................................................................................. 8|
-|2.5.5|Integritätssicherung............................................................................................................................................................ 9|
-|2.5.6|Aufewahrung [bis zur Übergabe an Langzeitspeicher].....................................................................................9|
-|2.5.7|Vernichtung des Originals................................................................................................................................................9|
-|2.6|Das Scansystem............................................................................................................................................................................ 9|
-|2.6.1|Digitalisierung........................................................................................................................................................................ 9|
-|2.6.2|Integritätssicherung.......................................................................................................................................................... 10|
-|2.6.3|Aufewahrung [bis zur Übergabe an Langzeitspeicher]...................................................................................10|
-|2.6.4|Umgebung............................................................................................................................................................................. 11|
-|3|Maßnahmen....................................................................................................................................................................................... 12|
-|3.1|Organisatorische Maßnahmen...........................................................................................................................................12|
-|3.1.1|Verantwortlichkeiten und Regelungen...................................................................................................................12|
-|3.1.2|Regelungen für Wartungs- und Reparaturarbeiten...........................................................................................13|
-|3.1.3|Abnahme- und Freigabe-Verfahren für Hardware und Software..............................................................14|
-|3.1.4|Aufrechterhaltung der Informationssicherheit...................................................................................................14|
-|3.1.5|Anforderungen beim Outsourcing des Scanprozesses.....................................................................................14|
-|3.2|Personelle Maßnahmen.........................................................................................................................................................15|
-|3.2.1|Grundlegende Anforderungen....................................................................................................................................15|
-|3.2.2<br>3.2.3|Verpfichtung der Mitarbeiter......................................................................................................................................15<br>Maßnahmen zur Qualifzierung und Sensibilisierung.....................................................................................15|
-|3.3|Technische Maßnahmen.......................................................................................................................................................16|
-|3.3.1|Grundlegende Sicherheitsmaßnahmen für IT-Systeme.................................................................................16|
-|3.3.2|Zulässige Kommunikationsverbindungen.............................................................................................................17|
-|3.3.3|Schutz vor Schadprogrammen....................................................................................................................................17|
-|4|Mitgeltende Unterlagen................................................................................................................................................................ 18|
-||Literaturverzeichnis....................................................................................................................................................................... 19|
+Bezeichnung: Ersetzendes Scannen (RESISCAN)
+Anwendungshinweis V – Exemplarische
+Verfahrensanweisung
 
+Kürzel: BSI TR-03138-V
 
+Version: 1.2.1
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Datum: 24.06.2020
 
-3 
+![Figure](images/image_000000_743c9e3f33bb7aad.png)
 
-Einleitung 
+<!-- page: 1 -->
 
-## 1 Einleitung 
+Bundesamt für Sicherheit in der Informationstechnik
 
-_**Hinweis:**_ Das vorliegende Dokument enthält Textbausteine für eine exemplarische Verfahrensanweisung und zielt darauf ab, die Einführung und/oder Durchführung eines ordnungsgemäßen Scanprozesses gemäß der  BSI  Richtlinie  „Ersetzendes  Scannen  (RESISCAN)“ [BSI-TR03138] zu  unterstützen.  Sie  stellt  eine Hilfestellung bei der anwendungsbezogenen Umsetzung der durchzuführenden Maßnahmen entsprechend dem im konkreten Anwendungsbereich ermittelten Schutzbedarf dar. Um die Umsetzung zu erleichtern, ist das Dokument wie ein Template mit Platzhaltern für die jeweilige Institution/Organisation erstellt worden. Abweichungen sind möglich, jedoch wird empfohlen, insbesondere auf Vollständigkeit der Maßnahmen und zu treffenden Regelungen zu achten. 
+Postfach 20 03 63
 
-Das vorliegende Dokument ist die Verfahrensweisung für das ersetzende Scannen bei [Organisation] gemäß [BSI-TR03138]. 
+53133 Bonn
 
-Nur die Leitung der Organisation ist berechtigt Ausführungen und Änderungen der Verfahrensanweisung zu genehmigen, namentlich [Leiter der Organisation]. 
+Tel.: +49 22899 9582-0
 
-Diese Verfahrensanweisung wurde von der Leitung der Organisation am [Datum] von [Name] freigegeben, trägt die Versionsbezeichnung [Versionsbezeichnung] und gilt ab [Datum] bis zu einer Überarbeitung. _**Hinweis:**_ Absatz streichen, sofern nicht anwendbar. 
+E-Mail: resiscan@bsi.bund.de
 
-Die vorliegende Verfahrensanweisung ersetzt die bis dahin geltende Verfahrensanweisung [vorherige Versionsbezeichnung]. 
+Internet: https://www.bsi.bund.de
 
-Diese Verfahrensanweisung dokumentiert die Maßnahmen und Verfahrensschritte, die für den Scanprozess inkl. der Vernichtung der originären Papierbelege in der [Organisation] gelten. 
+© Bundesamt für Sicherheit in der Informationstechnik 2020
 
-Die beschriebenen Maßnahmen und Verfahren sind von allen beteiligten Personen, die an den einzelnen Prozess-Schritten beteiligt sind sowie für diese unterwiesen und autorisiert wurden, zu befolgen. 
+<!-- page: 2 -->
 
-Diese Verfahrensanweisung ist beschränkt auf eine ordnungsmäßige Digitalisierung von Dokumenten mit dem Ziel der Aufrechterhaltung der Beweiskraft des Digitalisats im Vergleich zum Papieroriginal, unter Berücksichtigung der geltenden Ordnungsmäßigkeitsanforderungen. Sonstige im Vergleich zu Papierbelegen analogen Verfahren bleiben unangetastet und gelten weiterhin gemäß der in der [Organisation] getroffenen Regelungen. 
+## Inhaltsverzeichnis
 
-Bundesamt für Sicherheit in der Informationstechnik 
+1 Einleitung......4
 
-4 
+2 Überblick....5
 
-Überblick 
+2.1 Organisatorisches Umfeld....5
 
-## 2 Überblick 
+2.2 Rechtliche Rahmenbedingungen....5
 
-## 2.1 Organisatorisches Umfeld 
+2.3 Verarbeitete Dokumente....5
 
-_**Hinweis:**_ Entsprechende Beschreibung der Organisation samt Branchenbesonderheiten einfügen. 
+2.4 Nicht verarbeitete Dokumente....5
 
-[Kurze Beschreibung der Organisation: Name, Sitz, Rechtsform, Branche, Geschäftszweck.] 
+2.5 Der Scanprozess....6
 
-[Kurze Erläuterung von Branchenbesonderheiten der Organisation bzgl. der Verarbeitung und Aufbewahrung von Dokumenten.] 
+2.5.1 Eingang des Dokumentes....6
 
-[Soweit dies bei bei der Größe der Organisation sinnvoll ist, erfolgt eine kurze Beschreibung der für das ersetzende Scannen relevanten Organisationseinheiten.] 
+2.5.2 Dokumentenvorbereitung....6
 
-In der Institution fallen zu digitalisierende Dokumente in folgenden Organisationseinheiten und Prozess-Schritten an: 
+2.5.3 Scannen....7
 
-- [Organisationseinheit:] [Prozess-Schritt, z. B. Bearbeitung der Eingangspost] 
+2.5.4 Nachverarbeitung....8
 
-- […] 
+2.5.5 Integritätssicherung....9
 
-Die  Digitalisierung findet an nachfolgend beschriebenen Orten statt: 
+2.5.6 Aufbewahrung [bis zur Übergabe an Langzeitspeicher]......9
 
-- [ggf. Adresse, Raum]. 
+2.5.7 Vernichtung des Originals....9
 
-- […] 
+2.6 Das Scansystem....9
 
-Die Ablage der Originaldokumente bis hin zur Vernichtung erfolgt an folgenden Orten: 
+2.6.1 Digitalisierung....9
 
-- [ggf. Adresse, Raum]. 
+2.6.2 Integritätssicherung....10
 
-Die Digitalisierung erfolgt [fallweise/in [täglichen/wöchentlichen/monatlichen] Digitalisierungsläufen]. 
+2.6.3 Aufbewahrung [bis zur Übergabe an Langzeitspeicher]....10
 
-## 2.2 Rechtliche Rahmenbedingungen 
+2.6.4 Umgebung....11
 
-Für das ersetzende Scannen bei [Organisation] sind die folgenden rechtlichen Rahmenbedingungen zu berücksichtigen: 
+3 Maßnahmen....12
 
-- [… siehe auch [BSI-TR03138-R]] 
+3.1 Organisatorische Maßnahmen....12
 
-## 2.3 Verarbeitete Dokumente 
+3.1.1 Verantwortlichkeiten und Regelungen....12
 
-Digitalisiert werden originär in Papierform vorliegende bzw. eingehende Dokumente, die eine Belegfunktion erfüllen und deshalb einer Dokumentations- und Aufbewahrungspflicht unterliegen. 
+3.1.2 Regelungen für Wartungs- und Reparaturarbeiten....13
 
-Dies umfasst insbesondere 
+3.1.3 Abnahme- und Freigabe-Verfahren für Hardware und Software....14
 
-- […] 
+3.1.4 Aufrechterhaltung der Informationssicherheit....14
 
-## 2.4 Nicht verarbeitete Dokumente 
+3.1.5 Anforderungen beim Outsourcing des Scanprozesses....14
 
-Explizit von der Verarbeitung und vor allem von der Vernichtung ausgeschlossen sind Dokumente, denen aufgrund ihrer Beweiskraft, öffentlichen Glaubens oder gesetzlicher Bestimmung im Original besondere Bedeutung zukommt, wie z. B. [notarielle Urkunden, Testate unter Siegelverwendung, Eröffnungsbilanzen und Abschlüsse, Wertpapiere, Zollpapiere mit fluoreszierendem Original-Stempel,  …]. 
+3.2 Personelle Maßnahmen....15
 
-Bundesamt für Sicherheit in der Informationstechnik 
+3.2.1 Grundlegende Anforderungen....15
 
-5 
+3.2.2 Verpflichtung der Mitarbeiter....15
 
-Überblick 
+3.2.3 Maßnahmen zur Qualifizierung und Sensibilisierung....15
 
-Diese werden explizit von der [Erfassung und] Vernichtung ausgenommen. Dafür werden sie [im Rahmen der Dokumentenvorbereitung/bei einer Durchsicht vor der Vernichtung] ausgesondert und geordnet archiviert. Für diese Dokumente erfolgt eine papierbasierte Aufbewahrung des Originaldokuments nach den entsprechenden Regelungen [der Organisation]. In Zweifelsfällen holt der für die Zuordnung der Dokumente zum Scannen zuständige Mitarbeiter[1] Auskunft bei der zuständigen Führungskraft ein. 
+3.3 Technische Maßnahmen....16
 
-## 2.5 Der Scanprozess 
+3.3.1 Grundlegende Sicherheitsmaßnahmen für IT-Systeme....16
 
-Der Prozess für das ersetzende Scannen bei [Organisation] umfasst folgende Schritte: 
+3.3.2 Zulässige Kommunikationsverbindungen....17
 
-- Eingang des Dokumentes 
+3.3.3 Schutz vor Schadprogrammen....17
 
-- Dokumentenvorbereitung 
+4 Mitgeltende Unterlagen....18
 
-- Scannen 
+Literaturverzeichnis....19
 
-- Nachverarbeitung 
+<!-- page: 3 -->
 
-- Integritätssicherung 
+## 1 Einleitung
 
-_**Hinweis:**_ Hinsichtlich der Aufbewahrung (siehe auch Abschnitt 2.6.3) ist zu entscheiden, ob im Rahmen der vorliegenden Verfahrensanweisung die komplette Aufbewahrung während des gesamten Aufbewahrungszeitraumes der Unterlagen oder nur die Aufbewahrung der Unterlagen bis zur Übergabe an ein zur langfristigen Aufbewahrung geeignetes System erfasst wird. 
+Hinweis: Das vorliegende Dokument enthält Textbausteine für eine exemplarische Verfahrensanweisung und zielt darauf ab, die Einführung und/oder Durchführung eines ordnungsgemäßen Scanprozesses gemäß der BSI Richtlinie „Ersetzendes Scannen (RESISCAN)“ [BSI-TR03138] zu unterstützen. Sie stellt eine Hilfestellung bei der anwendungsbezogenen Umsetzung der durchzuführenden Maßnahmen entsprechend dem im konkreten Anwendungsbereich ermittelten Schutzbedarf dar. Um die Umsetzung zu erleichtern, ist das Dokument wie ein Template mit Platzhaltern für die jeweilige Institution/Organisation erstellt worden. Abweichungen sind möglich, jedoch wird empfohlen, insbesondere auf Vollständigkeit der Maßnahmen und zu treffenden Regelungen zu achten.
 
-- Aufbewahrung [bis zur Übergabe an Langzeitspeicher] 
+Das vorliegende Dokument ist die Verfahrensweisung für das ersetzende Scannen bei [Organisation] gemäß [BSI-TR03138].
 
-- Vernichtung des Originals 
+Nur die Leitung der Organisation ist berechtigt Ausführungen und Änderungen der Verfahrensanweisung zu genehmigen, namentlich [Leiter der Organisation].
 
-## 2.5.1 Eingang des Dokumentes 
+Diese Verfahrensanweisung wurde von der Leitung der Organisation am [Datum] von [Name] freigegeben, trägt die Versionsbezeichnung [Versionsbezeichnung] und gilt ab [Datum] bis zu einer Überarbeitung.
 
-Der Scanprozess beginnt mit dem Eingang des papiergebundenen Dokumentes [an Ort]. 
+Hinweis: Absatz streichen, sofern nicht anwendbar.
 
-## 2.5.2 Dokumentenvorbereitung 
+Die vorliegende Verfahrensanweisung ersetzt die bis dahin geltende Verfahrensanweisung [vorherige Versionsbezeichnung].
 
-## 2.5.2.1 Vorsortierung mit Prüfung auf Echtheit 
+Diese Verfahrensanweisung dokumentiert die Maßnahmen und Verfahrensschritte, die für den Scanprozess inkl. der Vernichtung der originären Papierbelege in der [Organisation] gelten.
 
-Der Posteingang wird unter Beachtung der Vollständigkeit (kein Verlust von eingegangenen Sendungen, keine ungeprüfte Vernichtung) vom zuständigen Mitarbeiter geöffnet, gesichtet und nach den organisationsinternen Vorgaben [mit einem Posteingangsstempel versehen,] vorsortiert und [an Ort] abgelegt. 
+Die beschriebenen Maßnahmen und Verfahren sind von allen beteiligten Personen, die an den einzelnen Prozess-Schritten beteiligt sind sowie für diese unterwiesen und autorisiert wurden, zu befolgen.
 
-Bei der Sichtung erfolgt eine Prüfung auf Echtheit und Unversehrtheit der Eingangspost. Liegen Zweifel vor (z. B. fehlender Stempel auf Original; fehlende Unterschriften; fehlende Form; Beschädigungen, z. B. Risse; fehlende Seiten, z. B. erkennbar an durchbrochener fortlaufender Nummerierung), wird das Verfahren bzgl. der betroffenen Dokumente beendet und von einer weiteren Bearbeitung vorläufig abgesehen. Es erfolgt eine Rücksprache mit der zuständigen Führungskraft und bei Bedarf dem Absender des Dokuments. 
+Diese Verfahrensanweisung ist beschränkt auf eine ordnungsmäßige Digitalisierung von Dokumenten mit dem Ziel der Aufrechterhaltung der Beweiskraft des Digitalisats im Vergleich zum Papieroriginal, unter Berücksichtigung der geltenden Ordnungsmäßigkeitsanforderungen. Sonstige im Vergleich zu Papierbelegen analogen Verfahren bleiben unangetastet und gelten weiterhin gemäß der in der [Organisation] getroffenen Regelungen.
 
-- 1 Im Rahmen der vorliegenden Verfahrensanweisung sind unter dem Begriff „Mitarbeiter“ sowohl weibliche als auch männliche Mitarbeiter umfasst. 
+<!-- page: 4 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# 2 Überblick
 
-6 
+## 2.1 Organisatorisches Umfeld
 
-Überblick 
+Hinweis: Entsprechende Beschreibung der Organisation samt Branchenbesonderheiten einfügen.
 
-## 2.5.2.2 Identifikation der zu scannenden Belege (rechtliche bzw. faktische Prüfung) 
+[Kurze Beschreibung der Organisation: Name, Sitz, Rechtsform, Branche, Geschäftszweck.]
 
-Die geöffnete, [gestempelte] und vorsortierte Eingangspost wird hinsichtlich des Belegcharakters der einzelnen Dokumente vom zuständigen Mitarbeiter geprüft. Dabei werden alle gemäß Abschnitt 2.3 zu erfassenden Dokumente für die anschließende Digitalisierung identifiziert und an [Ort] abgelegt. Der dem Schutzbedarf angemessene Zugriffsschutz wird durch […] gewährleistet. 
+[Kurze Erläuterung von Branchenbesonderheiten der Organisation bzgl. der Verarbeitung und Aufbewahrung von Dokumenten.]
 
-Sofern in der Organisation die entsprechenden Dokumente wegen ihrer Belegfunktion bereits digitalisiert wurden und in ihrer originalen Papierversion nach der Digitalisierung noch weitere Informationen (z. B. Notizen/Vermerke) auf diesen angebracht werden, die ebenfalls Belegcharakter haben, so werden diese Dokumente nochmals digitalisiert und als weitere Version des ursprünglichen Originalbelegs aufbewahrt. Der Zusammenhang zwischen den verschiedenen Versionen des Belegs wird durch […] gewährleistet. 
+[Soweit dies bei bei der Größe der Organisation sinnvoll ist, erfolgt eine kurze Beschreibung der für das ersetzende Scannen relevanten Organisationseinheiten.]
 
-Hat der zuständige Mitarbeiter Zweifel am Belegcharakter eines Dokuments, so holt er bei der zuständigen Führungskraft eine entsprechende Auskunft ein. 
+In der Institution fallen zu digitalisierende Dokumente in folgenden Organisationseinheiten und Prozess-Schritten an:
 
-## 2.5.2.3 Vorbereitung der zu digitalisierenden Dokumente (technische Prüfung) 
+• [Organisationseinheit:] [Prozess-Schritt, z. B. Bearbeitung der Eingangspost]
 
-Alle für eine Digitalisierung identifizierten Belege werden durch den zuständigen digitalisierenden Mitarbeiter daraufhin geprüft, ob eine Verarbeitung durch das Digitalisierungsgerät technisch möglich ist und ein originalgetreues Abbild erzeugt werden kann. 
+• [...]
 
-Es wird im Einzelnen geprüft, ob für einen erfolgreichen Scanvorgang vorherige Maßnahmen am Dokument erforderlich sind. Als solche kommen beispielhaft in Frage: 
+Die Digitalisierung findet an nachfolgend beschriebenen Orten statt:
 
-- Lösen von Klammerungen 
+• [ggf. Adresse, Raum].
 
-- Sorgfältiges Sortieren, um die Reihenfolge zu gewährleisten 
+• [...]
 
-- Ordnungsgemäßes Einlegen von Trennblättern 
+Die Ablage der Originaldokumente bis hin zur Vernichtung erfolgt an folgenden Orten:
 
-- Entfernen von Notiz- und Klebezetteln 
+• [ggf. Adresse, Raum].
 
-## 2.5.3 Scannen 
+Die Digitalisierung erfolgt [fallweise/in [täglichen/wöchentlichen/monatlichen] Digitalisierungsläufen].
 
-Der Beginn des Digitalisierungsvorgangs besteht im Auflegen auf das Digitalisierungsgerät bzw. im Einlegen in den Einzug durch den zuständigen Mitarbeiter. 
+## 2.2 Rechtliche Rahmenbedingungen
 
-Der Digitalisierungsvorgang endet mit der Ausgabe des digitalen Mediums und der Speicherung [auf dem Export-Datenpfad/...]. Darüber hinaus sind folgende Details zu berücksichtigen: 
+Für das ersetzende Scannen bei [Organisation] sind die folgenden rechtlichen Rahmenbedingungen zu berücksichtigen:
 
-- […] 
+• [... siehe auch [BSI-TR03138-R]]
 
-Vor der Digitalisierung prüft der zuständige Mitarbeiter, ob alle erforderlichen Hard- und Softwarekomponenten betriebsbereit sind und die vorgegebenen Grundeinstellungen am Digitalisierungsgerät eingestellt sind. 
+## 2.3 Verarbeitete Dokumente
 
-Es wird sichergestellt, dass keine unzulässigen Kompressionsverfahren (siehe Anforderung A.SC.12 in [BSI TR-03138]) eingesetzt werden. 
+Digitalisiert werden originär in Papierform vorliegende bzw. eingehende Dokumente, die eine Belegfunktion erfüllen und deshalb einer Dokumentations- und Aufbewahrungspflicht unterliegen.
 
-Die Grundeinstellungen für die Digitalisierung sind folgendermaßen definiert: 
+Dies umfasst insbesondere
 
-- [...] 
+• [...]
 
-- Zielformat: [PDF/TIFF/...] 
+## 2.4 Nicht verarbeitete Dokumente
 
-- Auflösung: [X] dpi 
+Explizit von der Verarbeitung und vor allem von der Vernichtung ausgeschlossen sind Dokumente, denen aufgrund ihrer Beweiskraft, öffentlichen Glaubens oder gesetzlicher Bestimmung im Original besondere Bedeutung zukommt, wie z. B. [notarielle Urkunden, Testate unter Siegelverwendung, Eröffnungsbilanzen und Abschlüsse, Wertpapiere, Zollpapiere mit fluoreszierendem Original-Stempel, ...].
 
-- [Farbscan/Graustufenscan/Schwarz-Weiß-Scan] mit [Einstellung] 
+<!-- page: 5 -->
 
-- Kontrast: [Einstellungen zu Kontrast] 
+Diese werden explizit von der [Erfassung und] Vernichtung ausgenommen. Dafür werden sie [im Rahmen der Dokumentenvorbereitung/bei einer Durchsicht vor der Vernichtung] ausgesondert und geordnet archiviert. Für diese Dokumente erfolgt eine papierbasierte Aufbewahrung des Originaldokuments nach den entsprechenden Regelungen [der Organisation]. In Zweifelsfällen holt der für die Zuordnung der Dokumente zum Scannen zuständige Mitarbeiter $ ^{1} $  Auskunft bei der zuständigen Führungskraft ein.
 
-- [Automatischer/manueller] und [einseitiger/beidseitiger] Einzug 
+## 2.5 Der Scanprozess
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Der Prozess für das ersetzende Scannen bei [Organisation] umfasst folgende Schritte:
 
-7 
+• Eingang des Dokumentes
 
-Überblick 
+• Dokumentenvorbereitung
 
-- Durch […] ist sichergestellt, dass keine unzulässigen Kompressionsverfahren[2] eingesetzt werden. 
+- Scannen
 
-- […] 
+- Nachverarbeitung
 
-Der Umgang mit Vorder-/Rückseite ist wie folgt geregelt: 
+- Integritätssicherung
 
-- [Es wird immer Vor- und Rückseite gescannt] 
+Hinweis: Hinsichtlich der Aufbewahrung (siehe auch Abschnitt 2.6.3) ist zu entscheiden, ob im Rahmen der vorliegenden Verfahrensanweisung die komplette Aufbewahrung während des gesamten Aufbewahrungszeitraumes der Unterlagen oder nur die Aufbewahrung der Unterlagen bis zur Übergabe an ein zur langfristigen Aufbewahrung geeignetes System erfasst wird.
 
-- [Die Rückseite wird nur dann nicht gescannt, wenn sie leer ist] 
+• Aufbewahrung [bis zur Übergabe an Langzeitspeicher]
 
-- […] 
+• Vernichtung des Originals
 
-Die Zwischenablage und Benennung der erzeugten Scandateien ist wie folgt geregelt: 
+### 2.5.1 Eingang des Dokumentes
 
-Ablageort/Verzeichnis: [...] 
+Der Scanprozess beginnt mit dem Eingang des papiergebundenen Dokumentes [an Ort].
 
-- Namenskonvention: [...] 
+### 2.5.2 Dokumentenvorbereitung
 
-- […] 
+#### 2.5.2.1 Vorsortierung mit Prüfung auf Echtheit
 
-## 2.5.4 Nachverarbeitung 
+Der Posteingang wird unter Beachtung der Vollständigkeit (kein Verlust von eingegangenen Sendungen, keine ungeprüfte Vernichtung) vom zuständigen Mitarbeiter geöffnet, gesichtet und nach den organisationsinternen Vorgaben [mit einem Posteingangsstempel versehen,] vorsortiert und [an Ort] abgelegt.
 
-Nach dem Scanvorgang werden die Papieroriginale vollständig und in unveränderter Ordnung zum Zwecke der Kontrolle und der weiteren Behandlung in einer gegen unbefugten Zugriff geschützten Weise [an Ort] abgelegt. 
+Bei der Sichtung erfolgt eine Prüfung auf Echtheit und Unversehrtheit der Eingangspost. Liegen Zweifel vor (z. B. fehlender Stempel auf Original; fehlende Unterschriften; fehlende Form; Beschädigungen, z. B. Risse; fehlende Seiten, z. B. erkennbar an durchbrochener fortlaufender Nummerierung), wird das Verfahren bzgl. der betroffenen Dokumente beendet und von einer weiteren Bearbeitung vorläufig abgesehen. Es erfolgt eine Rücksprache mit der zuständigen Führungskraft und bei Bedarf dem Absender des Dokuments.
 
-Der zuständige Mitarbeiter stellt unmittelbar im Anschluss an die Digitalisierung sicher, dass jeder Papierbeleg genau einmal gescannt wurde (Vollständigkeit und Existenz der digitalisierten Kopie). Dies ist insbesondere bei mehrseitigen Originaldokumenten von Bedeutung, wobei auch auf die fortlaufende Nummerierung der Seiten geachtet wird. Fehlende digitale Dokumente werden erneut der Digitalisierung zugeführt, Mehrfachdigitalisierungen werden bis auf eine Kopie gelöscht oder entsprechend als Kopie gekennzeichnet und von einer doppelten Weiterverarbeitung ausgeschlossen. 
+1 Im Rahmen der vorliegenden Verfahrensanweisung sind unter dem Begriff „Mitarbeiter“ sowohl weibliche als auch männliche Mitarbeiter umfasst.
 
-Der zuständige Mitarbeiter überprüft zudem auf bildlich und inhaltlich korrekte Übertragung des Inhalts des papierbasierten zum digitalen Dokument, um einem Informationsverlust oder Informationsveränderungen vorzubeugen (Lesbarkeits- und Plausibilitätskontrolle). 
+<!-- page: 6 -->
 
-Hierbei erfolgt eine [vollständige/stichprobenartige] Sichtkontrolle[, die mindestens x % der verarbeiteten Dokumente umfasst]. 
+## 2.5.2.2 Identifikation der zu scannenden Belege (rechtliche bzw. faktische Prüfung)
 
-Fehlerhafte digitale Dokumente werden erneut der Digitalisierung zugeführt, Mehrfachdigitalisierungen werden bis auf eine Ausfertigung gelöscht oder entsprechend als Kopie gekennzeichnet und von einer doppelten Weiterverarbeitung ausgeschlossen. 
+Die geöffnete, [gestempelte] und vorsortierte Eingangspost wird hinsichtlich des Belegcharakters der einzelnen Dokumente vom zuständigen Mitarbeiter geprüft. Dabei werden alle gemäß Abschnitt 2.3 zu erfassenden Dokumente für die anschließende Digitalisierung identifiziert und an [Ort] abgelegt. Der dem Schutzbedarf angemessene Zugriffsschutz wird durch [...] gewährleistet.
 
-Eine unautorisierte manuelle Veränderung des Scanproduktes ist ausgeschlossen, da […]. 
+Sofern in der Organisation die entsprechenden Dokumente wegen ihrer Belegfunktion bereits digitalisiert wurden und in ihrer originalen Papierversion nach der Digitalisierung noch weitere Informationen (z. B. Notizen/Vermerke) auf diesen angebracht werden, die ebenfalls Belegcharakter haben, so werden diese Dokumente nochmals digitalisiert und als weitere Version des ursprünglichen Originalbelegs aufbewahrt. Der Zusammenhang zwischen den verschiedenen Versionen des Belegs wird durch [...] gewährleistet.
 
-Das Scanergebnis in Form des digitalisierten Belegs wird im Zuge der Nachverarbeitung um folgende Indexund Metadaten angereichert: 
+Hat der zuständige Mitarbeiter Zweifel am Belegcharakter eines Dokuments, so holt er bei der zuständigen Führungskraft eine entsprechende Auskunft ein.
 
-- […] 
+## 2.5.2.3 Vorbereitung der zu digitalisierenden Dokumente (technische Prüfung)
 
-- 2 Unzulässig wären insbesondere Bildkompressionsverfahren auf Basis von „Pattern Matching & Substitution“ oder „Soft Pattern Matching“, wie sie beispielsweise beim JBIG2 Format gemäß ISO/IEC 14492 genutzt werden. 
+Alle für eine Digitalisierung identifizierten Belege werden durch den zuständigen digitalisierenden Mitarbeiter daraufhin geprüft, ob eine Verarbeitung durch das Digitalisierungsgerät technisch möglich ist und ein originalgetreues Abbild erzeugt werden kann.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Es wird im Einzelnen geprüft, ob für einen erfolgreichen Scanvorgang vorherige Maßnahmen am Dokument erforderlich sind. Als solche kommen beispielhaft in Frage:
 
-8 
+- Lösen von Klammerungen
 
-Überblick 
+• Sorgfältiges Sortieren, um die Reihenfolge zu gewährleisten
 
-## 2.5.5 Integritätssicherung 
+• Ordnungsgemäßes Einlegen von Trennblättern
 
-Die Integrität der digitalen Beleg-Kopie mit dem Beleg-Original wird durch Anwendung folgender technischer und organisatorischer Maßnahmen abgesichert: 
+• Entfernen von Notiz- und Klebezetteln
 
-- […] 
+## 2.5.3 Scannen
 
-Die Verkehrsfähigkeit der digitalen Beleg-Kopien ist durch […] gewährleistet. 
+Der Beginn des Digitalisierungsvorgangs besteht im Auflegen auf das Digitalisierungsgerät bzw. im Einlegen in den Einzug durch den zuständigen Mitarbeiter.
 
-## 2.5.6 Aufbewahrung [bis zur Übergabe an Langzeitspeicher] 
+Der Digitalisierungsvorgang endet mit der Ausgabe des digitalen Mediums und der Speicherung [auf dem Export-Datenpfad/...]. Darüber hinaus sind folgende Details zu berücksichtigen:
 
-Die digitalisierten Belege werden unter Verwendung der in Abschnitt 2.6 beschriebenen Systeme bis [zum Ende der Aufbewahrungszeit/zur Übergabe der Unterlagen an ein für die langfristige Aufbewahrung geeignetes System] (vgl. Abschnitt 2.2) aufbewahrt. Die Verfügbarkeit, Auffindbarkeit und Lesbarkeit wird durch folgende Maßnahmen sichergestellt: 
+• [...]
 
-- […] 
+Vor der Digitalisierung prüft der zuständige Mitarbeiter, ob alle erforderlichen Hard- und Softwarekomponenten betriebsbereit sind und die vorgegebenen Grundeinstellungen am Digitalisierungsgerät eingestellt sind.
 
-- Insbesondere erfolgt eine Löschung der digitalen Archivbestände nicht vor Ablauf der Aufbewahrungsfrist. Sie ist nach Prüfung der Aufbewahrungsfristen ausschließlich von den dafür zuständigen Mitarbeitern zu autorisieren und von zuständigen Mitarbeitern durchzuführen. 
+Es wird sichergestellt, dass keine unzulässigen Kompressionsverfahren (siehe Anforderung A.SC.12 in [BSI TR-03138]) eingesetzt werden.
 
-## 2.5.7 Vernichtung des Originals 
+Die Grundeinstellungen für die Digitalisierung sind folgendermaßen definiert:
 
-Die Vernichtung der digitalisierten Papierbelege erfolgt in einem zeitlich festgelegten Turnus, und zwar [täglich/wöchentlich/monatlich/...] für alle Papierbelege mit einem Alter von mehr als [einem Tag/einer Woche/einem Monat]. Sie wird vom zuständigen Mitarbeiter autorisiert und vom zuständigen Mitarbeiter durchgeführt. 
+• [...]
 
-In keinem Falle erfolgt eine Vernichtung vor dem Durchlaufen aller in der vorliegenden Verfahrensdokumentation dargestellten Schritte inkl. mindestens eines durchgeführten Backup-Laufes. 
+• Zielformat: [PDF/TIFF/...]
 
-Bei der Vernichtung werden datenschutzrechtliche Aspekte berücksichtigt, indem [alle Belege/alle Belege mit Personenbezug] vollständig nach den Empfehlungen des Datenschutzes je nach Vertraulichkeitsstufe geschreddert werden. 
+• Auflösung: [X] dpi
 
-## 2.6 Das Scansystem 
+• [Farbscan/Graustufenscan/Schwarz-Weiß-Scan] mit [Einstellung]
 
-Das Scansystem umfasst die nachfolgend aufgeführten Hardware- und Softwarekomponenten zur Digitalisierung, Integritätssicherung und Aufbewahrung. 
+• Kontrast: [Einstellungen zu Kontrast]
 
-## 2.6.1 Digitalisierung 
+• [Automatischer/manueller] und [einseitiger/beidseitiger] Einzug
 
-Für die Digitalisierung kommt folgende Hardware zum Einsatz: 
+<!-- page: 7 -->
 
-- […] 
+- Durch [...] ist sichergestellt, dass keine unzulässigen Kompressionsverfahren$ ^{2} $ eingesetzt werden.
 
-Weitere Angaben über die eingesetzte Hardware der Digitalisierung sind [...] zu entnehmen. 
+• [...]
 
-Für die Digitalisierung kommt folgende Software zum Einsatz: 
+Der Umgang mit Vorder-/Rückseite ist wie folgt geregelt:
 
-- […] 
+• [Es wird immer Vor- und Rückseite gescannt]
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• [Die Rückseite wird nur dann nicht gescannt, wenn sie leer ist]
 
-9 
+• [...]
 
-Überblick 
+Die Zwischenablage und Benennung der erzeugten Scandateien ist wie folgt geregelt:
 
-Weitere Angaben über die eingesetzte Software der Digitalisierung sind [...] zu entnehmen. 
+Ablageort/Verzeichnis: [...]
 
-## 2.6.2 Integritätssicherung 
+• Namenskonvention: [...]
 
-Die Integrität des Scanproduktes wird durch Anwendung der folgenden technischen und organisatorischen Maßnahmen abgesichert: 
+• [...]
 
-- […] 
+## 2.5.4 Nachverarbeitung
 
-Für die Integritätssicherung der Scanprodukte kommt folgende Hardware zum Einsatz: 
+Nach dem Scanvorgang werden die Papieroriginale vollständig und in unveränderter Ordnung zum Zwecke der Kontrolle und der weiteren Behandlung in einer gegen unbefugten Zugriff geschützten Weise [an Ort] abgelegt.
 
-- […] 
+Der zuständige Mitarbeiter stellt unmittelbar im Anschluss an die Digitalisierung sicher, dass jeder Papierbeleg genau einmal gescannt wurde (Vollständigkeit und Existenz der digitalisierten Kopie). Dies ist insbesondere bei mehrseitigen Originaldokumenten von Bedeutung, wobei auch auf die fortlaufende Nummerierung der Seiten geachtet wird. Fehlende digitale Dokumente werden erneut der Digitalisierung zugeführt, Mehrfachdigitalisierungen werden bis auf eine Kopie gelöscht oder entsprechend als Kopie gekennzeichnet und von einer doppelten Weiterverarbeitung ausgeschlossen.
 
-Weitere Angaben über die eingesetzte Hardware zur Integritätssicherung sind [...] zu entnehmen. 
+Der zuständige Mitarbeiter überprüft zudem auf bildlich und inhaltlich korrekte Übertragung des Inhalts des papierbasierten zum digitalen Dokument, um einem Informationsverlust oder Informationsveränderungen vorzubeugen (Lesbarkeits- und Plausibilitätskontrolle).
 
-Für die Integritätssicherung der Scanprodukte kommt folgende Software zum Einsatz: 
+Hierbei erfolgt eine [vollständige/stichprobenartige] Sichtkontrolle[, die mindestens x % der verarbeiteten Dokumente umfasst].
 
-- […] 
+Fehlerhafte digitale Dokumente werden erneut der Digitalisierung zugeführt, Mehrfachdigitalisierungen werden bis auf eine Ausfertigung gelöscht oder entsprechend als Kopie gekennzeichnet und von einer doppelten Weiterverarbeitung ausgeschlossen.
 
-Weitere Angaben über die eingesetzte Software zur Integritätssicherung sind [...] zu entnehmen. 
+Eine unautorisierte manuelle Veränderung des Scanproduktes ist ausgeschlossen, da [...].
 
-Für den Schutz der Integrität der in den Scanprozess involvierten Systeme sind die in Abschnitt 3.3.3 näher erläuterten Maßnahmen vorgesehen. 
+Das Scanergebnis in Form des digitalisierten Belegs wird im Zuge der Nachverarbeitung um folgende Index- und Metadaten angereichert:
 
-## 2.6.3 Aufbewahrung [bis zur Übergabe an Langzeitspeicher] 
+• [...]
 
-Für die Aufbewahrung der digitalisierten Belege [bis zur Übergabe an ein für die langfristige Aufbewahrung geeignetes System] kommt folgende Hardware zum Einsatz: 
+2 Unzulässig wären insbesondere Bildkompressionsverfahren auf Basis von „Pattern Matching & Substitution“ oder „Soft Pattern Matching“, wie sie beispielsweise beim JBIG2 Format gemäß ISO/IEC 14492 genutzt werden.
 
-- […] 
+<!-- page: 8 -->
 
-Weitere Angaben über die für die Aufbewahrung der digitalisierten Belege eingesetzte Hardware sind  [...] zu entnehmen. 
+# 2.5.5 Integritätssicherung
 
-Für die Aufbewahrung der digitalisierten Belege kommt folgende Software zum Einsatz: 
+Die Integrität der digitalen Beleg-Kopie mit dem Beleg-Original wird durch Anwendung folgender technischer und organisatorischer Maßnahmen abgesichert:
 
-- […] 
+• [...]
 
-Weitere Angaben über die für die Aufbewahrung der digitalisierten Belege eingesetzte Software sind  [...] zu entnehmen. 
+Die Verkehrsfähigkeit der digitalen Beleg-Kopien ist durch [...] gewährleistet.
 
-Details zum Speichermedium für die digitalisierten Belege sowie deren Ablage sind [...] zu entnehmen. 
+# 2.5.6 Aufbewahrung [bis zur Übergabe an Langzeitspeicher]
 
-_**Hinweis:**_ Sofern im Rahmen der vorliegenden Verfahrensdokumentation die zuverlässige, langfristige Aufbewahrung berücksichtigt wird, müssen beispielsweise auch entsprechende Festlegungen zu Backups getroffen werden. 
+Die digitalisierten Belege werden unter Verwendung der in Abschnitt 2.6 beschriebenen Systeme bis [zum Ende der Aufbewahrungszeit/zur Übergabe der Unterlagen an ein für die langfristige Aufbewahrung geeignetes System] (vgl. Abschnitt 2.2) aufbewahrt. Die Verfügbarkeit, Auffindbarkeit und Lesbarkeit wird durch folgende Maßnahmen sichergestellt:
 
-Die gespeicherten Belege werden durch folgende Verfahren einem systematischen Backup- Prozess unterzogen, damit im Falle eines Ausfalls des Speichermediums jederzeit eine vollständige und verlustfreie Wiederherstellung der Daten im Archivsystem erreicht werden kann: 
+• [...]
 
-- [technische Verfahren der Absicherung, z. B. tägliche Spiegelung] 
+- Insbesondere erfolgt eine Löschung der digitalen Archivbestände nicht vor Ablauf der Aufbewahrungsfrist. Sie ist nach Prüfung der Aufbewahrungsfristen ausschließlich von den dafür zuständigen Mitarbeitern zu autorisieren und von zuständigen Mitarbeitern durchzuführen.
 
-- [Backup-Verfahren; Turnus und Logik der Backups] 
+# 2.5.7 Vernichtung des Originals
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Die Vernichtung der digitalisierten Papierbelege erfolgt in einem zeitlich festgelegten Turnus, und zwar [täglich/wöchentlich/monatlich/...] für alle Papierbelege mit einem Alter von mehr als [einem Tag/einer Woche/einem Monat]. Sie wird vom zuständigen Mitarbeiter autorisiert und vom zuständigen Mitarbeiter durchgeführt.
 
-10 
+In keinem Falle erfolgt eine Vernichtung vor dem Durchlaufen aller in der vorliegenden Verfahrensdokumentation dargestellten Schritte inkl. mindestens eines durchgeführten Backup-Laufes.
 
-Überblick 
+Bei der Vernichtung werden datenschutzrechtliche Aspekte berücksichtigt, indem [alle Belege/alle Belege mit Personenbezug] vollständig nach den Empfehlungen des Datenschutzes je nach Vertraulichkeitsstufe geschreddert werden.
 
-Sowohl bei Ersteinrichtung als auch turnusmäßig ([monatlich/halbjährlich/jährlich]) erfolgt ein Funktionsfähigkeitstest des Backup- und Wiederherstellungsverfahrens. 
+# 2.6 Das Scansystem
 
-Sowohl bei Ersteinrichtung als auch turnusmäßig ([monatlich/halbjährlich/jährlich]) erfolgt ein stichprobenartiger Lesbarkeitstest von digitalisierten Belegen im Archivsystem. 
+Das Scansystem umfasst die nachfolgend aufgeführten Hardware- und Softwarekomponenten zur Digitalisierung, Integritätssicherung und Aufbewahrung.
 
-[Durch folgende Maßnahmen/Aus folgenden Gründen] ist sichergestellt, dass die Zuverlässigkeit der Speicherung im Hinblick auf den Schutzbedarf der Datenobjekte angemessen ist: 
+## 2.6.1 Digitalisierung
 
-- [...] 
+Für die Digitalisierung kommt folgende Hardware zum Einsatz:
 
-## 2.6.4 Umgebung 
+• [...]
 
-Die Software für die Digitalisierung, Integritätssicherung und Aufbewahrung der digitalisierten Belege läuft in folgender Systemumgebung: 
+Weitere Angaben über die eingesetzte Hardware der Digitalisierung sind [...] zu entnehmen.
 
-- […] 
+Für die Digitalisierung kommt folgende Software zum Einsatz:
 
-Weitere Angaben über die Umgebung der eingesetzten Software sind [...] zu entnehmen. 
+• [...]
 
-Für die eingesetzten Hard- und Software-Komponenten liegen folgende Softwarebescheinigungen oder Zertifikate vor, die auch Teil des Auswahlprozesses dieser Komponenten waren: 
+<!-- page: 9 -->
 
-- […] 
+Weitere Angaben über die eingesetzte Software der Digitalisierung sind [...] zu entnehmen.
 
-Angaben über die notwendige Einsatzumgebung der eingesetzten Software sind [...] zu entnehmen. 
+## 2.6.2 Integritätssicherung
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Die Integrität des Scanproduktes wird durch Anwendung der folgenden technischen und organisatorischen Maßnahmen abgesichert:
 
-11 
+• [...]
 
-Maßnahmen 
+Für die Integritätssicherung der Scanprodukte kommt folgende Hardware zum Einsatz:
 
-## 3 Maßnahmen 
+• [...]
 
-## 3.1 Organisatorische Maßnahmen 
+Weitere Angaben über die eingesetzte Hardware zur Integritätssicherung sind [...] zu entnehmen.
 
-## 3.1.1 Verantwortlichkeiten und Regelungen 
+Für die Integritätssicherung der Scanprodukte kommt folgende Software zum Einsatz:
 
-Die nachfolgend aufgeführten Mitarbeiter sind zur Durchführung der einzelnen Verarbeitungsschritte eingewiesen und verantwortlich: 
+• [...]
 
-- [...] 
+Weitere Angaben über die eingesetzte Software zur Integritätssicherung sind [...] zu entnehmen.
 
-## 3.1.1.1 Dokumentenvorbereitung 
+Für den Schutz der Integrität der in den Scanprozess involvierten Systeme sind die in Abschnitt 3.3.3 näher erläuterten Maßnahmen vorgesehen.
 
-Die Dokumentenvorbereitung wird durchgeführt von: 
+## 2.6.3 Aufbewahrung [bis zur Übergabe an Langzeitspeicher]
 
-- [Name, Vorname, ggf. Personalnummer  oder Funktion in der Organisation] 
+Für die Aufbewahrung der digitalisierten Belege [bis zur Übergabe an ein für die langfristige Aufbewahrung geeignetes System] kommt folgende Hardware zum Einsatz:
 
-## 3.1.1.2 Scannen 
+• [...]
 
-Der Digitalisierungsvorgang wird durchgeführt von: 
+Weitere Angaben über die für die Aufbewahrung der digitalisierten Belege eingesetzte Hardware sind [...] zu entnehmen.
 
-- [Name, Vorname, ggf. Personalnummer  oder Funktion in der Organisation] 
+Für die Aufbewahrung der digitalisierten Belege kommt folgende Software zum Einsatz:
 
-## 3.1.1.3 Nachverarbeitung 
+• [...]
 
-Die Nachverarbeitung, die insbesondere die Vollständigkeits-/Lesbarkeits- und Plausibilitätskontrolle umfasst, wird durchgeführt von: 
+Weitere Angaben über die für die Aufbewahrung der digitalisierten Belege eingesetzte Software sind [...] zu entnehmen.
 
-- [Name, Vorname, ggf. Personalnummer oder Funktion in der Organisation] 
+Details zum Speichermedium für die digitalisierten Belege sowie deren Ablage sind [...] zu entnehmen.
 
-_**Hinweis:**_ Sofern  besonders  schutzwürdige  Dokumente  verarbeitet  werden  und  hierfür  gesonderte Regelungen vorgesehen sind, sind die folgenden Passagen relevant. 
+Hinweis: Sofern im Rahmen der vorliegenden Verfahrensdokumentation die zuverlässige, langfristige Aufbewahrung berücksichtigt wird, müssen beispielsweise auch entsprechende Festlegungen zu Backups getroffen werden.
 
-Es ist nur folgenden Personen gestattet die Digitalisierung, Vollständigkeits-/Lesbarkeits- und Plausibilitätskontrolle sowie Nachverarbeitung und Aufbewahrung von Dokumenten mit Belegfunktion, die laut organisationsinterner Vorgaben als besonders schutzwürdig gelten, vorzunehmen: 
+Die gespeicherten Belege werden durch folgende Verfahren einem systematischen Backup- Prozess unterzogen, damit im Falle eines Ausfalls des Speichermediums jederzeit eine vollständige und verlustfreie Wiederherstellung der Daten im Archivsystem erreicht werden kann:
 
-- [Name, Vorname, ggf. Personalnummer oder Funktion in der Organisation] 
+• [technische Verfahren der Absicherung, z. B. tägliche Spiegelung]
 
-In diesen Fällen erfolgt die Ablage [auf einem gesonderten Export-Datenpfad welcher zur Sicherstellung dient/...], wobei der Zugang nur folgenden Personen gestattet ist: 
+• [Backup-Verfahren; Turnus und Logik der Backups]
 
-- […] 
+<!-- page: 10 -->
 
-Hierbei ist der Zugriff durch folgende Maßnahmen geschützt: 
+Sowohl bei Ersteinrichtung als auch turnusmäßig ([monatlich/halbjährlich/jährlich]) erfolgt ein Funktionsfähigkeitstest des Backup- und Wiederherstellungsverfahrens.
 
-- […] 
+Sowohl bei Ersteinrichtung als auch turnusmäßig ([monatlich/halbjährlich/jährlich]) erfolgt ein stichprobenartiger Lesbarkeitstest von digitalisierten Belegen im Archivsystem.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+[Durch folgende Maßnahmen/Aus folgenden Gründen] ist sichergestellt, dass die Zuverlässigkeit der Speicherung im Hinblick auf den Schutzbedarf der Datenobjekte angemessen ist:
 
-12 
+• [...]
 
-Maßnahmen 
+## 2.6.4 Umgebung
 
-## 3.1.1.4 Integritätssicherung 
+Die Software für die Digitalisierung, Integritätssicherung und Aufbewahrung der digitalisierten Belege läuft in folgender Systemumgebung:
 
-Die Integritätssicherung wird durchgeführt von: 
+• [...]
 
-- [Name, Vorname, ggf. Personalnummer oder Funktion in der Organisation bzw. im System] 
+Weitere Angaben über die Umgebung der eingesetzten Software sind [...] zu entnehmen.
 
-## 3.1.1.5 Geeignete Aufbewahrung [bis zur Übergabe an Langzeitspeicher] 
+Für die eingesetzten Hard- und Software-Komponenten liegen folgende Softwarebescheinigungen oder Zertifikate vor, die auch Teil des Auswahlprozesses dieser Komponenten waren:
 
-Die Aufbewahrung der Dokumente [bis zur Übergabe an Langzeitspeicher] wird verantwortet von: 
+• [...]
 
-- [Name, Vorname, ggf. Personalnummer oder Funktion in der Organisation] 
+Angaben über die notwendige Einsatzumgebung der eingesetzten Software sind [...] zu entnehmen.
 
-## 3.1.1.6 Vernichtung des Originals 
+<!-- page: 11 -->
 
-Die Freigabe zur Vernichtung der Dokumente erfolgt durch 
+# 3 Maßnahmen
 
-- [Name, Vorname, ggf. Personalnummer oder Funktion in der Organisation] 
+## 3.1 Organisatorische Maßnahmen
 
-Die tatsächliche Vernichtung der originalen Dokumente erfolgt durch [Interne Stelle/Externen Dienstleister] und wird verantwortet von 
+### 3.1.1 Verantwortlichkeiten und Regelungen
 
-- [Name, Vorname, ggf. Personalnummer oder Funktion in der Organisation] 
+Die nachfolgend aufgeführten Mitarbeiter sind zur Durchführung der einzelnen Verarbeitungsschritte eingewiesen und verantwortlich:
 
-Der externe Dienstleister ist von [Name] unter der Registrierungsnummer […] zertifiziert. 
+• [...]
 
-Die Freigabe zur Löschung der digitalen Archivbestände erfolgt in keinem Fall vor Ablauf der Aufbewahrungsfrist und durch: 
+#### 3.1.1.1 Dokumentenvorbereitung
 
-- [Name, Vorname, gegebenenfalls Personalnummer oder Funktion in der Organisation] 
+Die Dokumentenvorbereitung wird durchgeführt von:
 
-- Die tatsächliche Löschung der digitalen Archivbestände erfolgt durch 
+• [Name, Vorname, ggf. Personalnummer oder Funktion in der Organisation]
 
-- [Name, Vorname, gegebenenfalls Personalnummer oder Funktion in der Organisation] 
+#### 3.1.1.2 Scannen
 
-## 3.1.2 Regelungen für Wartungs- und Reparaturarbeiten 
+Der Digitalisierungsvorgang wird durchgeführt von:
 
-Die Wartung und die Reparatur der für den Scanvorgang eingesetzten IT-Systeme und Anwendungen ist folgendermaßen geregelt: 
+• [Name, Vorname, ggf. Personalnummer oder Funktion in der Organisation]
 
-Die Festlegung der Verantwortlichkeiten für die Beauftragung, Durchführung und ggf. Kontrolle von Wartungs- und Reparaturaufgaben obliegt [Name, Vorname, gegebenenfalls Personalnummer oder Funktion in der Organisation]. 
+#### 3.1.1.3 Nachverarbeitung
 
-Regelungen zur Authentisierung und zum Nachweis der Autorisierung des Wartungspersonals werden von Mitarbeiter [Name, Vorname, gegebenenfalls Personalnummer oder Funktion in der Organisation] überwacht. 
+Die Nachverarbeitung, die insbesondere die Vollständigkeits-/Lesbarkeits- und Plausibilitätskontrolle umfasst, wird durchgeführt von:
 
-Die Dokumentation von sicherheitsrelevanten Veränderungen an den involvierten IT-Systemen und Anwendungen erfolgen durch Mitarbeiter [Name, Vorname, gegebenenfalls Personalnummer oder Funktion in der Organisation]. 
+• [Name, Vorname, ggf. Personalnummer oder Funktion in der Organisation]
 
-Die Dokumentation der erfolgreichen Durchführung der Maßnahmen zur Qualitätskontrolle und Freigabe vor der Wiederaufnahme des regulären Betriebs erfolgt durch Mitarbeiter [Name, Vorname, gegebenenfalls Personalnummer oder Funktion in der Organisation]. 
+Hinweis: Sofern besonders schutzwürdige Dokumente verarbeitet werden und hierfür gesonderte Regelungen vorgesehen sind, sind die folgenden Passagen relevant.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Es ist nur folgenden Personen gestattet die Digitalisierung, Vollständigkeits-/Lesbarkeits- und Plausibilitätskontrolle sowie Nachverarbeitung und Aufbewahrung von Dokumenten mit Belegfunktion, die laut organisationsinterner Vorgaben als besonders schutzwürdig gelten, vorzunehmen:
 
-13 
+• [Name, Vorname, ggf. Personalnummer oder Funktion in der Organisation]
 
-Maßnahmen 
+In diesen Fällen erfolgt die Ablage [auf einem gesonderten Export-Datenpfad welcher zur Sicherstellung dient/...], wobei der Zugang nur folgenden Personen gestattet ist:
 
-## 3.1.3 Abnahme- und Freigabe-Verfahren für Hardware und Software 
+• [...]
 
-Durch die ordnungsmäßige und ununterbrochene Nutzung der in Abschnitt 2.6 aufgeführten Hard- und Software wird insbesondere sichergestellt, dass die in Abschnitt 2.2 aufgeführten rechtlichen Rahmenbedingungen eingehalten werden. 
+Hierbei ist der Zugriff durch folgende Maßnahmen geschützt:
 
-Gleichzeitig wird sichergestellt, dass die digitalisierten Daten bei Lesbarmachung mit den ursprünglichen papiergebundenen Unterlagen bildlich und inhaltlich übereinstimmen. Sie sind während der Dauer der Aufbewahrungsfrist verfügbar und können jederzeit innerhalb angemessener Frist lesbar gemacht werden. 
+• [...]
 
-Bei einer Änderung der digitalisierungs- und/oder archivierungsrelevanten Hardware und/oder Software wird neben der Dokumentation der Systemänderung sichergestellt, dass die Lesbarkeit der digitalisierten Dokumente gewährleistet bleibt. 
+<!-- page: 12 -->
 
-## 3.1.4 Aufrechterhaltung der Informationssicherheit 
+# 3.1.1.4 Integritätssicherung
 
-Für die Informationssicherheit im Scanprozess ist [Name, Vorname, gegebenenfalls Personalnummer oder Funktion in der Organisation] verantwortlich. 
+Die Integritätssicherung wird durchgeführt von:
 
-In angemessenen zeitlichen Abständen erfolgt eine Überprüfung der Wirksamkeit und Vollständigkeit der für die Informationssicherheit beim ersetzenden Scannen vorgesehenen Maßnahmen. 
+• [Name, Vorname, ggf. Personalnummer oder Funktion in der Organisation bzw. im System]
 
-Die Audits werden regelmäßig alle [x Jahre/Monate] durchgeführt. [Beispielsweise wurde das letzte Audit von [Firma, Name] am [Datum] durchgeführt. Die fachliche Kompetenz und Unabhängigkeit für die qualifizierte Durchführung der Audits ist gewährleistet durch […]. 
+# 3.1.1.5 Geeignete Aufbewahrung [bis zur Übergabe an Langzeitspeicher]
 
-Die Ergebnisse dieser Überprüfung werden [schriftlich/elektronisch] dokumentiert. Sofern Sicherheitslücken oder andere Probleme gefunden werden, werden entsprechende Korrekturmaßnahmen durchgeführt. 
+Die Aufbewahrung der Dokumente [bis zur Übergabe an Langzeitspeicher] wird verantwortet von:
 
-Für die Korrekturmaßnahmen wird ein Zeitplan mit verantwortlichen Mitarbeitern definiert. Detaillierte Festlegungen finden sich in […]. 
+• [Name, Vorname, ggf. Personalnummer oder Funktion in der Organisation]
 
-## 3.1.5 Anforderungen beim Outsourcing des Scanprozesses 
+# 3.1.1.6 Vernichtung des Originals
 
-_**Hinweis:**_ Sofern der Scanprozess komplett oder teilweise von spezialisierten Scandienstleistern durchgeführt wird, sind die in [BSI-TR03138] vorgesehenen Maßnahmen sowie die Anforderungen aus OPS 2.1 und OPS 3.1 des IT-Gundschutz-Kompendiums [BSI-GSK] zu berücksichtigen. 
+Die Freigabe zur Vernichtung der Dokumente erfolgt durch
 
-Die organisatorischen und technischen Schnittstellen zwischen Auftraggeber und Auftragnehmer (Übertragungswege, Datenablageorte, beteiligte Akteure, Rückfallverfahren etc.) sind folgendermaßen gegeben: 
+• [Name, Vorname, ggf. Personalnummer oder Funktion in der Organisation]
 
-- […] 
+Die tatsächliche Vernichtung der originalen Dokumente erfolgt durch [Interne Stelle/Externen Dienstleister] und wird verantwortet von
 
-Der Auftragnehmer wird zur Einhaltung der vom Auftraggeber definierten Sicherheitsmaßnahmen verpflichtet. Dies umfasst insbesondere 
+• [Name, Vorname, ggf. Personalnummer oder Funktion in der Organisation]
 
-- […] 
+Der externe Dienstleister ist von [Name] unter der Registrierungsnummer [...] zertifiziert.
 
-Die Analyse der durch die Aufgabenteilung zusätzlich entstehenden Risiken hat zu folgendem Ergebnis geführt: 
+Die Freigabe zur Löschung der digitalen Archivbestände erfolgt in keinem Fall vor Ablauf der Aufbewahrungsfrist und durch:
 
-- […] 
+• [Name, Vorname, gegebenenfalls Personalnummer oder Funktion in der Organisation]
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Die tatsächliche Löschung der digitalen Archivbestände erfolgt durch
 
-14 
+• [Name, Vorname, gegebenenfalls Personalnummer oder Funktion in der Organisation]
 
-Maßnahmen 
+# 3.1.2 Regelungen für Wartungs- und Reparaturarbeiten
 
-Zusätzlich zur regelmäßigen Auditierung werden unangemeldete Stichprobenprüfungen durchgeführt. Verantwortlich für die Durchführung und Auswertung dieser Stichprobenprüfung ist 
+Die Wartung und die Reparatur der für den Scanvorgang eingesetzten IT-Systeme und Anwendungen ist folgendermaßen geregelt:
 
-- [Name, Vorname, gegebenenfalls Personalnummer bzw. Funktion in der Organisation] 
+Die Festlegung der Verantwortlichkeiten für die Beauftragung, Durchführung und ggf. Kontrolle von Wartungs- und Reparaturaufgaben obliegt [Name, Vorname, gegebenenfalls Personalnummer oder Funktion in der Organisation].
 
-Darüber hinaus existieren folgende vertragliche Regelungen: 
+Regelungen zur Authentisierung und zum Nachweis der Autorisierung des Wartungspersonals werden von Mitarbeiter [Name, Vorname, gegebenenfalls Personalnummer oder Funktion in der Organisation] überwacht.
 
-- […] 
+Die Dokumentation von sicherheitsrelevanten Veränderungen an den involvierten IT-Systemen und Anwendungen erfolgen durch Mitarbeiter [Name, Vorname, gegebenenfalls Personalnummer oder Funktion in der Organisation].
 
-## 3.2 Personelle Maßnahmen 
+Die Dokumentation der erfolgreichen Durchführung der Maßnahmen zur Qualitätskontrolle und Freigabe vor der Wiederaufnahme des regulären Betriebs erfolgt durch Mitarbeiter [Name, Vorname, gegebenenfalls Personalnummer oder Funktion in der Organisation].
 
-## 3.2.1 Grundlegende Anforderungen 
+<!-- page: 13 -->
 
-An die in den Scanprozess eingebundenen Mitarbeiter werden die folgenden grundlegenden Anforderungen gestellt: 
+## 3.1.3 Abnahme- und Freigabe-Verfahren für Hardware und Software
 
-- [...] 
+Durch die ordnungsmäßige und ununterbrochene Nutzung der in Abschnitt 2.6 aufgeführten Hard- und Software wird insbesondere sichergestellt, dass die in Abschnitt 2.2 aufgeführten rechtlichen Rahmenbedingungen eingehalten werden.
 
-## 3.2.2 Verpflichtung der Mitarbeiter 
+Gleichzeitig wird sichergestellt, dass die digitalisierten Daten bei Lesbarmachung mit den ursprünglichen papiergebundenen Unterlagen bildlich und inhaltlich übereinstimmen. Sie sind während der Dauer der Aufbewahrungsfrist verfügbar und können jederzeit innerhalb angemessener Frist lesbar gemacht werden.
 
-Die im Rahmen der fachlichen Schutzbedarfsanalyse identifizierten und in Abschnitt 2.2 aufgeführten rechtlichen Rahmenbedingungen werden den in den Scanprozess involvierten Mitarbeitern zur Kenntnis gebracht. Die Mitarbeiter werden, sofern dies nicht bereits geschehen ist, auf die Einhaltung der einschlägigen Gesetze, Vorschriften, Regelungen und der Verfahrensanweisung verpflichtet. 
+Bei einer Änderung der digitalisierungs- und/oder archivierungsrelevanten Hardware und/oder Software wird neben der Dokumentation der Systemänderung sichergestellt, dass die Lesbarkeit der digitalisierten Dokumente gewährleistet bleibt.
 
-Dies erfolgt durch Mitarbeiter [Name, Vorname, gegebenenfalls Personalnummer bzw. Funktion in der Organisation]. 
+## 3.1.4 Aufrechterhaltung der Informationssicherheit
 
-## 3.2.3 Maßnahmen zur Qualifizierung und Sensibilisierung 
+Für die Informationssicherheit im Scanprozess ist [Name, Vorname, gegebenenfalls Personalnummer oder Funktion in der Organisation] verantwortlich.
 
-## 3.2.3.1 Einweisung zur ordnungsgemäßen Bedienung des Scansystems 
+In angemessenen zeitlichen Abständen erfolgt eine Überprüfung der Wirksamkeit und Vollständigkeit der für die Informationssicherheit beim ersetzenden Scannen vorgesehenen Maßnahmen.
 
-Die Mitarbeiter, die den Scanvorgang durchführen, werden vom verantwortlichen Mitarbeiter ([Name, Vorname, gegebenenfalls Personalnummer bzw. Funktion in der Organisation]) hinsichtlich der eingesetzten Geräte, Anwendungen und sonstigen Abläufe eingewiesen. Dies umfasst insbesondere 
+Die Audits werden regelmäßig alle [x Jahre/Monate] durchgeführt. [Beispielsweise wurde das letzte Audit von [Firma, Name] am [Datum] durchgeführt. Die fachliche Kompetenz und Unabhängigkeit für die qualifizierte Durchführung der Audits ist gewährleistet durch [...].
 
-- die grundsätzlichen Abläufe im Scanprozess einschließlich der Dokumentenvorbereitung, dem Scannen, der Indexierung, der zulässigen Nachbearbeitung und der Integritätssicherung, 
+Die Ergebnisse dieser Überprüfung werden [schriftlich/elektronisch] dokumentiert. Sofern Sicherheitslücken oder andere Probleme gefunden werden, werden entsprechende Korrekturmaßnahmen durchgeführt.
 
-- die geeignete Konfiguration und Nutzung des Scanners und der Scan-Workstation, 
+Für die Korrekturmaßnahmen wird ein Zeitplan mit verantwortlichen Mitarbeitern definiert. Detaillierte Festlegungen finden sich in [...].
 
-- Anforderungen hinsichtlich der Qualitätssicherung, 
+## 3.1.5 Anforderungen beim Outsourcing des Scanprozesses
 
-- die Abläufe und Anforderungen bei der Erstellung des Transfervermerks, 
+Hinweis: Sofern der Scanprozess komplett oder teilweise von spezialisierten Scandienstleistern durchgeführt wird, sind die in [BSI-TR03138] vorgesehenen Maßnahmen sowie die Anforderungen aus OPS 2.1 und OPS 3.1 des IT-Gundschutz-Kompendiums [BSI-GSK] zu berücksichtigen.
 
-- die Konfiguration und Nutzung der Systeme zur Integritätssicherung und 
+Die organisatorischen und technischen Schnittstellen zwischen Auftraggeber und Auftragnehmer (Übertragungswege, Datenablageorte, beteiligte Akteure, Rückfallverfahren etc.) sind folgendermaßen gegeben:
 
-- das Verhalten im Fehlerfall. 
+• [...]
 
-Hierfür werden die unter […] abgelegten Schulungsunterlagen genutzt. 
+Der Auftragnehmer wird zur Einhaltung der vom Auftraggeber definierten Sicherheitsmaßnahmen verpflichtet. Dies umfasst insbesondere
 
-## 3.2.3.2 Einweisung zu Sicherheitsmaßnahmen im Scanprozess 
+• [...]
 
-Zuständige Mitarbeiter, die den Scanvorgang durchführen oder verantworten, werden von [Name, Vorname, gegebenenfalls Personalnummer bzw. Funktion in der Organisation] in geeigneter Weise 
+Die Analyse der durch die Aufgabenteilung zusätzlich entstehenden Risiken hat zu folgendem Ergebnis geführt:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• [...]
 
-15 
+<!-- page: 14 -->
 
-Maßnahmen 
+Zusätzlich zur regelmäßigen Auditierung werden unangemeldete Stichprobenprüfungen durchgeführt. Verantwortlich für die Durchführung und Auswertung dieser Stichprobenprüfung ist
 
-hinsichtlich der dabei umzusetzenden sowie der implementierten Sicherheitsmaßnahmen eingewiesen. Dies umfasst insbesondere: 
+• [Name, Vorname, gegebenenfalls Personalnummer bzw. Funktion in der Organisation]
 
-- die grundsätzliche Sensibilisierung der Mitarbeiter für Informationssicherheit, 
+Darüber hinaus existieren folgende vertragliche Regelungen:
 
-- personenbezogene Sicherheitsmaßnahmen im Scanprozess, 
+• [...]
 
-- systembezogene Sicherheitsmaßnahmen im Scansystem, 
+# 3.2 Personelle Maßnahmen
 
-- Verhalten bei Auftreten von Schadsoftware, 
+## 3.2.1 Grundlegende Anforderungen
 
-- Bedeutung der Datensicherung und deren Durchführung, 
+An die in den Scanprozess eingebundenen Mitarbeiter werden die folgenden grundlegenden Anforderungen gestellt:
 
-- Umgang mit personenbezogenen und anderen sensiblen Daten und 
+• [...]
 
-- Einweisung in Notfallmaßnahmen. 
+## 3.2.2 Verpflichtung der Mitarbeiter
 
-Hierfür werden die unter […] abgelegten Schulungsunterlagen genutzt. 
+Die im Rahmen der fachlichen Schutzbedarfsanalyse identifizierten und in Abschnitt 2.2 aufgeführten rechtlichen Rahmenbedingungen werden den in den Scanprozess involvierten Mitarbeitern zur Kenntnis gebracht. Die Mitarbeiter werden, sofern dies nicht bereits geschehen ist, auf die Einhaltung der einschlägigen Gesetze, Vorschriften, Regelungen und der Verfahrensanweisung verpflichtet.
 
-## 3.2.3.3 Schulung des Wartungs- und Administrationspersonals 
+Dies erfolgt durch Mitarbeiter [Name, Vorname, gegebenenfalls Personalnummer bzw. Funktion in der Organisation].
 
-Zuständige Mitarbeiter für Wartungs- und Administrationsaufgaben für die in den Scanprozess involvierten IT-Systeme und Anwendungen werden hinsichtlich der hierfür notwendigen Kenntnisse über die eingesetzten IT-Komponenten geschult. 
+## 3.2.3 Maßnahmen zur Qualifizierung und Sensibilisierung
 
-Dies erfolgt durch [Name, Vorname, gegebenenfalls Personalnummer bzw. Funktion in der Organisation] [in regelmäßigen Abständen/zuletzt am ...] und umfasst insbesondere: 
+### 3.2.3.1 Einweisung zur ordnungsgemäßen Bedienung des Scansystems
 
-Selbstständigkeit bei alltäglichen Administrationsaufgaben, 
+Die Mitarbeiter, die den Scanvorgang durchführen, werden vom verantwortlichen Mitarbeiter ([Name, Vorname, gegebenenfalls Personalnummer bzw. Funktion in der Organisation]) hinsichtlich der eingesetzten Geräte, Anwendungen und sonstigen Abläufe eingewiesen. Dies umfasst insbesondere
 
-- selbstständige Fehlererkennung und -behebung, 
+- die grundsätzlichen Abläufe im Scanprozess einschließlich der Dokumentenvorbereitung, dem Scannen, der Indexierung, der zulässigen Nachbearbeitung und der Integritätssicherung,
 
-- regelmäßige selbsttätige Durchführung von Datensicherungen, 
+• die geeignete Konfiguration und Nutzung des Scanners und der Scan-Workstation,
 
-- Nachvollziehbarkeit von Eingriffen externen Wartungspersonals, 
+• Anforderungen hinsichtlich der Qualitätssicherung,
 
-- das Erkennen und Beheben von Manipulationsversuchen oder unbefugten Zugriffen auf die Systeme. 
+• die Abläufe und Anforderungen bei der Erstellung des Transfervermerks,
 
-Hierfür werden die unter […] abgelegten Schulungsunterlagen genutzt. 
+• die Konfiguration und Nutzung der Systeme zur Integritätssicherung und
 
-## 3.2.3.4 Sensibilisierung der Mitarbeiter für Informationssicherheit 
+• das Verhalten im Fehlerfall.
 
-Zur Einweisung und Sensibilisierung der Mitarbeiter für die Informationssicherheit erfolgt für die in Abschnitt 3.1.1 genannten vorbereitenden, digitalisierenden, archivierenden, kontrollierenden, freigebenden und vernichtenden Mitarbeiter eine regelmäßige [jährliche/...] Unterweisung in den Digitalisierungs-, Archivierungs- und Vernichtungsprozess. Darüber wird ein Protokoll angefertigt und archiviert. Die beteiligten Mitarbeiter verpflichten sich in dieser Unterweisung explizit zur Einhaltung dieser Verfahrensdokumentation. 
+Hierfür werden die unter [...] abgelegten Schulungsunterlagen genutzt.
 
-Bei einem Wechsel der personellen Zuständigkeit erfolgt eine Unterweisung in den Digitalisierungs-, Archivierungs- und Vernichtungsprozess sowie eine Schulung zur ordnungsmäßigen Bedienung des Digitalisierungs- und Archivierungssystems durch die zuständige Führungskraft. Der unterwiesene Mitarbeiter verpflichtet sich explizit zur Einhaltung dieser Verfahrensdokumentation. 
+### 3.2.3.2 Einweisung zu Sicherheitsmaßnahmen im Scanprozess
 
-## 3.3 Technische Maßnahmen 
+Zuständige Mitarbeiter, die den Scanvorgang durchführen oder verantworten, werden von [Name, Vorname, gegebenenfalls Personalnummer bzw. Funktion in der Organisation] in geeigneter Weise
 
-## 3.3.1 Grundlegende Sicherheitsmaßnahmen für IT-Systeme 
+<!-- page: 15 -->
 
-Für die in den Scanprozess involvierte IT-Systeme werden die hierfür in den IT-Grundschutz-Katalogen [BSI-GSK] vorgesehenen Sicherheitsmaßnahmen umgesetzt. Die wirksame Umsetzung der Maßnahmen wurde geprüft durch [Name] am [Datum]. 
+hinsichtlich der dabei umzusetzenden sowie der implementierten Sicherheitsmaßnahmen eingewiesen. Dies umfasst insbesondere:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• die grundsätzliche Sensibilisierung der Mitarbeiter für Informationssicherheit,
 
-16 
+• personenbezogene Sicherheitsmaßnahmen im Scanprozess,
 
-Maßnahmen 
+- systembezogene Sicherheitsmaßnahmen im Scansystem,
 
-Gemäß des Sicherheitskonzeptes wurden hierbei insbesondere die folgenden IT-Grundschutz-Bausteine berücksichtigt: 
+• Verhalten bei Auftreten von Schadsoftware,
 
-- […] 
+- Bedeutung der Datensicherung und deren Durchführung,
 
-## 3.3.2 Zulässige Kommunikationsverbindungen 
+• Umgang mit personenbezogenen und anderen sensiblen Daten und
 
-Da die für das Scannen eingesetzten IT-Systeme über ein Netzwerk verbunden sind, werden in diesem Netzwerk sowie auf den IT-Systemen selbst die zulässigen Kommunikationsverbindungen durch entsprechende Maßnahmen geschützt. Dies umfasst insbesondere 
+- Einweisung in Notfallmaßnahmen.
 
-- […] 
+Hierfür werden die unter [...] abgelegten Schulungsunterlagen genutzt.
 
-Der verantwortliche Mitarbeiter [Name] hat die Wirksamkeit der zum Schutz der IT-Infrastruktur vorgesehenen Sicherheitsmaßnahmen am [Datum] geprüft. 
+## 3.2.3.3 Schulung des Wartungs- und Administrationspersonals
 
-## 3.3.3 Schutz vor Schadprogrammen 
+Zuständige Mitarbeiter für Wartungs- und Administrationsaufgaben für die in den Scanprozess involvierten IT-Systeme und Anwendungen werden hinsichtlich der hierfür notwendigen Kenntnisse über die eingesetzten IT-Komponenten geschult.
 
-Um einer Infektion durch Schadprogramme vorzubeugen werden die Anforderungen aus OPS 1.1.4 des [BSI-GSK] berücksichtigt. Dies umfasst insbesondere 
+Dies erfolgt durch [Name, Vorname, gegebenenfalls Personalnummer bzw. Funktion in der Organisation] [in regelmäßigen Abständen/zuletzt am ...] und umfasst insbesondere:
 
-- die Auswahl eines geeigneten Viren-Schutzprogramms, wie vom zuständigen Mitarbeiter [Name] am [Datum] festgelegt, 
+Selbstständigkeit bei alltäglichen Administrationsaufgaben,
 
-- die Meldung von Schadprogramm-Infektionen an den zuständigen Mitarbeiter ([Name]), 
+• selbstständige Fehlererkennung und -behebung,
 
-- die Aktualisierung der eingesetzten Viren-Schutzprogramme und Signaturen (diese [erfolgt automatisch/wird vom zuständigen Mitarbeiter [Name] regelmäßig alle […] angestoßen]), 
+• regelmäßige selbsttätige Durchführung von Datensicherungen,
 
-- eine regelmäßige Datensicherung, die regelmäßig und [automatisch/vom zuständigen Mitarbeiter [Name]] alle […] angestoßen wird. 
+- Nachvollziehbarkeit von Eingriffen externen Wartungspersonals,
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• das Erkennen und Beheben von Manipulationsversuchen oder unbefugten Zugriffen auf die Systeme.
 
-17 
+Hierfür werden die unter [...] abgelegten Schulungsunterlagen genutzt.
 
-Mitgeltende Unterlagen 
+## 3.2.3.4 Sensibilisierung der Mitarbeiter für Informationssicherheit
 
-## 4 Mitgeltende Unterlagen 
+Zur Einweisung und Sensibilisierung der Mitarbeiter für die Informationssicherheit erfolgt für die in Abschnitt 3.1.1 genannten vorbereitenden, digitalisierenden, archivierenden, kontrollierenden, freigebenden und vernichtenden Mitarbeiter eine regelmäßige [jährliche/...] Unterweisung in den Digitalisierungs-, Archivierungs- und Vernichtungsprozess. Darüber wird ein Protokoll angefertigt und archiviert. Die beteiligten Mitarbeiter verpflichten sich in dieser Unterweisung explizit zur Einhaltung dieser Verfahrensdokumentation.
 
-Neben den vorstehend aufgeführten Regelungen gelten folgende Unterlagen:[…] 
+Bei einem Wechsel der personellen Zuständigkeit erfolgt eine Unterweisung in den Digitalisierungs-, Archivierungs- und Vernichtungsprozess sowie eine Schulung zur ordnungsmäßigen Bedienung des Digitalisierungs- und Archivierungssystems durch die zuständige Führungskraft. Der unterwiesene Mitarbeiter verpflichtet sich explizit zur Einhaltung dieser Verfahrensdokumentation.
 
-- [Anwenderhandbücher X, Y] 
+## 3.3 Technische Maßnahmen
 
-- [weitere Arbeits-/Organisationsanweisungen X, Y] 
+## 3.3.1 Grundlegende Sicherheitsmaßnahmen für IT-Systeme
 
-- [Berechtigungskonzept X, Y] 
+Für die in den Scanprozess involvierte IT-Systeme werden die hierfür in den IT-Grundschutz-Katalogen [BSI-GSK] vorgesehenen Sicherheitsmaßnahmen umgesetzt. Die wirksame Umsetzung der Maßnahmen wurde geprüft durch [Name] am [Datum].
 
-- [Bericht über Prüfung des Archivsystems, X] 
+<!-- page: 16 -->
 
-- [Freigaberichtlinien X, Y] 
+Gemäß des Sicherheitskonzeptes wurden hierbei insbesondere die folgenden IT-Grundschutz-Bausteine berücksichtigt:
 
-- [IT-Sicherheitskonzept] 
+• [...]
 
-- [Organigramm] 
+## 3.3.2 Zulässige Kommunikationsverbindungen
 
-- [Vereinbarung/Vertrag zwischen X und Y] 
+Da die für das Scannen eingesetzten IT-Systeme über ein Netzwerk verbunden sind, werden in diesem Netzwerk sowie auf den IT-Systemen selbst die zulässigen Kommunikationsverbindungen durch entsprechende Maßnahmen geschützt. Dies umfasst insbesondere
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• [...]
 
-18 
+Der verantwortliche Mitarbeiter [Name] hat die Wirksamkeit der zum Schutz der IT-Infrastruktur vorgesehenen Sicherheitsmaßnahmen am [Datum] geprüft.
 
-Literaturverzeichnis 
+## 3.3.3 Schutz vor Schadprogrammen
 
-## Literaturverzeichnis 
+Um einer Infektion durch Schadprogramme vorzubeugen werden die Anforderungen aus OPS 1.1.4 des [BSI-GSK] berücksichtigt. Dies umfasst insbesondere
 
-[BSI-GSK] Bundesamt für Sicherheit in der Informationstechnik (BSI): _IT-GrundschutzKompendium_ , 2019 [BSI-TR03138] Bundesamt für Sicherheit in der Informationstechnik (BSI): _Ersetzendes Scannen (RESISCAN)_ , Technische Richtlinie (TR) des BSI Nr. 03138 [BSI-TR03138-R] Bundesamt für Sicherheit in der Informationstechnik (BSI): _Ersetzendes Scannen – Anwendungshinweis R: Unverbindliche rechtliche Hinweise_ , BSI TR-03138-R, Version 1.2 [MVD-StB] _Muster-Verfahrensdokumentation zur Digitalisierung und elektronischen Aufbewahrung von Belegen inkl. Vernichtung der Papierbelege_ , Gemeinsam erarbeitet durch die Bundessteuerberaterkammer (BstBK) und den Deutschen Steuerberaterverband e.V. (DStV) 
+- die Auswahl eines geeigneten Viren-Schutzprogramms, wie vom zuständigen Mitarbeiter [Name] am [Datum] festgelegt,
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• die Meldung von Schadprogramm-Infektionen an den zuständigen Mitarbeiter ([Name]),
 
-19 
+- die Aktualisierung der eingesetzten Viren-Schutzprogramme und Signaturen (diese [erfolgt automatisch/wird vom zuständigen Mitarbeiter [Name] regelmäßig alle [...] angestoßen]),
 
+- eine regelmäßige Datensicherung, die regelmäßig und [automatisch/vom zuständigen Mitarbeiter [Name]] alle [...] angestoßen wird.
+
+<!-- page: 17 -->
+
+# 4 Mitgeltende Unterlagen
+
+Neben den vorstehend aufgeführten Regelungen gelten folgende Unterlagen: [...]
+
+• [Anwenderhandbücher X, Y]
+
+• [weitere Arbeits-/Organisationsanweisungen X, Y]
+
+• [Berechtigungskonzept X, Y]
+
+• [Bericht über Prüfung des Archivsystems, X]
+
+• [Freigaberichtlinien X, Y]
+
+• [IT-Sicherheitskonzept]
+
+- [Organigramm]
+
+• [Vereinbarung/Vertrag zwischen X und Y]
+
+<!-- page: 18 -->
+
+## Literaturverzeichnis
+
+[BSI-GSK] Bundesamt für Sicherheit in der Informationstechnik (BSI): IT-Grundschutz-Kompendium, 2019
+
+[BSI-TR03138] Bundesamt für Sicherheit in der Informationstechnik (BSI): Ersetzendes Scannen (RESISCAN), Technische Richtlinie (TR) des BSI Nr. 03138
+
+[BSI-TR03138-R] Bundesamt für Sicherheit in der Informationstechnik (BSI): Ersetzendes Scannen – Anwendungshinweis R: Unverbindliche rechtliche Hinweise, BSI TR-03138-R, Version 1.2
+
+[MVD-StB] Muster-Verfahrensdokumentation zur Digitalisierung und elektronischen Aufbewahrung von Belegen inkl. Vernichtung der Papierbelege, Gemeinsam erarbeitet durch die Bundessteuerberaterkammer (BstBK) und den Deutschen Steuerberaterverband e.V. (DStV)

@@ -1,956 +1,870 @@
+---
+source: "tr/TR_De_Mail_ACM_FU.pdf"
+doc: "TR_De_Mail_ACM_FU"
+pages: 26
+sha256: "a7629f74c76d54e4b4746f437bb5a4b3e48d60fbd6d04639b0895a3e66e02d63"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 0
+converted: 2026-12-06
+---
 
-![](markdown/tr/TR_De_Mail_ACM_FU/TR_De_Mail_ACM_FU.pdf-0001-00.png)
+## Inhaltsverzeichnis
 
+- [2.1 De-Mail-Adressen](#2-1-de-mail-adressen)
+- [2.1.2 Domänenteil](#2-1-2-dom-nenteil)
+- [2.1.2.1 Beispiele](#2-1-2-1-beispiele)
+- [2.1.3 Abbildungsregeln für De-Mail-Adressen](#2-1-3-abbildungsregeln-f-r-de-mail-adressen)
+- [2.1.4 System-Adressen des DMDA](#2-1-4-system-adressen-des-dmda)
+- [2.3.1 Feststellung bei natürlichen Personen](#2-3-1-feststellung-bei-nat-rlichen-personen)
+- [7 Gemäß § 3 De-Mail-Gesetz](#7-gem-3-de-mail-gesetz)
+- [3.1 An- und Abmeldung am De-Mail-Konto](#3-1-an-und-abmeldung-am-de-mail-konto)
+- [3.2 Übersicht zu den Zuständen eines Kontos](#3-2-bersicht-zu-den-zust-nden-eines-kontos)
+- [3.3 Beantragung eines De-Mail-Kontos](#3-3-beantragung-eines-de-mail-kontos)
+- [3.3.2 Aufklärungs- und Informationspflichten](#3-3-2-aufkl-rungs-und-informationspflichten)
+- [3.4 Reservierung](#3-4-reservierung)
+- [3.6.1 Vollständige Sperrung](#3-6-1-vollst-ndige-sperrung)
+- [3.6.2 Zugangssperre](#3-6-2-zugangssperre)
+- [3.6.3 Nutzungseinschränkung](#3-6-3-nutzungseinschr-nkung)
+- [3.7 Entsperrung](#3-7-entsperrung)
+- [3.8 Vertragsbeendigung und Auflösung](#3-8-vertragsbeendigung-und-aufl-sung)
+- [3.8.3 Auflösung eines De-Mail-Kontos](#3-8-3-aufl-sung-eines-de-mail-kontos)
+- [4.1 Zugriff auf das De-Mail-Konto](#4-1-zugriff-auf-das-de-mail-konto)
+- [4.1.3 Zugriffsbeschränkung für das De-Mail-Konto](#4-1-3-zugriffsbeschr-nkung-f-r-das-de-mail-konto)
+- [4.1.4 Setzen und Ändern des Passworts der Authentisierungsniveaus](#4-1-4-setzen-und-ndern-des-passworts-der-authentisierungsniveaus)
+- [4.1.5 Änderung des De-Mail-Konto-Namens](#4-1-5-nderung-des-de-mail-konto-namens)
+- [4.3.1 Natürliche Personen](#4-3-1-nat-rliche-personen)
+- [4.3.2 Institutionen](#4-3-2-institutionen)
+- [5.1 Natürliche Personen](#5-1-nat-rliche-personen)
+- [5.2 Institutionen](#5-2-institutionen)
 
+<!-- page: 0 -->
 
-![](markdown/tr/TR_De_Mail_ACM_FU/TR_De_Mail_ACM_FU.pdf-0001-01.png)
+# BSI – Technische Richtlinie
 
+Bezeichnung: Accountmanagement
+Funktionalitätsspezifikation
 
-BSI – Technische Richtlinie Bezeichnung: Accountmanagement Funktionalitätsspezifikation Anwendungsbereich: De-Mail Kürzel: BSI TR 01201 Teil 2.1 Version: 1.8 
+Anwendungsbereich: De-Mail
 
-Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 53133 Bonn Tel.: +49 22899 9582-0 E-Mail: de-mail@bsi.bund.de Internet: https://www.bsi.bund.de © Bundesamt für Sicherheit in der Informationstechnik 2024 
+Kürzel: BSI TR 01201 Teil 2.1
 
-## **Inhaltsverzeichnis** 
+Version: 1.8
 
-|1|Einleitung....................................................................................................................................4|
-|---|---|
-|2|Identitätskonzept.........................................................................................................................5|
-|2.1|De-Mail-Adressen................................................................................................................................5|
-|2.2|Identitäten natürlicher Personen und Institutionen..............................................................................8|
-|2.3|Verifikation von Identitätsattributen..................................................................................................10|
-|3|De-Mail-Konto..........................................................................................................................14|
-|3.1|An- und Abmeldung am De-Mail-Konto..........................................................................................14|
-|3.2|Übersicht zu den Zuständen eines Kontos.........................................................................................15|
-|3.3|Beantragung eines De-Mail-Kontos..................................................................................................15|
-|3.4|Reservierung......................................................................................................................................16|
-|3.5|Freischaltung......................................................................................................................................17|
-|3.6|Sperrung.............................................................................................................................................17|
-|3.7|Entsperrung........................................................................................................................................18|
-|3.8|Vertragsbeendigung und Auflösung..................................................................................................18|
-|4|Accountmanagement durch den Nutzer....................................................................................20|
-|4.1|Zugriff auf das De-Mail-Konto.........................................................................................................20|
-|4.2|ÖVD...................................................................................................................................................21|
-|4.3|Besonderheiten bei natürlichen Personen und Institutionen..............................................................22|
-|5|Dokumentationspflicht..............................................................................................................24|
-|5.1|Natürliche Personen...........................................................................................................................24|
-|5.2|Institutionen.......................................................................................................................................24|
-|5.3|Änderungen........................................................................................................................................25|
-|5.4|Auskunftserteilung.............................................................................................................................25|
+<!-- page: 1 -->
 
+Bundesamt für Sicherheit in der Informationstechnik
 
+Postfach 20 03 63
 
-## **Tabellenverzeichnis** 
+53133 Bonn
 
-Tabelle 1: Pflicht-Identitätsattribute natürlicher Personen...................................................................9 Tabelle 2: Optionale Identitätsattribute natürlicher Personen..............................................................9 Tabelle 3: Identitätsattribute juristischer Personen............................................................................10 Tabelle 4: Identitätsbestätigungen bei eingetragenen Gesellschaften................................................12 Tabelle 5: Identitätsbestätigungen bei nicht eingetragenen Gesellschaften.......................................12 Tabelle 6: Identitätsbestätigungen bei öffentlichen Stellen................................................................13 Tabelle 7: Aufbewahrungsfristen der Dokumentation.......................................................................26 
+Tel.: +49 22899 9582-0
 
-Bundesamt für Sicherheit in der Informationstechnik 
+E-Mail: de-mail@bsi.bund.de
 
-3 
+Internet: https://www.bsi.bund.de
 
-1 Einleitung 
+© Bundesamt für Sicherheit in der Informationstechnik 2024
 
-## **1 Einleitung** 
+<!-- page: 2 -->
 
-Dieses Modul beinhaltet die funktionalen Spezifikationen des Accountmanagements und ist Bestandteil von [TR DM ACM M]. 
+# Inhaltsverzeichnis
 
-Bundesamt für Sicherheit in der Informationstechnik 
+1 Einleitung......4
 
-4 
+2 Identitätskonzept....5
 
-2 Identitätskonzept 
+2.1 De-Mail-Adressen....5
 
-## **2 Identitätskonzept** 
+2.2 Identitäten natürlicher Personen und Institutionen....8
 
-Es wird innerhalb der De-Mail-Dienste zwischen zwei Ausprägungen von Identitäten unterschieden: 
+2.3 Verifikation von Identitätsattributen....10
 
-- natürliche Personen 
+3 De-Mail-Konto....14
 
-- Institutionen[1] 
+3.1 An- und Abmeldung am De-Mail-Konto....14
 
-Für beide Ausprägungen muss jeweils ein minimales Set von hinreichend charakterisierenden Attributen durch den DMDA vor Eröffnung eines De-Mail-Kontos zuverlässig erfasst und registriert werden. Dieses minimale Set wird als Identitätsattribute bezeichnet. 
+3.2 Übersicht zu den Zuständen eines Kontos....15
 
-Ein Identitätsbezeichner im De-Mail-Verbund ist die De-Mail-Adresse. 
+3.3 Beantragung eines De-Mail-Kontos....15
 
-## **2.1 De-Mail-Adressen** 
+3.4 Reservierung....16
 
-Die De-Mail-Adresse setzt sich wie folgt zusammen:  Nutzer-Teil@Domänen-Teil 
+3.5 Freischaltung....17
 
-## **2.1.1 Nutzerteil** 
+3.6 Sperrung....17
 
-Für natürliche Personen kann der Nutzerteil der Adresse auf folgende Arten gebildet werden: 
+3.7 Entsperrung....18
 
-- <Vorname(n)>.<Nachname>[.<Nummer>] 
+3.8 Vertragsbeendigung und Auflösung....18
 
-- <Künstlername / Ordensname>[.<Nummer>] 
+4 Accountmanagement durch den Nutzer....20
 
-Der Nachname muss in der Adresse enthalten sein. Wenn der Nachname länger als 62 Zeichen ist, wird dieser nach dem 62. Zeichen abgeschnitten und das erste Zeichen des Vornamens inkl. Punkt vorangestellt. Soll eine Nummer angehängt werden, wird der Nachname um die notwendige Anzahl an Zeichen gekürzt. 
+4.1 Zugriff auf das De-Mail-Konto....20
 
-Die Verwendung des Vornamens ist verpflichtend. Der Nutzer kann einen oder mehrere Vornamen wählen oder eine Abkürzung wählen. Die Abkürzungen sind beginnend mit dem Anfangsbuchstaben und in der äquivalenten Folge der Buchstaben des jeweiligen Vornamens zu wählen. Es muss sich um einen Vornamen bzw. Teil des Vornamens handeln, der in dem Identifikationsdokument ausgewiesen wurde. Wenn kein Vorname bei der Identifizierung festgestellt wurde, kann dieser entfallen. In diesem Fall wird das Feld mit dem Wert „---“ gefüllt. Dies wird nicht mit in die De-Mail-Adresse aufgenommen und auch nicht im ÖVD angezeigt. Alternativ kann das Feld für den Vornamen mit der leeren Zeichenkette „“ gefüllt werden, die dann als dem Wert „---“ gleichwertig gilt. In beiden Fällen besteht der Nutzerteil der Adresse ausschließlich aus dem erfassten Nachnamen, ggf. gefolgt von einer Nummer: <Nachname>[.<Nummer>]. 
+4.2 ÖVD....21
 
-Die Nummer ist optional. Die Nummer wird jedoch bei Mehrfachvergabe des gleichen Namens erforderlich und kann dann vom Nutzer frei wählbar sein. 
+4.3 Besonderheiten bei natürlichen Personen und Institutionen....22
 
-Für Institutionen gibt es keine Vorgaben bei dem Nutzerteil, da diese selbst für die Verteilung der Adressen zuständig ist. 
+5 Dokumentationspflicht....24
 
-- 1 Unter dem Begriff „Institution“ werden hier juristische Personen, Personengesellschaften und öffentliche Stellen zusammengefasst. 
+5.1 Natürliche Personen....24
 
-Bundesamt für Sicherheit in der Informationstechnik 
+5.2 Institutionen....24
 
-5 
+5.3 Änderungen....25
 
-## 2 Identitätskonzept 
+5.4 Auskunftserteilung....25
 
-Neben der vom DMDA zugeordneten primären De-Mail-Adresse kann der DMDA dem Nutzer die Möglichkeit geben, weitere sogenannte pseudonyme De-Mail-Adressen zu beantragen bzw. zu nutzen. Die Bildung einer pseudonymen De-Mail-Adresse erfolgt nach folgender Namenskonvention: 
+# Tabellenverzeichnis
 
-## **•** pn_<Bezeichnung> 
+Tabelle 1: Pflicht-Identitätsattribute natürlicher Personen....9
 
-Es muss als Pseudonym jede Bezeichnung genutzt werden können, die bei dem entsprechenden DMDA noch nicht einer anderen Identität zugeordnet ist. Alle aus moralischen, ethischen oder politischen Gründen nicht akzeptablen Namen sind dabei auszuschließen. Auch dürfen die reservierten System-Adressen nicht als Bezeichnung von pseudonymen De-Mail-Adressen verwendet werden. Die entsprechende Black-List führt der DMDA. Des Weiteren darf das Zeichen „.“ innerhalb der Bezeichnung nicht vorkommen. 
+Tabelle 2: Optionale Identitätsattribute natürlicher Personen....9
 
-## **2.1.2 Domänenteil** 
+Tabelle 3: Identitätsattribute juristischer Personen....10
 
-Der Domänenteil besteht aus einer Domäne, die durch den DMDA ausschließlich für De-Mail genutzt wird. 
+Tabelle 4: Identitätsbestätigungen bei eingetragenen Gesellschaften....12
 
-Mehrere DMDA können sich auf die Verwendung einer DMDA-Domäne einigen und diese gemeinsam anmelden und verwenden. Diese wird als DMDA-Sammeldomäne bezeichnet. 
+Tabelle 5: Identitätsbestätigungen bei nicht eingetragenen Gesellschaften....12
 
-Jeder DMDA muss seine DMDA-Domäne, DMDA-Sammeldomäne oder Unterdomäne der Sammeldomäne „de-mail.de“ bei der zuständigen Behörde im Rahmen der Akkreditierung anmelden. DMDAs mit eigener DMDA-Domäne oder DMDA-Sammeldomäne können daneben zusätzlich die Sammeldomäne „de-mail.de“ nutzen. 
+Tabelle 6: Identitätsbestätigungen bei öffentlichen Stellen....13
 
-Es besteht die Möglichkeit Domänen unterhalb einer DMDA-Domäne, DMDA-Sammeldomäne oder Domänen unterhalb von „de-mail.de“ für verschiedene Marken anzumelden, wenn der DMDA den Nutzen begründet darlegen kann. Dies kann z. B. der Fall sein, wenn der DMDA unter verschiedenen Marken, unterschiedliche Nutzergruppen erreichen möchte. Die Zulassung, ein Angebot unter mehreren Domänen anzubieten, obliegt dem BSI. 
+Tabelle 7: Aufbewahrungsfristen der Dokumentation....26
 
-Die DMDA sind für die Verwaltung ihrer eigenen DMDA-Domänen oder DMDA-Sammeldomäne verantwortlich. Die Berechtigungen zum Zugriff auf die Verwaltung der Sammeldomäne „demail.de“ erteilt das BSI. 
+<!-- page: 3 -->
 
-Die DMDA dürfen die DMDA-Domäne oder DMDA-Sammeldomänen auch nach der Einstellung der Tätigkeit als DMDA nicht für andere Email-Dienste nutzen. 
+# 1 Einleitung
 
-Es wird angestrebt, dass auch Institutionen und Privatpersonen eigene Second-Level-Domänen für De-Mail beantragen können, sofern diese ausschließlich für De-Mail genutzt werden. Gegenwärtig wird geprüft, ob und ggfs. wie diese Nutzung umgesetzt werden kann. Dafür sind zusätzliche Konzepte/Infrastrukturkomponenten erforderlich, die noch erarbeitet werden müssen. Sobald umsetzungsfähige Konzepte vorliegen, soll die Technische Richtlinie nach Anhörung des Ausschusses De-Mail-Standardisierung gem. § 18 De-Mail-Gesetz entsprechend erweitert werden. 
+Dieses Modul beinhaltet die funktionalen Spezifikationen des Accountmanagements und ist Bestandteil von [TR DM ACM M].
 
-Die Domäne setzt sich wie folgt zusammen: 
+<!-- page: 4 -->
 
-<local-part>@<4th-Level>.<3rd-Level-Domain>.<2nd-Level-Domain>.<Top-Level-Domain> 
+# 2 Identitätskonzept
 
-Der <local-part> wird für natürliche Personen in Abschnitt 2.1.1. geregelt. Institutionen können den <local-part> in ihrem Verantwortungsbereich frei vergeben. 
+Es wird innerhalb der De-Mail-Dienste zwischen zwei Ausprägungen von Identitäten unterschieden:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- natürliche Personen
 
-6 
+- Institutionen$ ^{1} $
 
-2 Identitätskonzept 
+Für beide Ausprägungen muss jeweils ein minimales Set von hinreichend charakterisierenden Attributen durch den DMDA vor Eröffnung eines De-Mail-Kontos zuverlässig erfasst und registriert werden. Dieses minimale Set wird als Identitätsattribute bezeichnet.
 
-Institutionen müssen und natürliche Personen können eine <3rd-Level-Domain> erhalten. Bei der Auswahl der Bezeichnung muss ein direkter Bezug zur natürlichen Person oder der Institution hergestellt werden können. Weitere Untergliederungen sind möglich. 
+Ein Identitätsbezeichner im De-Mail-Verbund ist die De-Mail-Adresse.
 
-## **2.1.2.1 Beispiele** 
+## 2.1 De-Mail-Adressen
 
-## DMDA-Domäne 
+Die De-Mail-Adresse setzt sich wie folgt zusammen: Nutzer-Teil@Domänen-Teil
 
-|**_Natürliche Personen_**|<vorname>.<nachname>@<Domäne des DMDA>|
-|---|---|
-||Erika.mustermann@dmda-a.example|
-||<vorname>.<nachname>@<name>.<Domäne des DMDA>|
-||Erika.mustermann@mustermann.dmda-a.example|
-|**_Institutionen_**|<local-part>@<Institution>.<Domäne des DMDA>|
-||poststelle@institution.dmda-a.example|
+### 2.1.1 Nutzerteil
 
+Für natürliche Personen kann der Nutzerteil der Adresse auf folgende Arten gebildet werden:
 
+• <Vorname(n)>.<Nachname>[,<Nummer>]
 
-## DMDA-Sammeldomäne 
+• <Künstlername / Ordensname>[,<Nummer>]
 
-|**_Natürliche Personen_**|<vorname>.<nachname>@<DMDA>.<Sammeldomäne>|
-|---|---|
-||Erika.mustermann@dmda-a.dmda-sammeldomäne.example|
-||<vorname>.<nachname>@<Name>.<Sammeldomäne>|
-||Erika.mustermann@mustermann.dmda-sammeldomäne.example|
-|**_Institutionen_**|<local-part>@(<Abteilung/Standort>.)2<Institution>.<Sammeldomäne>|
-||poststelle@standort_A.institution.dmda-sammeldomäne.example|
+Der Nachname muss in der Adresse enthalten sein. Wenn der Nachname länger als 62 Zeichen ist, wird dieser nach dem 62. Zeichen abgeschnitten und das erste Zeichen des Vornamens inkl. Punkt vorangestellt. Soll eine Nummer angehängt werden, wird der Nachname um die notwendige Anzahl an Zeichen gekürzt.
 
+Die Verwendung des Vornamens ist verpflichtend. Der Nutzer kann einen oder mehrere Vornamen wählen oder eine Abkürzung wählen. Die Abkürzungen sind beginnend mit dem Anfangsbuchstaben und in der äquivalenten Folge der Buchstaben des jeweiligen Vornamens zu wählen. Es muss sich um einen Vornamen bzw. Teil des Vornamens handeln, der in dem Identifikationsdokument ausgewiesen wurde. Wenn kein Vorname bei der Identifizierung festgestellt wurde, kann dieser entfallen. In diesem Fall wird das Feld mit dem Wert „---“ gefüllt. Dies wird nicht mit in die De-Mail-Adresse aufgenommen und auch nicht im ÖVD angezeigt. Alternativ kann das Feld für den Vornamen mit der leeren Zeichenkette „“ gefüllt werden, die dann als dem Wert „---“ gleichwertig gilt. In beiden Fällen besteht der Nutzerteil der Adresse ausschließlich aus dem erfassten Nachnamen, ggf. gefolgt von einer Nummer: <Nachname> [.<Nummer>].
 
+Die Nummer ist optional. Die Nummer wird jedoch bei Mehrfachvergabe des gleichen Namens erforderlich und kann dann vom Nutzer frei wählbar sein.
 
-## De-Mail-Domäne 
+Für Institutionen gibt es keine Vorgaben bei dem Nutzerteil, da diese selbst für die Verteilung der Adressen zuständig ist.
 
-|**_Natürliche Personen_**|<vorname>.<nachname>@<DMDA>.< de-mail.de>|
-|---|---|
-||Erika.mustermann@dmda-a.de-mail.de|
-||<vorname>.<nachname>@<Name>.< de-mail.de>|
-||Erika.mustermann@mustermann.de-mail.de|
-|**_Institutionen_**|<local-part>@(<Abteilung/Standort>.)3<Institution>.< de-mail.de>|
+1 Unter dem Begriff „Institution“ werden hier juristische Personen, Personengesellschaften und öffentliche Stellen zusammengefasst.
 
+<!-- page: 5 -->
 
+Neben der vom DMDA zugeordneten primären De-Mail-Adresse kann der DMDA dem Nutzer die Möglichkeit geben, weitere sogenannte pseudonyme De-Mail-Adressen zu beantragen bzw. zu nutzen. Die Bildung einer pseudonymen De-Mail-Adresse erfolgt nach folgender Namenskonvention:
 
-- 2 optional 
+• pn_<Bezeichnung>
 
-- 3 optional 
+Es muss als Pseudonym jede Bezeichnung genutzt werden können, die bei dem entsprechenden DMDA noch nicht einer anderen Identität zugeordnet ist. Alle aus moralischen, ethischen oder politischen Gründen nicht akzeptablen Namen sind dabei auszuschließen. Auch dürfen die reservierten System-Adressen nicht als Bezeichnung von pseudonymen De-Mail-Adressen verwendet werden. Die entsprechende Black-List führt der DMDA. Des Weiteren darf das Zeichen „.“ innerhalb der Bezeichnung nicht vorkommen.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 2.1.2 Domänenteil
 
-7 
+Der Domänenteil besteht aus einer Domäne, die durch den DMDA ausschließlich für De-Mail genutzt wird.
 
-## 2 Identitätskonzept 
+Mehrere DMDA können sich auf die Verwendung einer DMDA-Domäne einigen und diese gemeinsam anmelden und verwenden. Diese wird als DMDA-Sammeldomäne bezeichnet.
 
-poststelle@standort_A.institution.de-mail.de 
+Jeder DMDA muss seine DMDA-Domäne, DMDA-Sammeldomäne oder Unterdomäne der Sammeldomäne „de-mail.de“ bei der zuständigen Behörde im Rahmen der Akkreditierung anmelden. DMDAs mit eigener DMDA-Domäne oder DMDA-Sammeldomäne können daneben zusätzlich die Sammeldomäne „de-mail.de“ nutzen.
 
-## **2.1.3 Abbildungsregeln für De-Mail-Adressen** 
+Es besteht die Möglichkeit Domänen unterhalb einer DMDA-Domäne, DMDA-Sammeldomäne oder Domänen unterhalb von „de-mail.de“ für verschiedene Marken anzumelden, wenn der DMDA den Nutzen begründet darlegen kann. Dies kann z. B. der Fall sein, wenn der DMDA unter verschiedenen Marken, unterschiedliche Nutzergruppen erreichen möchte. Die Zulassung, ein Angebot unter mehreren Domänen anzubieten, obliegt dem BSI.
 
-Folgende allgemeine Regelungen zur Bildung der De-Mail-Adresse für natürliche Personen einerseits und Institutionen andererseits sind zu beachten: 
+Die DMDA sind für die Verwaltung ihrer eigenen DMDA-Domänen oder DMDA-Sammeldomäne verantwortlich. Die Berechtigungen zum Zugriff auf die Verwaltung der Sammeldomäne „demail.de“ erteilt das BSI.
 
-- Bei dem Nutzerteil von primären De-Mail-Adressen natürlicher Personen: Innerhalb eines Typs werden unterschiedliche Bestandteile, die im Identifikationsdokument mit einem Leerzeichen getrennt werden, mit „_“ (Unterstrich) getrennt, z.B. beim Vornamen „wilhelm_joachim“. Das Trennzeichen „-„(Hyphen) im Vor- oder Nachnamen wird auch in die Adresse übernommen. 
+Die DMDA dürfen die DMDA-Domäne oder DMDA-Sammeldomänen auch nach der Einstellung der Tätigkeit als DMDA nicht für andere Email-Dienste nutzen.
 
-- De-Mail-Adressen müssen im Format RFC 2822[4] gewählt werden. 
+Es wird angestrebt, dass auch Institutionen und Privatpersonen eigene Second-Level-Domänen für De-Mail beantragen können, sofern diese ausschließlich für De-Mail genutzt werden. Gegenwärtig wird geprüft, ob und ggfs. wie diese Nutzung umgesetzt werden kann. Dafür sind zusätzliche Konzepte/Infrastrukturkomponenten erforderlich, die noch erarbeitet werden müssen. Sobald umsetzungsfähige Konzepte vorliegen, soll die Technische Richtlinie nach Anhörung des Ausschusses De-Mail-Standardisierung gem. § 18 De-Mail-Gesetz entsprechend erweitert werden.
 
-- Es muss die Empfehlung gemäß RFC 5321[5] beachtet werden, dass der Nutzerteil maximal 64 Zeichen aufweisen darf. 
+Die Domäne setzt sich wie folgt zusammen:
 
-- Der Domainname darf maximal 189 Zeichen lang sein. 
+<local-part>@<4th-Level>.<3rd-Level-Domain>.<2nd-Level-Domain>.<Top-Level-Domain>
 
-- Die gesamte Adresse darf eine maximale Länge von 253 Zeichen nicht überschreiten 
+Der <local-part> wird für natürliche Personen in Abschnitt 2.1.1. geregelt. Institutionen können den <local-part> in ihrem Verantwortungsbereich frei vergeben.
 
-- Zeichen des Alphabets müssen als Kleinbuchstaben genutzt werden. 
+<!-- page: 6 -->
 
-Die Übersetzungsregeln für Sonderzeichen in ASCII-Zeichen sind im Dokument [ICAO-MRTD] definiert. Die im ICAO-Dokument existierenden Empfehlungen sind verpflichtend zu nutzen und identisch auf Kleinbuchstaben anzuwenden. 
+Institutionen müssen und natürliche Personen können eine <3rd-Level-Domain> erhalten. Bei der Auswahl der Bezeichnung muss ein direkter Bezug zur natürlichen Person oder der Institution hergestellt werden können. Weitere Untergliederungen sind möglich.
 
-## **2.1.4 System-Adressen des DMDA** 
+## 2.1.2.1 Beispiele
 
-Von den De-Mail-Adressen für natürliche Personen und Institutionen sind die System-Adressen abzugrenzen. System-Adressen sind spezielle für den Betrieb von De-Mail-Diensten unterhalb einer DM-Domain reservierte Adressen. Diese Adressen unterliegen nicht den besonderen Formatvorgaben einer De-Mail-Adresse für natürliche Personen oder Institutionen. 
+DMDA-Domäne
 
-Die Adresse wird nach folgendem Format gebildet: 
+<table><tr><td rowspan="4">Natürliche Personen</td><td></td></tr><tr><td>Erika.mustermann@dmda-a.example</td></tr><tr><td></td></tr><tr><td>Erika.mustermann@mustermann.dmda-a.example</td></tr><tr><td rowspan="2">Institutionen</td><td></td></tr><tr><td>poststelle@institution.dmda-a.example</td></tr></table>
 
-<Bezeichnung>@<De-Mail-Domäne> 
+DMDA-Sammeldomäne
 
-Die zu nutzenden Bezeichnungen sind in den jeweiligen Funktionalitätsspezifikationen der DeMail-Dienste definiert (siehe [TR DM ID FU], [TR DM IT-BInfra FU], [TR DM PVD FU], [TR DM DA FU]). Beispiele sind Absender-Adressen für vom DMDA erzeugte Nachrichten, wie z. B. für Versand-, Eingangs- oder Abholbestätigungen. 
+<table><tr><td rowspan="4">Natürliche Personen</td><td></td></tr><tr><td>Erika.mustermann@dmda-a.dmda-sammeldomäne.example</td></tr><tr><td></td></tr><tr><td>Erika.mustermann@mustermann.dmda-sammeldomäne.example</td></tr><tr><td rowspan="2">Institutionen</td><td></td></tr><tr><td>poststelle@standort_A.institution.dmda-sammeldomäne.example</td></tr></table>
 
-## **2.2 Identitäten natürlicher Personen und Institutionen** 
+De-Mail-Domäne
 
-Jedes De-Mail-Konto wird genau einer Identität zugeordnet. Die Identität wird über Identitätsattribute beschrieben, die verpflichtend aufgenommen werden. 
+<table><tr><td rowspan="4">Natürliche Personen</td><td></td></tr><tr><td>Erika.mustermann@dmd a.-de-mail.de</td></tr><tr><td></td></tr><tr><td>Erika.mustermann@dmd a.-de-mail.de</td></tr><tr><td rowspan="3">Institutionen</td><td></td></tr><tr><td></td></tr><tr><td></td></tr><tr><td>optional</td><td></td></tr><tr><td>optional</td><td></td></tr></table>
 
-- 4 IETF-Standard 5 IETF-Standard 
+2 optional
 
-Bundesamt für Sicherheit in der Informationstechnik 
+3 optional
 
-8 
+<!-- page: 7 -->
 
-2 Identitätskonzept 
+poststelle@standort_A.institution.de-mail.de
 
-## **2.2.1 Identität natürlicher Personen** 
+## 2.1.3 Abbildungsregeln für De-Mail-Adressen
 
-Im Folgenden werden die Identitätsattribute genannt, die durch den DMDA im Rahmen der Erstregistrierung aufgenommen und zuverlässig verifiziert werden müssen. 
+Folgende allgemeine Regelungen zur Bildung der De-Mail-Adresse für natürliche Personen einerseits und Institutionen andererseits sind zu beachten:
 
-|**_Attribut_**|**_Bemerkungen_**|
-|---|---|
-|Vorname|Ist ein Rufname innerhalb der Identifikationsdokumente definiert,<br>kann auch ausschließlich dieser aufgenommen werden.|
-|Nachname|inkl. Adelstitel, kann auch der Familienname oder<br>Lebenspartnerschaftsname sein.|
-|Geburtsdatum||
-|Geburtsort||
-|Straße und Hausnummer|Hauptwohnsitz6|
-|Wohnort|Inkl. Ortsteil, wenn vorhanden (mit „–“vom Ort abgetrennt)|
-|Postleitzahl||
-|Staat|In dem sich der Wohnort befindet|
+- Bei dem Nutzerteil von primären De-Mail-Adressen natürlicher Personen:
 
+Innerhalb eines Typs werden unterschiedliche Bestandteile, die im Identifikationsdokument mit einem Leerzeichen getrennt werden, mit „-“ (Unterstrich) getrennt, z.B. beim Vornamen „wilhelm_joachim“. Das Trennzeichen „-„(Hyphen) im Vor- oder Nachnamen wird auch in die Adresse übernommen.
 
+- De-Mail-Adressen müssen im Format RFC 2822$ ^{4} $ gewählt werden.
 
-_Tabelle 1: Pflicht-Identitätsattribute natürlicher Personen_ 
+- Es muss die Empfehlung gemäß RFC 5321$ ^{5} $ beachtet werden, dass der Nutzerteil maximal 64 Zeichen aufweisen darf.
 
-Neben den Pflichtattributen können folgende Attribute aufgenommen werden: 
+• Der Domainname darf maximal 189 Zeichen lang sein.
 
-|<br>**_Attribut_**|<br>**_Bemerkung_**|
-|---|---|
-|Titel|Akademischer Grad. Eine Verwendung des Titels in der De-Mail-<br>Adresse ist nicht möglich.|
-|Ordensname/Künstlername|Nur bei Nutzung des Ordensnamens bzw. Künstlernamens innerhalb<br>der primären De-Mail-Adresse muss der Ordensname bzw. der<br>Künstlername im Identifikationsdokument eingetragen sein..|
+• Die gesamte Adresse darf eine maximale Länge von 253 Zeichen nicht überschreiten
 
+- Zeichen des Alphabets müssen als Kleinbuchstaben genutzt werden.
 
+Die Übersetzungsregeln für Sonderzeichen in ASCII-Zeichen sind im Dokument [ICAO-MRTD] definiert. Die im ICAO-Dokument existierenden Empfehlungen sind verpflichtend zu nutzen und identisch auf Kleinbuchstaben anzuwenden.
 
-## _Tabelle 2: Optionale Identitätsattribute natürlicher Personen_ 
+## 2.1.4 System-Adressen des DMDA
 
-Die Verifikation der optionalen Identitätsattribute ist nur notwendig, sofern diese sich auf die primäre De-Mail-Adresse auswirken (Verwendung des Ordens- oder Künstlernamens). 
+Von den De-Mail-Adressen für natürliche Personen und Institutionen sind die System-Adressen abzugrenzen. System-Adressen sind spezielle für den Betrieb von De-Mail-Diensten unterhalb einer DM-Domain reservierte Adressen. Diese Adressen unterliegen nicht den besonderen Formatvorgaben einer De-Mail-Adresse für natürliche Personen oder Institutionen.
 
-Wenn die Attribute nicht zuverlässig ermittelt wurden, dürfen diese nicht in den De-Mail-Diensten verwendet werden. 
+Die Adresse wird nach folgendem Format gebildet:
 
-## **2.2.2 Identität von Institutionen** 
+<Bezeichnung>@<De-Mail-Domäne>
 
-Im Folgenden werden die Identitätsattribute genannt, die durch den DMDA im Rahmen der Erstregistrierung aufgenommen und verifiziert werden müssen. 
+Die zu nutzenden Bezeichnungen sind in den jeweiligen Funktionalitätsspezifikationen der De-Mail-Dienste definiert (siehe [TR DM ID FU], [TR DM IT-BInfra FU], [TR DM PVD FU], [TR DM DA FU]). Beispiele sind Absender-Adressen für vom DMDA erzeugte Nachrichten, wie z. B. für Versand-, Eingangs- oder Abholbestätigungen.
 
-|**_Attribut_**|**_Bemerkungen_**|
-|---|---|
-|Name / Bezeichnung|Beinhaltet auch die Kurzform der Institution (z.B.<br>GmbH, AG, GbR, AöR), wenn diese vorhanden ist.|
+# 2.2 Identitäten natürlicher Personen und Institutionen
 
+Jedes De-Mail-Konto wird genau einer Identität zugeordnet. Die Identität wird über Identitätsattribute beschrieben, die verpflichtend aufgenommen werden.
 
+4 IETF-Standard
 
-6 im melderechtlichen Sinne 
+5 IETF-Standard
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 8 -->
 
-9 
+# 2.2.1 Identität natürlicher Personen
 
-2 Identitätskonzept 
+Im Folgenden werden die Identitätsattribute genannt, die durch den DMDA im Rahmen der Erstregistrierung aufgenommen und zuverlässig verifiziert werden müssen.
 
-|**_Attribut_**|**_Bemerkungen_**|
-|---|---|
-|Straße und Hausnummer und / oder Postfach|Sitz oder Hauptsitz|
-|Ort|Sitz oder Hauptsitz|
-|Staat|Sitz oder Hauptsitz|
-|Rechtsform|Sitz oder Hauptsitz|
-|Art des Registers|Soweit vorhanden|
-|Registerort|Soweit vorhanden|
-|Registernummer|Soweit vorhanden|
-|Berechtigung zur Nutzung Versandoption<br>„Abholbestätigung“|Bei öffentlichen Stellen, die formell zustellen<br>dürfen.|
-|Namen der Mitglieder des<br>Vertretungsorgans oder der gesetzlichen<br>Vertreter||
-|Firma, Name oder Bezeichnung,<br>Rechtsform, Art des Registers, Registerort,<br>Registernummer (soweit vorhanden) und<br>Anschrift des Sitzes oder Hauptsitzes|Falls ein Mitglied des Vertretungsorgans oder der<br>gesetzlichen Vertreter eine juristische Person ist.|
-|Geburtsdatum|Falls ein Mitglied des Vertretungsorgans oder der<br>gesetzlichen Vertreter eine natürliche Person ist.|
+<table><tr><td>Attribut</td><td>Bemerkungen</td></tr><tr><td>Vorname</td><td>Ist ein Rufname innerhalb der Identifikationsdokumente definiert, kann auch ausschließlich dieser aufgenommen werden.</td></tr><tr><td>Nachname</td><td>inkl. Adelstitel, kann auch der Familienname oder Lebenspartnerschaftsname sein.</td></tr><tr><td>Geburtsdatum</td><td></td></tr><tr><td>Geburtsort</td><td></td></tr><tr><td>Straße und Hausnummer</td><td>Hauptwohnsitz6</td></tr><tr><td>Wohnort</td><td>Inkl. Ortsteil, wenn vorhanden (mit „-“ vom Ort abgetrennt)</td></tr><tr><td>Postleitzahl</td><td></td></tr><tr><td>Staat</td><td>In dem sich der Wohnort befindet</td></tr></table>
 
+Tabelle 1: Pflicht-Identitätsattribute natürlicher Personen
 
+Neben den Pflichtattributen können folgende Attribute aufgenommen werden:
 
-_Tabelle 3: Identitätsattribute juristischer Personen_ 
+<table><tr><td>Attribut</td><td>Bemerkung</td></tr><tr><td>Titel</td><td>Akademischer Grad. Eine Verwendung des Titels in der De-Mail-Adresse ist nicht möglich.</td></tr><tr><td>Ordensname/Künstlername</td><td>Nur bei Nutzung des Ordensnamens bzw. Künstlernamens innerhalb der primären De-Mail-Adresse muss der Ordensname bzw. der Künstlername im Identifikationsdokument eingetragen sein..</td></tr></table>
 
-## **2.3 Verifikation von Identitätsattributen** 
+Tabelle 2: Optionale Identitätsattribute natürlicher Personen
 
-Die verpflichtenden Identitätsattribute müssen zuverlässig festgestellt und verifiziert werden. Für jedes Identitätsattribut wird der Zeitpunkt der letzten Verifikation gespeichert. 
+Die Verifikation der optionalen Identitätsattribute ist nur notwendig, sofern diese sich auf die primäre De-Mail-Adresse auswirken (Verwendung des Ordens- oder Künstlernamens).
 
-Während der gesetzlichen Aufbewahrungsfristen müssen die Daten zur Verifikation der Identitätsattribute verfügbar sein. Der DMDA muss sicherstellen, dass Integrität und Authentizität der Daten mindestens während dieser Zeit sichergestellt sind. 
+Wenn die Attribute nicht zuverlässig ermittelt wurden, dürfen diese nicht in den De-Mail-Diensten verwendet werden.
 
-Von einer zuverlässigen Feststellung der Identitätsattribute ist dann auszugehen, wenn: 
+# 2.2.2 Identität von Institutionen
 
-- die Angaben des Nutzers im Antrag zur Identifizierung mit den Angaben in den anerkannten Dokumenten (vgl. 2.3.1 und 2.3.2) übereinstimmen und 
+Im Folgenden werden die Identitätsattribute genannt, die durch den DMDA im Rahmen der Erstregistrierung aufgenommen und verifiziert werden müssen.
 
-- bei natürlichen Personen der Vergleich des Lichtbildes im Ausweisdokument mit der zu identifizierenden Person übereinstimmt. 
+<table><tr><td>Attribut</td><td>Bemerkungen</td></tr><tr><td>Name / Bezeichnung</td><td>Beinhaltet auch die Kurzform der Institution (z.B. GmbH, AG, GbR, AöR), wenn diese vorhanden ist.</td></tr></table>
 
-Die Neuerfassung oder Änderung von Identitätsattributen muss durch den Nutzer beantragt werden. Die Änderungen dürfen nur durch den berechtigten Nutzer beantragt werden können und müssen dokumentiert werden. 
+# 6 im melderechtlichen Sinne
 
-Es muss durch den DMDA eine Prüfung bzw. ein Abgleich der Daten erfolgen, die einerseits bei der Identifizierung erfasst werden und andererseits den Daten, die im System gespeichert wurden. 
+<!-- page: 9 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Attribut</td><td>Bemerkungen</td></tr><tr><td>Straße und Hausnummer und / oder Postfach</td><td>Sitz oder Hauptsitz</td></tr><tr><td>Ort</td><td>Sitz oder Hauptsitz</td></tr><tr><td>Staat</td><td>Sitz oder Hauptsitz</td></tr><tr><td>Rechtsform</td><td>Sitz oder Hauptsitz</td></tr><tr><td>Art des Registers</td><td>Soweit vorhanden</td></tr><tr><td>Registerort</td><td>Soweit vorhanden</td></tr><tr><td>Registernummer</td><td>Soweit vorhanden</td></tr><tr><td>Berechtigung zur Nutzung Versandoption „Abholbestätigung“</td><td>Bei öffentlichen Stellen, die formell zustellen dürfen.</td></tr><tr><td>Namen der Mitglieder des Vertretungsorgans oder der gesetzlichen Vertreter</td><td></td></tr><tr><td>Firma, Name oder Bezeichnung, Rechtsform, Art des Registers, Registerort, Registernummer (soweit vorhanden) und Anschrift des Sitzes oder Hauptsitzes</td><td>Falls ein Mitglied des Vertretungsorgans oder der gesetzlichen Vertreter eine juristische Person ist.</td></tr><tr><td>Geburtsdatum</td><td>Falls ein Mitglied des Vertretungsorgans oder der gesetzlichen Vertreter eine natürliche Person ist.</td></tr></table>
 
-10 
+Tabelle 3: Identitätsattribute juristischer Personen
 
-2 Identitätskonzept 
+# 2.3 Verifikation von Identitätsattributen
 
-Bei einer manuellen Erfassung der Daten im System muss die Prüfung der Daten durch verschiedene Personen erfolgen (Vier-Augen-Prinzip). Bei einer Online-Erfassung (z. B. elektronischer Identitätsnachweis des Personalausweises) darf eine automatische Prüfung stattfinden. Vorher darf keine Übernahme der Daten in bzw. Freigabe der Daten für De-MailDienste erfolgen. 
+Die verpflichtenden Identitätsattribute müssen zuverlässig festgestellt und verifiziert werden. Für jedes Identitätsattribut wird der Zeitpunkt der letzten Verifikation gespeichert.
 
-Identitätsattribute müssen anhand des Originaldokuments oder beglaubigter Abschriften durch den DMDA selbst oder durch im Unterauftrag stehende vertrauenswürdige Dritte überprüft worden sein, bevor sie freigeschaltet werden dürfen. Sofern elektronische Registerdaten verwendet werden, ist ebenfalls eine sorgfältige Verifikation und Dokumentation durch den DMDA sicherzustellen. 
+Während der gesetzlichen Aufbewahrungsfristen müssen die Daten zur Verifikation der Identitätsattribute verfügbar sein. Der DMDA muss sicherstellen, dass Integrität und Authentizität der Daten mindestens während dieser Zeit sichergestellt sind.
 
-Die Feststellung kann erfolgen durch 
+Von einer zuverlässigen Feststellung der Identitätsattribute ist dann auszugehen, wenn:
 
-- Mitarbeiter des DMDA, 
+- die Angaben des Nutzers im Antrag zur Identifizierung mit den Angaben in den anerkannten Dokumenten (vgl. 2.3.1 und 2.3.2) übereinstimmen und
 
-- vertrauenswürdige Dritte (unter Einbindung in das Sicherheitskonzept), 
+- bei natürlichen Personen der Vergleich des Lichtbildes im Ausweisdokument mit der zu identifizierenden Person übereinstimmt.
 
-- mittels eines elektronischen Identitätsnachweises durch Übermittlung von Daten aus dem elektronischen Speicher- und Verarbeitungsmedium 
+Die Neuerfassung oder Änderung von Identitätsattributen muss durch den Nutzer beantragt werden. Die Änderungen dürfen nur durch den berechtigten Nutzer beantragt werden können und müssen dokumentiert werden.
 
-   - a) des Personalausweises nach § 18 des Personalausweisgesetzes, 
+Es muss durch den DMDA eine Prüfung bzw. ein Abgleich der Daten erfolgen, die einerseits bei der Identifizierung erfasst werden und andererseits den Daten, die im System gespeichert wurden.
 
-   - b) der eID-Karte nach § 12 des eID-Karte-Gesetzes oder 
+<!-- page: 10 -->
 
-c) des Aufenthaltstitels nach § 78 des Aufenthaltsgesetzes. 
+Bei einer manuellen Erfassung der Daten im System muss die Prüfung der Daten durch verschiedene Personen erfolgen (Vier-Augen-Prinzip). Bei einer Online-Erfassung (z. B. elektronischer Identitätsnachweis des Personalausweises) darf eine automatische Prüfung stattfinden. Vorher darf keine Übernahme der Daten in bzw. Freigabe der Daten für De-Mail-Dienste erfolgen.
 
-## **2.3.1 Feststellung bei natürlichen Personen** 
+Identitätsattribute müssen anhand des Originaldokuments oder beglaubigter Abschriften durch den DMDA selbst oder durch im Unterauftrag stehende vertrauenswürdige Dritte überprüft worden sein, bevor sie freigeschaltet werden dürfen. Sofern elektronische Registerdaten verwendet werden, ist ebenfalls eine sorgfältige Verifikation und Dokumentation durch den DMDA sicherzustellen.
 
-Der DMDA muss sich vergewissern, dass die erhobenen Daten korrekt sind. Bei natürlichen Personen müssen die Identitätsattribute 
+Die Feststellung kann erfolgen durch
 
-- _a) anhand eines gültigen amtlichen Ausweises, der ein Lichtbild des Inhabers enthält und mit dem die Pass- und Ausweispflicht im Inland erfüllt wird, insbesondere anhand eines inländischen oder nach ausländerrechtlichen Bestimmungen anerkannten oder zugelassenen Passes, Personalausweises oder Pass- oder Ausweisersatzes,_ 
+• Mitarbeiter des DMDA,
 
-- _b) anhand von Dokumenten, die bezüglich ihrer Sicherheit einem Dokument nach Buchstabe a gleichwertig sind,_ 
+• vertrauenswürdige Dritte (unter Einbindung in das Sicherheitskonzept),
 
-- _c) anhand eines elektronischen Identitätsnachweises nach § 18 des Personalausweisgesetzes, nach § 12 des eID-Karte-Gesetzes oder nach § 78 Absatz 5 des Aufenthaltsgesetzes,_ 
+- mittels eines elektronischen Identitätsnachweises durch Übermittlung von Daten aus dem elektronischen Speicher- und Verarbeitungsmedium
 
-- _d) anhand einer qualifizierten elektronischen Signatur oder_ 
+a) des Personalausweises nach § 18 des Personalausweisgesetzes,
 
-- _e) anhand sonstiger geeigneter technischer Verfahren mit gleichwertiger Sicherheit zu einer Identifizierung anhand der Dokumente nach Buchstabe a_ 
+b) der eID-Karte nach § 12 des eID-Karte-Gesetzes oder
 
-überprüft werden.[7] 
+c) des Aufenthaltstitels nach § 78 des Aufenthaltsgesetzes.
 
-In Fall d) ist sicherzustellen, dass die vom jeweiligen Vertrauensdiensteanbieter erfassten Identitätsdaten sicher an den DMDA übermittelt werden. 
+## 2.3.1 Feststellung bei natürlichen Personen
 
-In Fall e) ist die gleichwertige Sicherheit durch den DMDA nachzuweisen. Dazu ist eine vollumfängliche Beschreibung des Verfahrens und eine ausführliche Risikobetrachtung zu erstellen. 
+Der DMDA muss sich vergewissern, dass die erhobenen Daten korrekt sind. Bei natürlichen Personen müssen die Identitätsattribute
 
-- 7 Gemäß § 3 De-Mail-Gesetz 
+a) anhand eines gültigen amtlichen Ausweises, der ein Lichtbild des Inhabers enthält und mit dem die Pass- und Ausweispflicht im Inland erfüllt wird, insbesondere anhand eines inländischen oder nach ausländerrechtlichen Bestimmungen anerkannten oder zugelassenen Passes, Personalausweises oder Pass- oder Ausweisersatzes,
 
-Bundesamt für Sicherheit in der Informationstechnik 
+b) anhand von Dokumenten, die bezüglich ihrer Sicherheit einem Dokument nach Buchstabe a gleichwertig sind,
 
-11 
+c) anhand eines elektronischen Identitätsnachweises nach § 18 des Personalausweisgesetzes, nach § 12 des eID-Karte-Gesetzes oder nach § 78 Absatz 5 des Aufenthaltsgesetzes,
 
-## 2 Identitätskonzept 
+d) anhand einer qualifizierten elektronischen Signatur oder
 
-## **2.3.2 Feststellung bei Institutionen** 
+e) anhand sonstiger geeigneter technischer Verfahren mit gleichwertiger Sicherheit zu einer Identifizierung anhand der Dokumente nach Buchstabe a
 
-Bei Institutionen müssen die Identitätsattribute 
+überprüft werden. $ ^{7} $
 
-- _a) anhand eines Auszugs aus dem Handels- oder Genossenschaftsregister oder aus einem vergleichbaren amtlichen Register oder Verzeichnis,_ 
+In Fall d) ist sicherzustellen, dass die vom jeweiligen Vertrauensdiensteanbieter erfassten Identitätsdaten sicher an den DMDA übermittelt werden.
 
-- _b) anhand der Gründungsdokumente,_ 
+In Fall e) ist die gleichwertige Sicherheit durch den DMDA nachzuweisen. Dazu ist eine vollumfängliche Beschreibung des Verfahrens und eine ausführliche Risikobetrachtung zu erstellen.
 
-- _c) anhand von Dokumenten, die bezüglich ihrer Beweiskraft den Dokumenten nach den Buchstaben a oder b gleichwertig sind, oder_ 
+## 7 Gemäß § 3 De-Mail-Gesetz
 
-_d) durch Einsichtnahme in die Register- oder Verzeichnisdaten_ 
+<!-- page: 11 -->
 
-überprüft werden.[8] 
+# 2.3.2 Feststellung bei Institutionen
 
-Für die Namen der Mitglieder des Vertretungsorgans oder der gesetzlichen Vertreter gelten die Vorgaben aus Abschnitt 2.3.1 zur Identifikation einer natürlichen Person entsprechend. Zur eindeutigen Identifizierung natürlicher Personen als Mitglieder des Vertretungsorgans oder als gesetzliche Vertreter sind Vornamen, Nachnamen und Geburtsdatum zu erheben; die Erhebung des Geburtsortes oder der Privatanschrift ist dagegen nicht erforderlich und daher nicht vorzunehmen.Wenn ein Mitglied des Vertretungsorgans oder der gesetzliche Vertreter eine Institution ist, so gelten für diese ebenfalls die Regeln zur Feststellung aus diesem Abschnitt. 
+Bei Institutionen müssen die Identitätsattribute
 
-Bei Institutionen darf der zu erbringende Nachweis nicht älter als 1 Monat sein. 
+a) anhand eines Auszugs aus dem Handels- oder Genossenschaftsregister oder aus einem vergleichbaren amtlichen Register oder Verzeichnis,
 
-Als Identitätsbestätigungen können folgende Nachweise, die vom Antragsteller beizubringen sind, erbracht werden. 
+b) anhand der Gründungsdokumente,
 
-## **Für eingetragene Gesellschaften:** 
+c) anhand von Dokumenten, die bezüglich ihrer Beweiskraft den Dokumenten nach den Buchstaben a oder b gleichwertig sind, oder
 
-|<br>**_Institutionen_**|<br>**_Art der Identitätsbestätigung_**|
-|---|---|
-|GmbH, AG, oHG, KG, etc.|Handelsregisterauszug (Papierform oder wenn möglich<br>elektronisch)|
-|Partnerschaftsgesellschaft|Partnerschaftsregisterauszug<br>(Papierform oder wenn möglich elektronisch)|
-|eG|Genossenschaftsregisterauszug<br>(Papierform oder wenn möglich elektronisch)|
-|eV|Vereinsregisterauszug<br>(Papierform oder wenn möglich elektronisch)|
+d) durch Einsichtnahme in die Register- oder Verzeichnisdaten
 
+überprüft werden. $ ^{8} $
 
+Für die Namen der Mitglieder des Vertretungsorgans oder der gesetzlichen Vertreter gelten die Vorgaben aus Abschnitt 2.3.1 zur Identifikation einer natürlichen Person entsprechend. Zur eindeutigen Identifizierung natürlicher Personen als Mitglieder des Vertretungsorgans oder als gesetzliche Vertreter sind Vornamen, Nachnamen und Geburtsdatum zu erheben; die Erhebung des Geburtsortes oder der Privatanschrift ist dagegen nicht erforderlich und daher nicht vorzunehmen. Wenn ein Mitglied des Vertretungsorgans oder der gesetzliche Vertreter eine Institution ist, so gelten für diese ebenfalls die Regeln zur Feststellung aus diesem Abschnitt.
 
-_Tabelle 4: Identitätsbestätigungen bei eingetragenen Gesellschaften_ 
+Bei Institutionen darf der zu erbringende Nachweis nicht älter als 1 Monat sein.
 
-## **Für nicht eingetragene Gesellschaften:** 
+Als Identitätsbestätigungen können folgende Nachweise, die vom Antragsteller beizubringen sind, erbracht werden.
 
-|<br>**_Institutionen_**|<br>**_Art der Identitätsbestätigung_**|
-|---|---|
-|Freiberuflich Selbstständige|Selbstauskunft oder Steuerbescheinigung über<br>freiberufliche/Selbständige Einkünfte|
+Für eingetragene Gesellschaften:
 
+<table><tr><td>Institutionen</td><td>Art der Identitätsbestätigung</td></tr><tr><td>GmbH, AG, oHG, KG, etc.</td><td>Handelsregisterauszug (Papierform oder wenn möglich elektronisch)</td></tr><tr><td>Partnerschaftsgesellschaft</td><td>Partnerschaftsregisterauszug (Papierform oder wenn möglich elektronisch)</td></tr><tr><td>eG</td><td>Genossenschaftsregisterauszug (Papierform oder wenn möglich elektronisch)</td></tr><tr><td>eV</td><td>Vereinsregisterauszug (Papierform oder wenn möglich elektronisch)</td></tr></table>
 
+Tabelle 4: Identitätsbestätigungen bei eingetragenen Gesellschaften
 
-- 8 Gemäß § 3 De-Mail-Gesetz 
+Für nicht eingetragene Gesellschaften:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Institutionen</td><td>Art der Identitätsbestätigung</td></tr><tr><td>Freiberuflich Selbstständige</td><td>Selbstauskunft oder Steuerbescheinigung über freiberufliche/Selbständige Einkünfte</td></tr></table>
 
-12 
+# 8 Gemäß § 3 De-Mail-Gesetz
 
-2 Identitätskonzept 
+<!-- page: 12 -->
 
-|**_Institutionen_**|**_Art der Identitätsbestätigung_**|
-|---|---|
-|GbR|Selbstauskunft oder Vertrag|
-|Gewerbetreibende|Selbstauskunft oder Gewerbeanmeldungdes Gewerbetreibenden|
-|Rechtsanwälte, Architekten<br>etc.|Selbstauskunft oder Verbands- oder Kammerbestätigung|
-|Handwerker|Selbstauskunft oder Bestätigung der relevanten berufsständigen<br>wirtschaftspolitischen Vereinigung (z.B. Handwerkskammer)|
+<table><tr><td>Institutionen</td><td>Art der Identitätsbestätigung</td></tr><tr><td>GbR</td><td>Selbstauskunft oder Vertrag</td></tr><tr><td>Gewerbetreibende</td><td>Selbstauskunft oder Gewerbeanmeldung des Gewerbetreibenden</td></tr><tr><td>Rechtsanwälte, Architekten etc.</td><td>Selbstauskunft oder Verbands- oder Kammerbestätigung</td></tr><tr><td>Handwerker</td><td>Selbstauskunft oder Bestätigung der relevanten berufsständigen wirtschaftspolitischen Vereinigung (z.B. Handwerkskammer)</td></tr></table>
 
+Tabelle 5: Identitätsbestätigungen bei nicht eingetragenen Gesellschaften
 
+Für öffentliche Stellen:
 
-_Tabelle 5: Identitätsbestätigungen bei nicht eingetragenen Gesellschaften_ 
+<table><tr><td>Institutionen</td><td>Art der Identitätsbestätigung</td></tr><tr><td>Ministerien des Bundes und der Länder</td><td>Richtet sich nach der jeweiligen Gemeinsamen Geschäftsordnung der Bundes- bzw. jeweiligen Landesministerien (GGO der Bundesministerien z.B. §§ 6, 17 und 18; Zeichnungsvollmacht zur analogen Anwendung der Vertretungsvollmacht); ggf. mit Vorlage einer Urkunde mit Siegel</td></tr><tr><td>Sonstige Behörden des Bundes und der Länder</td><td>Analog GGO</td></tr><tr><td>Gemeinden, Kommunen etc.</td><td>Gemeindeordnung für Gebietskörperschaften bzw. entsprechende zur Identifizierung geeignete Dokumente</td></tr></table>
 
-## **Für öffentliche Stellen:** 
+Tabelle 6: Identitätsbestätigungen bei öffentlichen Stellen
 
-|**_Institutionen_**|**_Art der Identitätsbestätigung_**|
-|---|---|
-|Ministerien des Bundes und der<br>Länder|Richtet sich nach der jeweiligen Gemeinsamen<br>Geschäftsordnung der Bundes- bzw. jeweiligen<br>Landesministerien (GGO der Bundesministerien z.B. §§ 6, 17<br>und 18; Zeichnungsvollmacht zur analogen Anwendung der<br>Vertretungsvollmacht); ggf. mit Vorlage einer Urkunde mit<br>Siegel|
-|Sonstige Behörden des Bundes<br>und der Länder|Analog GGO|
-|Gemeinden, Kommunen etc.|Gemeindeordnung für Gebietskörperschaften bzw.<br>entsprechende zur Identifizierung geeignete Dokumente|
+<!-- page: 13 -->
 
+# 3 De-Mail-Konto
 
+Ein De-Mail-Konto ist genau einer Identität zugeordnet. Die Identität wird im Rahmen des Registrierungsprozesses zuverlässig erfasst.
 
-_Tabelle 6: Identitätsbestätigungen bei öffentlichen Stellen_ 
+Zu einem De-Mail-Konto werden unter anderem folgende Daten gespeichert:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• Identitätsdaten des Nutzers
 
-13 
+• Informationen zur Authentifizierung
 
-3 De-Mail-Konto 
+- De-Mail-Adresse
 
-## **3 De-Mail-Konto** 
+- De-Mail-Domain (bei Institutionen verpflichtend/bei natürlichen Personen optional)
 
-Ein De-Mail-Konto ist genau einer Identität zugeordnet. Die Identität wird im Rahmen des Registrierungsprozesses zuverlässig erfasst. 
+- Pseudonym-Adressen (nur bei natürlichen Personen)
 
-Zu einem De-Mail-Konto werden unter anderem folgende Daten gespeichert: 
+## 3.1 An- und Abmeldung am De-Mail-Konto
 
-- Identitätsdaten des Nutzers 
+Bei der Anmeldung an dem De-Mail-Konto muss sich der Nutzer authentisieren. Der DMDA muss hierfür zwei Authentisierungsniveaus anbieten:
 
-- Informationen zur Authentifizierung 
+- Normal
 
-- De-Mail-Adresse 
+- Hoch$ ^{9} $
 
-- De-Mail-Domain (bei Institutionen verpflichtend/bei natürlichen Personen optional) 
+Das Authentisierungsniveau „normal“ entspricht der Benutzung von Benutzername und Passwort. Die Speicherung des Passwortes beim DMDA darf dabei nicht in einem in Klartext wiederherstellbaren Format erfolgen.
 
-- Pseudonym-Adressen (nur bei natürlichen Personen) 
+Das Authentisierungsniveau „hoch“ setzt Verfahren voraus, die folgende Anforderungen erfüllen:
 
-## **3.1 An- und Abmeldung am De-Mail-Konto** 
+• Zwei-Faktor-Authentisierung (Besitz und Wissen)
 
-Bei der Anmeldung an dem De-Mail-Konto muss sich der Nutzer authentisieren. Der DMDA muss hierfür zwei Authentisierungsniveaus anbieten: 
+• Schutz vor unberechtigter Kopie des Wissens
 
-- Normal 
+- Einmaligkeit der zur Authentisierung eingesetzten Daten (z.B. Einmal-Passwort)
 
-- Hoch[9] 
+Der DMDA ist verpflichtet, mindestens zwei Verfahren für das Authentisierungsniveau „hoch“ anzubieten. Ein Verfahren muss dabei der elektronische Identitätsnachweis durch Übermittlung von Daten aus dem elektronischen Speicher- und Verarbeitungsmedium
 
-Das Authentisierungsniveau „normal“ entspricht der Benutzung von Benutzername und Passwort. Die Speicherung des Passwortes beim DMDA darf dabei nicht in einem in Klartext wiederherstellbaren Format erfolgen. 
+a) des Personalausweises nach § 18 des Personalausweisgesetzes,
 
-Das Authentisierungsniveau „hoch“ setzt Verfahren voraus, die folgende Anforderungen erfüllen: 
+b) der eID-Karte nach § 12 des eID-Karte-Gesetzes oder
 
-- Zwei-Faktor-Authentisierung (Besitz und Wissen) 
+c) des Aufenthaltstitels nach § 78 des Aufenthaltsgesetzes
 
-- Schutz vor unberechtigter Kopie des Wissens 
+sein.
 
-- Einmaligkeit der zur Authentisierung eingesetzten Daten (z.B. Einmal-Passwort) 
+Sollte durch den DMDA ein Authentisierungstoken für das Authentisierungsniveau „hoch“ zur Verfügung gestellt werden, hat dessen Übergabe so zu erfolgen, dass ein Missbrauch ausgeschlossen werden kann.
 
-Der DMDA ist verpflichtet, mindestens zwei Verfahren für das Authentisierungsniveau „hoch“ anzubieten. Ein Verfahren muss dabei der elektronische Identitätsnachweis durch Übermittlung von Daten aus dem elektronischen Speicher- und Verarbeitungsmedium 
+Bei der Authentifizierung wird durch den DMDA geprüft, ob:
 
-- a) des Personalausweises nach § 18 des Personalausweisgesetzes, 
+• die Authentisierungsdaten korrekt sind,
 
-- b) der eID-Karte nach § 12 des eID-Karte-Gesetzes oder 
+9 entspricht der „sicheren Anmeldung“ gemäß § 4 De-Mail-Gesetz
 
-- c) des Aufenthaltstitels nach § 78 des Aufenthaltsgesetzes 
+<!-- page: 14 -->
 
-sein. 
+• das Authentisierungstoken nicht gesperrt ist,
 
-Sollte durch den DMDA ein Authentisierungstoken für das Authentisierungsniveau „hoch“ zur Verfügung gestellt werden, hat dessen Übergabe so zu erfolgen, dass ein Missbrauch ausgeschlossen werden kann. 
+• das Konto nicht (temporär) gesperrt ist (vgl. 3.6.1 und 3.6.2) und
 
-Bei der Authentifizierung wird durch den DMDA geprüft, ob: 
+- bei der Verwendung des Authentisierungsniveaus „normal“ die Anforderungen an das Passwort eingehalten werden (vgl. [TR DM ACM Si]).
 
-   - die Authentisierungsdaten korrekt sind, 
+Der DMDA muss sich gegenüber dem Nutzer authentisieren, bevor dieser vom DMDA authentifiziert werden kann. Die Authentisierungen erfolgen ausschließlich über vertrauenswürdige Verbindungen (gemäß [TR DM IS GS] bzw. [TR DM IS 27001]).
 
-- 9 entspricht der „sicheren Anmeldung“ gemäß § 4 De-Mail-Gesetz 
+Nach einer erfolgreichen Authentisierung des Nutzers wird der Nutzer zum Zugriff auf die von ihm gewählten De-Mail-Dienste und Daten durch den DMDA autorisiert.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Für den Fall, dass für eine Nachricht im Postfach des Nutzers durch eine öffentliche Stelle eine Abholbestätigung verlangt wurde, ist sicherzustellen, dass diese ausschließlich versendet wird, wenn der Nutzer sich erfolgreich mit dem Authentisierungsniveau „hoch“ angemeldet hat [TR DM PVD FU].
 
-14 
+Der Nutzer muss sich jederzeit von der Nutzung des De-Mail-Kontos abmelden können. Dabei werden die Autorisierungen zur Nutzung der Dienste und der Daten durch den DMDA entzogen.
 
-3 De-Mail-Konto 
+## 3.2 Übersicht zu den Zuständen eines Kontos
 
-- das Authentisierungstoken nicht gesperrt ist, 
+Das Einrichten eines De-Mail-Kontos umfasst
 
-- das Konto nicht (temporär) gesperrt ist (vgl. 3.6.1 und 3.6.2) und 
+• die Beantragung in Form einer Antragstellung,
 
-- bei der Verwendung des Authentisierungsniveaus „normal“ die Anforderungen an das Passwort eingehalten werden (vgl. [TR DM ACM Si]). 
+• die Reservierung einer gewünschten De-Mail-Adresse,
 
-Der DMDA muss sich gegenüber dem Nutzer authentisieren, bevor dieser vom DMDA authentifiziert werden kann. Die Authentisierungen erfolgen ausschließlich über vertrauenswürdige Verbindungen (gemäß [TR DM IS GS] bzw. [TR DM IS 27001]). 
+• die Erfassung in Form einer Registrierung mit Identitätsfeststellung und
 
-Nach einer erfolgreichen Authentisierung des Nutzers wird der Nutzer zum Zugriff auf die von ihm gewählten De-Mail-Dienste und Daten durch den DMDA autorisiert. 
+• die Freigabe zur Nutzung des De-Mail-Kontos.
 
-Für den Fall, dass für eine Nachricht im Postfach des Nutzers durch eine öffentliche Stelle eine Abholbestätigung verlangt wurde, ist sicherzustellen, dass diese ausschließlich versendet wird, wenn der Nutzer sich erfolgreich mit dem Authentisierungsniveau „hoch“ angemeldet hat [TR DM PVD FU]. 
+Diese Schritte werden auch als Erstregistrierung bzw. initiale Registrierung eines De-Mail-Kontos bezeichnet. Nachdem das De-Mail-Konto freigeschaltet ist, kann es durch seinen Nutzer genutzt werden. Im weiteren Verlauf muss das De-Mail-Konto gesperrt oder aufgelöst werden können.
 
-Der Nutzer muss sich jederzeit von der Nutzung des De-Mail-Kontos abmelden können. Dabei werden die Autorisierungen zur Nutzung der Dienste und der Daten durch den DMDA entzogen. 
+## 3.3 Beantragung eines De-Mail-Kontos
 
-## **3.2 Übersicht zu den Zuständen eines Kontos** 
+### 3.3.1 Antrag auf Eröffnung eines De-Mail-Kontos
 
-Das Einrichten eines De-Mail-Kontos umfasst 
+Bei der Antragstellung werden in einem Antrag die folgenden Daten erfasst:
 
-- die Beantragung in Form einer Antragstellung, 
+• die Identitätsattribute für die natürliche Person oder die Institution,
 
-- die Reservierung einer gewünschten De-Mail-Adresse, 
+• die gewünschte De-Mail-Adresse,
 
-- die Erfassung in Form einer Registrierung mit Identitätsfeststellung und 
+- der gewünschte De-Mail-Konto-Name (Benutzername für die Anmeldung – kann automatisch vergeben werden),
 
-- die Freigabe zur Nutzung des De-Mail-Kontos. 
+• die Auswahl des Standard-Authentisierungsniveaus,
 
-Diese Schritte werden auch als Erstregistrierung bzw. initiale Registrierung eines De-Mail-Kontos bezeichnet. Nachdem das De-Mail-Konto freigeschaltet ist, kann es durch seinen Nutzer genutzt werden. Im weiteren Verlauf muss das De-Mail-Konto gesperrt oder aufgelöst werden können. 
+- standardmäßig „hoch“,
 
-## **3.3 Beantragung eines De-Mail-Kontos** 
+- kann auf „normal“ durch den Nutzer geändert werden,
 
-## **3.3.1 Antrag auf Eröffnung eines De-Mail-Kontos** 
+<!-- page: 15 -->
 
-Bei der Antragstellung werden in einem Antrag die folgenden Daten erfasst: 
+• optional: die pseudonyme De-Mail-Adressen (nur für natürliche Personen),
 
-- die Identitätsattribute für die natürliche Person oder die Institution, 
+• optional: ein Entsperrpasswort,
 
-- die gewünschte De-Mail-Adresse, 
+- optional: die Einwillung zur Veröffentlichung von De-Mail-Kontodaten im ÖVD. Der DMDA darf den Nutzer nicht verpflichten, seine Daten in den ÖVD einzutragen,
 
-- der gewünschte De-Mail-Konto-Name (Benutzername für die Anmeldung – kann automatisch vergeben werden), 
+- optional: Zugangseröffnung im Sinne von §3a Verwaltungsverfahrensgesetz, §36a Absatz 1 des Ersten Buches Sozialgesetzbuch und des §87a Absatz 1 Satz 1 der Abgabenordnung.
 
-- die Auswahl des Standard-Authentisierungsniveaus, 
+## 3.3.2 Aufklärungs- und Informationspflichten
 
-   - standardmäßig „hoch“, 
+Der DMDA hat den Nutzer vor der erstmaligen Nutzung des De-Mail-Kontos entsprechend der gesetzlichen Aufklärungs- und Informationspflichten zu unterrichten.
 
-   - kann auf „normal“ durch den Nutzer geändert werden, 
+Dabei sind diesem die erforderlichen Informationen in Textform mitzuteilen, deren Erhalt und Kenntnisnahme wiederum in Textform zu bestätigen sind.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 3.4 Reservierung
 
-15 
+Durch den DMDA erfolgt die Prüfung, ob der gewünschte De-Mail-Konto-Name und die gewünschte De-Mail-Adresse/De-Mail-Domain verfügbar sind.
 
-3 De-Mail-Konto 
+Eine beantragte De-Mail-Adresse ist verfügbar, wenn
 
-- optional: die pseudonyme De-Mail-Adressen (nur für natürliche Personen), 
+- sie nicht temporär für einen anderen Antragsteller reserviert wurde,
 
-- optional: ein Entsperrpasswort, 
+- sie nicht in einem Zeitraum von 30 Jahren – bei Pseudonym-Adressen 1 Jahr – für eine andere natürliche Person in der Vergangenheit freigeschaltet war und
 
-- optional: die Einwillung zur Veröffentlichung von De-Mail-Kontodaten im ÖVD. Der DMDA darf den Nutzer nicht verpflichten, seine Daten in den ÖVD einzutragen, 
+- sie nicht zum aktuellen Zeitpunkt verwendet wird. Dies betrifft primäre und pseudonyme De-Mail-Adressen bei dem DMDA.
 
-- optional: Zugangseröffnung im Sinne von §3a Verwaltungsverfahrensgesetz, §36a Absatz 1 des Ersten Buches Sozialgesetzbuch und des §87a Absatz 1 Satz 1 der Abgabenordnung. 
+Eine beantragte De-Mail-Domain ist verfügbar, wenn
 
-## **3.3.2 Aufklärungs- und Informationspflichten** 
+- sie nicht temporär für einen anderen Antragsteller reserviert wurde,
 
-Der DMDA hat den Nutzer vor der erstmaligen Nutzung des De-Mail-Kontos entsprechend der gesetzlichen Aufklärungs- und Informationspflichten zu unterrichten. 
+- sie nicht in einem Zeitraum von 30 Jahren für eine andere natürliche Personen bzw. von einem Jahr für eine andere Institution in der Vergangenheit freigeschaltet war und
 
-Dabei sind diesem die erforderlichen Informationen in Textform mitzuteilen, deren Erhalt und Kenntnisnahme wiederum in Textform zu bestätigen sind. 
+- sie nicht zum aktuellen Zeitpunkt verwendet wird.
 
-## **3.4 Reservierung** 
+Sind der De-Mail-Konto-Name und die De-Mail-Adresse verfügbar, erfolgt die Reservierung des De-Mail-Kontos mit dem gewählten De-Mail-Konto-Namen und der De-Mail-Adresse, mit der Folge, dass kein anderer Antragsteller diese reservieren kann.
 
-Durch den DMDA erfolgt die Prüfung, ob der gewünschte De-Mail-Konto-Name und die gewünschte De-Mail-Adresse/De-Mail-Domain verfügbar sind. 
+Die Reservierung des De-Mail-Konto-Namens, der De-Mail-Adresse oder der De-Mail-Domain kann durch den DMDA gelöscht werden, wenn
 
-Eine beantragte **De-Mail-Adresse** ist verfügbar, wenn 
+• der Antragsteller die Reservierung zurückzieht oder
 
-- sie nicht temporär für einen anderen Antragsteller reserviert wurde, 
+- 6 Kalenderwochen nach der Reservierung die Anforderungen an die Freischaltung nicht erfüllt wurden.
 
-- sie nicht in einem Zeitraum von 30 Jahren – bei Pseudonym-Adressen 1 Jahr – für eine andere natürliche Person in der Vergangenheit freigeschaltet war und 
+Der De-Mail-Konto-Name, die De-Mail-Adresse oder die De-Mail-Domäne ist danach wieder frei verfügbar und kann dann auch durch einen anderen Nutzer reserviert werden.
 
-- sie nicht zum aktuellen Zeitpunkt verwendet wird. Dies betrifft primäre und pseudonyme De-Mail-Adressen bei dem DMDA. 
+Bei der Erstellung der De-Mail-Adressen beim DMDA ist darauf zu achten, dass die Konventionen für die Namensbildungen eingehalten werden (vgl. 2.1)
 
-Eine beantragte **De-Mail-Domain** ist verfügbar, wenn 
+<!-- page: 16 -->
 
-- sie nicht temporär für einen anderen Antragsteller reserviert wurde, 
+# 3.5 Freischaltung
 
-- sie nicht in einem Zeitraum von 30 Jahren für eine andere natürliche Personen bzw. von einem Jahr für eine andere Institution in der Vergangenheit freigeschaltet war und 
+Eine Nutzung der De-Mail-Dienste ist erst nach Freischaltung des De-Mail-Kontos durch den DMDA möglich.
 
-- sie nicht zum aktuellen Zeitpunkt verwendet wird. 
+Nach der Freigabe muss das De-Mail-Konto uneingeschränkt genutzt werden können.
 
-Sind der De-Mail-Konto-Name und die De-Mail-Adresse verfügbar, erfolgt die Reservierung des De-Mail-Kontos mit dem gewählten De-Mail-Konto-Namen und der De-Mail-Adresse, mit der Folge, dass kein anderer Antragsteller diese reservieren kann. 
+# 3.6 Sperrung
 
-Die Reservierung des De-Mail-Konto-Namens, der De-Mail-Adresse oder der De-Mail-Domain kann durch den DMDA gelöscht werden, wenn 
+Es können drei unterschiedliche Sperrarten für ein De-Mail-Konto definiert werden:
 
-- der Antragsteller die Reservierung zurückzieht oder 
+• vollständige Sperrung
 
-- 6 Kalenderwochen nach der Reservierung die Anforderungen an die Freischaltung nicht erfüllt wurden. 
+- Zugangssperre
 
-Der De-Mail-Konto-Name, die De-Mail-Adresse oder die De-Mail-Domäne ist danach wieder frei verfügbar und kann dann auch durch einen anderen Nutzer reserviert werden. 
+• Nutzungseinschränkung
 
-Bei der Erstellung der De-Mail-Adressen beim DMDA ist darauf zu achten, dass die Konventionen für die Namensbildungen eingehalten werden (vgl. 2.1) 
+Der DMDA muss eine telefonisch jederzeit erreichbare Sperrhotline zur Annahme von Sperranträgen, deren Prüfung und Veranlassung der Sperrung vorhalten, bei der eine unverzügliche Sperrung möglich ist.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 3.6.1 Vollständige Sperrung
 
-16 
+Im Falle einer vollständigen Sperrung sind das De-Mail-Konto und die Dienste nicht nutzbar. Eine Anmeldung am De-Mail-Konto ist nicht möglich.
 
-3 De-Mail-Konto 
+Der Empfang von Nachrichten ist nicht möglich. Eintragungen im ÖVD sind mit Sperrung zu löschen.
 
-## **3.5 Freischaltung** 
+## 3.6.2 Zugangssperre
 
-Eine Nutzung der De-Mail-Dienste ist erst nach Freischaltung des De-Mail-Kontos durch den DMDA möglich. 
+Die Zugangssperre schränkt den Zugang für ein Authentisierungsniveau ein. Dabei ist nur die Authentisierung in Bezug auf das in der Sperrung definierte Authentisierungsniveau eingeschränkt.
 
-Nach der Freigabe muss das De-Mail-Konto uneingeschränkt genutzt werden können. 
+Der Empfang von Nachrichten ist weiterhin möglich.
 
-## **3.6 Sperrung** 
+Bei mehrfacher Falscheingabe der Authentisierungsdaten durch den Nutzer ist eine Zugangssperre vorzunehmen. In diesem Fall kann die Zugangssperre auch temporär erfolgen. Nach spätestens drei nacheinander erfolgten Eingaben eines falschen Authentisierungsdatums erfolgt mindestens eine temporäre Zugangssperre. Während einer temporären Zugangssperre wird der Nutzer - auch mit den korrekten Authentisierungsinformationen - nicht zum Zugriff auf das De-Mail-Konto autorisiert. Die Entsperrung einer temporären Zugangssperre erfolgt nach einer vom DMDA festzulegenden Zeitspanne automatisch. Die Zeitspanne der temporären Zugangssperre ist mit jeder weiteren Zugangssperre zu erhöhen. Eine Überführung einer temporären Zugangssperre in eine nicht-temporäre Zugangssperre kann nach mehreren aufeinanderfolgenden temporären Zugangssperren vorgenommen werden.
 
-Es können drei unterschiedliche Sperrarten für ein De-Mail-Konto definiert werden: 
+Ein weiteres Beispiel für eine Zugangssperre liegt beim Authentisierungsniveau „hoch“ dann vor, wenn das Authentisierungstoken verloren geht oder das Authentisierungsverfahren insgesamt Mängel aufweist, die eine unbemerkte Fälschung oder Kompromittierung ermöglicht.
 
-- vollständige Sperrung 
+## 3.6.3 Nutzungseinschränkung
 
-- Zugangssperre 
+Der Nutzer wird in der Auswahl der verfügbaren Funktionen der Dienste eingeschränkt.
 
-- Nutzungseinschränkung 
+Das De-Mail-Konto kann nur zum Abrufen von Nachrichten oder zum Herunterladen von Dokumenten in der Dokumentenablage durch den Nutzer verwendet werden. Ein aktives Versenden
 
-Der DMDA muss eine telefonisch jederzeit erreichbare Sperrhotline zur Annahme von Sperranträgen, deren Prüfung und Veranlassung der Sperrung vorhalten, bei der eine unverzügliche Sperrung möglich ist. 
+<!-- page: 17 -->
 
-## **3.6.1 Vollständige Sperrung** 
+von Nachrichten, die Beauftragung einer Ident-Karte oder das Ändern bzw. Hinzufügen von Dokumenten in der Dokumentenablage ist nicht möglich. Das De-Mail-Konto des Nutzers ist hierbei durch die De-Mail-Dienste weiterhin adressierbar.
 
-Im Falle einer vollständigen Sperrung sind das De-Mail-Konto und die Dienste nicht nutzbar. Eine Anmeldung am De-Mail-Konto ist nicht möglich. 
+Diese Sperrart kann bei einer Vertragsverletzung durch den Nutzer vorgesehen werden, z.B. bei Verzug mit der Zahlung des Nutzungsentgeltes.
 
-Der Empfang von Nachrichten ist nicht möglich. Eintragungen im ÖVD sind mit Sperrung zu löschen. 
+## 3.7 Entsperrung
 
-## **3.6.2 Zugangssperre** 
+Eine Sperrung des De-Mail-Kontos kann durch eine Entsperrung wieder aufgehoben werden. Vor einer Entsperrung müssen die Gründe für die Sperrung beseitigt worden sein. Die Entsperrung ist mit der erneuten Freischaltung des De-Mail-Kontos abgeschlossen. Der DMDA hat dem Nutzer nach Wegfall des Sperrgrundes den Zugang zum De-Mail-Konto erneut zu gewähren.
 
-Die Zugangssperre schränkt den Zugang für ein Authentisierungsniveau ein. Dabei ist nur die Authentisierung in Bezug auf das in der Sperrung definierte Authentisierungsniveau eingeschränkt. 
+Zum Entsperren eines De-Mail-Kontos sind die folgenden Möglichkeiten zu schaffen:
 
-Der Empfang von Nachrichten ist weiterhin möglich. 
+- Entsperren durch DMDA nach Wegfall des Sperrgrunds (z. B. neuer Authentisierungstoken)
 
-Bei mehrfacher Falscheingabe der Authentisierungsdaten durch den Nutzer ist eine Zugangssperre vorzunehmen. In diesem Fall kann die Zugangssperre auch temporär erfolgen. Nach spätestens drei nacheinander erfolgten Eingaben eines falschen Authentisierungsdatums erfolgt mindestens eine temporäre Zugangssperre. Während einer temporären Zugangssperre wird der Nutzer - auch mit den korrekten Authentisierungsinformationen - nicht zum Zugriff auf das De-Mail-Konto autorisiert. Die Entsperrung einer temporären Zugangssperre erfolgt nach einer vom DMDA festzulegenden Zeitspanne automatisch. Die Zeitspanne der temporären Zugangssperre ist mit jeder weiteren Zugangssperre zu erhöhen. Eine Überführung einer temporären Zugangssperre in eine nichttemporäre Zugangssperre kann nach mehreren aufeinanderfolgenden temporären Zugangssperren vorgenommen werden. 
+- Entsperren durch den Nutzer selbst bei der Zugangsperre „normal“, nachdem er sich mit dem Authentisierungsniveau „hoch“ am De-Mail-Konto angemeldet und die Sperre aktiv aufgehoben hat, z. B. durch Ändern des Authentisierungsmerkmals für das Authentisierungsniveau „normal“.
 
-Ein weiteres Beispiel für eine Zugangssperre liegt beim Authentisierungsniveau „hoch“ dann vor, wenn das Authentisierungstoken verloren geht oder das Authentisierungsverfahren insgesamt Mängel aufweist, die eine unbemerkte Fälschung oder Kompromittierung ermöglicht. 
+Weiterhin können folgenden Möglichkeiten geschaffen werden:
 
-## **3.6.3 Nutzungseinschränkung** 
+- Entsperren durch den Nutzer selbst bei der Zugangssperre, nachdem er ein vom DMDA definiertes Entsperrpasswort korrekt angegeben hat. Die Nutzung eines Entsperrpasswortes muss eingeschränkt sein (z.B. Anzahl der Fehlversuche). Das Entsperrpasswort kann bei der Registrierung oder zu einem späteren Zeitpunkt festgelegt werden.
 
-Der Nutzer wird in der Auswahl der verfügbaren Funktionen der Dienste eingeschränkt. 
+- Entsperrung durch den DMDA nach Beendigung einer temporären Sperrung bei der Zugangssperre für das Authentisierungsniveau „normal“. Der Fehlbedienungszähler wird dabei nur dann zurückgesetzt, wenn nach Auflösung der temporären Sperrung eine erfolgreiche Authentifizierung des Nutzers erfolgte.
 
-Das De-Mail-Konto kann nur zum Abrufen von Nachrichten oder zum Herunterladen von Dokumenten in der Dokumentenablage durch den Nutzer verwendet werden. Ein aktives Versenden 
+## 3.8 Vertragsbeendigung und Auflösung
 
-Bundesamt für Sicherheit in der Informationstechnik 
+### 3.8.1 Einstellen der Tätigkeit
 
-17 
+Der DMDA muss die betroffenen Nutzer unverzüglich über die Einstellung seiner Tätigkeit benachrichtigen und über die Folgen aufklären. Zusätzlich ist die Zustimmung der Nutzer zur Übernahme des De-Mail-Kontos einschließlich Dokumentation durch einen anderen DMDA einzuholen. Übernimmt kein anderer DMDA das De-Mail-Konto, ist sicherzustellen, dass die im Postfach und in der Dokumentenablage gespeicherten Daten für mindestens drei Monate ab dem Zeitpunkt der Benachrichtigung des Nutzers abrufbar bleiben.
 
-## 3 De-Mail-Konto 
+### 3.8.2 Vertragsbeendigung
 
-von Nachrichten, die Beauftragung einer Ident-Karte oder das Ändern bzw. Hinzufügen von Dokumenten in der Dokumentenablage ist nicht möglich. Das De-Mail-Konto des Nutzers ist hierbei durch die De-Mail-Dienste weiterhin adressierbar. 
+Mit der Vertragsbeendigung unterliegt das De-Mail-Konto einer Sonderform der Nutzungseinschränkung.
 
-Diese Sperrart kann bei einer Vertragsverletzung durch den Nutzer vorgesehen werden, z.B. bei Verzug mit der Zahlung des Nutzungsentgeltes. 
+Dem Nutzer ist für einen Zeitraum von drei Monaten nach Vertragsende ein eingeschränkter Zugang zu seinem De-Mail-Konto zu ermöglichen in der Form, dass er seine im Postfach und in der
 
-## **3.7 Entsperrung** 
+<!-- page: 18 -->
 
-Eine Sperrung des De-Mail-Kontos kann durch eine Entsperrung wieder aufgehoben werden. Vor einer Entsperrung müssen die Gründe für die Sperrung beseitigt worden sein. Die Entsperrung ist mit der erneuten Freischaltung des De-Mail-Kontos abgeschlossen. Der DMDA hat dem Nutzer nach Wegfall des Sperrgrundes den Zugang zum De-Mail-Konto erneut zu gewähren. 
+Dokumentenablage gespeicherten Daten herunterladen kann. Mindestens einen Monat vor der Auflösung des De-Mail-Kontos hat der DMDA den Nutzer auf diesen Sachverhalt in Textform hinzuweisen.
 
-Zum Entsperren eines De-Mail-Kontos sind die folgenden Möglichkeiten zu schaffen: 
+Ab dem Zeitpunkt der Vertragsbeendigung ist die aktive Nutzung des De-Mail-Kontos und der Dienste nicht mehr möglich. Dies betrifft sowohl den Versand und den Empfang von De-Mails, Ident-Nachweisen als auch das Hinzufügen von Daten in der Dokumentenablage.
 
-- Entsperren durch DMDA nach Wegfall des Sperrgrunds (z. B. neuer Authentisierungstoken) 
+Daten des De-Mail-Kontos, die im ÖVD eingetragen sind, müssen zum Zeitpunkt der Vertragsbeendigung entfernt werden.
 
-- Entsperren durch den Nutzer selbst bei der Zugangsperre „normal“, nachdem er sich mit dem Authentisierungsniveau „hoch“ am De-Mail-Konto angemeldet und die Sperre aktiv aufgehoben hat, z. B. durch Ändern des Authentisierungsmerkmals für das Authentisierungsniveau „normal“. 
+## 3.8.3 Auflösung eines De-Mail-Kontos
 
-Weiterhin können folgenden Möglichkeiten geschaffen werden: 
+Bei der Auflösung eines De-Mail-Kontos sind alle Daten, die in dem De-Mail-Konto gespeichert sind sowie dessen Daten im ÖVD zu löschen.
 
-- Entsperren durch den Nutzer selbst bei der Zugangssperre, nachdem er ein vom DMDA definiertes Entsperrpasswort korrekt angegeben hat. Die Nutzung eines Entsperrpasswortes muss eingeschränkt sein (z.B. Anzahl der Fehlversuche). Das Entsperrpasswort kann bei der Registrierung oder zu einem späteren Zeitpunkt festgelegt werden. 
+In jedem Fall muss sich der DMDA von der Identität des zur Auflösung berechtigten Nutzers überzeugen.
 
-- Entsperrung durch den DMDA nach Beendigung einer temporären Sperrung bei der Zugangssperre für das Authentisierungsniveau „normal“. Der Fehlbedienungszähler wird dabei nur dann zurückgesetzt, wenn nach Auflösung der temporären Sperrung eine erfolgreiche Authentifizierung des Nutzers erfolgte. 
+Ein aufgelöstes De-Mail-Konto kann nicht wieder freigeschaltet werden.
 
-## **3.8 Vertragsbeendigung und Auflösung** 
+Wenn derselbe Nutzer ein neues De-Mail-Konto bei demselben DMDA eröffnen möchte, kann der DMDA dem Nutzer die alte De-Mail-Adresse erneut zuordnen. Hierbei kann der DMDA eine Frist, bis zu der dies möglich ist, vertraglich vereinbaren. Nach Ablauf dieser Frist ist eine erneute Nutzung der De-Mail-Adresse erst nach Ablauf der Sperrfrist möglich.
 
-## **3.8.1 Einstellen der Tätigkeit** 
+<!-- page: 19 -->
 
-Der DMDA muss die betroffenen Nutzer unverzüglich über die Einstellung seiner Tätigkeit benachrichtigen und über die Folgen aufklären. Zusätzlich ist die Zustimmung der Nutzer zur Übernahme des De-Mail-Kontos einschließlich Dokumentation durch einen anderen DMDA einzuholen. Übernimmt kein anderer DMDA das De-Mail-Konto, ist sicherzustellen, dass die im Postfach und in der Dokumentenablage gespeicherten Daten für mindestens drei Monate ab dem Zeitpunkt der Benachrichtigung des Nutzers abrufbar bleiben. 
+# 4 Accountmanagement durch den Nutzer
 
-## **3.8.2 Vertragsbeendigung** 
+Nach der Freischaltung eines De-Mail-Kontos steht dieses in vertraglichem Umfang dem Nutzer bereit.
 
-Mit der Vertragsbeendigung unterliegt das De-Mail-Konto einer Sonderform der Nutzungseinschränkung. 
+Änderungen an den Einstellungen und Identitätsdaten des De-Mail-Kontos dürfen nur nach Anmeldung mit dem Authentisierungsniveau „hoch“ durch den Nutzer realisiert werden. Bei Anmeldung mit Authentisierungsniveau „normal“ darf weder lesender noch schreibender Zugriff auf die Identitätsdaten erfolgen können. Ausgenommen hiervon ist die Anzeige von Vorname und Name des Kontoinhabers, da diese bereits in der De-Mail Adresse abgebildet sind.
 
-Dem Nutzer ist für einen Zeitraum von drei Monaten nach Vertragsende ein eingeschränkter Zugang zu seinem De-Mail-Konto zu ermöglichen in der Form, dass er seine im Postfach und in der 
+Die Änderung von Adressdaten (Straße, Hausnummer, Postfach, Ort, Staat), der nicht verifizierten Adresse und nicht verifizierten Information kann durch den Nutzer durchgeführt werden. Eine erneute Verifikation ist nicht notwendig.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Die Änderung des Namens, der Bezeichnung, des Ordensnamens oder des Künstlernamens kann ebenfalls durch den Nutzer erfolgen. Hier ist eine erneute Verifikation der geänderten Identitätsattribute zwingend erforderlich. Dazu müssen die in Abschnitt 2.3 beschriebenen Verfahren zur Verifikation verwendet werden.
 
-18 
+Änderungen an den De-Mail-Kontodaten können Einfluss auf Daten des ÖVD haben (vgl. [TR DM IT-BInfra FU]) und müssen nachgehalten und ggf. korrigiert werden.
 
-3 De-Mail-Konto 
+Der DMDA kann dem Nutzer die Erfassung und Veröffentlichung zusätzlicher, nicht verifizierter Angaben ermöglichen. Sofern ein DMDA diese Möglichkeit anbietet, muss bei Erfassung und Darstellung im ÖVD eine eindeutige Kennzeichnung mittels Hinweissatz erfolgen, dass es sich bei diesen zusätzlichen Informationen um nicht durch den DMDA verifizierte Angaben handelt. Der Hinweissatz ist durch den DMDA mit BMI und BfDI abzustimmen.
 
-Dokumentenablage gespeicherten Daten herunterladen kann. Mindestens einen Monat vor der Auflösung des De-Mail-Kontos hat der DMDA den Nutzer auf diesen Sachverhalt in Textform hinzuweisen. 
+## 4.1 Zugriff auf das De-Mail-Konto
 
-Ab dem Zeitpunkt der Vertragsbeendigung ist die aktive Nutzung des De-Mail-Kontos und der Dienste nicht mehr möglich. Dies betrifft sowohl den Versand und den Empfang von De-Mails, Ident-Nachweisen als auch das Hinzufügen von Daten in der Dokumentenablage. 
+### 4.1.1 Änderung des Authentisierungsverfahrens
 
-Daten des De-Mail-Kontos, die im ÖVD eingetragen sind, müssen zum Zeitpunkt der Vertragsbeendigung entfernt werden. 
+Der Nutzer muss die Möglichkeit haben, das zur Authentisierung genutzte Verfahren jederzeit zu wechseln.
 
-## **3.8.3 Auflösung eines De-Mail-Kontos** 
+Der Nutzer kann in seinem De-Mail-Konto wählen, welches Verfahren er verwenden möchte, sowie die für das Verfahren notwendigen Einstellungen vornehmen.
 
-Bei der Auflösung eines De-Mail-Kontos sind alle Daten, die in dem De-Mail-Konto gespeichert sind sowie dessen Daten im ÖVD zu löschen. 
+Wenn ein Verfahren deaktiviert wird, darf eine Authentisierung mit diesem Verfahren nicht mehr möglich sein.
 
-In jedem Fall muss sich der DMDA von der Identität des zur Auflösung berechtigten Nutzers überzeugen. 
+Wenn keine zwei voneinander unabhängigen Sicherungsmittel mehr verwendet werden können, um das Authentisierungsniveau „hoch“ zu nutzen, ist dies in der Konfiguration des De-Mail-Kontos zu hinterlegen. Außerdem ist bei einem Eintrag im ÖVD dieser mit dem Hinweis zu versehen, dass keine Nachrichten mit der Versandoption „Persönlich“ empfangen werden können (vgl. [TR DM PVD FU] und [TR DM IT-BInfra FU]).
 
-Ein aufgelöstes De-Mail-Konto kann nicht wieder freigeschaltet werden. 
+### 4.1.2 Sperrung von Authentisierungsmechanismen
 
-Wenn derselbe Nutzer ein neues De-Mail-Konto bei demselben DMDA eröffnen möchte, kann der DMDA dem Nutzer die alte De-Mail-Adresse erneut zuordnen. Hierbei kann der DMDA eine Frist, bis zu der dies möglich ist, vertraglich vereinbaren. Nach Ablauf dieser Frist ist eine erneute Nutzung der De-Mail-Adresse erst nach Ablauf der Sperrfrist möglich. 
+Der DMDA muss die Sperrung der Verwendung von Token unterstützen, die für das Authentisierungsniveau „hoch“ genutzt werden.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 20 -->
 
-19 
+Es muss bei jeder Anmeldung eine Prüfung auf Gültigkeit des Tokens erfolgen. Ein Token ist ungültig, wenn es abgelaufen oder gesperrt ist oder der Nutzer es von der weiteren Verwendung im Rahmen seines De-Mail-Kontos ausgeschlossen hat.
 
-4 Accountmanagement durch den Nutzer 
+## 4.1.3 Zugriffsbeschränkung für das De-Mail-Konto
 
-## **4 Accountmanagement durch den Nutzer** 
+Der Nutzer muss selbst Beschränkungen für den Zugriff seines De-Mail-Kontos vornehmen können. Die Beschränkungen gelten hierbei für das gesamte De-Mail-Konto einschließlich aller Nutzer bei einem De-Mail-Konto für Institutionen. Bei Institution gelten die Beschränkungen, die in dem De-Mail-Konto festgelegt werden, für alle Unterkonten.
 
-Nach der Freischaltung eines De-Mail-Kontos steht dieses in vertraglichem Umfang dem Nutzer bereit. 
+Für die Auswahl, Änderung oder Löschung einer Beschränkung muss sich der Nutzer mit dem Authentisierungsniveau „hoch“ angemeldet haben.
 
-Änderungen an den Einstellungen und Identitätsdaten des De-Mail-Kontos dürfen nur nach Anmeldung mit dem Authentisierungsniveau „hoch“ durch den Nutzer realisiert werden. Bei Anmeldung mit Authentisierungsniveau „normal“ darf weder lesender noch schreibender Zugriff auf die Identitätsdaten erfolgen können. Ausgenommen hiervon ist die Anzeige von Vorname und Name des Kontoinhabers, da diese bereits in der De-Mail Adresse abgebildet sind. 
+Der Nutzer kann definieren, mit welchen Authentisierungsniveaus ein Zugriff auf sein De-Mail-Konto möglich ist. Die Beschränkung des Zugangs auf ein bestimmtes Mindestauthentisierungsniveau entspricht den Regelungen zur Zugangssperre aus dem Abschnitt 3.6.2. In diesem Fall wird die Beschränkung jedoch durch den Nutzer veranlasst.
 
-Die Änderung von Adressdaten (Straße, Hausnummer, Postfach, Ort, Staat), der nicht verifizierten Adresse und nicht verifizierten Information kann durch den Nutzer durchgeführt werden. Eine erneute Verifikation ist nicht notwendig. 
+Ein Löschen der Beschränkungen muss erfolgen können
 
-Die Änderung des Namens, der Bezeichnung, des Ordensnamens oder des Künstlernamens kann ebenfalls durch den Nutzer erfolgen. Hier ist eine erneute Verifikation der geänderten Identitätsattribute zwingend erforderlich. Dazu müssen die in Abschnitt 2.3 beschriebenen Verfahren zur Verifikation verwendet werden. 
+• durch den Nutzer selbst oder
 
-Änderungen an den De-Mail-Kontodaten können Einfluss auf Daten des ÖVD haben (vgl. [TR DM IT-BInfra FU]) und müssen nachgehalten und ggf. korrigiert werden. 
+- bei technischen Problemen auf Basis eines Antrages des Nutzers auch durch den DMDA,
+<MERGE>
 
-Der DMDA kann dem Nutzer die Erfassung und Veröffentlichung zusätzlicher, nicht verifizierter Angaben ermöglichen. Sofern ein DMDA diese Möglichkeit anbietet, muss bei Erfassung und Darstellung im ÖVD eine eindeutige Kennzeichnung mittels Hinweissatz erfolgen, dass es sich bei diesen zusätzlichen Informationen um nicht durch den DMDA verifizierte Angaben handelt. Der Hinweissatz ist durch den DMDA mit BMI und BfDI abzustimmen. 
+wobei der Nutzer erfolgreich mit Authentisierungsniveau „hoch“ authentifiziert worden sein muss.
 
-## **4.1 Zugriff auf das De-Mail-Konto** 
+## 4.1.4 Setzen und Ändern des Passworts der Authentisierungsniveaus
 
-## **4.1.1 Änderung des Authentisierungsverfahrens** 
+Der Nutzer gibt ein neues Passwort an. Dabei hat das neue Passwort identisch wiederholt erfasst zu werden, um fehlerhafte Eingaben zu vermeiden. Das alte Passwort muss ebenfalls zur Verifikation angegeben werden; bei einer Änderung des Passwortes für das Authentisierungsniveau „normal“ ist die erneute Eingabe des bestehenden Passworts entbehrlich, wenn der Nutzer mit dem Authentisierungsniveau „hoch“ angemeldet ist.
 
-Der Nutzer muss die Möglichkeit haben, das zur Authentisierung genutzte Verfahren jederzeit zu wechseln. 
+Es wird geprüft,
 
-Der Nutzer kann in seinem De-Mail-Konto wählen, welches Verfahren er verwenden möchte, sowie die für das Verfahren notwendigen Einstellungen vornehmen. 
+• ob das alte Passwort korrekt eingegeben wurde,
 
-Wenn ein Verfahren deaktiviert wird, darf eine Authentisierung mit diesem Verfahren nicht mehr möglich sein. 
+• ob die zweifach erfassten neuen Passworte identisch sind,
 
-Wenn keine zwei voneinander unabhängigen Sicherungsmittel mehr verwendet werden können, um das Authentisierungsniveau „hoch“ zu nutzen, ist dies in der Konfiguration des De-Mail-Kontos zu hinterlegen. Außerdem ist bei einem Eintrag im ÖVD dieser mit dem Hinweis zu versehen, dass keine Nachrichten mit der Versandoption „Persönlich“ empfangen werden können (vgl. [TR DM PVD FU] und [TR DM IT-BInfra FU]). 
+- ob das angegebene neue Passwort den Passwort-Regeln des DMDA gemäß [TR DM ACM Si] entspricht.
 
-## **4.1.2 Sperrung von Authentisierungsmechanismen** 
+Der DMDA darf das genutzte Passwort nicht in einem in Klartext wiederherstellbaren Format speichern. Außer dem Nutzer darf keiner weiteren Partei das Passwort in seiner ursprünglichen Textform bekannt sein.
 
-Der DMDA muss die Sperrung der Verwendung von Token unterstützen, die für das Authentisierungsniveau „hoch“ genutzt werden. 
+## 4.1.5 Änderung des De-Mail-Konto-Namens
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Der DMDA kann dem Nutzer die Möglichkeit geben, den De-Mail-Konto-Namen, der zur Authentisierung genutzt wird, zu ändern. Bei der Änderung muss geprüft werden, ob der De-Mail-Konto-Name bereits für ein anderes De-Mail-Konto genutzt wird. Ist dies nicht der Fall, wird der De-Mail-Konto-Name dem De-Mail-Konto zugeordnet. Eine Authentisierung mit dem alten De-Mail-Konto-Namen darf danach nicht mehr möglich sein.
 
-20 
+<!-- page: 21 -->
 
-4 Accountmanagement durch den Nutzer 
+# 4.2 ÖVD
 
-Es muss bei jeder Anmeldung eine Prüfung auf Gültigkeit des Tokens erfolgen. Ein Token ist ungültig, wenn es abgelaufen oder gesperrt ist oder der Nutzer es von der weiteren Verwendung im Rahmen seines De-Mail-Kontos ausgeschlossen hat. 
+Der DMDA muss sicherstellen, dass Informationen im ÖVD ausschließlich auf ausdrückliches Verlangen des Nutzers veröffentlicht werden können (vgl. [TR DM IT-BInfra FU]).
 
-## **4.1.3 Zugriffsbeschränkung für das De-Mail-Konto** 
+Änderungen an den Daten im Accountmanagement müssen im ÖVD übernommen werden, wenn vorher eine Freigabe zur Veröffentlichung der geänderten Daten im ÖVD vorlag und diese nicht zurückgezogen wurde.
 
-Der Nutzer muss selbst Beschränkungen für den Zugriff seines De-Mail-Kontos vornehmen können. Die Beschränkungen gelten hierbei für das gesamte De-Mail-Konto einschließlich aller Nutzer bei einem De-Mail-Konto für Institutionen. Bei Institution gelten die Beschränkungen, die in dem De-Mail-Konto festgelegt werden, für alle Unterkonten. 
+Der Nutzer muss im ÖVD für eine De-Mail-Adresse ein Verschlüsselungszertifikat veröffentlichen können. Bei natürlichen Personen müssen der primären Adresse und der Pseudonymadresse unterschiedliche Zertifikate zugeordnet werden können.
 
-Für die Auswahl, Änderung oder Löschung einer Beschränkung muss sich der Nutzer mit dem Authentisierungsniveau „hoch“ angemeldet haben. 
+Bei der Veröffentlichung des Zertifikats prüft der DMDA:
 
-Der Nutzer kann definieren, mit welchen Authentisierungsniveaus ein Zugriff auf sein De-MailKonto möglich ist. Die Beschränkung des Zugangs auf ein bestimmtes Mindestauthentisierungsniveau entspricht den Regelungen zur Zugangssperre aus dem Abschnitt 3.6.2. In diesem Fall wird die Beschränkung jedoch durch den Nutzer veranlasst. 
+- Verwendbarkeit hinsichtlich der Schlüssellänge des öffentlichen Schlüssels (vgl. [TR 02102]),
 
-Ein Löschen der Beschränkungen muss erfolgen können 
+- Verwendbarkeit für die Funktion E-Mail-Verschlüsselung im Rahmen des De-Mail-Dienstes,
 
-- durch den Nutzer selbst oder 
+- Verwendbarkeit für die zum De-Mail-Konto zugeordnete De-Mail-Adresse oder Pseudonym-De-Mail-Adresse,
 
-- bei technischen Problemen auf Basis eines Antrages des Nutzers auch durch den DMDA, 
+• Verwendbarkeit hinsichtlich Gültigkeit.
 
-## wobei der Nutzer erfolgreich mit Authentisierungsniveau „hoch“ authentifiziert worden sein muss. **4.1.4 Setzen und Ändern des Passworts der Authentisierungsniveaus** 
+Die Verwendung selbstsignierter öffentlicher Schlüssel durch den Nutzer ist gestattet.
 
-Der Nutzer gibt ein neues Passwort an. Dabei hat das neue Passwort identisch wiederholt erfasst zu werden, um fehlerhafte Eingaben zu vermeiden. Das alte Passwort muss ebenfalls zur Verifikation angegeben werden; bei einer Änderung des Passwortes für das Authentisierungsniveau „normal“ ist die erneute Eingabe des bestehenden Passworts entbehrlich, wenn der Nutzer mit dem Authentisierungsniveau „hoch“ angemeldet ist. 
+Der Nutzer ist darauf hinzuweisen, wenn der Gültigkeitszeitraum seines Zertifikats abgelaufen ist. Der DMDA kann das Zertifikat in einem solchen Fall aus dem ÖVD entfernen. Darüber ist der Nutzer zu informieren.
 
-Es wird geprüft, 
+Der Nutzer kann gem. §7 Abs. 3 S. 2 ff. De-Mail-Gesetz vom Diensteanbieter verlangen, die Zustimmung für die Zugangseröffnung im Sinne von §3a Verwaltungsverfahrensgesetz, §36a Absatz 1 des Ersten Buches Sozialgesetzbuches und des §87a Absatz 1 Satz 1 der Abgabenordnung durch eine entsprechende Kennzeichnung im ÖVD zu veröffentlichen und dieses auch widerrufen.
 
-- ob das alte Passwort korrekt eingegeben wurde, 
+Beim Einstellen der öffentlichen Schlüssel sollten dem Nutzer bei Fehlern oder Abweichungen von den Vorgaben sinnvolle Hinweise gegeben werden, um diese zu beheben.
 
-- ob die zweifach erfassten neuen Passworte identisch sind, 
+# 4.3 Besonderheiten bei natürlichen Personen und Institutionen
 
-- ob das angegebene neue Passwort den Passwort-Regeln des DMDA gemäß [TR DM ACM Si] entspricht. 
+## 4.3.1 Natürliche Personen
 
-Der DMDA darf das genutzte Passwort nicht in einem in Klartext wiederherstellbaren Format speichern. Außer dem Nutzer darf keiner weiteren Partei das Passwort in seiner ursprünglichen Textform bekannt sein. 
+### 4.3.1.1 Änderung von primären De-Mail-Adressen
 
-## **4.1.5 Änderung des De-Mail-Konto-Namens** 
+Bei Namensänderungen, die Einfluss auf die De-Mail-Adresse haben, ist eine neue De-Mail-Adresse zu vergeben. Die vorhandene Adresse kann weiterhin für den Empfang genutzt werden. Die Nachrichten können in einem gemeinsamen Postfach abgelegt werden. Der Versand von Nachrichten mit der Adresse ist nicht mehr gestattet. Der Zeitraum für den weiteren Empfang über die alte Adresse kann eingeschränkt werden.
 
-Der DMDA kann dem Nutzer die Möglichkeit geben, den De-Mail-Konto-Namen, der zur Authentisierung genutzt wird, zu ändern. Bei der Änderung muss geprüft werden, ob der De-MailKonto-Name bereits für ein anderes De-Mail-Konto genutzt wird. Ist dies nicht der Fall, wird der De-Mail-Konto-Name dem De-Mail-Konto zugeordnet. Eine Authentisierung mit dem alten DeMail-Konto-Namen darf danach nicht mehr möglich sein. 
+### 4.3.1.2 Änderung von Pseudonym-De-Mail-Adressen
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Für natürliche Personen können Pseudonym-De-Mail-Adressen angeboten werden.
 
-21 
+<!-- page: 22 -->
 
-## 4 Accountmanagement durch den Nutzer 
+Eine Pseudonym-De-Mail-Adresse darf nur einem De-Mail-Konto zugewiesen sein.
 
-## **4.2 ÖVD** 
+Eine Pseudonym-De-Mail-Adresse ist, nachdem sie einem De-Mail-Konto zugeordnet war und die Zuordnung aufgehoben wurde, für eine Verwendung durch eine andere natürliche Person blockiert (vgl. 3.4). Während die Adresse für eine Wiederverwendung blockiert ist, darf sie keinem anderen De-Mail-Konto zugeordnet werden können. Der Nutzer kann die Pseudonym-De-Mail-Adresse jedoch zur sofortigen Wiederverwendung durch andere natürliche Personen freigeben.
 
-Der DMDA muss sicherstellen, dass Informationen im ÖVD ausschließlich auf ausdrückliches Verlangen des Nutzers veröffentlicht werden können (vgl. [TR DM IT-BInfra FU]). 
+## 4.3.2 Institutionen
 
-Änderungen an den Daten im Accountmanagement müssen im ÖVD übernommen werden, wenn vorher eine Freigabe zur Veröffentlichung der geänderten Daten im ÖVD vorlag und diese nicht zurückgezogen wurde. 
+Jeder Institution wird ein De-Mail-Konto zugeordnet. Dem De-Mail-Konto müssen Unterkonten zugeordnet werden können.
 
-Der Nutzer muss im ÖVD für eine De-Mail-Adresse ein Verschlüsselungszertifikat veröffentlichen können. Bei natürlichen Personen müssen der primären Adresse und der Pseudonymadresse unterschiedliche Zertifikate zugeordnet werden können. 
+Die vertretungsberechtigten natürlichen Personen einer Institution müssen weitere natürliche Personen im Rahmen der Registrierung oder auch zu einem späteren Zeitpunkt als beauftragte Personen (im Folgenden „Administratoren“ genannt) eintragen lassen können. Ein Administrator verfügt über die Rechte, das De-Mail-Konto der Institution zu verwalten, um bspw. Unterkonten für die differenzierte $ ^{10} $ Nutzung des De-Mail-Kontos durch Mitarbeiter anzulegen. Die Unterkonten gehören zu einer De-Mail-Adressen der Institution. Die Zuordnung der Unterkonten zu den Mitarbeitern erfolgt durch den Administrator der Institution.
 
-Bei der Veröffentlichung des Zertifikats prüft der DMDA: 
+Online darf die Eintragung und Löschung eines Administrators nur erfolgen, wenn sich die vertretungsberechtigte Person mit dem Authentisierungsniveau „hoch“ am De-Mail-Konto angemeldet hat. Wenn dies nicht möglich ist, müssen die Eintragung und die Freischaltung durch den DMDA erfolgen.
 
-- Verwendbarkeit hinsichtlich der Schlüssellänge des öffentlichen Schlüssels (vgl. [TR 02102]), 
+Die Belehrung der Mitarbeiter erfolgt durch den Kontoinhaber.
 
-- Verwendbarkeit für die Funktion E-Mail-Verschlüsselung im Rahmen des De-MailDienstes, 
+10 Die Rechte zur Nutzung der einzelnen Dienste können innerhalb der Institution eigenverantwortlich vergeben werden.
 
-- Verwendbarkeit für die zum De-Mail-Konto zugeordnete De-Mail-Adresse oder Pseudonym-De-Mail-Adresse, 
+<!-- page: 23 -->
 
-- Verwendbarkeit hinsichtlich Gültigkeit. 
+# 5 Dokumentationspflicht
 
-Die Verwendung selbstsignierter öffentlicher Schlüssel durch den Nutzer ist gestattet. 
+Bei allen Funktionen im Accountmanagement, die zu Änderungen der im Rahmen einer Beantragung eines De-Mail-Kontos erfassten Attribute führen (siehe Abschnitt 3.3), müssen entsprechende Dokumentationen vorgenommen werden, um die Daten und deren Unverfälschtheit gegenüber Beteiligten darstellen zu können.
 
-Der Nutzer ist darauf hinzuweisen, wenn der Gültigkeitszeitraum seines Zertifikats abgelaufen ist. Der DMDA kann das Zertifikat in einem solchen Fall aus dem ÖVD entfernen. Darüber ist der Nutzer zu informieren. 
+Hierbei ist sowohl eine Dokumentation hinsichtlich der De-Mail-Kontoeröffnung als auch eine Dokumentation bei der Änderung von De-Mail-Kontodaten bzw. Kontozuständen vorzunehmen.
 
-Der Nutzer kann gem. §7 Abs. 3 S. 2 ff. De-Mail-Gesetz vom Diensteanbieter verlangen, die Zustimmung für die Zugangseröffnung im Sinne von §3a Verwaltungsverfahrensgesetz, §36a Absatz 1 des Ersten Buches Sozialgesetzbuches und des §87a Absatz 1 Satz 1 der Abgabenordnung durch eine entsprechende Kennzeichnung im ÖVD zu veröffentlichen und dieses auch widerrufen. 
+## 5.1 Natürliche Personen
 
-Beim Einstellen der öffentlichen Schlüssel sollten dem Nutzer bei Fehlern oder Abweichungen von den Vorgaben sinnvolle Hinweise gegeben werden, um diese zu beheben. 
+Die Dokumentation für die De-Mail-Kontoeröffnung beinhaltet bei natürlichen Personen mindestens folgende Angaben:
 
-## **4.3 Besonderheiten bei natürlichen Personen und Institutionen** 
+- Nachweis über die Identität des Nutzers gemäß den gesetzlichen Vorgaben, z. B. das Protokoll der Identifizierung, einschließlich ggf. vorhandener und notwendiger Prüfprotokolle,
 
-## **4.3.1 Natürliche Personen 4.3.1.1 Änderung von primären De-Mail-Adressen** 
+• die beantragte De-Mail-Adresse / De-Mail-Domäne,
 
-Bei Namensänderungen, die Einfluss auf die De-Mail-Adresse haben, ist eine neue De-MailAdresse zu vergeben. Die vorhandene Adresse kann weiterhin für den Empfang genutzt werden. Die Nachrichten können in einem gemeinsamen Postfach abgelegt werden. Der Versand von Nachrichten mit der Adresse ist nicht mehr gestattet. Der Zeitraum für den weiteren Empfang über die alte Adresse kann eingeschränkt werden. 
+• ggf. die beantragte(n) Pseudonym-Adresse(n),
 
-## **4.3.1.2 Änderung von Pseudonym-De-Mail-Adressen** 
+• das Datum der Beantragung,
 
-Für natürliche Personen können Pseudonym-De-Mail-Adressen angeboten werden. 
+- Nachweis über die gesetzlich notwendige Aufklärung und Information des Nutzers,
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- die Identifizierungsdaten zum bearbeitenden Mitarbeiter des DMDA (wenn eine manuelle Bearbeitung erfolgt),
 
-22 
+• die erfassten Antragsdaten hinsichtlich aller Identitätsattribute.
 
-4 Accountmanagement durch den Nutzer 
+## 5.2 Institutionen
 
-Eine Pseudonym-De-Mail-Adresse darf nur einem De-Mail-Konto zugewiesen sein. 
+Die Dokumentation für die Eröffnung eines De-Mail-Kontos beinhaltet bei Institutionen mindestens folgende Angaben:
 
-Eine Pseudonym-De-Mail-Adresse ist, nachdem sie einem De-Mail-Konto zugeordnet war und die Zuordnung aufgehoben wurde, für eine Verwendung durch eine andere natürliche Person blockiert (vgl. 3.4). Während die Adresse für eine Wiederverwendung blockiert ist, darf sie keinem anderen De-Mail-Konto zugeordnet werden können. Der Nutzer kann die Pseudonym-De-Mail-Adresse jedoch zur sofortigen Wiederverwendung durch andere natürliche Personen freigeben. 
+- Nachweis über die Identität des Unternehmens oder der öffentlichen Stelle
 
-## **4.3.2 Institutionen** 
+• die beantragte De-Mail-Domain,
 
-Jeder Institution wird ein De-Mail-Konto zugeordnet. Dem De-Mail-Konto müssen Unterkonten zugeordnet werden können. 
+• das Datum der Beantragung,
 
-Die vertretungsberechtigten natürlichen Personen einer Institution müssen weitere natürliche Personen im Rahmen der Registrierung oder auch zu einem späteren Zeitpunkt als beauftragte Personen (im Folgenden „Administratoren“ genannt) eintragen lassen können. Ein Administrator verfügt über die Rechte, das De-Mail-Konto der Institution zu verwalten, um bspw. Unterkonten für die differenzierte[10] Nutzung des De-Mail-Kontos durch Mitarbeiter anzulegen. Die Unterkonten gehören zu einer De-Mail-Adressen der Institution. Die Zuordnung der Unterkonten zu den Mitarbeitern erfolgt durch den Administrator der Institution. 
+• der Nachweis über die gesetzlich notwendige Aufklärung und Information des Nutzers,
 
-Online darf die Eintragung und Löschung eines Administrators nur erfolgen, wenn sich die vertretungsberechtigte Person mit dem Authentisierungsniveau „hoch“ am De-Mail-Konto angemeldet hat. Wenn dies nicht möglich ist, müssen die Eintragung und die Freischaltung durch den DMDA erfolgen. 
+- die Identifizierungsdaten zum bearbeitenden Mitarbeiter des DMDA (wenn eine manuelle Bearbeitung erfolgt),
 
-Die Belehrung der Mitarbeiter erfolgt durch den Kontoinhaber. 
+• die erfassten Antragsdaten hinsichtlich aller Identitätsattribute.
 
-> 10 Die Rechte zur Nutzung der einzelnen Dienste können innerhalb der Institution eigenverantwortlich vergeben werden. 
+<!-- page: 24 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# 5.3 Änderungen
 
-23 
+Die Dokumentation bei Änderungen von De-Mail-Kontodaten und Kontozuständen muss mindestens folgende Angaben enthalten:
 
-5 Dokumentationspflicht 
+• das betroffene De-Mail-Konto,
 
-## **5 Dokumentationspflicht** 
+• die jeweilige gesetzliche Zeit der Änderung,
 
-Bei allen Funktionen im Accountmanagement, die zu Änderungen der im Rahmen einer Beantragung eines De-Mail-Kontos erfassten Attribute führen (siehe Abschnitt 3.3), müssen entsprechende Dokumentationen vorgenommen werden, um die Daten und deren Unverfälschtheit gegenüber Beteiligten darstellen zu können. 
+• die Identifizierungsdaten des Nutzers,
 
-Hierbei ist sowohl eine Dokumentation hinsichtlich der De-Mail-Kontoeröffnung als auch eine Dokumentation bei der Änderung von De-Mail-Kontodaten bzw. Kontozuständen vorzunehmen. 
+• die Art der Verarbeitung (automatisiert, manuell),
 
-## **5.1 Natürliche Personen** 
+- die Identifizierungsdaten zum bearbeitenden Mitarbeiter des DMDA (wenn eine manuelle Bearbeitung erfolgt),
 
-Die Dokumentation für die De-Mail-Kontoeröffnung beinhaltet bei natürlichen Personen mindestens folgende Angaben: 
+- die Art der Verwaltung (z.B. Änderung, Vertragsbeendigung, Beantragung und Aktivierung bzw. Deaktivierung eines Nachsendeauftrages, Auflösung, Hinzufügen und Ändern von Authentisierungsdaten, Identifizierung, Verifizierung, Freischaltung, Sperrung inkl. Sperrart, Entsperrung) und
 
-- Nachweis über die Identität des Nutzers gemäß den gesetzlichen Vorgaben, z. B. das Protokoll der Identifizierung, einschließlich ggf. vorhandener und notwendiger Prüfprotokolle, 
+- die erfassten Daten hinsichtlich der geänderten Identitätsattribute, zugeordneter De-Mail-Adressen.
 
-- die beantragte De-Mail-Adresse / De-Mail-Domäne, 
+# 5.4 Auskunftserteilung
 
-- ggf. die beantragte(n) Pseudonym-Adresse(n), 
+Der Prozess zur Auskunftserteilung ist ebenfalls zu dokumentieren. Diese Dokumentation enthält:
 
-- das Datum der Beantragung, 
+- den Antrag zur Auskunftserteilung einschließlich des Auskunftersuchenden,
 
-- Nachweis über die gesetzlich notwendige Aufklärung und Information des Nutzers, 
+• die Entscheidung des DMDA über den Antrag zur Auskunftserteilung,
 
-- die Identifizierungsdaten zum bearbeitenden Mitarbeiter des DMDA (wenn eine manuelle Bearbeitung erfolgt), 
+• die Identifizierungsdaten des bearbeitenden Mitarbeiters des DMDA,
 
-- die erfassten Antragsdaten hinsichtlich aller Identitätsattribute. 
+• die Mitteilung des Ergebnisses an den Auskunftsersuchenden,
 
-## **5.2 Institutionen** 
+• die Mitteilung über die Auskunftserteilung an den betroffenen Nutzer,
 
-Die Dokumentation für die Eröffnung eines De-Mail-Kontos beinhaltet bei Institutionen mindestens folgende Angaben: 
+• die jeweilige gesetzliche Zeit bei einzelnen Prozessen innerhalb der Auskunftserteilung.
 
-- Nachweis über die Identität des Unternehmens oder der öffentlichen Stelle 
+Der DMDA hat sicherzustellen, dass der Nutzer von dem Auskunftsersuchen unverzüglich informiert werden kann.
 
-- die beantragte De-Mail-Domain, 
+Die Inhalte der Dokumentation zur De-Mail-Konto-Eröffnung, bei Änderungen von Kontodaten und Kontozuständen sowie die Inhalte der Dokumentation zur Auskunftserteilung müssen entsprechende der Fristen gemäß Tabelle 7: Aufbewahrungsfristen der Dokumentation aufbewahrt werden.
 
-- das Datum der Beantragung, 
+Der Nutzer muss jederzeit Einsicht in die ihn betreffenden Daten erhalten können.
 
-- der Nachweis über die gesetzlich notwendige Aufklärung und Information des Nutzers, 
+<!-- page: 25 -->
 
-- die Identifizierungsdaten zum bearbeitenden Mitarbeiter des DMDA (wenn eine manuelle Bearbeitung erfolgt), 
+<table><tr><td>Bereich</td><td>Aufbewahrungsfrist</td></tr><tr><td>Daten der De-Mail-Kontoeröffnung</td><td>10 Jahre nach Vertragsbeendigung</td></tr><tr><td>Änderungen der Identitätsdaten</td><td>10 Jahre nach Vertragsbeendigung</td></tr><tr><td>Daten zur Auskunftserteilung</td><td>3 Jahre nach Auskunftserteilung</td></tr></table>
 
-- die erfassten Antragsdaten hinsichtlich aller Identitätsattribute. 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-24 
-
-5 Dokumentationspflicht 
-
-## **5.3 Änderungen** 
-
-Die Dokumentation bei Änderungen von De-Mail-Kontodaten und Kontozuständen muss mindestens folgende Angaben enthalten: 
-
-- das betroffene De-Mail-Konto, 
-
-- die jeweilige gesetzliche Zeit der Änderung, 
-
-- die Identifizierungsdaten des Nutzers, 
-
-- die Art der Verarbeitung (automatisiert, manuell), 
-
-- die Identifizierungsdaten zum bearbeitenden Mitarbeiter des DMDA (wenn eine manuelle Bearbeitung erfolgt), 
-
-- die Art der Verwaltung (z.B. Änderung, Vertragsbeendigung, Beantragung und Aktivierung bzw. Deaktivierung eines Nachsendeauftrages, Auflösung, Hinzufügen und Ändern von Authentisierungsdaten, Identifizierung, Verifizierung, Freischaltung, Sperrung inkl. Sperrart, Entsperrung) und 
-
-- die erfassten Daten hinsichtlich der geänderten Identitätsattribute, zugeordneter De-MailAdressen. 
-
-## **5.4 Auskunftserteilung** 
-
-Der Prozess zur Auskunftserteilung ist ebenfalls zu dokumentieren. Diese Dokumentation enthält: 
-
-- den Antrag zur Auskunftserteilung einschließlich des Auskunftersuchenden, 
-
-- die Entscheidung des DMDA über den Antrag zur Auskunftserteilung, 
-
-- die Identifizierungsdaten des bearbeitenden Mitarbeiters des DMDA, 
-
-- die Mitteilung des Ergebnisses an den Auskunftsersuchenden, 
-
-- die Mitteilung über die Auskunftserteilung an den betroffenen Nutzer, 
-
-- die jeweilige gesetzliche Zeit bei einzelnen Prozessen innerhalb der Auskunftserteilung. 
-
-Der DMDA hat sicherzustellen, dass der Nutzer von dem Auskunftsersuchen unverzüglich informiert werden kann. 
-
-Die Inhalte der Dokumentation zur De-Mail-Konto-Eröffnung, bei Änderungen von Kontodaten und Kontozuständen sowie die Inhalte der Dokumentation zur Auskunftserteilung müssen entsprechende der Fristen gemäß Tabelle 7: Aufbewahrungsfristen der Dokumentation aufbewahrt werden. 
-
-Der Nutzer muss jederzeit Einsicht in die ihn betreffenden Daten erhalten können. 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-25 
-
-## 5 Dokumentationspflicht 
-
-|**_Bereich_**|**_Aufbewahrungsfrist_**|
-|---|---|
-|Daten der De-Mail-Kontoeröffnung|10 Jahre nach Vertragsbeendigung|
-|Änderungen der Identitätsdaten|10 Jahre nach Vertragsbeendigung|
-|Daten zur Auskunftserteilung|3 Jahre nach Auskunftserteilung|
-
-
-
-_Tabelle 7: Aufbewahrungsfristen der Dokumentation_ 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-26 
-
+Tabelle 7: Aufbewahrungsfristen der Dokumentation

@@ -1,709 +1,355 @@
+---
+source: "tr/leitfaden_praxisbeispiel_escannen_anlage_d.pdf"
+doc: "leitfaden_praxisbeispiel_escannen_anlage_d"
+pages: 51
+sha256: "1b5e2b720b0a28b1bddba049baaee12fa05b1176549a6033454e09baa91d4867"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 3
+converted: 2026-12-06
+---
 
-![](markdown/tr/leitfaden_praxisbeispiel_escannen_anlage_d/leitfaden_praxisbeispiel_escannen_anlage_d.pdf-0001-00.png)
+## Inhaltsverzeichnis
 
+- [1 Einleitung](#1-einleitung)
+- [2 Schutzziele und Schutzbedarfskategorien](#2-schutzziele-und-schutzbedarfskategorien)
+- [3 Fachlich-inhaltliche Gruppierung der Dokumente](#3-fachlich-inhaltliche-gruppierung-der-dokumente)
+- [4 Exemplarische Schutzbedarfsanalyse](#4-exemplarische-schutzbedarfsanalyse)
+- [4.1 Fachgruppe „Bürgerkommunikation“](#4-1-fachgruppe-b-rgerkommunikation)
+- [4.2 Fachgruppe „Haushalterische und kaufmännische Unterlagen“](#4-2-fachgruppe-haushalterische-und-kaufm-nnische-unterlagen)
+- [4.3 Fachgruppe „Personalangelegenheiten“](#4-3-fachgruppe-personalangelegenheiten)
+- [4.4 Fachgruppe „Recht und Justiz“](#4-4-fachgruppe-recht-und-justiz)
+- [4.5 Fachgruppe „Technische Dokumentation“](#4-5-fachgruppe-technische-dokumentation)
+- [4.6 Fachgruppe „Vergabe und Beschaffung“](#4-6-fachgruppe-vergabe-und-beschaffung)
+- [4.7 Fachgruppe „Vertrauliche Unterlagen“](#4-7-fachgruppe-vertrauliche-unterlagen)
+- [4.8 Fachgruppe „Verwaltungsunterlagen“](#4-8-fachgruppe-verwaltungsunterlagen)
+- [4.9 Fachgruppe „Sonstiges“](#4-9-fachgruppe-sonstiges)
+- [Tabellenverzeichnis](#tabellenverzeichnis)
+- [Herausgeber](#herausgeber)
+- [Ansprechpartner](#ansprechpartner)
+- [Stand](#stand)
+- [Bildnachweis](#bildnachweis)
 
+<!-- page: 0 -->
 
-![](markdown/tr/leitfaden_praxisbeispiel_escannen_anlage_d/leitfaden_praxisbeispiel_escannen_anlage_d.pdf-0001-01.png)
+![Figure](images/image_000000_44f29532b4e230e7.png)
 
+# Leitfaden: E-Scannen für Bundesbehörden
 
-## **Leitfaden: E-Scannen für Bundesbehörden** 
+Ersetzendes Scannen gemäß EGovG und TR-RESISCAN
 
-**Ersetzendes Scannen gemäß EGovG und TR-RESISCAN Anlage (D): Muster Schutzbedarfsanalyse** 
+Anlage (D): Muster Schutzbedarfsanalyse
 
-## Inhaltsverzeichnis 
+<!-- page: 1 -->
 
-|1|Einleitung ....................................................................................................................... 3|
-|---|---|
-|2|Schutzziele und Schutzbedarfskategorien ...................................................................... 3|
-|3|Fachlich-inhaltliche Gruppierung der Dokumente ........................................................... 3|
-|4|Exemplarische Schutzbedarfsanalyse ............................................................................ 6|
-|4.1|Fachgruppe „Bürgerkommunikation“ .......................................................................... 6|
-|4.2|Fachgruppe „Haushalterische und kaufmännische Unterlagen“ ................................. 8|
-|4.3|Fachgruppe „Personalangelegenheiten“ ...................................................................14|
-|4.4|Fachgruppe „Recht und Justiz“ .................................................................................19|
-|4.5|Fachgruppe „Technische Dokumentation“ ................................................................29|
-|4.6|Fachgruppe „Vergabe und Beschaffung“ ..................................................................32|
-|4.7|Fachgruppe „Vertrauliche Unterlagen“ ......................................................................37|
-|4.8|Fachgruppe „Verwaltungsunterlagen“ .......................................................................39|
-|4.9|Fachgruppe „Sonstiges“ ............................................................................................46|
+# Inhaltsverzeichnis
 
+1 Einleitung 3
 
+2 Schutzziele und Schutzbedarfskategorien 3
 
-## 1 Einleitung 
+3 Fachlich-inhaltliche Gruppierung der Dokumente 3
 
-**Hinweis:** Die vorliegende Anlage „(D) Muster Schutzbedarfsanalyse“ dient als Dokumentenvorlage, die für die Erstellung einer Schutzbedarfsanalyse gemäß der TR RESISCAN genutzt werden kann. 
+4 Exemplarische Schutzbedarfsanalyse 6
 
-Wie in Abschnitt 5 des Leitfadens „E-Scannen für Bundesbehörden“ näher erläutert, umfasst die Schutzbedarfsanalyse die folgenden drei Schritte: 
+4.1 Fachgruppe „Bürgerkommunikation“ 6
 
-1. Definition der Sicherheitsziele und Schutzbedarfskategorien (siehe Abschnitt 2) 
+4.2 Fachgruppe „Haushalterische und kaufmännische Unterlagen“ 8
 
-2. Fachlich-inhaltliche Gruppierung der Dokumente (siehe Abschnitt 3) 
+4.3 Fachgruppe „Personalangelegenheiten“ 14
 
-3. Durchführung der Schutzbedarfsanalyse (siehe Abschnitt 4) 
+4.4 Fachgruppe „Recht und Justiz“ 19
 
-## 2 Schutzziele und Schutzbedarfskategorien 
+4.5 Fachgruppe „Technische Dokumentation“ 29
 
-Wie in Abschnitt 5.2 des Leitfadens „E-Scannen für Bundesbehörden“ näher erläutert, müssen die Sicherheitsziele und Schutzbedarfskategorien definiert werden. Allerdings wird hier bewusst auf eine eigenständige Definition verzichtet und stattdessen auf die Definitionen in den Tabellen 2 und 3 des Leitfadens verwiesen. 
+4.6 Fachgruppe „Vergabe und Beschaffung“ 32
 
-## 3 Fachlich-inhaltliche Gruppierung der Dokumente 
+4.7 Fachgruppe „Vertrauliche Unterlagen“ 37
 
-Wie in Abschnitt 5.3 des Leitfadens „E-Scannen für Bundesbehörden“ näher erläutert, empfiehlt sich eine Gruppierung der verarbeiteten Dokumente, damit die Schutzbedarfsbestimmung soweit möglich für eine Gruppe von Dokumenttypen statt für einzelne Dokumenten erfolgen kann. 
+4.8 Fachgruppe „Verwaltungsunterlagen“ 39
 
-Die nachfolgend dargestellten Gruppen bilden ressortübergreifend beispielhafte Anwendungsbereiche ab und fassen exemplarisch mögliche Dokumententypen zusammen. Die Auflistung ist als Beispiel zu verstehen und ersetzt nicht die behördenspezifische Identifikation der für das Ersetzende Scannen relevanten Dokumenttypen und deren Klassifizierung. 
+4.9 Fachgruppe „Sonstiges“ 46
 
-|**ID**|**Fachgruppe**|**Dokumententyp**|**Dokumententyp**|
-|---|---|---|---|
-|**1.**|Bürgerkommunikation||Bürgeranfragen|
-|||~~~~|Anfragen nach dem Informationsfreiheitsgesetz|
+<!-- page: 2 -->
 
+## 1 Einleitung
 
+**Hinweis:** Die vorliegende Anlage „(D) Muster Schutzbedarfsanalyse“ dient als Dokumentenvorlage, die für die Erstellung einer Schutzbedarfsanalyse gemäß der TR RESISCAN genutzt werden kann.
 
-|**ID**|**Fachgruppe**|**Dokumententyp**|**Dokumententyp**|
-|---|---|---|---|
-|**2.**|Haushälterische und kaufmännische||Rechnungen|
-||Unterlagen||Finanz- und steuerrechtliche Unterlagen|
-||||Kreditvertrag, Kreditzusage, Kontoeröffnungen mit|
-||||Unterschriftsproben, Rahmenverträge für Finanzgeschäfte|
-||||Vollmachten/Prokura mit Unterschriftsproben|
-||||Gesellschaftsverträge|
-||||SEPA-Lastschriftmandate|
-||||Kontoauszüge|
-||||Reisekostenabrechnung|
-|**4.**|Personalangelegenheiten||Ärztliche Unterlagen|
-||||Personenstandsunterlagen|
-||||Unterlagen zu Dienst- und Beschäftigungsverhältnissen|
-||||Sonstige Unterlagen der Personaldatenverarbeitung|
-||||Beihilfebearbeitung|
-|**5.**|Recht und Justiz||Vollstreckbare Ausfertigungen von Titeln|
-||||eilbedürftige Posteingänge|
-||||erklärende/bestimmende Schriftsätze|
-||||Anlagen zu erklärenden/bestimmenden Schriftsätzen|
-||||Gerichtsentscheidungen|
-||||Schreibwerk des Gerichts|
-||||Prozesskostenhilfe-Dokumente|
-||||Sonstige Bestandteile der Gerichtsakte|
-||||Kostenrechnungen|
-|**6.**|Technische Dokumentation||Geräteakten|
+Wie in Abschnitt 5 des Leitfadens „E-Scannen für Bundesbehörden“ näher erläutert, umfasst die Schutzbedarfsanalyse die folgenden drei Schritte:
 
+1. Definition der Sicherheitsziele und Schutzbedarfskategorien (siehe Abschnitt 2)
 
+2. Fachlich-inhaltliche Gruppierung der Dokumente (siehe Abschnitt 3)
 
-|**ID**|**Fachgruppe**|**Dokumententyp**|**Dokumententyp**|
-|---|---|---|---|
-||||Prüfbücher/-berichte/-bescheinigungen v.|
-||||Geräten/Maschinen (TÜV, Arbeitsschutz etc.)|
-||||Verfahrens- und Systemdokumente|
-||||Wartungsprotokolle|
-|**7.**|Vergabe und Beschaffung||Angebote auf Ausschreibungen|
-||||Kaufverträge|
-||||Kaufverträge (Immobilien und Grundstücke)|
-||||Mietverträge|
-||||Leasing-/Wartungsverträge|
-||||Vergabeunterlagen|
-||||Vertragsunterlagen|
-|**8.**|Vertrauliche Unterlagen||Persönlich adressierte Post|
-||||Dokumente mit der Kennzeichnung: VS-Vertraulich,|
-||||Geheim, Streng Geheim|
-||||als vertraulich gekennzeichnete Posteingänge|
-|**9.**|Verwaltungsunterlagen||Aufsichtsbehördliche Verfügungen|
-||||Antragsunterlagen|
-||||Vermerk|
-||||Verfügung|
-||||Bescheid|
-||||Schreiben aus anderen Ministerien|
-||||Anschreiben|
-||||Sozialversicherungsunterlagen|
-||||Bußgeld|
+3. Durchführung der Schutzbedarfsanalyse (siehe Abschnitt 4)
 
+## 2 Schutzziele und Schutzbedarfskategorien
 
+Wie in Abschnitt 5.2 des Leitfadens „E-Scannen für Bundesbehörden“ näher erläutert, müssen die Sicherheitsziele und Schutzbedarfskategorien definiert werden. Allerdings wird hier bewusst auf eine eigenständige Definition verzichtet und stattdessen auf die Definitionen in den Tabellen 2 und 3 des Leitfadens verwiesen.
 
-**Tabelle 1: Übersicht Fachgruppe und Dokumenttypen, I** 
+## 3 Fachlich-inhaltliche Gruppierung der Dokumente
 
-5 
+Wie in Abschnitt 5.3 des Leitfadens „E-Scannen für Bundesbehörden“ näher erläutert, empfiehlt sich eine Gruppierung der verarbeiteten Dokumente, damit die Schutzbedarfsbestimmung soweit möglich für eine Gruppe von Dokumenttypen statt für einzelne Dokumenten erfolgen kann.
 
-Weitere, spezielle oder den obigen Fachgruppen nicht eindeutig zuordenbare Dokumentarten sind unter „Sonstige“ zusammengefasst und nachfolgend aufgeführt. 
+Die nachfolgend dargestellten Gruppen bilden ressortübergreifend beispielhafte Anwendungsbereiche ab und fassen exemplarisch mögliche Dokumententypen zusammen. Die Auflistung ist als Beispiel zu verstehen und ersetzt nicht die behördenspezifische Identifikation der für das Ersetzende Scannen relevanten Dokumenttypen und deren Klassifizierung.
 
-|**ID**<br>**Fachgruppe**<br>**Dokumententyp**|**ID**<br>**Fachgruppe**<br>**Dokumententyp**|**ID**<br>**Fachgruppe**<br>**Dokumententyp**|**ID**<br>**Fachgruppe**<br>**Dokumententyp**|**ID**<br>**Fachgruppe**<br>**Dokumententyp**|**ID**<br>**Fachgruppe**<br>**Dokumententyp**|||
-|---|---|---|---|---|---|---|---|
-|**10.**<br>Sonstige<br><br>Originale, die nicht Eigentum der Behörde sind<br><br>Postzustellungsurkunden<br><br>Ernennungsurkunden<br><br>Kündigungen||||||||
-|||||||||
-|**Tabelle 2: Übersicht Fachgruppe und Dokumenttypen , II**<br>4 Exemplarische Schutzbedarfsanalyse<br>4.1 Fachgruppe „Bürgerkommunikation“||||||||
-|||**Schutzbedarfsfeststellung**|||**Hinweise**|**Schutzbedarfsfeststellung**<br>**(alternativ)**||
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|**Anfragen nach**<br>**dem**<br>**Informationsfrei**<br>**heitsgesetz**||Verfügbarkeit|normal|Auch eine Nicht-<br>Verfügbarkeit<br>von mehreren<br>Tagen wirkt sich<br>nicht kritisch<br>aus.|Ggf. sind im Einzelfall<br>aufgrund von<br>Bearbeitungsfristen<br>höhere<br>Verfügbarkeitsanfor<br>derungen zu<br>berücksichtigen.|||
-|||Vertraulichkeit|normal|i.d.R. keine<br>besonders<br>schützenswerte||hoch|Abhängig davon,<br>ob<br>personenbezogen<br>e Daten betroffen|
+<table><tr><td>ID</td><td>Fachgruppe</td><td>Dokumententyp</td></tr><tr><td>1.</td><td>Bürgerkommunikation</td><td>BürgeranfragenAnfragen nach dem Informationsfreiheitsgesetz</td></tr></table>
 
+<!-- page: 3 -->
 
+<table><tr><th>ID</th><th>Fachgruppe</th><th>Dokumententyp</th></tr><tr><td>2.</td><td>Haushälterische und kaufmännische Unterlagen</td><td>RechnungenFinanz- und steuerrechtliche UnterlagenKreditvertrag, Kreditzusage, Kontoeröffnungen mit Unterschriftsproben, Rahmenverträge für FinanzgeschäfteVollmachten/Prokura mit UnterschriftsprobenGesellschaftsverträgeSEPA-LastschriftmandateKontoauszügeReisekostenabrechnung</td></tr><tr><td>4.</td><td>Personalangelegenheiten</td><td>Ärztliche UnterlagenPersonenstandsunterlagenUnterlagen zu Dienst- und BeschäftigungsverhältnissenSonstige Unterlagen der PersonaldatenverarbeitungBeihilfebearbeitung</td></tr><tr><td>5.</td><td>Recht und Justiz</td><td>Vollstreckbare Ausfertigungen von Titleneilbedürftige Posteingängeerklärende/bestimmende SchriftsätzeAnlagen zu erklärenden/bestimmenden SchriftsätzenGerichtsentscheidungenSchreibwerk des GerichtsProzesskostenhilfe-DokumenteSonstige Bestandteile der GerichtsakteKostenrechnungen</td></tr><tr><td>6.</td><td>Technische Dokumentation</td><td>Geräteakten</td></tr></table>
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung**<br>**(alternativ)**|**Schutzbedarfsfeststellung**<br>**(alternativ)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|||||n Daten<br>enthalten|||sind, könnte die<br>Einschätzung<br>auch bei “hoch”<br>liegen|
-|||Integrität|normal|Rechtliche<br>Auswirkungen<br>sind i.d.R. gering<br>ebenso<br>bestehen nur<br>begrenzte<br>Nachweispflicht<br>en|Sofern Anfragen zu<br>Rechtsstreitigkeiten<br>führen, kann ggf. ein<br>höherer<br>Schutzbedarf<br>bestehen.|||
-|**Bürgeranfragen**|Bürgeranfrag<br>en erfassen<br>alle<br>schriftlichen<br>an eine<br>Behörde<br>gerichteten<br>Anfragen von<br>Bürgern,<br>unabhängig<br>von deren<br>Inhalt und|Verfügbarkeit|normal|Auch eine Nicht-<br>Verfügbarkeit<br>von mehreren<br>Tagen wirkt sich<br>nicht kritisch<br>aus.|Ggf. sind im Einzelfall<br>aufgrund von<br>Bearbeitungsfristen<br>höhere<br>Verfügbarkeitsanfor<br>derungen zu<br>berücksichtigen.|||
-|||Vertraulichkeit|normal|i.d.R. keine<br>besonders<br>schützenswerte<br>n Daten<br>enthalten||||
-||Umfang.|Integrität|normal|Rechtliche<br>Auswirkungen<br>sind i.d.R.<br>gering, ebenso<br>bestehen nur<br>begrenzte||||
+<!-- page: 4 -->
 
+<table><tr><th>ID</th><th>Fachgruppe</th><th>Dokumententyp</th></tr><tr><td></td><td></td><td>Prüfbücher/-berichte/-bescheinigungen v. Geräten/Maschinen (TÜV, Arbeitsschutz etc.)Verfahrens- und SystemdokumenteWartungsprotokolle</td></tr><tr><td>7.</td><td>Vergabe und Beschaffung</td><td>Angebote auf AusschreibungenKaufverträgeKaufverträge (Immobilien und Grundstücke)MietverträgeLeasing-/WartungsverträgeVergabeunterlagenVertragsunterlagen</td></tr><tr><td>8.</td><td>Vertrauliche Unterlagen</td><td>Persönlich adressierte PostDokumente mit der Kennzeichnung: VS-Vertraulich, Geheim, Streng Geheimals vertraulich gekennzeichnete Posteingänge</td></tr><tr><td>9.</td><td>Verwaltungsunterlagen</td><td>Aufsichtsbehördliche VerfügungenAntragsunterlagenVermerkVerfügungBescheidSchreiben aus anderen MinisterienAnschreibenSozialversicherungsunterlagenBußgeld</td></tr></table>
 
+<!-- page: 5 -->
 
-7 
+Weitere, spezielle oder den obigen Fachgruppen nicht eindeutig zuordenbare Dokumentarten sind unter „Sonstige“ zusammengefasst und nachfolgend aufgeführt.
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung**<br>**(alternativ)**|**Schutzbedarfsfeststellung**<br>**(alternativ)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|||||Nachweispflicht<br>en||||
+<table><tr><td>ID</td><td>Fachgruppe</td><td>Dokumententyp</td></tr><tr><td>10.</td><td>Sonstige</td><td>Originale, die nicht Eigentum der Behörde sindPostzustellungsurkundenErnennungsurkundenKündigungen</td></tr></table>
 
+## 4 Exemplarische Schutzbedarfsanalyse
 
+## 4.1 Fachgruppe „Bürgerkommunikation“
 
-## 4.2 Fachgruppe „Haushalterische und kaufmännische Unterlagen“ 
+<table><tr><th></th><th>Schutzbedarfsfeststellung</th><th>Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td rowspan="2">Anfragen nach dem Informationsfrei heitsgesetz</td><td></td><td>Verfügbarkeit</td><td>normal</td><td>Auch eine Nicht-Verfügbarkeit von mehreren Tagen wirkt sich nicht kritisch aus.</td><td>Ggf. sind im Einzelfall aufgrund von Bearbeitungsfristen höhere Verfügbarkeitsanfor derungen zu berücksichtigen.</td><td></td><td></td></tr><tr><td></td><td>Vertraulichkeit</td><td>normal</td><td>i.d.R. keine besonders schützenswerte</td><td></td><td>hoch</td><td>Abhängig davon, ob personenbezogene Daten betroffen</td></tr></table>
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|**Rechnungen**|Informiert über<br>das aufgrund<br>eines<br>Kaufvertrags<br>o.ä. fällige<br>Entgelt.<br>Beinhaltet bspw.<br>Lohnabrechnung<br>en, Rechnungen<br>aus dem<br>Beschaffungswe<br>sen etc.|Verfügbark<br>eit|normal|Auch eine Nicht-<br>Verfügbarkeit<br>von mehreren<br>Tagen wirkt sich<br>i.d.R. nicht<br>kritisch aus.|Je nach<br>Rechnungskontext<br>kann eine höhere<br>Verfügbarkeit<br>erforderlich sein (z.B.<br>abhängig von<br>Zahlungsfristen,<br>Rechnungsinhalt,<br>Sachkontext).|hoch|Gem. BHO und<br>ABestHK, GOBD sind<br>Rechnungen<br>unverzüglich<br>zugänglich zu<br>machen|
-|||Vertraulich<br>keit|normal|i.d.R. keine<br>besonders<br>schützenswerte<br>n Daten<br>enthalten||hoch|<br>Mögliche<br>Wettbewerbsver<br>zerrung bei<br>Ausschreibungen<br>, wenn Dritte<br>Einsicht in die<br>Rechnungen<br>früherer<br>Beschaffungen<br>hätten|
+<!-- page: 6 -->
 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td></td><td></td><td></td><td></td><td>n Daten enthalten</td><td></td><td></td><td>sind, könnte die Einschätzung auch bei "hoch" liegen</td></tr><tr><td></td><td>Integrität</td><td>normal</td><td>Rechtliche Auswirkungen sind i.d.R. gering ebenso bestehen nur begrenzte Nachweispflicht en</td><td>Sofern Anfragen zu Rechtsstreitigkeiten führen, kann ggf. ein höherer Schutzbedarf bestehen.</td><td></td><td></td><td></td></tr><tr><td rowspan="3">Bürgeranfragen</td><td>Bürgeranfragen erfassen alle schriftlichen an eine Behörde gerichteten Anfragen von Bürgern, unabhängig von deren Inhalt und Umfang.</td><td>Verfügbarkeit</td><td>normal</td><td>Auch eine Nicht-Verfügbarkeit von mehreren Tagen wirkt sich nicht kritisch aus.</td><td>Ggf. sind im Einzelfall aufgrund von Bearbeitungsfristen höhere Verfügbarkeitsanforderungen zu berücksichtigen.</td><td></td><td></td></tr><tr><td></td><td>Vertraulichkeit</td><td>normal</td><td>i.d.R. keine besonders schützenswerte n Daten enthalten</td><td></td><td></td><td></td></tr><tr><td></td><td>Integrität</td><td>normal</td><td>Rechtliche Auswirkungen sind i.d.R. gering, ebenso bestehen nur begrenzte</td><td></td><td></td><td></td></tr></table>
 
+<!-- page: 7 -->
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-||||||||<br>Mögliche<br>Beeinträchtigung<br>/Schädigung der<br>Außenwirkungen<br>bzw. des<br>Ansehens einer<br>Behörde oder<br>Rechnungsinhalt<br>betrifft<br>schützenswerte<br>Informationen<br>z.B.<br>Baurechnungen|
-|||Integrität|normal|i.d.R. begrenzte<br>Aufbewahrungs-<br>und<br>Nachweispflicht<br>en|Abhängig vom<br>Rechnungsinhalt/-<br>Gegenstand können<br>höhere<br>Nachweispflichten<br>oder<br>Schutzerfordernisse<br>bestehen z.B.<br>Baurechnungen,<br>Rechnungen von<br>Sicherheitsbehörden<br>etc.|hoch|Abhängig vom<br>Rechnungsgegenstan<br>d kann sich<br>Manipulation kritisch<br>auswirken|
-|**Finanz- und**<br>**steuerrechtliche**<br>**Unterlagen**|Finanz- und<br>steuerrechtliche<br>Unterlagen von<br>Wirtschaftsunte<br>rnehmen und|Verfügbark<br>eit|hoch|Die GOBD<br>verlangen eine<br>unverzügliche<br>Lesbarmachung<br>steuer-/finanz-|Hybride<br>Aufbewahrung;<br>Original an Bank<br>oder auf Verlangen<br>an Finanzamt|||
+<table><tr><td colspan="2"></td><td colspan="3">Schutzbedarfsfeststellung</td><td rowspan="2">Hinweise</td><td colspan="2">Schutzbedarfsfeststellung (alternativ)</td></tr><tr><td>Dokumententyp</td><td>Erläuterung</td><td>Grundwert</td><td>Schutzbedarf</td><td>Begründung</td><td>Schutzbedarf</td><td>Begründung</td></tr><tr><td></td><td></td><td></td><td></td><td>Nachweispflichten</td><td></td><td></td><td></td></tr></table>
 
+## 4.2 Fachgruppe „Haushalterische und kaufmännische Unterlagen“
 
+<table><tr><td colspan="2"></td><td colspan="3">Schutzbedarfsfeststellung</td><td>Hinweise</td><td colspan="2">Schutzbedarfsfeststellung (alternativ)</td></tr><tr><td>Dokumententyp</td><td>Erläuterung</td><td>Grundwert</td><td>Schutzbedarf</td><td>Begründung</td><td></td><td>Schutzbedarf</td><td>Begründung</td></tr><tr><td rowspan="2">Rechnungen</td><td rowspan="2">Informiert über das aufgrund eines Kaufvertrags o.ä. fällige Entgelt. Beinhaltet bspw. Lohnabrechnungen, Rechnungen aus dem Beschaffungsweise ent.</td><td>Verfügbarkeit</td><td>normal</td><td>Auch eine Nicht-Verfügbarkeit von mehreren Tagen wirkt sich i.d.R. nicht kritisch aus.</td><td>Je nach Rechnungskontext kann eine höhere Verfügbarkeit erforderlich sein (z.B. abhängig von Zahlungsfristen, Rechnungsinhalt, Sachkontext).</td><td>hoch</td><td>Gem. BHO und ABestHK, GOBD sind Rechnungen unverzüglich zugänglich zu machen</td></tr><tr><td>Vertraulichkeit</td><td>normal</td><td>i.d.R. keine besonders schützenswerte n Daten enthalten</td><td></td><td>hoch</td><td>• Mögliche Wettbewerbsverzerrung bei Ausschreibungen, wenn Dritte Einsicht in die Rechnungen früherer Beschaffungen hätten</td></tr></table>
 
-9 
+<!-- page: 8 -->
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-||Juristischen<br>Personen, dazu<br>zählen u.a.<br>-<br>Nichtveranlagun<br>gsbescheinigung<br>-<br>Jahresabschluss<br>(§ 257 HGB, §<br>147 AO)<br>-<br>Eröffnungsbilanz<br>-<br>Erträgnisaufstell<br>ungen /<br>Steuerbescheini<br>gungen für<br>Wirtschaftsprüfe<br>r / Finanzamt<br>-<br>Saldenbestätigu<br>ngen|||/haushaltsrechtl<br>icher<br>Aufzeichnungen||||
-|||Vertraulich<br>keit|normal|i.d.R. keine<br>besonders<br>schützenswerte<br>n Daten<br>enthalten|Sofern<br>personenbezogene<br>Daten sowie<br>Betriebs-<br>/Geschäftsgeheimnis<br>se enthalten sind, ist<br>die Einschätzung<br>kritisch zuprüfen|hoch|Sofern Betriebs- und<br>Geschäftsgeheimniss<br>e und/oder<br>personenbezogene<br>Daten enthalten sind|
-|||Integrität|hoch|Hohe<br>Nachweispflicht<br>en und Risiko<br>gerichtlicher<br>Auseinandersetz<br>ungen||||
-|**Kreditvertrag,**<br>**Kreditzusage,**<br>**Kontoeröffnunge**<br>**n mit**<br>**Unterschriftspro**||Verfügbark<br>eit|hoch|Nichtverfügbark<br>eit kann zur<br>erheblichen<br>finanziellen<br>Folgen führen|Nur bei<br>Passivdarlehen, bei<br>Aktivdarlehen<br>Original vorhalten|||
-|**ben,**<br>**Rahmenverträge**||Vertraulich<br>keit|hoch|enthält i.d.R.<br>Detailinformatio<br>nen über||||
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Schutzbedarf</th><th>Begründung</th><th>Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Mögliche Beeinträchtigung /Schädigung der Außenwirkungen bzw. des Ansehenes einer Behörde oder Rechnungsinhalt betrifft schützenswerte Informationen z.B. Baurechnungen</td></tr><tr><td></td><td></td><td>Integrität</td><td>normal</td><td>i.d.R. begrenzte Aufbewahrungs- und Nachweispflicht en</td><td>Abhängig vom Rechnungsinhalt/-Gegenstand können höhere Nachweispflichten oder Schutzerfordernisse bestehen z.B. Baurechnungen, Rechnungen von Sicherheitsbehörden etc.</td><td>hoch</td><td>Abhängig vom Rechnungsgegenstand kann sich Manipulation kritisch auswirken</td></tr><tr><td>Finanz- und steuerrechtliche Unterlagen</td><td>Finanz- und steuerrechtliche Unterlagen von Wirtschaftsunternehmen und</td><td>Verfügbarkeit</td><td>hoch</td><td>Die GOBD verlangen eine unverzügliche Lesbarmachung steuer-/ finanz-</td><td>Hybride Aufbewahrung; Original an Bank oder auf Verlangen an Finanzamt</td><td></td><td></td></tr></table>
 
+<!-- page: 9 -->
 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td rowspan="3">Kreditvertrag, Kreditzusage, Kontoeröffnungen mit Unterschriftproben, Rahmenverträge</td><td rowspan="3">Juristischen Personen, dazu zählen u.a.<br/>- Nichtveranlagung gbsecheinigung<br/>- Jahresabschluss (§ 257 HGB, § 147 AO)<br/>- Eröffnungsbilanz<br/>- Erträgnisaufstellung / Steuerbescheinigungen für Wirtschaftsprüfer / Finanzamt<br/>- Saldenbestätigungen</td><td></td><td></td><td>/haushaltsrechtlicher Aufzeichnungen</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>normal</td><td>i.d.R. keine besonders schützenswerte n Daten enthalten</td><td>Sofern personenbezogene Daten sowie Betriebs-/Geschäftsgeheimnis se enthalten sind, ist die Einschätzung kritisch zu prüfen</td><td>hoch</td><td>Sofern Betriebs- und Geschäftsgeheimnisse und/oder personenbezogene Daten enthalten sind</td></tr><tr><td>Integrität</td><td>hoch</td><td>Hohe Nachweispflichten und Risiko gerichtlicher Auseinandersetzungen</td><td></td><td></td><td></td></tr><tr><td rowspan="2">Kreditvertrag, Kreditzusage, Kontoeröffnungen mit Unterschriftproben, Rahmenverträge</td><td rowspan="2"></td><td>Verfügbarkeit</td><td>hoch</td><td>Nichtverfügbarkeit kann zur erheblichen finanziellen Folgen führen</td><td>Nur bei Passivdarlehen, bei Aktivdarlehen Original vorhalten</td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>hoch</td><td>enthält i.d.R. Detailinformationen über</td><td></td><td></td><td></td></tr></table>
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|**für**<br>**Finanzgeschäfte**||||finanzielle<br>Verhältnisse<br>etc.||||
-|||Integrität|hoch|Hohe<br>Nachweispflicht<br>en und<br>rechtliche<br>Risiken||||
-|**Vollmachten /**<br>**Prokura mit**<br>**Unterschriftspro**<br>**ben**|Dokument zur<br>Begründung<br>einer<br>Vertretungsmac<br>ht|Verfügbark<br>eit|hoch|Nichtverfügbark<br>eit kann zu<br>erheblichen<br>Nachteilen<br>führen|hybride<br>Aufbewahrung|||
-|||Vertraulich<br>keit|hoch|enthalten i.d.R.<br>personenbezog<br>ene Daten||||
-|||Integrität|hoch|Hohe<br>Nachweispflicht<br>en und<br>rechtliche<br>Risiken||||
-|**Gesellschaftsvert**<br>**räge**|Vertrag zur<br>Festlegung der<br>Rechtsgrundlage<br>n bei Gründung<br>einer<br>Gesellschaft|Verfügbark<br>eit|normal||kopierend Scannen;<br>hybride<br>Aufbewahrung; oft<br>auch archivwürdig;<br>Nur bei<br>Kapitalgesellschaften<br>Ausschluss der<br>elektronischen Form|||
+<!-- page: 10 -->
 
+<table><tr><th>Schutzbedarfsfeststellung</th><th>Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td rowspan="2">für Finanzgeschäfte</td><td rowspan="2"></td><td></td><td></td><td>finanzielle Verhältnisse etc.</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>hoch</td><td>Hohe Nachweispflicht en und rechtliche Risiken</td><td></td><td></td><td></td></tr><tr><td rowspan="3">Vollmachten / Prokura mit Unterschriftsproben</td><td rowspan="3">Dokument zur Begründung einer Vertretungsmacht</td><td>Verfügbarkeit</td><td>hoch</td><td>Nichtverfügbarkeit kann zu erheblichen Nachteilen führen</td><td>hybride Aufbewahrung</td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>hoch</td><td>enthalten i.d.R. personenbezogenene Daten</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>hoch</td><td>Hohe Nachweispflichten und rechtliche Risiken</td><td></td><td></td><td></td></tr><tr><td>Gesellschaftsverträge</td><td>Vertrag zur Festlegung der Rechtsgrundlage in bei Gründung einer Gesellschaft</td><td>Verfügbarkeit</td><td>normal</td><td></td><td>kopierend Scannen; hybride Aufbewahrung; oft auch archivwürdig; Nur bei Kapitalgesellschaften Ausschluss der elektronischen Form</td><td></td><td></td></tr></table>
 
+<!-- page: 11 -->
 
-11 
+<table><tr><td colspan="2"></td><td colspan="3">Schutzbedarfsfeststellung</td><td rowspan="2">Hinweise</td><td colspan="2">Schutzbedarfsfeststellung (alternativ)</td></tr><tr><td>Dokumententyp</td><td>Erläuterung</td><td>Grundwert</td><td>Schutzbedarf</td><td>Begründung</td><td>Schutzbedarf</td><td>Begründung</td></tr><tr><td rowspan="2"></td><td rowspan="2"></td><td>Vertraulich keit</td><td>hoch</td><td>enthalten Betriebs-/Geschäftsgeheimnisse</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>hoch</td><td></td><td>Unterliegen bei Personengesellschaft der Schriftform und entsprechend hohe Nachweispflichten</td><td></td><td></td></tr><tr><td rowspan="3">SEPA-Lastschriftmandate</td><td rowspan="3">EU-Verordnung 260/ 2012</td><td>Verfügbarkeit</td><td>hoch</td><td>aus dem Lastschriftmandat ergeben sich finanzielle Zahlungen</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>normal</td><td></td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>hoch</td><td>in strittigen Fällen hohe Nachweispflichten</td><td></td><td></td><td></td></tr><tr><td rowspan="2">Kontoauszüge</td><td rowspan="2"></td><td>Verfügbarkeit</td><td>normal</td><td>Wartezeiten von max. 1 Tag tolerierbar</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>hoch</td><td>enthält personenbezogene Daten oder Betriebs- und Geschäftsgeheimnisse</td><td></td><td></td><td></td></tr></table>
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|||Vertraulich<br>keit|hoch|enthalten<br>Betriebs-<br>/Geschäfts-<br>geheimnisse||||
-|||Integrität|hoch||Unterliegen bei<br>Personengesellschaft<br>der Schriftform und<br>entsprechend hohe<br>Nachweispflichten|||
-|**SEPA-**<br>**Lastschriftmanda**<br>**te**|EU-Verordnung<br>260/ 2012|Verfügbark<br>eit|hoch|aus dem<br>Lastschriftmand<br>at ergeben sich<br>finanzielle<br>Zahlungen||||
-|||Vertraulich<br>keit|normal|||||
-|||Integrität|hoch|in strittigen<br>Fällen hohe<br>Nachweispflicht<br>en||||
-|**Kontoauszüge**||Verfügbark<br>eit|normal|Wartezeiten<br>von   max. 1 Tag<br>tolerierbar||||
-|||Vertraulich<br>keit|hoch|enthält<br>personenbezog<br>ene Daten oder<br>Betriebs- und<br>Geschäftsgehei<br>mnisse||||
+<!-- page: 12 -->
 
+<table><tr><td colspan="2"></td><td colspan="3">Schutzbedarfsfeststellung</td><td rowspan="2">Hinweise</td><td colspan="2">Schutzbedarfsfeststellung (alternativ)</td></tr><tr><td>Dokumententyp</td><td>Erläuterung</td><td>Grundwert</td><td>Schutzbedarf</td><td>Begründung</td><td>Schutzbedarf</td><td>Begründung</td></tr><tr><td></td><td></td><td>Integrität</td><td>normal</td><td>Begrenzte Nachweispflichten</td><td></td><td>hoch</td><td>Je nach Verwaltungsverfahren z.B. Sozialwesen, ggf. Schutzbedarf hoch aufgrund Risiko von Gerichtsverfahren</td></tr><tr><td rowspan="3">Reisekostenabrechnung</td><td rowspan="3">Unterlagen und Belege, die im Zusammenhang mit einer Dienstreise entstehen.</td><td>Verfügbarkeit</td><td>normal</td><td>Ausfälle bis zu einer Woche sind erfahrungsgemäß tolerierbar</td><td>Im Kontext personen-bezogener Daten sind entsprechende Vorschriften zu beachten.</td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>hoch</td><td>Die Daten der Reisekostenabrechnung sind ebenfalls personenbezogen und damit schützenswert.</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>normal</td><td>Auswirkungen von Manipulationen i.d.R. begrenzt</td><td></td><td></td><td></td></tr></table>
 
+<!-- page: 13 -->
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|||Integrität|normal|Begrenzte Nach-<br>weispflichten||hoch|Je nach<br>Verwaltungsverfahre<br>n z.B. Sozialwesen,<br>ggf. Schutzbedarf<br>hoch aufgrund Risiko<br>von<br>Gerichtsverfahren|
-|**Reisekostenabre**<br>**chnung**|Unterlagen und<br>Belege, die im<br>Zusammenhang<br>mit einer<br>Dienstreise<br>entstehen.|Verfügbark<br>eit|normal|Ausfälle bis zu<br>einer Woche<br>sind<br>erfahrungsgemä<br>ß tolerierbar|Im Kontext<br>personen-bezogener<br>Daten sind<br>entsprechende<br>Vorschriften zu<br>beachten.|||
-|||Vertraulich<br>keit|hoch|Die Daten der<br>Reisekostenabre<br>chnung sind<br>ebenfalls<br>personenbezog<br>en und damit<br>schützenswert.||||
-|||Integrität|normal|Auswirkungen<br>von<br>Manipulationen<br>i.d.R. begrenzt||||
+## 4.3 Fachgruppe „Personalangelegenheiten“
 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td rowspan="3">Ärztliche Unterlagen</td><td rowspan="3">Hierzu zählen Unterlagen wie ärztliche Gutachten und ärztliche Verordnungen.</td><td>Verfügbarkeit</td><td>hoch</td><td>rechtlicher Rahmen fordert unverzügliche Lesbarmachung bei Bedarf</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>hoch</td><td>Ärztliche Gutachten und Verordnungen sind besonders schutzbedürftige personenbezogene Daten, die Hinweise auf Erkrankungen und ärztliche Befunde enthalten. Ein Bekanntwerden kann die Betroffenen erheblich beeinträchtigen.</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>hoch</td><td>Da eine Beeinträchtigung der persönlichen Unversehrtheit</td><td></td><td></td><td></td></tr></table>
 
+<!-- page: 14 -->
 
-13 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td></td><td></td><td></td><td></td><td>durch Verfälschung/M anipulation der Informationen nicht absolut ausgeschlossen werden kann, ist ein hoher Schutzbedarf auszuweisen.</td><td></td><td></td><td></td></tr><tr><td rowspan="3">Personenstandsnterlagen</td><td rowspan="3">z.B. Heirats-/Geburtsrunden</td><td>Verfügbarkeit</td><td>hoch</td><td>Nichtverfügbarkeit von max. 1 Tag akzeptabel</td><td>kopierend Scannen und Rückgabe/Weiterleitung Original</td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>hoch</td><td>enthält personenbezogene Daten</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>normal</td><td></td><td>kein ersetzendes Scannen</td><td></td><td></td></tr><tr><td rowspan="3">Unterlagen zu Dienst- und Beschäftigungsverhältnissen</td><td rowspan="3">Umfassen Dokumente wie beispielsweise:<br/>- Ausbildungs- und Praktikanten verträge</td><td>Verfügbarkeit</td><td>hoch</td><td>Richtlinie Personalakten des Bundes</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>hoch</td><td>enthält personenbezogene Daten</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>hoch</td><td>Manipulationen führen bei Personalangelegenheiten zu</td><td></td><td></td><td></td></tr></table>
 
-## 4.3 Fachgruppe „Personalangelegenheiten“ 
+<!-- page: 15 -->
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|**Ärztliche**<br>**Unterlagen**|Hierzu<br>zählen<br>Unterlagen<br>wie ärztliche<br>Gutachten<br>und ärztliche<br>Verordnunge<br>n.|Verfügbarkeit|hoch|rechtlicher<br>Rahmen fordert<br>unverzügliche<br>Lesbarmachung<br>bei Bedarf||||
-|||Vertraulichkeit|hoch|Ärztliche<br>Gutachten und<br>Verordnungen<br>sind besonders<br>schutzbedürftig<br>e<br>personenbezog<br>ene Daten, die<br>Hinweise auf<br>Erkrankungen<br>und ärztliche<br>Befunde<br>enthalten. Ein<br>Bekannt-<br>werden kann<br>die Betroffenen<br>erheblich beein-<br>trächtigen.||||
-|||Integrität|hoch|Da eine<br>Beeinträchtigun<br>g der<br>persönlichen<br>Unversehrtheit||||
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td></td><td>-<br/>Arbeitsverträge<br/>-<br/>Ernennungsrunkunde<br/>-<br/>Beförderungsurkunden<br/>-<br/>Arbeitszeugnisse und Bewertungen<br/>-<br/>Prüfungszeugnisse (z. B. von IHK), -<br/>Qualifizierungs- und Schulungs-Zertifikate; -<br/>Unterlagen zu<br/>Disziplinarverfahren</td><td></td><td></td><td>hohen Auswirkungen, zudem hohe Nachweispflichten</td><td></td><td></td><td></td></tr><tr><td>Sonstige Unterlagen der</td><td></td><td>Verfügbarkeit</td><td>hoch</td><td>Richtlinie<br/>Personalaktenführung Bund</td><td></td><td></td><td></td></tr></table>
 
+<!-- page: 16 -->
 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td rowspan="2">Personaldateverarbeitung</td><td rowspan="2"></td><td>Vertraulichkeit</td><td>hoch</td><td>Personaldaten sind besonders schutzbedürftige personenbezogene Daten, deren Bekanntwerden die Betroffenen erheblich beeinträchtigen können.</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>hoch</td><td>Manipulationen führen zu hohen Auswirkungen, hohe Nachweispflicht en</td><td></td><td></td><td></td></tr><tr><td>Beihilfeberbeitung</td><td></td><td>Verfügbarkeit</td><td>hoch</td><td>Nichtverfügbarkeit führt aufgrund der Zahlungswirkung für die Betroffenen zu hohen Auswirkungen Ausfälle bis zu einer Woche sind</td><td></td><td></td><td></td></tr></table>
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|||||durch<br>Verfälschung/M<br>anipulation der<br>Informationen<br>nicht absolut<br>ausgeschlossen<br>werden kann,<br>ist ein hoher<br>Schutzbedarf<br>auszuweisen.||||
-|**Personenstandsu**<br>**nterlagen**|z.B. Heirats-/<br>Geburtsurku<br>nden|Verfügbarkeit|hoch|Nichtverfügbark<br>eit von max. 1<br>Tag akzeptabel|kopierend Scannen<br>und<br>Rückgabe/Weiterle<br>itungOriginal|||
-|||Vertraulichkeit|hoch|enthält<br>personen-<br>bezogene Daten||||
-|||Integrität|normal||kein ersetzendes<br>Scannen|||
-|**Unterlagen zu**<br>**Dienst- und**<br>**Beschäftigungsve**<br>**rhältnissen**|Umfassen<br>Dokumente<br>wie<br>beispielsweis<br>e:<br>-|Verfügbarkeit|hoch|Richtlinie<br>Personalakten<br>des Bundes||||
-|||Vertraulichkeit|hoch|enthält<br>personenbezog<br>ene Daten||||
-||Ausbildungs-<br>und<br>Praktikanten<br>verträge|Integrität|hoch|Manipulationen<br>führen bei<br>Personalangeleg<br>ehenheiten zu||||
+<!-- page: 17 -->
 
+<table><tr><td colspan="2"></td><td colspan="3">Schutzbedarfsfeststellung</td><td rowspan="2">Hinweise</td><td colspan="2">Schutzbedarfsfeststellung (alternativ)</td></tr><tr><td>Dokumententyp</td><td>Erläuterung</td><td>Grundwert</td><td>Schutzbedarf</td><td>Begründung</td><td>Schutzbedarf</td><td>Begründung</td></tr><tr><td rowspan="3"></td><td rowspan="3"></td><td></td><td></td><td>erfahrungsgemäß tolerierbar</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>hoch</td><td>Beihilfiedatensind besonders schutzbedürftige personenbezogene Daten, die zum Teil auch Hinweise auf Erkrankungen und ärztliche Befunde enthalten. Ein Bekanntwerden kann die Betroffenen erheblich beinträchtigen.</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>hoch</td><td>Manipulationen führen zu hohen Auswirkungen, hohe Nachweispflichten</td><td></td><td></td><td></td></tr></table>
 
+<!-- page: 18 -->
 
-15 
+## 4.4 Fachgruppe „Recht und Justiz“
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-||-<br>Arbeitsverträ<br>ge<br>-<br>Ernennungsu<br>rkunde<br>-<br>Beförderung<br>surkunden<br>-<br>Arbeitszeugn<br>isse und<br>Bewertunge<br>n<br>-<br>Prüfungszeu<br>gnisse (z. B.<br>von IHK), -<br>Qualifizierun<br>gs- und<br>Schulungs-<br>Zertifikate; -<br>Unterlagen<br>zu<br>Disziplinarve<br>rfahren|||hohen<br>Auswirkungen,<br>zudem hohe<br>Nachweispflicht<br>en||||
-|**Sonstige**<br>**Unterlagen der**||Verfügbarkeit|hoch|Richtlinie<br>Personalaktenfü<br>hrungBund||||
+<table><tr><th></th><th></th><th>Schutzbedarfsfeststellung</th><th></th><th>Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td rowspan="3">Vollstreckbare Ausfertigungen von Titeln</td><td rowspan="3"></td><td>Verfügbarkeit</td><td>hoch</td><td>Nichtverfügbarkeit von bis zu einem Tag akzeptabel</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>hoch</td><td>schützenswerte Daten, häufig auch personenbezogenene Daten enthalten</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>hoch</td><td>Manipulationen führen zu hohen Auswirkungen, hohe Nachweispflicht en</td><td></td><td></td><td></td></tr><tr><td>eilbedürftige Posteingänge</td><td>z.B. einstweilige Verfügungsverfahren, Unterbringungssachen</td><td>Verfügbarkeit</td><td>normal</td><td>Der Zugriff auf die Originale im Rahmen der Aktenbearbeitung und für die Akteneinsicht muss gewährleistet sein. Wartezeiten von bis zu einem Tag (z.B.</td><td></td><td>hoch</td><td>Da in eiligen Rechtssachen die Schadensauswirkung en infolge fehlender Zugriffsmöglichkeiten beträchtlich sein können, ist hier der Schutzbedarf für als eilig zu behandelnde Posteingänge hoch zu bewerten.</td></tr></table>
 
+<!-- page: 19 -->
 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Schutzbedarf</th><th>Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td></td><td></td><td></td><td></td><td>beim Aufsuchen der Papierakte) sind tolerierbar, so dass die Anforderungen an die Verfügbarkeit mit normal einzustufen sind. Schadensauswir kungen sind nicht erkennbar.</td><td></td><td></td><td></td></tr><tr><td></td><td></td><td>Vertraulichkeit</td><td>hoch</td><td>Tatsache des Eingangs und Inhalt des Papieroriginalin halts unterliegen der üblichen Vertraulichkeit von Posteingängen. Da in den Schriftstücken, die zu einem justiziellen Verfahren eingereicht</td><td></td><td></td><td></td></tr></table>
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|**Personaldatenve**<br>**rarbeitung**||Vertraulichkeit|hoch|Personaldaten<br>sind besonders<br>schutzbedürftig<br>e<br>personenbezog<br>ene Daten,<br>deren<br>Bekanntwerden<br>die Betroffenen<br>erheblich<br>beeinträchtigen<br>können.||||
-|||Integrität|hoch|Manipulationen<br>führen zu hohen<br>Auswirkungen,<br>hohe<br>Nachweispflicht<br>en||||
-|**Beihilfebearbeitu**<br>**ng**||Verfügbarkeit|hoch|Nichtverfügbark<br>eit führt<br>aufgrund der<br>Zahlungswirkun<br>g für die<br>Betroffenen zu<br>hohen<br>Auswirkungen<br>Ausfälle bis zu<br>einer Woche<br>sind||||
+<!-- page: 20 -->
 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Schutzbedarf</th><th>Begründung</th><th>Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td></td><td></td><td></td><td></td><td>werden, regelmäßig personenbezogene Daten enthalten sind, ist von einem hohen Schutzbedarf auszugehen.</td><td></td><td></td><td></td></tr><tr><td></td><td></td><td>Integrität</td><td>normal</td><td></td><td></td><td>hoch</td><td>Manipulationen führen zu hohen Auswirkungen, hohe Nachweispflichten</td></tr><tr><td rowspan="3">erklärende/bestimmende Schriftsätze</td><td rowspan="3">z.B. Klagen, Erwiderungen, Anträge</td><td>Verfügbarkeit</td><td>normal</td><td></td><td>Wartezeiten von bis zu einem Tag sind tolerierbar.</td><td>hoch</td><td>Fristenabhängige Dokumente</td></tr><tr><td>Vertraulichkeit</td><td>Hoch</td><td>schützenswerte Daten, häufig auch personenbezogenene Daten enthalten</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>Normal</td><td>Sofern Veränderungen durch Sinnentstellung erkennbar, und korrekter Inhalt</td><td></td><td>hoch</td><td>Manipulationen führen zu hohen Auswirkungen, da eine Basis für gerichtliche Entscheidungen</td></tr></table>
 
+<!-- page: 21 -->
 
-17 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Schutzbedarf</th><th>Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td></td><td></td><td></td><td></td><td>auf einfache Weise ermittelbar</td><td></td><td></td><td>Aufwand für Erkennung des eigentlichen Sachverhalts erfahrungsgemäß sehr hoch Sofern Veränderungen durch Sinnentstellung erkennbar, und korrekter Inhalt auf einfache Weise ermittelbar.</td></tr><tr><td rowspan="2">Anlagen zu erklärenden/bestimmenden Schriftsätzen</td><td rowspan="2">z.B. Gutachten, Karten, Pläne</td><td>Verfügbarkeit</td><td>normal</td><td>Wartezeiten von max. Tag sind tolerierbar</td><td></td><td>hoch</td><td>verfahrensabhängig</td></tr><tr><td>Vertraulichkeit</td><td>Hoch</td><td>Bei Schriftsücken, die zu einem justiziellen Verfahren eingereicht werden, sind regelmäßig personenbezogene Daten enthalten, weshalb von</td><td></td><td></td><td></td></tr></table>
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|||||erfahrungsgemä<br>ß tolerierbar||||
-|||Vertraulichkeit|hoch|Beihilfedaten<br>sind besonders<br>schutzbedürftig<br>e<br>personenbezog<br>ene Daten, die<br>zum Teil auch<br>Hinweise auf<br>Erkrankungen<br>und ärztliche<br>Befunde<br>enthalten. Ein<br>Bekanntwerden<br>kann die<br>Betroffenen<br>erheblich be-<br>einträchtigen.||||
-|||Integrität|hoch|Manipulationen<br>führen zu hohen<br>Auswirkungen,<br>hohe<br>Nachweispflicht<br>en||||
+<!-- page: 22 -->
 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Schutzbedarf</th><th>Begründung</th><th>Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td></td><td></td><td></td><td></td><td>einem hohen Schutzbedarf auszugehen ist.</td><td></td><td></td><td></td></tr><tr><td></td><td></td><td>Integrität</td><td>Normal</td><td>Sofern Veränderungen durch Sinnentstellung erkennbar, und korrekter Inhalt auf einfache Weise ermittelbar</td><td></td><td>hoch</td><td>Manipulationen führen zu hohen Auswirkungen, da eine Basis für gerichtliche Entscheidungen Aufwand für Erkennung des eigentlichen Sachverhalts erfahrungsgemäß sehr hoch Sofern Veränderungen durch Sinnentstellung erkennbar, und korrekter Inhalt auf einfache Weise ermittelbar.</td></tr><tr><td>Gerichtsentscheidungen</td><td>Urteile, Beschlüsse, Kostenfestsetzungsbeschlüsse</td><td>Verfügbarkeit</td><td>normal</td><td></td><td></td><td>hoch</td><td>Sofern Inhalte Vorgaben zur Umsetzung beinhalten, sind Nichtverfügbarkeit</td></tr></table>
 
+<!-- page: 23 -->
 
-## 4.4 Fachgruppe „Recht und Justiz“ 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Schutzbedarf</th><th>Begründung</th><th>Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>von mehr als einem Tag inakzeptabel</td></tr><tr><td></td><td>Vertraulichkeit</td><td>hoch</td><td>Gerichtsentscheidungen können personenbezogene Daten enthalten. Ein Bekanntwerden kann die Betroffenen erheblich beeinträchtigen.</td><td></td><td></td><td></td></tr><tr><td></td><td>Integrität</td><td>normal</td><td>Sofern Veränderungen durch Sinnentstellung erkennbar, und korrekter Inhalt auf einfache Weise ermittelbar.</td><td></td><td>hoch</td><td>Manipulationen führen zu hohen Auswirkungen, da eine Basis für gerichtliche Entscheidungen Aufwand für Erkennung des eigentlichen Sachverhalts erfahrungsgemäß sehr hoch Sofern Veränderungen durch Sinnentstellung erkennbar, und</td></tr></table>
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|**Vollstreckbare**<br>**Ausfertigungen**<br>**von Titeln**||Verfügbarkeit|hoch|Nichtverfügbark<br>eit von bis zu<br>einem Tag<br>akzeptabel||||
-|||Vertraulichkeit|hoch|schützenswerte<br>Daten, häufig<br>auch<br>personenbezog<br>ene Daten<br>enthalten||||
-|||Integrität|hoch|Manipulationen<br>führen zu hohen<br>Auswirkungen,<br>hohe<br>Nachweispflicht<br>en||||
-|**eilbedürftige**<br>**Posteingänge**|z.B.<br>einstweilige<br>Verfügungsv<br>erfahren,<br>Unterbringu<br>ngssachen|Verfügbarkeit|normal|Der Zugriff auf<br>die Originale im<br>Rahmen der<br>Aktenbearbeitu<br>ng und für die<br>Akteneinsicht<br>muss<br>gewährleistet<br>sein.<br>Wartezeiten<br>von bis zu<br>einem Tag (z.B.||hoch|Da in eiligen<br>Rechtssachen die<br>Schadensauswirkung<br>en infolge fehlender<br>Zugriffsmöglichkeite<br>n beträchtlich sein<br>können, ist hier der<br>Schutzbedarf für als<br>eilig zu behandelnde<br>Posteingänge hoch<br>zu bewerten.|
+<!-- page: 24 -->
 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Schutzbedarf</th><th>Begründung</th><th>Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td>Schreibwerk des Gerichts</td><td>z. B. Verfügungen, Ladungen, Voten</td><td>Verfügbarkeit</td><td>normal</td><td>Wartezeiten von bis zu einem Tag sind tolerierbar.</td><td>hoch</td><td>korrekter Inhalt auf einfache Weise ermittelbar.</td></tr><tr><td></td><td></td><td>Vertraulichkeit</td><td>hoch</td><td>Schützenswerte Daten</td><td></td><td></td></tr><tr><td></td><td></td><td>Integrität</td><td>normal</td><td>Sofern Veränderungen durch Sinnentstellung erkennbar, und korrekter Inhalt auf einfache Weise ermittelbar.</td><td>hoch</td><td>Manipulationen führen zu hohen Auswirkungen, da eine Basis für gerichtliche Entscheidungen Aufwand für Erkennung des eigentlichen Sachverhalts erfahrungsgemäß sehr hoch Sofern Veränderungen durch Sinnentstellung erkennbar, und korrekter Inhalt auf einfache Weise ermittelbar.</td></tr></table>
 
+<!-- page: 25 -->
 
-19 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Begründung</th><th>Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td rowspan="3">Prozesskostenhilfe-Dokumente</td><td rowspan="3">Prozesskostenhilfe, z.B. Vordruck wirtschaftliche Verhältnisse</td><td>Verfügbarkeit</td><td>normal</td><td>Wartezeiten von bis zu einem Tag sind tolerierbar.</td><td></td><td>hoch</td><td></td></tr><tr><td>Vertraulichkeit</td><td>hoch</td><td>Personenbezogene Daten</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>normal</td><td>Sofern Veränderungen durch Sinnentstellung erkennbar, und korrekter Inhalt auf einfache Weise ermittelbar.</td><td></td><td>hoch</td><td>Manipulationen führen zu hohen Auswirkungen, da eine Basis für gerichtliche Entscheidungen Aufwand für Erkennung des eigentlichen Sachverhalts erfahrungsgemäß sehr hoch Sofern Veränderungen durch Sinnentstellung erkennbar, und korrekter Inhalt auf einfache Weise ermittelbar.</td></tr><tr><td></td><td></td><td>Verfügbarkeit</td><td>normal</td><td>Wartezeiten von bis zu</td><td></td><td>hoch</td><td></td></tr></table>
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|||||beim Aufsuchen<br>der Papierakte)<br>sind tolerierbar,<br>so dass die<br>Anforderungen<br>an die<br>Verfügbarkeit<br>mit normal<br>einzustufen<br>sind.<br>Schadensauswir<br>kungen sind<br>nicht erkennbar.||||
-|||Vertraulichkeit|hoch|Tatsache des<br>Eingangs und<br>Inhalt des<br>Papieroriginalin<br>halts<br>unterliegen der<br>üblichen<br>Vertraulichkeit<br>von<br>Posteingängen.<br>Da in den<br>Schriftstücken,<br>die zu einem<br>justiziellen<br>Verfahren<br>eingereicht||||
+<!-- page: 26 -->
 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Schutzbedarf</th><th>Begründung</th><th>Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td rowspan="3">Sonstige Bestandteile der Gerichtsakte</td><td rowspan="3">Akten von Gerichtsverfahren</td><td></td><td></td><td>einem Tag sind tolerierbar.</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>hoch</td><td>Bei Schriftstücken, die zu einem justiziellen Verfahren eingereicht werden, sind regelmäßig personenbezogenene Daten enthalten, weshalb von einem hohen Schutzbedarf auszugehen ist.</td><td>Sachverhalt befindet sich in der Diskussion: Lt. Informationszugangs gesetz einzelner Bundesländer kann jeder Bürger Einsicht in die Akten von Gerichtsverfahren nehmen, sobald diese abgeschlossen sind.</td><td></td><td></td></tr><tr><td>Integrität</td><td>normal</td><td>Sofern Veränderungen durch Sinnentstellung erkennbar, und korrekter Inhalt auf einfache Weise ermittelbar</td><td></td><td>hoch</td><td>Manipulationen führen zu hohen Auswirkungen, da eine Basis für gerichtliche Entscheidungen Aufwand für Erkennung des eigentlichen Sachverhalts erfahrungsgemäß sehr hoch</td></tr></table>
 
+<!-- page: 27 -->
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|||||werden,<br>regelmäßig<br>personenbezog<br>ene Daten<br>enthalten sind,<br>ist von einem<br>hohen<br>Schutzbedarf<br>auszugehen.||||
-|||Integrität|normal|||hoch|Manipulationen<br>führen zu hohen<br>Auswirkungen, hohe<br>Nachweispflichten|
-|**erklärende/besti**<br>**mmende**<br>**Schriftsätze**|z.B. Klagen,<br>Erwiderunge<br>n, Anträge|Verfügbarkeit|normal||Wartezeiten von bis<br>zu einem Tag sind<br>tolerierbar.|hoch|Fristenabhängige<br>Dokumente|
-|||Vertraulichkeit|Hoch|schützenswerte<br>Daten, häufig<br>auch<br>personenbezog<br>ene Daten<br>enthalten||||
-|||Integrität|Normal|Sofern<br>Veränderungen<br>durch<br>Sinnentstellung<br>erkennbar, und<br>korrekter Inhalt||hoch|Manipulationen<br>führen zu hohen<br>Auswirkungen, da<br>eine Basis für<br>gerichtliche<br>Entscheidungen|
+<table><tr><td></td><td></td><td colspan="2">Schutzbedarfsfeststellung</td><td></td><td rowspan="2">Hinweise</td><td colspan="2">Schutzbedarfsfeststellung (alternativ)</td></tr><tr><td>Dokumententyp</td><td>Erläuterung</td><td>Grundwert</td><td>Schutzbedarf</td><td>Begründung</td><td>Schutzbedarf</td><td>Begründung</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Sofern Veränderungen durch Sinnentstellung erkennbar, und korrekter Inhalt auf einfache Weise ermittelbar.</td></tr></table>
 
+<!-- page: 28 -->
 
+## 4.5 Fachgruppe „Technische Dokumentation“
 
-21 
+<table><tr><th></th><th>Schutzbedarfsfeststellung</th><th>Ergänzende Hinweise und alternative Bewertungen</th><th>Schutzbedarfsfeststellung (alternative)</th></tr><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td rowspan="3">Geräteakten</td><td rowspan="3"></td><td>Verfügbarkeit</td><td>normal</td><td>Ausfälle bis zu einer Woche können mittels manueller Verfahren überbrückt werden.</td><td></td><td>hoch</td><td>Abhängig vom betroffenen Gerät, z.B. einer wesentlichen technischen Anlage für die Aufgabenerfüllung bspw. Prüfgeräten, Analysewerkzeugen etc. kann der Schutzbedarf auch bei „hoch“ liegen</td></tr><tr><td>Vertraulichkeit</td><td>normal</td><td>Der Schutzbedarf wird als normal bewertet, weil im Normalfall keine schützenswerte n Daten betroffen sind.</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>normal</td><td>Manipulationen durch technische Kenntnis der Anwender leicht erkennbar und</td><td></td><td>hoch</td><td>Abhängig vom betroffenen Gerät, z.B. einer wesentlichen technischen Anlage für die Aufgabenerfüllung</td></tr></table>
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|||||auf einfache<br>Weise<br>ermittelbar|||Aufwand für<br>Erkennung des<br>eigentlichen<br>Sachverhalts<br>erfahrungsgemäß<br>sehr hoch<br>Sofern<br>Veränderungen<br>durch<br>Sinnentstellung<br>erkennbar, und<br>korrekter Inhalt auf<br>einfache Weise<br>ermittelbar.|
-|**Anlagen zu**<br>**erklärenden/bes**<br>**timmenden**|z.B.<br>Gutachten,<br>Karten, Pläne|Verfügbarkeit|normal|Wartezeiten<br>von max. Tag<br>sind tolerierbar||hoch|verfahrensabhängig|
-|**Schriftsätzen**||Vertraulichkeit|Hoch|Bei<br>Schriftstücken,<br>die zu einem<br>justiziellen<br>Verfahren<br>eingereicht<br>werden, sind<br>regelmäßig<br>personenbezog<br>ene Daten<br>enthalten,<br>weshalb von||||
+<!-- page: 29 -->
 
+<table><tr><td colspan="2"></td><td colspan="3">Schutzbedarfsfeststellung</td><td rowspan="2">Ergänzende Hinweise und alternative Bewertungen</td><td colspan="2">Schutzbedarfsfeststellung (alternative)</td></tr><tr><td>Dokumententyp</td><td>Erläuterung</td><td>Grundwert</td><td>Schutzbedarf</td><td>Begründung</td><td>Schutzbedarf</td><td>Begründung</td></tr><tr><td></td><td></td><td></td><td></td><td>begrenzte Auswirkungen</td><td></td><td></td><td>bspw. Prüfgeräten, Analysewerkzeugen etc. kann der Schutzbedarf auch bei „hoch“ liegen, da Manipulationen kritische Auswirkungen nach sich ziehen</td></tr><tr><td rowspan="3">Prüfbücher/-berichte/-bescheinigungen v. Geräten/Maschinen (TÜV, Arbeitsschutz etc.)</td><td rowspan="3"></td><td>Verfügbarkeit</td><td>hoch</td><td>Dokumente sind im Prüffall unverzüglich lesbar zu machen</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>hoch</td><td>enthalten i.d.R. Betriebs-/Geschäftsgeheimnisse</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>hoch</td><td>Manipulationen führen im Prüffall zu kritischen Auswirkungen</td><td></td><td></td><td></td></tr><tr><td>Verfahrens- und Systemdokumente</td><td>Umfasst alle Informationsprodukte, die ein technisches</td><td>Verfügbarkeit</td><td>hoch</td><td>im Nachweisfall/Krisenfall müssen die Dokumentation</td><td></td><td>sehr hoch</td><td>Je nach Verfahren auch sehr hoch möglich</td></tr></table>
 
+<!-- page: 30 -->
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|||||einem hohen<br>Schutzbedarf<br>auszugehen ist.||||
-|||Integrität|Normal|Sofern<br>Veränderungen<br>durch<br>Sinnentstellung<br>erkennbar, und<br>korrekter Inhalt<br>auf einfache<br>Weise<br>ermittelbar<br>.||hoch|Manipulationen<br>führen zu hohen<br>Auswirkungen, da<br>eine Basis für<br>gerichtliche<br>Entscheidungen<br>Aufwand für<br>Erkennung des<br>eigentlichen<br>Sachverhalts<br>erfahrungsgemäß<br>sehr hoch<br>Sofern<br>Veränderungen<br>durch<br>Sinnentstellung<br>erkennbar, und<br>korrekter Inhalt auf<br>einfache Weise<br>ermittelbar.|
-|**Gerichtsentschei**<br>**dungen**|Urteile,<br>Beschlüsse,<br>Kostenfestse<br>tzungsbeschl<br>üsse|Verfügbarkeit|normal|||hoch|Sofern Inhalte<br>Vorgaben zur<br>Umsetzung<br>beinhalten, sind<br>Nichtverfügbarkeit|
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Begründung</th><th>Ergänzende Hinweise und alternative Bewertungen</th><th>Schutzbedarfsfeststellung (alternative)</th></tr><tr><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td></td><td>Erzeugnis beschreiben und zu seiner Nutzung, Wartung oder Reparatur anleiten.</td><td></td><td></td><td>en unmittelbar verfügbar sein</td><td></td><td></td><td></td></tr><tr><td></td><td></td><td>Vertraulichkeit</td><td>normal</td><td>Der Schutzbedarf wird als normal bewertet, weil im Normalfall keine schützenswerte in Daten betroffen sind.</td><td>Je nach Anwendungsfall der Verfahrensdokumentationen können schützenswerte Daten enthalten sein, sofern Verfahren z.B. personenbezogene oder sonstige schützenswerte Daten verarbeitet</td><td></td><td></td></tr><tr><td></td><td></td><td>Integrität</td><td>hoch</td><td>Manipulationen führen im Nachweis-/Krisenfall zu hohen Auswirkungen</td><td></td><td>sehr hoch</td><td>ggf. bei sensiblem Kontext oder spezifischen Inhalten</td></tr><tr><td>Wartungsprotokolle</td><td>Wartung technischer Anlagen</td><td>Verfügbarkeit</td><td>Normal</td><td>Nichtverfügbarkeit von bis zu einem Tag akzeptabel</td><td></td><td></td><td></td></tr><tr><td></td><td></td><td>Vertraulichkeit</td><td>Normal</td><td>i.d.R. keine schützenswerte n Daten</td><td>Abhängig von der technischen Anlage (z.B.</td><td></td><td></td></tr></table>
 
+<!-- page: 31 -->
 
+<table><tr><td colspan="2"></td><td colspan="3">Schutzbedarfsfeststellung</td><td rowspan="2">Ergänzende Hinweise und alternative Bewertungen</td><td colspan="2">Schutzbedarfsfeststellung (alternative)</td></tr><tr><td>Dokumententyp</td><td>Erläuterung</td><td>Grundwert</td><td>Schutzbedarf</td><td>Begründung</td><td>Schutzbedarf</td><td>Begründung</td></tr><tr><td rowspan="2"></td><td rowspan="2"></td><td></td><td></td><td></td><td>Sicherheitsanlage) auch höherer Schutzbedarf möglich</td><td></td><td></td></tr><tr><td>Integrität</td><td>Normal</td><td>Manipulationen für i.d.R. nicht zu schwerwiegenden Auswirkungen</td><td>Abhängig von der technischen Anlage (z.B. Sicherheitsanlage) auch höherer Schutzbedarf möglich</td><td></td><td></td></tr></table>
 
-23 
+## 4.6 Fachgruppe „Vergabe und Beschaffung“
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-||||||||von mehr als einem<br>Tag inakzeptabel|
-|||Vertraulichkeit|hoch|Gerichtsentsche<br>idungen können<br>personenbezog<br>ene Daten<br>enthalten. Ein<br>Bekanntwerden<br>kann die<br>Betroffenen<br>erheblich<br>beeinträchtigen.||||
-|||Integrität|normal|Sofern<br>Veränderungen<br>durch<br>Sinnentstellung<br>erkennbar, und<br>korrekter Inhalt<br>auf einfache<br>Weise<br>ermittelbar<br>.||hoch|Manipulationen<br>führen zu hohen<br>Auswirkungen, da<br>eine Basis für<br>gerichtliche<br>Entscheidungen<br>Aufwand für<br>Erkennung des<br>eigentlichen<br>Sachverhalts<br>erfahrungsgemäß<br>sehr hoch<br>Sofern<br>Veränderungen<br>durch<br>Sinnentstellung<br>erkennbar,und|
+<table><tr><td colspan="2"></td><td colspan="3">Schutzbedarfsfeststellung</td><td rowspan="2">Hinweise</td><td colspan="2">Schutzbedarfsfeststellung</td></tr><tr><td>Dokumententyp</td><td>Erläuterung</td><td>Grundwert</td><td>Schutzbedarf</td><td>Begründung</td><td>Schutzbedarf</td><td>Begründung</td></tr><tr><td rowspan="2">Angebote auf Ausschreibungen</td><td rowspan="2"></td><td>Verfügbarkeit</td><td>hoch</td><td>Nicht-Verfügbarkeit von bis zu einem Tag erscheint tolerabel.</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>hoch</td><td>Nicht vertraulich behandelte Ausschreibungs</td><td></td><td></td><td></td></tr></table>
 
+<!-- page: 32 -->
 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Schutzbedarf</th><th>Hinweise</th><th>Schutzbedarfsfeststellung</th></tr><tr><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td></td><td></td><td></td><td></td><td>unterlagen können starke wettbewerbsrechtliche und finanzielle Auswirkungen haben.</td><td></td><td></td><td></td></tr><tr><td></td><td></td><td>Integrität</td><td>hoch</td><td>Manipulationen von Angeboten haben i.d.R. hohe Auswirkungen, z.B. auf Vergabeentsche idungen</td><td></td><td></td><td></td></tr><tr><td>Kaufverträge</td><td></td><td>Verfügbarkeit</td><td>normal</td><td>Auch eine Nicht-Verfügbarkeit von mehreren Tagen wirkt sich nicht kritisch aus.</td><td></td><td>hoch</td><td>in bestimmten, strategischen, übergreifenden Sachverhalten (BMVG, Zoll, BPol u.ä.) wichtigIm Rahmen der Rechnungsprüfung durch BRH (Wartezeit max. 1 Woche)</td></tr><tr><td></td><td></td><td>Vertraulichkeit</td><td>normal</td><td>i.d.R. schützenswerte Daten</td><td></td><td></td><td></td></tr></table>
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-||||||||korrekter Inhalt auf<br>einfache Weise<br>ermittelbar.|
-|**Schreibwerk des**<br>**Gerichts**|z. B.<br>Verfügungen<br>, Ladungen,<br>Voten|Verfügbarkeit|normal|Wartezeiten<br>von bis zu<br>einem Tag sind<br>tolerierbar.||hoch||
-|||Vertraulichkeit|hoch|Schützenswerte<br>Daten||||
-|||Integrität|normal|Sofern<br>Veränderungen<br>durch<br>Sinnentstellung<br>erkennbar, und<br>korrekter Inhalt<br>auf einfache<br>Weise<br>ermittelbar<br>.||hoch|Manipulationen<br>führen zu hohen<br>Auswirkungen, da<br>eine Basis für<br>gerichtliche<br>Entscheidungen<br>Aufwand für<br>Erkennung des<br>eigentlichen<br>Sachverhalts<br>erfahrungsgemäß<br>sehr hoch<br>Sofern<br>Veränderungen<br>durch<br>Sinnentstellung<br>erkennbar, und<br>korrekter Inhalt auf<br>einfache Weise<br>ermittelbar.|
+<!-- page: 33 -->
 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Begründung</th><th>Hinweise</th><th>Schutzbedarfsfeststellung</th></tr><tr><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td></td><td></td><td>Integrität</td><td>normal</td><td>begrenzte Nachweispflichten</td><td></td><td>hoch</td><td>in bestimmten, strategischen, übergreifenden Sachverhalten (BMVG, Zoll, BePol u.ä.) wichtig</td></tr><tr><td rowspan="3">Kaufverträge (Immobilien und Grundstücke)</td><td rowspan="3"></td><td>Verfügbarkeit</td><td>normal</td><td>Auch eine Nicht-Verfügbarkeit von mehreren Tagen wirkt sich nicht kritisch aus.</td><td>Das Originaldokument (Urschrift) verbleibt beim Notar.</td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>normal</td><td></td><td>Kein explizit höherer Schutzbedarf bzgl. der Vertraulichkeit als bei anderen Verträgen</td><td></td><td></td></tr><tr><td>Integrität</td><td>normal</td><td>Veränderungen an den übermittelten Daten können in der Regel leicht erkannt werden da Original beim Notar</td><td></td><td></td><td></td></tr><tr><td>Mietverträge</td><td></td><td>Verfügbarkeit</td><td>normal</td><td>Auch eine Nicht-Verfügbarkeit von mehreren Tagen wirkt sich</td><td></td><td></td><td></td></tr></table>
 
+<!-- page: 34 -->
 
-25 
+<table><tr><td colspan="2"></td><td colspan="3">Schutzbedarfsfeststellung</td><td rowspan="2">Hinweise</td><td colspan="2">Schutzbedarfsfeststellung</td></tr><tr><td>Dokumententyp</td><td>Erläuterung</td><td>Grundwert</td><td>Schutzbedarf</td><td>Begründung</td><td>Schutzbedarf</td><td>Begründung</td></tr><tr><td rowspan="3"></td><td rowspan="3"></td><td></td><td></td><td>nicht kritisch aus.</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>hoch</td><td>enthalten i.d.R. personenbezogenene Daten</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>normal</td><td>keine besonderen Nachweispflichten</td><td></td><td></td><td></td></tr><tr><td rowspan="3">Leasing-/Wartungsverträge</td><td rowspan="3"></td><td>Verfügbarkeit</td><td>normal</td><td>Auch eine Nicht-Verfügbarkeit von mehreren Tagen wirkt sich im Normalfall nicht kritisch aus.</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>normal</td><td></td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>normal</td><td></td><td></td><td></td><td></td></tr><tr><td rowspan="2">Vergabeunterlagen</td><td rowspan="2">Die Vergabeunterlagen bestehen regelmäßig aus folgenden Teilen: Anschreiben,</td><td>Verfügbarkeit</td><td>hoch</td><td>Eine Nicht-Verfügbarkeit von max. 1 Tag erscheint tolerabel.</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>normal</td><td>Öffentliche bzw. teilöffentliche Dokumente ohne explizite</td><td></td><td>hoch</td><td>ggf. abhängig von Art und Status des Vergabeverfahrens (offenes Verfahren</td></tr></table>
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|**Prozesskostenhil**<br>**fe-Dokumente**|Prozesskoste<br>nhilfe, z.B.<br>Vordruck<br>wirtschaftlic<br>he<br>Verhältnisse|Verfügbarkeit|normal|Wartezeiten<br>von bis zu<br>einem Tag sind<br>tolerierbar.||hoch||
-|||Vertraulichkeit|hoch|Personenbezoge<br>ne Daten||||
-|||Integrität|normal|Sofern<br>Veränderungen<br>durch<br>Sinnentstellung<br>erkennbar, und<br>korrekter Inhalt<br>auf einfache<br>Weise<br>ermittelbar<br>.||hoch|Manipulationen<br>führen zu hohen<br>Auswirkungen, da<br>eine Basis für<br>gerichtliche<br>Entscheidungen<br>Aufwand für<br>Erkennung des<br>eigentlichen<br>Sachverhalts<br>erfahrungsgemäß<br>sehr hoch<br>Sofern<br>Veränderungen<br>durch<br>Sinnentstellung<br>erkennbar, und<br>korrekter Inhalt auf<br>einfache Weise<br>ermittelbar.|
-|||Verfügbarkeit|normal|Wartezeiten<br>von bis zu||hoch||
+<!-- page: 35 -->
 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Hinweise</th><th>Schutzbedarfsfeststellung</th></tr><tr><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td></td><td>Bewerbungsbedingungen, Vertragsunterlagen.</td><td>Integrität</td><td>hoch</td><td>Vertraulichkeitsanforderungen</td><td></td><td></td><td>bzw. Direktvergabe, Teilnahmewettbewerb)</td></tr><tr><td></td><td></td><td></td><td></td><td>Einerseits müssen unbeabsichtigte Veränderungen vermieden werden, damit das Vergabeverfahren nicht auf fehlerhaften Daten beruht bzw. angezweifelt werden kann. Andererseits können Veränderungen an den übermittelten Daten in der Regel leicht erkannt werden oder führen zu Rückfragen.</td><td>Aufgrund eines überschaubaren Zeitraums eines Vergabeverfahrens ist hierfür eine hybride Aufbewahrung sinnvoll.</td><td></td><td></td></tr><tr><td>Vertragsunterlagen</td><td>Die Vertragsunt</td><td>Verfügbarkeit</td><td>normal</td><td>Auch eine Nicht-Verfügbarkeit</td><td></td><td></td><td></td></tr></table>
 
+<!-- page: 36 -->
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|**Sonstige**<br>**Bestandteile der**<br>**Gerichtsakte**|Akten von<br>Gerichtsverfa<br>hren|||einem Tag sind<br>tolerierbar.||||
-|||Vertraulichkeit|hoch|Bei<br>Schriftstücken,<br>die zu einem<br>justiziellen<br>Verfahren<br>eingereicht<br>werden, sind<br>regelmäßig<br>personenbezog<br>ene Daten<br>enthalten,<br>weshalb von<br>einem hohen<br>Schutzbedarf<br>auszugehen ist.|Sachverhalt befindet<br>sich in der<br>Diskussion: Lt.<br>Informationszugangs<br>gesetz einzelner<br>Bundesländer kann<br>jeder Bürger Einsicht<br>in die Akten von<br>Gerichtsverfahren<br>nehmen, sobald<br>diese abgeschlossen<br>sind.|||
-|||Integrität|normal|Sofern<br>Veränderungen<br>durch<br>Sinnentstellung<br>erkennbar, und<br>korrekter Inhalt<br>auf einfache<br>Weise<br>ermittelbar||hoch|Manipulationen<br>führen zu hohen<br>Auswirkungen, da<br>eine Basis für<br>gerichtliche<br>Entscheidungen<br>Aufwand für<br>Erkennung des<br>eigentlichen<br>Sachverhalts<br>erfahrungsgemäß<br>sehr hoch|
+<table><tr><td colspan="2"></td><td colspan="3">Schutzbedarfsfeststellung</td><td rowspan="2">Hinweise</td><td colspan="2">Schutzbedarfsfeststellung</td></tr><tr><td>Dokumententyp</td><td>Erläuterung</td><td>Grundwert</td><td>Schutzbedarf</td><td>Begründung</td><td>Schutzbedarf</td><td>Begründung</td></tr><tr><td rowspan="3"></td><td rowspan="3">rlagen bestehen aus dem Vertragsentwurf und den zugehörigen Anlagen (insbesondere der Leistungsbeschreibung und den Vertragsbedi n gungen).</td><td></td><td></td><td>von mehreren Tagen wirkt sich nicht kritisch aus.</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>hoch</td><td>Enthalten typischerweise Betriebs- und Geschäftsgeheimnisse und/oder personenbezogenene Daten</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>hoch</td><td>Manipulationen führen zu hohen Auswirkungen</td><td></td><td></td><td></td></tr></table>
 
+## 4.7 Fachgruppe „Vertrauliche Unterlagen“
 
+<table><tr><td colspan="2"></td><td colspan="3">Schutzbedarfsfeststellung</td><td rowspan="2">Ergänzende Hinweise</td><td colspan="2">Schutzbedarfsfeststellung (alternative)</td></tr><tr><td>Dokumententyp</td><td>Erläuterung</td><td>Grundwert</td><td>Schutzbedarf</td><td>Begründung</td><td>Schutzbedarf</td><td>Begründung</td></tr><tr><td>Persönlich adressierte Post</td><td></td><td>Verfügbarkeit</td><td>normal</td><td></td><td>Persönlich adressierte Post wird zunächst an die jeweilige Person weitergeleitet und dann in der Regel</td><td></td><td></td></tr></table>
 
-27 
+<!-- page: 37 -->
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-||||||||Sofern<br>Veränderungen<br>durch<br>Sinnentstellung<br>erkennbar, und<br>korrekter Inhalt auf<br>einfache Weise<br>ermittelbar.|
+<table><tr><td colspan="2"></td><td colspan="3">Schutzbedarfsfeststellung</td><td rowspan="2">Ergänzende Hinweise</td><td colspan="2">Schutzbedarfsfeststellung (alternative)</td></tr><tr><td>Dokumententyp</td><td>Erläuterung</td><td>Grundwert</td><td>Schutzbedarf</td><td>Begründung</td><td>Schutzbedarf</td><td>Begründung</td></tr><tr><td rowspan="3"></td><td rowspan="3"></td><td></td><td></td><td></td><td>nachträglich (ersetzend) gescannt.</td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>hoch</td><td>schützenswerte Daten</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>hoch</td><td>i.d.R. kritische Sachverhalte</td><td>Abhängig vom Dokument</td><td></td><td></td></tr><tr><td rowspan="3">Dokumente mit der Kennzeichnung: Streng Geheim, Geheim, VS-Vertraulich</td><td rowspan="3"></td><td>Verfügbarkeit</td><td>hoch</td><td>Eine Nicht-Verfügbarkeit von bis zu einem Tag erscheint tolerabel.</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>sehr hoch</td><td>Negative Außenwirkung: Eine landesweite Ansehens- oder Vertrauensbeeinsträchtigung ist denkbar.</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>sehr hoch</td><td>Manipulationen führen zu schwerwiegenden Auswirkungen</td><td></td><td></td><td></td></tr></table>
 
+<!-- page: 38 -->
 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Begründung</th><th>Ergänzende Hinweise</th><th>Schutzbedarfsfeststellung (alternative)</th></tr><tr><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td rowspan="3">als vertraulich gekennzeichnete Posteingänge</td><td rowspan="3">Grundlage für die Zuordnung bilden die definierten Geheimhaltungsstufen: „Streng geheim“, „Geheim“, „Verschlusssache – Vertraulich“ und „Verschlusssache – Nur für den Dienstgebrauch“</td><td>Verfügbarkeit</td><td>normal</td><td>Eine Nicht-Verfügbarkeit von bis 1 Tag erscheint tolerabel.</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>sehr hoch</td><td>Negative Außenwirkung: Eine landesweite Ansehens- oder Vertrauensbeeinträchtigung ist denkbar.</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>normal</td><td></td><td></td><td>hoch</td><td>Manipulationen führen aufgrund des Geltungsbereich der VSA zu hohen Auswirkungen</td></tr></table>
 
-## 4.5 Fachgruppe „Technische Dokumentation“ 
+## 4.8 Fachgruppe „Verwaltungsunterlagen“
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Ergänzende**<br>**Hinweise und**<br>**alternative**<br>**Bewertungen**|**Schutzbedarfsfeststellung (alternative)**|**Schutzbedarfsfeststellung (alternative)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|**Geräteakten**||Verfügbarkeit|normal|Ausfälle bis zu<br>einer Woche<br>können mittels<br>manueller<br>Verfahren<br>überbrückt<br>werden.||hoch|Abhängig vom<br>betroffenen Gerät,<br>z.B. einer<br>wesentlichen<br>technischen Anlage<br>für die<br>Aufgabenerfüllung<br>bspw. Prüfgeräten,<br>Analysewerkzeugen<br>etc. kann der<br>Schutzbedarf auch<br>bei„hoch“ liegen|
-|||Vertraulichkeit|normal|Der<br>Schutzbedarf<br>wird als normal<br>bewertet, weil<br>im Normalfall<br>keine<br>schützenswerte<br>n Daten<br>betroffen sind.||||
-|||Integrität|normal|Manipulationen<br>durch<br>technische<br>Kenntnis der<br>Anwender leicht<br>erkennbar und||hoch|Abhängig vom<br>betroffenen Gerät,<br>z.B. einer<br>wesentlichen<br>technischen Anlage<br>für die<br>Aufgabenerfüllung|
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Begründung</th><th>Ergänzende Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Grundwert</th><th>Schutzbedarf</th></tr><tr><td></td><td>z.B. Genehmigung</td><td>Verfügbarkeit</td><td>hoch</td><td>Wartezeiten von bis zu</td><td></td><td></td><td></td></tr></table>
 
+<!-- page: 39 -->
 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Begründung</th><th>Ergänzende Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td rowspan="3">aufsichtsbehördliche Verfügungen</td><td rowspan="3">en von Bürgschaften, Haushalt,</td><td></td><td></td><td>einem Tag akzeptabel</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>normal</td><td></td><td></td><td>hoch</td><td>Bei vertraulichen Inhalten einer Genehmigung (z.B. Hermes-Bürgschaft) erfolgt eine hohe Bewertung.</td></tr><tr><td>Integrität</td><td>hoch</td><td>Manipulationen führen zu hohen Auswirkungen</td><td></td><td></td><td></td></tr><tr><td rowspan="3">Antragsunterlagen</td><td rowspan="3">Dokumente im Kontext von behördlichen Antragsverfahren sowie weitere antragsbegründende Unterlagen</td><td>Verfügbarkeit</td><td>hoch</td><td>i.d.R. fristbezogen</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>normal</td><td></td><td></td><td>hoch</td><td>Ggf. Betriebs-/Geschäftsgeheimnisse, dann Bewertung</td></tr><tr><td>Integrität</td><td>hoch</td><td>Im Bund i.d.R. komplexe Zulassungsverfahren in Bereichen Pharma, Luftfahrt, Pflanzenschutz mittel, Tierarznei, Netzaufbau, Bergbau, weshalb</td><td></td><td></td><td></td></tr></table>
 
-29 
+<!-- page: 40 -->
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Ergänzende**<br>**Hinweise und**<br>**alternative**<br>**Bewertungen**|**Schutzbedarfsfeststellung (alternative)**|**Schutzbedarfsfeststellung (alternative)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|||||begrenzte<br>Auswirkungen|||bspw. Prüfgeräten,<br>Analysewerkzeugen<br>etc. kann der<br>Schutzbedarf auch<br>bei „hoch“ liegen, da<br>Manipulationen<br>kritische<br>Auswirkungen nach<br>sich ziehen|
-|**Prüfbücher/-**<br>**berichte/-**<br>**bescheinigungen**<br>**v. Geräten/**<br>**Maschinen (TÜV,**<br>**Arbeitsschutz**<br>**etc.)**||Verfügbarkeit|hoch|Dokumente sind<br>im Prüffall<br>unverzüglich<br>lesbar zu<br>machen||||
-|||Vertraulichkeit|hoch|enthalten i.d.R.<br>Betriebs-<br>/Geschäftsgehei<br>mnisse||||
-|||Integrität|hoch|Manipulationen<br>führen im<br>Prüffall zu<br>kritischen<br>Auswirkungen||||
-|**Verfahrens- und**<br>**Systemdokumen**<br>**te**|Umfasst alle<br>Informations<br>produkte,<br>die ein<br>technisches|Verfügbarkeit|hoch|im<br>Nachweisfall/Kri<br>senfall müssen<br>die<br>Dokumentation||sehr hoch|Je nach Verfahren<br>auch sehr hoch<br>möglich|
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Begründung</th><th>Ergänzende Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td></td><td></td><td></td><td></td><td>Schutzbedarf „hoch“ anzusetzen ist.</td><td></td><td></td><td></td></tr><tr><td rowspan="3">Vermerk</td><td rowspan="3">Dokument bzw. Teil einer Akte (vom Verfasser unterschrieben), mit dem Informationen ohne Weisungs- oder Entscheidungs charakter festgehalten werden, um zu gewährleisten, dass die Akte alle wichtigen Informationen enthält.</td><td>Verfügbarkeit</td><td>normal</td><td>Ausfälle bzw. Nichtverfügbarkeit von mehreren Tagen akzeptabel</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>normal</td><td>Der Schutzbedarf wird als normal bewertet, weil im Normalfall keine schützenswerte n Daten betroffen sind und ggf. manuelle Alternativen zur Verfügung stehen.</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>normal</td><td></td><td>Ggf. sind abhängig vom Vermerk höhere Integritätsanforderungen zu berücksichtigen</td><td></td><td></td></tr></table>
 
+<!-- page: 41 -->
 
+<table><tr><td></td><td></td><td colspan="2">Schutzbedarfsfeststellung</td><td></td><td rowspan="2">Ergänzende Hinweise</td><td colspan="2">Schutzbedarfsfeststellung (alternativ)</td></tr><tr><td>Dokumententyp</td><td>Erläuterung</td><td>Grundwert</td><td>Schutzbedarf</td><td>Begründung</td><td>Schutzbedarf</td><td>Begründung</td></tr><tr><td rowspan="3">Verfügung</td><td rowspan="3">Innerbehördliche einschriftliche, förmliche Erledigungsanordnung für einen Geschäftsvorfa II; zwischenbehördlich: eine Entscheidung oder Weisung an eine nachgeordnet e Behörde (&quot;Erlass&quot;); im Verhältnis zu Dritten: ein Verwaltungsakt</td><td>Verfügbarkeit</td><td>normal</td><td>Auch eine Nicht-Verfügbarkeit von mehreren Tagen wirkt sich nicht kritisch aus.</td><td>Ggf. sind im Einzelfall (z.B. termingebundene Verfügung) höhere Verfügbarkeitsanforderungen zu berücksichtigen.</td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>normal</td><td></td><td></td><td>hoch</td><td>Je nach Kritikalität der Anordnung auch &quot;hoch&quot; möglich</td></tr><tr><td>Integrität</td><td>hoch</td><td>Verfälschte oder inkorrekte Daten können zu einem Ansehens- oder Vertrauensverlust führen.</td><td></td><td></td><td></td></tr><tr><td>Bescheid</td><td>Als schriftlicher Verwaltungsakt enthält der Bescheid Information</td><td>Verfügbarkeit</td><td>normal</td><td>Auch eine Nicht-Verfügbarkeit von mehreren Tagen wirkt sich nicht kritisch aus.</td><td></td><td>hoch</td><td>bei Bedarf, zur Sicherstellung einer hohen Auskunftsfähigkeit, hoher Schutzbedarf</td></tr></table>
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Ergänzende**<br>**Hinweise und**<br>**alternative**<br>**Bewertungen**|**Schutzbedarfsfeststellung (alternative)**|**Schutzbedarfsfeststellung (alternative)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-||Erzeugnis<br>beschreiben<br>und zu seiner<br>Nutzung,<br>Wartung<br>oder<br>Reparatur<br>anleiten.|||en unmittelbar<br>verfügbar sein||||
-|||Vertraulichkeit|normal|Der<br>Schutzbedarf<br>wird als normal<br>bewertet, weil<br>im Normalfall<br>keine<br>schützenswerte<br>n Daten<br>betroffen sind.|Je nach<br>Anwendungsfall der<br>Verfahrensdokument<br>ationen können<br>schützenswerte<br>Daten enthalten<br>sein, sofern<br>Verfahren z.B.<br>personenbezogene<br>oder sonstige<br>schützenswerte<br>Daten verarbeitet|||
-|||Integrität|hoch|Manipulationen<br>führen im<br>Nachweis-<br>/Krisenfall zu<br>hohen<br>Auswirkungen||sehr hoch|ggf. bei sensiblem<br>Kontext oder<br>spezifischen Inhalten|
-|**Wartungsprotok**<br>**olle**|Wartung<br>technischer<br>Anlagen|Verfügbarkeit|Normal|Nichtverfügbark<br>eit von bis zu<br>einem Tag<br>akzeptabel||||
-|||Vertraulichkeit|Normal|i.d.R. keine<br>schützenswerte<br>n Daten|Abhängig von der<br>technischen Anlage<br>(z.B.|||
+<!-- page: 42 -->
 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Begründung</th><th>Ergänzende Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td rowspan="2"></td><td rowspan="2">über eine Entscheidung.</td><td>Vertraulichkeit</td><td>normal</td><td></td><td></td><td>hoch</td><td>kann schützenswerte Daten enthalten, dann "hoch"</td></tr><tr><td>Integrität</td><td>hoch</td><td>Falsche oder fehlerhafte Angaben können öffentliche Auswirkungen haben und zu einem Ansehenverlust der Behörde oder Vertrauensverlust in die Behörde/n führen</td><td></td><td></td><td></td></tr><tr><td rowspan="2">Schreiben aus anderen Ministerien</td><td rowspan="2">Alle formlosen schriftlichen Nachrichten anderer Ministerien sind Schreiben in diesem Sinne. Formlos sind u. a. einfache Mitteilungen</td><td>Verfügbarkeit</td><td>normal</td><td>Auch eine Nicht-Verfügbarkeit von mehreren Tagen wirkt sich nicht kritisch aus.</td><td>Eine weitere Aufbewahrung in papier-gebundener Form ist aus rechtlichen Gründen nicht erforderlich.</td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>normal</td><td>Der Schutzbedarf wird als normal bewertet, weil typischerweise</td><td></td><td></td><td></td></tr></table>
 
+<!-- page: 43 -->
 
-31 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Begründung</th><th>Ergänzende Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td></td><td>und Bemerkungen, die auf Urkunden Bezug nehmen ohne selbst Bestandteil der Urkunde zu sein.</td><td>Integrität</td><td>normal</td><td>keine schützenswerte n Daten betroffen sind.</td><td></td><td></td><td></td></tr><tr><td rowspan="3">Anschreiben</td><td rowspan="3">Anschreiben von öffentlichen Stellen sowie Privaten</td><td>Verfügbarkeit</td><td>normal</td><td>Auch eine Nicht-Verfügbarkeit von mehreren Tagen wirkt sich nicht kritisch aus.</td><td>Eine weitere Aufbewahrung in papier-gebundener Form ist aus rechtlichen Gründen nicht erforderlich.</td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>normal</td><td>Der Schutzbedarf wird als normal bewertet, weil im Normalfall keine schützenswerte in Daten betroffen sind.</td><td></td><td>hoch</td><td>Sofern personenbezogene Daten enthalten, Schutzbedarf „hoch“</td></tr><tr><td>Integrität</td><td>normal</td><td>Anschreiben enthält häufig kaum schützenswerte Informationen</td><td>Abhängig vom Antrags-verfahren und den typischen Anschreiben im Prozess kann</td><td></td><td></td></tr></table>
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Ergänzende**<br>**Hinweise und**<br>**alternative**<br>**Bewertungen**|**Schutzbedarfsfeststellung (alternative)**|**Schutzbedarfsfeststellung (alternative)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-||||||Sicherheitsanlage)<br>auch höherer<br>Schutzbedarf<br>möglich|||
-|||Integrität|Normal|Manipulationen<br>für i.d.R. nicht<br>zu<br>schwerwiegend<br>en<br>Auswirkungen|Abhängig von der<br>technischen Anlage<br>(z.B.<br>Sicherheitsanlage)<br>auch höherer<br>Schutzbedarf<br>möglich|||
+<!-- page: 44 -->
 
+<table><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Schutzbedarfsfeststellung</th><th>Begründung</th><th>Ergänzende Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td>höherer Schutzbedarf möglich sein</td><td></td><td></td></tr><tr><td rowspan="3">Sozialversicherungsunterlagen</td><td rowspan="3">Unterlagen der Renten-/Kranken-/Arbeitslosenversicherung etc.</td><td>Verfügbarkeit</td><td>normal</td><td>Auch eine Nicht-Verfügbarkeit von mehreren Tagen wirkt sich nicht kritisch aus.</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>hoch</td><td>i.d.R. personenbezogenene Daten</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>hoch</td><td>i.d.R. hohes Klagerisiko</td><td>Je nach Anwendungsfall kommt auch niedrigerer Schutzbedarf in Frage</td><td></td><td></td></tr><tr><td rowspan="3">Bußgeld</td><td rowspan="3">Ordnungs-widrigkeiten</td><td>Verfügbarkeit</td><td>hoch</td><td>fristenabhängig</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>hoch</td><td>i.d.R. personenbezogenene Daten oder sonstige schützenswerte Informationen</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>hoch</td><td>hohes Klagerisiko</td><td></td><td></td><td></td></tr></table>
 
+<!-- page: 45 -->
 
-## 4.6 Fachgruppe „Vergabe und Beschaffung“ 
+## 4.9 Fachgruppe „Sonstiges“
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||Schutzbedarf|Begründung|
-|**Angebote auf**<br>**Ausschreibungen**||Verfügbarkeit|hoch|Nicht-<br>Verfügbarkeit<br>von bis zu<br>einem Tag<br>erscheint<br>tolerabel.||||
-|||Vertraulichkeit|hoch|Nicht<br>vertraulich<br>behandelte<br>Ausschreibungs||||
+<table><tr><th></th><th></th><th>Schutzbedarfsfeststellung</th><th>Ergänzende Hinweise</th><th>Schutzbedarfsfeststellung (alternativ)</th></tr><tr><th>Dokumententyp</th><th>Erläuterung</th><th>Grundwert</th><th>Schutzbedarf</th><th>Begründung</th><th>Schutzbedarf</th><th>Begründung</th></tr><tr><td rowspan="3">Originale, die nicht Eigentum der Behörde sind</td><td rowspan="3">Jegliche Dokumente, welche sich zwar im Besitz nicht jedoch im Eigentum der Behörde befinden</td><td>Verfügbarkeit</td><td>normal</td><td></td><td>Kopierend Scannen und Rückgabe/Weiterleitung Original</td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>normal</td><td></td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>normal</td><td></td><td></td><td></td><td></td></tr><tr><td rowspan="3">Postzustellungsurkunden</td><td rowspan="3">Urkunde welche die förmliche Zustellung eines Schriftstückes an einen bestimmten Empfänger belegt. §§ 415 ff. ZPO</td><td>Verfügbarkeit</td><td>normal</td><td></td><td rowspan="3">Hybride Aufbewahrung entfällt bei elektronischem Postzustellungsauftrag (ePZA)</td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>normal</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>hoch</td><td></td><td></td><td></td></tr><tr><td rowspan="2">Ernennungsurkunden</td><td rowspan="2">Die Ernennungsurkunde dokumentiert den Verwaltungsakt der</td><td>Verfügbarkeit</td><td>normal</td><td>Wird kopierende gescannt. Im Original vorhanden.</td><td rowspan="2">Wird im Original ausgehändigt und begründet die Art des Beamtenverhältnisses mit der Angabe der</td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>hoch</td><td>personenbezogene Daten</td><td></td><td></td></tr></table>
 
+<!-- page: 46 -->
 
+<table><tr><td colspan="2"></td><td colspan="3">Schutzbedarfsfeststellung</td><td rowspan="2">Ergänzende Hinweise</td><td colspan="2">Schutzbedarfsfeststellung (alternativ)</td></tr><tr><td>Dokumententyp</td><td>Erläuterung</td><td>Grundwert</td><td>Schutzbedarf</td><td>Begründung</td><td>Schutzbedarf</td><td>Begründung</td></tr><tr><td></td><td>beamtenrechtlichen Ernennung.</td><td>Integrität</td><td>normal</td><td>Manipulation kann durch Original nachgewiesen werden.</td><td>Zeitdauer der Berufung</td><td></td><td></td></tr><tr><td rowspan="3">Kündigungen</td><td rowspan="3"></td><td>Verfügbarkeit</td><td>hoch</td><td>Fristenabhängig</td><td></td><td></td><td></td></tr><tr><td>Vertraulichkeit</td><td>hoch</td><td>Unerlaubte Kenntnisnahme Dritter kann zu hohen Schäden führen.</td><td></td><td></td><td></td></tr><tr><td>Integrität</td><td>hoch</td><td>Manipulationen führen zu hohen Auswirkungen</td><td></td><td></td><td></td></tr></table>
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||Schutzbedarf|Begründung|
-|||||unterlagen<br>können starke<br>wettbewerbsrec<br>htliche und<br>finanzielle<br>Auswirkungen<br>haben.||||
-|||Integrität|hoch|Manipulationen<br>von Angeboten<br>haben i.d.R.<br>hohe<br>Auswirkungen,<br>z.B. auf<br>Vergabeentsche<br>idungen||||
-|**Kaufverträge**||Verfügbarkeit|normal|Auch eine Nicht-<br>Verfügbarkeit<br>von mehreren<br>Tagen wirkt sich<br>nicht kritisch<br>aus.||hoch|<br>in bestimmten,<br>strategischen,<br>übergreifenden<br>Sachverhalten<br>(BMVG, Zoll,<br>BPol u.ä.) wichtig<br><br>Im Rahmen der<br>Rechnungsprüfu<br>ng durch BRH<br>(Wartezeit max.<br>1 Woche)|
-|||Vertraulichkeit|normal|i.d.R.<br>schützenswerte<br>Daten||||
+<!-- page: 47 -->
 
+# Verzeichnisse
 
+## Tabellenverzeichnis
 
-33 
+<table><tr><td>Tabelle 1: Übersicht Fachgruppe und Dokumenttypen, I</td><td>5</td></tr><tr><td>Tabelle 2: Übersicht Fachgruppe und Dokumenttypen, II</td><td>6</td></tr></table>
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||Schutzbedarf|Begründung|
-|||Integrität|normal|begrenzte<br>Nachweispflicht<br>en||hoch|in bestimmten,<br>strategischen,<br>übergreifenden<br>Sachverhalten<br>(BMVG, Zoll, BePol<br>u.ä.)wichtig|
-|**Kaufverträge**<br>**(Immobilien und**<br>**Grundstücke)**||Verfügbarkeit|normal|Auch eine Nicht-<br>Verfügbarkeit<br>von mehreren<br>Tagen wirkt sich<br>nicht kritisch<br>aus.|Das<br>Originaldokument<br>(Urschrift) verbleibt<br>beim Notar.|||
-|||Vertraulichkeit|normal||Kein explizit höherer<br>Schutzbedarf bzgl.<br>der Vertraulichkeit<br>als bei anderen<br>Verträgen|||
-|||Integrität|normal|Veränderungen<br>an den<br>übermittelten<br>Daten können in<br>der Regel leicht<br>erkannt werden<br>da Original beim<br>Notar||||
-|**Mietverträge**||Verfügbarkeit|normal|Auch eine Nicht-<br>Verfügbarkeit<br>von mehreren<br>Tagen wirkt sich||||
+<!-- page: 48 -->
 
+# Impressum
 
+## Herausgeber
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||Schutzbedarf|Begründung|
-|||||nicht kritisch<br>aus.||||
-|||Vertraulichkeit|hoch|enthalten i.d.R.<br>personenbezog<br>ene Daten||||
-|||Integrität|normal|keine<br>besonderen<br>Nachweispflicht<br>en||||
-|**Leasing-/**<br>**Wartungsverträg**<br>**e**||Verfügbarkeit|normal|Auch eine Nicht-<br>Verfügbarkeit<br>von mehreren<br>Tagen wirkt sich<br>im Normalfall<br>nicht kritisch<br>aus.||||
-|||Vertraulichkeit|normal|||||
-|||Integrität|normal|||||
-|**Vergabeunterlag**<br>**en**|Die<br>Vergabeunte<br>rlagen<br>bestehen<br>regelmäßig<br>aus<br>folgenden<br>Teilen:<br>Anschreiben,|Verfügbarkeit|hoch|Eine Nicht-<br>Verfügbarkeit<br>von max. 1 Tag<br>erscheint<br>tolerabel.||||
-|||Vertraulichkeit|normal|Öffentliche bzw.<br>teilöffentliche<br>Dokumente<br>ohne explizite||hoch|ggf. abhängig von Art<br>und Status des<br>Vergabeverfahrens<br>(offenes Verfahren|
+Der Beauftragte der Bundesregierung für Informationstechnik, 10557 Berlin
 
+## Ansprechpartner
 
+Programm Dienstekonsolidierung
+Postanschrift: Alt-Moabit 140, 10557 Berlin
 
-35 
+Hausanschrift: Englische Str. 30, 10587 Berlin
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||Schutzbedarf|Begründung|
-||Bewerbungs<br>bedingungen<br>,<br>Vertragsunte<br>rlagen.|||Vertraulichkeits<br>anforderungen|||bzw. Direktvergabe,<br>Teilnahmewettbewe<br>rb)|
-|||Integrität|hoch|Einerseits<br>müssen<br>unbeabsichtigte<br>Veränderungen<br>vermieden<br>werden, damit<br>das<br>Vergabeverfahr<br>en nicht auf<br>fehlerhaften<br>Daten beruht<br>bzw.<br>angezweifelt<br>werden kann.<br>Andererseits<br>können<br>Veränderungen<br>an den<br>übermittelten<br>Daten in der<br>Regel leicht<br>erkannt werden<br>oder führen zu<br>Rückfragen.|Aufgrund eines<br>überschaubaren<br>Zeitraums eines<br>Vergabeverfahrens<br>ist hierfür eine<br>hybride<br>Aufbewahrung<br>sinnvoll.|||
-|**Vertragsunterlag**<br>**en**|Die<br>Vertragsunte|Verfügbarkeit|normal|Auch eine Nicht-<br>Verfügbarkeit||||
+Referatspostfach: DGII1@bmi.bund.de
 
+Internet: www.cio.bund.de
 
+## Stand
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Hinweise**|**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententyp**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||Schutzbedarf|Begründung|
-||rlagen<br>bestehen aus<br>dem<br>Vertragsent<br>wurf und<br>den<br>zugehörigen<br>Anlagen<br>(insbesonder<br>e der<br>Leistungsbes<br>chreibung|||von mehreren<br>Tagen wirkt sich<br>nicht kritisch<br>aus.||||
-|||Vertraulichkeit|hoch|Enthalten<br>typischerweise<br>Betriebs- und<br>Geschäftsgehei<br>mnisse<br>und/oder<br>personenbezog<br>ene Daten||||
-||und den<br>Vertragsbedi<br>ngungen).|Integrität|hoch|Manipulationen<br>führen zu hohen<br>Auswirkungen||||
+27.04.2020
 
+## Bildnachweis
 
+James Brey/GettyImages
 
-## 4.7 Fachgruppe „Vertrauliche Unterlagen“ 
+Die Publikation wird kostenlos abgegeben und ist nicht zum Verkauf bestimmt.
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Ergänzende**<br>**Hinweise**|**Schutzbedarfsfeststellung (alternative)**|**Schutzbedarfsfeststellung (alternative)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententy**<br>**p**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|**Persönlich**<br>**adressierte**<br>**Post**||Verfügbarkeit|normal||Persönlich<br>adressierte Post wird<br>zunächst an die<br>jeweilige Person<br>weitergeleitet und<br>dann in der Regel|||
+Sie darf weder von Parteien noch von Wahlwerbern oder Wahlhelfern während eines Wahlkampfes zum Zwecke der Wahlwerbung verwendet werden.
 
+Dies gilt für Bundestags-, Landtags- und Kommunalwahlen sowie für Wahlen zum Europäischen Parlament.
 
+Nachdruck, auch auszugsweise, ist genehmigungspflichtig.
 
-37 
+<!-- page: 49 -->
 
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Ergänzende**<br>**Hinweise**|**Schutzbedarfsfeststellung (alternative)**|**Schutzbedarfsfeststellung (alternative)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententy**<br>**p**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-||||||nachträglich<br>(ersetzend)<br>gescannt.|||
-|||Vertraulichkeit|hoch|schützenswerte<br>Daten||||
-|||Integrität|hoch|i.d.R. kritische<br>Sachverhalte|Abhängig vom<br>Dokument|||
-|**Dokumente mit**<br>**der**<br>**Kennzeichnung:**<br>**Streng Geheim,**<br>**Geheim, VS-**<br>**Vertraulich**||Verfügbarkeit|hoch|Eine Nicht-<br>Verfügbarkeit<br>von bis zu<br>einem Tag<br>erscheint<br>tolerabel.||||
-|||Vertraulichkeit|sehr hoch|Negative<br>Außenwirkung:<br>Eine<br>landesweite<br>Ansehens- oder<br>Vertrauensbeei<br>nträchtigung ist<br>denkbar.||||
-|||Integrität|sehr hoch|Manipulationen<br>führen zu<br>schwerwiegend<br>en<br>Auswirkungen||||
+![Figure](images/image_000001_72dffe005d7f7f71.png)
 
+<!-- page: 50 -->
 
-
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Ergänzende**<br>**Hinweise**|**Schutzbedarfsfeststellung (alternative)**|**Schutzbedarfsfeststellung (alternative)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententy**<br>**p**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|**als vertraulich**<br>**gekennzeichnet**<br>**e Posteingänge**|Grundlage für<br>die Zuordnung<br>bilden die<br>definierten<br>Geheimhaltun<br>gsstufen:<br>„Streng<br>geheim“,<br>„Geheim“,<br>„Verschlusssac<br>he –<br>Vertraulich“<br>und<br>„Verschlusssac<br>he – Nur für<br>den<br>Dienstgebrauc<br>h“|Verfügbarkeit|normal|Eine Nicht-<br>Verfügbarkeit<br>von bis 1 Tag<br>erscheint<br>tolerabel.||||
-|||Vertraulichkeit|sehr hoch|Negative<br>Außenwirkung:<br>Eine<br>landesweite<br>Ansehens- oder<br>Vertrauensbeei<br>nträchtigung ist<br>denkbar.||||
-|||Integrität|normal|||hoch|Manipulationen<br>führen aufgrund des<br>Geltungsbereich der<br>VSA zu hohen<br>Auswirkungen|
-
-
-
-## 4.8 Fachgruppe „Verwaltungsunterlagen“ 
-
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Ergänzende**<br>**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|**Dokumententy**<br>**p**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-||**z.B.**<br>**Genehmigung**|Verfügbarkeit|hoch|Wartezeiten<br>von bis zu||||
-
-
-
-39 
-
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Ergänzende**<br>**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|**Dokumententy**<br>**p**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|**aufsichtsbehör**<br>**dliche**<br>**Verfügungen**|**en von**<br>**Bürgschaften,**<br>**Haushalt,**|||einem Tag<br>akzeptabel||||
-|||Vertraulichkeit|normal|||hoch|Bei vertraulichen<br>Inhalten einer<br>Genehmigung (z.B.<br>Hermes-Bürgschaft)<br>erfolgt eine hohe<br>Bewertung.|
-|||Integrität|hoch|Manipulationen<br>führen zu hohen<br>Auswirkungen||||
-|**Antragsunterla**<br>**gen**|Dokumente im<br>Kontext von<br>behördlichen<br>Antragsverfahr<br>en sowie|Verfügbarkeit|hoch|i.d.R.<br>fristbezogen||||
-|||Vertraulichkeit|normal|||hoch|Ggf. Betriebs-<br>/Geschäftsgeheimnis<br>se,dann Bewertung|
-||weitere<br>antragsbegrün<br>dende<br>Unterlagen|Integrität|hoch|Im Bund i.d.R.<br>komplexe<br>Zulassungsverfa<br>hren in<br>Bereichen<br>Pharma,<br>Luftfahrt,<br>Pflanzenschutz<br>mittel,<br>Tierarznei,<br>Netzaufbau,<br>Bergbau,<br>weshalb||||
-
-
-
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Ergänzende**<br>**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|**Dokumententy**<br>**p**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|||||Schutzbedarf<br>„hoch“<br>anzusetzen ist.||||
-|**Vermerk**|Dokument<br>bzw. Teil einer<br>Akte (vom<br>Verfasser<br>unterschriebe<br>n), mit dem<br>Informationen<br>ohne<br>Weisungs-<br>oder<br>Entscheidungs<br>charakter<br>festgehalten<br>werden, um zu<br>gewährleisten,<br>dass die Akte<br>alle wichtigen<br>Informationen<br>enthält.|Verfügbarkeit|normal|Ausfälle bzw.<br>Nichtverfügbark<br>eit von<br>mehreren Tagen<br>akzeptabel||||
-|||Vertraulichkeit|normal|Der<br>Schutzbedarf<br>wird als normal<br>bewertet, weil<br>im Normalfall<br>keine<br>schützenswerte<br>n Daten<br>betroffen sind<br>und ggf.<br>manuelle<br>Alternativen zur<br>Verfügung<br>stehen.||||
-|||Integrität|normal||Ggf. sind abhängig<br>vom Vermerk höhere<br>Integritätsanforderu<br>ngen zu<br>berücksichtigen|||
-
-
-
-41 
-
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Ergänzende**<br>**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|**Dokumententy**<br>**p**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|**Verfügung**|Innerbehördlic<br>h eine<br>schriftliche,<br>förmliche<br>Erledigungsan<br>ordnung für<br>einen<br>Geschäftsvorfa<br>ll;<br>zwischenbehö<br>rdlich: eine<br>Entscheidung<br>oder Weisung<br>an eine<br>nachgeordnet<br>e Behörde<br>("Erlass"); im<br>Verhältnis zu<br>Dritten: ein<br>Verwaltungsak<br>t|Verfügbarkeit|normal|Auch eine Nicht-<br>Verfügbarkeit<br>von mehreren<br>Tagen wirkt sich<br>nicht kritisch<br>aus.|Ggf. sind im Einzelfall<br>(z.B.<br>termingebundene<br>Verfügung) höhere<br>Verfügbarkeitsanfor<br>derungen zu<br>berücksichtigen.|||
-|||Vertraulichkeit|normal|||hoch|Je nach Kritikalität<br>der Anordnung auch<br>“hoch” möglich|
-|||Integrität|hoch|Verfälschte oder<br>inkorrekte<br>Daten können<br>zu einem<br>Ansehens- oder<br>Vertrauensverlu<br>st führen.||||
-|**Bescheid**|Als<br>schriftlicher<br>Verwaltungsak<br>t enthält der<br>Bescheid<br>Information|Verfügbarkeit|normal|Auch eine Nicht-<br>Verfügbarkeit<br>von mehreren<br>Tagen wirkt sich<br>nicht kritisch<br>aus.||hoch|bei Bedarf, zur<br>Sicherstellung einer<br>hohen<br>Auskunftsfähigkeit,<br>hoher Schutzbedarf|
-
-
-
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Ergänzende**<br>**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|**Dokumententy**<br>**p**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-||über eine<br>Entscheidung.|Vertraulichkeit|normal|||hoch|kann schützenswerte<br>Daten enthalten,<br>dann “hoch”|
-|||Integrität|hoch|Falsche oder<br>fehlerhafte<br>Angaben<br>können<br>öffentliche<br>Auswirkungen<br>haben und zu<br>einem<br>Ansehensverlust<br>der Behörde<br>oder<br>Vertrauensverlu<br>st in die<br>Behörde/n<br>führen||||
-|**Schreiben aus**<br>**anderen**<br>**Ministerien**|Alle formlosen<br>schriftlichen<br>Nachrichten<br>anderer<br>Ministerien<br>sind Schreiben|Verfügbarkeit|normal|Auch eine Nicht-<br>Verfügbarkeit<br>von mehreren<br>Tagen wirkt sich<br>nicht kritisch<br>aus.|Eine weitere<br>Aufbewahrung in<br>papier-gebundener<br>Form ist aus<br>rechtlichen Gründen<br>nicht erforderlich.|||
-||in diesem<br>Sinne. Formlos<br>sind u. a.<br>einfache<br>Mitteilungen|Vertraulichkeit|normal|Der<br>Schutzbedarf<br>wird als normal<br>bewertet, weil<br>typischerweise||||
-
-
-
-43 
-
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Ergänzende**<br>**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|**Dokumententy**<br>**p**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-||und<br>Bemerkungen,<br>die auf<br>Urkunden<br>Bezug nehmen<br>ohne selbst<br>Bestandteil<br>der Urkunde<br>zu sein.|||keine<br>schützenswerte<br>n Daten<br>betroffen sind.||||
-|||Integrität|normal|||||
-|**Anschreiben**|Anschreiben<br>von<br>öffentlichen<br>Stellen sowie<br>Privaten|Verfügbarkeit|normal|Auch eine Nicht-<br>Verfügbarkeit<br>von mehreren<br>Tagen wirkt sich<br>nicht kritisch<br>aus.|Eine weitere<br>Aufbewahrung in<br>papier-gebundener<br>Form ist aus<br>rechtlichen Gründen<br>nicht erforderlich.|||
-|||Vertraulichkeit|normal|Der<br>Schutzbedarf<br>wird als normal<br>bewertet, weil<br>im Normalfall<br>keine<br>schützenswerte<br>n Daten<br>betroffen sind.||hoch|Sofern<br>personenbezogene<br>Daten enthalten,<br>Schutzbedarf „hoch“|
-|||Integrität|normal|Anschreiben<br>enthält häufig<br>kaum<br>schützenswerte<br>Informationen|Abhängig vom<br>Antrags-verfahren<br>und den typischen<br>Anschreiben im<br>Prozess kann|||
-
-
-
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Ergänzende**<br>**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|**Dokumententy**<br>**p**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-||||||höherer<br>Schutzbedarf<br>möglich sein|||
-|**Sozialversicher**<br>**ungsunterlagen**|Unterlagen<br>der Renten-<br>/Kranken-<br>/Arbeitslosenv<br>ersicherung<br>etc.|Verfügbarkeit|normal|Auch eine Nicht-<br>Verfügbarkeit<br>von mehreren<br>Tagen wirkt sich<br>nicht kritisch<br>aus.||||
-|||Vertraulichkeit|hoch|i.d.R.<br>personenbezog<br>ene Daten||||
-|||Integrität|hoch|i.d.R. hohes<br>Klagerisiko|Je nach<br>Anwendungsfall<br>kommt auch<br>niedrigerer<br>Schutzbedarf in<br>Frage|||
-|**Bußgeld**|Ordnungs-<br>widrigkeiten|Verfügbarkeit|hoch|fristenabhängig||||
-|||Vertraulichkeit|hoch|i.d.R.<br>personenbezog<br>ene Daten oder<br>sonstige<br>schützenswerte<br>Informationen||||
-|||Integrität|hoch|hohes<br>Klagerisiko||||
-
-
-
-45 
-
-## 4.9 Fachgruppe „Sonstiges“ 
-
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Ergänzende**<br>**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententy**<br>**p**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-|**Originale, die**<br>**nicht Eigentum**<br>**der Behörde**<br>**sind**|Jegliche<br>Dokumente,<br>welche sich<br>zwar im Besitz<br>nicht jedoch<br>im Eigentum<br>der Behörde<br>befinden|Verfügbarkeit|normal||Kopierend Scannen<br>und<br>Rückgabe/Weiterleit<br>ungOriginal|||
-|||Vertraulichkeit|normal|||||
-|||Integrität|normal|||||
-|**Postzustellungs**<br>**urkunden**|Urkunde<br>welche die<br>förmliche<br>Zustellung<br>eines<br>Schriftstückes<br>an einen<br>bestimmten<br>Empfänger<br>belegt. §§ 415<br>ff. ZPO|Verfügbarkeit|normal||Hybride<br>Aufbewahrung<br>entfällt bei<br>elektronischem<br>Postzustellungsauftr<br>ag (ePZA)|||
-|||Vertraulichkeit|normal|||||
-|||Integrität|hoch|||||
-|**Ernennungsurk**<br>**unden**|Die<br>Ernennungsur<br>kunde<br>dokumentiert<br>den<br>Verwaltungsak<br>t der|Verfügbarkeit|normal|Wird<br>kopierende<br>gescannt.<br>Im Original<br>vorhanden.|Wird im Original<br>ausgehändigt und<br>begründet die Art<br>des<br>Beamtenverhältnisse<br>s mit der Angabe der|||
-|||Vertraulichkeit|hoch|personenbezog<br>ene Daten||||
-
-
-
-|||**Schutzbedarfsfeststellung**|**Schutzbedarfsfeststellung**||**Ergänzende**<br>**Hinweise**|**Schutzbedarfsfeststellung (alternativ)**|**Schutzbedarfsfeststellung (alternativ)**|
-|---|---|---|---|---|---|---|---|
-|||||||||
-|**Dokumententy**<br>**p**|**Erläuterung**|**Grundwert**|**Schutzbedarf**|**Begründung**||**Schutzbedarf**|**Begründung**|
-||beamtenrechtl<br>ichen<br>Ernennung.|Integrität|normal|Manipulation<br>kann durch<br>Original<br>nachgewiesen<br>werden.|Zeitdauer der<br>Berufung|||
-|**Kündigungen**||Verfügbarkeit|hoch|Fristenabhängig||||
-|||Vertraulichkeit|hoch|Unerlaubte<br>Kenntnisnahme<br>Dritter kann zu<br>hohen Schäden<br>führen.||||
-|||Integrität|hoch|Manipulationen<br>führen zu hohen<br>Auswirkungen||||
-
-
-
-47 
-
-## Verzeichnisse 
-
-## Tabellenverzeichnis 
-
-Tabelle 1: Übersicht Fachgruppe und Dokumenttypen, I ....................................................... 5 Tabelle 2: Übersicht Fachgruppe und Dokumenttypen , II ..................................................... 6 
-
-49 
-
-## **Impressum** 
-
-## **Herausgeber** 
-
-Der Beauftragte der Bundesregierung für Informationstechnik, 10557 Berlin 
-
-## **Ansprechpartner** 
-
-Programm Dienstekonsolidierung Postanschrift: Alt-Moabit 140, 10557 Berlin Hausanschrift: Englische Str. 30, 10587 Berlin Referatspostfach: DGII1@bmi.bund.de Internet: www.cio.bund.de 
-
-## **Stand** 
-
-27.04.2020 
-
-## **Bildnachweis** 
-
-James Brey/GettyImages 
-
-Die Publikation wird kostenlos abgegeben und ist nicht zum Verkauf bestimmt. Sie darf weder von Parteien noch von Wahlwerbern oder Wahlhelfern während eines Wahlkampfes zum Zwecke der Wahlwerbung verwendet werden. 
-
-Dies gilt für Bundestags-, Landtags- und Kommunalwahlen sowie für Wahlen zum Europäischen Parlament. Nachdruck, auch auszugsweise, ist genehmigungspflichtig. 
-
-49 
-
-www.cio.bund.de 
-
-
-![](markdown/tr/leitfaden_praxisbeispiel_escannen_anlage_d/leitfaden_praxisbeispiel_escannen_anlage_d.pdf-0051-01.png)
-
-
-1 
-
+![Figure](images/image_000002_086da33fd6217d96.png)

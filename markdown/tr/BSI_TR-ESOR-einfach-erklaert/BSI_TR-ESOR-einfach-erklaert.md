@@ -1,228 +1,195 @@
-## TR-ESOR einfach erklärt 
+---
+source: "tr/BSI_TR-ESOR-einfach-erklaert.pdf"
+doc: "BSI_TR-ESOR-einfach-erklaert"
+pages: 11
+sha256: "a32e59a9c5901f43dff00ecdb2b7bf3fcbadaaa60164b316f7c1b6155f6c7d26"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 3
+converted: 2026-12-06
+---
 
-Was ist „Beweiswerterhaltung elektronischer Daten und Dokumente“ und warum wird sie empfohlen? 
+## Inhaltsverzeichnis
 
-Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 53133 Bonn E-Mail: tresor@bsi.bund.de Internet: https://www.bsi.bund.de © Bundesamt für Sicherheit in der Informationstechnik 2024 
+- [TR-ESOR einfach erklärt](#tr-esor-einfach-erkl-rt)
+- [1 Einleitung](#1-einleitung)
+- [3 Zertifizierung nach der Technischer Richtlinie TR-ESOR](#3-zertifizierung-nach-der-technischer-richtlinie-tr-esor)
+- [4 Weitere Informationen zur IT-Sicherheit](#4-weitere-informationen-zur-it-sicherheit)
 
-Inhalt 
+<!-- page: 0 -->
 
-## Inhalt 
+![Figure](images/image_000000_ea2075590441b00e.png)
 
-|1|Einleitung ............................................................................................................................................................................................ 4|
-|---|---|
-|2|Funktionsweise von TR-ESOR ................................................................................................................................................... 6|
-|3|Zertifizierung nach der Technischer Richtlinie TR-ESOR .............................................................................................. 8|
-|4|Weitere Informationen zur IT-Sicherheit ............................................................................................................................. 9|
-|Literaturverzeichnis ............................................................................................................................................................................... 10||
+Bundesamt
+für Sicherheit in der
+Informationstechnik
 
+Deutschland
+Digital·Sicher·BSI·
 
+## TR-ESOR einfach erklärt
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Was ist „Beweiswerterhaltung elektronischer Daten und Dokumente“ und warum wird sie empfohlen?
 
-3 
+![Figure](images/image_000001_99ea2aa1e677e659.png)
 
-1 Einleitung 
+<!-- page: 1 -->
 
-## 1 Einleitung 
+Bundesamt für Sicherheit in der Informationstechnik
 
-Die öffentliche Verwaltung ist grundsätzlich zur Aktenführung verpflichtet. Ziel ist es, eine vollständige und rechtssichere Nachvollziehbarkeit der Entscheidungsfindung innerhalb von Geschäftsvorgängen zu gewährleisten. Diese Nachvollziehbarkeit ist durch den langfristen Beweiswerterhalt von Dokumenten und Daten im Kontext ihrer Aufbewahrung gegeben. Der Beweiswerterhalt erfordert dabei unter anderem eine Nachweisbarkeit der folgenden vier Eigenschaften: 
+Postfach 20 03 63
 
-- **Authentizität:** Dokumente und Daten sind authentisch, wenn sie mit den Ursprungsdaten übereinstimmen und die Identität des Ausstellers zweifelsfrei nachweisbar ist. 
+53133 Bonn
 
-- **Integrität:** Dokumente und Daten sind integer, wenn sie vollständig sind und nachweislich keine Veränderungen oder Manipulationen festgestellt werden können. 
+E-Mail: tresor@bsi.bund.de
 
-- **Lesbarkeit:** Dokumente und Daten müssen in einer verständlichen Form lesbar sein. 
+Internet: https://www.bsi.bund.de
 
-- **Verkehrsfähigkeit:** Dokumente und Akten müssen von einem System zu einem anderen übertragbar sein, bei der die „Qualität“ des Dokuments sowie seine Integrität und Authentizität nachweisbar bleiben müssen. 
+© Bundesamt für Sicherheit in der Informationstechnik 2024
 
-Bei papierbasierten Dokumenten und Akten resultiert der Beweiswert unter anderem aus der Schriftform, der manuellen Unterschrift und den physischen Eigenschaften des Papiers. Da digitale Dokumente und Daten diese Eigenschaften nicht aufweisen, muss der Beweiswert auf eine andere Weise sichergestellt werden. Dazu werden elektronische Signaturen, elektronische Siegel und elektronische Zeitstempel nach der eIDASVerordnung [eIDAS-VO] verwendet, um  die Authentizität und Integrität  zu gewährleisten. Die Integrität und Authentizität wird durch Verwendung kryptografischer Algorithmen sichergestellt, die dem aktuellen Stand der Technik entsprechen. Dieser Stand der Technik entwickelt sich jedoch stetig weiter. Infolgedessen muss der Authentizitäts- und Integritätsschutz im Bedarfsfall aktualisiert werden, um eine Erhaltung des Beweiswertes langfristig zu gewährleisten. 
+<!-- page: 2 -->
 
-Mit der Technischen Richtlinie TR 03125 TR-ESOR „Beweiswerterhaltung kryptografisch signierter Dokumente“ [TR-ESOR] stellt das BSI dazu einen Leitfaden zur Verfügung, der auf einschlägigen nationalen und internationalen Standards basiert. Dieser beschreibt, wie der Beweiswert elektronisch signierter Daten und Dokumente während der gesetzlich vorgeschriebenen Aufbewahrungszeiträume im Sinne der rechtswirksamen Beweiswerterhaltung vertrauenswürdig erhalten werden kann[1] . Neben der Erhaltung der Authentizität und Integrität spezifiziert die TR-ESOR die Archivinformationspakete[2] und zwei obere TRESOR-Eingangs-Schnittstellen[3] und den technischen Beweisdatensatz (Evidence Record)[4] , so dass deren technische Lesbarkeit und Interoperabilität erhalten bleibt. 
+# Inhalt
 
-Der Einsatz von Produkten zur Beweiswerterhaltung, die nach der Technischen Richtlinie TR-ESOR zertifiziert sind, ist in der öffentlichen Verwaltung ebenso wie in der Wirtschaft bereits etabliert. Gemäß §15 Vertrauensdienstegesetz [VDG] und §6a E-Government-Gesetz [eGovG][5] muss die langfristige Beweiswerterhaltung nach dem Stand der Technik erfolgen, der Einsatz von TR-ESOR-Produkten erfüllt diese Anforderung. 
+1 Einleitung......4
 
-Vornehmlicher Anwendungsbereich der Technische Richtlinie TR-ESOR sind die Bundesbehörden im Rahmen der gesetzlichen Aufbewahrungspflichten. Dies umfasst etwa die elektronische Akte, aber auch 
+2 Funktionsweise von TR-ESOR....6
 
-1 Weitere Informationen und Erklärungen zu den technischen Verfahren sind unter https://www.bsi.bund.de/dok/6597616 zu finden ebenso wie in [BSI Leitlinie Signatur] und [TR-ESORLEIT]. 
+3 Zertifizierung nach der Technischer Richtlinie TR-ESOR....8
 
-- 2 Siehe [TR-ESOR-F] 
+4 Weitere Informationen zur IT-Sicherheit....9
 
-- 3 Siehe [TR-ESOR-E] 
+Literaturverzeichnis 10
 
-- 4 Siehe [TR-ESOR-ERS] und [RFC 4998] 
+<!-- page: 3 -->
 
-- 5 Siehe ebenfalls Bundestags-Drucksache 17/11473 
+## 1 Einleitung
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Die öffentliche Verwaltung ist grundsätzlich zur Aktenführung verpflichtet. Ziel ist es, eine vollständige und rechtssichere Nachvollziehbarkeit der Entscheidungsfindung innerhalb von Geschäftsvorgängen zu gewährleisten. Diese Nachvollziehbarkeit ist durch den langfristen Beweiswerterhalt von Dokumenten und Daten im Kontext ihrer Aufbewahrung gegeben. Der Beweiswerterhalt erfordert dabei unter anderem eine Nachweisbarkeit der folgenden vier Eigenschaften:
 
-4 
+- Authentizität: Dokumente und Daten sind authentisch, wenn sie mit den Ursprungsdaten übereinstimmen und die Identität des Ausstellers zweifelsfrei nachweisbar ist.
 
-1 Einleitung 
+- Integrität: Dokumente und Daten sind integer, wenn sie vollständig sind und nachweislich keine Veränderungen oder Manipulationen festgestellt werden können.
 
-Prozesse und Abläufe wie das Ersetzende Scannen nach TR-RESISCAN[6] . Darüber hinaus besitzt die Technische Richtlinie TR-ESOR empfehlenden Charakter. 
+- Lesbarkeit: Dokumente und Daten müssen in einer verständlichen Form lesbar sein.
 
-6 Weitere Informationen unter https://www.bsi.bund.de/resiscan 
+- Verkehrsfähigkeit: Dokumente und Akten müssen von einem System zu einem anderen übertragbar sein, bei der die „Qualität“ des Dokuments sowie seine Integrität und Authentizität nachweisbar bleiben müssen.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Bei papierbasierten Dokumenten und Akten resultiert der Beweiswert unter anderem aus der Schriftform, der manuellen Unterschrift und den physischen Eigenschaften des Papiers. Da digitale Dokumente und Daten diese Eigenschaften nicht aufweisen, muss der Beweiswert auf eine andere Weise sichergestellt werden. Dazu werden elektronische Signaturen, elektronische Siegel und elektronische Zeitstempel nach der eIDAS-Verordnung [eIDAS-VO] verwendet, um die Authentizität und Integrität zu gewährleisten. Die Integrität und Authentizität wird durch Verwendung kryptografischer Algorithmen sichergestellt, die dem aktuellen Stand der Technik entsprechen. Dieser Stand der Technik entwickelt sich jedoch stetig weiter. Infolgedessen muss der Authentizitäts- und Integritätsschutz im Bedarfsfall aktualisiert werden, um eine Erhaltung des Beweiswertes langfristig zu gewährleisten.
 
-5 
+Mit der Technischen Richtlinie TR 03125 TR-ESOR „Beweiswerterhaltung kryptografisch signierter Dokumente“ [TR-ESOR] stellt das BSI dazu einen Leitfaden zur Verfügung, der auf einschlägigen nationalen und internationalen Standards basiert. Dieser beschreibt, wie der Beweiswert elektronisch signierter Daten und Dokumente während der gesetzlich vorgeschriebenen Aufbewahrungszeiträume im Sinne der rechtswirksamen Beweiswerterhaltung vertrauenswürdig erhalten werden kann $ ^{1} $ . Neben der Erhaltung der Authentizität und Integrität spezifiziert die TR-ESOR die Archivinformationspakete $ ^{2} $  und zwei obere TR-ESOR-Eingangs-Schnittstellen $ ^{3} $  und den technischen Beweisdatensatz (Evidence Record) $ ^{4} $ , so dass deren technische Lesbarkeit und Interoperabilität erhalten bleibt.
 
-2 Funktionsweise von TR-ESOR 
+Der Einsatz von Produkten zur Beweiswerterhaltung, die nach der Technischen Richtlinie TR-ESOR zertifiziert sind, ist in der öffentlichen Verwaltung ebenso wie in der Wirtschaft bereits etabliert. Gemäß §15 Vertrauensdienstegesetz [VDG] und §6a E-Government-Gesetz [eGovG] $ ^{5} $ muss die langfristige Beweiswerterhaltung nach dem Stand der Technik erfolgen, der Einsatz von TR-ESOR-Produkten erfüllt diese Anforderung.
 
-## 2 Funktionsweise von TR-ESOR 
+Vornehmlicher Anwendungsbereich der Technische Richtlinie TR-ESOR sind die Bundesbehörden im Rahmen der gesetzlichen Aufbewahrungspflichten. Dies umfasst etwa die elektronische Akte, aber auch
 
-Aus Sicht von typischen Endanwendenden ist eine zur TR-ESOR konforme Lösung idealerweise kaum wahrnehmbar. Deutlich sichtbarer ist es für Anwendende mit besonderen Aufgaben in Bezug auf die Langzeitspeicherung – das können bspw. auch Fachadministratoren sein. Aus Sicht des IT-Betriebs ist ein TRESOR-Produkt eine Middleware, also eine Software, die als Vermittler zwischen den einzelnen Komponenten dient. Sie ist entscheidend für die gesamte Funktionalität, obwohl sie für den Endanwender nicht direkt sichtbar oder zugänglich ist. Zum Verständnis der Funktionsweise ist es in jedem Fall nützlich, sich zu vergegenwärtigen, welche anderen Akteure sich um ein TR-ESOR-Produkt herum befinden und welche Beziehungen zwischen diesen bestehen: 
+$ ^{1} $  Weitere Informationen und Erklärungen zu den technischen Verfahren sind unter https://www.bsi.bund.de/dok/6597616 zu finden ebenso wie in [BSI Leitlinie Signatur] und [TR-ESOR-LEIT].
 
-_Abbildung 1 TR-ESOR Middleware und umgebende Systeme_ 
+$ ^{2} $  Siehe [TR-ESOR-F]
 
-Abbildung 1 beschreibt den Zusammenhang zwischen: 
+$ ^{3} $  Siehe [TR-ESOR-E]
 
-- **Fachanwendung** : Auch Geschäftsanwendung oder Applikation genannt. Die Fachanwendung bildet die fachlichen Aufgaben der Behörde digital ab. Sie stellt unter anderem Funktionen zur Verwaltung elektronischer Dokumente oder auch elektronischer Akten bereit. 
+$ ^{4} $  Siehe [TR-ESOR-ERS] und [RFC 4998]
 
-- **TR-ESOR Middleware:** Kommuniziert mit Fachanwendung, Langzeitspeicher und Vertrauensdiensteanbietern. Dokumente und Daten aus dem Fachverfahren werden entgegengenommen, eingebettet in einem Archivinformationspaket. Die Gültigkeit der Signaturen wird geprüft und - falls die Prüfung erfolgreich ist -  beweiswerterhaltend langzeitgespeichert. Das technologische Fundament bildet dabei der technische Beweisdatensatz ( _Evidence Record_ ) nach [RFC 4998] und qualifizierte elektronische Zeitstempel. Dadurch wird eine vertrauenswürdige und gleichsam effiziente Langzeitaufbewahrung von fortgeschrittenen und qualifizierten elektronischen Signaturen und Siegel gemäß der eIDAS-Verordnung ([eIDAS-VO]) ermöglicht. 
+$ ^{5} $  Siehe ebenfalls Bundestags-Drucksache 17/11473
 
-- **Vertrauensdiensteanbieter[7]** : Die TR-ESOR-Middleware kann Vertrauensdiensteanbieter als externe Dienste nutzen, die elektronische Signaturen auf Gültigkeit prüfen und das Prüfergebnis dokumentieren, sofern die Middleware diese Funktionen nicht selbst übernimmt. Ebenso kann ein qualifizierter Vertrauensdiensteanbieter eingebunden werden, der qualifizierte elektronische Zeitstempel erzeugt bzw. prüft. Für die Funktionsweise der TR-ESOR-Lösung selbst sind 
+<!-- page: 4 -->
 
-> 7 https://www.bundesnetzagentur.de/EVD/DE/Uebersicht_eVD/start.html 
+Prozesse und Abläufe wie das Ersetzende Scannen nach TR-RESISCAN $ ^{6} $ . Darüber hinaus besitzt die Technische Richtlinie TR-ESOR empfehlenden Charakter.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+$ ^{6} $  Weitere Informationen unter https://www.bsi.bund.de/resiscan
 
-2 Funktionsweise von TR-ESOR 
+<!-- page: 5 -->
 
-   - qualifizierte elektronische Zeitstempel essentiell. Eine TR-ESOR Middleware erlaubt die Einbindung von einem oder mehrerer (qualifizierter) Vertrauensdiensteanbieter. 
+# 2 Funktionsweise von TR-ESOR
 
-- **Langzeitspeicher** : Elektronische Dokumente und Daten - eingebettet in Archivinformationspaketen -werden für lange Zeit technisch sicher, unverändert und zuverlässig aufbewahrt. Der Langzeitspeicher ist für die Fachanwendung entweder nicht oder nur lesend erreichbar, die Fachanwendung kann daher nicht direkt in den Langzeitspeicher schreiben. 
+Aus Sicht von typischen Endanwendenden ist eine zur TR-ESOR konforme Lösung idealerweise kaum wahrnehmbar. Deutlich sichtbarer ist es für Anwendende mit besonderen Aufgaben in Bezug auf die Langzeitspeicherung – das können bspw. auch Fachadministratoren sein. Aus Sicht des IT-Betriebs ist ein TR-ESOR-Produkt eine Middleware, also eine Software, die als Vermittler zwischen den einzelnen Komponenten dient. Sie ist entscheidend für die gesamte Funktionalität, obwohl sie für den Endanwender nicht direkt sichtbar oder zugänglich ist. Zum Verständnis der Funktionsweise ist es in jedem Fall nützlich, sich zu vergegenwärtigen, welche anderen Akteure sich um ein TR-ESOR-Produkt herum befinden und welche Beziehungen zwischen diesen bestehen:
 
-## **Funktionen der TR-ESOR Middleware** 
+![Figure](images/image_000002_7ef6315694363c8c.png)
 
-Eine TR-ESOR Middleware stellt für die Bewahrung des Beweiswerts folgende Funktionen bereit ([TR-ESORE]): 
+Abbildung 1 beschreibt den Zusammenhang zwischen:
 
-- Ablage, Aktualisierung und Löschung elektronischer Dokumente und Daten, eingebettet in Archivinformationspakte 
+- Fachanwendung: Auch Geschäftsanwendung oder Applikation genannt. Die Fachanwendung bildet die fachlichen Aufgaben der Behörde digital ab. Sie stellt unter anderem Funktionen zur Verwaltung elektronischer Dokumente oder auch elektronischer Akten bereit.
 
-- Abruf von langzeitbewahrten und beweiswerterhaltenden elektronischen Dokumenten und Daten, gebündelt in Archivinformationspaketen 
+- TR-ESOR Middleware: Kommuniziert mit Fachanwendung, Langzeitspeicher und Vertrauensdiensteanbietern. Dokumente und Daten aus dem Fachverfahren werden entgegengenommen, eingebettet in einem Archivinformationspaket. Die Gültigkeit der Signaturen wird geprüft und - falls die Prüfung erfolgreich ist - beweiswerterhaltend langzeitgespeichert. Das technologische Fundament bildet dabei der technische Beweisdatensatz (Evidence Record) nach [RFC 4998] und qualifizierte elektronische Zeitstempel. Dadurch wird eine vertrauenswürdige und gleichsam effiziente Langzeitaufbewahrung von fortgeschrittenen und qualifizierten elektronischen Signaturen und Siegel gemäß der eIDAS-Verordnung (eIDAS-VO!) ermöglicht.
 
-- Erzeugung und Abruf der technischen Beweisdaten (Evidence Record) 
+- Vertrauensdiensteanbieter $ ^{7} $ : Die TR-ESOR-Middleware kann Vertrauensdiensteanbieter als externe Dienste nutzen, die elektronische Signaturen auf Gültigkeit prüfen und das Prüfergebnis dokumentieren, sofern die Middleware diese Funktionen nicht selbst übernimmt. Ebenso kann ein qualifizierter Vertrauensdiensteanbieter eingebunden werden, der qualifizierte elektronische Zeitstempel erzeugt bzw. prüft. Für die Funktionsweise der TR-ESOR-Lösung selbst sind
 
-- Prüfung von technischen Beweisdaten und beweisrelevanten Daten (elektronische Signaturen, Siegeln, Zeitstempeln, Sperrinformationen, etc.) 
+7 https://www.bundesnetzagentur.de/EVD/DE/Uebersicht_eVD/start.html
 
-Die zur Ablage übergebenen Daten werden dem TR-ESOR-System als Archivinformationspakete übergeben. Innerhalb dieser Archivinformationspakete befinden sich neben den eigentlichen Daten und Dokumenten auch Metadaten, um die Suche zu ermöglichen, beweisrelevante Daten und technische Beweisdaten. Die so gebildeten Archivinformationspakete werden dann in dem Langzeitspeicher dauerhaft abgelegt. Die zugrundeliegende Motivation ist die folgende: Durch digitale Signaturen geschützte Dokumente und Daten behalten ihren Beweiswert, solange die jeweilige digitale Signatur bzw. der elektronische Zeitstempel nicht angreifbar sind. Das Verfahren, mit der eine digitale Signatur erstellt wurde (der kryptographische Algorithmus), kann heute dem Stand der Technik entsprechen, in einigen Jahren in der Zukunft jedoch möglicherweise nicht mehr. Der Einsatz einer TR-ESOR-Lösung wirkt dem entgegen und trifft im Bedarfsfall aktive Maßnahmen zur Erhaltung des Beweiswerts. 
+<!-- page: 6 -->
 
-## **Referenz: Digitales Zwischenarchiv des Bundes** 
+qualifizierte elektronische Zeitstempel essentiell. Eine TR-ESOR Middleware erlaubt die Einbindung von einem oder mehrerer (qualifizierter) Vertrauensdiensteanbieter.
 
-Im Rahmen der IT-Konsolidierung stellt das Bundesarchiv den öffentlichen Stellen des Bundes mit dem Digitalen Zwischenarchiv des Bundes (DZAB) einen zentralen Langzeitspeicher zur Verfügung, der den Erhalt des Beweiswertes kryptografisch signierter Daten sowie die rechtssichere Aufbewahrung digitaler Unterlagen garantiert. Hierzu verfügt das DZAB über eine Komponente, deren technische Umsetzung vollständig dem nationalen Standard BSI TR-03125 (TR-ESOR) entspricht. Zudem kann über das DZAB die Aussonderung, also die Anbietung und Abgabe archivwürdiger Unterlagen an das Bundesarchiv, erfolgen. Einschlägige Informationen und weitere Materialien zum DZAB sind zu finden auf der Homepage des Bundesarchivs[8] . 
+- Langzeitspeicher: Elektronische Dokumente und Daten - eingebettet in Archivinformationspaketen -werden für lange Zeit technisch sicher, unverändert und zuverlässig aufbewahrt. Der Langzeitspeicher ist für die Fachanwendung entweder nicht oder nur lesend erreichbar, die Fachanwendung kann daher nicht direkt in den Langzeitspeicher schreiben.
 
-Ein BSI-Zertifikat, welches die Umsetzung der Technischen Richtlinie TR-ESOR nachweist, lässt sich auf der Website des BSI[9] vorfinden. 
+# Funktionen der TR-ESOR Middleware
 
-> 8 - https://www.bundesarchiv.de/DE/Navigation/Anbieten/Behoerdenberatung/Nutzung - Zwischenarchiv/nutzung zwischenarchiv.html 
+Eine TR-ESOR Middleware stellt für die Bewahrung des Beweiswerts folgende Funktionen bereit ([TR-ESOR-E]):
 
-> 9 https://www.bsi.bund.de/SharedDocs/Zertifikate_TR/TR-ESOR/BSI-K-TR-0433-2022.html 
+- Ablage, Aktualisierung und Löschung elektronischer Dokumente und Daten, eingebettet in Archivinformationspakte
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- Abruf von langzeitbewahrten und beweiswerterhaltenden elektronischen Dokumenten und Daten, gebündelt in Archivinformationspaketen
 
-7 
+- Erzeugung und Abruf der technischen Beweisdaten (Evidence Record)
 
-3 Zertifizierung nach der Technischer Richtlinie TR-ESOR 
+- Prüfung von technischen Beweisdaten und beweisrelevanten Daten (elektronische Signaturen, Siegeln, Zeitstempeln, Sperrinformationen, etc.)
 
-## 3 Zertifizierung nach der Technischer Richtlinie TRESOR 
+Die zur Ablage übergebenen Daten werden dem TR-ESOR-System als Archivinformationspakete übergeben. Innerhalb dieser Archivinformationspakete befinden sich neben den eigentlichen Daten und Dokumenten auch Metadaten, um die Suche zu ermöglichen, beweisrelevante Daten und technische Beweisdaten. Die so gebildeten Archivinformationspakete werden dann in dem Langzeitspeicher dauerhaft abgelegt. Die zugrundeliegende Motivation ist die folgende: Durch digitale Signaturen geschützte Dokumente und Daten behalten ihren Beweiswert, solange die jeweilige digitale Signatur bzw. der elektronische Zeitstempel nicht angreifbar sind. Das Verfahren, mit der eine digitale Signatur erstellt wurde (der kryptographische Algorithmus), kann heute dem Stand der Technik entsprechen, in einigen Jahren in der Zukunft jedoch möglicherweise nicht mehr. Der Einsatz einer TR-ESOR-Lösung wirkt dem entgegen und trifft im Bedarfsfall aktive Maßnahmen zur Erhaltung des Beweiswerts.
 
-Um das hohe Vertrauen in ein Beweiswerterhaltungssystem zu rechtfertigen, muss dieses strengen Anforderungen genügen. Der Verlust des Beweiswertes der verwalteten Dokumente und Daten stellt im Einsatz weitreichende Risiken dar und muss unbedingt vermieden werden. Die ordnungsgemäße Berücksichtigung der Anforderungen der Technischen Richtlinie TR-ESOR verhindert diese Probleme in der Praxis. Im Zuge des Einsatzes eines TR-ESOR-konformen Softwareproduktes ist weiterhin die korrekte Umsetzung der technischen Schnittstellen wichtig, da sonst unerwartete Hürden bei der Integration von Fachverfahren entstehen können. Um eine Übereinstimmung mit der TR-ESOR-Spezifikation sicherzustellen und somit die Wahl von sicheren Beweiswerterhaltungsprodukten möglichst einfach und transparent zu gestalten, existiert der Prozess der Zertifizierung. 
+# Referenz: Digitales Zwischenarchiv des Bundes
 
-Unter einer Zertifizierung wird der Prozess verstanden, der die **Übereinstimmung** („Konformität“) der Funktionsweise eines bestimmten Produktes mit einer formellen Spezifikation sicherstellt – hier der Technischen Richtlinie TR-ESOR. Diese Prüfung umfasst einerseits die funktionale Konformitätsprüfung, die eine Übereinstimmung der Funktionalität der Middleware mit der TR-ESOR-Richtlinie sicherstellt. Andererseits stellt die technische Konformitätsprüfung die Korrektheit und Interoperabilität der technischen Umsetzung der einzelnen Bestandteile des Produktes, nämlich des Archivinformationspakets, der oberen Eingangsschnittstelle sowie des Evidence Records sicher. 
+Im Rahmen der IT-Konsolidierung stellt das Bundesarchiv den öffentlichen Stellen des Bundes mit dem Digitalen Zwischenarchiv des Bundes (DZAB) einen zentralen Langzeitspeicher zur Verfügung, der den Erhalt des Beweiswertes kryptografisch signierter Daten sowie die rechtssichere Aufbewahrung digitaler Unterlagen garantiert. Hierzu verfügt das DZAB über eine Komponente, deren technische Umsetzung vollständig dem nationalen Standard BSI TR-03125 (TR-ESOR) entspricht. Zudem kann über das DZAB die Aussonderung, also die Anbietung und Abgabe archivwürdiger Unterlagen an das Bundesarchiv, erfolgen. Einschlägige Informationen und weitere Materialien zum DZAB sind zu finden auf der Homepage des Bundesarchivs $ ^{8} $ .
 
-Dieser Prozess wird vom jeweiligen Hersteller einer TR-ESOR-Middleware beantragt und von zwei separaten Institutionen durchgeführt: 
+Ein BSI-Zertifikat, welches die Umsetzung der Technischen Richtlinie TR-ESOR nachweist, lässt sich auf der Website des BSI $ ^{9} $ vorfinden.
 
-- Eine vom BSI anerkannte **Prüfstelle** führt als sachverständige Stelle die Evaluierung des Softwareproduktes auf Basis der vom BSI vorgegebenen Prüfspezifikationen durch und erfasst die Ergebnisse anhand eines Prüfberichts und Prüfprotokolls oder mehrerer Prüfprotokolle. 
+8 https://www.bundesarchiv.de/DE/Navigation/Anbieten/Behoerdenberatung/Nutzung-Zwischenarchiv/nutzung-zwischenarchiv.html
 
-- Das BSI als unabhängige **Zertifizierungsstelle** überprüft die Protokolle und Berichte und nutzt diese als Entscheidungsgrundlage für die Ausstellung eines Zertifikats. 
+9 https://www.bsi.bund.de/SharedDocs/Zertifikate_TR/TR-ESOR/BSI-K-TR-0433-2022.html
 
-Ein Zertifikat aus einem erfolgreichen Zertifizierungsprozess kann vom Hersteller genutzt werden, um die Konformität des jeweiligen Softwareproduktes mit den hohen Anforderungen der TR-ESOR nachzuweisen. Für Anwendende der Software dient ein solches Zertifikat somit als hilfreiches Auswahlkriterium. Ein zertifiziertes TR-ESOR-Produkt ist eine Lösung, die eine beweiswerterhaltende Aufbewahrung von elektronischen Daten und Dokumenten ermöglicht. Aus diesem Grund empfiehlt das BSI grundsätzlich den Einsatz zertifizierter Lösungen. 
+<!-- page: 7 -->
 
-Eine Liste aller vom BSI zertifizierten Softwareprodukte zur Beweiswerterhaltung kryptografisch signierter Dokumente ist öffentlich auf der Website des BSI einsehbar[10] . Weitere Informationen zur Zertifizierung sind dort ebenfalls vorzufinden[11] , ebenso wie eine Liste der anerkannten Prüfstellen[12] . 
+## 3 Zertifizierung nach der Technischer Richtlinie TR-ESOR
 
-> 10 Diese Liste ist im Internet unter https://www.bsi.bund.de/dok/6618080 einsehbar 
+Um das hohe Vertrauen in ein Beweiswerterhaltungssystem zu rechtfertigen, muss dieses strengen Anforderungen genügen. Der Verlust des Beweiswertes der verwalteten Dokumente und Daten stellt im Einsatz weitreichende Risiken dar und muss unbedingt vermieden werden. Die ordnungsgemäße Berücksichtigung der Anforderungen der Technischen Richtlinie TR-ESOR verhindert diese Probleme in der Praxis. Im Zuge des Einsatzes eines TR-ESOR-konformen Softwareproduktes ist weiterhin die korrekte Umsetzung der technischen Schnittstellen wichtig, da sonst unerwartete Hürden bei der Integration von Fachverfahren entstehen können. Um eine Übereinstimmung mit der TR-ESOR-Spezifikation sicherzustellen und somit die Wahl von sicheren Beweiswerterhaltungsprodukten möglichst einfach und transparent zu gestalten, existiert der Prozess der Zertifizierung.
 
-> 11 - - - - https://www.bsi.bund.de/DE/Themen/Unternehmen und Organisationen/Standards und - - - - Zertifizierung/Zertifizierung und Anerkennung/zertifizierung und anerkennung_node.html 
+Unter einer Zertifizierung wird der Prozess verstanden, der die Übereinstimmung („Konformität“) der Funktionsweise eines bestimmten Produktes mit einer formellen Spezifikation sicherstellt – hier der Technischen Richtlinie TR-ESOR. Diese Prüfung umfasst einerseits die funktionale Konformitätsprüfung, die eine Übereinstimmung der Funktionalität der Middleware mit der TR-ESOR-Richtlinie sicherstellt. Andererseits stellt die technische Konformitätsprüfung die Korrektheit und Interoperabilität der technischen Umsetzung der einzelnen Bestandteile des Produktes, nämlich des Archivinformationspakets, der oberen Eingangsschnittstelle sowie des Evidence Records sicher.
 
-> 12 - - - - https://www.bsi.bund.de/DE/Themen/Unternehmen und Organisationen/Standards und - - - - - - Zertifizierung/Zertifizierung und Anerkennung/Zertifizierung von Produkten/Zertifizierung nach - - - TR/Pruefstellen Auditoren/Liste_TR Pruefstellen/Liste_TR Pruefstellen_node.html 
+Dieser Prozess wird vom jeweiligen Hersteller einer TR-ESOR-Middleware beantragt und von zwei separaten Institutionen durchgeführt:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- Eine vom BSI anerkannte Prüfstelle führt als sachverständige Stelle die Evaluierung des Softwareproduktes auf Basis der vom BSI vorgegebenen Prüfspezifikationen durch und erfasst die Ergebnisse anhand eines Prüfberichts und Prüfprotokolls oder mehrerer Prüfprotokolle.
 
-8 
+- Das BSI als unabhängige Zertifizierungsstelle überprüft die Protokolle und Berichte und nutzt diese als Entscheidungsgrundlage für die Ausstellung eines Zertifikats.
 
-4 Weitere Informationen zur IT-Sicherheit 
+Ein Zertifikat aus einem erfolgreichen Zertifizierungsprozess kann vom Hersteller genutzt werden, um die Konformität des jeweiligen Softwareproduktes mit den hohen Anforderungen der TR-ESOR nachzuweisen. Für Anwendende der Software dient ein solches Zertifikat somit als hilfreiches Auswahlkriterium. Ein zertifiziertes TR-ESOR-Produkt ist eine Lösung, die eine beweiswerterhaltende Aufbewahrung von elektronischen Daten und Dokumenten ermöglicht. Aus diesem Grund empfiehlt das BSI grundsätzlich den Einsatz zertifizierter Lösungen.
 
-## 4 Weitere Informationen zur IT-Sicherheit 
+Eine Liste aller vom BSI zertifizierten Softwareprodukte zur Beweiswerterhaltung kryptografisch signierter Dokumente ist öffentlich auf der Website des BSI einsehbar $ ^{10} $ . Weitere Informationen zur Zertifizierung sind dort ebenfalls vorzufinden $ ^{11} $ , ebenso wie eine Liste der anerkannten Prüfstellen $ ^{12} $ .
 
-Der Erwerb und Betrieb eines zertifizierten TR-ESOR-Systems bietet, wie zuvor beschrieben, bereits eine ganze Reihe an Vorteilen für die nutzende Behörde. Die Sicherheit hängt jedoch auch zu wesentlichen Teilen von der Sicherheit benachbarter Systeme ab. In [TR-ESOR] wird dies in Kapitel 8 „Sicherheitskonzept“ ausführlicher dargestellt. Das Sicherheitskonzept beinhaltet Maßnahmen und Vorkehrungen zur Gewährleistung der Schutzziele Vertraulichkeit, Integrität und Verfügbarkeit sowie der beiden abgeleiteten Sicherheitsziele Authentizität und Verbindlichkeit. Abschnitt 8.2.1 führt aus: „ _Vor dem Einrichten einer elektronischen (beweiswerterhaltenden) Langzeitspeicherung mit dem Fokus auf dem Beweiswerterhalt muss ein die technischen Systeme und sämtliche relevanten Prozesse abdeckendes IT-Sicherheitskonzept basierend auf einer standardisierten Methodik erstellt und mit der Inbetriebnahme umgesetzt werden._ “ Genannt wird konkret der [BSI IT-Grundschutz]. Eine erste Einführung in den IT-Grundschutz bietet das Dokument _„Informationssicherheit mit System - Der IT-Grundschutz des BSI“_[13] . Ziel ist die Implementierung eines Managementsystems für Informationssicherheit auf Basis der BSI Standards 200-1 „ _Managementsysteme für Informationssicherheit“_ , 200-2 _„IT-Grundschutz-Methodik“_ , 200-3: _„Risikomanagement“_ und 200-4 _„Business Continuity Management“_ . Hervorzuheben ist besonders der Baustein OPS.1.2.2 Archivierung, der sich konkret mit der in diesem Dokument beschriebenen Thematik befasst. 
+$ ^{10} $  Diese Liste ist im Internet unter https://www.bsi.bund.de/dok/6618080 einsehbar
 
-Die Umsetzung des IT-Grundschutzes wird für Behörden und Institutionen der öffentlichen Verwaltung grundsätzlich empfohlen. Für Behörden des Bundes ist sie obligatorisch und stellt damit keine zusätzliche Anforderung dar. 
+11 https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Zertifizierung-und-Anerkennung/zertifizierung-und-anerkennung_node.html
 
-TR-ESOR kann weiterhin auch als Komponente in einen (qualifizierten) Vertrauensdienst zur Bewahrung eingesetzt werden. Für diese Vertrauensdiensteanbieter gelten jedoch weitergehende Anforderungen. Sie müssen sich auf Basis der ETSI Standards [ETSI EN 319 401] und [ETSI TS 119 511] zertifizieren lassen. Die in dem Rahmen der Zertifizierung genutzten Prüfkriterien liegen in zwei Teilen vor und umfassen dabei sowohl allgemeine Prüfkriterien für alle Vertrauensdienste nach ETSI EN 319 401 [TSP1] als auch Prüfkriterien für Bewahrungsdienste nach ETSI TS 119 511 [TSP2]. Dabei führt ein zertifiziertes TR-ESOR-Produkt als Komponente in einem Bewahrungsdienst zu Prüferleichterungen. 
+12 https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Zertifizierung- und-Anerkennung/Zertifizierung-von-Produkten/Zertifizierung-nach-TR/Pruefstellen-Auditoren/Liste_TR-Pruefstellen/Liste_TR-Pruefstellen_node.html
 
-Zusammenfassend lässt sich feststellen, dass der Betrieb eines TR-ESOR-System von fachkundigem Personal geplant und durchgeführt werden muss. Es kommen jedoch bekannte und bewährte Mittel zum Einsatz, für die bereits fertige Konzepte verfügbar sind. Weiterführende Informationen findet der geneigte Leser in der „Leitlinie für die beweiswerterhaltende Aufbewahrung gemäß BSI TR-03125 TR-ESOR“ [TR-ESOR-LEIT]– darin findet sich auch eine Übersicht über alle weiteren TR-ESOR Dokumente. 
+<!-- page: 8 -->
 
-> 13 https://www.bsi.bund.de/grundschutz 
+## 4 Weitere Informationen zur IT-Sicherheit
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Der Erwerb und Betrieb eines zertifizierten TR-ESOR-Systems bietet, wie zuvor beschrieben, bereits eine ganze Reihe an Vorteilen für die nutzende Behörde. Die Sicherheit hängt jedoch auch zu wesentlichen Teilen von der Sicherheit benachbarter Systeme ab. In [TR-ESOR] wird dies in Kapitel 8 „Sicherheitskonzept“ ausführlicher dargestellt. Das Sicherheitskonzept beinhaltet Maßnahmen und Vorkehrungen zur Gewährleistung der Schutzziele Vertraulichkeit, Integrität und Verfügbarkeit sowie der beiden abgeleiteten Sicherheitsziele Authentizität und Verbindlichkeit. Abschnitt 8.2.1 führt aus: „Vor dem Einrichten einer elektronischen (beweiswerterhaltenden) Langzeitspeicherung mit dem Fokus auf dem Beweiswerterhalt muss ein die technischen Systeme und sämtliche relevanten Prozesse abdeckendes IT-Sicherheitskonzept basierend auf einer standardisierten Methodik erstellt und mit der Inbetriebnahme umgesetzt werden.“ Genannt wird konkret der [BSI IT-Grundschutz]. Eine erste Einführung in den IT-Grundschutz bietet das Dokument „Informationssicherheit mit System - Der IT-Grundschutz des BSI“ $ ^{13} $ . Ziel ist die Implementierung eines Managementsystems für Informationssicherheit auf Basis der BSI Standards 200-1 „Managementsysteme für Informationssicherheit“, 200-2 „IT-Grundschutz-Methodik“, 200-3: „Risikomanagement“ und 200-4 „Business Continuity Management“. Hervorzuheben ist besonders der Baustein OPS.1.2.2 Archivierung, der sich konkret mit der in diesem Dokument beschriebenen Thematik befasst.
 
-9 
+Die Umsetzung des IT-Grundschutzes wird für Behörden und Institutionen der öffentlichen Verwaltung grundsätzlich empfohlen. Für Behörden des Bundes ist sie obligatorisch und stellt damit keine zusätzliche Anforderung dar.
 
-Literaturverzeichnis 
+TR-ESOR kann weiterhin auch als Komponente in einen (qualifizierten) Vertrauensdienst zur Bewahrung eingesetzt werden. Für diese Vertrauensdiensteanbieter gelten jedoch weitergehende Anforderungen. Sie müssen sich auf Basis der ETSI Standards [ETSI EN 319 401] und [ETSI TS 119 511] zertifizieren lassen. Die in dem Rahmen der Zertifizierung genutzten Prüfkriterien liegen in zwei Teilen vor und umfassen dabei sowohl allgemeine Prüfkriterien für alle Vertrauensdienste nach ETSI EN 319 401 [TSP1] als auch Prüfkriterien für Bewahrungsdienste nach ETSI TS 119 511 [TSP2]. Dabei führt ein zertifiziertes TR-ESOR-Produkt als Komponente in einem Bewahrungsdienst zu Prüferleichterungen.
 
-## Literaturverzeichnis 
+Zusammenfassend lässt sich feststellen, dass der Betrieb eines TR-ESOR-System von fachkundigem Personal geplant und durchgeführt werden muss. Es kommen jedoch bekannte und bewährte Mittel zum Einsatz, für die bereits fertige Konzepte verfügbar sind. Weiterführende Informationen findet der geneigte Leser in der „Leitlinie für die beweiswerterhaltende Aufbewahrung gemäß BSI TR-03125 TR-ESOR“ [TR-ESOR-LEIT]-darin findet sich auch eine Übersicht über alle weiteren TR-ESOR Dokumente.
 
-[BSI IT-Grundschutz] BSI, _IT-Grundschutz-Kompendium_ . 2023, https://www.bsi.bund.de/DE/Themen/Unternehmen-undOrganisationen/Standards-und-Zertifizierung/IT-Grundschutz/IT-GrundschutzKompendium/it-grundschutz-kompendium_node.html 
+13 https://www.bsi.bund.de/grundschutz
 
-- [BSI Leitlinie Signatur] BSI _, Leitlinie für digitale Signatur- / Siegel-, Zeitstempelformate sowie technische Beweisdaten (Evidence Record),_ 2020, https://www.bsi.bund.de/tr-esor 
+<!-- page: 9 -->
 
-- [eIDAS-VO] Verordnung (EU) Nr. 910/2014 des Europäischen Parlaments und des Rates vom 23. Juli 2014 über elektronische Identifizierung und Vertrauensdienste für elektronische Transaktionen im Binnenmarkt und zur Aufhebung der Richtlinie 1999/93/EG. 2014 Verordnung (EU) 2024/1183 des Europäischen Parlaments und des Rates vom 11. April 2024 zur Änderung der Verordnung (EU) Nr. 910/2014 im Hinblick auf die - 
+Literaturverzeichnis
 
-- Schaffung des europäischen Rahmens für eine digitale Identität, https://eur lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32024R1183 
+<table><tr><td>[BSI IT-Grundschutz]</td><td>BSI, IT-Grundschutz-Kompendium. 2023,https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/IT-Grundschutz/IT-Grundschutz-Kompendium/it-grundschutz-kompendium_node.html</td></tr><tr><td>[BSI Leitlinie Signatur]</td><td>BSI, Leitlinie für digitale Signatur- / Siegel-, Zeitstempelformate sowie technische Beweisdaten (Evidence Record), 2020, https://www.bsi.bund.de/tr-esor</td></tr><tr><td>[eIDAS-VO]</td><td>Verordnung (EU) Nr. 910/2014 des Europäischen Parlaments und des Rates vom 23. Juli 2014 über elektronische Identifizierung und Vertrauensdienste für elektronische Transaktionen im Binnenmarkt und zur Aufhebung der Richtlinie 1999/93/EG. 2014Verordnung (EU) 2024/1183 des Europäischen Parlaments und des Rates vom 11. April 2024 zur Änderung der Verordnung (EU) Nr. 910/2014 im Hinblick auf die Schaffung des europäischen Rahmens für eine digitale Identität, https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32024R1183</td></tr><tr><td>[eGovG]</td><td>E-Government-Gesetz vom 25. Juli 2013 (BGBl. I S. 2749), das zuletzt durch Artikel 2 des Gesetzes vom 19. Juli 2024 (BGBl. 2024 I Nr. 245) geändert worden ist</td></tr><tr><td>[ETSI EN 319 401]</td><td>ETSI, ETSI TS 119 511 - Electronic Signatures and Infrastructures (ESI) - Policy and security requirements for trust service providers providing long-term preservation of digital signatures or general data using digital signature techniques, 2021, https://www.etsi.org/deliver/etsi_en/319400_319499/319401/02.03.01_60/en_319401v020301p.pdf</td></tr><tr><td>[ETSI TS 119 511]</td><td>ETSI, ETSI EN 319 401 -Electronic Signatures and Infrastructures (ESI)- General Policy Requirements for Trust Service Providers, 2021, https://www.etsi.org/deliver/etsi_ts/119500_119599/119511/01.01.01_60/ts_119511v010101p.pdf</td></tr><tr><td>[RFC 4998]</td><td>T. Gondrom, R. Brandner, U. Pordesch, Request for Comments 4998 „Evidence Record Syntax“, 2007, https://datatracker.ietf.org/doc/html/rfc4998</td></tr><tr><td>[TR-ESOR]</td><td>BSI, BSI TR-03125 Beweiswerterhaltung kryptographisch signierter Dokumente (TR-ESOR), 2022, Bonn, https://www.bsi.bund.de/tr-esor</td></tr><tr><td>[TR-ESOR-E]</td><td>BSI, BSI TR-03125 Beweiswerterhaltung kryptographisch signierter Dokumente (TR-ESOR): Anlage TR-ESOR-E: Konkretisierung der Schnittstellen auf Basis des eCard-API-Frameworks und ETSI TS 119 512, V1.3“, 2022, Bonn, https://www.bsi.bund.de/tr-esor</td></tr><tr><td>[TR-ESOR-ERS]</td><td>BSI, BSI TR-03125 Beweiswerterhaltung kryptographisch signierter Dokumente (TR-ESOR): Anlage TR-ESOR-E: Konkretisierung der Schnittstellen auf Basis des eCard-API-Frameworks und ETSI TS 119 512, V1.3, 2022, Bonn, https://www.bsi.bund.de/tr-esor</td></tr><tr><td>[TR-ESOR-F]</td><td>BSI, BSI TR-03125 Beweiswerterhaltung kryptographisch signierter Dokumente (TR-ESOR): Anlage TR-ESOR-ERS Evidence Record gemäß RFC4998 und RFC6283, V1.3, 2022, Bonn, https://www.bsi.bund.de/tr-esor</td></tr><tr><td>[TR-ESOR-LEIT]</td><td>BSI, Leitlinie für die beweiswerterhaltende Aufbewahrung gemäß BSI TR-03125 TR-ESOR – Eine Handlungshilfe für Behörden und Unternehmen, 2021, Bonn, https://www.bsi.bund.de/tr-esor</td></tr></table>
 
-- [eGovG] E-Government-Gesetz vom 25. Juli 2013 (BGBl. I S. 2749), das zuletzt durch Artikel 2 des Gesetzes vom 19. Juli 2024 (BGBl. 2024 I Nr. 245) geändert worden ist 
+<!-- page: 10 -->
 
-- [ETSI EN 319 401] ETSI, _ETSI TS 119 511 - Electronic Signatures and Infrastructures (ESI) - Policy and security requirements for trust service providers providing long-term preservation of digital signatures or general data using digital signature techniques_ , 2021, https://www.etsi.org/deliver/etsi_en/319400_319499/319401/02.03.01_60/en_31940 1v020301p.pdf 
-
-- [ETSI TS 119 511] ETSI, _ETSI EN 319 401 -Electronic Signatures and Infrastructures (ESI)- General Policy Requirements for Trust Service Providers_ , 2021, https://www.etsi.org/deliver/etsi_ts/119500_119599/119511/01.01.01_60/ts_119511 v010101p.pdf 
-
-- [RFC 4998] T. Gondrom, R. Brandner, U. Pordesch, _Request for Comments 4998 „Evidence Record Syntax“_ , 2007, https://datatracker.ietf.org/doc/html/rfc4998 
-
-- [TR-ESOR] BSI, _BSI TR-03125 Beweiswerterhaltung kryptographisch signierter Dokumente (TRESOR)_ , 2022, Bonn, https://www.bsi.bund.de/tr-esor 
-
-- [TR-ESOR-E] BSI, _BSI TR-03125 Beweiswerterhaltung kryptographisch signierter Dokumente (TRESOR): Anlage TR-ESOR-E: Konkretisierung der Schnittstellen auf Basis des eCard-API-_ - 
-
-- _Frameworks und ETSI TS 119 512, V1.3“_ , 2022, Bonn, https://www.bsi.bund.de/tr esor 
-
-- [TR-ESOR-ERS] BSI, _BSI TR-03125 Beweiswerterhaltung kryptographisch signierter Dokumente (TRESOR): Anlage TR-ESOR-E: Konkretisierung der Schnittstellen auf Basis des eCard-APIFrameworks und ETSI TS 119 512, V1.3_ , 2022, Bonn. https://www.bsi.bund.de/tr-esor 
-
-- [TR-ESOR-F] BSI, _BSI TR-03125  Beweiswerterhaltung kryptographisch signierter Dokumente (TRESOR): Anlage TR-ESOR-ERS Evidence Record gemäß RFC4998 und RFC6283, V1.3_ , 2022, Bonn, https://www.bsi.bund.de/tr-esor 
-
-- [TR-ESOR-LEIT] BSI, _Leitlinie für die beweiswerterhaltende Aufbewahrung gemäß BSI TR-03125 TRESOR – Eine Handlungshilfe für Behörden und Unternehmen_ , 2021, Bonn, https://www.bsi.bund.de/tr-esor 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-10 
-
-4 Weitere Informationen zur IT-Sicherheit 
-
-|[TSP1]|BSI,_Criteria for Assessing Trust Service Providers against ETSI Policy Requirements -_|
-|---|---|
-||_Part 1: Assessment Criteria for all TSP - ETSI EN 319 401_, 2019,|
-||https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Technisc|
-||heRichtlinien/TR03125/Assessment-|
-||Handbuch_ETSI_319_401.pdf?__blob=publicationFile&v=3|
-|[TSP2]|BSI,_Criteria for Assessing Trust Service Providers against ETSI Policy Requirements -_|
-||_Part 2: Assessment Criteria providing long-term preservation of digital signatures or_|
-||_general data using digital signature techniques - ETSI TS 119 511_, 2020,|
-||https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Technisc|
-||heRichtlinien/TR03125/Assessment-|
-||Handbuch_ETSI_319_511.pdf?__blob=publicationFile&v=2|
-|[VDG]|Vertrauensdienstegesetz vom 18. Juli 2017 (BGBl. I S. 2745), das durch Artikel 2 des|
-||Gesetzes vom 18. Juli 2017 (BGBl. I S. 2745) geändert worden ist. 2017|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-11 
-
+<table><tr><td>[TSP1]</td><td>BSI, Criteria for Assessing Trust Service Providers against ETSI Policy Requirements - Part 1: Assessment Criteria for all TSP - ETSI EN 319 401, 2019, https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03125/Assessment-Handbuch_ETSI_319_401.pdf?_blob=publicationFile&amp;v=3</td></tr><tr><td>[TSP2]</td><td>BSI, Criteria for Assessing Trust Service Providers against ETSI Policy Requirements - Part 2: Assessment Criteria providing long-term preservation of digital signatures or general data using digital signature techniques - ETSI TS 119 511, 2020, https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03125/Assessment-Handbuch_ETSI_319_511.pdf?_blob=publicationFile&amp;v=2</td></tr><tr><td>[VDG]</td><td>Vertrauensdienstegesetz vom 18. Juli 2017 (BGBl. I S. 2745), das durch Artikel 2 des Gesetzes vom 18. Juli 2017 (BGBl. I S. 2745) geändert worden ist. 2017</td></tr></table>

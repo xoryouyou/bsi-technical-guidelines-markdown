@@ -1,2070 +1,1663 @@
-BSI Technical Guideline TR-03121-3 
+---
+source: "tr/TR-03121-3-6_Biometrics_7_0.pdf"
+doc: "TR-03121-3-6_Biometrics_7_0"
+pages: 50
+sha256: "c4ace508ad52180dad7abef22029ab493e0a67208ce505c3e6bfdff218442ebd"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 14
+converted: 2026-12-06
+---
+
+## Inhaltsverzeichnis
+
+- [2.1 Application Profile Multimodal Processing in Immigration Authorities for EES](#2-1-application-profile-multimodal-processing-in-immigration-authorities-for-ees)
+- [2.2.1 Mandatory Process](#2-2-1-mandatory-process)
+- [3 Partial Application Processes](#3-partial-application-processes)
+- [3.1 PAP ACQ-FI-SV-4: Supervised Facial Image Acquisition](#3-1-pap-acq-fi-sv-4-supervised-facial-image-acquisition)
+- [3.1.1 Process](#3-1-1-process)
+- [3.1.1.1 Interface Requirements](#3-1-1-1-interface-requirements)
+- [3.2.1 Process](#3-2-1-process)
+- [3.2.1.1 Interface Requirements](#3-2-1-1-interface-requirements)
+- [3.2.2 PAP Task ACQ-FPS-SV-1: Capture Slap Supervised](#3-2-2-pap-task-acq-fps-sv-1-capture-slap-supervised)
+- [3.2.2.1 PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised](#3-2-2-1-pap-task-acq-fpp-sv-2-capture-plain-fingerprint-supervised)
+- [3.3.1 Process](#3-3-1-process)
+- [3.3.2.1 PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised](#3-3-2-1-pap-task-acq-fpp-sv-2-capture-plain-fingerprint-supervised)
+- [3.4 PAP ACQ-FPS-SV-1: Supervised Acquisition Single Slap](#3-4-pap-acq-fps-sv-1-supervised-acquisition-single-slap)
+- [3.4.1 Process](#3-4-1-process)
+- [3.4.2.1 PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised](#3-4-2-1-pap-task-acq-fpp-sv-2-capture-plain-fingerprint-supervised)
+- [4.1 FM Category Acquisition Hardware](#4-1-fm-category-acquisition-hardware)
+- [4.1.2.1.3 Contrast Transfer Function](#4-1-2-1-3-contrast-transfer-function)
+- [4.1.2.1.5 Grey Scale Range of Fingerprint Images](#4-1-2-1-5-grey-scale-range-of-fingerprint-images)
+- [4.2.1 FM AS-FI-DC](#4-2-1-fm-as-fi-dc)
+- [4.2.2 FM AS-FP-MF](#4-2-2-fm-as-fp-mf)
+- [4.2.3.1 Requirements](#4-2-3-1-requirements)
+- [4.2.4.1 Requirements](#4-2-4-1-requirements)
+- [4.2.4.2 Recommendations](#4-2-4-2-recommendations)
+- [4.3.1 FM BIP-FI-APP](#4-3-1-fm-bip-fi-app)
+- [4.3.2.1 Requirements](#4-3-2-1-requirements)
+- [4.4.1 FM QA-FI-GENERIC](#4-4-1-fm-qa-fi-generic)
+- [4.4.2.1 Requirements](#4-4-2-1-requirements)
+- [4.4.3.1 Requirements](#4-4-3-1-requirements)
+- [4.4.3.1.3 Identification of the Best Capture out of Multiple Captures](#4-4-3-1-3-identification-of-the-best-capture-out-of-multiple-captures)
+- [4.4.3.1.4 Thresholds for Plain Fingerprints for Enrolment Purposes](#4-4-3-1-4-thresholds-for-plain-fingerprints-for-enrolment-purposes)
+- [4.4.3.1.5 Thresholds for Plain Control Fingerprints and Fingerprints used for Identification Searches](#4-4-3-1-5-thresholds-for-plain-control-fingerprints-and-fingerprints-used-for-identification-searches)
+- [4.5.1 FM PAD-FP-APP](#4-5-1-fm-pad-fp-app)
+- [4.5.1.1.2 Integration Requirements](#4-5-1-1-2-integration-requirements)
+- [4.6.1 FM COM-FI-GENERIC](#4-6-1-fm-com-fi-generic)
+- [4.6.2 FM COM-FI-IMA](#4-6-2-fm-com-fi-ima)
+- [4.6.3 FM COM-FP-IMA](#4-6-3-fm-com-fp-ima)
+- [4.6.4 FM COM-FP-WSQE](#4-6-4-fm-com-fp-wsqe)
+- [4.7.1 FM O-FI-ALL](#4-7-1-fm-o-fi-all)
+- [4.7.2 FM O-FI-DC](#4-7-2-fm-o-fi-dc)
+- [4.7.3 FM O-FP-ALL](#4-7-3-fm-o-fp-all)
+- [4.7.3.1.1 Operation of Devices](#4-7-3-1-1-operation-of-devices)
+- [4.7.3.1.2 Environmental Requirements](#4-7-3-1-2-environmental-requirements)
+- [4.8.1 FM UI-FI-OP](#4-8-1-fm-ui-fi-op)
+- [4.8.2.1 Requirements](#4-8-2-1-requirements)
+- [4.8.2.2 Recommendations](#4-8-2-2-recommendations)
+- [4.8.3.1 Requirements](#4-8-3-1-requirements)
+- [4.8.3.2 Recommendations](#4-8-3-2-recommendations)
+- [4.9.1 FM LOG-ALL-GENERIC](#4-9-1-fm-log-all-generic)
+- [4.9.2 FM LOG-ALL-IMA](#4-9-2-fm-log-all-ima)
+- [4.9.3.1 Requirements](#4-9-3-1-requirements)
+- [4.9.4.1 Requirements](#4-9-4-1-requirements)
+- [4.10 FM Category Coding](#4-10-fm-category-coding)
+- [4.10.1 FM COD-ALL-EES](#4-10-1-fm-cod-all-ees)
+- [4.10.1.1 Requirements](#4-10-1-1-requirements)
+- [4.10.2.1 Requirements](#4-10-2-1-requirements)
+- [4.10.2.2 Recommendations](#4-10-2-2-recommendations)
+- [4.10.4.1 Requirements](#4-10-4-1-requirements)
+- [4.10.5.1 Requirements](#4-10-5-1-requirements)
+- [4.10.6.1 Requirements on Encoding](#4-10-6-1-requirements-on-encoding)
+- [4.10.7.1 Requirements](#4-10-7-1-requirements)
+- [Bibliography](#bibliography)
 
-## Biometrics for Public Sector Applications 
+<!-- page: 0 -->
 
-Part 3: Application Profiles, Function Modules and Processes 
+BSI Technical Guideline TR-03121-3
 
-Volume 6: Immigration Authorities (IMA) 
+# Biometrics for Public Sector Applications
 
-Version 7.0 
+Part 3: Application Profiles, Function Modules and Processes
 
-Federal Office for Information Security PO Box 20 03 63 53133 Bonn E-Mail: trbiometrics@bsi.bund.de Internet: https://bsi.bund.de © Federal Office for Information Security 2025 
+Volume 6: Immigration Authorities (IMA)
 
-BSI Technical Guideline TR-03121-3 
+Version 7.0
 
-Federal Office for Information Security 
+![Figure](images/image_000000_98428961887f9660.png)
 
-iii 
+<!-- page: 1 -->
 
-Table of Contents 
+Federal Office for Information Security
 
-## Table of Contents 
+PO Box 20 03 63
 
-|1|Volume Immigration Authorities ................................................................................................... 1|
-|---|---|
-|2|Application Profiles ....................................................................................................................... 2|
-|2.1|Application Profile Multimodal Processing in Immigration Authorities for EES ......................... 2|
-|2.2|Application Profile Multimodal Processing in Immigration Authorities for SIS .......................... 3|
-|3|Partial Application Processes .......................................................................................................... 5|
-|3.1|PAP ACQ-FI-SV-4: Supervised Facial Image Acquisition ........................................................... 5|
-|3.2|PAP ACQ-FP442-SV-1: Supervised Acquisition 4-4-2 for Enrolment ......................................... 6|
-|3.3|PAP ACQ-FP4141-SV-1: Supervised Acquisition 4-1-4-1 for Enrolment ................................... 10|
-|3.4|PAP ACQ-FPS-SV-1: Supervised Acquisition Single Slap ......................................................... 13|
-|4|Function Modules ........................................................................................................................ 17|
-|4.1|FM Category Acquisition Hardware ....................................................................................... 17|
-|4.2|FM Category Acquisition Software ........................................................................................ 20|
-|4.3|FM Category Biometric Image Processing .............................................................................. 21|
-|4.4|FM Category Quality Assessment .......................................................................................... 22|
-|4.5|FM Category Presentation Attack Detection .......................................................................... 28|
-|4.6|FM Category Compression .................................................................................................... 30|
-|4.7|FM Category Operation ........................................................................................................ 31|
-|4.8|FM Category User Interface .................................................................................................. 32|
-|4.9|FM Category Logging ............................................................................................................ 34|
-|4.10|FM Category Coding ............................................................................................................. 36|
-||List of Abbreviations .................................................................................................................... 43|
-||Bibliography ................................................................................................................................ 44|
+53133 Bonn
 
+E-Mail: trbiometrics@bsi.bund.de
 
+Internet: https://bsi.bund.de
 
-Federal Office for Information Security 
+© Federal Office for Information Security 2025
 
-iv 
+<!-- page: 3 -->
 
-List of Figures 
+# Table of Contents
 
-## List of Figures 
+1 Volume Immigration Authorities .... 1
 
-2.1. Data Acquisition and Processing at an Immigration Authority ......................................................... 2 2.2. Data Acquisition and Processing at an Immigration Authority ......................................................... 4 3.1. Partial Application Process "Supervised Facial Image Acquisition" .................................................... 5 3.2. Partial Application Process Task "Capture Live Facial Image" ........................................................... 6 3.3. Partial Application Process "Supervised Acquisition 4-4-2 for Enrolment" ........................................ 7 3.4. Partial Application Process Task "Capture Slap Supervised" ............................................................. 9 3.5. Partial Application Process Task "Capture Plain Fingerprint Supervised" ......................................... 10 3.6. Partial Application Process "Supervised Acquisition 4-1-4-1 for Enrolment" .................................... 10 3.7. Partial Application Process Task "Capture Slap Supervised" ............................................................ 12 3.8. Partial Application Process Task "Capture Plain Fingerprint Supervised" ......................................... 13 3.9. Partial Application Process "Supervised Acquisition Slap" .............................................................. 13 3.10.Partial Application Process Task "Capture Slap Supervised" ............................................................ 15 3.11.Partial Application Process Task "Capture Plain Fingerprint Supervised" ......................................... 16 
+2 Application Profiles 2
 
-Federal Office for Information Security 
+2.1 Application Profile Multimodal Processing in Immigration Authorities for EES 2
 
-v 
+2.2 Application Profile Multimodal Processing in Immigration Authorities for SIS 3
 
-List of Figures 
+3 Partial Application Processes .... 5
 
-Federal Office for Information Security 
+3.1 PAP ACQ-FI-SV-4: Supervised Facial Image Acquisition 5
 
-vi 
+3.2 PAP ACQ-FP442-SV-1: Supervised Acquisition 4-4-2 for Enrolment 6
 
-1 Volume Immigration Authorities 
+3.3 PAP ACQ-FP4141-SV-1: Supervised Acquisition 4-1-4-1 for Enrolment 10
 
-## 1 Volume Immigration Authorities 
+3.4 PAP ACQ-FPS-SV-1: Supervised Acquisition Single Slap 13
 
-German Immigration Authorities (IMA) are assigned various tasks, which, among others, include the issuance of resident permits, the renewal of resident permits, or the handling of illegal staying Third-Country Natio nals (TCNs). Using biometrics in these tasks enhances the quality of these tasks and is therefore usually not only legally allowed but even more compulsory. The biometric modalities, which are generally in use, are fin gerprints (flat) and the facial image. Which biometrics are needed in a given use-case heavily depends on the specific use-case and the corresponding legislation. This also applies to usage of the biometrics once they are acquired, which might be an enrolment in identity registers, a 1:1-verification against biometric data in an identity register or in an electronic document, or a 1:n identification in identity registers. 
+4 Function Modules 17
 
-To achieve a uniform level of quality and security across Germany whenever biometric data is used, a stan dardized approach is needed when it comes to the acquisition of biometric for further usage. On the one hand, varying quality in the acquisition of biometrics would inevitably also result in varying quality in the subse quent processes, which should be avoided. On the other hand, a standardized acquisition (quality, data format, etc.) also facilitates standardization of all subsequent steps in public sector applications. 
+4.1 FM Category Acquisition Hardware 17
 
-This Technical Guideline (TR) therefore defines standards for the acquisition of biometric data to be used in applications of the German immigration authorities. Different processes are modelled with the goal, that for each relevant use-cases, a process can be found herein, which meets the specific technical and legal demands. Nevertheless, the decision, which process is to be called in which use-case at which time, is not in the scope of this document. 
+4.2 FM Category Acquisition Software 20
 
-This volume consists out of two Application Profiles (APs), nameley Section 2.1 and Section 2.2 
+4.3 FM Category Biometric Image Processing 21
 
-Federal Office for Information Security 
+4.4 FM Category Quality Assessment 22
 
-1 
+4.5 FM Category Presentation Attack Detection 28
 
-2 Application Profiles 
+4.6 FM Category Compression 30
 
-## 2 Application Profiles 
+4.7 FM Category Operation 31
 
-## 2.1 Application Profile Multimodal Processing in Immigration Authorities for EES 
+4.8 FM Category User Interface 32
 
-## 2.1.1 Mandatory Process 
+4.9 FM Category Logging 34
 
-Figure 2.1 depicts the acquisition process at an Immigration Authority. In general, the biometric data of the applicant SHALL be captured sequentially. Depending on the use-case it is required to acquire fingerprints and / or a facial image of the biometric subject. For all acquisitions enrolment quality SHALL be used in order to simplify the over all processes (e.g. a facial image that has been used for a verification is not needed to be recaptured for an enrolment). 
+4.10 FM Category Coding 36
 
-In the case of fingerprint acquisition for a verification within Entry-Exit System (EES) as Central Identity Re gister (CIR) it would be sufficient to acquire the four flat fingerprints of the slap which is stored within the EES. 
+List of Abbreviations 43
 
-In the case of facial image acquisition a digital camera SHALL be used. 
+Bibliography 44
 
-In the end the acquired biometrics are used for enrolment, verifications and / or identifications within one or multiple CIRs. Within this application profile this is mainly EES. 
+<!-- page: 4 -->
 
+# List of Figures
 
-![](markdown/tr/TR-03121-3-6_Biometrics_7_0/TR-03121-3-6_Biometrics_7_0.pdf-0008-08.png)
+2.1. Data Acquisition and Processing at an Immigration Authority .... 2
 
+2.2. Data Acquisition and Processing at an Immigration Authority .... 4
 
-**----- Start of picture text -----**<br>
-PAP Supervised<br>Acquisition<br>Single Slap<br>Acquire 4 Flat<br>Fingerprints<br>Facial<br>Enrolment in  Verication  Image  Identication<br>CIR against CIR Verication  within CIR<br>Facial Image  against (e)MRTD<br>Start Acquisition  End<br>required Acquire Facial<br>Image with<br>Digital Camera<br>PAP Supervised<br>Facial Image<br>Acquisition<br>**----- End of picture text -----**<br>
+3.1. Partial Application Process "Supervised Facial Image Acquisition" 5
 
+3.2. Partial Application Process Task "Capture Live Facial Image" 6
 
-**Figure 2.1.** Data Acquisition and Processing at an Immigration Authority 
+3.3. Partial Application Process "Supervised Acquisition 4-4-2 for Enrolment" 7
 
-## 2.1.2 Relevant Standards and Conditions 
+3.4. Partial Application Process Task "Capture Slap Supervised" 9
 
-In addition to the legal requirements, further basic directives and standards are applicable: 
+3.5. Partial Application Process Task "Capture Plain Fingerprint Supervised" 10
 
-- [BIB_ISO_19794_FINGER] 
+3.6. Partial Application Process "Supervised Acquisition 4-1-4-1 for Enrolment" 10
 
-- [BIB_ISO_19794_FACE] 
+3.7. Partial Application Process Task "Capture Slap Supervised" 12
 
-## 2.1.3 Mandatory Function Modules 
+3.8. Partial Application Process Task "Capture Plain Fingerprint Supervised" 13
 
-All Function Modules which SHALL be applied for this Application Profile are listed in Table 2.1. All listed Function Modules (separated by commas) are REQUIRED for this Application Profile unless specified other wise. Function Modules separated by slash are alternatives to each other. Function Modules in brackets are RECOMMENDED. 
+3.9. Partial Application Process "Supervised Acquisition Slap" 13
 
-|**Module Category**|**Required Function Modules**|
-|---|---|
-|Acquisition Hardware|FM AH-FI-DC<br>FM AH-FP-OPT|
+3.10. Partial Application Process Task "Capture Slap Supervised" 15
 
+3.11. Partial Application Process Task "Capture Plain Fingerprint Supervised" 16
 
+<!-- page: 6 -->
 
-Federal Office for Information Security 
+# 1 Volume Immigration Authorities
 
-2 
+German Immigration Authorities (IMA) are assigned various tasks, which, among others, include the issuance of resident permits, the renewal of resident permits, or the handling of illegal staying Third-Country Nationals (TCNs). Using biometrics in these tasks enhances the quality of these tasks and is therefore usually not only legally allowed but even more compulsory. The biometric modalities, which are generally in use, are fingerprints (flat) and the facial image. Which biometrics are needed in a given use-case heavily depends on the specific use-case and the corresponding legislation. This also applies to usage of the biometrics once they are acquired, which might be an enrolment in identity registers, a 1:1-verification against biometric data in an identity register or in an electronic document, or a 1:n identification in identity registers.
 
-2 Application Profiles 
+To achieve a uniform level of quality and security across Germany whenever biometric data is used, a standardized approach is needed when it comes to the acquisition of biometric for further usage. On the one hand, varying quality in the acquisition of biometrics would inevitably also result in varying quality in the subsequent processes, which should be avoided. On the other hand, a standardized acquisition (quality, data format, etc.) also facilitates standardization of all subsequent steps in public sector applications.
 
-|**Module Category**|**Required Function Modules**|
-|---|---|
-|Acquisition Software|FM AS-FI-DC<br>FM AS-FP-MF,<br>FM AS-FP-SLP,<br>FM AS-FP-SF|
-|Biometric Image Processing|FM BIP-FI-APP<br>FM BIP-FP-APP|
-|Quality Assessment|FM QA-FI-GENERIC,<br>FM QA-FI-IMA<br>FM QA-FP-APP|
-|Presentation Attack Detection|FM PAD-FP-APP|
-|Coding|FM COD-ALL-IMA,<br>FM COD-ALL-EES<br>FM COD-FI-GENERIC,<br>FM COD-FI-EES<br>FM COD-FP-EES|
-|Compression|FM COM-FI-GENERIC,<br>FM COM-FI-IMA<br>FM COM-FP-IMA,<br>FM COM-FP-WSQE|
-|Operation|FM O-FI-ALL,<br>FM O-FI-DC<br>FM O-FP-ALL|
-|User Interface|FM UI-FI-OP<br>FM UI-FP-OP,<br>FM UI-FP-BSJ|
-|Reference Storage|-|
-|Biometric Comparison|-|
-|Logging|FM LOG-ALL-GENERIC,<br>FM LOG-ALL-IMA<br>FM LOG-FI-GENERIC<br>FM LOG-FP-GENERIC|
-|Evaluation|Will be amended in a future version of this TR.|
+This Technical Guideline (TR) therefore defines standards for the acquisition of biometric data to be used in applications of the German immigration authorities. Different processes are modelled with the goal, that for each relevant use-cases, a process can be found herein, which meets the specific technical and legal demands. Nevertheless, the decision, which process is to be called in which use-case at which time, is not in the scope of this document.
 
+This volume consists out of two Application Profiles (APs), nameley ▶Section 2.1 and ▶Section 2.2
 
+<!-- page: 7 -->
 
-**Table 2.1** Required Function Modules for Application Profile Multimodal Processing in Immigration Authorities for EES 
+# 2 Application Profiles
 
-## 2.1.4 Mandatory Partial Application Processes 
+## 2.1 Application Profile Multimodal Processing in Immigration Authorities for EES
 
-All Partial Application Processes and Tasks which SHALL be applied for this Application Profile are listed in Table 2.2. All listed Processes (separated by commas) are REQUIRED for this Application Profile unless specified otherwise. Processes separated by slash are alternatives to each other. 
+### 2.1.1 Mandatory Process
 
-|**No.**|**Required Partial Application Process**|
-|---|---|
-|1|PAP ACQ-FI-SV-4: Supervised Facial Image Acquisition|
-|2|PAP ACQ-FPS-SV-1: Supervised Acquisition Single Slap|
+Figure 2.1 depicts the acquisition process at an Immigration Authority. In general, the biometric data of the applicant SHALL be captured sequentially. Depending on the use-case it is required to acquire fingerprints and / or a facial image of the biometric subject. For all acquisitions enrolment quality SHALL be used in order to simplify the over all processes (e.g. a facial image that has been used for a verification is not needed to be recaptured for an enrolment).
 
+In the case of fingerprint acquisition for a verification within Entry-Exit System (EES) as Central Identity Register (CIR) it would be sufficient to acquire the four flat fingerprints of the slap which is stored within the EES.
 
+In the case of facial image acquisition a digital camera SHALL be used.
 
-**Table 2.2** Required Partial Application Processes Application Profile Multimodal Processing in Immigration Authorities for EES 
+In the end the acquired biometrics are used for enrolment, verifications and / or identifications within one or multiple CIRs. Within this application profile this is mainly EES.
 
-## 2.2 Application Profile Multimodal Processing in Immigration Authorities for SIS 
+![Figure](images/image_000001_19bec7f2e4eb55c1.png)
 
-## 2.2.1 Mandatory Process 
+### 2.1.2 Relevant Standards and Conditions
 
-Figure 2.2 depicts the acquisition process at an Immigration Authority. The acquisition of ten flat finger prints of the biometric subject SHALL be conducted. For all acquisitions enrolment quality SHALL be used in order to simplify the over all processes (e.g. a set of fingerprints that has been used for a verification within Schengen Information System (SIS) is not needed to be recaptured for an enrolment later). 
+In addition to the legal requirements, further basic directives and standards are applicable:
 
-In the end the acquired biometrics are used for enrolment, verifications and / or identifications within one or multiple CIRs. Within this application profile this is mainly SIS. 
+• [BIB_ISO_19794_FINGER]
 
-Federal Office for Information Security 
+• [BIB_ISO_19794_FACE]
 
-3 
+### 2.1.3 Mandatory Function Modules
 
-2 Application Profiles 
+All Function Modules which SHALL be applied for this Application Profile are listed in ▶Table 2.1. All listed Function Modules (separated by commas) are REQUIRED for this Application Profile unless specified otherwise. Function Modules separated by slash are alternatives to each other. Function Modules in brackets are RECOMMENDED.
 
+<table><tr><td>Module Category</td><td>Required Function Modules</td></tr><tr><td>Acquisition Hardware</td><td>▶FM AH-FI-DC▶FM AH-FP-OPT</td></tr></table>
 
-![](markdown/tr/TR-03121-3-6_Biometrics_7_0/TR-03121-3-6_Biometrics_7_0.pdf-0010-01.png)
+<!-- page: 8 -->
 
+<table><tr><td>Module Category</td><td>Required Function Modules</td></tr><tr><td>Acquisition Software</td><td>▶FM AS-FI-DC▶FM AS-FP-MF, ▶FM AS-FP-SLP, ▶FM AS-FP-SF</td></tr><tr><td>Biometric Image Processing</td><td>▶FM BIP-FI-APP▶FM BIP-FP-APP</td></tr><tr><td>Quality Assessment</td><td>▶FM QA-FI-GENERIC, ▶FM QA-FI-IMA▶FM QA-FP-APP</td></tr><tr><td>Presentation Attack Detection</td><td>▶FM PAD-FP-APP</td></tr><tr><td>Coding</td><td>▶FM COD-ALL-IMA, ▶FM COD-ALL-EES▶FM COD-FI-GENERIC, ▶FM COD-FI-EES▶FM COD-FP-EES</td></tr><tr><td>Compression</td><td>▶FM COM-FI-GENERIC, ▶FM COM-FI-IMA▶FM COM-FP-IMA, ▶FM COM-FP-WSQE</td></tr><tr><td>Operation</td><td>▶FM O-FI-ALL, ▶FM O-FI-DC▶FM O-FP-ALL</td></tr><tr><td>User Interface</td><td>▶FM UI-FI-OP▶FM UI-FP-OP, ▶FM UI-FP-BSJ</td></tr><tr><td>Reference Storage</td><td>-</td></tr><tr><td>Biometric Comparison</td><td>-</td></tr><tr><td>Logging</td><td>▶FM LOG-ALL-GENERIC, ▶FM LOG-ALL-IMA▶FM LOG-FI-GENERIC▶FM LOG-FP-GENERIC</td></tr><tr><td>Evaluation</td><td>Will be amended in a future version of this TR.</td></tr></table>
 
-**----- Start of picture text -----**<br>
-PAP Supervised Acquisition 4-4-2 for<br>Enrolment / PAP Supervised<br>Acquisition 4-1-4-1 for Enrolment<br>Acquire 10 Flat  Enrolment in  Verication  Identication<br>Fingerprints CIR against CIR within CIR<br>Start End<br>**----- End of picture text -----**<br>
+Table 2.1 Required Function Modules for Application Profile Multimodal Processing in Immigration Authorities for EES
 
+# 2.1.4 Mandatory Partial Application Processes
 
-**Figure 2.2.** Data Acquisition and Processing at an Immigration Authority 
+All Partial Application Processes and Tasks which SHALL be applied for this Application Profile are listed in ▶Table 2.2. All listed Processes (separated by commas) are REQUIRED for this Application Profile unless specified otherwise. Processes separated by slash are alternatives to each other.
 
-## 2.2.2 Relevant Standards and Conditions 
+<table><tr><td>No.</td><td>Required Partial Application Process</td></tr><tr><td>1</td><td>▶PAP ACQ-FI-SV-4: Supervised Facial Image Acquisition</td></tr><tr><td>2</td><td>▶PAP ACQ-FPS-SV-1: Supervised Acquisition Single Slap</td></tr></table>
 
-In addition to the legal requirements, further basic directives and standards are applicable: [BIB_ISO_19794_FINGER] 
+Table 2.2 Required Partial Application Processes Application Profile Multimodal Processing in Immigration Authorities for EES
 
-## 2.2.3 Mandatory Function Modules 
+# 2.2 Application Profile Multimodal Processing in Immigration Authorities for SIS
 
-All Function Modules which SHALL be applied for this Application Profile are listed in Table 2.3. All listed Function Modules (separated by commas) are REQUIRED for this Application Profile unless specified other wise. Function Modules separated by slash are alternatives to each other. Function Modules in brackets are RECOMMENDED. 
+## 2.2.1 Mandatory Process
 
-|**Module Category**|**Required Function Modules**|
-|---|---|
-|Acquisition Hardware|FM AH-FP-OPT|
-|Acquisition Software|FM AS-FP-MF,<br>FM AS-FP-SLP,<br>FM AS-FP-SF|
-|Biometric Image Processing|FM BIP-FP-APP|
-|Quality Assessment|FM QA-FP-APP|
-|Presentation Attack Detection|FM PAD-FP-APP|
-|Coding|FM COD-ALL-IMA,<br>FM COD-ALL-GSAT3,<br>FM COD-FP-GSAT3|
-|Compression|FM COM-FP-IMA,<br>FM COM-FP-WSQE|
-|Operation|FM O-FP-ALL|
-|User Interface|FM UI-FP-OP,<br>FM UI-FP-BSJ|
-|Reference Storage|-|
-|Biometric Comparison|-|
-|Logging|FM LOG-ALL-GENERIC,<br>FM LOG-ALL-IMA,<br>FM LOG-FP-GENERIC|
-|Evaluation|Will be amended in a future version of this TR.|
+▶ Figure 2.2 depicts the acquisition process at an Immigration Authority. The acquisition of ten flat fingerprints of the biometric subject SHALL be conducted. For all acquisitions enrolment quality SHALL be used in order to simplify the over all processes (e.g. a set of fingerprints that has been used for a verification within Schengen Information System (SIS) is not needed to be recaptured for an enrolment later).
 
+In the end the acquired biometrics are used for enrolment, verifications and / or identifications within one or multiple CIRs. Within this application profile this is mainly SIS.
 
+<!-- page: 9 -->
 
-**Table 2.3** Required Function Modules for Application Profile Multimodal Processing in Immigration Authorities for SIS 
+![Figure](images/image_000002_5d9006b7f6b85900.png)
 
-## 2.2.4 Mandatory Partial Application Processes 
+# 2.2.2 Relevant Standards and Conditions
 
-All Partial Application Processes and Tasks which SHALL be applied for this Application Profile are listed in Table 2.4. All listed Processes (separated by commas) are REQUIRED for this Application Profile unless specified otherwise. Processes separated by slash are alternatives to each other. 
+In addition to the legal requirements, further basic directives and standards are applicable: [BIB_ISO_19794_FINGER]
 
-|**No.**|**Required Partial Application Process**|
-|---|---|
-|1|PAP ACQ-FP442-SV-1: Supervised Acquisition 4-4-2 for Enrolment /<br>PAP ACQ-FP4141-SV-1: Supervised Acquisi<br>tion 4-1-4-1 for Enrolment|
+# 2.2.3 Mandatory Function Modules
 
+All Function Modules which SHALL be applied for this Application Profile are listed in ▶Table 2.3. All listed Function Modules (separated by commas) are REQUIRED for this Application Profile unless specified otherwise. Function Modules separated by slash are alternatives to each other. Function Modules in brackets are RECOMMENDED.
 
+<table><tr><td>Module Category</td><td>Required Function Modules</td></tr><tr><td>Acquisition Hardware</td><td>▶FM AH-FP-OPT</td></tr><tr><td>Acquisition Software</td><td>▶FM AS-FP-MF, ▶FM AS-FP-SLP, ▶FM AS-FP-SF</td></tr><tr><td>Biometric Image Processing</td><td>▶FM BIP-FP-APP</td></tr><tr><td>Quality Assessment</td><td>▶FM QA-FP-APP</td></tr><tr><td>Presentation Attack Detection</td><td>▶FM PAD-FP-APP</td></tr><tr><td>Coding</td><td>▶FM COD-ALL-IMA, ▶FM COD-ALL-GSAT3, ▶FM COD-FP-GSAT3</td></tr><tr><td>Compression</td><td>▶FM COM-FP-IMA, ▶FM COM-FP-WSQE</td></tr><tr><td>Operation</td><td>▶FM O-FP-ALL</td></tr><tr><td>User Interface</td><td>▶FM UI-FP-OP, ▶FM UI-FP-BSJ</td></tr><tr><td>Reference Storage</td><td>-</td></tr><tr><td>Biometric Comparison</td><td>-</td></tr><tr><td>Logging</td><td>▶FM LOG-ALL-GENERIC, ▶FM LOG-ALL-IMA, ▶FM LOG-FP-GENERIC</td></tr><tr><td>Evaluation</td><td>Will be amended in a future version of this TR.</td></tr></table>
 
-**Table 2.4** Required Partial Application Profile Multimodal Processing in Immigration Authorities for SIS 
+Table 2.3 Required Function Modules for Application Profile Multimodal Processing in Immigration Authorities for SIS
 
-Federal Office for Information Security 
+# 2.2.4 Mandatory Partial Application Processes
 
-4 
+All Partial Application Processes and Tasks which SHALL be applied for this Application Profile are listed in ▶Table 2.4. All listed Processes (separated by commas) are REQUIRED for this Application Profile unless specified otherwise. Processes separated by slash are alternatives to each other.
 
-3 Partial Application Processes 
+<table><tr><td>No.</td><td>Required Partial Application Process</td></tr><tr><td>1</td><td>▶PAP ACQ-FP442-SV-1: Supervised Acquisition 4-4-2 for Enrolment / ▶PAP ACQ-FP4141-SV-1: Supervised Acquisition 4-1-4-1 for Enrolment</td></tr></table>
 
-## 3 Partial Application Processes 
+Table 2.4 Required Partial Application Profile Multimodal Processing in Immigration Authorities for SIS
 
-The Partial Application Processes (PAPs) specified by the following sections provide process specifications of basic biometric processes, e.g. the acquisition, identification or verification of biometrics or the evaluation processes for verification and identification. The PAPs are referenced by the relevant Application Profiles and are part of the overall processes specified therein. 
+<!-- page: 10 -->
 
-A PAP MAY also be a task. A task is a process which functions as a generic reusable building block which is used by another PAP and is not referenced by an Application Profile directly. 
+## 3 Partial Application Processes
 
-The specific Function Modules that SHALL be implemented in the processes of this chapter are specified by the relevant Application Profiles. 
+The Partial Application Processes (PAPs) specified by the following sections provide process specifications of basic biometric processes, e.g. the acquisition, identification or verification of biometrics or the evaluation processes for verification and identification. The PAPs are referenced by the relevant Application Profiles and are part of the overall processes specified therein.
 
-## 3.1 PAP ACQ-FI-SV-4: Supervised Facial Image Acquisition 
+A PAP MAY also be a task. A task is a process which functions as a generic reusable building block which is used by another PAP and is not referenced by an Application Profile directly.
 
-## 3.1.1 Process 
+The specific Function Modules that SHALL be implemented in the processes of this chapter are specified by the relevant Application Profiles.
 
-The facial image acquisition process, refer to Figure 3.1, described by this section requires a supervised si tuation. Note, that the PAP Task ACQ-FI-1: Capture Live Facial Image is used here. The biometric subject's facial image is captured using live enrolment equipment (including a digital camera within a photo studio setup) operated by an operator[1] . 
+## 3.1 PAP ACQ-FI-SV-4: Supervised Facial Image Acquisition
 
-In case the acquisition system detects a face, the facial image capture SHALL be performed automatically. An alternative automatic mode is the automatic facial image capture after a fixed time interval. However, the operator SHALL also have the option to perform the capture manually. For that the automatic capture, which is performed when a face is detected or after a fixed time interval, is disabled. An immediately performed cropping and de-rotation of the face and software quality assessment for the captured facial image ensures its biometric usability. If the quality assessment succeeds positively, the image SHALL be shown to the operator. If the quality is assessed as insufficient and the timeout has not exceeded yet, the system SHALL recapture. If the operator has captured manually, the image SHALL be shown to the operator in any case. In case the timeout has exceeded, the system SHALL identify the best captured facial image and show this image to the operator. The operator SHALL have the option to correct the cropping and de-rotation on the shown image manually. The operator SHALL also have the option to accept the captured facial image. The image is then release to the calling application. This is also the case, if the quality has been assessed as insufficient by the system. In the negative case, the facial image SHALL be discarded, the timeout is reset and a recapture is performed. 
+## 3.1.1 Process
 
-If the timeout exceeds and no facial image has been captured (neither with sufficient nor with insufficient quality), the process terminates without releasing an image. It is the operator's decision to restart the acquisi tion process or to perform other actions. 
+The facial image acquisition process, refer to ▶Figure 3.1, described by this section requires a supervised situation. Note, that the ▶PAP Task ACQ-FI-1: Capture Live Facial Image is used here. The biometric subject's facial image is captured using live enrolment equipment (including a digital camera within a photo studio setup) operated by an operator $ ^{1} $ .
 
-The process SHALL be supervised by an operator. 
+In case the acquisition system detects a face, the facial image capture SHALL be performed automatically. An alternative automatic mode is the automatic facial image capture after a fixed time interval. However, the operator SHALL also have the option to perform the capture manually. For that the automatic capture, which is performed when a face is detected or after a fixed time interval, is disabled. An immediately performed cropping and de-rotation of the face and software quality assessment for the captured facial image ensures its biometric usability. If the quality assessment succeeds positively, the image SHALL be shown to the operator. If the quality is assessed as insufficient and the timeout has not exceeded yet, the system SHALL recapture. If the operator has captured manually, the image SHALL be shown to the operator in any case. In case the timeout has exceeded, the system SHALL identify the best captured facial image and show this image to the operator. The operator SHALL have the option to correct the cropping and de-rotation on the shown image manually. The operator SHALL also have the option to accept the captured facial image. The image is then release to the calling application. This is also the case, if the quality has been assessed as insufficient by the system. In the negative case, the facial image SHALL be discarded, the timeout is reset and a recapture is performed.
 
+If the timeout exceeds and no facial image has been captured (neither with sufficient nor with insufficient quality), the process terminates without releasing an image. It is the operator's decision to restart the acquisition process or to perform other actions.
 
-![](markdown/tr/TR-03121-3-6_Biometrics_7_0/TR-03121-3-6_Biometrics_7_0.pdf-0011-11.png)
+The process SHALL be supervised by an operator.
 
+![Figure](images/image_000003_42a94f195702c0c3.png)
 
-**----- Start of picture text -----**<br>
-No FM QA-FI-GENERIC Process End<br>with insufcient Facial Image(s)  Yes Best Image of Identify without Image<br>quality captured  captured Facial<br>before timeout? Images<br>QA-FI-GENERIC, Manual Cropping &<br>Timeout exceeded PAP Task Capture Live Facial Image BIP-FI-<VL> QA-FI-<VL> Sufcient Quality or Operator  Correction by De-Rotation<br>Captured  Operator Operator accepts<br>Manually? Image?<br>Start to OperatorLive FeedShow  Manual Capture by Face found or Operator Task: CaptureLive Facial Image Rotate to FaceCrop & De- Facial ImageQuality of CapturedAssess No Yes with QA-Results (Best) Image to OperatorShow  No Yes Release Facial Image Default End<br>Reset Timeout<br>**----- End of picture text -----**<br>
+## 3.1.1.1 Interface Requirements
 
+If High Level Biometric Services (HLBS) is used by the system, the "Service Definition Basic Facial Image Acquisition System" of Part 2, Volume 2 of this Technical Guideline SHALL be implemented.
 
-**Figure 3.1.** Partial Application Process "Supervised Facial Image Acquisition" 
+1 See ISO/IEC 19794-5, Annex B for "Best practices for Face Images"
 
-## 3.1.1.1 Interface Requirements 
+<!-- page: 11 -->
 
-If High Level Biometric Services (HLBS) is used by the system, the "Service Definition Basic Facial Image Ac quisition System" of Part 2, Volume 2 of this Technical Guideline SHALL be implemented. 
+# 3.1.2 PAP Task ACQ-FI-1: Capture Live Facial Image
 
-> 1 See ISO/IEC 19794-5, Annex B for "Best practices for Face Images" 
+▶ Figure 3.2 depicts the basic process of a live facial image capture. If the image acquisition is not supervised Presentation Attack Detection (PAD) SHALL be performed $ ^{2} $ . In case of supervised image acquisition PAD is OPTIONAL.
 
-Federal Office for Information Security 
+![Figure](images/image_000004_14b69bad5755d3b2.png)
 
-5 
+# 3.2 PAP ACQ-FP442-SV-1: Supervised Acquisition 4-4-2 for Enrolment
 
-3 Partial Application Processes 
+## 3.2.1 Process
 
-## 3.1.2 PAP Task ACQ-FI-1: Capture Live Facial Image 
+▶ Figure 3.3 depicts the capture process for the 4-4-2 enrolment scenario. Note, that the ▶ PAP Task ACQ-FPS-SV-1: Capture Slap Supervised is used here. The 4-4-2 sequences are described in detail subsequently:
 
-Figure 3.2 depicts the basic process of a live facial image capture. If the image acquisition is not supervised Presentation Attack Detection (PAD) SHALL be performed[2] . In case of supervised image acquisition PAD is OPTIONAL. 
+1. acquire right hand: index finger, middle finger, ring finger, little finger
 
+2. acquire left hand: index finger, middle finger, ring finger, little finger
 
-![](markdown/tr/TR-03121-3-6_Biometrics_7_0/TR-03121-3-6_Biometrics_7_0.pdf-0012-03.png)
+3. thumbs of both hands (simultaneously)
 
+Additional single finger captures are possible for each slap capture. This variant is only RECOMMENDED to be provided by the workflow if a slap capture does not yield to sufficient quality.
 
-**----- Start of picture text -----**<br>
-FM PAD-FI-*<br>Perform PAD<br>OPTIONAL in<br>supervised case<br>No Yes<br>Is acquisition  Yes No<br>supervised?<br>PAD functionality<br>available and<br>congured to be<br>used?<br>Retrieve image<br>from hardware<br>Start End<br>**----- End of picture text -----**<br>
+The process SHALL be supervised by an operator.
 
+2 Note that the requirement for PAD in supervised settings might be subject to transitional arrangements. The final obligation is regulated through the selection of mandatory Function Modules within the respective Application Profiles.
 
-**Figure 3.2.** Partial Application Process Task "Capture Live Facial Image" 
+<!-- page: 12 -->
 
-## 3.2 PAP ACQ-FP442-SV-1: Supervised Acquisition 4-4-2 for Enrolment 
+![Figure](images/image_000005_0eab8c9bcfb3512c.png)
 
-## 3.2.1 Process 
+## 3.2.1.1 Interface Requirements
 
-Figure 3.3 depicts the capture process for the 4-4-2 enrolment scenario. Note, that the PAP Task ACQ-FPSSV-1: Capture Slap Supervised is used here. The 4-4-2 sequences are described in detail subsequently: 
+If HLBS is used by the system, the "Service Definition Fingerprint Acquisition" of Part 2, Volume 2 of this Technical Guideline SHALL be implemented.
 
-1. acquire right hand: index finger, middle finger, ring finger, little finger 
+## 3.2.2 PAP Task ACQ-FPS-SV-1: Capture Slap Supervised
 
-2. acquire left hand: index finger, middle finger, ring finger, little finger 
+▶Figure 3.4 depicts the basic process for a plain supervised slap capture. A plain slap capture can be part of more complex acquisition processes, e.g. a ten finger acquisition by the 4-1-4-1 capture sequence. The plain slap capture is subsequently described in detail. The quality assessment is conducted according to the requirements of the applicable ▶FM Category Quality Assessment. Note, that the ▶PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised is used here.
 
-3. thumbs of both hands (simultaneously) 
+If the biometric subject is physically not capable to place all fingers of the slap on the capture hardware at the same time to achieve a slap image of good quality, the operator can decide to capture each finger of the slap in single finger capture mode. This SHALL be possible during the entire process. Hereby, single finger capture mode refers to the ▶PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised as described below.
 
-Additional single finger captures are possible for each slap capture. This variant is only RECOMMENDED to be provided by the workflow if a slap capture does not yield to sufficient quality. 
+1. The counter variable for the number of attempts for capturing the current slap SHALL be initialized as i = 1.
 
-The process SHALL be supervised by an operator. 
+<!-- page: 13 -->
 
-> 2 Note that the requirement for PAD in supervised settings might be subject to transitional arrangements. The final obligation is regulated through the selection of mandatory Function Modules within the respec tive Application Profiles. 
+2. The slap image SHALL be retrieved from hardware. While the image is retrieved from hardware, PAD SHALL be performed. Note: The operator SHALL have the option to manually conduct the capture of slap(s).
 
-Federal Office for Information Security 
+3. The fingerprints SHALL be segmented and each fingerprint SHALL be quality assessed.
 
-6 
+a. In case the quality of the fingerprints meets the quality requirements defined in the corresponding Quality Assessment (QA) Function Module, the captured slap and the set of segmented fingerprints and parameter data (e.g. quality values) SHALL be temporarily stored.
 
-3 Partial Application Processes 
+b. In case the quality requirements for one or more fingerprints of the slap are not met, the capture SHALL be repeated up to two times (i.e. the acquisition of a single slap consists of a maximum of three capture attempts). The counter SHALL be set to  $ i = i + 1 $ .
 
+4. A uniqueness check SHALL be conducted for the captured slap image to detect the capture of wrong fingers, e.g. due to interchanged hands or multiple acquisition of the same hand or finger. Note, that it is RECOMMENDED to conduct the uniqueness check as early as possible after a fingerprint image is available.
 
-![](markdown/tr/TR-03121-3-6_Biometrics_7_0/TR-03121-3-6_Biometrics_7_0.pdf-0013-01.png)
+a. In case
 
+- the comparison of any fingerprint of the current slap with any previously accepted fingerprint of a previous slap or
 
-**----- Start of picture text -----**<br>
-Note: Previous  PAP Task  Note: In single nger aquistion<br>images of ngers  Capture Slap  mode each nger is captured<br>are discarded Supervised sequentially<br>Capture Plain<br>Choose ngers of Finger (chosen<br>Operator decides to  slap to recapture ngers of right<br>PAP Task  recapture ngers ofslap in single  hand slap)<br>Capture Slap  nger acquisition<br>Supervised mode<br>Capture Plain<br>Right hand ngers available? Finger Supervised<br>Select missing  Yes Capture Slap<br>ngers of  Supervised (right<br>right hand hand ngers) Operator accepts<br>Start No quality or slap is of slap of insufcient<br>sufcient quality<br>Capture Single<br>Choose ngers of Finger (chosen<br>Operator decides to  slap to recapture ngers of left<br>PAP Task  recapture ngers of hand slap)<br>Capture Slap  slap in single<br>Supervised nger acquisition<br>mode<br>Left hand ngers  Capture Plain<br>available? Finger<br>Supervised<br>Select missing  Yes Capture Slap<br>ngers of left  Supervised (left<br>hand hand ngers) Operator accepts<br>No slap of insufcient<br>quality or slap is of<br>sufcient quality<br>Choose thumbs  Capture Single<br>Finger (chosen<br>of slap to<br>PAP Task  Operator decides to recapture thumb(s) of slap in single  recapture thumbs of right hand slap)<br>Capture Slap  nger acquisition<br>Supervised mode<br>Capture Plain<br>Thumb(s)  Finger<br>available? Supervised<br>Yes Capture Slap<br>Supervised<br>(thumb(s)) Operator accepts<br>No slap of insufcient  End<br>quality or slap is of<br>sufcient quality<br>**----- End of picture text -----**<br>
+- the comparison of any fingerprint of the current slap with another fingerprint of the current slap is successful, the uniqueness check SHALL raise a warning.
 
+b. In case the comparisons of all fingerprints of the current slap with all fingerprints of previous slaps are not successful, the uniqueness check SHALL NOT show a warning.
 
-**Figure 3.3.** Partial Application Process "Supervised Acquisition 4-4-2 for Enrolment" 
+5. Generally, a slap classifier SHALL be used for the captured slap image to detect the capture of the wrong slap. It SHALL be configurable to switch the classifier off or in evaluation mode (logging of the result without showing the result/warning to the operator). Note, that the slap classifier is only required for 4 finger slaps. Other acquisitions currently do not require the corresponding FM.
 
-## 3.2.1.1 Interface Requirements 
+a. If the result of the classification concludes that the acquired slap mismatches the expected slap, a warning SHALL be reported.
 
-If HLBS is used by the system, the "Service Definition Fingerprint Acquisition" of Part 2, Volume 2 of this Technical Guideline SHALL be implemented. 
+b. If the result of the classification concludes that the acquired slap matches the expected slap, no warning SHALL be reported.
 
-## 3.2.2 PAP Task ACQ-FPS-SV-1: Capture Slap Supervised 
+If the quality check of the third capture attempt fails (counter i is set to 3), the best of the captured slaps SHALL be identified according to the corresponding QA Function Module and temporarily stored along with the corresponding information.
 
-Figure 3.4 depicts the basic process for a plain supervised slap capture. A plain slap capture can be part of more complex acquisition processes, e.g. a ten finger acquisition by the 4-1-4-1 capture sequence. The plain slap capture is subsequently described in detail. The quality assessment is conducted according to the requi rements of the applicable FM Category Quality Assessment. Note, that the PAP Task ACQ-FPP-SV-2: Cap ture Plain Fingerprint Supervised is used here. 
+The process SHALL be supervised by an operator.
 
-If the biometric subject is physically not capable to place all fingers of the slap on the capture hardware at the same time to achieve a slap image of good quality, the operator can decide to capture each finger of the slap in single finger capture mode. This SHALL be possible during the entire process. Hereby, single finger capture mode refers to the PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised as described below. 
+At the end of the process the operator decides on one of the three options:
 
-1. The counter variable for the number of attempts for capturing the current slap SHALL be initialized as _i_ = 1. 
+1. Use the acquired slap.
 
-Federal Office for Information Security 
+2. Recapture the current slap. The counter SHALL be reset to i = 1.
 
-7 
+3. Restart the total slap acquisition workflow.
 
-3 Partial Application Processes 
+The operator SHALL have the following veto options:
 
-2. The slap image SHALL be retrieved from hardware. While the image is retrieved from hardware, PAD SHALL be performed. Note: The operator SHALL have the option to manually conduct the capture of sla p(s). 
+- Select none of the captured slaps despite sufficient quality.
 
-3. The fingerprints SHALL be segmented and each fingerprint SHALL be quality assessed. 
+- Select a slap of insufficient quality from the acquisition process.
 
-   - a. In case the quality of the fingerprints meets the quality requirements defined in the corresponding Quality Assessment (QA) Function Module, the captured slap and the set of segmented fingerprints and parameter data (e.g. quality values) SHALL be temporarily stored. 
+At any point of the process the operator MAY decide to acquire any finger of the slap individually.
 
-   - b. In case the quality requirements for one or more fingerprints of the slap are not met, the capture SHALL be repeated up to two times (i.e. the acquisition of a single slap consists of a maximum of three capture attempts). The counter SHALL be set to _i_ = _i_ + 1. 
+<!-- page: 14 -->
 
-4. A uniqueness check SHALL be conducted for the captured slap image to detect the capture of wrong fin gers, e.g. due to interchanged hands or multiple acquisition of the same hand or finger. Note, that it is RE COMMENDED to conduct the uniqueness check as early as possible after a fingerprint image is available. 
+![Figure](images/image_000006_274cd4852470eb76.png)
 
-   - a. In case 
+## 3.2.2.1 PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised
 
-      - the comparison of any fingerprint of the current slap with any previously accepted fingerprint of a previous slap or 
+▶ Figure 3.5 depicts the basic supervised capture process for a plain fingerprint capture. A plain fingerprint capture can be part of more complex acquisition processes, e.g. a ten finger acquisition by the 4-1-4-1 capture process. The plain fingerprint capture is described in detail subsequently. The quality assessment is conducted according to the requirements of the applicable ▶ FM Category Quality Assessment.
 
-      - the comparison of any fingerprint of the current slap with another fingerprint of the current slap 
+1. The counter variable for the number of attempts for capturing the current fingerprints SHALL be initialized as i = 1.
 
-is successful, the uniqueness check SHALL raise a warning. 
+2. The fingerprint image SHALL be retrieved from hardware. While the image is retrieved from hardware, PAD SHALL be performed. Note: The operator SHALL have the option to manually conduct the capture of fingerprint(s).
 
-   - b. In case the comparisons of all fingerprints of the current slap with all fingerprints of previous slaps are not successful, the uniqueness check SHALL NOT show a warning. 
+3. The fingerprint SHALL be quality assessed and the captured fingerprint and parameter data (e.g. quality values) SHALL be temporarily stored.
 
-5. Generally, a slap classifier SHALL be used for the captured slap image to detect the capture of the wrong slap. It SHALL be configurable to switch the classifier off or in evaluation mode (logging of the result wi thout showing the result/warning to the operator). Note, that the slap classifier is only required for 4 finger slaps. Other acquisitions currently do not require the corresponding FM. 
+4. In case the quality requirements for the fingerprint are not met, the capture SHALL be repeated up to two times (i.e. the acquisition of a finger consists of a maximum of three capture attempts). The counter SHALL be set to  $ i = i + 1 $ .
 
-   - a. If the result of the classification concludes that the acquired slap mismatches the expected slap, a warning SHALL be reported. 
+5. A uniqueness check SHALL be conducted for the captured fingerprint image to detect the capture of wrong fingers, e.g. due to interchanged hands or multiple acquisition of the same hand or finger. Note: It is RE-COMMENDED to conduct the uniqueness check as early as possible after a fingerprint image is available.
 
-   - b. If the result of the classification concludes that the acquired slap matches the expected slap, no warning SHALL be reported. 
+a. In case the comparison of the current fingerprint with any previously captured fingerprint is successful, the uniqueness check SHALL report a warning.
 
-If the quality check of the third capture attempt fails (counter _i_ is set to 3), the best of the captured slaps SHALL be identified according to the corresponding QA Function Module and temporarily stored along with the corresponding information. 
+b. In case the comparison of the current fingerprint with any previously captured fingerprint is not successful, the uniqueness check SHALL NOT report a warning.
 
-The process SHALL be supervised by an operator. 
+6. The acquired finger prints and the results of PAD, QA and uniqueness check SHALL be displayed to the operator.
 
-At the end of the process the operator decides on one of the three options: 
+If the quality check of the third capture attempt fails (counter i is set to 3), the best of the captured fingerprint images SHALL be identified according to the corresponding QA Function Module and temporarily stored along with the corresponding information.
 
-1. Use the acquired slap. 
+The process SHALL be supervised by an operator.
 
-2. Recapture the current slap. The counter SHALL be reset to _i_ = 1. 
+At the end of the process the operator decides on one of the three options:
 
-3. Restart the total slap acquisition workflow. 
+1. Use the acquired fingerprint.
 
-The operator SHALL have the following veto options: 
+2. Recapture the current fingerprint. The counter SHALL be reset to i = 1.
 
-- Select none of the captured slaps despite sufficient quality. 
+3. Restart the ▶Figure 3.5 acquisition workflow.
 
-- Select a slap of insufficient quality from the acquisition process. 
+The operator SHALL have the following veto options:
 
-At any point of the process the operator MAY decide to acquire any finger of the slap individually. 
+- Select none of the captured fingerprints despite sufficient quality.
 
-Federal Office for Information Security 
+<!-- page: 15 -->
 
-8 
+- Select a fingerprint of insufficient quality from the acquisition process.
 
-3 Partial Application Processes 
+![Figure](images/image_000007_ee43ab1daf627e3f.png)
 
+# 3.3 PAP ACQ-FP4141-SV-1: Supervised Acquisition 4-1-4-1 for Enrolment
 
-![](markdown/tr/TR-03121-3-6_Biometrics_7_0/TR-03121-3-6_Biometrics_7_0.pdf-0015-01.png)
+## 3.3.1 Process
 
+▶ Figure 3.6 depicts the acquisition process for 4-1-4-1 the enrolment scenarios. Note, that the ▶PAP Task ACQ-FPS-SV-1: Capture Slap Supervised is used here. The 4-1-4-1 sequence is described in detail subsequently:
 
-**----- Start of picture text -----**<br>
-Discard<br>all Previously  Set i = 1<br>The operator SHALL have the option to  Acquired Images Case B: The operator  Case A: The<br>manually conduct the capture of slap(s) decides to recapture the  operator decides<br>FM QA-FP-APP Here, no sufcient  Show acquired FP images and results of PAD, uniqueness check and slap classication current slap.FM UI-FP-OP Case B to use the acquired slap<br>from hardwareRetrieve slap  Slap quality sufcient? quality implies i=3 4 Finger Slap captured?<br>Initialize variable Assess Quality of Yes Uniqueness  No Show all acquired  Case A Default End<br>Start i = 1 Slap Check information to<br>No FM QA-FP-APP FM AS-FP-SLP the operator<br>Perform PAD Yes<br>Set i = i + 1 No i = 3? Yes of Captured SlapsBest SlapIdentiy Classify Slap Case C: The operator decides to restart the total slap acquisition workow. Case CRestart total slap acquisition workow<br>This is only relevant for<br>application proles where 4<br>nger slaps are expected.<br>Acquire each<br>nger(s) of slap in<br>In case difculties occur in the process  single nger<br>(e.g. biometric subject is not capable to  acquisition mode<br>place ngers of slap on scanner) switch<br>to single nger acquisition mode.<br>PAP Task Capture Plain<br>Finger Supervised<br>**----- End of picture text -----**<br>
+1. capture right hand: index finger, middle finger, ring finger, little finger
 
+2. capture right hand: thumb
 
-**Figure 3.4.** Partial Application Process Task "Capture Slap Supervised" 
+3. capture left hand: index finger, middle finger, ring finger, little finger
 
-## 3.2.2.1 PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised 
+4. capture left hand: thumb
 
-Figure 3.5 depicts the basic supervised capture process for a plain fingerprint capture. A plain fingerprint capture can be part of more complex acquisition processes, e.g. a ten finger acquisition by the 4-1-4-1 capture process. The plain fingerprint capture is described in detail subsequently. The quality assessment is conducted according to the requirements of the applicable FM Category Quality Assessment. 
+Additional single finger captures are possible for the slaps. This variant is only RECOMMENDED, IF a slap capture does not yield to sufficient quality.
 
-1. The counter variable for the number of attempts for capturing the current fingerprints SHALL be initia lized as _i_ = 1. 
+The process SHALL be supervised by an operator.
 
-2. The fingerprint image SHALL be retrieved from hardware. While the image is retrieved from hardware, PAD SHALL be performed. Note: The operator SHALL have the option to manually conduct the capture of fingerprint(s). 
+![Figure 3.5. Partial Application Process Task "Capture Plain Fingerprint Supervised"](images/image_000008_3545224f595f169f.png)
 
-3. The fingerprint SHALL be quality assessed and the captured fingerprint and parameter data (e.g. quality values) SHALL be temporarily stored. 
+*Figure 3.5. Partial Application Process Task "Capture Plain Fingerprint Supervised"*
 
-4. In case the quality requirements for the fingerprint are not met, the capture SHALL be repeated up to two times (i.e. the acquisition of a finger consists of a maximum of three capture attempts). The counter SHALL be set to _i_ = _i_ + 1. 
+<!-- page: 16 -->
 
-5. A uniqueness check SHALL be conducted for the captured fingerprint image to detect the capture of wrong fingers, e.g. due to interchanged hands or multiple acquisition of the same hand or finger. Note: It is RE COMMENDED to conduct the uniqueness check as early as possible after a fingerprint image is available. 
+# 3.3.1.1 Interface Requirements
 
-   - a. In case the comparison of the current fingerprint with any previously captured fingerprint is success ful, the uniqueness check SHALL report a warning. 
+If HLBS is used by the system, the "Service Definition Fingerprint Acquisition" of Part 2, Volume 2 of this Technical Guideline SHALL be implemented.
 
-   - b. In case the comparison of the current fingerprint with any previously captured fingerprint is not suc cessful, the uniqueness check SHALL NOT report a warning. 
+# 3.3.2 PAP Task ACQ-FPS-SV-1: Capture Slap Supervised
 
-6. The acquired finger prints and the results of PAD, QA and uniqueness check SHALL be displayed to the operator. 
+▶Figure 3.7 depicts the basic process for a plain supervised slap capture. A plain slap capture can be part of more complex acquisition processes, e.g. a ten finger acquisition by the 4-1-4-1 capture sequence. The plain slap capture is subsequently described in detail. The quality assessment is conducted according to the requirements of the applicable ▶FM Category Quality Assessment. Note, that the ▶PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised is used here.
 
-If the quality check of the third capture attempt fails (counter _i_ is set to 3), the best of the captured fingerprint images SHALL be identified according to the corresponding QA Function Module and temporarily stored along with the corresponding information. 
+If the biometric subject is physically not capable to place all fingers of the slap on the capture hardware at the same time to achieve a slap image of good quality, the operator can decide to capture each finger of the slap in single finger capture mode. This SHALL be possible during the entire process. Hereby, single finger capture mode refers to the ▶PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised as described below.
 
-The process SHALL be supervised by an operator. 
+1. The counter variable for the number of attempts for capturing the current slap SHALL be initialized as i = 1.
 
-At the end of the process the operator decides on one of the three options: 
+2. The slap image SHALL be retrieved from hardware. While the image is retrieved from hardware, PAD SHALL be performed. Note: The operator SHALL have the option to manually conduct the capture of slap(s).
 
-1. Use the acquired fingerprint. 
+3. The fingerprints SHALL be segmented and each fingerprint SHALL be quality assessed.
 
-2. Recapture the current fingerprint. The counter SHALL be reset to _i_ = 1. 
+a. In case the quality of the fingerprints meets the quality requirements defined in the corresponding QA Function Module, the captured slap and the set of segmented fingerprints and parameter data (e.g. quality values) SHALL be temporarily stored.
 
-3. Restart the Figure 3.5 acquisition workflow. 
+b. In case the quality requirements for one or more fingerprints of the slap are not met, the capture SHALL be repeated up to two times (i.e. the acquisition of a single slap consists of a maximum of three capture attempts). The counter SHALL be set to  $ i = i + 1 $ .
 
-The operator SHALL have the following veto options: 
+4. A uniqueness check SHALL be conducted for the captured slap image to detect the capture of wrong fingers, e.g. due to interchanged hands or multiple acquisition of the same hand or finger. Note, that it is RECOMMENDED to conduct the uniqueness check as early as possible after a fingerprint image is available.
 
-- Select none of the captured fingerprints despite sufficient quality. 
+a. In case
 
-Federal Office for Information Security 
+- the comparison of any fingerprint of the current slap with any previously accepted fingerprint of a previous slap or
 
-9 
+- the comparison of any fingerprint of the current slap with another fingerprint of the current slap is successful, the uniqueness check SHALL raise a warning.
 
-3 Partial Application Processes 
+b. In case the comparisons of all fingerprints of the current slap with all fingerprints of previous slaps are not successful, the uniqueness check SHALL NOT show a warning.
 
-- Select a fingerprint of insufficient quality from the acquisition process. 
+5. Generally, a slap classifier SHALL be used for the captured slap image to detect the capture of the wrong slap. It SHALL be configurable to switch the classifier off or in evaluation mode (logging of the result without showing the result/warning to the operator). Note, that the slap classifier is only required for 4 finger slaps. Other acquisitions currently do not require the corresponding FM.
 
+a. If the result of the classification concludes that the acquired slap mismatches the expected slap, a warning SHALL be reported.
 
-![](markdown/tr/TR-03121-3-6_Biometrics_7_0/TR-03121-3-6_Biometrics_7_0.pdf-0016-02.png)
+b. If the result of the classification concludes that the acquired slap matches the expected slap, no warning SHALL be reported.
 
+If the quality check of the third capture attempt fails (counter i is set to 3), the best of the captured slaps SHALL be identified according to the corresponding QA Function Module and temporarily stored along with the corresponding information.
 
-**----- Start of picture text -----**<br>
-Discard<br>all previously  Set i = 1<br>acquired images Case A: The<br>Case B: The operator  operator decides to<br>The operator SHALL  decides to recapture the  use the acquired<br>have the option to  current nger. ngerprint image.<br>manually conduct the capture of ngerprint(s) Note: The captured ngerprint SHALL be compared with each already accepted ngerprint of the current<br>Retrieve  FM QA-FP-APP acquistion process. However, it is RECOMMENDED to conduct the uniqueness check as early as possible after a new ngerprint is available. FM UI-FP-OP Case B<br>ngerprint from hardware Fingerprint quality sufcient? Show acquired<br>Initialize variablei = 1 Assess quality of ngerprint Yes Uniqueness check results of PAD, FP images and QA and uniq.  Case A<br>Start No FM QA-FP-APP check Default End<br>Perform PAD<br>Case C<br>Set i = i +1 No Yes Identiy best ngerprint Case C: The operator decides to  Restart total<br>i = 3? restart the total ngerprint acquisition workow. acquisition ngerprint workow<br>**----- End of picture text -----**<br>
+The process SHALL be supervised by an operator.
 
+<!-- page: 17 -->
 
-**Figure 3.5.** Partial Application Process Task "Capture Plain Fingerprint Supervised" 
+At the end of the process the operator decides on one of the three options:
 
-## 3.3 PAP ACQ-FP4141-SV-1: Supervised Acquisition 4-1-4-1 for Enrolment 
+1. Use the acquired slap.
 
-## 3.3.1 Process 
+2. Recapture the current slap. The counter SHALL be reset to i = 1.
 
-Figure 3.6 depicts the acquisition process for 4-1-4-1 the enrolment scenarios. Note, that the PAP Task ACQ-FPS-SV-1: Capture Slap Supervised is used here. The 4-1-4-1 sequence is described in detail subsequent ly: 
+3. Restart the total slap acquisition workflow.
 
-1. capture right hand: index finger, middle finger, ring finger, little finger 
+The operator SHALL have the following veto options:
 
-2. capture right hand: thumb 
+- Select none of the captured slaps despite sufficient quality.
 
-3. capture left hand: index finger, middle finger, ring finger, little finger 
+- Select a slap of insufficient quality from the acquisition process.
 
-4. capture left hand: thumb 
+At any point of the process the operator MAY decide to acquire any finger of the slap individually.
 
-Additional single finger captures are possible for the slaps. This variant is only RECOMMENDED, IF a slap capture does not yield to sufficient quality. 
+![Figure](images/image_000009_0b94cdefb1700322.png)
 
-The process SHALL be supervised by an operator. 
+## 3.3.2.1 PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised
 
+▶Figure 3.8 depicts the basic supervised capture process for a plain fingerprint capture. A plain fingerprint capture can be part of more complex acquisition processes, e.g. a ten finger acquisition by the 4-1-4-1 capture process. The plain fingerprint capture is described in detail subsequently. The quality assessment is conducted according to the requirements of the applicable ▶FM Category Quality Assessment.
 
-![](markdown/tr/TR-03121-3-6_Biometrics_7_0/TR-03121-3-6_Biometrics_7_0.pdf-0016-13.png)
+1. The counter variable for the number of attempts for capturing the current fingerprints SHALL be initialized as i = 1.
 
+2. The fingerprint image SHALL be retrieved from hardware. While the image is retrieved from hardware, PAD SHALL be performed. Note: The operator SHALL have the option to manually conduct the capture of fingerprint(s).
 
-**----- Start of picture text -----**<br>
-Note: Previous  Note: In single nger aquistion mode each<br>images of ngers  chosen nger is captured seperatly<br>are discarded accordingly to task "Capture Plain Finger"<br>Choose ngers to Capture Single<br>Operator decides to  recapture Fingers<br>PAP Task  recapture ngers ofslap in single  PAP Task<br>Capture Slap  nger capture mode Capture Slap<br>Supervised Supervised<br>Right hand ngers available? Capture Plain Finger Supervised Right thumb available?<br>Select missing  Yes Capture Slap  Yes Capture Plain<br>ngers of  Supervised (right Finger (right<br>right hand hand ngers) Operator accepts  thumb)<br>Start No slap of insufcient  No<br>quality or slap is of<br>sufcient quality<br>Choose ngers to Capture Single<br>Operator decides to  recapture Fingers<br>PAP Task  recapture ngers ofslap in single  PAP Task<br>Capture Slap  nger capture mode Capture Slap<br>Supervised Supervised<br>Left hand ngers available? Capture Plain Finger Supervised Left thumb available?<br>Select missing  Yes Capture Slap  Yes Capture Plain<br>ngers of left  Supervised (left  Finger (left<br>hand hand ngers) Operator accepts  thumb)<br>No slap of insufcient  No End<br>quality or slap is of<br>sufcient quality<br>**----- End of picture text -----**<br>
+3. The fingerprint SHALL be quality assessed and the captured fingerprint and parameter data (e.g. quality values) SHALL be temporarily stored.
 
+4. In case the quality requirements for the fingerprint are not met, the capture SHALL be repeated up to two times (i.e. the acquisition of a finger consists of a maximum of three capture attempts). The counter SHALL be set to  $ i = i + 1 $ .
 
-**Figure 3.6.** Partial Application Process "Supervised Acquisition 4-1-4-1 for Enrolment" 
+5. A uniqueness check SHALL be conducted for the captured fingerprint image to detect the capture of wrong fingers, e.g. due to interchanged hands or multiple acquisition of the same hand or finger. Note: It is RE-COMMENDED to conduct the uniqueness check as early as possible after a fingerprint image is available.
 
-Federal Office for Information Security 
+a. In case the comparison of the current fingerprint with any previously captured fingerprint is successful, the uniqueness check SHALL report a warning.
 
-10 
+b. In case the comparison of the current fingerprint with any previously captured fingerprint is not successful, the uniqueness check SHALL NOT report a warning.
 
-3 Partial Application Processes 
+6. The acquired finger prints and the results of PAD, QA and uniqueness check SHALL be displayed to the operator.
 
-## 3.3.1.1 Interface Requirements 
+<!-- page: 18 -->
 
-If HLBS is used by the system, the "Service Definition Fingerprint Acquisition" of Part 2, Volume 2 of this Technical Guideline SHALL be implemented. 
+If the quality check of the third capture attempt fails (counter i is set to 3), the best of the captured fingerprint images SHALL be identified according to the corresponding QA Function Module and temporarily stored along with the corresponding information.
 
-## 3.3.2 PAP Task ACQ-FPS-SV-1: Capture Slap Supervised 
+The process SHALL be supervised by an operator.
 
-Figure 3.7 depicts the basic process for a plain supervised slap capture. A plain slap capture can be part of more complex acquisition processes, e.g. a ten finger acquisition by the 4-1-4-1 capture sequence. The plain slap capture is subsequently described in detail. The quality assessment is conducted according to the requi rements of the applicable FM Category Quality Assessment. Note, that the PAP Task ACQ-FPP-SV-2: Cap ture Plain Fingerprint Supervised is used here. 
+At the end of the process the operator decides on one of the three options:
 
-If the biometric subject is physically not capable to place all fingers of the slap on the capture hardware at the same time to achieve a slap image of good quality, the operator can decide to capture each finger of the slap in single finger capture mode. This SHALL be possible during the entire process. Hereby, single finger capture mode refers to the PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised as described below. 
+1. Use the acquired fingerprint.
 
-1. The counter variable for the number of attempts for capturing the current slap SHALL be initialized as _i_ = 1. 
+2. Recapture the current fingerprint. The counter SHALL be reset to i = 1.
 
-2. The slap image SHALL be retrieved from hardware. While the image is retrieved from hardware, PAD SHALL be performed. Note: The operator SHALL have the option to manually conduct the capture of sla p(s). 
+3. Restart the ▶Figure 3.8 acquisition workflow.
 
-3. The fingerprints SHALL be segmented and each fingerprint SHALL be quality assessed. 
+The operator SHALL have the following veto options:
 
-   - a. In case the quality of the fingerprints meets the quality requirements defined in the corresponding QA Function Module, the captured slap and the set of segmented fingerprints and parameter data (e.g. quality values) SHALL be temporarily stored. 
+- Select none of the captured fingerprints despite sufficient quality.
 
-   - b. In case the quality requirements for one or more fingerprints of the slap are not met, the capture SHALL be repeated up to two times (i.e. the acquisition of a single slap consists of a maximum of three capture attempts). The counter SHALL be set to _i_ = _i_ + 1. 
+- Select a fingerprint of insufficient quality from the acquisition process.
 
-4. A uniqueness check SHALL be conducted for the captured slap image to detect the capture of wrong fin gers, e.g. due to interchanged hands or multiple acquisition of the same hand or finger. Note, that it is RE COMMENDED to conduct the uniqueness check as early as possible after a fingerprint image is available. 
+![Figure](images/image_000010_e2be78141328f963.png)
 
-   - a. In case 
+## 3.4 PAP ACQ-FPS-SV-1: Supervised Acquisition Single Slap
 
-      - the comparison of any fingerprint of the current slap with any previously accepted fingerprint of a previous slap or 
+## 3.4.1 Process
 
-      - the comparison of any fingerprint of the current slap with another fingerprint of the current slap 
+▶ Figure 3.9 depicts the supervised acquisition process of a slap.
 
-      - is successful, the uniqueness check SHALL raise a warning. 
+At first the operator flags the missing fingers of the hand of the biometric subject. (Alternative: The operator flags the missing fingers of both hands of the biometric subject.)
 
-   - b. In case the comparisons of all fingerprints of the current slap with all fingerprints of previous slaps are not successful, the uniqueness check SHALL NOT show a warning. 
+The biometric subject SHALL be guided to place the hand correctly on the scanner and the slap SHALL be captured. Note, that the ▶Section 3.4.2 is used here.
 
-5. Generally, a slap classifier SHALL be used for the captured slap image to detect the capture of the wrong slap. It SHALL be configurable to switch the classifier off or in evaluation mode (logging of the result wi thout showing the result/warning to the operator). Note, that the slap classifier is only required for 4 finger slaps. Other acquisitions currently do not require the corresponding FM. 
+If already slaps of both hands were acquired, the process SHALL end here. Otherwise the operator SHALL decide if he likes to capture the slap of the other hand, too.
 
-   - a. If the result of the classification concludes that the acquired slap mismatches the expected slap, a warning SHALL be reported. 
+The process SHALL be supervised by an operator.
 
-   - b. If the result of the classification concludes that the acquired slap matches the expected slap, no warning SHALL be reported. 
+![Figure 3.8. Partial Application Process Task "Capture Plain Fingerprint Supervised"](images/image_000011_d4ccac58992000b7.png)
 
-If the quality check of the third capture attempt fails (counter _i_ is set to 3), the best of the captured slaps SHALL be identified according to the corresponding QA Function Module and temporarily stored along with the corresponding information. 
+*Figure 3.8. Partial Application Process Task "Capture Plain Fingerprint Supervised"*
 
-The process SHALL be supervised by an operator. 
+<!-- page: 19 -->
 
-Federal Office for Information Security 
+# 3.4.1.1 Interface Requirements
 
-11 
+If HLBS is used by the system, the "Service Definition Fingerprint Acquisition" of Part 2, Volume 2 of this Technical Guideline SHALL be implemented.
 
-3 Partial Application Processes 
+# 3.4.2 PAP Task ACQ-FPS-SV-1: Capture Slap Supervised
 
-At the end of the process the operator decides on one of the three options: 
+▶Figure 3.10 depicts the basic process for a plain supervised slap capture. A plain slap capture can be part of more complex acquisition processes, e.g. a ten finger acquisition by the 4-1-4-1 capture sequence. The plain slap capture is subsequently described in detail. The quality assessment is conducted according to the requirements of the applicable ▶FM Category Quality Assessment. Note, that the ▶PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised is used here.
 
-1. Use the acquired slap. 
+If the biometric subject is physically not capable to place all fingers of the slap on the capture hardware at the same time to achieve a slap image of good quality, the operator can decide to capture each finger of the slap in single finger capture mode. This SHALL be possible during the entire process. Hereby, single finger capture mode refers to the ▶PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised as described below.
 
-2. Recapture the current slap. The counter SHALL be reset to _i_ = 1. 
+1. The counter variable for the number of attempts for capturing the current slap SHALL be initialized as i = 1.
 
-3. Restart the total slap acquisition workflow. 
+2. The slap image SHALL be retrieved from hardware. While the image is retrieved from hardware, PAD SHALL be performed. Note: The operator SHALL have the option to manually conduct the capture of slap(s).
 
-The operator SHALL have the following veto options: 
+3. The fingerprints SHALL be segmented and each fingerprint SHALL be quality assessed.
 
-- Select none of the captured slaps despite sufficient quality. 
+a. In case the quality of the fingerprints meets the quality requirements defined in the corresponding QA Function Module, the captured slap and the set of segmented fingerprints and parameter data (e.g. quality values) SHALL be temporarily stored.
 
-- Select a slap of insufficient quality from the acquisition process. 
+b. In case the quality requirements for one or more fingerprints of the slap are not met, the capture SHALL be repeated up to two times (i.e. the acquisition of a single slap consists of a maximum of three capture attempts). The counter SHALL be set to  $ i = i + 1 $ .
 
-At any point of the process the operator MAY decide to acquire any finger of the slap individually. 
+4. A uniqueness check SHALL be conducted for the captured slap image to detect the capture of wrong fingers, e.g. due to interchanged hands or multiple acquisition of the same hand or finger. Note, that it is RECOMMENDED to conduct the uniqueness check as early as possible after a fingerprint image is available.
 
+a. In case
 
-![](markdown/tr/TR-03121-3-6_Biometrics_7_0/TR-03121-3-6_Biometrics_7_0.pdf-0018-09.png)
+- the comparison of any fingerprint of the current slap with any previously accepted fingerprint of a previous slap or
 
+- the comparison of any fingerprint of the current slap with another fingerprint of the current slap is successful, the uniqueness check SHALL raise a warning.
 
-**----- Start of picture text -----**<br>
-Discard<br>all Previously  Set i = 1<br>The operator SHALL have the option to  Acquired Images Case B: The operator  Case A: The<br>manually conduct the capture of slap(s) decides to recapture the  operator decides<br>FM QA-FP-APP Here, no sufcient  Show acquired FP images and results of PAD, uniqueness check and slap classication current slap.FM UI-FP-OP Case B to use the acquired slap<br>from hardwareRetrieve slap  Slap quality sufcient? quality implies i=3 4 Finger Slap captured?<br>Initialize variable Assess Quality of Yes Uniqueness  No Show all acquired  Case A Default End<br>Start i = 1 Slap Check information to<br>No FM QA-FP-APP FM AS-FP-SLP the operator<br>Perform PAD Yes<br>Set i = i + 1 No i = 3? Yes of Captured SlapsBest SlapIdentiy Classify Slap Case C: The operator decides to restart the total slap acquisition workow. Case CRestart total slap acquisition workow<br>This is only relevant for<br>application proles where 4<br>nger slaps are expected.<br>Acquire each<br>nger(s) of slap in<br>In case difculties occur in the process  single nger<br>(e.g. biometric subject is not capable to  acquisition mode<br>place ngers of slap on scanner) switch<br>to single nger acquisition mode.<br>PAP Task Capture Plain<br>Finger Supervised<br>**----- End of picture text -----**<br>
+b. In case the comparisons of all fingerprints of the current slap with all fingerprints of previous slaps are not successful, the uniqueness check SHALL NOT show a warning.
 
+5. Generally, a slap classifier SHALL be used for the captured slap image to detect the capture of the wrong slap. It SHALL be configurable to switch the classifier off or in evaluation mode (logging of the result without showing the result/warning to the operator). Note, that the slap classifier is only required for 4 finger slaps. Other acquisitions currently do not require the corresponding FM.
 
-**Figure 3.7.** Partial Application Process Task "Capture Slap Supervised" 
+a. If the result of the classification concludes that the acquired slap mismatches the expected slap, a warning SHALL be reported.
 
-## 3.3.2.1 PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised 
+b. If the result of the classification concludes that the acquired slap matches the expected slap, no warning SHALL be reported.
 
-Figure 3.8 depicts the basic supervised capture process for a plain fingerprint capture. A plain fingerprint capture can be part of more complex acquisition processes, e.g. a ten finger acquisition by the 4-1-4-1 capture process. The plain fingerprint capture is described in detail subsequently. The quality assessment is conducted according to the requirements of the applicable FM Category Quality Assessment. 
+If the quality check of the third capture attempt fails (counter i is set to 3), the best of the captured slaps SHALL be identified according to the corresponding QA Function Module and temporarily stored along with the corresponding information.
 
-1. The counter variable for the number of attempts for capturing the current fingerprints SHALL be initia lized as _i_ = 1. 
+The process SHALL be supervised by an operator.
 
-2. The fingerprint image SHALL be retrieved from hardware. While the image is retrieved from hardware, PAD SHALL be performed. Note: The operator SHALL have the option to manually conduct the capture of fingerprint(s). 
+<!-- page: 20 -->
 
-3. The fingerprint SHALL be quality assessed and the captured fingerprint and parameter data (e.g. quality values) SHALL be temporarily stored. 
+At the end of the process the operator decides on one of the three options:
 
-4. In case the quality requirements for the fingerprint are not met, the capture SHALL be repeated up to two times (i.e. the acquisition of a finger consists of a maximum of three capture attempts). The counter SHALL be set to _i_ = _i_ + 1. 
+1. Use the acquired slap.
 
-5. A uniqueness check SHALL be conducted for the captured fingerprint image to detect the capture of wrong fingers, e.g. due to interchanged hands or multiple acquisition of the same hand or finger. Note: It is RE COMMENDED to conduct the uniqueness check as early as possible after a fingerprint image is available. 
+2. Recapture the current slap. The counter SHALL be reset to i = 1.
 
-   - a. In case the comparison of the current fingerprint with any previously captured fingerprint is success ful, the uniqueness check SHALL report a warning. 
+3. Restart the total slap acquisition workflow.
 
-   - b. In case the comparison of the current fingerprint with any previously captured fingerprint is not suc cessful, the uniqueness check SHALL NOT report a warning. 
+The operator SHALL have the following veto options:
 
-6. The acquired finger prints and the results of PAD, QA and uniqueness check SHALL be displayed to the operator. 
+- Select none of the captured slaps despite sufficient quality.
 
-Federal Office for Information Security 
+- Select a slap of insufficient quality from the acquisition process.
 
-12 
+At any point of the process the operator MAY decide to acquire any finger of the slap individually.
 
-3 Partial Application Processes 
+![Figure](images/image_000012_9b2b5b7e84c9c849.png)
 
-If the quality check of the third capture attempt fails (counter _i_ is set to 3), the best of the captured fingerprint images SHALL be identified according to the corresponding QA Function Module and temporarily stored along with the corresponding information. 
+## 3.4.2.1 PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised
 
-The process SHALL be supervised by an operator. 
+▶ Figure 3.11 depicts the basic supervised capture process for a plain fingerprint capture. A plain fingerprint capture can be part of more complex acquisition processes, e.g. a ten finger acquisition by the 4-1-4-1 capture process. The plain fingerprint capture is described in detail subsequently. The quality assessment is conducted according to the requirements of the applicable ▶FM Category Quality Assessment.
 
-At the end of the process the operator decides on one of the three options: 
+1. The counter variable for the number of attempts for capturing the current fingerprints SHALL be initialized as i = 1.
 
-1. Use the acquired fingerprint. 
+2. The fingerprint image SHALL be retrieved from hardware. While the image is retrieved from hardware, PAD SHALL be performed. Note: The operator SHALL have the option to manually conduct the capture of fingerprint(s).
 
-2. Recapture the current fingerprint. The counter SHALL be reset to _i_ = 1. 
+3. The fingerprint SHALL be quality assessed and the captured fingerprint and parameter data (e.g. quality values) SHALL be temporarily stored.
 
-3. Restart the Figure 3.8 acquisition workflow. 
+4. In case the quality requirements for the fingerprint are not met, the capture SHALL be repeated up to two times (i.e. the acquisition of a finger consists of a maximum of three capture attempts). The counter SHALL be set to  $ i = i + 1 $ .
 
-The operator SHALL have the following veto options: 
+5. A uniqueness check SHALL be conducted for the captured fingerprint image to detect the capture of wrong fingers, e.g. due to interchanged hands or multiple acquisition of the same hand or finger. Note: It is RE-COMMENDED to conduct the uniqueness check as early as possible after a fingerprint image is available.
 
-- Select none of the captured fingerprints despite sufficient quality. 
+a. In case the comparison of the current fingerprint with any previously captured fingerprint is successful, the uniqueness check SHALL report a warning.
 
-- Select a fingerprint of insufficient quality from the acquisition process. 
+b. In case the comparison of the current fingerprint with any previously captured fingerprint is not successful, the uniqueness check SHALL NOT report a warning.
 
+6. The acquired finger prints and the results of PAD, QA and uniqueness check SHALL be displayed to the operator.
 
-![](markdown/tr/TR-03121-3-6_Biometrics_7_0/TR-03121-3-6_Biometrics_7_0.pdf-0019-10.png)
+<!-- page: 21 -->
 
+If the quality check of the third capture attempt fails (counter i is set to 3), the best of the captured fingerprint images SHALL be identified according to the corresponding QA Function Module and temporarily stored along with the corresponding information.
 
-**----- Start of picture text -----**<br>
-Discard<br>all previously  Set i = 1<br>acquired images Case A: The<br>Case B: The operator  operator decides to<br>The operator SHALL  decides to recapture the  use the acquired<br>have the option to  current nger. ngerprint image.<br>manually conduct the capture of ngerprint(s) Note: The captured ngerprint SHALL be compared with each already accepted ngerprint of the current<br>Retrieve  FM QA-FP-APP acquistion process. However, it is RECOMMENDED to conduct the uniqueness check as early as possible after a new ngerprint is available. FM UI-FP-OP Case B<br>ngerprint from hardware Fingerprint quality sufcient? Show acquired<br>Initialize variablei = 1 Assess quality of ngerprint Yes Uniqueness check results of PAD, FP images and QA and uniq.  Case A<br>Start No FM QA-FP-APP check Default End<br>Perform PAD<br>Case C<br>Set i = i +1 No Yes Identiy best ngerprint Case C: The operator decides to  Restart total<br>i = 3? restart the total ngerprint acquisition workow. acquisition ngerprint workow<br>**----- End of picture text -----**<br>
+The process SHALL be supervised by an operator.
 
+At the end of the process the operator decides on one of the three options:
 
-**Figure 3.8.** Partial Application Process Task "Capture Plain Fingerprint Supervised" 
+1. Use the acquired fingerprint.
 
-## 3.4 PAP ACQ-FPS-SV-1: Supervised Acquisition Single Slap 
+2. Recapture the current fingerprint. The counter SHALL be reset to i = 1.
 
-## 3.4.1 Process 
+3. Restart the ▶Figure 3.11 acquisition workflow.
 
-Figure 3.9 depicts the supervised acquisition process of a slap. 
+The operator SHALL have the following veto options:
 
-At first the operator flags the missing fingers of the hand of the biometric subject. (Alternative: The operator flags the missing fingers of both hands of the biometric subject.) 
+- Select none of the captured fingerprints despite sufficient quality.
 
-The biometric subject SHALL be guided to place the hand correctly on the scanner and the slap SHALL be captured. Note, that the Section 3.4.2 is used here. 
+- Select a fingerprint of insufficient quality from the acquisition process.
 
-If already slaps of both hands were acquired, the process SHALL end here. Otherwise the operator SHALL decide if he likes to capture the slap of the other hand, too. 
+![Figure](images/image_000013_fd3d32a7ddaaa6bc.png)
 
-The process SHALL be supervised by an operator. 
+<!-- page: 22 -->
 
+# 4 Function Modules
 
-![](markdown/tr/TR-03121-3-6_Biometrics_7_0/TR-03121-3-6_Biometrics_7_0.pdf-0019-19.png)
+This chapter lists all Function Modules for the defined Application Profiles.
 
+## 4.1 FM Category Acquisition Hardware
 
-**----- Start of picture text -----**<br>
-Two slaps acquired? Yes<br>The Guide<br>operator ags  biometric Capture Slap  No<br>missing ngers  subject to place hand  Supervised No<br>of hand on scanner<br>Start End<br>Yes Operator decides:<br>Capture Slap of<br>Note: The selection of missing ngers MAY other hand?<br>also be performed for both hands here. So this task  PAP Task<br>SHALL be omitted in case of acquiring the second slap, if  Capture Slap<br>the operator already agged the missing ngers of both  Supervised<br>hands during the rst run. It is NOT REQUIRED to<br>support both variants.<br>**----- End of picture text -----**<br>
+Devices that are used for digitising physical, representable biometric characteristics are called Acquisition Hardware (AH). Digital cameras to capture images of the face, fingerprint sensors, or signature tablets can be named as examples.
 
+### 4.1.1 FM AH-FI-DC
 
-**Figure 3.9.** Partial Application Process "Supervised Acquisition Slap" 
+This Function Module describes the requirements for facial image cameras and physical setups that are used to obtain facial images.
 
-Federal Office for Information Security 
+#### 4.1.1.1 Requirements
 
-13 
+- The camera SHALL be able to capture a full frontal facial image of the person if the person is looking straight to the camera. The minimum physical resolution of the camera SHALL allow a cropping of the captured facial image to 1200 x 1600 pixels without any upscaling. Note, this requirement is OPTIONAL for scenarios where only a facial verification is performed.
 
-3 Partial Application Processes 
+- Adequate image quality to meet the requirements of [BIB_ISO_19794_FACE] $ ^{1} $ SHALL be provided.
 
-## 3.4.1.1 Interface Requirements 
+- The physical and environmental conditions for capturing facial images, such as the positioning of the camera, proper lighting of the face and a uniform background as described in [BIB_ISO_19794_FACE] and [BIB_ICAO_TR_Portrait_Quality] SHALL be complied with. It is RECOMMENDED to use a uniform background in grey (i.e. R=G=B) between #A1A1A1 and #E1E1E1.
 
-If HLBS is used by the system, the "Service Definition Fingerprint Acquisition" of Part 2, Volume 2 of this Technical Guideline SHALL be implemented. 
+- The camera system SHALL be able to capture images in colour (24 bit sRGB). Note, this requirement is OPTIONAL for scenarios where only a facial verification is performed.
 
-## 3.4.2 PAP Task ACQ-FPS-SV-1: Capture Slap Supervised 
+- The requirements for focal length (depending on the size of the camera sensor) as described in [BIB_I-CAO_TR_Portrait_Quality] (chapters 5.2.1 and 5.2.2) SHALL be complied with. Wide-angle settings MUST NOT be used.
 
-Figure 3.10 depicts the basic process for a plain supervised slap capture. A plain slap capture can be part of more complex acquisition processes, e.g. a ten finger acquisition by the 4-1-4-1 capture sequence. The plain slap capture is subsequently described in detail. The quality assessment is conducted according to the requi rements of the applicable FM Category Quality Assessment. Note, that the PAP Task ACQ-FPP-SV-2: Cap ture Plain Fingerprint Supervised is used here. 
+### 4.1.2 FM AH-FP-OPT
 
-If the biometric subject is physically not capable to place all fingers of the slap on the capture hardware at the same time to achieve a slap image of good quality, the operator can decide to capture each finger of the slap in single finger capture mode. This SHALL be possible during the entire process. Hereby, single finger capture mode refers to the PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised as described below. 
+This Function Module describes the requirements for optical high quality fingerprint scanners (single finger and multi finger).
 
-1. The counter variable for the number of attempts for capturing the current slap SHALL be initialized as _i_ = 1. 
+#### 4.1.2.1 Requirements
 
-2. The slap image SHALL be retrieved from hardware. While the image is retrieved from hardware, PAD SHALL be performed. Note: The operator SHALL have the option to manually conduct the capture of sla p(s). 
+- For the acquisition of the fingerprints, optical sensors using the principal of frustrated total reflection or direct contact (the imaging system is the sensor surface, typically separated by a transparent protection layer) according to the certification requirements of [BIB_ISO_19794_FINGER] $ ^{2} $ (especially this means a resolution of 500 ppi or 1000 ppi) SHALL be used exclusively.
 
-3. The fingerprints SHALL be segmented and each fingerprint SHALL be quality assessed. 
+- For the acquisition of the fingerprints, only devices are permitted which meet the following requirements (in analogy to [BIB_EBTS/F]). Notwithstanding, a capturing area of at minimum 16 mm width and 20 mm height is REQUIRED (deviating from table F 1 in [BIB_EBTS/F]) for single finger scanners.
 
-   - a. In case the quality of the fingerprints meets the quality requirements defined in the corresponding QA Function Module, the captured slap and the set of segmented fingerprints and parameter data (e.g. quality values) SHALL be temporarily stored. 
+##### 4.1.2.1.1 Grey Scale Linearity
 
-   - b. In case the quality requirements for one or more fingerprints of the slap are not met, the capture SHALL be repeated up to two times (i.e. the acquisition of a single slap consists of a maximum of three capture attempts). The counter SHALL be set to _i_ = _i_ + 1. 
+When measuring a stepped series of uniform target reflectance patches ("step tablet") that substantially covers the scanner's grey range, the average value of each patch SHALL be within 7.65 grey levels of a linear, least squares regression line fitted between target reflectance patch values (independent variable) and scanner output grey levels of 8 bit resolution (dependent variable).
 
-4. A uniqueness check SHALL be conducted for the captured slap image to detect the capture of wrong fin gers, e.g. due to interchanged hands or multiple acquisition of the same hand or finger. Note, that it is RE COMMENDED to conduct the uniqueness check as early as possible after a fingerprint image is available. 
+1 The ISO/IEC 39794 series might be relevant here.
 
-   - a. In case 
+2 The ISO/IEC 39794 series might be relevant here.
 
-      - the comparison of any fingerprint of the current slap with any previously accepted fingerprint of a previous slap or 
+<!-- page: 23 -->
 
-      - the comparison of any fingerprint of the current slap with another fingerprint of the current slap 
+# 4.1.2.1.2 Resolution and Geometrical Accuracy
 
-      - is successful, the uniqueness check SHALL raise a warning. 
+Resolution: The scanner's final output fingerprint image SHALL have a resolution, in both sensor detector row and column directions, in the range:  $ (R - 0.01R) $  to  $ (R + 0.01R) $ . The magnitude of R is either 500 ppi or 1000 ppi; a scanner MAY be certified at either one or both of these resolution levels. The scanner's true optical resolution SHALL be greater than or equal to R.
 
-   - b. In case the comparisons of all fingerprints of the current slap with all fingerprints of previous slaps are not successful, the uniqueness check SHALL NOT show a warning. 
+Across-Bar geometric accuracy: When scanning a 1.0 cy/mm, multiple parallel bar target, in both vertical bar and horizontal bar orientations, the absolute value of the difference (D) between the actual distance across parallel target bars (X), and the corresponding distance measured in the image (Y) SHALL NOT exceed the following values for at least 99 % of the tested cases in each print block measurement area and in each of the two directions:
 
-5. Generally, a slap classifier SHALL be used for the captured slap image to detect the capture of the wrong slap. It SHALL be configurable to switch the classifier off or in evaluation mode (logging of the result wi thout showing the result/warning to the operator). Note, that the slap classifier is only required for 4 finger slaps. Other acquisitions currently do not require the corresponding FM. 
+• for 500 ppi scanners:
 
-   - a. If the result of the classification concludes that the acquired slap mismatches the expected slap, a warning SHALL be reported. 
+$$
+D \leq 0. 0 0 0 7, \text {for} 0. 0 0 <   X \leq 0. 0 7 \text {and}
+$$
 
-   - b. If the result of the classification concludes that the acquired slap matches the expected slap, no warning SHALL be reported. 
+$$
+D \leq 0. 0 1 X, \text {for} 0. 0 7 \leq X \leq 1. 5 0
+$$
 
-If the quality check of the third capture attempt fails (counter _i_ is set to 3), the best of the captured slaps SHALL be identified according to the corresponding QA Function Module and temporarily stored along with the corresponding information. 
+• for 1000 ppi scanners:
 
-The process SHALL be supervised by an operator. 
+$$
+D \leq 0. 0 0 0 5, \text {for} 0. 0 0 <   X \leq 0. 0 7 \text {and}
+$$
 
-Federal Office for Information Security 
+$$
+D \leq 0. 0 0 7 1 X, \text {for} 0. 0 7 \leq X \leq 1. 5 0
+$$
 
-14 
+where  $ D = |Y - X| $ , X = actual target distance, Y = measured image distance (D, X, Y are in inches).
 
-3 Partial Application Processes 
+Along-Bar geometric accuracy: When scanning a 1.0 cy/mm, multiple parallel bar target, in both vertical bar and horizontal bar orientations, the maximum difference in the horizontal or vertical direction, respectively, between the locations of any two points within a 1.5 inch segment of a given bar image, SHALL be less than 0.016 inches for at least 99 % of the tested cases in each print block measurement area and in each of the two orthogonal directions.
 
-At the end of the process the operator decides on one of the three options: 
+## 4.1.2.1.3 Contrast Transfer Function
 
-1. Use the acquired slap. 
+The spatial frequency response SHALL be measured using a binary grid target (Ronchi-Grating), denoted as contrast transfer function (CTF) measurement. When measuring the bar CTF, it SHALL meet or exceed the minimum modulation values defined by equation ▶Equation 4.1 or equation ▶Equation 4.2, in both the detector's row and detector's column directions, and over any region of the scanner's field of view. CTF values computed from equations ▶Equation 4.1 and ▶Equation 4.2 for nominal test frequencies are given in the following table. None of the CTF modulation values measured at specification spatial frequencies SHALL exceed 1.05. The output bar target image SHALL NOT exhibit any significant amount of aliasing. It is NOT REQUIRED that the bar target contains the exact frequencies listed in ▶Table 4.1, however, the target does need to cover the listed frequency range and contain bar patterns close to each of the listed frequencies.
 
-2. Recapture the current slap. The counter SHALL be reset to _i_ = 1. 
+The following equations are used to obtain the minimum acceptable CTF modulation values when using bar targets that contain frequencies not listed in ▶Table 4.1:
 
-3. Restart the total slap acquisition workflow. 
+- 500 ppi scanner, for $ f = 1.0 $ to $ 10.0 \, \text{cy/mm} $:
 
-The operator SHALL have the following veto options: 
+$$
+C T F = 3. 0 4 1 0 5 \cdot 1 0 ^ {- 4} \cdot f ^ {2} - 7. 9 9 0 9 5 \cdot 1 0 ^ {- 2} \cdot f + 1. 0 2 7 7 4 \tag {4.1}
+$$
 
-- Select none of the captured slaps despite sufficient quality. 
+• 1000 ppi scanner, for f = 1.0 to 20.0 cy/mm:
 
-- Select a slap of insufficient quality from the acquisition process. 
+$$
+C T F = - 1. 8 5 4 8 7 \cdot 1 0 ^ {- 5} \cdot f ^ {3} + 1. 4 1 6 6 6 \cdot 1 0 ^ {- 3} \cdot f ^ {2} - 5. 7 3 7 0 1 \cdot 1 0 ^ {- 2} \cdot f + 1. 0 1 3 4 1 \tag {4.2}
+$$
 
-At any point of the process the operator MAY decide to acquire any finger of the slap individually. 
+For a given bar target, the specification frequencies include all of the bar frequencies which that target has in the range 1 to 10 cy/mm (500 ppi scanner) or 1 to 20 cy/mm (1000 ppi scanner).
 
+<table><tr><td>Frequency [cy/mm]</td><td>Minimum Modulation for 500 ppi scanners</td><td>Minimum Modulation for 1000 ppi scanners</td><td>Maximum Modulation</td></tr><tr><td>1.0</td><td>0.948</td><td>0.957</td><td>1.05</td></tr><tr><td>2.0</td><td>0.869</td><td>0.904</td><td>1.05</td></tr><tr><td>3.0</td><td>0.791</td><td>0.854</td><td>1.05</td></tr></table>
 
-![](markdown/tr/TR-03121-3-6_Biometrics_7_0/TR-03121-3-6_Biometrics_7_0.pdf-0021-09.png)
+<!-- page: 24 -->
 
+<table><tr><td>Frequency (cy/mm)</td><td>Minimum Modulation for 500 ppi scanners</td><td>Minimum Modulation for 1000 ppi scanners</td><td>Maximum Modulation</td></tr><tr><td>4.0</td><td>0.713</td><td>0.805</td><td>1.05</td></tr><tr><td>5.0</td><td>0.636</td><td>0.760</td><td>1.05</td></tr><tr><td>6.0</td><td>0.559</td><td>0.716</td><td>1.05</td></tr><tr><td>7.0</td><td>0.483</td><td>0.675</td><td>1.05</td></tr><tr><td>8.0</td><td>0.408</td><td>0.636</td><td>1.05</td></tr><tr><td>9.0</td><td>0.333</td><td>0.598</td><td>1.05</td></tr><tr><td>10.0</td><td>0.259</td><td>0.563</td><td>1.05</td></tr><tr><td>12.0</td><td>---</td><td>0.497</td><td>1.05</td></tr><tr><td>14.0</td><td>---</td><td>0.437</td><td>1.05</td></tr><tr><td>16.0</td><td>---</td><td>0.382</td><td>1.05</td></tr><tr><td>18.0</td><td>---</td><td>0.332</td><td>1.05</td></tr><tr><td>20.0</td><td>---</td><td>0.284</td><td>1.05</td></tr></table>
 
-**----- Start of picture text -----**<br>
-Discard<br>all Previously  Set i = 1<br>The operator SHALL have the option to  Acquired Images Case B: The operator  Case A: The<br>manually conduct the capture of slap(s) decides to recapture the  operator decides<br>FM QA-FP-APP Here, no sufcient  Show acquired FP images and results of PAD, uniqueness check and slap classication current slap.FM UI-FP-OP Case B to use the acquired slap<br>from hardwareRetrieve slap  Slap quality sufcient? quality implies i=3 4 Finger Slap captured?<br>Initialize variable Assess Quality of Yes Uniqueness  No Show all acquired  Case A Default End<br>Start i = 1 Slap Check information to<br>No FM QA-FP-APP FM AS-FP-SLP the operator<br>Perform PAD Yes<br>Set i = i + 1 No i = 3? Yes of Captured SlapsBest SlapIdentiy Classify Slap Case C: The operator decides to restart the total slap acquisition workow. Case CRestart total slap acquisition workow<br>This is only relevant for<br>application proles where 4<br>nger slaps are expected.<br>Acquire each<br>nger(s) of slap in<br>In case difculties occur in the process  single nger<br>(e.g. biometric subject is not capable to  acquisition mode<br>place ngers of slap on scanner) switch<br>to single nger acquisition mode.<br>PAP Task Capture Plain<br>Finger Supervised<br>**----- End of picture text -----**<br>
+Table 4.1 Minimum and Maximum Modulation
 
+# 4.1.2.1.4 Signal-to-Noise Ratio and the Grey-Level Uniformity
 
-**Figure 3.10.** Partial Application Process Task "Capture Slap Supervised" 
+The white signal-to-noise ratio (SNR) and black SNR SHALL each be greater than or equal to 125.0, in at least 97 % of respective cases, within each measurement area.
 
-## 3.4.2.1 PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised 
+The grey level uniformity is defined for the three following cases:
 
-Figure 3.11 depicts the basic supervised capture process for a plain fingerprint capture. A plain fingerprint capture can be part of more complex acquisition processes, e.g. a ten finger acquisition by the 4-1-4-1 capture process. The plain fingerprint capture is described in detail subsequently. The quality assessment is conducted according to the requirements of the applicable FM Category Quality Assessment. 
+- Adjacent row, column uniformity: At least 99 % of the average grey levels between every two adjacent quarter-inch long rows and 99 % between every two adjacent quarter-inch long columns, within each imaged area, SHALL NOT differ by more than 1.0 grey levels when scanning a uniform low reflectance target, and SHALL NOT differ by more than 2.0 grey levels when scanning a uniform high reflectance target.
 
-1. The counter variable for the number of attempts for capturing the current fingerprints SHALL be initia lized as _i_ = 1. 
+- Pixel to pixel uniformity: For at least 99.9 % of all pixels within every independent 0.25 inch by 0.25 inch area located within each imaged area, individual pixel's grey level SHALL NOT vary from the average by more than 22.0 grey levels, when scanning a uniform high reflectance target, and SHALL NOT vary from the average by more than 8.0 grey levels, when scanning a uniform low reflectance target.
 
-2. The fingerprint image SHALL be retrieved from hardware. While the image is retrieved from hardware, PAD SHALL be performed. Note: The operator SHALL have the option to manually conduct the capture of fingerprint(s). 
+- Small area uniformity: For every two independent 0.25 inch by 0.25 inch areas located within each imaged area, the average grey levels of the two areas SHALL NOT differ by more than 12.0 grey levels when scanning a uniform high reflectance target, and SHALL NOT differ by more than 3.0 grey levels when scanning a uniform low reflectance target.
 
-3. The fingerprint SHALL be quality assessed and the captured fingerprint and parameter data (e.g. quality values) SHALL be temporarily stored. 
+## 4.1.2.1.5 Grey Scale Range of Fingerprint Images
 
-4. In case the quality requirements for the fingerprint are not met, the capture SHALL be repeated up to two times (i.e. the acquisition of a finger consists of a maximum of three capture attempts). The counter SHALL be set to _i_ = _i_ + 1. 
+A fingerprint scanner operating at 500 ppi or 1000 ppi, SHALL perform the following sets of live scans:
 
-5. A uniqueness check SHALL be conducted for the captured fingerprint image to detect the capture of wrong fingers, e.g. due to interchanged hands or multiple acquisition of the same hand or finger. Note: It is RE COMMENDED to conduct the uniqueness check as early as possible after a fingerprint image is available. 
+- For a standard roll and plain finger live scanner: capture a complete set of fingerprints from each of 10 subjects; i.e. 10 rolls (all 5 fingers from each hand), 2 plain thumb impressions, and 2 plain 4-finger impressions.
 
-   - a. In case the comparison of the current fingerprint with any previously captured fingerprint is success ful, the uniqueness check SHALL report a warning. 
+- For a palm scanner component of a live scan system: capture left and right palms from each of 10 subjects.
 
-   - b. In case the comparison of the current fingerprint with any previously captured fingerprint is not suc cessful, the uniqueness check SHALL NOT report a warning. 
+- For an identification flat live scanner: capture left and right 4-finger plain impressions and dual thumb plain impressions from each of 10 subjects.
 
-6. The acquired finger prints and the results of PAD, QA and uniqueness check SHALL be displayed to the operator. 
+Within the histogram of each image all grey values with at least 5 Pixels in this image are counted. The histogram SHALL show no break and no other artefact. At least 80 % of the captured individual fingerprint images SHALL have a grey scale dynamic range of at least 200 grey levels, and at least 99% SHALL have a dynamic range of at least 128 grey levels.
 
-Federal Office for Information Security 
+<!-- page: 25 -->
 
-15 
+# 4.2 FM Category Acquisition Software
 
-3 Partial Application Processes 
+The Function Module category Acquisition Software (AS) contains all functionality regarding image processing for biometric purposes. Therefore, these Function Modules usually contains device driver software for the acquisition hardware or, in general, software that is very close to the physical hardware such as firmware. Furthermore, colour management and image enhancement mechanisms are part of this software layer.
 
-If the quality check of the third capture attempt fails (counter _i_ is set to 3), the best of the captured fingerprint images SHALL be identified according to the corresponding QA Function Module and temporarily stored along with the corresponding information. 
+## 4.2.1 FM AS-FI-DC
 
-The process SHALL be supervised by an operator. 
+This Function Module describes the requirements and interfaces for acquisition software used for facial image cameras in order to obtain digitised images.
 
-At the end of the process the operator decides on one of the three options: 
+### 4.2.1.1 Requirements
 
-1. Use the acquired fingerprint. 
+- In regard to the application scenario an adequate resolution of the camera SHALL be chosen to acquire a facial image of at least 1200 x 1600 pixels with an inter eye distance of at least 120 pixels.
 
-2. Recapture the current fingerprint. The counter SHALL be reset to _i_ = 1. 
+- The images SHALL be captured and stored in colour (24 bit sRGB). Note, this requirement is OPTIONAL for scenarios where only a facial verification is performed.
 
-3. Restart the Figure 3.11 acquisition workflow. 
+- In normal mode of operation, no compression artefacts SHALL be detectable in the image.
 
-The operator SHALL have the following veto options: 
+### 4.2.1.2 Recommendations
 
-- Select none of the captured fingerprints despite sufficient quality. 
+- The image data SHOULD be provided without any compression or with lossless compression. If the acquisition device does not support a lossless mode, the image MAY alternatively be provided with the minimal level of compression possible.
 
-- Select a fingerprint of insufficient quality from the acquisition process. 
+- Acquisition software that supports calibration procedures for the respective digital camera SHOULD be used (in particular colour management).
 
+## 4.2.2 FM AS-FP-MF
 
-![](markdown/tr/TR-03121-3-6_Biometrics_7_0/TR-03121-3-6_Biometrics_7_0.pdf-0022-10.png)
+This Function Module describes the requirements and interfaces for acquisition software for multi finger scanners.
 
+### 4.2.2.1 Requirements
 
-**----- Start of picture text -----**<br>
-Discard<br>all previously  Set i = 1<br>acquired images Case A: The<br>Case B: The operator  operator decides to<br>The operator SHALL  decides to recapture the  use the acquired<br>have the option to  current nger. ngerprint image.<br>manually conduct the capture of ngerprint(s) Note: The captured ngerprint SHALL be compared with each already accepted ngerprint of the current<br>Retrieve  FM QA-FP-APP acquistion process. However, it is RECOMMENDED to conduct the uniqueness check as early as possible after a new ngerprint is available. FM UI-FP-OP Case B<br>ngerprint from hardware Fingerprint quality sufcient? Show acquired<br>Initialize variablei = 1 Assess quality of ngerprint Yes Uniqueness check results of PAD, FP images and QA and uniq.  Case A<br>Start No FM QA-FP-APP check Default End<br>Perform PAD<br>Case C<br>Set i = i +1 No Yes Identiy best ngerprint Case C: The operator decides to  Restart total<br>i = 3? restart the total ngerprint acquisition workow. acquisition ngerprint workow<br>**----- End of picture text -----**<br>
+- The image provided by acquisition software SHALL meet the criteria of fingerprints as described in [BIB_ISO_19794_FINGER] $ ^{3} $. The requirements according to the certification requirements of [BIB_ISO_19794_FINGER] SHALL be met. In particular the resolution of the fingerprint scanner SHALL fulfill the requirements for acquisition setting levels 31 and 41 of [BIB_ISO_19794_FINGER].
 
+- For the acquisition process, a pre-qualification of the fingerprints to prefer high quality SHALL be used. The activation of the acquisition SHALL occur automatically. The capture SHOULD prefer the highest quality image of a sequence.
 
-**Figure 3.11.** Partial Application Process Task "Capture Plain Fingerprint Supervised" 
+- This functionality MAY be part of the hardware firmware and MAY NOT be available as separate software component.
 
-Federal Office for Information Security 
+- The thresholds of the pre-qualification for performing a capture SHALL be documented by the vendor.
 
-16 
+- If the acquisition software allows multiple thresholds for pre-qualification, it SHALL be configurable by the system administrator.
 
-4 Function Modules 
+- In case further requirements demand for an export of the uncompressed fingerprint image data BMP SHALL be used as image format.
 
-## 4 Function Modules 
+### 4.2.2.2 Recommendations
 
-This chapter lists all Function Modules for the defined Application Profiles. 
+In order to prevent unwanted duplicate acquisitions of the same fingers or slaps, the software SHOULD start the acquisition process not before the fingers from a previous acquisition have been removed from the sensor surface.
 
-## 4.1 FM Category Acquisition Hardware 
+3 The ISO/IEC 39794 series might be relevant here.
 
-Devices that are used for digitising physical, representable biometric characteristics are called Acquisition Hardware (AH). Digital cameras to capture images of the face, fingerprint sensors, or signature tablets can be named as examples. 
+<!-- page: 26 -->
 
-## 4.1.1 FM AH-FI-DC 
+# 4.2.3 FM AS-FP-SLP
 
-This Function Module describes the requirements for facial image cameras and physical setups that are used to obtain facial images. 
+This Function Module describes the requirements and interfaces for acquisition software for four finger slap scanners running in slap acquisition mode.
 
-## 4.1.1.1 Requirements 
+## 4.2.3.1 Requirements
 
-- The camera SHALL be able to capture a full frontal facial image of the person if the person is looking straight to the camera. The minimum physical resolution of the camera SHALL allow a cropping of the captured facial image to 1200 x 1600 pixels without any upscaling. Note, this requirement is OPTIONAL for scenarios where only a facial verification is performed. 
+- It SHALL be classified by software whether the left or right hand slap has been acquired. Thumb slap classification is NOT REQUIRED. This MAY be achieved by using the acquired fingerprint images or with the help of further sensors or images (e.g. surveillance) if available. Direct hardware-based detection MAY also be used, as long as the results are logged.
 
-- Adequate image quality to meet the requirements of [BIB_ISO_19794_FACE][1] SHALL be provided. 
+- The classification SHALL have a performance of at least 99% i.e. 99% of all left hand slaps SHALL be correctly classified as left hand slaps and 99% of all right hand slaps SHALL be correctly classified as right hand slaps.
 
-- The physical and environmental conditions for capturing facial images, such as the positioning of the ca mera, proper lighting of the face and a uniform background as described in [BIB_ISO_19794_FACE] and [BIB_ICAO_TR_Portrait_Quality] SHALL be complied with. It is RECOMMENDED to use a uniform back ground in grey (i.e. R=G=B) between #A1A1A1 and #E1E1E1. 
+- In case the classification can return more than two possible results, e.g. "left", "right", or "unknown", a classification threshold SHALL be configurable.
 
-- The camera system SHALL be able to capture images in colour (24 bit sRGB). Note, this requirement is OP TIONAL for scenarios where only a facial verification is performed. 
+- It SHALL be configurable to switch the classification off or to only use the classification result information for evaluation purposes.
 
-- The requirements for focal length (depending on the size of the camera sensor) as described in [BIB_I CAO_TR_Portrait_Quality] (chapters 5.2.1 and 5.2.2) SHALL be complied with. Wide-angle settings MUST NOT be used. 
+# 4.2.4 FM AS-FP-SF
 
-## 4.1.2 FM AH-FP-OPT 
+This Function Module describes the requirements and interfaces for acquisition software for single finger scanners.
 
-This Function Module describes the requirements for optical high quality fingerprint scanners (single finger and multi finger). 
+## 4.2.4.1 Requirements
 
-## 4.1.2.1 Requirements 
+- The image provided by acquisition software SHALL meet the criteria of fingerprints as described in [BIB_ISO_19794_FINGER] $ ^{4} $. The requirements according to the certification requirements of [BIB_ISO_19794_FINGER] SHALL be met.
 
-- For the acquisition of the fingerprints, optical sensors using the principal of frustrated total reflection or direct contact (the imaging system is the sensor surface, typically separated by a transparent protection layer) according to the certification requirements of [BIB_ISO_19794_FINGER][2] (especially this means a resolution of 500 ppi or 1000 ppi) SHALL be used exclusively. 
+- For the acquisition process, a pre-qualification of the fingerprints to prefer high quality SHALL be used. The activation of the acquisition SHALL occur automatically. The capture SHOULD prefer the highest quality image of a sequence. This functionality MAY be part of the hardware firmware and MAY NOT be available as separate software component.
 
-- For the acquisition of the fingerprints, only devices are permitted which meet the following requirements (in analogy to [BIB_EBTS/F]). Notwithstanding, a capturing area of at minimum 16 mm width and 20 mm height is REQUIRED (deviating from table F 1 in [BIB_EBTS/F]) for single finger scanners. 
+- The thresholds of the pre-qualification for performing a capture SHALL be documented by the vendor.
 
-## 4.1.2.1.1 Grey Scale Linearity 
+- If the acquisition software allows multiple thresholds for pre-qualification, it SHALL be configurable by the system administrator.
 
-When measuring a stepped series of uniform target reflectance patches ("step tablet") that substantially covers the scanner's grey range, the average value of each patch SHALL be within 7.65 grey levels of a linear, least squares regression line fitted between target reflectance patch values (independent variable) and scanner out put grey levels of 8 bit resolution (dependent variable). 
+- In case further requirements demand for an export of the uncompressed fingerprint image data BMP SHALL be used as image format.
 
-- 1 The ISO/IEC 39794 series might be relevant here. 2 The ISO/IEC 39794 series might be relevant here. 
+## 4.2.4.2 Recommendations
 
-Federal Office for Information Security 
+In order to prevent unwanted duplicate acquisitions of the same finger, the software SHOULD start the acquisition process not before the finger from a previous acquisition has been removed from the sensor surface.
 
-17 
+# 4.3 FM Category Biometric Image Processing
 
-4 Function Modules 
+The Function Module Biometric Image Processing (BIP) provides the extraction of all relevant biometric information from the data which is provided by the acquisition hardware or the acquisition software layer. Thus, a proprietary data block is transformed to a digital image of a biometric characteristic. In general, specific image processing for biometric characteristics is addressed here.
 
-## 4.1.2.1.2 Resolution and Geometrical Accuracy 
+## 4.3.1 FM BIP-FI-APP
 
-Resolution: The scanner's final output fingerprint image SHALL have a resolution, in both sensor detector row and column directions, in the range: ( _R ¡_ 0 _:_ 01 _R_ ) to ( _R_ + 0 _:_ 01 _R_ ). The magnitude of _R_ is either 500 ppi or 1000 ppi; a scanner MAY be certified at either one or both of these resolution levels. The scanner's true optical resolution SHALL be greater than or equal to _R_ . 
+This Function Module describes requirements and interfaces for biometric image processing with respect to the output of (integrated) camera systems to obtain a facial image that fulfils the requirements.
 
-Across-Bar geometric accuracy: When scanning a 1.0 cy/mm, multiple parallel bar target, in both vertical bar and horizontal bar orientations, the absolute value of the difference ( _D_ ) between the actual distance across parallel target bars ( _X_ ), and the corresponding distance measured in the image ( _Y_ ) SHALL NOT exceed the following values for at least 99 % of the tested cases in each print block measurement area and in each of the two directions: 
+4 The ISO/IEC 39794 series might be relevant here.
 
-- for 500 ppi scanners: 
+<!-- page: 27 -->
 
-_D ·_ 0 _:_ 0007, for 0 _:_ 00 _< X ·_ 0 _:_ 07 and 
+# 4.3.1.1 Requirements
 
-   - _D ·_ 0 _:_ 01 _X_ , for 0 _:_ 07 _· X ·_ 1 _:_ 50 
+- The colour depth SHALL be 24 bit sRGB. Note, this requirement is OPTIONAL for scenarios where only a facial verification is performed.
 
-- for 1000 ppi scanners: 
+- The face SHALL be fully visible in the foreground of the provided image.
 
-   - _D ·_ 0 _:_ 0005, for 0 _:_ 00 _< X ·_ 0 _:_ 07 and 
+- The minimum distance between both eyes for capture positions of the biometric subject in the preferred area of the camera range SHALL be 120 pixels.
 
-   - _D ·_ 0 _:_ 0071 _X_ , for 0 _:_ 07 _· X ·_ 1 _:_ 50 
+- The face SHALL be cropped and de-rotated from the overall scene in the captured image. Post processing of the image orientation in regard to pitch and jaw (see [BIB_ISO_19794_FACE] 5) SHALL NOT be done.
 
-where _D_ = _jY ¡ Xj_ , _X_ = actual target distance, _Y_ = measured image distance ( _D; X; Y_ are in inches). 
+- The size of the face within the image SHALL be according to the geometric requirements of [BIB_ISO_19794_FACE] and QA category of this TR.
 
-Along-Bar geometric accuracy: When scanning a 1.0 cy/mm, multiple parallel bar target, in both vertical bar and horizontal bar orientations, the maximum difference in the horizontal or vertical direction, respectively, between the locations of any two points within a 1.5 inch segment of a given bar image, SHALL be less than 0.016 inches for at least 99 % of the tested cases in each print block measurement area and in each of the two orthogonal directions. 
+# 4.3.2 FM BIP-FP-APP
 
-## 4.1.2.1.3 Contrast Transfer Function 
+This Function Module describes requirements and interfaces for the biometric image processing to provide up to four single finger images for the subsequent reference storage or biometric comparison.
 
-The spatial frequency response SHALL be measured using a binary grid target (Ronchi-Grating), denoted as contrast transfer function (CTF) measurement. When measuring the bar CTF, it SHALL meet or exceed the minimum modulation values defined by equation Equation 4.1 or equation Equation 4.2, in both the de tector's row and detector's column directions, and over any region of the scanner's field of view. CTF values computed from equations Equation 4.1 and Equation 4.2 for nominal test frequencies are given in the fol lowing table. None of the CTF modulation values measured at specification spatial frequencies SHALL exceed 1.05. The output bar target image SHALL NOT exhibit any significant amount of aliasing. It is NOT REQUIRED that the bar target contains the exact frequencies listed in Table 4.1, however, the target does need to cover the listed frequency range and contain bar patterns close to each of the listed frequencies. 
+## 4.3.2.1 Requirements
 
-The following equations are used to obtain the minimum acceptable CTF modulation values when using bar targets that contain frequencies not listed in Table 4.1: 
+- The resolution of the fingerprint image has to be 500 ppi or 1000 ppi corresponding to the certification requirements of [BIB_ISO_19794_FINGER] $ ^{6} $ and, therefore, MAY differ from the scan resolution.
 
-- 500 ppi scanner, for f = 1.0 to 10.0 cy/mm: 
+- Depending on the call, as many individual fingerprints as requested SHALL be extracted from the input image and provided as single fingerprints.
 
+Note: Segmentation for single finger scanners is OPTIONAL.
 
-![](markdown/tr/TR-03121-3-6_Biometrics_7_0/TR-03121-3-6_Biometrics_7_0.pdf-0024-16.png)
+For this segmentation process, the following requirements SHALL be fulfilled:
 
+- ability to accept fingerprints which are rotated in the same direction up to 45 degrees
 
-- 1000 ppi scanner, for f = 1.0 to 20.0 cy/mm: 
+- in the same direction rotated fingerprints have to be corrected to be vertical
 
+• segment the first part over the finger (fingertip)
 
-![](markdown/tr/TR-03121-3-6_Biometrics_7_0/TR-03121-3-6_Biometrics_7_0.pdf-0024-18.png)
+• segmentation has to occur on uncompressed data
 
+- Fingerprint images SHALL NOT be upscaled. If the targeted system or database requires fingerprint images of higher size than captured the fingerprint image SHALL be evenly surrounded with white pixels to reach the desired size.
 
-For a given bar target, the specification frequencies include all of the bar frequencies which that target has in the range 1 to 10 cy/mm (500 ppi scanner) or 1 to 20 cy/mm (1000 ppi scanner). 
+# 4.4 FM Category Quality Assessment
 
-|**Frequency [cy/mm]**|**Minimum Modulation for 500 ppi**<br>**scanners**|**Minimum Modulation for**<br>**1000 ppi scanners**|**Maximum Modulation**|
-|---|---|---|---|
-|1.0|0.948|0.957|1.05|
-|2.0|0.869|0.904|1.05|
-|3.0|0.791|0.854|1.05|
+The Function Module Quality Assessment contains all kinds of mechanisms and procedures to check the quality of the biometric data or to select the best quality data out of multiple instances.
 
+## 4.4.1 FM QA-FI-GENERIC
 
+This Function Module describes requirements and interfaces for software that is used for quality assessment of digital images to ensure compliance with [BIB_ISO_19794_FACE] $ ^{7} $ .
 
-Federal Office for Information Security 
+### 4.4.1.1 Requirements
 
-18 
+#### 4.4.1.1.1 General Requirements
 
-4 Function Modules 
+The QA module is used for the software-based automatic check of the conformance of the picture to [BIB_ISO_19794_FACE] after the digitisation. Thereby, the geometric properties of the picture as well as the digital parameters of the image are analysed and rated.
 
-|**Frequency [cy/mm]**|**Minimum Modulation for 500 ppi**<br>**scanners**|**Minimum Modulation for**<br>**1000 ppi scanners**|**Maximum Modulation**|
-|---|---|---|---|
-|4.0|0.713|0.805|1.05|
-|5.0|0.636|0.760|1.05|
-|6.0|0.559|0.716|1.05|
-|7.0|0.483|0.675|1.05|
-|8.0|0.408|0.636|1.05|
-|9.0|0.333|0.598|1.05|
-|10.0|0.259|0.563|1.05|
-|12.0|---|0.497|1.05|
-|14.0|---|0.437|1.05|
-|16.0|---|0.382|1.05|
-|18.0|---|0.332|1.05|
-|20.0|---|0.284|1.05|
+5 The ISO/IEC 39794 series might be relevant here.
 
+6 The ISO/IEC 39794 series might be relevant here.
 
+7 The ISO/IEC 39794 series might be relevant here.
 
-**Table 4.1** Minimum and Maximum Modulation 
+<!-- page: 28 -->
 
-## 4.1.2.1.4 Signal-to-Noise Ratio and the Grey–Level Uniformity 
+The standard which is relevant for the quality of facial images [BIB_ISO_19794_FACE] hierarchically describes requirements for the facial images. In the following, full frontal images are expected.
 
-The white signal-to-noise ratio (SNR) and black SNR SHALL each be greater than or equal to 125.0, in at least 97 % of respective cases, within each measurement area. 
+The QA module SHALL analyse and evaluate all of the quality components listed in ▶Table 4.2. For the components marked with "M", the quality values SHALL be provided while quality values for the components marked with "O" MAY be provided in the defined format according to the respective components.
 
-The grey level uniformity is defined for the three following cases: 
+A component is fulfilled if its calculated value is in the given threshold boundaries.
 
-- Adjacent row, column uniformity: At least 99 % of the average grey levels between every two adjacent quar ter-inch long rows and 99 % between every two adjacent quarter-inch long columns, within each imaged area, SHALL NOT differ by more than 1.0 grey levels when scanning a uniform low reflectance target, and SHALL NOT differ by more than 2.0 grey levels when scanning a uniform high reflectance target. 
+Based on the results of all provided quality components the QA module SHALL reject or approve the picture. The total result is true if every single quality component is fulfilled.
 
-- Pixel to pixel uniformity: For at least 99.9 % of all pixels within every independent 0.25 inch by 0.25 inch area located within each imaged area, individual pixel's grey level SHALL NOT vary from the average by more than 22.0 grey levels, when scanning a uniform high reflectance target, and SHALL NOT vary from the average by more than 8.0 grey levels, when scanning a uniform low reflectance target. 
+The QA module SHALL provide an interface for conformance testing where a single image can be processed and the calculated values and configuration data are returned. The image type to process depends on the image type requirements of the application profile to implement.
 
-- Small area uniformity: For every two independent 0.25 inch by 0.25 inch areas located within each imaged area, the average grey levels of the two areas SHALL NOT differ by more than 12.0 grey levels when scanning a uniform high reflectance target, and SHALL NOT differ by more than 3.0 grey levels when scanning a uniform low reflectance target. 
+The QA module SHOULD operate on cropped images retrieved from the image processing according to ▶FM Category Biometric Image Processing.
 
-## 4.1.2.1.5 Grey Scale Range of Fingerprint Images 
+<table><tr><td>ID</td><td>Component</td><td>ISO-Ref., compare [BIB_ISO_19794_FACE]</td><td>Mandatory / Optional</td><td>Unit/Range</td></tr><tr><td colspan="5">Pose of the head</td></tr><tr><td>1.1</td><td>Yaw, neck axis</td><td>7.2.2</td><td>O</td><td>Degrees</td></tr><tr><td>1.2</td><td>Pitch, ear axis</td><td>7.2.2</td><td>O</td><td>Degrees</td></tr><tr><td>1.3</td><td>Roll, nose axis</td><td>7.2.2</td><td>M</td><td>Degrees</td></tr><tr><td colspan="5">Facial expression</td></tr><tr><td>2.1</td><td>Neutral expression</td><td>7.2.3</td><td>O</td><td>Arbitrary units</td></tr><tr><td>2.2</td><td>Mouth closed</td><td>7.2.3</td><td>M</td><td>Arbitrary units</td></tr><tr><td>2.3</td><td>No raised eyebrows</td><td>7.2.3</td><td>O</td><td>Arbitrary units</td></tr><tr><td colspan="5">Eyes</td></tr><tr><td>3.1</td><td>Eyes open</td><td>7.2.3</td><td>O</td><td>Arbitrary units</td></tr><tr><td>3.2</td><td>No occlusion (glasses, hair, eye patch)</td><td>7.2.11 7.2.12</td><td>O</td><td>Arbitrary units</td></tr><tr><td>3.3</td><td>Eyes looking to the camera</td><td>7.2.3</td><td>O</td><td>Arbitrary units</td></tr><tr><td colspan="5">Background</td></tr><tr><td>4.1</td><td>Uniformity (plainness, no textures, colour)</td><td>7.2.6 A.2.4.3</td><td>O</td><td>Arbitrary units</td></tr><tr><td>4.2</td><td>No shadows</td><td>7.2.6 A.2.4.2</td><td>O</td><td>Arbitrary units</td></tr><tr><td>4.3</td><td>No further people / objects</td><td>7.2.4 A2.3</td><td>O</td><td>Arbitrary units</td></tr><tr><td colspan="5">Geometry</td></tr><tr><td>5.1</td><td>Image height</td><td>8.3.5 A.3.1.1 A.3.2.1</td><td>M</td><td>In pixel</td></tr><tr><td>5.2</td><td>Image width</td><td>8.3.4 A.3.1.1 A.3.2.1</td><td>M</td><td>In pixel</td></tr><tr><td>5.3</td><td>Ratio: Head width / image width</td><td>8.3.4</td><td>M</td><td>As ratio between 0 and 1</td></tr><tr><td>5.4</td><td>Ratio: Head height / image height</td><td>8.3.5</td><td>M</td><td>As ratio between 0 and 1</td></tr><tr><td>5.5</td><td>Vertical position of the face</td><td>8.3.3</td><td>M</td><td>As ratio between 0 and 1</td></tr><tr><td>5.6</td><td>Horizontally centred face</td><td>8.3.2</td><td>M</td><td>As ratio between 0 and 1</td></tr></table>
 
-A fingerprint scanner operating at 500 ppi or 1000 ppi, SHALL perform the following sets of live scans: 
+<!-- page: 29 -->
 
-- For a standard roll and plain finger live scanner: capture a complete set of fingerprints from each of 10 sub jects; i.e. 10 rolls (all 5 fingers from each hand), 2 plain thumb impressions, and 2 plain 4-finger impressions. 
+<table><tr><td>ID</td><td>Component</td><td>ISO-Ref., compare [BIB_ISO_19794_FACE]</td><td>Mandatory / Optional</td><td>Unit/Range</td></tr><tr><td>5.7</td><td>Eye distance</td><td>8.4.1 A3.1.1</td><td>M</td><td>In pixel</td></tr><tr><td colspan="5">Subject lighting</td></tr><tr><td>6.1</td><td>Equally distributed lighting</td><td>7.2.7</td><td>O</td><td>Arbitrary units</td></tr><tr><td>6.2</td><td>No shadows over the face nor in the eye-so- ckets</td><td>7.2.8 7.2.9</td><td>O</td><td>Arbitrary units</td></tr><tr><td>6.3</td><td>No hot spots on skin</td><td>7.2.10</td><td>O</td><td>Arbitrary units</td></tr><tr><td>6.4</td><td>No effects on glasses</td><td>7.2.11</td><td>O</td><td>Arbitrary units</td></tr><tr><td colspan="5">Photographic requirements</td></tr><tr><td>7.1</td><td>Proper exposure</td><td>7.3.2</td><td>M</td><td>Arbitrary units</td></tr><tr><td>7.2</td><td>Focus and depth of field</td><td>7.3.3</td><td>M</td><td>Arbitrary units</td></tr><tr><td>7.3</td><td>No unnatural colours</td><td>7.3.4</td><td>O</td><td>Arbitrary units</td></tr><tr><td>7.4</td><td>No red eyes</td><td>7.3.4</td><td>O</td><td>Arbitrary units</td></tr><tr><td>7.5</td><td>Colour space</td><td>7.4.2.3</td><td>M</td><td>According to [BIB_ISO_19794_FACE] using Decimal notation (e.g. &quot;1&quot; for RGB-24bit, &quot;2&quot; for YUV422 or &quot;3&quot; for 8bit-grey scale and &quot;0&quot; for unknown or errors)</td></tr><tr><td>7.6</td><td>Grey scale density and colour saturation</td><td>7.4.2.1 7.4.2.2</td><td>M</td><td>Counted numbers of intensity values existing within the image</td></tr></table>
 
-- For a palm scanner component of a live scan system: capture left and right palms from each of 10 subjects. 
+Table 4.2 Mapping of Relevant Quality Components
 
-- For an identification flat live scanner: capture left and right 4-finger plain impressions and dual thumb plain impressions from each of 10 subjects. 
+# 4.4.1.1.2 Identification of the Best Capture
 
-Within the histogram of each image all grey values with at least 5 Pixels in this image are counted. The histo gram SHALL show no break and no other artefact. At least 80 % of the captured individual fingerprint images SHALL have a grey scale dynamic range of at least 200 grey levels, and at least 99% SHALL have a dynamic range of at least 128 grey levels. 
+When multiple facial images and their corresponding set of quality metrics are present, the best capture of the list SHALL be identified in an automated manner as described in the following $ ^{8} $ :
 
-Federal Office for Information Security 
+1. If exactly one facial image conforms to more mandatory components than all other images, this image is chosen.
 
-19 
+2. If more than one facial image is conform to more mandatory components than all other facial images, the facial image fulfilling the most optional components SHALL be chosen.
 
-4 Function Modules 
+3. If more than one facial image is conform to more mandatory and optional components than all other facial images, the most recent facial image within this selection SHALL be chosen. If no timestamp is available, a random selection MAY be applied among the facial images fulfilling the most components.
 
-## 4.2 FM Category Acquisition Software 
+# 4.4.2 FM QA-FI-IMA
 
-The Function Module category Acquisition Software (AS) contains all functionality regarding image proces sing for biometric purposes. Therefore, these Function Modules usually contains device driver software for the acquisition hardware or, in general, software that is very close to the physical hardware such as firmware. Furthermore, colour management and image enhancement mechanisms are part of this software layer. 
+This Function Module describes requirements and interfaces for software that is used for quality assessment of digital images within the context of immigration authorities to ensure compliance with [BIB_ISO_19794_FACE].
 
-## 4.2.1 FM AS-FI-DC 
+## 4.4.2.1 Requirements
 
-This Function Module describes the requirements and interfaces for acquisition software used for facial image cameras in order to obtain digitised images. 
+The threshold requirements of ▶Table 4.3 SHALL be in place within the context of immigration authorities. These thresholds relate to the generic quality components of ▶FM QA-FI-GENERIC.
 
-## 4.2.1.1 Requirements 
+8 Note that this is a description of the automated selection of the best capture among a list of facial images. Operators may always decide otherwise during the process (veto).
 
-- In regard to the application scenario an adequate resolution of the camera SHALL be chosen to acquire a facial image of at least 1200 x 1600 pixels with an inter eye distance of at least 120 pixels. 
+<!-- page: 30 -->
 
-- The images SHALL be captured and stored in colour (24 bit sRGB). Note, this requirement is OPTIONAL for scenarios where only a facial verification is performed. 
+<table><tr><td>ID</td><td>Component</td><td>Minimum</td><td>Maximum</td><td>Unit/Range</td></tr><tr><td colspan="5">Image ratio 4:3 (Image height / image width)</td></tr><tr><td>1.1</td><td>Yaw, neck axis</td><td>-5</td><td>5</td><td>Degrees</td></tr><tr><td>1.2</td><td>Pitch, ear axis</td><td>-5</td><td>5</td><td>Degrees</td></tr><tr><td>1.3</td><td>Roll, nose axis</td><td>-8</td><td>8</td><td>Degrees</td></tr><tr><td>5.1</td><td>Image height</td><td>800</td><td>1600</td><td>In pixel</td></tr><tr><td>5.2</td><td>Image width</td><td>600</td><td>1200</td><td>In pixel</td></tr><tr><td>5.3</td><td>Ratio: Head width / image width</td><td>0,5</td><td>0,75</td><td>As ratio between 0 and 1</td></tr><tr><td>5.4</td><td>Ratio: Head height / image height</td><td>0,6</td><td>0,9</td><td>As ratio between 0 and 1</td></tr><tr><td>5.5</td><td>Vertical position of the face</td><td>0,3</td><td>0,5</td><td>As ratio between 0 and 1</td></tr><tr><td>5.6</td><td>Horizontally centred face</td><td>0,45</td><td>0,55</td><td>As ratio between 0 and 1</td></tr><tr><td>5.7</td><td>Eye distance</td><td>120</td><td>-</td><td>In pixel</td></tr></table>
 
-- In normal mode of operation, no compression artefacts SHALL be detectable in the image. 
+Table 4.3 Quality Threshold Requirements for Facial Images for Immigration Authorities
 
-## 4.2.1.2 Recommendations 
+# 4.4.3 FM QA-FP-APP
 
-- The image data SHOULD be provided without any compression or with lossless compression. If the acqui sition device does not support a lossless mode, the image MAY alternatively be provided with the minimal level of compression possible. 
+This Function Module describes requirements for the quality assessment of plain or rolled fingerprints including quality assessment of single fingerprint, respectively slap and selection of the best quality image out of multiple instances.
 
-- Acquisition software that supports calibration procedures for the respective digital camera SHOULD be used (in particular colour management). 
+## 4.4.3.1 Requirements
 
-## 4.2.2 FM AS-FP-MF 
+### 4.4.3.1.1 Quality Algorithm
 
-This Function Module describes the requirements and interfaces for acquisition software for multi finger scanners. 
+As quality algorithm, the latest version of NIST Fingerprint Image Quality 2.2 (NFIQ2.2) [BIB_NFIQ2.2] SHALL be used, and therefore, images with 1000 ppi SHALL be resampled to 500 ppi before application of NFIQ2.2. Note, that the resampled image SHALL be used for NFIQ2.2 only. As resulting quality value, the output value of NFIQ2.2 in the integer range of [0,100] SHALL be used. In the case of failure, the returned error code 255 indicates that a computation was not successful and the resulting quality value SHALL be returned as the result, as described in ▶Section 4.9.1.
 
-## 4.2.2.1 Requirements 
+### 4.4.3.1.2 Quality Evaluation Process for a Slap or Single Fingerprint
 
-- The image provided by acquisition software SHALL meet the criteria of fingerprints as descri bed in [BIB_ISO_19794_FINGER][3] . The requirements according to the certification requirements of [BIB_ISO_19794_FINGER] SHALL be met. In particular the resolution of the fingerprint scanner SHALL ful fill the requirements for acquisition setting levels 31 and 41 of [BIB_ISO_19794_FINGER]. 
+In case a single captured fingerprint, respectively slap is passed, the QA SHALL be performed as described in the following. Beforehand, the fingerprints of the passed capture SHALL be segmented (considering missing fingers). Note, that in verification applications, a QA is not conducted. Thus, every slap capture is considered sufficient and no thresholds are specified here. Skipping the QA is expected to accelerate the overall process. OPTIONALLY, a QA can be performed.
 
-- For the acquisition process, a pre-qualification of the fingerprints to prefer high quality SHALL be used. The activation of the acquisition SHALL occur automatically. The capture SHOULD prefer the highest quality image of a sequence. 
+1. For each segmented fingerprint  $ F_{A,j} $  of a passed capture A, a quality value  $ Q_{A,j} $  is calculated with  $ j \in 1, \ldots, 10 $  (up to 4 fingers in one slap) representing the specific finger code according to [BIB_ISO_19794_FINGER] $ ^{9} $ .
 
-- This functionality MAY be part of the hardware firmware and MAY NOT be available as separate software component. 
+2. The resulting quality value is compared with the defined threshold  $ TH_{j} $  for this finger. The application specific thresholds as defined in the following section apply.
 
-- The thresholds of the pre-qualification for performing a capture SHALL be documented by the vendor. 
+3. In case all of the fingerprint qualities reach the specified threshold (i.e.  $ \forall j, Q_{A,j} \geq TH_{j} $ ), the Boolean information b = 1 indicates a successful capture.
 
-- If the acquisition software allows multiple thresholds for pre-qualification, it SHALL be configurable by the system administrator. 
+4. In case one or more fingerprints do not reach the threshold (i.e.  $ \exists j, Q_{A,j} < TH_{j} $ ), the Boolean information b = 0 indicates insufficient quality of the capture.
 
-- In case further requirements demand for an export of the uncompressed fingerprint image data BMP SHALL be used as image format. 
+5. For the segmented fingerprint  $ F_{A,j} $  the corresponding parameter set  $ P_{A,j} $  is compiled and returned.
 
-## 4.2.2.2 Recommendations 
+6. As a result of the QA process, the following values are returned to the calling process:
 
-In order to prevent unwanted duplicate acquisitions of the same fingers or slaps, the software SHOULD start the acquisition process not before the fingers from a previous acquisition have been removed from the sensor surface. 
+9 The ISO/IEC 39794 series might be relevant here.
 
-- 3 The ISO/IEC 39794 series might be relevant here. 
+<!-- page: 31 -->
 
-Federal Office for Information Security 
+a. the Boolean information $ b $
 
-20 
+b. the parameter set  $ P_{A} = Q_{A,j}, \ldots, Q_{A,l} $  with  $ j, l \in 1, \ldots, 10 $  representing the specific finger code
 
-4 Function Modules 
+## 4.4.3.1.3 Identification of the Best Capture out of Multiple Captures
 
-## 4.2.3 FM AS-FP-SLP 
+When multiple captures  $ A_{i}, i \in 1, \ldots, n $  and their corresponding set of segmented fingerprints  $ F_{A_{i},j} $  with  $ j \in 1, \ldots, 10 $  representing the specific finger code according to [BIB_ISO_19794_FINGER] $ ^{10} $  are passed, the best of the captures SHALL be identified as described in the following section:
 
-This Function Module describes the requirements and interfaces for acquisition software for four finger slap scanners running in slap acquisition mode. 
+1. For each segmented fingerprint  $ F_{A_{i},j} $  of a passed capture  $ A_{i} $ , the quality value  $ Q_{A_{i},j} $  is calculated with representing the specific finger code according to [BIB_ISO_19794_FINGER].
 
-## 4.2.3.1 Requirements 
+2. The captures are ranked according to the quality values of the fingerprints according to the following (lexicographical) order. The highest ranked capture is considered as the capture yielding the best quality.
 
-- It SHALL be classified by software whether the left or right hand slap has been acquired. Thumb slap clas sification is NOT REQUIRED. This MAY be achieved by using the acquired fingerprint images or with the help of further sensors or images (e.g. surveillance) if available. Direct hardware-based detection MAY also be used, as long as the results are logged. 
+a. for left/right four-finger slaps, the order is as follows:
 
-- The classification SHALL have a performance of at least 99% i.e. 99% of all left hand slaps SHALL be correctly classified as left hand slaps and 99% of all right hand slaps SHALL be correctly classified as right hand slaps. 
+i. index finger (highest priority)
 
-- In case the classification can return more than two possible results, e.g. "left", "right", or "unknown", a clas sification threshold SHALL be configurable. 
+ii. middle finger
 
-- It SHALL be configurable to switch the classification off or to only use the classification result information for evaluation purposes. 
+iii. ring finger
 
-## 4.2.4 FM AS-FP-SF 
+iv. little finger (lowest priority)
 
-This Function Module describes the requirements and interfaces for acquisition software for single finger scanners. 
+Example 1: Two Slaps of a right hand. Middle finger, ring finger and little finger of the first slap have a better quality than the middle finger, ring finger and little finger of the second slap, but the quality of the index finger is better in the second slap. Consequently, the second slap SHALL be taken.
 
-## 4.2.4.1 Requirements 
+Example 2: Three Slaps of a left hand. The quality of the index finger and the middle finger is the same in all three slaps, but the quality of the ring finger is better in the first slap. So the first slap SHALL be taken, no matter how high or low the quality of the little finger is in any slap.
 
-- The image provided by acquisition software SHALL meet the criteria of fingerprints as descri bed in [BIB_ISO_19794_FINGER][4] . The requirements according to the certification requirements of [BIB_ISO_19794_FINGER] SHALL be met. 
+b. for thumb slaps, the order is as follows:
 
-- For the acquisition process, a pre-qualification of the fingerprints to prefer high quality SHALL be used. The activation of the acquisition SHALL occur automatically. The capture SHOULD prefer the highest quality image of a sequence. This functionality MAY be part of the hardware firmware and MAY NOT be available as separate software component. 
+i. right thumb (highest priority)
 
-- The thresholds of the pre-qualification for performing a capture SHALL be documented by the vendor. 
+ii. left thumb (lowest priority)
 
-- If the acquisition software allows multiple thresholds for pre-qualification, it SHALL be configurable by the system administrator. 
+c. for index finger slaps:
 
-- In case further requirements demand for an export of the uncompressed fingerprint image data BMP SHALL be used as image format. 
+i. In contrast to the other two slap types, the best capture of index finger slaps is a set of the best captures of each index finger as indicated by the following two options.
 
-## 4.2.4.2 Recommendations 
+If each index finger yields sufficient quality in at least one of the already conducted captures, the index fingers of sufficient quality are accepted and the total index finger slap capture is considered as of sufficient quality.
 
-In order to prevent unwanted duplicate acquisitions of the same finger, the software SHOULD start the ac quisition process not before the finger from a previous acquisition has been removed from the sensor surface. 
+If not both index fingers yield at least once sufficient quality in a capture, the best image for each index finger is returned as the best capture and the slap captured is considered as of insufficient quality.
 
-## 4.3 FM Category Biometric Image Processing 
+ii. If for a single slap both index fingers yield to sufficient quality, those two index fingers SHALL be selected even if an index finger of another slap yield to better quality.
 
-The Function Module Biometric Image Processing (BIP) provides the extraction of all relevant biometric in formation from the data which is provided by the acquisition hardware or the acquisition software layer. Thus, a proprietary data block is transformed to a digital image of a biometric characteristic. In general, specific image processing for biometric characteristics is addressed here. 
+d. for rolled single finger captures:
 
-## 4.3.1 FM BIP-FI-APP 
+i. Of the set of captured images obtained in the process beforehand, which are not annotated by a hardware reported issue, the capture with the highest quality value is considered as the best image.
 
-This Function Module describes requirements and interfaces for biometric image processing with respect to the output of (integrated) camera systems to obtain a facial image that fulfils the requirements. 
+ii. If the set of captured images obtained in the process beforehand on does only contain images which are annotated by hardware reported issues, the capture with the highest quality value of the entire set is considered as the best image.
 
-> 4 The ISO/IEC 39794 series might be relevant here. 
+10 The ISO/IEC 39794 series might be relevant here.
 
-Federal Office for Information Security 
+<!-- page: 32 -->
 
-21 
+iii. In case several captures yield to the same highest quality value, the last (temporal) of highest quality captures is considered as the best image.
 
-4 Function Modules 
+3. As a result of the QA process, the following values are returned:
 
-## 4.3.1.1 Requirements 
+a. the identifier i representing the capture yielding the best quality
 
-- The colour depth SHALL be 24 bit sRGB. Note, this requirement is OPTIONAL for scenarios where only a facial verification is performed. 
+b. the parameter set  $ P_{A} = Q_{A_{i,j}}, Q_{A_{i,l}} $  with  $ j, l \in 1, \ldots, 10 $ .
 
-- The face SHALL be fully visible in the foreground of the provided image. 
+## 4.4.3.1.4 Thresholds for Plain Fingerprints for Enrolment Purposes
 
-- The minimum distance between both eyes for capture positions of the biometric subject in the preferred area of the camera range SHALL be 120 pixels. 
+The following thresholds as indicated in ▶Table 4.4 apply when fingerprints are captured plain for enrolment purposes. Note, the thresholds in ▶Table 4.4 do not apply to plain captured fingerprint in enrolment scenarios where the plain fingerprints are captured for control purpose of rolled fingerprints. In that case, thresholds as indicated in ▶Table 4.5 apply for the plain fingerprints.
 
-- The face SHALL be cropped and de-rotated from the overall scene in the captured image. Post processing of the image orientation in regard to pitch and jaw (see [BIB_ISO_19794_FACE][5] ) SHALL NOT be done. 
+<table><tr><td>Finger Position</td><td>Finger Code</td><td>NFIQ2.2 Threshold</td></tr><tr><td>Right thumb</td><td>1</td><td>30</td></tr><tr><td>Right index finger</td><td>2</td><td>30</td></tr><tr><td>Right middle finger</td><td>3</td><td>20</td></tr><tr><td>Right ring finger</td><td>4</td><td>10</td></tr><tr><td>Right little finger</td><td>5</td><td>10</td></tr><tr><td>Left thumb</td><td>6</td><td>30</td></tr><tr><td>Left index finger</td><td>7</td><td>30</td></tr><tr><td>Left middle finger</td><td>8</td><td>20</td></tr><tr><td>Left ring finger</td><td>9</td><td>10</td></tr><tr><td>Left little finger</td><td>10</td><td>10</td></tr></table>
 
-- The size of the face within the image SHALL be according to the geometric requirements of [BIB_ISO_19794_FACE] and QA category of this TR. 
+Table 4.4 Thresholds for Plain Fingerprints for Enrolment Purposes
 
-## 4.3.2 FM BIP-FP-APP 
+## 4.4.3.1.5 Thresholds for Plain Control Fingerprints and Fingerprints used for Identification Searches
 
-This Function Module describes requirements and interfaces for the biometric image processing to provide up to four single finger images for the subsequent reference storage or biometric comparison. 
+The following thresholds as indicated in ▶Table 4.5 apply when fingerprints are captured plain for the purpose of control slaps (used for comparison with rolled prints) or for use in identification searches. Note, the thresholds in ▶Table 4.5 do apply to plain captured fingerprint in enrolment scenarios where the plain fingerprints are captured for control purpose of rolled fingerprints.
 
-## 4.3.2.1 Requirements 
+<table><tr><td>Finger Position</td><td>Finger Code</td><td>NFIQ2.2 Threshold</td></tr><tr><td>Right thumb</td><td>1</td><td>20</td></tr><tr><td>Right index finger</td><td>2</td><td>20</td></tr><tr><td>Right middle finger</td><td>3</td><td>20</td></tr><tr><td>Right ring finger</td><td>4</td><td>10</td></tr><tr><td>Right little finger</td><td>5</td><td>10</td></tr><tr><td>Left thumb</td><td>6</td><td>20</td></tr><tr><td>Left index finger</td><td>7</td><td>20</td></tr><tr><td>Left middle finger</td><td>8</td><td>20</td></tr><tr><td>Left ring finger</td><td>9</td><td>10</td></tr><tr><td>Left little finger</td><td>10</td><td>10</td></tr></table>
 
-- The resolution of the fingerprint image has to be 500 ppi or 1000 ppi corresponding to the certification requirements of [BIB_ISO_19794_FINGER][6] and, therefore, MAY differ from the scan resolution. 
+Table 4.5 Thresholds for Plain Control /Identification Fingerprints
 
-- Depending on the call, as many individual fingerprints as requested SHALL be extracted from the input image and provided as single fingerprints. 
+<!-- page: 33 -->
 
-Note: Segmentation for single finger scanners is OPTIONAL. 
+# 4.4.3.1.6 Thresholds for Rolled Fingerprints
 
-For this segmentation process, the following requirements SHALL be fulfilled: 
+The following thresholds as indicated in ▶Table 4.6 apply when fingerprints are captured rolled for enrolment purposes.
 
-   - ability to accept fingerprints which are rotated in the same direction up to 45 degrees 
+<table><tr><td>Finger Position</td><td>Finger Code</td><td>NFIQ2.2 Threshold</td></tr><tr><td>Right thumb</td><td>1</td><td>20</td></tr><tr><td>Right index finger</td><td>2</td><td>15</td></tr><tr><td>Right middle finger</td><td>3</td><td>15</td></tr><tr><td>Right ring finger</td><td>4</td><td>10</td></tr><tr><td>Right little finger</td><td>5</td><td>5</td></tr><tr><td>Left thumb</td><td>6</td><td>20</td></tr><tr><td>Left index finger</td><td>7</td><td>15</td></tr><tr><td>Left middle finger</td><td>8</td><td>15</td></tr><tr><td>Left ring finger</td><td>9</td><td>10</td></tr><tr><td>Left little finger</td><td>10</td><td>5</td></tr></table>
 
-   - in the same direction rotated fingerprints have to be corrected to be vertical 
+Table 4.6 Thresholds for Rolled Fingerprints
 
-   - segment the first part over the finger (fingertip) 
+# 4.5 FM Category Presentation Attack Detection
 
-   - segmentation has to occur on uncompressed data 
+The objective of the Function Module Presentation Attack Detection is to avoid presentations with the goal to subvert an enrolment, verification of identification process.
 
-- Fingerprint images SHALL NOT be upscaled. If the targeted system or database requires fingerprint images of higher size than captured the fingerprint image SHALL be evenly surrounded with white pixels to reach the desired size. 
+## 4.5.1 FM PAD-FP-APP
 
-## 4.4 FM Category Quality Assessment 
+This Function Module describes requirements for PAD in the context of the acquisition of biometric characteristics of fingerprints.
 
-The Function Module Quality Assessment contains all kinds of mechanisms and procedures to check the qua lity of the biometric data or to select the best quality data out of multiple instances. 
+### 4.5.1.1 Requirements
 
-## 4.4.1 FM QA-FI-GENERIC 
+#### 4.5.1.1.1 General Requirements
 
-This Function Module describes requirements and interfaces for software that is used for quality assessment of digital images to ensure compliance with [BIB_ISO_19794_FACE][7] . 
+The capture system SHALL contain a PAD subsystem according to [BIB_ISO_PAD_1] detecting spoofing attempts using artefacts by which an attacker is trying to establish a different biometric characteristic as probe in the verification or identification process.
 
-## 4.4.1.1 Requirements 
+The PAD subsystem MAY consist of hardware and software (e.g. the used fingerprint scanner MAY have additional sensors designed for this purpose).
 
-## 4.4.1.1.1 General Requirements 
+According to the used fingerprint scanner, PAD subsystem SHALL be able to detect artefact classes listed in the following:
 
-The QA module is used for the software-based automatic check of the conformance of the picture to [BIB_ISO_19794_FACE] after the digitisation. Thereby, the geometric properties of the picture as well as the digital parameters of the image are analysed and rated. 
+- Fingertips, created in different thicknesses
 
-> 5 The ISO/IEC 39794 series might be relevant here. 
+- Single fingers (massive)
 
-> 6 The ISO/IEC 39794 series might be relevant here. 
+The PAD subsystem SHALL be able to detect all typical artefact material types listed in the following:
 
-> 7 The ISO/IEC 39794 series might be relevant here. 
+- Artefacts created from different kinds of silicon
 
-Federal Office for Information Security 
+- Artefacts created from different kinds of latex
 
-22 
+- Artefacts created from different kinds of gelatine
 
-4 Function Modules 
+- Artefacts created from different kinds of wood glue
 
-The standard which is relevant for the quality of facial images [BIB_ISO_19794_FACE] hierarchically describes requirements for the facial images. In the following, full frontal images are expected. 
+- Artefacts created from different kinds of window painting
 
-The QA module SHALL analyse and evaluate all of the quality components listed in Table 4.2. For the com ponents marked with "M", the quality values SHALL be provided while quality values for the components marked with "O" MAY be provided in the defined format according to the respective components. 
+- Artefacts created from different kinds of paper
 
-A component is fulfilled if its calculated value is in the given threshold boundaries. 
+each in different colourings.
 
-Based on the results of all provided quality components the QA module SHALL reject or approve the picture. The total result is true if every single quality component is fulfilled. 
+<!-- page: 34 -->
 
-The QA module SHALL provide an interface for conformance testing where a single image can be processed and the calculated values and configuration data are returned. The image type to process depends on the image type requirements of the application profile to implement. 
+Under optimal testing conditions, the PAD subsystem SHALL feature a false-alarm-rate of 2% maximum when tested with bona fide biometric subjects with generally good quality fingerprints. This rate is monitored via logfiles analysis within the operational environment. If this rate is significantly exceeded, any certification that may have been issued might be re-evaluated (depending on application context) $ ^{11} $ .
 
-The QA module SHOULD operate on cropped images retrieved from the image processing according to FM Category Biometric Image Processing. 
+Also, the detection subsystem SHALL be adequate to the usage setting in correspondence with the security requirements in question. The performance MAY be described by a risk analysis for every considered attack type. The current version of [BIB_ISO_PAD_3] SHALL be taken into account.
 
-|**ID**|**Component**|**ISO-Ref., compare**<br>**[BIB_ISO_19794_FACE]**|**Mandatory / Optional**|**Unit/Range**|
-|---|---|---|---|---|
-|Pose of the head|||||
-|1.1|Yaw, neck axis|7.2.2|O|Degrees|
-|1.2|Pitch, ear axis|7.2.2|O|Degrees|
-|1.3|Roll, nose axis|7.2.2|M|Degrees|
-|Facial|expression||||
-|2.1|Neutral expression|7.2.3|O|Arbitrary units|
-|2.2|Mouth closed|7.2.3|M|Arbitrary units|
-|2.3|No raised eyebrows|7.2.3|O|Arbitrary units|
-|Eyes|||||
-|3.1|Eyes open|7.2.3|O|Arbitrary units|
-|3.2|No occlusion (glasses,<br>hair, eye patch)|7.2.11 7.2.12|O|Arbitrary units|
-|3.3|Eyes looking to the ca<br>mera|7.2.3|O|Arbitrary units|
-|Background|||||
-|4.1|Uniformity (plainness,<br>no textures, colour)|7.2.6 A.2.4.3|O|Arbitrary units|
-|4.2|No shadows|7.2.6 A.2.4.2|O|Arbitrary units|
-|4.3|No further people / ob<br>jects|7.2.4 A2.3|O|Arbitrary units|
-|Geometry|||||
-|5.1|Image height|8.3.5 A.3.1.1 A.3.2.1|M|In pixel|
-|5.2|Image width|8.3.4 A.3.1.1 A.3.2.1|M|In pixel|
-|5.3|Ratio: Head width /<br>image width|8.3.4|M|As ratio between 0 and 1|
-|5.4|Ratio: Head height /<br>image height|8.3.5|M|As ratio between 0 and 1|
-|5.5|Vertical position of the<br>face|8.3.3|M|As ratio between 0 and 1|
-|5.6|Horizontally centred<br>face|8.3.2|M|As ratio between 0 and 1|
+The PAD SHALL be conducted both in supervised acquisition scenarios, e.g. in a counter scenario, and in unsupervised acquisition scenarios, e.g. in self-service system (SSS) scenarios. Thereby, the PAD SHALL be conducted for all acquisition purposes, e.g. enrolment, identification and verification.
 
+## 4.5.1.1.2 Integration Requirements
 
+The PAD subsystem SHALL be independent of the regular capture subsystem.
 
-Federal Office for Information Security 
+It SHALL signal its detection results in the form of a PAD score for each finger individually. Additionally, an overall result SHALL be returned to the calling application.
 
-23 
+The score for each finger SHALL be a normalized as double in the range [0,1] using at least ten uniformly distributed interim values, where 0 indicates bona fide and 1 presentation attack. A binary score SHALL NOT be used (e.g. True or False, 1 or 0). The PAD subsystem SHALL additionally provide detailed information about the scores of the PAD.
 
-4 Function Modules 
+The overall result SHALL be a Boolean value (e.g. True or False). The value SHALL be true, if any of the fingers individual result triggers a PAD alarm.
 
-|**ID**|**Component**|**ISO-Ref., compare**<br>**[BIB_ISO_19794_FACE]**|**Mandatory / Optional**|**Unit/Range**|
-|---|---|---|---|---|
-|5.7|Eye distance|8.4.1 A3.1.1|M|In pixel|
-|Subject lighting|||||
-|6.1|Equally distributed<br>lighting|7.2.7|O|Arbitrary units|
-|6.2|No shadows over the<br>face nor in the eye-so<br>ckets|7.2.8 7.2.9|O|Arbitrary units|
-|6.3|No hot spots on skin|7.2.10|O|Arbitrary units|
-|6.4|No effects on glasses|7.2.11|O|Arbitrary units|
-|Photographic requirements|||||
-|7.1|Proper exposure|7.3.2|M|Arbitrary units|
-|7.2|Focus and depth of field|7.3.3|M|Arbitrary units|
-|7.3|No unnatural colours|7.3.4|O|Arbitrary units|
-|7.4|No red eyes|7.3.4|O|Arbitrary units|
-|7.5|Colour space|7.4.2.3|M|According to<br>[BIB_ISO_19794_FACE] using<br>Decimal notation (e.g. "1" for<br>RGB-24bit, "2" for YUV422 or<br>"3" for 8bit-grey scale and "0"<br>for_unknown_or errors)|
-|7.6|Grey scale density and<br>colour saturation|7.4.2.1 7.4.2.2|M|Counted numbers of intensi<br>ty values existing within the<br>image|
+Even if the Function Module is used within a comparison scenario, the detection result SHALL be signalled in any case, independent from any biometric comparison score. Also, the omission of the detection result SHALL be signalled in any case.
 
+The PAD result SHALL correspond to the respective finger capture attempt.
 
+Note, that an image of the fingerprint or slap in question SHALL be acquired independently of a possible PAD alarm.
 
-**Table 4.2** Mapping of Relevant Quality Components 
+### 4.5.1.1.3 Maintenance Requirements
 
-## 4.4.1.1.2 Identification of the Best Capture 
+As new technologies and new attack mechanisms are developed over time, the PAD subsystem SHALL be updated and checked whenever necessary, so it stays capable against old and new attacks and attack types.
 
-When multiple facial images and their corresponding set of quality metrics are present, the best capture of the list SHALL be identified in an automated manner as described in the following[8] : 
+### 4.5.1.1.4 Certification Requirements
 
-1. If exactly one facial image conforms to more mandatory components than all other images, this image is chosen. 
+To ensure comparable performance of presentation attack detection subsystems, the system SHALL be certified either under the Common Criteria Agreement according to one of following Protection Profiles:
 
-2. If more than one facial image is conform to more mandatory components than all other facial images, the facial image fulfilling the most optional components SHALL be chosen. 
+• BSI-CC-PP-0063-2010: Fingerprint Spoof Detection Protection Profile (FSDPP)
 
-3. If more than one facial image is conform to more mandatory and optional components than all other facial images, the most recent facial image within this selection SHALL be chosen. If no timestamp is available, a random selection MAY be applied among the facial images fulfilling the most components. 
+- BSI-CC-PP-0062-2010: Fingerprint Spoof Detection Protection Profile based on Organisational Security Policies (FSDPP_OSP)
 
-## 4.4.2 FM QA-FI-IMA 
+- BSI-CC-PP-0118-2022: Common Criteria Protection Profile - Biometric Mechanisms Protection Profile (BMPP), Version 2.0, base PP and at least the functional package PAD
 
-This Function Module describes requirements and interfaces for software that is used for quality as sessment of digital images within the context of immigration authorities to ensure compliance with [BIB_ISO_19794_FACE]. 
+or according to BSI TR-03122: Conformance Test Specification for Technical Guideline TR-03121 - Biometrics for Public Sector Applications, respectively this technical guideline. Note that the PAD certification according to BSI TR-03122 is preliminary and still subject to amendments. Anticipating certification under this Function Modul MAY only be realised with the permission of the Federal Ministry of the Interior and Community and upon consultation with the Federal Office for Information Security.
 
-## 4.4.2.1 Requirements 
+$ ^{11} $  Note that during certification a relaxed false-alarm-rate is tested. The requirement of the rate specified in this Function Module is tested on operational collected data only.
 
-The threshold requirements of Table 4.3 SHALL be in place within the context of immigration authorities. These thresholds relate to the generic quality components of FM QA-FI-GENERIC. 
+<!-- page: 35 -->
 
-> 8 Note that this is a description of the automated selection of the best capture among a list of facial images. Operators may always decide otherwise during the process (veto). 
+# 4.6 FM Category Compression
 
-Federal Office for Information Security 
+The objective of the Function Module Compression (COM) is to keep the biometric data within a feasible size without losing too much quality for a biometric verification or identification.
 
-24 
+## 4.6.1 FM COM-FI-GENERIC
 
-4 Function Modules 
+The following requirements are generic and apply to all Function Modules (FMs) regarding compression of facial images.
 
-|**ID**|**Component**|**Minimum**|**Maximum**|**Unit/Range**|
-|---|---|---|---|---|
-|Image ratio 4:3 (Image height / image width)|||||
-|1.1|Yaw, neck axis|-5|5|Degrees|
-|1.2|Pitch, ear axis|-5|5|Degrees|
-|1.3|Roll, nose axis|-8|8|Degrees|
-|5.1|Image height|800|1600|In pixel|
-|5.2|Image width|600|1200|In pixel|
-|5.3|Ratio: Head width / image width|0,5|0,75|As ratio between 0 and 1|
-|5.4|Ratio: Head height / image height|0,6|0,9|As ratio between 0 and 1|
-|5.5|Vertical position of the face|0,3|0,5|As ratio between 0 and 1|
-|5.6|Horizontally centred face|0,45|0,55|As ratio between 0 and 1|
-|5.7|Eye distance|120|-|In pixel|
+### 4.6.1.1 Requirements
 
+Multiple lossy compressions of the facial image data SHALL NOT take place with the exception of the initial capture by a digital camera whenever that camera does not support uncompressed image capture.
 
+## 4.6.2 FM COM-FI-IMA
 
-**Table 4.3** Quality Threshold Requirements for Facial Images for Immigration Authorities 
+This Function Module describes requirements and interfaces for the compression of live images used within the context of immigration authorities.
 
-## 4.4.3 FM QA-FP-APP 
+### 4.6.2.1 Requirements
 
-This Function Module describes requirements for the quality assessment of plain or rolled fingerprints inclu ding quality assessment of single fingerprint, respectively slap and selection of the best quality image out of multiple instances. 
+#### 4.6.2.1.1 General Requirements
 
-## 4.4.3.1 Requirements 
+For conformance testing the software component encapsulating the compression SHALL provide an interface that accepts predefined test data instead of performing the regular process.
 
-## 4.4.3.1.1 Quality Algorithm 
+#### 4.6.2.1.2 Compression Requirements
 
-As quality algorithm, the latest version of NIST Fingerprint Image Quality 2.2 (NFIQ2.2) [BIB_NFIQ2.2] SHALL be used, and therefore, images with 1000 ppi SHALL be resampled to 500 ppi before application of NFIQ2.2. Note, that the resampled image SHALL be used for NFIQ2.2 only. As resulting quality value, the output value of NFIQ2.2 in the integer range of [0,100] SHALL be used. In the case of failure, the returned error code 255 indicates that a computation was not successful and the resulting quality value SHALL be returned as the result, as described in Section 4.9.1. 
+The following compression requirements as indicated in ▶Table 4.7 apply for facial images for immigration authorities.
 
-## 4.4.3.1.2 Quality Evaluation Process for a Slap or Single Fingerprint 
+<table><tr><td>Property</td><td>Value</td></tr><tr><td>Compression method (Image format)</td><td>JPEG 2000 (compare [BIB_ISO_15444]) or JPEG (compare [BIB_ISO_10918-1])</td></tr><tr><td>Multiple lossy compressions</td><td>not allowed</td></tr><tr><td>Maximum compression ratio</td><td>20:1</td></tr><tr><td>Minimum file size</td><td>-</td></tr><tr><td>Maximum file size</td><td>375 kB</td></tr></table>
 
-In case a single captured fingerprint, respectively slap is passed, the QA SHALL be performed as described in the following. Beforehand, the fingerprints of the passed capture SHALL be segmented (considering missing fingers). Note, that in verification applications, a QA is not conducted. Thus, every slap capture is considered sufficient and no thresholds are specified here. Skipping the QA is expected to accelerate the overall process. OPTIONALLY, a QA can be performed. 
+Table 4.7 Compression Requirements for Facial Images for Immigration Authorities
 
-1. For each segmented fingerprint _FA;j_ of a passed capture _A_ , a quality value _QA;j_ is calculated with _j 2_ 1 _; :::;_ 10 (up to 4 fingers in one slap) representing the specific finger code according to [BIB_ISO_19794_FINGER][9] . 
+## 4.6.3 FM COM-FP-IMA
 
-2. The resulting quality value is compared with the defined threshold _THj_ for this finger. The application specific thresholds as defined in the following section apply. 
+This Function Module describes requirements and interfaces for the compression of fingerprint images contained in [BIB_ANSI_NIST_2011:2015] files within the context of immigration authorities.
 
-3. In case all of the fingerprint qualities reach the specified threshold (i.e. _8j; QA;j ¸ THj_ ), the Boolean infor mation _b_ = 1 indicates a successful capture. 
+### 4.6.3.1 Requirements
 
-4. In case one or more fingerprints do not reach the threshold (i.e. _9j; QA;j < THj_ ), the Boolean information _b_ = 0 indicates insufficient quality of the capture. 
+The NIST file size after compression SHALL have a maximum file size of 5332 kB for EES purposes (base64 encoded). The equivalent binary file SHAll have a maximum size of 3999 kB. [BIB_EES_ICD]
 
-5. For the segmented fingerprint _FA;j_ the corresponding parameter set _PA;j_ is compiled and returned. 
+The German Standard for AFIS Transactions Version 3 (GSAT3) file size after compression SHALL have a maximum file size of 3000 kB for SIS purposes.
 
-6. As a result of the QA process, the following values are returned to the calling process: 
+## 4.6.4 FM COM-FP-WSQE
 
-> 9 The ISO/IEC 39794 series might be relevant here. 
+This Function Module describes requirements and interfaces for the compression of fingerprint images by Wavelet Scalar Quantisation (WSQ) method.
 
-Federal Office for Information Security 
+<!-- page: 36 -->
 
-25 
+# 4.6.4.1 Requirements
 
-4 Function Modules 
+WSQ SHALL be used as compression method for fingerprint images. A bit rate of 0.75 SHALL be used as compression parameter. This is equivalent to a compression factor of approximately  $ 15:1^{12} $  (according to [BIB_ISO_19794_FINGER] $ ^{13} $ ). The implementation of the used WSQ algorithm SHALL be certified by the FBI and SHALL be referenced by the respective certificate number (coded in the WSQ header). The certified WSQ implementation SHALL be version 3.1 and SHALL base on NBIS Version 5.0. Multiple lossy compressions SHALL NOT take place.
 
-- a. the Boolean information _b_ 
+If the resulting effective compression rate C does not fulfil the requirement of ▶Equation 4.3 for this particular case only a stronger or weaker compression C SHALL be used.
 
-- b. the parameter set _PA_ = _QA;j; :::; QA;l_ with _j; l 2_ 1 _; :::;_ 10 representing the specific finger code 
+$$
+1 0: 1 <   = C <   = 2 0: 1 \tag {4.3}
+$$
 
-## 4.4.3.1.3 Identification of the Best Capture out of Multiple Captures 
+Therefore, an iterative process SHALL be applied, which results in an image file with an effective compression rate within the defined range, refer to ▶Equation 4.3.
 
-When multiple captures _Ai; i 2_ 1 _; :::; n_ and their corresponding set of segmented fingerprints _FAi;j_ with _j 2_ 1 _; :::;_ 10 representing the specific finger code according to [BIB_ISO_19794_FINGER][10] are passed, the best of the captures SHALL be identified as described in the following section: 
+The effective compression rate SHALL be calculated by ▶Equation 4.4 where  $ S_{wsq} $  is the size in bytes of the resulting WSQ file and  $ S_{raw} $  is the size in bytes of the raw fingerprint image.
 
-1. For each segmented fingerprint _FAi;j_ of a passed capture _Ai_ , the quality value _QAi;j_ is calculated with re presenting the specific finger code according to [BIB_ISO_19794_FINGER]. 
+$$
+C = \frac {S _ {\text { raw }}}{S _ {\text { usq }}} \tag {4.4}
+$$
 
-2. The captures are ranked according to the quality values of the fingerprints according to the following (lexicographical) order. The highest ranked capture is considered as the capture yielding the best quality. 
+# 4.7 FM Category Operation
 
-   - a. for left/right four-finger slaps, the order is as follows: 
+Within the Function Module Operation (O), the working process is specified for the respective operator. All steps that have to be executed are described sequentially and in more detail. This also includes descriptions of how to proceed in error cases.
 
-      - i. index finger (highest priority) 
+## 4.7.1 FM O-FI-ALL
 
-      - ii. middle finger 
+This Function Module describes requirements to be observed by the operator who handles the facial image acquisition process. This includes the full working process.
 
-      - iii. ring finger 
+### 4.7.1.1 Requirements
 
-      - iv. little finger (lowest priority) 
+The operator SHALL be responsible for an adequate cleanliness of all capture hardware components.
 
-Example 1: Two Slaps of a right hand. Middle finger, ring finger and little finger of the first slap have a better quality than the middle finger, ring finger and little finger of the second slap, but the quality of the index finger is better in the second slap. Consequently, the second slap SHALL be taken. 
+### 4.7.1.2 Recommendations
 
-Example 2: Three Slaps of a left hand. The quality of the index finger and the middle finger is the same in all three slaps, but the quality of the ring finger is better in the first slap. So the first slap SHALL be taken, no matter how high or low the quality of the little finger is in any slap. 
+OPTIONALLY, the operator can use the photo guideline.
 
-- b. for thumb slaps, the order is as follows: 
+## 4.7.2 FM O-FI-DC
 
-   - i. right thumb (highest priority) 
+This Function Module describes requirements to be observed by the operator who handles the facial image acquisition process with a digital camera.
 
-   - ii. left thumb (lowest priority) 
+### 4.7.2.1 Requirements
 
-- c. for index finger slaps: 
+- The operator SHALL ensure that different environmental lighting conditions caused by direct or indirect sunlight and different seasons of the year SHALL NOT influence the proper and uniform lighting of the captured facial image.
 
-   - i. In contrast to the other two slap types, the best capture of index finger slaps is a set of the best captures of each index finger as indicated by the following two options. 
+- Direct and cross irradiation of lighting SHALL be avoided by the operator.
 
-If each index finger yields sufficient quality in at least one of the already conducted captures, the index fingers of sufficient quality are accepted and the total index finger slap capture is considered as of sufficient quality. 
+## 4.7.3 FM O-FP-ALL
 
-If not both index fingers yield at least once sufficient quality in a capture, the best image for each index finger is returned as the best capture and the slap captured is considered as of insufficient quality. 
+This Function Module describes requirements to be observed by the operator who handles the acquisition process of fingerprint images.
 
-   - ii. If for a single slap both index fingers yield to sufficient quality, those two index fingers SHALL be selected even if an index finger of another slap yield to better quality. 
+12 For estimation of compression factor it is allowed to crop to the minimum size containing the fingerprint defined if a sensor is used with a larger capturing area than this minimum.
 
-- d. for rolled single finger captures: 
+$ ^{13} $  The ISO/IEC 39794 series might be relevant here.
 
-   - i. Of the set of captured images obtained in the process beforehand, which are not annotated by a hardware reported issue, the capture with the highest quality value is considered as the best image. 
+<!-- page: 37 -->
 
-   - ii. If the set of captured images obtained in the process beforehand on does only contain images which are annotated by hardware reported issues, the capture with the highest quality value of the entire set is considered as the best image. 
+# 4.7.3.1 Requirements
 
-> 10 The ISO/IEC 39794 series might be relevant here. 
+## 4.7.3.1.1 Operation of Devices
 
-Federal Office for Information Security 
+- The operator SHALL be responsible for an adequate cleanliness of all capture hardware components. Fingerprint scanners SHALL be cleaned regularly to provide good probe images.
 
-26 
+- The fingerprint scanner SHALL be regularly calibrated (e.g. once a day), if the used fingerprint scanner technology requires such a calibration. The operator SHALL ensure that the sensor platen is clean before calibration to reduce the risk of ghost images.
 
-4 Function Modules 
+## 4.7.3.1.2 Environmental Requirements
 
-      - iii. In case several captures yield to the same highest quality value, the last (temporal) of highest quality captures is considered as the best image. 
+- The operator SHALL ensure that different environmental lighting conditions caused by direct or indirect sunlight and different seasons of the year SHALL NOT influence the scanner capture process.
 
-3. As a result of the QA process, the following values are returned: 
+- Direct and cross irradiation of lighting on the sensor platen SHALL be avoided completely.
 
-   - a. the identifier _i_ representing the capture yielding the best quality 
+# 4.8 FM Category User Interface
 
-   - b. the parameter set _PA_ = _QAi;j; QAi;l_ with _j; l 2_ 1 _; :::_ 10. 
+It is the task of the User Interface (UI) to display and visualise the respective information that is obtained from the underlying Function Modules.
 
-## 4.4.3.1.4 Thresholds for Plain Fingerprints for Enrolment Purposes 
+## 4.8.1 FM UI-FI-OP
 
-The following thresholds as indicated in Table 4.4 apply when fingerprints are captured plain for enrolment purposes. Note, the thresholds in Table 4.4 do not apply to plain captured fingerprint in enrolment scenarios where the plain fingerprints are captured for control purpose of rolled fingerprints. In that case, thresholds as indicated in Table 4.5 apply for the plain fingerprints. 
+This Function Module describes requirements for the user interface of the software displaying the result of the quality assessment and verification (if performed) of facial images to the operator.
 
-|**Finger Position**|**Finger Code**|**NFIQ2.2 Threshold**|
-|---|---|---|
-|Right thumb|1|30|
-|Right index finger|2|30|
-|Right middle finger|3|20|
-|Right ring finger|4|10|
-|Right little finger|5|10|
-|Left thumb|6|30|
-|Left index finger|7|30|
-|Left middle finger|8|20|
-|Left ring finger|9|10|
-|Left little finger|10|10|
+### 4.8.1.1 Requirements
 
+- The current evaluated picture SHALL be displayed to the operator for the enrolment.
 
+- All components evaluated with the current value and threshold as well as their relation: OK/NOK for every component SHALL be displayed to the operator for the enrolment.
 
-**Table 4.4** Thresholds for Plain Fingerprints for Enrolment Purposes 
+- The summarised result OK/NOK for the current picture SHALL be displayed to the operator for the enrolment.
 
-## 4.4.3.1.5 Thresholds for Plain Control Fingerprints and Fingerprints used for Identification Searches 
+- The provision of the veto power for the operator SHALL be shown to the operator for the enrolment:
 
-The following thresholds as indicated in Table 4.5 apply when fingerprints are captured plain for the purpose of control slaps (used for comparison with rolled prints) or for use in identification searches. Note, the thres holds in Table 4.5 do apply to plain captured fingerprint in enrolment scenarios where the plain fingerprints are captured for control purpose of rolled fingerprints. 
+• enforcement of OK for obvious reasons (e.g. disability)
 
-|**Finger Position**|**Finger Code**|**NFIQ2.2 Threshold**|
-|---|---|---|
-|Right thumb|1|20|
-|Right index finger|2|20|
-|Right middle finger|3|20|
-|Right ring finger|4|10|
-|Right little finger|5|10|
-|Left thumb|6|20|
-|Left index finger|7|20|
-|Left middle finger|8|20|
-|Left ring finger|9|10|
-|Left little finger|10|10|
+• enforcement of OK without obvious reasons
 
+• enforcement of NOK to overrule software based quality assessment
 
+- If PAD has been performed and a presentation attack alarm has been raised, a warning with the overall result SHALL be displayed to the operator. All facial images within an acquisition where at least one facial image caused a PAD alarm SHALL be displayed to the operator. Those facial images for which a PAD alarm is present SHALL be highlighted (e.g. by a red frame). In cases where the execution of PAD is MANDATORY and no PAD result is available, the operator SHALL be informed of the missing PAD result.
 
-**Table 4.5** Thresholds for Plain Control /Identification Fingerprints 
+If verifications are performed $ ^{14} $ :
 
-Federal Office for Information Security 
+- Visual feedback of the verification process SHALL be provided for the operator. At least both images (live and reference) and the (Boolean) result of the verification SHALL be displayed to the operator.
 
-27 
+- If the verification fails, then the operator SHALL get access to at least one complete and coherent set of biometric samples and verification results corresponding to a single verification attempt. For instance, in case of verification of a live-captured facial image against a facial image from chip (Data Group 2) and CIR, such a complete set would consist of the live-captured facial image, the facial image extracted from chip, the facial image stored in the CIR, and both corresponding verification results of the live-captured facial image against the facial image from chip and the CIR image.
 
-4 Function Modules 
+14 This is only the case if the application profile defines verification processes explicitly.
 
-## 4.4.3.1.6 Thresholds for Rolled Fingerprints 
+<!-- page: 38 -->
 
-The following thresholds as indicated in Table 4.6 apply when fingerprints are captured rolled for enrolment purposes. 
+# 4.8.2 FM UI-FP-BSJ
 
-|**Finger Position**|**Finger Code**|**NFIQ2.2 Threshold**|
-|---|---|---|
-|Right thumb|1|20|
-|Right index finger|2|15|
-|Right middle finger|3|15|
-|Right ring finger|4|10|
-|Right little finger|5|5|
-|Left thumb|6|20|
-|Left index finger|7|15|
-|Left middle finger|8|15|
-|Left ring finger|9|10|
-|Left little finger|10|5|
+This Function Module describes requirements for the user interface of the biometric subject for fingerprint acquisitions. The user interface MAY be e.g. monitors, buttons, pictograms or status lights.
 
+## 4.8.2.1 Requirements
 
+The following requirements SHALL be met for the user interface:
 
-**Table 4.6** Thresholds for Rolled Fingerprints 
+- An indicator showing the capture status and an indication when the capture process has finished SHALL be displayed to the biometric subject. The capture status SHALL include: Where to place the fingers, an indication of the scanning process and the feedback in case of mispositioning of fingers.
 
-## 4.5 FM Category Presentation Attack Detection 
+- In an unsupervised scenario a visualisation which fingerprint or hand to place on the sensor SHALL be given, whereby in the case of a supervised scenario the visualisation MAY be given.
 
-The objective of the Function Module Presentation Attack Detection is to avoid presentations with the goal to subvert an enrolment, verification of identification process. 
+If PAD was conducted: Neither the PAD result nor PAD score SHALL be displayed to the person whose fingerprints are acquired. In a supervised acquisition scenario the process operator MAY be responsible for screen positioning, so that the PAD result or the PAD score is not displayed to the person whose fingerprints are acquired.
 
-## 4.5.1 FM PAD-FP-APP 
+## 4.8.2.2 Recommendations
 
-This Function Module describes requirements for PAD in the context of the acquisition of biometric charac teristics of fingerprints. 
+The following recommendations SHOULD be met for the user interface:
 
-## 4.5.1.1 Requirements 
+- Graphics (e.g. buttons or pictograms) SHOULD use a uniform colour palette without utilizing clashing colours.
 
-## 4.5.1.1.1 General Requirements 
+- The acquisition process SHOULD be displayed as real time feedback to the biometric subject (e.g. with the help of a feedback monitor).
 
-The capture system SHALL contain a PAD subsystem according to [BIB_ISO_PAD_1] detecting spoofing at tempts using artefacts by which an attacker is trying to establish a different biometric characteristic as probe in the verification or identification process. 
+# 4.8.3 FM UI-FP-OP
 
-The PAD subsystem MAY consist of hardware and software (e.g. the used fingerprint scanner MAY have addi tional sensors designed for this purpose). 
+This Function Module describes requirements for the user interface of the software displaying the live feedback and results of the fingerprint acquisition, QA and control verification of fingerprint images to the operator.
 
-According to the used fingerprint scanner, PAD subsystem SHALL be able to detect artefact classes listed in the following: 
+## 4.8.3.1 Requirements
 
-- Fingertips, created in different thicknesses 
+- The user interface SHALL signal which fingerprints are expected for the current slap or fingerprint acquisition such that the operator can guide the biometric subject to place the correct fingers on the fingerprint scanner.
 
-- Single fingers (massive) 
+- Visual feedback of the fingerprint acquisition at least displaying of the final images SHALL be provided to the operator.
 
-The PAD subsystem SHALL be able to detect all typical artefact material types listed in the following: 
+- If a uniqueness check error occurs, the fingers involved in the unexpected successful comparisons SHALL be pictorially displayed to the operator and in case of a slap image, only the affected finger(s) SHALL be marked in the displayed image. In case a control verification was attempted and no successful comparison occurred during the control verification, a warning SHALL be displayed to the operator that the control verification was not successful.
 
-- Artefacts created from different kinds of silicon 
+- The segmented single fingerprints SHALL be visualised to the operator to identify potential failures in segmentation. This can be realised by displaying the result containing up to ten segmented single fingerprints. In case the amount of captured fingerprints mismatches with the amount of expected fingers a warning SHALL be displayed to the operator.
 
-- Artefacts created from different kinds of latex 
+- If a slap acquisition is in place and a slap classifier is in use (and activated not only for evaluation purpose), a warning SHALL be displayed to the operator when the classification result mismatches with the expected slap of the current acquisition.
 
-- Artefacts created from different kinds of gelatine 
+- If PAD has been performed and a presentation attack alarm has been raised, a warning SHALL be displayed to the operator and displayed for each finger individually. An overall result SHALL also be displayed additionally. In cases where the execution of PAD is MANDATORY and no PAD result is available, the operator SHALL be informed of the missing PAD result.
 
-- Artefacts created from different kinds of wood glue 
+<!-- page: 39 -->
 
-- Artefacts created from different kinds of window painting 
+- The indication of the quality level SHALL be displayed to the operator.
 
-- Artefacts created from different kinds of paper 
+- The provision of the veto power for the operator SHALL be shown to the operator for the enrolment:
 
-each in different colourings. 
+• enforcement of OK for obvious reasons (e.g. disability)
 
-Federal Office for Information Security 
+• enforcement of OK without obvious reasons
 
-28 
+• enforcement of NOK to overrule software based quality assessment
 
-4 Function Modules 
+## 4.8.3.2 Recommendations
 
-Under optimal testing conditions, the PAD subsystem SHALL feature a false-alarm-rate of 2% maximum when tested with bona fide biometric subjects with generally good quality fingerprints. This rate is monitored via logfiles analysis within the operational environment. If this rate is significantly exceeded, any certification that may have been issued might be re-evaluated (depending on application context)[11] . 
+A live view from the fingerprint scanner SHOULD be displayed to the operator during the fingerprint acquisition. This also includes live information, e.g. about the correct positioning of fingers on the fingerprint scanner or about the current quality level, that supports the operator guiding the biometric subject.
 
-Also, the detection subsystem SHALL be adequate to the usage setting in correspondence with the security requirements in question. The performance MAY be described by a risk analysis for every considered attack type. The current version of [BIB_ISO_PAD_3] SHALL be taken into account. 
+The user interface SHOULD show a graphical representation of the fingerprints that are expected for the current slap or fingerprint acquisition.
 
-The PAD SHALL be conducted both in supervised acquisition scenarios, e.g. in a counter scenario, and in un supervised acquisition scenarios, e.g. in self-service system (SSS) scenarios. Thereby, the PAD SHALL be con ducted for all acquisition purposes, e.g. enrolment, identification and verification. 
+# 4.9 FM Category Logging
 
-## 4.5.1.1.2 Integration Requirements 
+The Function Module Logging (LOG) contains logging requirements. The requirements of this chapter and the requirements of the schema of information to log apply both.
 
-The PAD subsystem SHALL be independent of the regular capture subsystem. 
+## 4.9.1 FM LOG-ALL-GENERIC
 
-It SHALL signal its detection results in the form of a PAD score for each finger individually. Additionally, an overall result SHALL be returned to the calling application. 
+The Function Module Logging contains requirements as to which data has to be logged for a specific application.
 
-The score for each finger SHALL be a normalized as `double` in the range [0,1] using at least ten uniformly distributed interim values, where 0 indicates bona fide and 1 presentation attack. A binary score SHALL NOT be used (e.g. True or False, 1 or 0). The PAD subsystem SHALL additionally provide detailed information about the scores of the PAD. 
+### 4.9.1.1 Requirements
 
-The overall result SHALL be a Boolean value (e.g. True or False). The value SHALL be true, if any of the fingers individual result triggers a PAD alarm. 
+- A transaction SHALL cover all information concerning one single biometric subject. Created IDs SHALL be unique globally. During the biometric process all data SHALL be gathered or created by the application.
 
-Even if the Function Module is used within a comparison scenario, the detection result SHALL be signalled in any case, independent from any biometric comparison score. Also, the omission of the detection result SHALL be signalled in any case. 
+- Each transaction SHALL contain the generic process information about the system that are defined in type. transaction. The exact semantic for the location of station is profile-dependent. See the specific profile for a refined definition. If the transaction is dependent or derived from another transaction the ID of the reference SHALL be set.
 
-The PAD result SHALL correspond to the respective finger capture attempt. 
+- In case of abnormal termination of the transaction or any of its sub-processes, the error code SHALL be logged. The vendor SHALL provide a detailed list of all error codes used with complete semantic descriptions.
 
-Note, that an image of the fingerprint or slap in question SHALL be acquired independently of a possible PAD alarm. 
+- During the transaction performed enrolment processes SHALL be logged as Enrolment. In cases where the central system replies directly with enrolment status information the submit time SHALL be recorded. If any control verification is performed during enrolment the result SHALL be contained.
 
-## 4.5.1.1.3 Maintenance Requirements 
+- For identification processes the data defined in Identification SHALL be recorded. The list of candidates SHALL be contained if detailed scoring information is provided by the central system.
 
-As new technologies and new attack mechanisms are developed over time, the PAD subsystem SHALL be updated and checked whenever necessary, so it stays capable against old and new attacks and attack types. 
+- A verification processes SHALL be recorded based on the Verification element. Per verification all performed comparisons SHALL be included. For each comparison the vendor specific score as well as the threshold SHALL be contained.
 
-## 4.5.1.1.4 Certification Requirements 
+## 4.9.2 FM LOG-ALL-IMA
 
-To ensure comparable performance of presentation attack detection subsystems, the system SHALL be certi fied either under the Common Criteria Agreement according to one of following Protection Profiles: 
+The Function Module Logging contains requirements as to which data has to be logged for the application of immigration authorities.
 
-- BSI-CC-PP-0063-2010: Fingerprint Spoof Detection Protection Profile (FSDPP) 
+### 4.9.2.1 Requirements
 
-- BSI-CC-PP-0062-2010: Fingerprint Spoof Detection Protection Profile based on Organisational Security Policies (FSDPP_OSP) 
+In order to allocate logs of immigration authorities to their respective application profile the element ApplicationProfile SHALL be filled as described in ▶Table 4.8.
 
-- BSI-CC-PP-0118-2022: Common Criteria Protection Profile - Biometric Mechanisms Protection Profile (BMPP), Version 2.0, base PP and at least the functional package PAD 
+<!-- page: 40 -->
 
-or according to BSI TR-03122: Conformance Test Specification for Technical Guideline TR-03121 - Biometrics for Public Sector Applications, respectively this technical guideline. Note that the PAD certification according to BSI TR-03122 is preliminary and still subject to amendments. Anticipating certification under this Function Modul MAY only be realised with the permission of the Federal Ministry of the Interior and Community and upon consultation with the Federal Office for Information Security. 
+<table><tr><td>Application Profile within TR</td><td>ApplicationProfile-Element</td></tr><tr><td>▶Application Profile Multimodal Processing in Immigration Authorities for EES</td><td>IMA_MultiModalProcessingImmigrationAuthoritiesEES</td></tr><tr><td>▶Application Profile Multimodal Processing in Immigration Authorities for SIS</td><td>IMA_MultiModalProcessingImmigrationAuthoritiesSIS</td></tr></table>
 
-> 11 Note that during certification a relaxed false-alarm-rate is tested. The requirement of the rate specified in this Function Module is tested on operational collected data only. 
+Table 4.8 Mapping Logs to Application Profiles
 
-Federal Office for Information Security 
+# 4.9.2.2 Recommendations
 
-29 
+It is RECOMMENDED to store the images of the fingerprints and the facial image not only in the application specific container (e.g. GSAT-XML or EES-ANSI-NIST) record within the log, but also as separated records (e.g. in JPEG, BMP, WSQ). In this case, exactly the same image is to be used. Thereby, the log-reading applications are able to parse the images easier, as they only need knowledge about the syntax of the BSI TR-03121 log schema.
 
-4 Function Modules 
+# 4.9.3 FM LOG-FI-GENERIC
 
-## 4.6 FM Category Compression 
+This Function Module describes requirements and interfaces for the logging of information regarding facial images for all profiles.
 
-The objective of the Function Module Compression (COM) is to keep the biometric data within a feasible size without losing too much quality for a biometric verification or identification. 
+## 4.9.3.1 Requirements
 
-## 4.6.1 FM COM-FI-GENERIC 
+- Within a transaction for each facial image acquisition or delivery performed for enrolment, verification or identification, all data defined in FaceAcquisition (of which some MAY be contained within a Multi-ModalProcess) or FaceDelivery SHALL be collected, if available.
 
-The following requirements are generic and apply to all Function Modules (FMs) regarding compression of facial images. 
+- During an acquisition process, the available details for all captures SHALL be logged.
 
-## 4.6.1.1 Requirements 
+- If a veto was put by the operator the type of veto (OK/NOK) SHALL be set.
 
-Multiple lossy compressions of the facial image data SHALL NOT take place with the exception of the initial capture by a digital camera whenever that camera does not support uncompressed image capture. 
+- Detailed quality information SHALL be logged at least for the selected facial image. The overall result MAY be omitted if it is undefined. For each component the identifier, upper and lower value bound as well as the upper and lower threshold bound SHALL be included if available. When more than one facial image is present, all face quality elements SHALL reference to the corresponding record element.
 
-## 4.6.2 FM COM-FI-IMA 
+- For each performed PAD the detailed PAD quality values accompanied by identifiers, upper and lower value bounds and upper and lower threshold bounds SHALL be collected.
 
-This Function Module describes requirements and interfaces for the compression of live images used within the context of immigration authorities. 
+- If a user interface is available during the acquisition process, the displayed information, e.g. an indication of a PAD alert or live feedback screen SHALL be logged.
 
-## 4.6.2.1 Requirements 
+- In case of abnormal termination of the facial image acquisition process or any of its sub-processes, the error code SHALL be logged. The vendor SHALL provide a detailed list of all error codes used with complete semantic descriptions. In the special case that image acquisition is canceled, logging of information is only expected in the border control domain.
 
-## 4.6.2.1.1 General Requirements 
+# 4.9.4 FM LOG-FP-GENERIC
 
-For conformance testing the software component encapsulating the compression SHALL provide an interface that accepts predefined test data instead of performing the regular process. 
+This Function Module describes requirements and interfaces for the logging of information regarding fingerprint images for all profiles.
 
-## 4.6.2.1.2 Compression Requirements 
+## 4.9.4.1 Requirements
 
-The following compression requirements as indicated in Table 4.7 apply for facial images for immigration authorities. 
+- Within a transaction for each fingerprint acquisition or delivery performed for enrolment, verification, control verification or identification, all data defined in FingerAcquisition (of which some MAY be contained within a MultiModalProcess) or FingerDelivery SHALL be collected, if available. If a fingerprint could not be acquired, the reason for each missing finger SHALL be logged.
 
-|**Property**|**Value**|
-|---|---|
-|Compression method (Image format)|JPEG 2000 (compare [BIB_ISO_15444]) or JPEG (compare<br>[BIB_ISO_10918-1])|
-|Multiple lossy compressions|not allowed|
-|Maximum compression ratio|20:1|
-|Minimum file size|-|
-|Maximum file size|375 kB|
+- For each capture process of a dedicated fingerprint or slap, all available information SHALL be logged. In case of multiple captures for a finger or slap the number of the capture details for which slap was selected as the best capture SHALL be specified. Within the finger capture the reference to the corresponding record of the probe SHALL be set. Further the details of each during the capture performed attempt SHALL be provided, including the reference to the corresponding record if available. In case of an unacceptable capture
 
+<!-- page: 41 -->
 
+attempt the reason for rejection of this capture attempt SHALL be selected. If the rejection reason is other an error code detailing the reason of rejection SHALL be set.
 
-**Table 4.7** Compression Requirements for Facial Images for Immigration Authorities 
+- If a veto was put by the operator the type of veto (OK/NOK) SHALL be set.
 
-## 4.6.3 FM COM-FP-IMA 
+- For the best capture attempt, detailed quality information about the result SHALL be logged. For all other capture attempts quality information, if calculated during the process, SHOULD be logged. For each finger or slap within a capture the quality result value and the threshold SHALL be presented within a range from 0 to 100 when available. If an overall quality value can be estimated by the quality assessment algorithm it SHALL be specified.
 
-This Function Module describes requirements and interfaces for the compression of fingerprint images con tained in [BIB_ANSI_NIST_2011:2015] files within the context of immigration authorities. 
+- If a slap classification is performed during the acquisition process, the details SHALL be logged as Finger-ClassifierInformation. This includes the classification results, information about the configured threshold of the algorithm and whether the classifier has been used in evaluation mode.
 
-## 4.6.3.1 Requirements 
+- When a uniqueness check is performed, the results SHALL be collected. If the FMR is known, the security level for the uniqueness check SHALL be contained. The log SHALL specify all detected duplicate fingers.
 
-The NIST file size after compression SHALL have a maximum file size of 5332 kB for EES purposes (base64 encoded). The equivalent binary file SHAll have a maximum size of 3999 kB. [BIB_EES_ICD] 
+- For each performed PAD the detailed PAD quality values accompanied by identifiers, upper and lower value bounds and upper and lower threshold bounds SHALL be collected. In case the probe is a slap and a PAD result is expected for each individual finger of the slap, the finger code SHALL be defined and PAD information SHALL be present for each finger.
 
-The German Standard for AFIS Transactions Version 3 (GSAT3) file size after compression SHALL have a ma ximum file size of 3000 kB for SIS purposes. 
+- If a user interface is available during the acquisition process, the displayed information, e.g. an indication of a PAD alert or live feedback screen SHALL be logged.
 
-## 4.6.4 FM COM-FP-WSQE 
+- In unsupervised acquisition scenarios all available surveillance information SHALL be stored for each corresponding capture attempt. The surveillance image contained within a record SHALL be linked to the fingerprint capture attempt.
 
-This Function Module describes requirements and interfaces for the compression of fingerprint images by Wavelet Scalar Quantisation (WSQ) method. 
+- It SHALL be logged if multiple persons have been detected or not during the fingerprint acquisition process or single capture attempts.
 
-Federal Office for Information Security 
+- When the acquisition process is performed with the presence of a configured timeout the corresponding value SHALL be specified in milliseconds. The logging of the configured value SHALL be independent from the occurrence of a timeout.
 
-30 
+- If a control verification is performed (e.g. for rolled vs flat fingerprints or for fingerprints acquired at a SSS vs fingerprints acquired at the counter) all available information SHALL be logged within a Verification element.
 
-4 Function Modules 
+- In case of abnormal termination of the fingerprint acquisition process or any of its sub-processes, the error code SHALL be logged. Errors during the fingerprint segmentation or uniqueness check SHALL be specified additionally by their corresponding error element. The vendor SHALL provide a detailed list of all error codes used with complete semantic descriptions. In the special case that image acquisition is canceled, logging of information is only expected in the border control domain.
 
-## 4.6.4.1 Requirements 
+- Information about the configured pixel density in dpi (dots-per-inch) of the fingerprint scanner SHALL be contained in FingerAcquisition/Hardware/ConfigurationInformation using PixelDensity as type.
 
-WSQ SHALL be used as compression method for fingerprint images. A bit rate of 0.75 SHALL be used as compression parameter. This is equivalent to a compression factor of approximately 15:1[12] (according to [BIB_ISO_19794_FINGER][13] ). The implementation of the used WSQ algorithm SHALL be certified by the FBI and SHALL be referenced by the respective certificate number (coded in the WSQ header). The certified WSQ implementation SHALL be version 3.1 and SHALL base on NBIS Version 5.0. Multiple lossy compressions SHALL NOT take place. 
+## 4.10 FM Category Coding
 
-If the resulting effective compression rate _C_ does not fulfil the requirement of Equation 4.3 for this particular case only a stronger or weaker compression _C_ SHALL be used. 
+This Function Module Coding (COD) contains the procedures to encode quality data as well as biometric data in defined formats. Interoperability is provided by means of standard compliant coding.
 
+## 4.10.1 FM COD-ALL-EES
 
-![](markdown/tr/TR-03121-3-6_Biometrics_7_0/TR-03121-3-6_Biometrics_7_0.pdf-0037-04.png)
+This Function Module describes requirements and interfaces for the coding of general information according to EES-ANSI-NIST transactions.
 
+## 4.10.1.1 Requirements
 
-Therefore, an iterative process SHALL be applied, which results in an image file with an effective compression rate within the defined range, refer to Equation 4.3. 
+The general coding SHALL be conformant to the current version of the [BIB_EES_ICD] in the binary format. Some required EES-ANSI-NIST data fields (e.g. biographic information) may not be available for the acquisition system (see ▶Table 4.9). In order to keep the schema conformance during the entire process, these fields
 
-The effective compression rate SHALL be calculated by Equation 4.4 where _Swsq_ is the size in bytes of the resulting WSQ file and _Sraw_ is the size in bytes of the raw fingerprint image. 
+<!-- page: 42 -->
 
+SHALL be filled with conformant placeholders. These placeholders SHALL be replaced as soon as possible with the actual values by the calling application.
 
-![](markdown/tr/TR-03121-3-6_Biometrics_7_0/TR-03121-3-6_Biometrics_7_0.pdf-0037-07.png)
+<table><tr><td>Record Type</td><td>Mnemonic</td><td>Field Name</td></tr><tr><td>1</td><td>PRY</td><td>Priority</td></tr><tr><td>1</td><td>ORI</td><td>Originating Agency Identifier</td></tr><tr><td>10</td><td>SRC</td><td>Source Agency</td></tr><tr><td>14</td><td>SRC</td><td>Source Agency</td></tr></table>
 
+Table 4.9 Potential EES-ANSI-NIST Fields for Placeholders
 
-## 4.7 FM Category Operation 
+# 4.10.2 FM COD-ALL-GSAT3
 
-Within the Function Module Operation (O), the working process is specified for the respective operator. All steps that have to be executed are described sequentially and in more detail. This also includes descriptions of how to proceed in error cases. 
+This Function Module describes requirements and interfaces for the coding of general information according to the German Standard for Automated Fingerprint Identification System (AFIS) transactions in XML format.
 
-## 4.7.1 FM O-FI-ALL 
+## 4.10.2.1 Requirements
 
-This Function Module describes requirements to be observed by the operator who handles the facial image acquisition process. This includes the full working process. 
+For data format and encoding, the XML-based standard [BIB_GSAT3] SHALL apply. The current version of the GSAT3 SHALL be used. Some required GSAT3 data fields (e.g. biographic information) may not be available for the acquisition system. In order to keep the schema conformance during the entire process, these fields SHALL be filled with placeholders. These placeholders SHALL be replaced as soon as possible with the actual values by the calling application.
 
-## 4.7.1.1 Requirements 
+## 4.10.2.2 Recommendations
 
-The operator SHALL be responsible for an adequate cleanliness of all capture hardware components. 
+The example-placeholders listed in the ▶Table 4.10 MAY be used.
 
-## 4.7.1.2 Recommendations 
+<table><tr><td>Mnemonic</td><td>Remarks</td><td>Position in document</td></tr><tr><td>DAT</td><td>Section: 8.13.Example: 1555-05-05-05</td><td>itl:NISTBiometricInformationExchangePackage/ itl:PackageInformationRecord/int-i:Transaction/ ansi-nist:TransactionDate/nc:Date/</td></tr><tr><td>DAI</td><td>Section: 8.16.Example: ABC</td><td>itl:NISTBiometricInformationExchangePackage/ itl:PackageInformationRecord/int-i:Transaction/ ansi-nist:TransactionDestinationn0rganization/nc:OrganizationIdentification/nc:IdentificationID/</td></tr><tr><td>DAI</td><td>Section: 8.18.Example: DEU</td><td>itl:NISTBiometricInformationExchangePackage/ itl:PackageInformationRecord/int-i:Transaction/ ansi-nist:TransactionDestinationn0rganizati/nc:OrganizationLocation/nc:LocationAddress/nc:StructuredAddress/nc:LocationCountryISO3166Al-pha3Code/</td></tr><tr><td>ORI</td><td>Section: 8.20.Example: org_abc</td><td>itl:NISTBiometricInformationExchangePackage/ itl:PackageInformationRecord/int-i:Transaction/ ansi-nist:TransactionOriginat-ting0rganizati/nc:OrganizationIdentification/nc:IdentificationID/</td></tr></table>
 
-OPTIONALLY, the operator can use the photo guideline. 
+<!-- page: 43 -->
 
-## 4.7.2 FM O-FI-DC 
+<table><tr><td>Mnemonic</td><td>Remarks</td><td>Position in document</td></tr><tr><td>???</td><td>Section: 8.19.Example: DEU</td><td>it1:NISTBiometricInformationExchangePackage/ it1:PackageInformationRecord/int-i:Transaction/ ansi-nist:TransactionOriginatingOrganization/ nc:OrganizationLocation/ nc:LocationAddress/ nc:StructuredAddress/ nc:LocationCountryISO3166A1-pha3Code/</td></tr><tr><td>GMT</td><td>Section: 8.30.Example: 1555-05-25T11:17:33Z</td><td>it1:NISTBiometricInformationExchangePackage/ it1:PackageInformationRecord/int-i:Transaction/ ansi-nist:TransactionUTCDate/ nc:DateTime/</td></tr><tr><td>TCN</td><td>Section: 8.23.Example: 2100000005A</td><td>it1:NISTBiometricInformationExchangePackage/ it1:PackageInformationRecord/int-i:Transaction/ ansi-nist:TransactionControl-Identification/ nc:IdentificationID/</td></tr><tr><td>PRY</td><td>Section: 8.14.Example: 2</td><td>it1:NISTBiometricInformationExchangePackage/ it1:PackageInformationRecord/int-i:Transaction/ ansi-nist:TransactionPriorityValue/</td></tr><tr><td>TOT</td><td>Section: 8.12.Example: CPS</td><td>it1:NISTBiometricInformationExchangePackage/ it1:PackageInformationRecord/int-i:Transaction/ int-i:TransactionAugmentation/ int-i:TransactionCategoryCode/</td></tr><tr><td>OB6</td><td>Section: 9.33.Example: DEUAccording to GSAT3 this can also contain a complete address instead of only the country code.</td><td>it1:NISTBiometricInformationExchangePackage/ it1:PackageDescriptiveTextRecord/ it1:UserDefinedDescriptiveText/gsat:DomainDefinedDescriptive-Fields/ int-i:RecordActivity/ ansi-nist:CaptureOrganization/ nc:OrganizationLocation/ nc:LocationAddress/ nc:StructuredAddress/ nc:LocationCountryISO3166A1-pha3Code/</td></tr><tr><td>OB1</td><td>Section: 9.28.Example: UTO</td><td>it1:NISTBiometricInformationExchangePackage/ it1:PackageDescriptiveTextRecord/ it1:UserDefinedDescriptiveText/gsat:DomainDefinedDescriptive-Fields/ int-i:RecordActivity/ ansi-nist:CaptureOrganization/ nc:OrganizationName/</td></tr></table>
 
-This Function Module describes requirements to be observed by the operator who handles the facial image acquisition process with a digital camera. 
+<!-- page: 44 -->
 
-## 4.7.2.1 Requirements 
+<table><tr><td>Mnemonic</td><td>Remarks</td><td>Position in document</td></tr><tr><td>SEX</td><td>Section: 9.51.Example: F</td><td>it1:NISTBiometricInformationExchangePackage/ it1:PackageDescriptiveTextRecord/ it1:UserDefinedDescriptiveText/gst:DomainDefinedDescriptive-Fields/ gst:RecordSubject/int-i:PersonSexCode/</td></tr><tr><td>PCN</td><td>Section: 9.68.Example: 1111111111V001</td><td>it1:NISTBiometricInformationExchangePackage/ it1:PackageDescriptiveTextRecord/ it1:UserDefinedDescriptiveText/gst:DomainRefinedDescriptive-Fields/ gst:TransactionMetadata/ gst:PersonalControlNumber/nc:IdentificationID/</td></tr><tr><td>OIC1</td><td>Section: 9.66.Example: Erika</td><td>it1:NISTBiometricInformationExchangePackage/ it1:PackageDescriptiveTextRecord/ it1:UserDefinedDescriptiveText/gst:DomainDefinedDescriptive-Fields/ gst:TransactionMetadata/ gst:OfficerInCharge/nc:PersonGivenName/</td></tr><tr><td>OIC2</td><td>Section: 9.67.Example: Mustermann</td><td>it1:NISTBiometricInformationExchangePackage/ it1:PackageDescriptiveTextRecord/ it1:UserDefinedDescriptiveText/gst:DomainRefinedDescriptive-Fields/ gst:TransactionMetadata/ gst:OfficerInCharge/nc:PersonSurName/</td></tr><tr><td>OIC</td><td>Section: 9.65.Example: 069 12345-678</td><td>it1:NISTBiometricInformationExchangePackage/ it1:PackageDescriptiveTextRecord/ it1:UserDefinedDescriptiveText/gst:DomainDefinedDescriptive-Fields/ gst:TransactionMetadata/ gst:OfficerInCharge/nc:ContactTelephoneNumber/nc:FullTelephoneNumber/nc:TelephoneNumberFullID/</td></tr><tr><td>SEN</td><td>Section: 9.71.Example: ABC</td><td>it1:NISTBiometricInformationExchangePackage/ it1:PackageDescriptiveTextRecord/ it1:UserDefinedDescriptiveText/gst:DomainDefinedDescriptive-Fields/ gst:TransactionMetadata/ gst:Workflow/ gst:Sender/</td></tr></table>
 
-- The operator SHALL ensure that different environmental lighting conditions caused by direct or indirect sunlight and different seasons of the year SHALL NOT influence the proper and uniform lighting of the captured facial image. 
+<!-- page: 45 -->
 
-- Direct and cross irradiation of lighting SHALL be avoided by the operator. 
+<table><tr><td>Mnemonic</td><td>Remarks</td><td>Position in document</td></tr><tr><td>REG</td><td>Section: 9.72.Example: AS</td><td>it1:NISTBiometricInformationExchangePackage/ it1:PackageDescriptiveTextRecord/ it1:UserDefinedDescriptiveText/gst:DomainDefinedDescriptive-Fields/ gst:TransactionMetadata/ gst:Workflow/ gst:Laenderkennung/</td></tr><tr><td>SNA</td><td>Section: 9.74.Example: NATIONAL</td><td>it1:NISTBiometricInformationExchangePackage/ it1:PackageDescriptiveTextRecord/ it1:UserDefinedDescriptiveText/gst:DomainRefinedDescriptive-Fields/ gst:TransactionMetadata/ gst:Workflow/ gst:System/ gst:Name/</td></tr><tr><td>SPC</td><td>Section: 9.75.Example: FASTID</td><td>it1:NISTBiometricInformationExchangePackage/ it1:PackageDescriptiveTextRecord/ it1:UserDefinedDescriptiveText/gst:DomainDefinedDescriptive-Fields/ gst:TransactionMetadata/ gst:Workflow/ gst:System/ gst:Process/</td></tr><tr><td>???</td><td>Section: 13.6.Example: DEUAppears for every captured fingerprint.</td><td>it1:NISTBiometricInformationExchangePackage/ it1:PackageFingerprintImageRecord/ it1:FingerprintImage/ ansi-nist:ImageCaptureDetail/ ansi-nist:CaptureOrganization/ nc:OrganizationLocation/ nc:LocationAddress/ nc:StructuredAddress/ nc:LocationCountryISO3166Al- pha3Code/</td></tr><tr><td>???</td><td>Section: NoneExample: org_abcAppears for every captured fingerprint.Not defined in GSAT3</td><td>it1:NISTBiometricInformationExchangePackage/ it1:PackageFingerprintImageRecord/ it1:FingerprintImage/ ansi-nist:ImageCaptureDetail/ ansi-nist:CaptureOrganization/ nc:OrganizationName/</td></tr></table>
 
-## 4.7.3 FM O-FP-ALL 
+Table 4.10 GSAT3 Placeholders
 
-This Function Module describes requirements to be observed by the operator who handles the acquisition process of fingerprint images. 
+# 4.10.3 FM COD-ALL-IMA
 
-- 12 For estimation of compression factor it is allowed to crop to the minimum size containing the fingerprint defined if a sensor is used with a larger capturing area than this minimum. 
+This Function Module describes requirements and interfaces for the overall coding of biometric and biographic data used within the context of immigration authorities.
 
-- 13 The ISO/IEC 39794 series might be relevant here. 
+<!-- page: 46 -->
 
-Federal Office for Information Security 
+# 4.10.3.1 Requirements
 
-31 
+- The logging data as defined by the FM of the ▶FM Category Logging SHALL be encoded as XML according to the schema definition as ima-log element. The XML encoding is defined by the XML schema definition in the file „ima6v1.xsd“ and referenced schema files.
 
-4 Function Modules 
+- Optional attributes and elements of the schema SHALL be considered as far as possible (e.g. error codes only need to be logged, in case an error occurred; an acquisition element is only required, in case an acquisition process has at least been started).
 
-## 4.7.3.1 Requirements 
+- All log data SHALL be encoded as far as it is available throughout the acquisition process (e.g. fingerprint quality data is encoded if and only if fingerprint capture was performed).
 
-## 4.7.3.1.1 Operation of Devices 
+- The following does only apply for ▶Application Profile Multimodal Processing in Immigration Authorities for SIS: the GSAT3 transaction container SHALL be embedded in the XML log (XMLRecord element) for conformance testing of the encoding. Alternatively, the base64 encoded GSAT3 transaction container SHALL be embedded in the XML log (BinaryRecord element).
 
-- The operator SHALL be responsible for an adequate cleanliness of all capture hardware components. Fin gerprint scanners SHALL be cleaned regularly to provide good probe images. 
+# 4.10.4 FM COD-FI-EES
 
-- The fingerprint scanner SHALL be regularly calibrated (e.g. once a day), if the used fingerprint scanner tech nology requires such a calibration. The operator SHALL ensure that the sensor platen is clean before cali bration to reduce the risk of ghost images. 
+This Function Module describes requirements for the coding used within the context of border control.
 
-## 4.7.3.1.2 Environmental Requirements 
+## 4.10.4.1 Requirements
 
-- The operator SHALL ensure that different environmental lighting conditions caused by direct or indirect sunlight and different seasons of the year SHALL NOT influence the scanner capture process. 
+- The coding for facial images SHALL be conformant to the current version of the [BIB_EES_ICD] in accordance with [BIB_EES_ICD] in the binary format.
 
-- Direct and cross irradiation of lighting on the sensor platen SHALL be avoided completely. 
+- The minimum image resolution SHALL be $600 \times 800$ pixels.
 
-## 4.8 FM Category User Interface 
+- The maximum image resolution SHALL be $1200 \times 1600$ pixels.
 
-It is the task of the User Interface (UI) to display and visualise the respective information that is obtained from the underlying Function Modules. 
+# 4.10.5 FM COD-FI-GENERIC
 
-## 4.8.1 FM UI-FI-OP 
+This Function Module describes requirements for the coding used during the acquisition process of facial images.
 
-This Function Module describes requirements for the user interface of the software displaying the result of the quality assessment and verification (if performed) of facial images to the operator. 
+## 4.10.5.1 Requirements
 
-## 4.8.1.1 Requirements 
+All results of the acquisition or delivery process SHALL be encoded in XML as FaceAcquisition Of FaceDelivery.
 
-- The current evaluated picture SHALL be displayed to the operator for the enrolment. 
+The XML encoding is defined by the XML schema definition in biotypes6v1.xsd for all volumes.
 
-- All components evaluated with the current value and threshold as well as their relation: OK/NOK for every component SHALL be displayed to the operator for the enrolment. 
+# 4.10.6 FM COD-FI-GSAT3
 
-- The summarised result OK/NOK for the current picture SHALL be displayed to the operator for the enrol ment. 
+This Function Module describes requirements and interfaces for the coding of facial images according to the German Standard for AFIS transactions in XML format.
 
-- The provision of the veto power for the operator SHALL be shown to the operator for the enrolment: 
+## 4.10.6.1 Requirements on Encoding
 
-   - enforcement of OK for obvious reasons (e.g. disability) 
+For data format and encoding, the XML-based standard [BIB_GSAT3] SHALL apply. The current version of GSAT3 SHALL be used.
 
-   - enforcement of OK without obvious reasons 
+# 4.10.7 FM COD-FP-EES
 
-   - enforcement of NOK to overrule software based quality assessment 
+This Function Module describes requirements for the coding used to send fingerprint images to the Central System EES (CS EES).
 
-- If PAD has been performed and a presentation attack alarm has been raised, a warning with the overall result SHALL be displayed to the operator. All facial images within an acquisition where at least one facial image caused a PAD alarm SHALL be displayed to the operator. Those facial images for which a PAD alarm is present SHALL be highlighted (e.g. by a red frame). In cases where the execution of PAD is MANDATORY and no PAD result is available, the operator SHALL be informed of the missing PAD result. 
+## 4.10.7.1 Requirements
 
-If verifications are performed[14] : 
+The coding for fingerprint images SHALL be conformant to the current version of the [BIB_EES_ICD] in accordance with [BIB_EES_ICD] in the binary format.
 
-- Visual feedback of the verification process SHALL be provided for the operator. At least both images (live and reference) and the (Boolean) result of the verification SHALL be displayed to the operator. 
+# 4.10.8 FM COD-FP-GSAT3
 
-- If the verification fails, then the operator SHALL get access to at least one complete and coherent set of biometric samples and verification results corresponding to a single verification attempt. For instance, in case of verification of a live-captured facial image against a facial image from chip (Data Group 2) and CIR, such a complete set would consist of the live-captured facial image, the facial image extracted from chip, the facial image stored in the CIR, and both corresponding verification results of the live-captured facial image against the facial image from chip and the CIR image. 
+This Function Module describes requirements and interfaces for the coding of fingerprint images according to the German Standard for AFIS transactions in XML format.
 
-> 14 This is only the case if the application profile defines verification processes explicitly. 
+<!-- page: 47 -->
 
-Federal Office for Information Security 
+# 4.10.8.1 Requirements on Encoding
 
-32 
+For data format and encoding, the XML-based standard [BIB_GSAT3] SHALL apply. The current version of the GSAT3 SHALL be used.
 
-4 Function Modules 
+Note, if all fingers are available, a total number of 14 fingerprint records (it1:PackageFingerprintImageRecord) is to be transferred (10 fingerprints plus 4 slap images of right hand, left hand, right thumb and left thumb), regardless of the setting in use (4-1-4-1 or 4-4-2).
 
-## 4.8.2 FM UI-FP-BSJ 
+<!-- page: 48 -->
 
-This Function Module describes requirements for the user interface of the biometric subject for fingerprint acquisitions. The user interface MAY be e.g. monitors, buttons, pictograms or status lights. 
+List of Abbreviations
 
-## 4.8.2.1 Requirements 
+<table><tr><td>Abbreviation</td><td>Description</td></tr><tr><td>AFIS</td><td>Automated Fingerprint Identification System</td></tr><tr><td>AH</td><td>Acquisition Hardware</td></tr><tr><td>AP</td><td>Application Profile</td></tr><tr><td>AS</td><td>Acquisition Software</td></tr><tr><td>BIP</td><td>Biometric Image Processing</td></tr><tr><td>CIR</td><td>Central Identity Register</td></tr><tr><td>COD</td><td>Coding</td></tr><tr><td>COM</td><td>Compression</td></tr><tr><td>CS EES</td><td>Central System EES</td></tr><tr><td>CTF</td><td>contrast transfer function</td></tr><tr><td>EES</td><td>Entry-Exit System</td></tr><tr><td>FM</td><td>Function Module</td></tr><tr><td>GSAT3</td><td>German Standard for AFIS Transactions Version 3</td></tr><tr><td>HLBS</td><td>High Level Biometric Services</td></tr><tr><td>IMA</td><td>Immigration Authorities</td></tr><tr><td>LOG</td><td>Logging</td></tr><tr><td>NFIQ2.2</td><td>NIST Fingerprint Image Quality 2.2</td></tr><tr><td>O</td><td>Operation</td></tr><tr><td>PAD</td><td>Presentation Attack Detection</td></tr><tr><td>PAP</td><td>Partial Application Process</td></tr><tr><td>QA</td><td>Quality Assessment</td></tr><tr><td>SIS</td><td>Schengen Information System</td></tr><tr><td>SNR</td><td>signal-to-noise ratio</td></tr><tr><td>SSS</td><td>self-service system</td></tr><tr><td>TCN</td><td>Third-Country National</td></tr><tr><td>TR</td><td>Technical Guideline</td></tr><tr><td>UI</td><td>User Interface</td></tr><tr><td>WSQ</td><td>Wavelet Scalar Quantisation</td></tr></table>
 
-The following requirements SHALL be met for the user interface: 
+<!-- page: 49 -->
 
-- An indicator showing the capture status and an indication when the capture process has finished SHALL be displayed to the biometric subject. The capture status SHALL include: Where to place the fingers, an indication of the scanning process and the feedback in case of mispositioning of fingers. 
+## Bibliography
 
-- In an unsupervised scenario a visualisation which fingerprint or hand to place on the sensor SHALL be given, whereby in the case of a supervised scenario the visualisation MAY be given. 
+[BIB_ANSI_NIST_2011:2015] ANSI/NIST-ITL 1-2011: Update 2015, American National Standard for Information Systems – Data Format for the Interchange of Fingerprint, Facial & Other Biometric Information ANSI/NIST-ITL 1-2011 NIST Special Publication 500-290 Edition 3, available at: http://dx.doi.org/10.6028/NIST.SP.500-290e3.
 
-If PAD was conducted: Neither the PAD result nor PAD score SHALL be displayed to the person whose finger prints are acquired. In a supervised acquisition scenario the process operator MAY be responsible for screen positioning, so that the PAD result or the PAD score is not displayed to the person whose fingerprints are acquired. 
+[BIB_EBTS/F] FBI Electronic Biometric Transmission Specification Version 11, Appendix F, April 2021.
 
-## 4.8.2.2 Recommendations 
+[BIB_EES_ICD] eu-LISA EES Interface Control Document, Version 00_07_06_errata2, 2025, 27.06.2025.
 
-The following recommendations SHOULD be met for the user interface: 
+[BIB_EES_ICD] eu-LISA EES Interface Control Document, Annex 05 - NIST Fields, Version 00_07_06_errata2, 2025, 27.06.2025.
 
-- Graphics (e.g. buttons or pictograms) SHOULD use a uniform colour palette without utilizing clashing co lours. 
+[BIB_GSAT3] German Standard for AFIS transactions. XML schema files current version.
 
-- The acquisition process SHOULD be displayed as real time feedback to the biometric subject (e.g. with the help of a feedback monitor). 
+[BIB_ICAO_TR_Portrait_Quality] ICAO Technical Report: Portrait Quality (Reference Facial Images for MRTD), version 1.0, April 2018.
 
-## 4.8.3 FM UI-FP-OP 
+[BIB_ISO_10918-1] ISO/IEC 10918-1:1994 "Information technology – Digital compression and coding of continuous-tone still images: Requirements and guidelines".
 
-This Function Module describes requirements for the user interface of the software displaying the live feed back and results of the fingerprint acquisition, QA and control verification of fingerprint images to the ope rator. 
+[BIB_ISO_15444] ISO/IEC 15444-1:2004 "Information technology – JPEG 2000 image coding system: Core coding system".
 
-## 4.8.3.1 Requirements 
+[BIB_ISO_19794_FACE] ISO/IEC 19794-5:2005 "Information technology – Biometric data interchange formats – Part 5: Face image data".
 
-- The user interface SHALL signal which fingerprints are expected for the current slap or fingerprint acqui sition such that the operator can guide the biometric subject to place the correct fingers on the fingerprint scanner. 
+[BIB_ISO_19794_FINGER] ISO/IEC 19794-4:2005 "Information technology – Biometric data interchange formats – Part 4: Finger image data".
 
-- Visual feedback of the fingerprint acquisition at least displaying of the final images SHALL be provided to the operator. 
+[BIB_ISO_PAD_1] ISO/IEC 30107-1:2023 "Information technology – Biometric presentation attack detection – Part 1: Framework".
 
-- If a uniqueness check error occurs, the fingers involved in the unexpected successful comparisons SHALL be pictorially displayed to the operator and in case of a slap image, only the affected finger(s) SHALL be marked in the displayed image. In case a control verification was attempted and no successful comparison occurred during the control verification, a warning SHALL be displayed to the operator that the control verification was not successful. 
+[BIB_ISO_PAD_3] ISO/IEC 30107-3:2023 "Information technology – Biometric presentation attack detection – Part 3: Testing and reporting".
 
-- The segmented single fingerprints SHALL be visualised to the operator to identify potential failures in seg mentation. This can be realised by displaying the result containing up to ten segmented single fingerprints. In case the amount of captured fingerprints mismatches with the amount of expected fingers a warning SHALL be displayed to the operator. 
-
-- If a slap acquisition is in place and a slap classifier is in use (and activated not only for evaluation purpose), a warning SHALL be displayed to the operator when the classification result mismatches with the expected slap of the current acquisition. 
-
-- If PAD has been performed and a presentation attack alarm has been raised, a warning SHALL be displayed to the operator and displayed for each finger individually. An overall result SHALL also be displayed addi tionally. In cases where the execution of PAD is MANDATORY and no PAD result is available, the operator SHALL be informed of the missing PAD result. 
-
-Federal Office for Information Security 
-
-33 
-
-4 Function Modules 
-
-- The indication of the quality level SHALL be displayed to the operator. 
-
-- The provision of the veto power for the operator SHALL be shown to the operator for the enrolment: 
-
-   - enforcement of OK for obvious reasons (e.g. disability) 
-
-   - enforcement of OK without obvious reasons 
-
-   - enforcement of NOK to overrule software based quality assessment 
-
-## 4.8.3.2 Recommendations 
-
-A live view from the fingerprint scanner SHOULD be displayed to the operator during the fingerprint acquisi tion. This also includes live information, e.g. about the correct positioning of fingers on the fingerprint scan ner or about the current quality level, that supports the operator guiding the biometric subject. 
-
-The user interface SHOULD show a graphical representation of the fingerprints that are expected for the cur rent slap or fingerprint acquisition. 
-
-## 4.9 FM Category Logging 
-
-The Function Module Logging (LOG) contains logging requirements. The requirements of this chapter and the requirements of the schema of information to log apply both. 
-
-## 4.9.1 FM LOG-ALL-GENERIC 
-
-The Function Module Logging contains requirements as to which data has to be logged for a specific appli cation. 
-
-## 4.9.1.1 Requirements 
-
-- A transaction SHALL cover all information concerning one single biometric subject. Created IDs SHALL be unique globally. During the biometric process all data SHALL be gathered or created by the application. 
-
-- Each transaction SHALL contain the generic process information about the system that are defined in `ty pe.transaction` . The exact semantic for the location of station is profile-dependent. See the specific profile for a refined definition. If the transaction is dependent or derived from another transaction the ID of the reference SHALL be set. 
-
-- In case of abnormal termination of the transaction or any of its sub-processes, the error code SHALL be log ged. The vendor SHALL provide a detailed list of all error codes used with complete semantic descriptions. 
-
-- During the transaction performed enrolment processes SHALL be logged as `Enrolment` . In cases where the central system replies directly with enrolment status information the submit time SHALL be recorded. If any control verification is performed during enrolment the result SHALL be contained. 
-
-- For identification processes the data defined in `Identification` SHALL be recorded. The list of candidates SHALL be contained if detailed scoring information is provided by the central system. 
-
-- A verification processes SHALL be recorded based on the `Verification` element. Per verification all perfor med comparisons SHALL be included. For each comparison the vendor specific score as well as the thres hold SHALL be contained. 
-
-## 4.9.2 FM LOG-ALL-IMA 
-
-The Function Module Logging contains requirements as to which data has to be logged for the application of immigration authorities. 
-
-## 4.9.2.1 Requirements 
-
-In order to allocate logs of immigration authorities to their respective application profile the element `Appli cationProfile` SHALL be filled as described in Table 4.8. 
-
-Federal Office for Information Security 
-
-34 
-
-4 Function Modules 
-
-|**Application Profile within TR**|**ApplicationProfile-Element**|
-|---|---|
-|Application Profile Multimodal Processing in Immigration|`IMA_MultiModalProcessingImmigrationAuthoritie`|
-|Authorities for EES|`sEES`|
-|Application Profile Multimodal Processing in Immigration|`IMA_MultiModalProcessingImmigrationAuthori`|
-|Authorities for SIS|`tiesSIS`|
-|**Table 4.8**Mapping Logs to Application Profiles||
-
-
-
-## 4.9.2.2 Recommendations 
-
-It is RECOMMENDED to store the images of the fingerprints and the facial image not only in the application specific container (e.g. GSAT-XML or EES-ANSI-NIST) record within the log, but also as separated records (e.g. in JPEG, BMP, WSQ). In this case, exactly the same image is to be used. Thereby, the log-reading applications are able to parse the images easier, as they only need knowledge about the syntax of the BSI TR-03121 log schema. 
-
-## 4.9.3 FM LOG-FI-GENERIC 
-
-This Function Module describes requirements and interfaces for the logging of information regarding facial images for all profiles. 
-
-## 4.9.3.1 Requirements 
-
-- Within a transaction for each facial image acquisition or delivery performed for enrolment, verification or identification, all data defined in `FaceAcquisition` (of which some MAY be contained within a `Multi ModalProcess` ) or `FaceDelivery` SHALL be collected, if available. 
-
-- During an acquisition process, the available details for all captures SHALL be logged. 
-
-- If a veto was put by the operator the type of veto (OK/NOK) SHALL be set. 
-
-- Detailed quality information SHALL be logged at least for the selected facial image. The overall result MAY be omitted if it is undefined. For each component the identifier, upper and lower value bound as well as the upper and lower threshold bound SHALL be included if available. When more than one facial image is present, all face quality elements SHALL reference to the corresponding record element. 
-
-- For each performed PAD the detailed PAD quality values accompanied by identifiers, upper and lower value bounds and upper and lower threshold bounds SHALL be collected. 
-
-- If a user interface is available during the acquisition process, the displayed information, e.g. an indication of a PAD alert or live feedback screen SHALL be logged. 
-
-- In case of abnormal termination of the facial image acquisition process or any of its sub-processes, the error code SHALL be logged. The vendor SHALL provide a detailed list of all error codes used with complete semantic descriptions. In the special case that image acquisition is canceled, logging of information is only expected in the border control domain. 
-
-## 4.9.4 FM LOG-FP-GENERIC 
-
-This Function Module describes requirements and interfaces for the logging of information regarding finger print images for all profiles. 
-
-## 4.9.4.1 Requirements 
-
-- Within a transaction for each fingerprint acquisition or delivery performed for enrolment, verification, control verification or identification, all data defined in `FingerAcquisition` (of which some MAY be contai ned within a `MultiModalProcess` ) or `FingerDelivery` SHALL be collected, if available. If a fingerprint could not be acquired, the reason for each missing finger SHALL be logged. 
-
-- For each capture process of a dedicated fingerprint or slap, all available information SHALL be logged. In case of multiple captures for a finger or slap the number of the capture details for which slap was selected as the best capture SHALL be specified. Within the finger capture the reference to the corresponding record of the probe SHALL be set. Further the details of each during the capture performed attempt SHALL be pro vided, including the reference to the corresponding record if available. In case of an unacceptable capture 
-
-Federal Office for Information Security 
-
-35 
-
-4 Function Modules 
-
-attempt the reason for rejection of this capture attempt SHALL be selected. If the rejection reason is `other` an error code detailing the reason of rejection SHALL be set. 
-
-- If a veto was put by the operator the type of veto (OK/NOK) SHALL be set. 
-
-- For the best capture attempt, detailed quality information about the result SHALL be logged. For all other capture attempts quality information, if calculated during the process, SHOULD be logged. For each finger or slap within a capture the quality result value and the threshold SHALL be presented within a range from 0 to 100 when available. If an overall quality value can be estimated by the quality assessment algorithm it SHALL be specified. 
-
-- If a slap classification is performed during the acquisition process, the details SHALL be logged as `Finger ClassifierInformation` . This includes the classification results, information about the configured threshold of the algorithm and whether the classifier has been used in evaluation mode. 
-
-- When a uniqueness check is performed, the results SHALL be collected. If the FMR is known, the security level for the uniqueness check SHALL be contained. The log SHALL specify all detected duplicate fingers. 
-
-- For each performed PAD the detailed PAD quality values accompanied by identifiers, upper and lower va lue bounds and upper and lower threshold bounds SHALL be collected. In case the probe is a slap and a PAD result is expected for each individual finger of the slap, the finger code SHALL be defined and PAD information SHALL be present for each finger. 
-
-- If a user interface is available during the acquisition process, the displayed information, e.g. an indication of a PAD alert or live feedback screen SHALL be logged. 
-
-- In unsupervised acquisition scenarios all available surveillance information SHALL be stored for each cor responding capture attempt. The surveillance image contained within a record SHALL be linked to the fin gerprint capture attempt. 
-
-- It SHALL be logged if multiple persons have been detected or not during the fingerprint acquisition process or single capture attempts. 
-
-- When the acquisition process is performed with the presence of a configured timeout the corresponding value SHALL be specified in milliseconds. The logging of the configured value SHALL be independent from the occurrence of a timeout. 
-
-- If a control verification is performed (e.g. for rolled vs flat fingerprints or for fingerprints acquired at a SSS vs fingerprints acquired at the counter) all available information SHALL be logged within a `Verification` element. 
-
-- In case of abnormal termination of the fingerprint acquisition process or any of its sub-processes, the error code SHALL be logged. Errors during the fingerprint segmentation or uniqueness check SHALL be specified additionally by their corresponding error element. The vendor SHALL provide a detailed list of all error codes used with complete semantic descriptions. In the special case that image acquisition is canceled, log ging of information is only expected in the border control domain. 
-
-- Information about the configured pixel density in dpi (dots-per-inch) of the fingerprint scanner SHALL be contained in `FingerAcquisition/Hardware/ConfigurationInformation` using _PixelDensity_ as type. 
-
-## 4.10 FM Category Coding 
-
-This Function Module Coding (COD) contains the procedures to encode quality data as well as biometric data in defined formats. Interoperability is provided by means of standard compliant coding. 
-
-## 4.10.1 FM COD-ALL-EES 
-
-This Function Module describes requirements and interfaces for the coding of general information according to EES-ANSI-NIST transactions. 
-
-## 4.10.1.1 Requirements 
-
-The general coding SHALL be conformant to the current version of the [BIB_EES_ICD] in the binary format. Some required EES-ANSI-NIST data fields (e.g. biographic information) may not be available for the acquisi tion system (see Table 4.9) . In order to keep the schema conformance during the entire process, these fields 
-
-Federal Office for Information Security 
-
-36 
-
-4 Function Modules 
-
-SHALL be filled with conformant placeholders. These placeholders SHALL be replaced as soon as possible with the actual values by the calling application. 
-
-|**Record Type**|**Mnemonic**|**Field Name**|
-|---|---|---|
-|1|PRY|Priority|
-|1|ORI|Originating Agency Identifier|
-|10|SRC|Source Agency|
-|14|SRC|Source Agency|
-
-
-
-**Table 4.9** Potential EES-ANSI-NIST Fields for Placeholders 
-
-## 4.10.2 FM COD-ALL-GSAT3 
-
-This Function Module describes requirements and interfaces for the coding of general information according to the German Standard for Automated Fingerprint Identification System (AFIS) transactions in XML format. 
-
-## 4.10.2.1 Requirements 
-
-For data format and encoding, the XML-based standard [BIB_GSAT3] SHALL apply. The current version of the GSAT3 SHALL be used. Some required GSAT3 data fields (e.g. biographic information) may not be available for the acquisition system. In order to keep the schema conformance during the entire process, these fields SHALL be filled with placeholders. These placeholders SHALL be replaced as soon as possible with the actual values by the calling application. 
-
-## 4.10.2.2 Recommendations 
-
-The example-placeholders listed in the Table 4.10 MAY be used. 
-
-|**Mnemonic**|**Remarks**|**Position in document**|
-|---|---|---|
-|DAT|Section: 8.13.<br>Example:`1555-05-05`|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageInformationRecord/`<br>`int-i:Transaction/`<br>`ansi-nist:TransactionDate/`<br>`nc:Date/`|
-|DAI|Section: 8.16.<br>Example:`ABC`|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageInformationRecord/`<br>`int-i:Transaction/`<br>`ansi-nist:TransactionDestinatio`<br>`nOrganization/`<br>`nc:OrganizationIdentification/`<br>`nc:IdentificationID/`|
-|DAI|Section: 8.18.<br>Example:`DEU`|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageInformationRecord/`<br>`int-i:Transaction/`<br>`ansi-nist:TransactionDestinatio`<br>`nOrganization/`<br>`nc:OrganizationLocation/`<br>`nc:LocationAddress/`<br>`nc:StructuredAddress/`<br>`nc:LocationCountryISO3166Al`<br>`pha3Code/`|
-|ORI|Section: 8.20.<br>Example:`org_abc`|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageInformationRecord/`<br>`int-i:Transaction/`<br>`ansi-nist:TransactionOrigina`<br>`tingOrganization/`<br>`nc:OrganizationIdentification/`<br>`nc:IdentificationID/`|
-
-
-
-Federal Office for Information Security 
-
-37 
-
-4 Function Modules 
-
-|**Mnemonic**|**Remarks**|**Position in document**|
-|---|---|---|
-|???|Section: 8.19.<br>Example:`DEU`|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageInformationRecord/`<br>`int-i:Transaction/`<br>`ansi-nist:TransactionOrigina`<br>`tingOrganization/`<br>`nc:OrganizationLocation/`<br>`nc:LocationAddress/`<br>`nc:StructuredAddress/`<br>`nc:LocationCountryISO3166Al`<br>`pha3Code/`|
-|GMT|Section: 8.30.<br>Example:`1555-05-25T11:17:33Z`|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageInformationRecord/`<br>`int-i:Transaction/`<br>`ansi-nist:TransactionUTCDate/`<br>`nc:DateTime/`|
-|TCN|Section: 8.23.<br>Example:`2100000005A`|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageInformationRecord/`<br>`int-i:Transaction/`<br>`ansi-nist:TransactionControlI`<br>`dentification/`<br>`nc:IdentificationID/`|
-|PRY|Section: 8.14.<br>Example:`2`|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageInformationRecord/`<br>`int-i:Transaction/`<br>`ansi-nist:TransactionPriorityVa`<br>`lue/`|
-|TOT|Section: 8.12.<br>Example:`CPS`|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageInformationRecord/`<br>`int-i:Transaction/`<br>`int-i:TransactionAugmentation/`<br>`int-i:TransactionCategoryCode/`|
-|OB6|Section: 9.33.<br>Example:`DEU`<br>According to GSAT3 this can also con<br>tain a complete address instead of only<br>the country code.|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageDescriptiveTextRe`<br>`cord/`<br>`itl:UserDefinedDescriptiveText/`<br>`gsat:DomainDefinedDescriptive`<br>`Fields/`<br>`int-i:RecordActivity/`<br>`ansi-nist:CaptureOrganization/`<br>`nc:OrganizationLocation/`<br>`nc:LocationAddress/`<br>`nc:StructuredAddress/`<br>`nc:LocationCountryISO3166Al`<br>`pha3Code/`|
-|OB1|Section: 9.28.<br>Example:`UTO`|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageDescriptiveTextRe`<br>`cord/`<br>`itl:UserDefinedDescriptiveText/`<br>`gsat:DomainDefinedDescriptive`<br>`Fields/`<br>`int-i:RecordActivity/`<br>`ansi-nist:CaptureOrganization/`<br>`nc:OrganizationName/`|
-
-
-
-Federal Office for Information Security 
-
-38 
-
-4 Function Modules 
-
-|**Mnemonic**|**Remarks**|**Position in document**|
-|---|---|---|
-|SEX|Section: 9.51.<br>Example:`F`|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageDescriptiveTextRe`<br>`cord/`<br>`itl:UserDefinedDescriptiveText/`<br>`gsat:DomainDefinedDescriptive`<br>`Fields/`<br>`gsat:RecordSubject/`<br>`int-i:PersonSexCode/`|
-|PCN|Section: 9.68.<br>Example:`111111111V001`|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageDescriptiveTextRe`<br>`cord/`<br>`itl:UserDefinedDescriptiveText/`<br>`gsat:DomainDefinedDescriptive`<br>`Fields/`<br>`gsat:TransactionMetadata/`<br>`gsat:PersonalControlNumber/`<br>`nc:IdentificationID/`|
-|OIC1|Section: 9.66.<br>Example:`Erika`|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageDescriptiveTextRe`<br>`cord/`<br>`itl:UserDefinedDescriptiveText/`<br>`gsat:DomainDefinedDescriptive`<br>`Fields/`<br>`gsat:TransactionMetadata/`<br>`gsat:OfficerInCharge/`<br>`nc:PersonGivenName/`|
-|OIC2|Section: 9.67.<br>Example:`Mustermann`|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageDescriptiveTextRe`<br>`cord/`<br>`itl:UserDefinedDescriptiveText/`<br>`gsat:DomainDefinedDescriptive`<br>`Fields/`<br>`gsat:TransactionMetadata/`<br>`gsat:OfficerInCharge/`<br>`nc:PersonSurName/`|
-|OIC|Section: 9.65.<br>Example:`069 12345-678`|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageDescriptiveTextRe`<br>`cord/`<br>`itl:UserDefinedDescriptiveText/`<br>`gsat:DomainDefinedDescriptive`<br>`Fields/`<br>`gsat:TransactionMetadata/`<br>`gsat:OfficerInCharge/`<br>`nc:ContactTelephoneNumber/`<br>`nc:FullTelephoneNumber/`<br>`nc:TelephoneNumberFullID/`|
-|SEN|Section: 9.71.<br>Example:`ABC`|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageDescriptiveTextRe`<br>`cord/`<br>`itl:UserDefinedDescriptiveText/`<br>`gsat:DomainDefinedDescriptive`<br>`Fields/`<br>`gsat:TransactionMetadata/`<br>`gsat:Workflow/`<br>`gsat:Sender/`|
-
-
-
-Federal Office for Information Security 
-
-39 
-
-4 Function Modules 
-
-|**Mnemonic**|**Remarks**|**Position in document**|
-|---|---|---|
-|REG|Section: 9.72.<br>Example:`AS`|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageDescriptiveTextRe`<br>`cord/`<br>`itl:UserDefinedDescriptiveText/`<br>`gsat:DomainDefinedDescriptive`<br>`Fields/`<br>`gsat:TransactionMetadata/`<br>`gsat:Workflow/`<br>`gsat:Laenderkennung/`|
-|SNA|Section: 9.74.<br>Example:`NATIONAL`|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageDescriptiveTextRe`<br>`cord/`<br>`itl:UserDefinedDescriptiveText/`<br>`gsat:DomainDefinedDescriptive`<br>`Fields/`<br>`gsat:TransactionMetadata/`<br>`gsat:Workflow/`<br>`gsat:System/`<br>`gsat:Name/`|
-|SPC|Section: 9.75.<br>Example:`FASTID`|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageDescriptiveTextRe`<br>`cord/`<br>`itl:UserDefinedDescriptiveText/`<br>`gsat:DomainDefinedDescriptive`<br>`Fields/`<br>`gsat:TransactionMetadata/`<br>`gsat:Workflow/`<br>`gsat:System/`<br>`gsat:Process/`|
-|???|Section: 13.6.<br>Example:`DEU`<br>Appears for every captured fingerprint.|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageFingerprintImageRe`<br>`cord/`<br>`itl:FingerprintImage/`<br>`ansi-nist:ImageCaptureDetail/`<br>`ansi-nist:CaptureOrganization/`<br>`nc:OrganizationLocation/`<br>`nc:LocationAddress/`<br>`nc:StructuredAddress/`<br>`nc:LocationCountryISO3166Al`<br>`pha3Code/`|
-|???|Section: None<br>Example:`org_abc`<br>Appears for every captured fingerprint.<br>Not defined in GSAT3|`itl:NISTBiometricInformationEx`<br>`changePackage/`<br>`itl:PackageFingerprintImageRe`<br>`cord/`<br>`itl:FingerprintImage/`<br>`ansi-nist:ImageCaptureDetail/`<br>`ansi-nist:CaptureOrganization/`<br>`nc:OrganizationName/`|
-
-
-
-**Table 4.10** GSAT3 Placeholders 
-
-## 4.10.3 FM COD-ALL-IMA 
-
-This Function Module describes requirements and interfaces for the overall coding of biometric and biogra phic data used within the context of immigration authorities. 
-
-Federal Office for Information Security 
-
-40 
-
-4 Function Modules 
-
-## 4.10.3.1 Requirements 
-
-- The logging data as defined by the FM of the FM Category Logging SHALL be encoded as XML according to the schema definition as `ima-log` element. The XML encoding is defined by the XML schema definition in the file „ima6v1.xsd“ and referenced schema files. 
-
-- Optional attributes and elements of the schema SHALL be considered as far as possible (e.g. error codes only need to be logged, in case an error occurred; an acquisition element is only required, in case an acquisition process has at least been started). 
-
-- All log data SHALL be encoded as far as it is available throughout the acquisition process (e.g. fingerprint quality data is encoded if and only if fingerprint capture was performed). 
-
-- The following does only apply for Application Profile Multimodal Processing in Immigration Authorities for SIS: the GSAT3 transaction container SHALL be embedded in the XML log ( `XMLRecord` element) for con formance testing of the encoding. Alternatively, the base64 encoded GSAT3 transaction container SHALL be embedded in the XML log ( `BinaryRecord` element). 
-
-## 4.10.4 FM COD-FI-EES 
-
-This Function Module describes requirements for the coding used within the context of border control. 
-
-## 4.10.4.1 Requirements 
-
-- The coding for facial images SHALL be conformant to the current version of the [BIB_EES_ICD] in accor dance with [BIB_EES_ICD] in the binary format. 
-
-- The minimum image resolution SHALL be 600 x 800 pixels. 
-
-- The maximum image resolution SHALL be 1200 x 1600 pixels. 
-
-## 4.10.5 FM COD-FI-GENERIC 
-
-This Function Module describes requirements for the coding used during the acquisition process of facial images. 
-
-## 4.10.5.1 Requirements 
-
-All results of the acquisition or delivery process SHALL be encoded in XML as `FaceAcquisition` or `FaceDelivery` . 
-
-The XML encoding is defined by the XML schema definition in `biotypes6v1.xsd` for all volumes. 
-
-## 4.10.6 FM COD-FI-GSAT3 
-
-This Function Module describes requirements and interfaces for the coding of facial images according to the German Standard for AFIS transactions in XML format. 
-
-## 4.10.6.1 Requirements on Encoding 
-
-For data format and encoding, the XML-based standard [BIB_GSAT3] SHALL apply. The current version of GSAT3 SHALL be used. 
-
-## 4.10.7 FM COD-FP-EES 
-
-This Function Module describes requirements for the coding used to send fingerprint images to the Central System EES (CS EES). 
-
-## 4.10.7.1 Requirements 
-
-The coding for fingerprint images SHALL be conformant to the current version of the [BIB_EES_ICD] in ac cordance with [BIB_EES_ICD] in the binary format. 
-
-## 4.10.8 FM COD-FP-GSAT3 
-
-This Function Module describes requirements and interfaces for the coding of fingerprint images according to the German Standard for AFIS transactions in XML format. 
-
-Federal Office for Information Security 
-
-41 
-
-4 Function Modules 
-
-## 4.10.8.1 Requirements on Encoding 
-
-For data format and encoding, the XML-based standard [BIB_GSAT3] SHALL apply. The current version of the GSAT3 SHALL be used. 
-
-Note, if all fingers are available, a total number of 14 fingerprint records ( `itl:PackageFingerprintImageRecord` ) is to be transferred (10 fingerprints plus 4 slap images of right hand, left hand, right thumb and left thumb), regardless of the setting in use (4-1-4-1 or 4-4-2). 
-
-Federal Office for Information Security 
-
-42 
-
-List of Abbreviations 
-
-## List of Abbreviations 
-
-|**Abbreviation**|**Description**|
-|---|---|
-|AFIS|Automated Fingerprint Identification System|
-|AH|Acquisition Hardware|
-|AP|Application Profile|
-|AS|Acquisition Software|
-|BIP|Biometric Image Processing|
-|CIR|Central Identity Register|
-|COD|Coding|
-|COM|Compression|
-|CS EES|Central System EES|
-|CTF|contrast transfer function|
-|EES|Entry-Exit System|
-|FM|Function Module|
-|GSAT3|German Standard for AFIS Transactions Version 3|
-|HLBS|High Level Biometric Services|
-|IMA|Immigration Authorities|
-|LOG|Logging|
-|NFIQ2.2|NIST Fingerprint Image Quality 2.2|
-|O|Operation|
-|PAD|Presentation Attack Detection|
-|PAP|Partial Application Process|
-|QA|Quality Assessment|
-|SIS|Schengen Information System|
-|SNR|signal-to-noise ratio|
-|SSS|self-service system|
-|TCN|Third-Country National|
-|TR|Technical Guideline|
-|UI|User Interface|
-|WSQ|Wavelet Scalar Quantisation|
-
-
-
-Federal Office for Information Security 
-
-43 
-
-Bibliography 
-
-## Bibliography 
-
-- [BIB_ANSI_NIST_2011:2015] _ANSI/NIST-ITL 1-2011: Update 2015, American National Standard for Infor mation Systems – Data Format for the Interchange of Fingerprint, Facial & Other Biometric Informa tion ANSI/NIST-ITL 1-2011 NIST Special Publication 500-290 Edition 3, available at: http://dx.doi.or g/10.6028/NIST.SP.500-290e3._ 
-
-- [BIB_EBTS/F] _FBI Electronic Biometric Transmission Specification Version 11, Appendix F, April 2021._ 
-
-- [BIB_EES_ICD] _eu-LISA EES Interface Control Document, Version 00_07_06_errata2, 2025, 27.06.2025._ 
-
-- [BIB_EES_ICD] _eu-LISA EES Interface Control Document, Annex 05 - NIST Fields, Version 00_07_06_errata2, 2025, 27.06.2025._ 
-
-- [BIB_GSAT3] _German Standard for AFIS transactions. XML schema files current version._ 
-
-- [BIB_ICAO_TR_Portrait_Quality] _ICAO Technical Report: Portrait Quality (Reference Facial Images for MRTD), version 1.0, April 2018._ 
-
-- [BIB_ISO_10918-1] _ISO/IEC 10918-1:1994 "Information technology – Digital compression and coding of conti nuous-tone still images: Requirements and guidelines"._ 
-
-- [BIB_ISO_15444] _ISO/IEC 15444-1:2004 "Information technology – JPEG 2000 image coding system: Core coding system"._ 
-
-- [BIB_ISO_19794_FACE] _ISO/IEC 19794-5:2005 "Information technology – Biometric data interchange formats – Part 5: Face image data"._ 
-
-- [BIB_ISO_19794_FINGER] _ISO/IEC 19794-4:2005 "Information technology – Biometric data interchange formats – Part 4: Finger image data"._ 
-
-- [BIB_ISO_PAD_1] _ISO/IEC 30107-1:2023 "Information technology – Biometric presentation attack detection – Part 1: Framework"._ 
-
-- [BIB_ISO_PAD_3] _ISO/IEC 30107-3:2023 "Information technology – Biometric presentation attack detection – Part 3: Testing and reporting"._ 
-
-- [BIB_NFIQ2.2] _NIST Fingerprint Image Quality 2.2._ 
-
-Federal Office for Information Security 
-
-44 
-
+[BIB_NFIQ2.2] NIST Fingerprint Image Quality 2.2.

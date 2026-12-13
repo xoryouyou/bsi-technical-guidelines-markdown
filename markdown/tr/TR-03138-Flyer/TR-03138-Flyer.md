@@ -1,150 +1,169 @@
-## BSI TR-03138 (RESISCAN) 
+---
+source: "tr/TR-03138-Flyer.pdf"
+doc: "TR-03138-Flyer"
+pages: 6
+sha256: "1d379d9ca6a964efd56214e62b0126419b704edea1bc791d625dbb1b78f9425e"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 5
+converted: 2026-12-06
+---
 
-Ersetzendes Scannen – einfach und sicher 
+## Inhaltsverzeichnis
 
-Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 53133 Bonn Tel.: +49 22899 9582-0 E-Mail: resiscan@bsi.bund.de Internet: https://www.bsi.bund.de © Bundesamt für Sicherheit in der Informationstechnik 2015 
+- [BSI TR-03138 (RESISCAN)](#bsi-tr-03138-resiscan)
+- [Abbildung 1: Ablauf des ersetzenden Scannens](#abbildung-1-ablauf-des-ersetzenden-scannens)
+- [1. Strukturanalyse](#1-strukturanalyse)
+- [2. Schutzbedarfsanalyse](#2-schutzbedarfsanalyse)
+- [3. Sicherheitsmaßnahmen](#3-sicherheitsma-nahmen)
+- [Konformitätserklärung durch Anwender](#konformit-tserkl-rung-durch-anwender)
+- [Zertifizierung durch das BSI](#zertifizierung-durch-das-bsi)
 
-Ordnungsgemäßes ersetzendes Scannen  in drei einfachen Schritten 
+<!-- page: 0 -->
 
-## Ordnungsgemäßes ersetzendes Scannen in drei einfachen Schritten 
+![Figure](images/image_000000_380ce81d84a5c655.png)
 
+Bundesamt
+für Sicherheit in der
+Informationstechnik
 
-![](markdown/tr/TR-03138-Flyer/TR-03138-Flyer.pdf-0003-02.png)
+## BSI TR-03138 (RESISCAN)
 
+Ersetzendes Scannen – einfach und sicher
 
-## _Abbildung 1: Ablauf des ersetzenden Scannens_ 
+![Figure](images/image_000001_84d2e943af15952d.png)
 
-Soll ersetzend gescannt werden (z.B. nach § 7 EGovG und zur Erreichung des besonderen Urkundenbeweises nach § 371b ZPO), bieten sich die Empfehlungen des BSI an, um in einer geordneten Struktur die technischen, organisatorischen und personellen Maßnahmen zu ergreifen, die  entsprechend dem konkreten Bedarf eine angemessen sichere Gestaltung des eigenen Scanprozesses ermöglichen. 
+<!-- page: 1 -->
 
-## Wie ist dabei vorzugehen? 
+Bundesamt für Sicherheit in der Informationstechnik
 
-1. **Strukturanalyse** – identifiziert die in den Scanprozess involvierten IT-Systeme, Anwendungen und Netze. 
+Postfach 20 03 63
 
-2. **Schutzbedarfsanalyse** – ermittelt den Schutzbedarf anhand der verarbeiteten Papierdokumente. 
+53133 Bonn
 
-3. **Sicherheitsmaßnahmen** – ein modularer Maßnahmenkatalog mit einem grundlegenden Basismodul und spezifischen Aufbaumodulen sorgt für angemessene Sicherheit durch den Einsatz von bewährten Praktiken und Standardwerkzeugen. 
+Tel.: +49 22899 9582-0
 
-**„Ersetzendes Scannen“** – bezeichnet den Vorgang des elektronischen Erfassens von Papierdokumenten zur elektronischen Weiterverarbeitung des hierbei entstehenden elektronischen Abbildes (Scanprodukt) und der späteren Vernichtung des papiergebundenen Originals. 
+E-Mail: resiscan@bsi.bund.de
 
-**BSI TR-03138 „Ersetzendes Scannen (RESISCAN)“** – ist eine Technische Richtlinie des Bundesamtes für Sicherheit in der Informationstechnik, die Anwendern aus Verwaltung, Justiz, Wirtschaft und Gesundheitswesen einen praxisorientierten Handlungsleitfaden zur sicheren Gestaltung ihrer Prozesse für das ersetzende Scannen bietet. Diese Empfehlungen erleichtern zudem Ausschreibungen und Beschaffungen. 
+Internet: https://www.bsi.bund.de
 
-Während die ordnungsgemäße und sichere Gestaltung von Systemen und Prozessen für das ersetzende Scannen  mangels  standardisierter  Vorgehensweise  bislang  relativ  aufwändig  war,  führt  die  BSI TR-03138 hier zu einer spürbaren **Erleichterung für die Anwender:** 
+© Bundesamt für Sicherheit in der Informationstechnik 2015
 
-- a) durch die generischen Betrachtungen und die im Rahmen der Entwicklung der Richtlinie geleisteten Vorarbeiten können Anwender **auf die individuelle Bedrohungs- und Risikoanalyse** 
+<!-- page: 2 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# Ordnungsgemäßes ersetzendes Scannen in drei einfachen Schritten
 
-3 
+![Figure](images/image_000002_c5c2289006f5758a.png)
 
-Ordnungsgemäßes ersetzendes Scannen  in drei einfachen Schritten 
+## Abbildung 1: Ablauf des ersetzenden Scannens
 
-**verzichten** , 
+Soll ersetzend gescannt werden (z.B. nach § 7 EGovG und zur Erreichung des besonderen Urkundenbeweises nach § 371b ZPO), bieten sich die Empfehlungen des BSI an, um in einer geordneten Struktur die technischen, organisatorischen und personellen Maßnahmen zu ergreifen, die entsprechend dem konkreten Bedarf eine angemessen sichere Gestaltung des eigenen Scanprozesses ermöglichen.
 
-- b) für die Analyse des Schutzbedarfs ist die **Betrachtung der originären Papierdokumente ausreichend** , da sich der Schutzbedarf der weiteren Datenobjekte, IT-Systeme, Anwendungen und Netze aus dem Schutzbedarf der Papierdokumente ableitet. 
+### Wie ist dabei vorzugehen?
 
-Durch ein – optionales - Zertifizierungsverfahren können Anwender und Anbieter von Scandienstleistungen den Nachweis der Konformität ihrer Prozesse zu den Anforderungen der BSI TR-03138 erbringen. Durch diesen dokumentierten Nachweis entsteht ein messbares Leistungskriterium für Dienstleister, und es wird eine weitere Steigerung der Rechtssicherheit erreicht. 
+1. Strukturanalyse – identifiziert die in den Scanprozess involvierten IT-Systeme, Anwendungen und Netze.
 
-## **1. Strukturanalyse** 
+2. Schutzbedarfsanalyse – ermittelt den Schutzbedarf anhand der verarbeiteten Papierdokumente.
 
-Im ersten Schritt werden die IT-Systeme, Anwendungen und Netzwerke im Scansystem auf Basis von IT-Grundschutz-Bausteinen modelliert. 
+3. Sicherheitsmaßnahmen – ein modularer Maßnahmenkatalog mit einem grundlegenden Basismodul und spezifischen Aufbaumodulen sorgt für angemessene Sicherheit durch den Einsatz von bewährten Praktiken und Standardwerkzeugen.
 
+„Ersetzendes Scannen“ – bezeichnet den Vorgang des elektronischen Erfassens von Papierdokumenten zur elektronischen Weiterverarbeitung des hierbei entstehenden elektronischen Abbildes (Scanprodukt) und der späteren Vernichtung des papiergebundenen Originals.
 
-![](markdown/tr/TR-03138-Flyer/TR-03138-Flyer.pdf-0004-06.png)
+BSI TR-03138 „Ersetzendes Scannen (RESISCAN)“ – ist eine Technische Richtlinie des Bundesamtes für Sicherheit in der Informationstechnik, die Anwendern aus Verwaltung, Justiz, Wirtschaft und Gesundheitswesen einen praxisorientierten Handlungsleitfaden zur sicheren Gestaltung ihrer Prozesse für das ersetzende Scannen bietet. Diese Empfehlungen erleichtern zudem Ausschreibungen und Beschaffungen.
 
+Während die ordnungsgemäße und sichere Gestaltung von Systemen und Prozessen für das ersetzende Scannen mangels standardisierter Vorgehensweise bislang relativ aufwändig war, führt die BSI TR-03138 hier zu einer spürbaren Erleichterung für die Anwender:
 
-_Abbildung 2: Strukturanalyse_ 
+a) durch die generischen Betrachtungen und die im Rahmen der Entwicklung der Richtlinie geleisteten Vorarbeiten können Anwender auf die individuelle Bedrohungs- und Risikoanalyse
 
-Synergien mit bestehenden oder geplanten Zertifizierungen gemäß ISO/IEC 27001 auf Basis von ITGrundschutz sowie die Beschränkung auf fünf Grundschutz-Bausteine erleichtern die Umsetzung. 
+<!-- page: 3 -->
 
-## **2. Schutzbedarfsanalyse** 
+# verzichten,
 
-Im zweiten Schritt wird der Schutzbedarf betrachtet: 
+b) für die Analyse des Schutzbedarfs ist die Betrachtung der originären Papierdokumente ausreichend, da sich der Schutzbedarf der weiteren Datenobjekte, IT-Systeme, Anwendungen und Netze aus dem Schutzbedarf der Papierdokumente ableitet.
 
-Der Schutzbedarf der im Scanprozess entstehenden Daten - wie Scanprodukte, Metadaten, Protokolldaten, Sicherungsdaten - leitet sich aus dem Schutzbedarf der ursprünglichen Papierdokumente ab. Da dieser bereits zur Absicherung der bisherigen analogen Verfahren ohnehin zu ermitteln ist, ist der Aufwand verhältnismäßig gering. Exemplarisch kann er für typische Dokumentenklassen festgelegt werden, individuelle Abweichungen werden in der jeweiligen Fachanwendung berücksichtigt. 
+Durch ein – optionales - Zertifizierungsverfahren können Anwender und Anbieter von Scandienstleistungen den Nachweis der Konformität ihrer Prozesse zu den Anforderungen der BSI TR-03138 erbringen. Durch diesen dokumentierten Nachweis entsteht ein messbares Leistungskriterium für Dienstleister, und es wird eine weitere Steigerung der Rechtssicherheit erreicht.
 
-Die Schutzbedarfsbestimmung unterscheidet die Klassen „normal“, „hoch“ und „sehr hoch“ hinsichtlich der drei Schutzziele „Integrität“, „Vertraulichkeit“ und „Verfügbarkeit“. Sie schafft die Grundlage für ein dem Schutzbedarf angemessenes Bündel an technischen und organisatorischen Sicherheitsmaßnahmen auch im Hinblick auf die datenschutzrechtlichen Anforderungen. 
+## 1. Strukturanalyse
 
-## **3. Sicherheitsmaßnahmen** 
+Im ersten Schritt werden die IT-Systeme, Anwendungen und Netzwerke im Scansystem auf Basis von IT-Grundschutz-Bausteinen modelliert.
 
-Viele Anwendungsbereiche – eine Richtlinie: 
+![Figure](images/image_000003_d82385c1437902e9.png)
 
-Um dem festgestellten Schutzbedarf zu genügen, definiert die BSI TR-03138 unterschiedliche technische, organisatorische und personelle Sicherheitsmaßnahmen, die in verschiedene Module gegliedert 
+Synergien mit bestehenden oder geplanten Zertifizierungen gemäß ISO/IEC 27001 auf Basis von IT-Grundschutz sowie die Beschränkung auf fünf Grundschutz-Bausteine erleichtern die Umsetzung.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 2. Schutzbedarfsanalyse
 
-4 
+Im zweiten Schritt wird der Schutzbedarf betrachtet:
 
-Ordnungsgemäßes ersetzendes Scannen  in drei einfachen Schritten 
+Der Schutzbedarf der im Scanprozess entstehenden Daten - wie Scanprodukte, Metadaten, Protokolldaten, Sicherungsdaten - leitet sich aus dem Schutzbedarf der ursprünglichen Papierdokumente ab. Da dieser bereits zur Absicherung der bisherigen analogen Verfahren ohnehin zu ermitteln ist, ist der Aufwand verhältnismäßig gering. Exemplarisch kann er für typische Dokumentenklassen festgelegt werden, individuelle Abweichungen werden in der jeweiligen Fachanwendung berücksichtigt.
 
-sind. Neben dem Basismodul als Mindeststandard ermöglichen erweiterte Aufbaumodule auch bei erhöhtem Schutzbedarf einen angemessenen Schutz unter Beachtung des Kosten-Nutzen-Aufwands. Die Module sind einzeln integrierbar, um möglichst hohe Skalierbarkeit für den eigenen Bedarf zu bieten. Für  die  angestrebte  Rechtssicherheit  sind  hier  u.a.  die  verlässliche  Dokumentation  des Scanzeitpunkts (mittels Zeitstempel oder entsprechendem Dokumentenmanagementsystem) sowie die Verwendung kryptographischer Sicherungsmittel hervorzuheben, im sehr hohen Schutzbedarf sollen qualifizierte Signaturen eingesetzt werden. 
+Die Schutzbedarfsbestimmung unterscheidet die Klassen „normal“, „hoch“ und „sehr hoch“ hinsichtlich der drei Schutzziele „Integrität“, „Vertraulichkeit“ und „Verfügbarkeit“. Sie schafft die Grundlage für ein dem Schutzbedarf angemessenes Bündel an technischen und organisatorischen Sicherheitsmaßnahmen auch im Hinblick auf die datenschutzrechtlichen Anforderungen.
 
+## 3. Sicherheitsmaßnahmen
 
-![](markdown/tr/TR-03138-Flyer/TR-03138-Flyer.pdf-0005-02.png)
+Viele Anwendungsbereiche – eine Richtlinie:
 
+Um dem festgestellten Schutzbedarf zu genügen, definiert die BSI TR-03138 unterschiedliche technische, organisatorische und personelle Sicherheitsmaßnahmen, die in verschiedene Module gegliedert
 
-_Abbildung 3: Das Modulkonzept der TR Resiscan_ 
+<!-- page: 4 -->
 
-Das **Basis-Modul** umfasst beispielsweise: 
+sind. Neben dem Basismodul als Mindeststandard ermöglichen erweiterte Aufbaumodule auch bei erhöhtem Schutzbedarf einen angemessenen Schutz unter Beachtung des Kosten-Nutzen-Aufwands. Die Module sind einzeln integrierbar, um möglichst hohe Skalierbarkeit für den eigenen Bedarf zu bieten. Für die angestrebte Rechtssicherheit sind hier u.a. die verlässliche Dokumentation des Scanzeitpunkts (mittels Zeitstempel oder entsprechendem Dokumentenmanagementsystem) sowie die Verwendung kryptographischer Sicherungsmittel hervorzuheben, im sehr hohen Schutzbedarf sollen qualifizierte Signaturen eingesetzt werden.
 
-- Verfahrensdokumentation 
+![Figure](images/image_000004_994348f98e6341c8.png)
 
-- Schulung und Sensibilisierung 
+Das Basis-Modul umfasst beispielsweise:
 
-- Grundlegende IT-Sicherheitsmaßnahmen 
+• Verfahrensdokumentation
 
-- Sorgfältige Dokumentenvorbereitung 
+• Schulung und Sensibilisierung
 
-- Geeignete Erfassung der Dokumente und Metadaten 
+• Grundlegende IT-Sicherheitsmaßnahmen
 
-- Qualitätssicherung 
+• Sorgfältige Dokumentenvorbereitung
 
-- Transfervermerk. 
+- Geeignete Erfassung der Dokumente und Metadaten
 
-Die **Aufbaumodule** umfassen beispielsweise: 
+- Qualitätssicherung
 
-- Protokollierung und Auditierung 
+- Transfervermerk.
 
-- Empfehlung zum Einsatz kryptographischer Mechanismen 
+Die Aufbaumodule umfassen beispielsweise:
 
-- Eigenständiges Netzsegment 
+• Protokollierung und Auditierung
 
-- Besondere Kennzeichnung der Dokumente 
+• Empfehlung zum Einsatz kryptographischer Mechanismen
 
-- Erweiterte Qualitätssicherung. 
+• Eigenständiges Netzsegment
 
-## **Konformitätserklärung durch Anwender** 
+- Besondere Kennzeichnung der Dokumente
 
-Nach der Umsetzung der verschiedenen in der BSI TR-03138 vorgesehenen Maßnahmen kann der Anwender oder Scandienstleister selbst eine entsprechende Konformitätserklärung abgeben. Hierdurch verpflichtet er sich selbst, die definierten Anforderungen zu erfüllen. 
+• Erweiterte Qualitätssicherung.
 
-## **Zertifizierung durch das BSI** 
+## Konformitätserklärung durch Anwender
 
-Um die Rechtssicherheit weiter zu erhöhen, bietet das BSI eine Zertifizierung gemäß BSI TR-03138 an. 
+Nach der Umsetzung der verschiedenen in der BSI TR-03138 vorgesehenen Maßnahmen kann der Anwender oder Scandienstleister selbst eine entsprechende Konformitätserklärung abgeben. Hierdurch verpflichtet er sich selbst, die definierten Anforderungen zu erfüllen.
 
-Dazu sind folgende Schritte notwendig: 
+## Zertifizierung durch das BSI
 
-- a) Antrag auf Zertifizierung In diesem ersten Schritt wird beim BSI ein Antrag auf Zertifizierung gestellt. 
+Um die Rechtssicherheit weiter zu erhöhen, bietet das BSI eine Zertifizierung gemäß BSI TR-03138 an.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Dazu sind folgende Schritte notwendig:
 
-6 
+a) Antrag auf Zertifizierung
 
-Ordnungsgemäßes ersetzendes Scannen  in drei einfachen Schritten 
+In diesem ersten Schritt wird beim BSI ein Antrag auf Zertifizierung gestellt.
 
-- b) Konformitätsprüfung durch anerkannten Auditor In diesem Schritt wird die Umsetzung der verschiedenen Maßnahmen der BSI TR-03138 durch einen vom BSI anerkannten Auditor geprüft und in einem Prüfbericht dokumentiert. 
+<!-- page: 5 -->
 
-- c) Zertifizierung durch das BSI 
+b) Konformitätsprüfung durch anerkannten Auditor
+In diesem Schritt wird die Umsetzung der verschiedenen Maßnahmen der BSI TR-03138 durch einen vom BSI anerkannten Auditor geprüft und in einem Prüfbericht dokumentiert.
 
-Auf Basis des Prüfberichtes erfolgt die Zertifizierung durch das BSI. 
+c) Zertifizierung durch das BSI
+Auf Basis des Prüfberichtes erfolgt die Zertifizierung durch das BSI.
 
-## **Weitere Informationen** 
+# Weitere Informationen
 
-Weitere Informationen zur BSI TR-03138, bereits erteilte Zertifikate sowie praktische Umsetzungsbeispiele finden sich unter: 
+Weitere Informationen zur BSI TR-03138, bereits erteilte Zertifikate sowie praktische Umsetzungsbeispiele finden sich unter:
 
-www.bsi.bund.de/resiscan 
+www.bsi.bund.de/resiscan
 
-Stand: Juni 2015 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-8 
-
+Stand: Juni 2015

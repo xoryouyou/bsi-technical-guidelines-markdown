@@ -1,172 +1,198 @@
+---
+source: "tr/TR_De_Mail_PVD_Si.pdf"
+doc: "TR_De_Mail_PVD_Si"
+pages: 9
+sha256: "64e81b5fe529f7e93d84295e6cf0af09b59b73c149ecf410564a1003837e96d1"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 0
+converted: 2026-12-06
+---
 
-![](markdown/tr/TR_De_Mail_PVD_Si/TR_De_Mail_PVD_Si.pdf-0001-00.png)
+## Inhaltsverzeichnis
 
+- [2.1 Erfassung des IT-Verbundes](#2-1-erfassung-des-it-verbundes)
+- [3.1 Bedrohung durch Schadsoftware](#3-1-bedrohung-durch-schadsoftware)
+- [3.2 Abstreiten der Kommunikation](#3-2-abstreiten-der-kommunikation)
+- [4.1 Schutz des Nutzers vor Schadsoftware](#4-1-schutz-des-nutzers-vor-schadsoftware)
+- [4.2 Vertrauliche Speicherung und Verarbeitung der Nachrichten](#4-2-vertrauliche-speicherung-und-verarbeitung-der-nachrichten)
+- [4.3 Nachvollziehbarkeit der Kommunikation](#4-3-nachvollziehbarkeit-der-kommunikation)
+- [5.1 Prüfung auf Schadsoftware](#5-1-pr-fung-auf-schadsoftware)
+- [5.2 Kryptokonzept](#5-2-kryptokonzept)
+- [5.3 Erstellung von Bestätigungen](#5-3-erstellung-von-best-tigungen)
+- [5.4 Prüfen und Setzen von Metadaten](#5-4-pr-fen-und-setzen-von-metadaten)
 
+<!-- page: 0 -->
 
-![](markdown/tr/TR_De_Mail_PVD_Si/TR_De_Mail_PVD_Si.pdf-0001-01.png)
+# BSI – Technische Richtlinie
 
+Bezeichnung: Postfach- und Versanddienst IT-Sicherheit
 
-BSI – Technische Richtlinie Bezeichnung: Postfach- und Versanddienst IT-Sicherheit Anwendungsbereich: De-Mail Kürzel: BSI TR 01201 Teil 3.3 Version: 1.8 
+Anwendungsbereich: De-Mail
 
-Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 53133 Bonn Tel.: +49 22899 9582-0 E-Mail: de-mail@bsi.bund.de Internet: https://www.bsi.bund.de © Bundesamt für Sicherheit in der Informationstechnik 2024 
+Kürzel: BSI TR 01201 Teil 3.3
 
-## **Inhaltsverzeichnis** 
+Version: 1.8
 
-|1|Einleitung....................................................................................................................................4|
-|---|---|
-|2|IT-Strukturanalyse......................................................................................................................5|
-|2.1|Erfassung des IT-Verbundes................................................................................................................5|
-|3|Bedrohungen...............................................................................................................................6|
-|3.1|Bedrohung durch Schadsoftware.........................................................................................................6|
-|3.2|Abstreiten der Kommunikation...........................................................................................................6|
-|4|Sicherheitsziele...........................................................................................................................7|
-|4.1|Schutz des Nutzers vor Schadsoftware................................................................................................7|
-|4.2|Vertrauliche Speicherung und Verarbeitung der Nachrichten.............................................................7|
-|4.3|Nachvollziehbarkeit der Kommunikation............................................................................................7|
-|5|Anforderungen............................................................................................................................8|
-|5.1|Prüfung auf Schadsoftware..................................................................................................................8|
-|5.2|Kryptokonzept.....................................................................................................................................8|
-|5.2.1|Integritätssicherung........................................................................................................................8|
-|5.2.2|Prüfung der Integrität.....................................................................................................................8|
-|5.2.3|Verschlüsselung von Nachrichten..................................................................................................8|
-|5.2.4|Entschlüsselung von Nachrichten...................................................................................................8|
-|5.2.5|Datenspeicherung...........................................................................................................................8|
-|5.3|Erstellung von Bestätigungen..............................................................................................................9|
-|5.4|Prüfen und Setzen von Metadaten.......................................................................................................9|
+<!-- page: 1 -->
 
+Bundesamt für Sicherheit in der Informationstechnik
 
+Postfach 20 03 63
 
-Bundesamt für Sicherheit in der Informationstechnik 
+53133 Bonn
 
-3 
+Tel.: +49 22899 9582-0
 
-1 Einleitung 
+E-Mail: de-mail@bsi.bund.de
 
-## **1 Einleitung** 
+Internet: https://www.bsi.bund.de
 
-Dieses Modul beinhaltet die IT-Sicherheitsanforderungen, die über die generellen Anforderungen aus dem Modul [TR DM IS M] hinausgehen und speziell für den PVD anzuwenden sind, und ist Bestandteil von [TR DM PVD M]. 
+© Bundesamt für Sicherheit in der Informationstechnik 2024
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 2 -->
 
-4 
+# Inhaltsverzeichnis
 
-2 IT-Strukturanalyse 
+1 Einleitung......4
 
-## **2 IT-Strukturanalyse** 
+2 IT-Strukturalalyse....5
 
-Die Grundlage für die Erarbeitung dieses Moduls bildet die in [TR DM IS GS] angenommene Netzinfrastruktur eines DMDA. 
+2.1 Erfassung des IT-Verbundes....5
 
-Bei der Erstellung des realen IT-Sicherheitskonzepts sind die hier enthaltenen Bedrohungen, Sicherheitsziele, zwingenden Anforderungen und Empfehlungen zu berücksichtigen. Näheres regelt [TR DM IS M]. 
+3 Bedrohungen....6
 
-## **2.1 Erfassung des IT-Verbundes** 
+3.1 Bedrohung durch Schadsoftware....6
 
-In diesem Modul wird auf den IT-Verbund verwiesen, der bereits in [TR DM IS GS] skizziert ist. 
+3.2 Abstreiten der Kommunikation....6
 
-Bundesamt für Sicherheit in der Informationstechnik 
+4 Sicherheitsziele....7
 
-5 
+4.1 Schutz des Nutzers vor Schadsoftware....7
 
-3 Bedrohungen 
+4.2 Vertrauliche Speicherung und Verarbeitung der Nachrichten....7
 
-## **3 Bedrohungen** 
+4.3 Nachvollziehbarkeit der Kommunikation....7
 
-Es werden in diesem Abschnitt nur die Bedrohungen für den PVD betrachtet, die sich zusätzlich zu den Bedrohungen aus dem Modul [TR DM IS M] durch die Funktionalität des PVD ergeben. 
+5 Anforderungen....8
 
-## **3.1 Bedrohung durch Schadsoftware** 
+5.1 Prüfung auf Schadsoftware....8
 
-Über elektronische Nachrichten kann Schadsoftware verbreitet werden. Dies kann beim Empfänger erhebliche Schäden, beispielsweise durch den Verlust von Daten oder durch die Kompromittierung von Daten, verursachen. Die Gefahr droht dem Rechnersystem des Nutzers. 
+5.2 Kryptokonzept....8
 
-## **3.2 Abstreiten der Kommunikation** 
+5.2.1 Integritätssicherung....8
 
-Ein Nutzer kann die Kommunikation mit einem anderen Nutzer abstreiten. Er kann behaupten, dass er eine Nachricht nicht erhalten hat. 
+5.2.2 Prüfung der Integrität....8
 
-Bundesamt für Sicherheit in der Informationstechnik 
+5.2.3 Verschlüsselung von Nachrichten....8
 
-6 
+5.2.4 Entschlüsselung von Nachrichten....8
 
-4 Sicherheitsziele 
+5.2.5 Datenspeicherung....8
 
-## **4 Sicherheitsziele** 
+5.3 Erstellung von Bestätigungen....9
 
-Im Folgenden werden weitergehende Sicherheitsziele des PVD beschrieben, die über die im Modul [TR DM IS M] aufgeführten hinaus gelten. 
+5.4 Prüfen und Setzen von Metadaten....9
 
-## **4.1 Schutz des Nutzers vor Schadsoftware** 
+<!-- page: 3 -->
 
-Der Nutzer muss durch geeignete Maßnahmen vor Schäden durch Schadsoftware geschützt werden. 
+# 1 Einleitung
 
-## **4.2 Vertrauliche Speicherung und Verarbeitung der Nachrichten** 
+Dieses Modul beinhaltet die IT-Sicherheitsanforderungen, die über die generellen Anforderungen aus dem Modul [TR DM IS M] hinausgehen und speziell für den PVD anzuwenden sind, und ist Bestandteil von [TR DM PVD M].
 
-Es ist durch geeignete Maßnahmen sicherzustellen, dass die Möglichkeit der Einsichtnahme des Nachrichteninhalts durch Unbefugte (u. a. auch Innentäter) verhindert wird. 
+<!-- page: 4 -->
 
-## **4.3 Nachvollziehbarkeit der Kommunikation** 
+# 2 IT-Strukturanalyse
 
-Der Versand und die Zustellung einer Nachricht müssen für den Absender nachvollziehbar sein, so dass dieser seine gesamte De-Mail-Kommunikation auch gegenüber Dritten nachweisen kann (vgl. [TR DM PVD FU]). 
+Die Grundlage für die Erarbeitung dieses Moduls bildet die in [TR DM IS GS] angenommene Netzinfrastruktur eines DMDA.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Bei der Erstellung des realen IT-Sicherheitskonzepts sind die hier enthaltenen Bedrohungen, Sicherheitsziele, zwingenden Anforderungen und Empfehlungen zu berücksichtigen. Näheres regelt [TR DM IS M].
 
-7 
+## 2.1 Erfassung des IT-Verbundes
 
-5 Anforderungen 
+In diesem Modul wird auf den IT-Verbund verwiesen, der bereits in [TR DM IS GS] skizziert ist.
 
-## **5 Anforderungen** 
+<!-- page: 5 -->
 
-## **5.1 Prüfung auf Schadsoftware** 
+# 3 Bedrohungen
 
-Durch geeignete Maßnahmen ist sicherzustellen, dass Nachrichtenentwürfe, die vom Absender dem Postfach- und Versanddienst übergeben werden, unmittelbar nach Übermittlung auf Schadsoftware geprüft werden. 
+Es werden in diesem Abschnitt nur die Bedrohungen für den PVD betrachtet, die sich zusätzlich zu den Bedrohungen aus dem Modul [TR DM IS M] durch die Funktionalität des PVD ergeben.
 
-## **5.2 Kryptokonzept** 
+## 3.1 Bedrohung durch Schadsoftware
 
-## **5.2.1 Integritätssicherung** 
+Über elektronische Nachrichten kann Schadsoftware verbreitet werden. Dies kann beim Empfänger erhebliche Schäden, beispielsweise durch den Verlust von Daten oder durch die Kompromittierung von Daten, verursachen. Die Gefahr droht dem Rechnersystem des Nutzers.
 
-Alle Nachrichten werden gegen unbefugte Veränderungen insoweit geschützt, als dass unbefugte Veränderungen zuverlässig erkannt werden können (vgl. [TR DM PVD FU]). 
+## 3.2 Abstreiten der Kommunikation
 
-## **5.2.2 Prüfung der Integrität** 
+Ein Nutzer kann die Kommunikation mit einem anderen Nutzer abstreiten. Er kann behaupten, dass er eine Nachricht nicht erhalten hat.
 
-Der PVD des Empfängers prüft bei Abruf der Nachrichten durch den Empfänger die Integrität der Nachrichten. Ist das Prüfergebnis negativ, so ist mit vorab festgelegten Maßnahmen darauf zu reagieren. 
+<!-- page: 6 -->
 
-## **5.2.3 Verschlüsselung von Nachrichten** 
+# 4 Sicherheitsziele
 
-Nachrichten werden durch den PVD des Absenders unmittelbar nach Anbringen der Transportsicherung verschlüsselt gespeichert und übertragen. Die Metadaten werden dabei nicht verschlüsselt. 
+Im Folgenden werden weitergehende Sicherheitsziele des PVD beschrieben, die über die im Modul [TR DM IS M] aufgeführten hinaus gelten.
 
-Die Verschlüsselung der Daten hat unmittelbar nach Eingang auf den Systemen des DMDA zu erfolgen. 
+## 4.1 Schutz des Nutzers vor Schadsoftware
 
-Die Gültigkeit der öffentlichen Schlüssel muss regelmäßig geprüft werden. 
+Der Nutzer muss durch geeignete Maßnahmen vor Schäden durch Schadsoftware geschützt werden.
 
-## **5.2.4 Entschlüsselung von Nachrichten** 
+## 4.2 Vertrauliche Speicherung und Verarbeitung der Nachrichten
 
-Die Entschlüsselung darf ausschließlich zur Prüfung auf Schadsoftware und zur Auslieferung an den Nutzer zu durchgeführt werden. Dieser Vorgang erfolgt automatisiert. 
+Es ist durch geeignete Maßnahmen sicherzustellen, dass die Möglichkeit der Einsichtnahme des Nachrichteninhalts durch Unbefugte (u. a. auch Innentäter) verhindert wird.
 
-## **5.2.5 Datenspeicherung** 
+## 4.3 Nachvollziehbarkeit der Kommunikation
 
-Die Speicherung der Daten beim DMDA muss verschlüsselt erfolgen. 
+Der Versand und die Zustellung einer Nachricht müssen für den Absender nachvollziehbar sein, so dass dieser seine gesamte De-Mail-Kommunikation auch gegenüber Dritten nachweisen kann (vgl. [TR DM PVD FU]).
 
-Es gelten folgende Regelungen für die Daten: 
+<!-- page: 7 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# 5 Anforderungen
 
-8 
+## 5.1 Prüfung auf Schadsoftware
 
-5 Anforderungen 
+Durch geeignete Maßnahmen ist sicherzustellen, dass Nachrichtentwürfe, die vom Absender dem Postfach- und Versanddienst übergeben werden, unmittelbar nach Übermittlung auf Schadsoftware geprüft werden.
 
-- 
+## 5.2 Kryptokonzept
 
-   - langfristige Speicherung (z.B. Nachrichten im Postfach) 
+### 5.2.1 Integritätssicherung
 
-   - Die Daten müssen einzeln oder gesammelt verschlüsselt und vor unberechtigtem Zugriff gespeichert werden 
+Alle Nachrichten werden gegen unbefugte Veränderungen insoweit geschützt, als dass unbefugte Veränderungen zuverlässig erkannt werden können (vgl. [TR DM PVD FU]).
 
-- kurzfristige Speicherung (z.B. in Warteschlange bei Virenscanner) 
+### 5.2.2 Prüfung der Integrität
 
-   - Das Dateisystem, auf dem die Daten abgelegt werden, muss verschlüsselt sein. 
+Der PVD des Empfängers prüft bei Abruf der Nachrichten durch den Empfänger die Integrität der Nachrichten. Ist das Prüfergebnis negativ, so ist mit vorab festgelegten Maßnahmen darauf zu reagieren.
 
-## **5.3 Erstellung von Bestätigungen** 
+### 5.2.3 Verschlüsselung von Nachrichten
 
-Der DMDA erstellt sowohl Versand-, Eingangs- und Abholbestätigungen. 
+Nachrichten werden durch den PVD des Absenders unmittelbar nach Anbringen der Transportsicherung verschlüsselt gespeichert und übertragen. Die Metadaten werden dabei nicht verschlüsselt.
 
-## **5.4 Prüfen und Setzen von Metadaten** 
+Die Verschlüsselung der Daten hat unmittelbar nach Eingang auf den Systemen des DMDA zu erfolgen.
 
-Der DMDA prüft die korrekte Verwendung von Metadaten, setzt weitere Metadaten und ersetzt nicht-korrekte Metadaten vor der Erstellung von Nachrichten. 
+Die Gültigkeit der öffentlichen Schlüssel muss regelmäßig geprüft werden.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+### 5.2.4 Entschlüsselung von Nachrichten
 
-9 
+Die Entschlüsselung darf ausschließlich zur Prüfung auf Schadsoftware und zur Auslieferung an den Nutzer zu durchgeführt werden. Dieser Vorgang erfolgt automatisiert.
 
+### 5.2.5 Datenspeicherung
+
+Die Speicherung der Daten beim DMDA muss verschlüsselt erfolgen.
+
+Es gelten folgende Regelungen für die Daten:
+
+<!-- page: 8 -->
+
+- langfristige Speicherung (z.B. Nachrichten im Postfach)
+
+- Die Daten müssen einzeln oder gesammelt verschlüsselt und vor unberechtigtem Zugriff gespeichert werden
+
+- kurzfristige Speicherung (z.B. in Warteschlange bei Virenscanner)
+
+- Das Dateisystem, auf dem die Daten abgelegt werden, muss verschlüsselt sein.
+
+## 5.3 Erstellung von Bestätigungen
+
+Der DMDA erstellt sowohl Versand-, Eingangs- und Abholbestätigungen.
+
+## 5.4 Prüfen und Setzen von Metadaten
+
+Der DMDA prüft die korrekte Verwendung von Metadaten, setzt weitere Metadaten und ersetzt nicht-korrekte Metadaten vor der Erstellung von Nachrichten.

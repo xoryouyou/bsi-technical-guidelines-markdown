@@ -1,1873 +1,1898 @@
+---
+source: "tr/TR_De_Mail_IS_27001.pdf"
+doc: "TR_De_Mail_IS_27001"
+pages: 51
+sha256: "efe949c3dcd62f187c7f163e2e715fc447dd2cad6c0f5a8c337029e7e5b639a6"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 1
+converted: 2026-12-06
+---
+
+## Inhaltsverzeichnis
+
+- [Inhaltsverzeichnis](#inhaltsverzeichnis)
+- [1 Information Security Management System](#1-information-security-management-system)
+- [4.1 Auditor](#4-1-auditor)
+- [4.2 Audit](#4-2-audit)
+- [4.3 Auditbericht](#4-3-auditbericht)
+- [6.1 Interne Organisation](#6-1-interne-organisation)
+- [6.1.3 Kontakt zu Behörden](#6-1-3-kontakt-zu-beh-rden)
+- [6.2.1 Leitlinie zu Mobilgeräten](#6-2-1-leitlinie-zu-mobilger-ten)
+- [6.2.2 Telearbeit](#6-2-2-telearbeit)
+- [De-Mail spezifische Ergänzung](#de-mail-spezifische-erg-nzung)
+- [Vgl. TR De-Mail:](#vgl-tr-de-mail)
+- [7.1 Vor der Anstellung](#7-1-vor-der-anstellung)
+- [7.2 Während der Anstellung](#7-2-w-hrend-der-anstellung)
+- [7.3.1 Zuständigkeiten bei Beendigung oder Wechsel der Anstellung](#7-3-1-zust-ndigkeiten-bei-beendigung-oder-wechsel-der-anstellung)
+- [9.1 Geschäftliche Anforderungen in Bezug auf die Zugriffskontrolle](#9-1-gesch-ftliche-anforderungen-in-bezug-auf-die-zugriffskontrolle)
+- [Vgl. TR De-Mail:](#vgl-tr-de-mail)
+- [9.2 Benutzerverwaltung](#9-2-benutzerverwaltung)
+- [9.3 Benutzerverantwortung](#9-3-benutzerverantwortung)
+- [9.4 Kontrolle des Zugangs zu Systemen und Anwendungen](#9-4-kontrolle-des-zugangs-zu-systemen-und-anwendungen)
+- [10.1 Kryptographische Maßnahmen](#10-1-kryptographische-ma-nahmen)
+- [10.1.2 Verwaltung kryptografischer Schlüssel](#10-1-2-verwaltung-kryptografischer-schl-ssel)
+- [11.1 Sicherheitsbereiche](#11-1-sicherheitsbereiche)
+- [Vgl. TR De-Mail:](#vgl-tr-de-mail)
+- [11.1.2 Physische Zugangskontrollen](#11-1-2-physische-zugangskontrollen)
+- [11.1.3 Sicherung von Büros, sonstigen Räumen und Einrichtungen](#11-1-3-sicherung-von-b-ros-sonstigen-r-umen-und-einrichtungen)
+- [11.1.4 Schutz vor externen und umweltbedingten Bedrohungen](#11-1-4-schutz-vor-externen-und-umweltbedingten-bedrohungen)
+- [11.2.1 Platzierung und Schutz von Betriebsmitteln](#11-2-1-platzierung-und-schutz-von-betriebsmitteln)
+- [11.2.2 Versorgungseinrichtungen](#11-2-2-versorgungseinrichtungen)
+- [11.2.3 Sicherheit der Verkablung](#11-2-3-sicherheit-der-verkablung)
+- [11.2.4 Instandhaltung von Betriebsmitteln](#11-2-4-instandhaltung-von-betriebsmitteln)
+- [11.2.5 Entfernung von Werten](#11-2-5-entfernung-von-werten)
+- [11.2.6 Sicherheit von Betriebsmitteln und Werten außerhalb der Betriebsgebäude](#11-2-6-sicherheit-von-betriebsmitteln-und-werten-au-erhalb-der-betriebsgeb-ude)
+- [11.2.7 Sichere Entsorgung oder Weiterverwendung von Betriebsmitteln](#11-2-7-sichere-entsorgung-oder-weiterverwendung-von-betriebsmitteln)
+- [12 Betriebssicherheit](#12-betriebssicherheit)
+- [12.1 Betriebsverfahren und Zuständigkeiten](#12-1-betriebsverfahren-und-zust-ndigkeiten)
+- [12.1.1 Dokumentierte Betriebsverfahren](#12-1-1-dokumentierte-betriebsverfahren)
+- [De-Mail spezifische Umsetzungshinweise](#de-mail-spezifische-umsetzungshinweise)
+- [Vgl. TR De-Mail:](#vgl-tr-de-mail)
+- [Vgl. TR De-Mail:](#vgl-tr-de-mail)
+- [12.1.2 Änderungsmanagement](#12-1-2-nderungsmanagement)
+- [De-Mail spezifische Umsetzungshinweise](#de-mail-spezifische-umsetzungshinweise)
+- [Vgl. TR De-Mail:](#vgl-tr-de-mail)
+- [12.1.3 Kapazitätsmanagement](#12-1-3-kapazit-tsmanagement)
+- [12.1.4 Trennung von Entwicklungs, Test und Betriebsumgebungen](#12-1-4-trennung-von-entwicklungs-test-und-betriebsumgebungen)
+- [12.2.1 Kontrollmaßnahmen gegen Malware](#12-2-1-kontrollma-nahmen-gegen-malware)
+- [12.3.1 Datensicherungen](#12-3-1-datensicherungen)
+- [Vgl. TR De-Mail:](#vgl-tr-de-mail)
+- [12.3.2 Archivierungskonzept](#12-3-2-archivierungskonzept)
+- [12.4.1 Ereignisprotokollierung](#12-4-1-ereignisprotokollierung)
+- [12.4.2 Schutz von Protokollinformationen](#12-4-2-schutz-von-protokollinformationen)
+- [Vgl. TR De-Mail:](#vgl-tr-de-mail)
+- [12.4.3 Administrator- und Betreiberprotokoll](#12-4-3-administrator-und-betreiberprotokoll)
+- [Vgl. TR De-Mail:](#vgl-tr-de-mail)
+- [12.4.4 Zeitsynchronisation](#12-4-4-zeitsynchronisation)
+- [Vgl. TR De-Mail:](#vgl-tr-de-mail)
+- [12.5.1 Installation von Software auf betrieblichen Systemen](#12-5-1-installation-von-software-auf-betrieblichen-systemen)
+- [De-Mail spezifische Ergänzung](#de-mail-spezifische-erg-nzung)
+- [Vgl. TR De-Mail](#vgl-tr-de-mail)
+- [12.6.1 Management technischer Schwachstellen](#12-6-1-management-technischer-schwachstellen)
+- [Vgl. TR De-Mail](#vgl-tr-de-mail)
+- [12.6.2 Beschränkungen der Software-Installation](#12-6-2-beschr-nkungen-der-software-installation)
+- [12.7.1 Kontrollen für Audits von Informationssystemen](#12-7-1-kontrollen-f-r-audits-von-informationssystemen)
+- [12.8.1 Schutz der Web-Applikation](#12-8-1-schutz-der-web-applikation)
+- [12.8.2 Web-Applikations-Firewall](#12-8-2-web-applikations-firewall)
+- [De-Mail spezifische Ergänzung](#de-mail-spezifische-erg-nzung)
+- [De-Mail spezifische Ergänzung](#de-mail-spezifische-erg-nzung)
+- [Vgl. TR De-Mail:](#vgl-tr-de-mail)
+- [De-Mail spezifische Ergänzung](#de-mail-spezifische-erg-nzung)
+- [13.1 Netzwerksicherheitsmanagement](#13-1-netzwerksicherheitsmanagement)
+- [Vgl. TR De-Mail:](#vgl-tr-de-mail)
+- [13.1.3 Trennung in Netzwerken](#13-1-3-trennung-in-netzwerken)
+- [De-Mail spezifische Umsetzungshinweise](#de-mail-spezifische-umsetzungshinweise)
+- [Vgl. TR De-Mail:](#vgl-tr-de-mail)
+- [14 Anschaffung, Entwicklung und Instandhaltung von Systemen](#14-anschaffung-entwicklung-und-instandhaltung-von-systemen)
+- [14.1 Sicherheitsanforderungen für Informationssysteme](#14-1-sicherheitsanforderungen-f-r-informationssysteme)
+- [14.1.1 Analyse und Spezifikation von Sicherheitsanforderungen](#14-1-1-analyse-und-spezifikation-von-sicherheitsanforderungen)
+- [De-Mail spezifische Umsetzungshinweise](#de-mail-spezifische-umsetzungshinweise)
+- [Vgl. TR De-Mail:](#vgl-tr-de-mail)
+- [14.1.2 Sicherung von Anwendungsdiensten in öffentlichen Netzen](#14-1-2-sicherung-von-anwendungsdiensten-in-ffentlichen-netzen)
+- [14.1.3 Schutz von Transaktionen im Zusammenhang mit Anwendungsdiensten](#14-1-3-schutz-von-transaktionen-im-zusammenhang-mit-anwendungsdiensten)
+- [De-Mail spezifische Umsetzungshinweise](#de-mail-spezifische-umsetzungshinweise)
+- [16.1 Management von Informationssicherheitsvorfällen und Verbesserungen](#16-1-management-von-informationssicherheitsvorf-llen-und-verbesserungen)
+- [17.1 Aufrechterhaltung der Informationssicherheit](#17-1-aufrechterhaltung-der-informationssicherheit)
+- [17.2 Redundanzen](#17-2-redundanzen)
+- [17.3 Notfallkonzept](#17-3-notfallkonzept)
+- [18.1 Einhaltung gesetzlicher und vertraglicher Anforderungen](#18-1-einhaltung-gesetzlicher-und-vertraglicher-anforderungen)
+- [Erfassung](#erfassung)
+- [Vgl. TR De-Mail](#vgl-tr-de-mail)
+- [18.1.7 Authentisierung der Nutzer](#18-1-7-authentisierung-der-nutzer)
+- [De-Mail spezifische Ergänzung](#de-mail-spezifische-erg-nzung)
+- [Authentisierungsniveaus](#authentisierungsniveaus)
+- [Authentisierung des Nutzers](#authentisierung-des-nutzers)
+- [18.2.1 Unabhängige Prüfung der Informationssicherheit](#18-2-1-unabh-ngige-pr-fung-der-informationssicherheit)
+- [18.2.2 Einhaltung von Sicherheitsleitlinien und -normen](#18-2-2-einhaltung-von-sicherheitsleitlinien-und-normen)
+- [18.2.3 Technische Konformitätsprüfung](#18-2-3-technische-konformit-tspr-fung)
+- [Vgl. TR De-Mail](#vgl-tr-de-mail)
+- [Anhang](#anhang)
 
-![](markdown/tr/TR_De_Mail_IS_27001/TR_De_Mail_IS_27001.pdf-0001-00.png)
-
-
-
-![](markdown/tr/TR_De_Mail_IS_27001/TR_De_Mail_IS_27001.pdf-0001-01.png)
-
-
-## BSI – Technische Richtlinie 
-
-Bezeichnung: Informationssicherheit auf Basis von ISO/IEC 27001 Anwendungsbereich: De-Mail Kürzel: BSI TR 01201 Teil 6.2 Version: 1.8 
-
-Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 53133 Bonn Tel.: +49 22899 9582-0 E-Mail: de-mail@bsi.bund.de Internet: https://www.bsi.bund.de © Bundesamt für Sicherheit in der Informationstechnik 2019 
-
-Inhaltsverzeichnis 
-
-## Inhaltsverzeichnis 
-
-|1|Einleitung............................................................................................................................................................................................... 7|
-|---|---|
-|2|Aufau des Dokuments................................................................................................................................................................... 8|
-|3|Vorgehensweise nach ISO.............................................................................................................................................................. 9|
-|4|Anforderungen an die Auditierung.........................................................................................................................................10|
-|4.1|Auditor........................................................................................................................................................................................... 10|
-|4.2|Audit................................................................................................................................................................................................ 10|
-|4.3|Auditbericht................................................................................................................................................................................. 10|
-|5|Sicherheitsleitlinie........................................................................................................................................................................... 11|
-|6|Organisation der Informationssicherheit............................................................................................................................12|
-|6.1|Interne Organisation............................................................................................................................................................... 12|
-|6.1.1|Aufgaben und Zuständigkeiten im Bereich der Informationssicherheit................................................12|
-|6.1.2|Aufgabentrennung............................................................................................................................................................ 12|
-|6.1.3|Kontakt zu Behörden........................................................................................................................................................ 14|
-|6.1.4|Kontakt mit Interessengruppen..................................................................................................................................15|
-|6.1.5|Informationssicherheit im Projektmanagement................................................................................................15|
-|6.2|Mobilgeräte und Telearbeit.................................................................................................................................................. 15|
-|6.2.1|Leitlinie zu Mobilgeräten................................................................................................................................................ 15|
-|6.2.2|Telearbeit................................................................................................................................................................................ 15|
-|6.2.3|Remote-Administration..................................................................................................................................................15|
-|7|Personalsicherheit........................................................................................................................................................................... 16|
-|7.1|Vor der Anstellung................................................................................................................................................................... 16|
-|7.1.1|Überprüfung......................................................................................................................................................................... 16|
-|7.1.2|Arbeitsvertragsklauseln...................................................................................................................................................16|
-|7.2|Während der Anstellung....................................................................................................................................................... 16|
-|7.2.1|Verantwortung des Managements.............................................................................................................................16|
-|7.2.2|Sensibilisierung, Aus und Weiterbildung zur Informationssicherheit.....................................................16|
-|7.2.3|Disziplinarverfahren.........................................................................................................................................................17|
-|7.3|Beendigung und Wechsel der Anstellung.....................................................................................................................17|
-|7.3.1|Zuständigkeiten bei Beendigung oder Wechsel der Anstellung..................................................................17|
-|8|Management von organisationseigenen Werten.............................................................................................................18|
-|9|Zugriffskontrolle.............................................................................................................................................................................. 19|
-|9.1|Geschäftliche Anforderungen in Bezug auf die Zugriffskontrolle....................................................................19|
-|9.1.1|Leitlinie zur Zugangskontrolle.....................................................................................................................................19|
-|9.1.2|Zugang zu Netzwerken und Netzwerkdiensten..................................................................................................19|
-|9.2|Benutzerverwaltung................................................................................................................................................................ 20|
-|9.3|Benutzerverantwortung........................................................................................................................................................ 20|
-|9.4|Kontrolle des Zugangs zu Systemen und Anwendungen......................................................................................20|
-|10|Kryptographie................................................................................................................................................................................... 21|
-|10.1|Kryptographische Maßnahmen.........................................................................................................................................21|
-|10.1.1|<br>Leitlinie zur Nutzung von kryptographischen Maßnahmen........................................................................21|
-|10.1.2|<br>Verwaltung kryptografscher Schlüssel...................................................................................................................22|
-|11|Schutz vor physischem Zugang und Umwelteinfüssen...............................................................................................24|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-3 
-
-Inhaltsverzeichnis 
-
-|11.1|Sicherheitsbereiche.................................................................................................................................................................. 24|
-|---|---|
-|11.1.1|<br>Physische Sicherheitszonen.........................................................................................................................................24|
-|11.1.2|<br>Physische Zugangskontrollen......................................................................................................................................25|
-|11.1.3|<br>Sicherung von Büros, sonstigen Räumen und Einrichtungen.....................................................................25|
-|11.1.4|<br>Schutz vor externen und umweltbedingten Bedrohungen...........................................................................25|
-|11.1.5|<br>Arbeit in Sicherheitsbereichen.....................................................................................................................................26|
-|11.1.6|<br>Anlieferungs- und Ladezonen......................................................................................................................................26|
-|11.2|Sicherheit von Betriebsmitteln...........................................................................................................................................26|
-|11.2.1|<br>Platzierung und Schutz von Betriebsmitteln........................................................................................................26|
-|11.2.2|<br>Versorgungseinrichtungen............................................................................................................................................26|
-|11.2.3|<br>Sicherheit der Verkablung.............................................................................................................................................26|
-|11.2.4|<br>Instandhaltung von Betriebsmitteln.........................................................................................................................26|
-|11.2.5|<br>Entfernung von Werten..................................................................................................................................................26|
-|11.2.6|<br>Sicherheit von Betriebsmitteln und Werten außerhalb der Betriebsgebäude......................................26|
-|11.2.7|<br>Sichere Entsorgung oder Weiterverwendung von Betriebsmitteln...........................................................26|
-|11.2.8|<br>Unbeaufsichtigte Endgeräte..........................................................................................................................................27|
-|11.2.9|<br>Der Grundsatz des aufgeräumten Schreibtischs des leeren Bildschirms.................................................27|
-|12|Betriebssicherheit............................................................................................................................................................................ 28|
-|12.1|Betriebsverfahren und Zuständigkeiten........................................................................................................................28|
-|12.1.1|<br>Dokumentierte Betriebsverfahren.............................................................................................................................28|
-|12.1.2|<br>Änderungsmanagement.................................................................................................................................................28|
-|12.1.3|<br>Kapazitätsmanagement................................................................................................................................................... 29|
-|12.1.4|<br>Trennung von Entwicklungs, Test und Betriebsumgebungen.....................................................................29|
-|12.2|Schutz vor Malware................................................................................................................................................................. 29|
-|12.2.1|<br>Kontrollmaßnahmen gegen Malware......................................................................................................................29|
-|12.3|Backup............................................................................................................................................................................................ 29|
-|12.3.1|<br>Datensicherungen.............................................................................................................................................................. 29|
-|12.3.2|<br>Archivierungskonzept......................................................................................................................................................30|
-|12.4|Protokollierung und Überwachung.................................................................................................................................30|
-|12.4.1|<br>Ereignisprotokollierung.................................................................................................................................................. 30|
-|12.4.2|<br>Schutz von Protokollinformationen.........................................................................................................................30|
-|12.4.3|<br>Administrator- und Betreiberprotokoll..................................................................................................................31|
-|12.4.4|<br>Zeitsynchronisation..........................................................................................................................................................31|
-|12.5|Kontrolle von Betriebssoftware.........................................................................................................................................32|
-|12.5.1|<br>Installation von Software auf betrieblichen Systemen....................................................................................32|
-|12.5.2|<br>Integritätsschutz für IT-Systeme................................................................................................................................33|
-|12.6|Technisches Schwachstellenmanagement...................................................................................................................33|
-|12.6.1|<br>Management technischer Schwachstellen.............................................................................................................33|
-|12.6.2|<br>Beschränkungen der Software-Installation...........................................................................................................33|
-|12.7|Auswirkungen von Audits auf Informationssysteme..............................................................................................33|
-|12.7.1|<br>Kontrollen für Audits von Informationssystemen............................................................................................33|
-|12.8|Web-Applikationen................................................................................................................................................................. 34|
-|12.8.1|<br>Schutz der Web-Applikation........................................................................................................................................34|
-|12.8.2|<br>Web-Applikations-Firewall...........................................................................................................................................34|
-|12.9|Datenbanksicherheit............................................................................................................................................................... 34|
-|12.10|Öffentlicher Verzeichnisdienst (ÖVD)............................................................................................................................35|
-|12.11|Administration des DNS........................................................................................................................................................36|
-|13|Sicherheit in der Kommunikation...........................................................................................................................................37|
-|13.1|Netzwerksicherheitsmanagement....................................................................................................................................37|
+<!-- page: 0 -->
 
+# BSI – Technische Richtlinie
 
+Bezeichnung: Informationssicherheit auf Basis von ISO/IEC 27001
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Anwendungsbereich: De-Mail
 
-4 
+Kürzel: BSI TR 01201 Teil 6.2
 
-Inhaltsverzeichnis 
+Version: 1.8
 
-|13.1.1|<br>Netzwerkkontrollen.......................................................................................................................................................... 37|
-|---|---|
-|13.1.2|<br>Sicherheit von Netzwerkdiensten..............................................................................................................................37|
-|13.1.3|<br>Trennung in Netzwerken...............................................................................................................................................38|
-|13.2|Informationsübertragung..................................................................................................................................................... 38|
-|14|Anschaffung, Entwicklung und Instandhaltung von Systemen...............................................................................39|
-|14.1|Sicherheitsanforderungen für Informationssysteme..............................................................................................39|
-|14.1.1|<br>Analyse und Spezifkation von Sicherheitsanforderungen............................................................................39|
-|14.1.2|<br>Sicherung von Anwendungsdiensten in öffentlichen Netzen......................................................................41|
-|14.1.3|<br>Schutz von Transaktionen im Zusammenhang mit Anwendungsdiensten..........................................41|
-|14.2|Sicherheit in Entwicklungs- und Unterstützungsprozessen................................................................................41|
-|14.3|Prüfdaten...................................................................................................................................................................................... 41|
-|15|Lieferantenbeziehungen............................................................................................................................................................... 42|
-|16|Management von Informationssicherheitsvorfällen.....................................................................................................43|
-|16.1|Management von Informationssicherheitsvorfällen und Verbesserungen..................................................43|
-|16.1.1|<br>Zuständigkeiten und Verfahren..................................................................................................................................43|
-|16.1.2|<br>Meldung von Informationssicherheitsereignissen............................................................................................43|
-|16.1.3|<br>Meldung von Informationssicherheitsschwachstellen....................................................................................43|
-|16.1.4|<br>Bewertung von und Entscheidung über Informationssicherheitsereignisse........................................43|
-|16.1.5|<br>Reaktion auf Informationssicherheitsvorfälle.....................................................................................................43|
-|16.1.6|<br>Erkenntnisse aus Informationssicherheitsvorfällen.........................................................................................43|
-|16.1.7|<br>Sammeln von Beweismaterial......................................................................................................................................44|
-|17|Informationssicherheitsaspekte des Betriebskontinuitätsmanagements............................................................45|
-|17.1|Aufrechterhaltung der Informationssicherheit.........................................................................................................45|
-|17.2|Redundanzen.............................................................................................................................................................................. 45|
-|17.2.1|<br>Verfügbarkeit von informationsverarbeitenden Einrichtungen.................................................................45|
-|17.2.2|<br>Verfügbarkeitskonzept....................................................................................................................................................45|
-|17.3|Notfallkonzept............................................................................................................................................................................ 45|
-|18|Richtlinienkonformität................................................................................................................................................................. 47|
-|18.1|Einhaltung gesetzlicher und vertraglicher Anforderungen.................................................................................47|
-|18.1.1|<br>Feststellung anwendbarer Gesetze und vertraglicher Anforderungen....................................................47|
-|18.1.2|<br>Rechte an geistigem Eigentum....................................................................................................................................47|
-|18.1.3|<br>Schutz von Aufzeichnungen.........................................................................................................................................47|
-|18.1.4|<br>Privatsphäre und Schutz von personenbezogenen Informationen...........................................................47|
-|18.1.5|<br>Regulierung kryptographischer Kontrollmaßnahmen....................................................................................47|
-|18.1.6|<br>Identifzierung der Nutzer.............................................................................................................................................47|
-|18.1.7|<br>Authentisierung der Nutzer..........................................................................................................................................48|
-|18.2|Informationssicherheitsprüfungen..................................................................................................................................49|
-|18.2.1|<br>Unabhängige Prüfung der Informationssicherheit...........................................................................................49|
-|18.2.2|<br>Einhaltung von Sicherheitsleitlinien und -normen..........................................................................................49|
-|18.2.3|<br>Technische Konformitätsprüfung..............................................................................................................................49|
-||Anhang.................................................................................................................................................................................................. 50|
+<!-- page: 1 -->
 
+Bundesamt für Sicherheit in der Informationstechnik
 
+Postfach 20 03 63
 
-Bundesamt für Sicherheit in der Informationstechnik 
+53133 Bonn
 
-5 
+Tel.: +49 22899 9582-0
 
-Einleitung 1 
+E-Mail: de-mail@bsi.bund.de
 
-## 1 Einleitung 
+Internet: https://www.bsi.bund.de
 
-Das vorliegende Modul der Technischen Richtlinie De-Mail beschreibt die Anforderungen für eine Zertifizierung des erforderlichen Managementsystems für Informationssicherheit (ISMS[1] ) gemäß ISO/IEC 27001 zur Erlangung eines Testats Informationssicherheit nach De-MailGesetz und bietet somit eine Alternative zur bisher zwingend erforderlichen ISMSZertifizierung nach IT-Grundschutz. 
+© Bundesamt für Sicherheit in der Informationstechnik 2019
 
-Basis für die Erlangung eines Testats Informationssicherheit nach De-Mail-Gesetz kann für den DMDA damit auch ein ISO/IEC 27001-Zertifikat sein. Mit diesem Zertifikat muss nachgewiesen werden, dass die in diesem Dokument definierten Anforderungen erfüllt, d. h. umgesetzt und auditiert sind. 
+<!-- page: 2 -->
 
-Die De-Mail spezifischen Anforderungen aus den bereits existierenden TR-Modulen zum Thema Informationssicherheit wurden hier auf die Normenreihe der ISO/IEC 27000 abgebildet. Basis für das vorliegende Dokument waren die ISO/IEC 27001:2013 (im Folgenden mit [27001] bezeichnet) und die ISO/IEC 27002:2013 (im Folgenden mit [27002] bezeichnet). 
+## Inhaltsverzeichnis
 
-Ein Abkürzungs- und Literaturverzeichnis ist im Dachdokument enthalten. 
+1 Einleitung....7
 
-1 **I** nformation **S** ecurity Management System 
+2 Aufbau des Dokuments....8
 
-Bundesamt für Sicherheit in der Informationstechnik 
+3 Vorgehensweise nach ISO....9
 
-7 
+4 Anforderungen an die Auditierung....10
 
-2 Aufbau des Dokuments 
+4.1 Auditor....10
 
-## 2 Aufbau des Dokuments 
+4.2 Audit....10
 
-Das Kapitel 3 gibt Hinweise und definiert Anforderungen bei einem Vorgehen gemäß der [27001]. 
+4.3 Auditbericht....10
 
-Rahmenbedingungen für die Auditierung in Form von Vorgaben für den Auditor, das eigentliche Audit und die Auditberichte sind in Kapitel 4 aufgeführt. 
+5 Sicherheitsleitlinie....11
 
-Die durch den DMDA umzusetzenden Anforderungen finden sich ab Kapitel 5. Dabei entspricht die Kapitelnummerierung der Systematik der [27002] und ermöglicht so eine direkte Integration in die individuelle Sicherheitskonzeption. 
+6 Organisation der Informationssicherheit....12
 
-Zu den einzelnen Anforderungen der [27002] können folgende Zusätze definiert sein: 
+6.1 Interne Organisation....12
 
-- De-Mail spezifsche Umsetzungshinweise Bietet Hinweise auf De-Mail spezifische Belange. Damit werden keine neuen Anforderungen definiert sondern lediglich Informationen zur Umsetzung von Maßnahmen im Umfeld von De-Mail gegeben. 
+6.1.1 Aufgaben und Zuständigkeiten im Bereich der Informationssicherheit....12
 
-- De-Mail spezifsche Ergänzung Bestehende Anforderungen der [27002] werden durch neue Anforderungen ergänzt. Diese erhalten eine eigene neue Kapitelnummer und sind durch bisher in der Technischen Richtlinie De-Mail formulierte Anforderungen definiert. 
+6.1.2 Aufgabentrennung....12
 
-Die ergänzten Anforderungen aus der [27002] sind zur Übersicht im Anhang nochmals tabellarisch aufgeführt. 
+6.1.3 Kontakt zu Behörden....14
 
-Bundesamt für Sicherheit in der Informationstechnik 
+6.1.4 Kontakt mit Interessengruppen....15
 
-8 
+6.1.5 Informationssicherheit im Projektmanagement....15
 
-Vorgehensweise nach ISO 3 
+6.2 Mobilgeräte und Telearbeit....15
 
-## 3 Vorgehensweise nach ISO 
+6.2.1 Leitlinie zu Mobilgeräten....15
 
-Dieses Kapitel beschreibt die Besonderheiten bei der Anwendung und Vorgehensweise gemäß der ISO/IEC 27000-Normen im De-Mail-Umfeld. Hierbei lassen sich grundsätzlich zwei Szenarien vorstellen: 
+6.2.2 Telearbeit....15
 
-1. Wird das ISMS gemäß [27001] erstmalig zertifiziert, werden die Anforderungen aus der ISO/IEC-Norm zusammen mit den De-Mail spezifischen Anforderungen während eines Audits geprüft. 
+6.2.3 Remote-Administration....15
 
-2. Liegt bereits ein Zertifikat gemäß [27001] vor, sind in einem weiteren Audit die De-Mailspezifischen Anforderungen zu prüfen und zu bestätigen. 
+7 Personalischerheit....16
 
-In beiden Szenarien ist darauf zu achten, dass der Scope des ISMS die gesamte Infrastruktur umfasst, die den De-Mail-Betrieb beinhaltet. D. h. sämtliche für den De-Mail-Betrieb erforderliche IT, Räumlichkeiten, Personal sowie alle notwendigen Prozesse müssen im Scope des ISMS enthalten sein. Die Einhaltung dieser Anforderung ist durch den Auditor zu bestätigen (Auditbericht). 
+7.1 Vor der Anstellung....16
 
-Wichtiger Aspekt bei beiden Vorgehensweisen ist die Ergänzung der Anforderungen der ISO/IEC-Norm durch De-Mail spezifische Anforderungen. Dazu werden die einzelnen Anforderungen ab Kapitel 5 mit dem Hinweis „De-Mail spezifische Ergänzung“ geeignet ergänzt. 
+7.1.1 Überprüfung....16
 
-Anforderungen aus der ISO/IEC-Norm, die Ergänzungen für De-Mail enthalten, sind im Anhang in einer separaten Tabelle (vgl. Tabelle A.2) zur Übersicht aufgeführt. Damit wird dem Auditor eine einfache Möglichkeit eröffnet, in einem bereits nach [27001] zertifizierten Bereich ergänzend die De-Mail-spezifischen Anforderung zu prüfen. 
+7.1.2 Arbeitsvertragsklauseln....16
 
-Bei der Vorgehensweise nach [27001] ist insbesondere darauf zu achten, dass eine Risikoakzeptanz nur in begründeten Ausnahmefällen ohne die Ergreifung von Maßnahmen erfolgen darf. 
+7.2 Während der Anstellung....16
 
-Bundesamt für Sicherheit in der Informationstechnik 
+7.2.1 Verantwortung des Managements....16
 
-9 
+7.2.2 Sensibilisierung, Aus und Weiterbildung zur Informationssicherheit....16
 
-4 Anforderungen an die Auditierung 
+7.2.3 Disziplinarverfahren....17
 
-## 4 Anforderungen an die Auditierung 
+7.3 Beendigung und Wechsel der Anstellung....17
 
-Das Kapitel beschreibt Besonderheiten bei der Auditierung, die sowohl den Auditor, das eigentliche Audit und den vom Auditor zu erstellenden Auditbericht betreffen. 
+7.3.1 Zuständigkeiten bei Beendigung oder Wechsel der Anstellung....17
 
-## 4.1 Auditor 
+8 Management von organisationseigenen Werten....18
 
-Die Auditoren müssen beim BSI für den Geltungsbereich De-Mail zertifiziert sein. Das Verfahren der Personenzertifizierung und die konkreten Anforderungen an die Auditoren sind beim BSI in den Dokumenten [VB_Personen] und [Prog_Personen] beschrieben. 
+9 Zugriffskontrolle....19
 
-## 4.2 Audit 
+9.1 Geschäftliche Anforderungen in Bezug auf die Zugriffskontrolle....19
 
-Für den Abschluss der Testierung sind bei der erstmaligen Zertifizierung ein Penetrationstest und eine IS-Kurz-Revision durchzuführen und zu dokumentieren. Vorgaben hierfür finden sich in den Dokumenten [IS-Rev] und [PenTest]. 
+9.1.1 Leitlinie zur Zugangskontrolle....19
 
-## 4.3 Auditbericht 
+9.1.2 Zugang zu Netzwerken und Netzwerkdiensten....19
 
-Der vom Auditor vorgelegte Auditbericht soll insbesondere dokumentieren, dass die in diesem Dokument aufgeführten De-Mail spezifischen Anforderungen beim DMDA geprüft und umgesetzt wurden. Hierzu wird eine Checkliste zur Verfügung gestellt. 
+9.2 Benutzerverwaltung....20
 
-Bundesamt für Sicherheit in der Informationstechnik 
+9.3 Benutzerverantwortung....20
 
-10 
+9.4 Kontrolle des Zugangs zu Systemen und Anwendungen....20
 
-Sicherheitsleitlinie 5 
+10 Kryptographie....21
 
-## 5 Sicherheitsleitlinie 
+10.1 Kryptographische Maßnahmen....21
 
-Die Maßnahmenziele sowie die Inhalte der [27002] Kapitel 5 sind entsprechend anzuwenden. - Vgl. TR De Mail: 
+10.1.1 Leitlinie zur Nutzung von kryptographischen Maßnahmen....21
 
-[TR DM IS M] 3.1 Verfahren nach IT-Grundschutz 
+10.1.2 Verwaltung kryptografischer Schlüssel....22
 
-Bundesamt für Sicherheit in der Informationstechnik 
+11 Schutz vor physischem Zugang und Umwelteinflüssen....24
 
-11 
+<!-- page: 3 -->
 
-6 Organisation der Informationssicherheit 
+11.1 Sicherheitsbereiche....24
 
-## 6 Organisation der Informationssicherheit 
+11.1.1 Physische Sicherheitszonen....24
 
-## 6.1 Interne Organisation 
+11.1.2 Physische Zugangskontrollen....25
 
-## 6.1.1 Aufgaben und Zuständigkeiten im Bereich der Informationssicherheit 
+11.1.3 Sicherung von Büros, sonstigen Räumen und Einrichtungen....25
 
-Die Maßnahme 6.1.1 der [27002] ist entsprechend anzuwenden. 
+11.1.4 Schutz vor externen und umweltbedingten Bedrohungen....25
 
-## - Vgl. TR De Mail : 
+11.1.5 Arbeit in Sicherheitsbereichen....26
 
-- [TR DM IS M] 3.1 Verfahren nach IT-Grundschutz 
+11.1.6 Anlieferungs- und Ladezonen....26
 
-## 6.1.2 Aufgabentrennung 
+11.2 Sicherheit von Betriebsmitteln....26
 
-Die Maßnahme 6.1.2 der [27002] ist entsprechend anzuwenden. 
+11.2.1 Platzierung und Schutz von Betriebsmitteln....26
 
-- De Mail spezifsche Umsetzungshinweise 
+11.2.2 Versorgungseinrichtungen....26
 
-Es muss ein Rollen- und Rechtekonzept entwickelt und dokumentiert werden, das den Grundsätzen der Funktionstrennung und nur den berechtigten Personen den Zugriff erlaubt. 
+11.2.3 Sicherheit der Verkablung....26
 
-Rollenausschlüsse ergeben sich dabei aus den folgenden grundsätzlichen Einschränkungen: 
+11.2.4 Instandhaltung von Betriebsmitteln....26
 
-1. Keine Leitungsfunktion (wie  Leiter DMDA, IT-SiBe, DSB) darf operative oder administrative Aufgaben übernehmen. 
+11.2.5 Entfernung von Werten....26
 
-2. Keine Kontrollfunktion darf operative oder administrative Aufgaben übernehmen (Überwachung des Logging / Monitoring). 
+11.2.6 Sicherheit von Betriebsmitteln und Werten außerhalb der Betriebsgebäude......26
 
-3. Die vollen Administrationsrechte müssen auf wenige Personen reduziert werden. 
+11.2.7 Sichere Entsorgung oder Weiterverwendung von Betriebsmitteln....26
 
-4. Rollen mit Zugriff auf gespeicherte Daten oder Daten, die übertragen werden, dürfen keinen Zugriff auf die verwendeten Schlüssel haben. 
+11.2.8 Unbeaufsichtigte Endgeräte....27
 
-5. Der Zutritt zu Hardware und Netzwerkinfrastruktur darf in der gleichen Rolle abgebildet werden. Änderungen an der Hardware und der Netzinfrastruktur müssen im 4-Augen-Prinzip erfolgen und  sind mittels Logging zu protokollieren. 
+11.2.9 Der Grundsatz des aufgeräumten Schreibtischs des leeren Bildschirms....27
 
-6. Die Aktivitäten zur Identitätserfassung und -verwaltung müssen für ein De-Mail-Konto von verschiedenen Personen ausgeführt werden. 
+12 Betriebssicherheit....28
 
-Für die Umsetzung des Rollenkonzepts und der Rollenausschlüsse bietet sich die folgende Aufteilung an: 
+12.1 Betriebsverfahren und Zuständigkeiten....28
 
-- Leiter DMDA 
+12.1.1 Dokumentierte Betriebsverfahren....28
 
-   - ist der Gesamtverantwortliche für den Betrieb. 
+12.1.2 Änderungsmanagement....28
 
-- IT-Sicherheitsbeauftragter (IT-SiBe) 
+12.1.3 Kapazitätsmanagement....29
 
-   - übernimmt die Aufgaben im Sinne des Managers für Informationssicherheit nach ISO/IEC 27001 
+12.1.4 Trennung von Entwicklungs, Test und Betriebsumgebungen....29
 
-- Datenschutzbeauftragter (DSB) 
+12.2 Schutz vor Malware....29
 
-Bundesamt für Sicherheit in der Informationstechnik 
+12.2.1 Kontrollmaßnahmen gegen Malware....29
 
-12 
+12.3 Backup....29
 
-Organisation der Informationssicherheit 6 
+12.3.1 Datensicherungen....29
 
-   - übernimmt die Aufgabe des Datenschutzbeauftragten für den Bereich De-Mail und damit insbesondere für die Erfüllung der Anforderungen aus dem [DSKritKat] 
+12.3.2 Archivierungskonzept....30
 
-- 
+12.4 Protokollierung und Überwachung....30
 
-   - Rechenzentrumsadministrator (RZ-Admin) 
+12.4.1 Ereignisprotokollierung....30
 
-   - hat Zutritt zum Rechenzentrum und Zugriff auf die Hardwarekomponenten 
+12.4.2 Schutz von Protokollinformationen....30
 
-   - ist zuständig für alle Hardwareaufgaben 
+12.4.3 Administrator- und Betreiberprotokoll....31
 
-   - begleitet andere Administratoren bei der Arbeit an Hardwarekomponenten 
+12.4.4 Zeitsynchronisation....31
 
-   - hat Zugriff auf die zum Betrieb und Wartung notwendigen Logdaten 
+12.5 Kontrolle von Betriebssoftware....32
 
-   - hat keinen Zugriff auf das Sicherheitslogging 
+12.5.1 Installation von Software auf betrieblichen Systemen....32
 
-   - hat keinen Zugriff auf Schlüsselmaterial 
+12.5.2 Integritätsschutz für IT-Systeme....33
 
-- 
+12.6 Technisches Schwachstellenmanagement....33
 
-   - Log-Administrator 
+12.6.1 Management technischer Schwachstellen....33
 
-   - hat alleinigen Zugriff auf das Sicherheitslogging. In den Sicherheits-Logdaten werden alle wesentlichen Änderungen/Aktivitäten der Administratoren auf den Systemen festgehalten. 
+12.6.2 Beschränkungen der Software-Installation....33
 
-   - Die normalen Log-Daten der Systeme/Anwendungen, die zur Wartung und Betrieb genutzt werden, unterliegen nicht den Einschränkungen des Rollenkonzept. 
+12.7 Auswirkungen von Audits auf Informationssysteme....33
 
-   - überwacht die System und Aktivitäten der anderen Administratoren 
+12.7.1 Kontrollen für Audits von Informationssystemen....33
 
-   - ist alleinig dem Leiter der Organisation unterstellt 
+12.8 Web-Applikationen....34
 
-   - hat keinen Zutritt zum Rechenzentrum 
+12.8.1 Schutz der Web-Applikation....34
 
-   - hat keinen Zugriff auf Schlüsselmaterial 
+12.8.2 Web-Applikations-Firewall....34
 
-- 
+12.9 Datenbanksicherheit....34
 
-   - Systemadministrator (Sys-Admin) 
+12.10 Öffentlicher Verzeichnisdienst (ÖVD)....35
 
-   - leistet halbautomatische Arbeiten zur Applikationssteuerung 
+12.11 Administration des DNS....36
 
-   - hat keinen Zugriff auf das Sicherheitslogging 
+13 Sicherheit in der Kommunikation....37
 
-   - hat keinen Zutritt zum Rechenzentrum 
+13.1 Netzwerksicherheitsmanagement....37
 
-   - hat keinen Zugriff auf Schlüsselmaterial 
+<!-- page: 4 -->
 
-- 
+13.1.1 Netzwerkkontrollen....37
 
-   - Anwendungsadministrator (Appl-Admin) 
+13.1.2 Sicherheit von Netzwerkdiensten....37
 
-   - betreut die Anwendungen (z. B. Webserver, E-Mailserver, usw.) und das Betriebssystem 
+13.1.3 Trennung in Netzwerken....38
 
-   - führt Softwareupdates, Patches, Konfigurationsänderungen durch 
+13.2 Informationsübertragung....38
 
-   - hat keinen Zugriff auf das Sicherheitslogging 
+14 Anschaffung, Entwicklung und Instandhaltung von Systemen....39
 
-   - hat keinen Zutritt zum Rechenzentrum 
+14.1 Sicherheitsanforderungen für Informationssysteme....39
 
-   - hat keinen Zugriff auf Schlüsselmaterial 
+14.1.1 Analyse und Spezifikation von Sicherheitsanforderungen....39
 
-- 
+14.1.2 Sicherung von Anwendungsdiensten in öffentlichen Netzen....41
 
-- Schlüsseladministrator (Key-Admin) 
+14.1.3 Schutz von Transaktionen im Zusammenhang mit Anwendungsdiensten......41
 
-- ist zuständig für die Verwaltung von allen Schlüsseln und Zertifikaten 
+14.2 Sicherheit in Entwicklungs- und Unterstützungsprozessen....41
 
-- hat keinen Zugriff auf das Sicherheitslogging 
+14.3 Prüfdaten....41
 
-- hat keinen Zutritt zum Rechenzentrum 
+15 Lieferantenbeziehungen....42
 
-Bundesamt für Sicherheit in der Informationstechnik 
+16 Management von Informationssicherheitsvorfällen....43
 
-13 
+16.1 Management von Informationssicherheitsvorfällen und Verbesserungen......43
 
-6 Organisation der Informationssicherheit 
+16.1.1 Zuständigkeiten und Verfahren....43
 
-   - hat keinen Zugriff auf verschlüsselte Daten 
+16.1.2 Meldung von Informationssicherheitseignissen....43
 
-- Netzwerkadministrator (Net-Admin) 
+16.1.3 Meldung von Informationssicherheitsschwachstellen....43
 
-   - hat Zugriff auf Netzwerk- und Firewallsysteme 
+16.1.4 Bewertung von und Entscheidung über Informationssicherheitseignisse....43
 
-   - konfiguriert Firewall, Netzwerkdienst (z. B. DNS, usw.) und ähnliches 
+16.1.5 Reaktion auf Informationssicherheitsvorfälle....43
 
-   - hat keinen Zugriff auf das Sicherheitslogging 
+16.1.6 Erkenntnisse aus Informationssicherheitsvorfällen....43
 
-   - hat keinen Zugriff auf Schlüsselmaterial 
+16.1.7 Sammeln von Beweismaterial....44
 
-- Storageadministrator (Storage-Admin) 
+17 Informationssicherheitsaspekte des Betriebskontinuitätsmanagements......45
 
-   - zuständig für den Betrieb der Datenbanken bzw. anderer Speichersysteme 
+17.1 Aufrechterhaltung der Informationssicherheit....45
 
-   - hat keinen Zugriff auf das Sicherheitslogging 
+17.2 Redundanzen....45
 
-   - hat keinen Zutritt zum Rechenzentrum 
+17.2.1 Verfügbarkeit von informationsverarbeitenden Einrichtungen......45
 
-   - hat keinen Zugriff auf Schlüsselmaterial 
+17.2.2 Verfügbarkeitskonzept....45
 
-Die wesentlichen Aktivitäten der Administratoren werden zuverlässig im Sicherheitslogging erfasst. 
+17.3 Notfallkonzept....45
 
-Die Rollen schließen einander aus. Das bedeutet, dass eine Person nicht gleichzeitig zwei dieser Rollen einnehmen darf. 
+18 Richtlinienkonformität....47
 
-Die Rollen des Leiters DMDA, der Datenschutzbeauftragte und des IT-SiBe sind organisatorische Rollen, die keine operative Tätigkeit ausüben. 
+18.1 Einhaltung gesetzlicher und vertraglicher Anforderungen......47
 
-Die anderen Rollen sind für den Betrieb der Technik zuständig. Es ist hier abhängig vom DMDA, welche Personen für einen korrekten Betrieb anwesend sein müssen, um einen korrekten und den Sicherheitsbestimmungen entsprechenden Betrieb zu gewährleisten. Damit ist gemeint, welche Rollen z. B. 24/7 verfügbar sein oder nur Rufbereitschaft gewährleisten müssen. 
+18.1.1 Feststellung anwendbarer Gesetze und vertraglicher Anforderungen......47
 
-## - Vgl. TR De Mail : 
+18.1.2 Rechte an geistigem Eigentum......47
 
-- [TR DM IS GS] 6.1.2 Rollenkonzept 
+18.1.3 Schutz von Aufzeichnungen......47
 
-- [TR DM IS GS] 6.1.2.4 Rollenausschlüsse 
+18.1.4 Privatsphäre und Schutz von personenbezogenen Informationen......47
 
-- [TR DM IS GS] 7.1.1 Rollenkonzept (Beispiele) 
+18.1.5 Regulierung kryptographischer Kontrollmaßnahmen......47
 
-## 6.1.3 Kontakt zu Behörden 
+18.1.6 Identifizierung der Nutzer......47
 
-Die Maßnahme 6.1.3 der [27002] ist entsprechend anzuwenden. 
+18.1.7 Authentisierung der Nutzer......48
 
-- De Mail spezifsche Umsetzungshinweise 
+18.2 Informationssicherheitsprüfungen......49
 
-Gemäß De-Mail-Gesetz ist die zuständige Behörde das BSI. Dabei gilt die Zuständigkeit für die Akkreditierung der DMDA und für die Aufsicht über die akkreditierten DMDA. Ansprechpartner für erforderliche Änderungsmitteilungen im Rahmen der für die Akkreditierung notwendigen Testierungsverfahren ist das Referat D24. 
+18.2.1 Unabhängige Prüfung der Informationssicherheit......49
 
-Als Aufsichtsbehörde für den Bereich Datenschutz ist die Bundesbeauftragte für den Datenschutz und die Informationsfreiheit zu nennen. 
+18.2.2 Einhaltung von Sicherheitsleitlinien und -normen......49
 
-Abschließend wird auf Ziffer 16.1 „Management von Informationssicherheitsvorfällen und Verbesserungen“ hingewiesen. 
+18.2.3 Technische Konformitätsprüfung......49
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Anhang....50
 
-14 
+<!-- page: 5 -->
 
-Organisation der Informationssicherheit 6 
+![Figure](images/image_000000_72dffe005d7f7f71.png)
 
-## 6.1.4 Kontakt mit Interessengruppen 
+<!-- page: 6 -->
 
-Die Maßnahme 6.1.4 der [27002] ist entsprechend anzuwenden. 
+# 1 Einleitung
 
-## 6.1.5 Informationssicherheit im Projektmanagement 
+Das vorliegende Modul der Technischen Richtlinie De-Mail beschreibt die Anforderungen für eine Zertifizierung des erforderlichen Managementsystems für Informationssicherheit (ISMS $ ^{1} $ ) gemäß ISO/IEC 27001 zur Erlangung eines Testats Informationssicherheit nach De-Mail-Gesetz und bietet somit eine Alternative zur bisher zwingend erforderlichen ISMS-Zertifizierung nach IT-Grundschutz.
 
-Die Maßnahme 6.1.5 der [27002] ist entsprechend anzuwenden. 
+Basis für die Erlangung eines Testats Informationssicherheit nach De-Mail-Gesetz kann für den DMDA damit auch ein ISO/IEC 27001-Zertifikat sein. Mit diesem Zertifikat muss nachgewiesen werden, dass die in diesem Dokument definierten Anforderungen erfüllt, d. h. umgesetzt und auditiert sind.
 
-## 6.2 Mobilgeräte und Telearbeit 
+Die De-Mail spezifischen Anforderungen aus den bereits existierenden TR-Modulen zum Thema Informationssicherheit wurden hier auf die Normenreihe der ISO/IEC 27000 abgebildet. Basis für das vorliegende Dokument waren die ISO/IEC 27001:2013 (im Folgenden mit [27001] bezeichnet) und die ISO/IEC 27002:2013 (im Folgenden mit [27002] bezeichnet).
 
-## 6.2.1 Leitlinie zu Mobilgeräten 
+Ein Abkürzungs- und Literaturverzeichnis ist im Dachdokument enthalten.
 
-Die Maßnahme 6.2.1 der [27002] ist entsprechend anzuwenden. 
+## 1 Information Security Management System
 
-## 6.2.2 Telearbeit 
+<!-- page: 7 -->
 
-Die Maßnahme 6.2.2 der [27002] ist entsprechend anzuwenden. 
+# 2 Aufbau des Dokuments
 
-## 6.2.3 Remote-Administration 
+Das Kapitel 3 gibt Hinweise und definiert Anforderungen bei einem Vorgehen gemäß der [27001].
 
-## - De Mail spezifsche Ergänzung 
+Rahmenbedingungen für die Auditierung in Form von Vorgaben für den Auditor, das eigentliche Audit und die Auditberichte sind in Kapitel 4 aufgeführt.
 
-Die Remote-Administration der IT-Systeme in den verschiedenen Sicherheitszonen und des Firewall-Systems selbst dürfen nur über einen gesicherten Weg erfolgen. Der Kanal, durch den die Administration der IT-Systeme und Applikationen erfolgt, muss durch starke Verschlüsselung und starke Authentisierung geschützt werden. 
+Die durch den DMDA umzusetzenden Anforderungen finden sich ab Kapitel 5. Dabei entspricht die Kapitelnummerierung der Systematik der [27002] und ermöglicht so eine direkte Integration in die individuelle Sicherheitskonzeption.
 
-Sofern die Remote-Administration aus Räumen erfolgt, die zu der gleichen Liegenschaft wie das Rechenzentrum des jeweiligen De-Mail-Dienstes gehören, muss der administrative Remote-Zugriff auf die IT-Systeme mindestens durch ein sicheres Passwort geschützt sein. 
+Zu den einzelnen Anforderungen der [27002] können folgende Zusätze definiert sein:
 
-Sofern die Remote-Administration aus einem – in Bezug auf das Rechenzentrum – externen Gebäude erfolgt, hat eine Zwei-Faktor-Authentisierung zu erfolgen. Für die Administration der Benutzerdaten von Remote besteht ein „hoher“ Schutzbedarf. Bei der Absicherung dieses Zugangs hat der DMDA diesem Rechnung zu tragen. 
+• De-Mail spezifische Umsetzungshinweise
 
-## - Vgl. TR De Mail: 
+Bietet Hinweise auf De-Mail spezifische Belange. Damit werden keine neuen Anforderungen definiert sondern lediglich Informationen zur Umsetzung von Maßnahmen im Umfeld von De-Mail gegeben.
 
-- [TR DM IS GS] 6.3.2 Anforderungen an die Remote-Administration der IT-Systeme 
+• De-Mail spezifische Ergänzung
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Bestehende Anforderungen der [27002] werden durch neue Anforderungen ergänzt. Diese erhalten eine eigene neue Kapitelnummer und sind durch bisher in der Technischen Richtlinie De-Mail formulierte Anforderungen definiert.
 
-15 
+Die ergänzten Anforderungen aus der [27002] sind zur Übersicht im Anhang nochmals tabellarisch aufgeführt.
 
-7 Personalsicherheit 
+<!-- page: 8 -->
 
-## 7 Personalsicherheit 
+# 3 Vorgehensweise nach ISO
 
-## 7.1 Vor der Anstellung 
+Dieses Kapitel beschreibt die Besonderheiten bei der Anwendung und Vorgehensweise gemäß der ISO/IEC 27000-Normen im De-Mail-Umfeld. Hierbei lassen sich grundsätzlich zwei Szenarien vorstellen:
 
-## 7.1.1 Überprüfung 
+1. Wird das ISMS gemäß [27001] erstmalig zertifiziert, werden die Anforderungen aus der ISO/IEC-Norm zusammen mit den De-Mail spezifischen Anforderungen während eines Audits geprüft.
 
-Die Maßnahme 7.1.1 der [27002] ist entsprechend anzuwenden. 
+2. Liegt bereits ein Zertifikat gemäß [27001] vor, sind in einem weiteren Audit die De-Mail-spezifischen Anforderungen zu prüfen und zu bestätigen.
 
-## - De Mail spezifsche Umsetzungshinweise 
+In beiden Szenarien ist darauf zu achten, dass der Scope des ISMS die gesamte Infrastruktur umfasst, die den De-Mail-Betrieb beinhaltet. D. h. sämtliche für den De-Mail-Betrieb erforderliche IT, Räumlichkeiten, Personal sowie alle notwendigen Prozesse müssen im Scope des ISMS enthalten sein. Die Einhaltung dieser Anforderung ist durch den Auditor zu bestätigen (Auditbericht).
 
-Nach De-Mail-Gesetz muss der DMDA bzw. das bei ihm beschäftigte Personal die für den Betrieb von De-Mail-Diensten erforderliche Zuverlässigkeit und Fachkunde besitzen. In diesem Zusammenhang haben die betreffenden Mitarbeiter zum Nachweis ihrer Zuverlässigkeit ein  Führungszeugnis gemäß §30 Absatz 5 BZRG bei der zuständigen Behörde vorzulegen. 
+Wichtiger Aspekt bei beiden Vorgehensweisen ist die Ergänzung der Anforderungen der ISO/IEC-Norm durch De-Mail spezifische Anforderungen. Dazu werden die einzelnen Anforderungen ab Kapitel 5 mit dem Hinweis „De-Mail spezifische Ergänzung“ geeignet ergänzt.
 
-## - Vgl. TR De Mail: 
+Anforderungen aus der ISO/IEC-Norm, die Ergänzungen für De-Mail enthalten, sind im Anhang in einer separaten Tabelle (vgl. Tabelle A.2) zur Übersicht aufgeführt. Damit wird dem Auditor eine einfache Möglichkeit eröffnet, in einem bereits nach [27001] zertifizierten Bereich ergänzend die De-Mail-spezifischen Anforderung zu prüfen.
 
-- [TR DM IS GS] 6.1.3 Fachkunde und Zuverlässigkeit des Personals 
+Bei der Vorgehensweise nach [27001] ist insbesondere darauf zu achten, dass eine Risikoakzeptanz nur in begründeten Ausnahmefällen ohne die Ergreifung von Maßnahmen erfolgen darf.
 
-## 7.1.2 Arbeitsvertragsklauseln 
+<!-- page: 9 -->
 
-Die Maßnahme 7.1.2 der [27002] ist entsprechend anzuwenden. 
+# 4 Anforderungen an die Auditierung
 
-## 7.2 Während der Anstellung 
+Das Kapitel beschreibt Besonderheiten bei der Auditierung, die sowohl den Auditor, das eigentliche Audit und den vom Auditor zu erstellenden Auditbericht betreffen.
 
-## 7.2.1 Verantwortung des Managements 
+## 4.1 Auditor
 
-Die Maßnahme 7.2.1 der [27002] ist entsprechend anzuwenden. 
+Die Auditoren müssen beim BSI für den Geltungsbereich De-Mail zertifiziert sein. Das Verfahren der Personenzertifizierung und die konkreten Anforderungen an die Auditoren sind beim BSI in den Dokumenten [VB_Personen] und [Prog_Personen] beschrieben.
 
-Vgl. auch 7.2.2 
+## 4.2 Audit
 
-## 7.2.2 Sensibilisierung, Aus und Weiterbildung zur Informationssicherheit 
+Für den Abschluss der Testierung sind bei der erstmaligen Zertifizierung ein Penetrationstest und eine IS-Kurz-Revision durchzuführen und zu dokumentieren. Vorgaben hierfür finden sich in den Dokumenten [IS-Rev] und [PenTest].
 
-Die Maßnahme 7.2.2 der [27002] ist entsprechend anzuwenden. 
+## 4.3 Auditbericht
 
-## - De Mail spezifsche Umsetzungshinweise 
+Der vom Auditor vorgelegte Auditbericht soll insbesondere dokumentieren, dass die in diesem Dokument aufgeführten De-Mail spezifischen Anforderungen beim DMDA geprüft und umgesetzt wurden. Hierzu wird eine Checkliste zur Verfügung gestellt.
 
-Der DMDA muss die für den Betrieb von De-Mail-Diensten erforderliche Zuverlässigkeit und Fachkunde besitzen. In diesem Zusammenhang ist von besonderer Bedeutung, dass die Mitarbeiter des DMDA vor Aufnahme der Tätigkeit ausreichend geschult werden. Die Schulung beinhaltet u. a. eine Einarbeitung/Einweisung in die auszuübende Tätigkeit und eine Sensibilisierung der Mitarbeiter hinsichtlich der Sicherheitsrelevanz ihrer Arbeit sowie der datenschutzrechtlichen Rahmenbedingungen. Die Mitarbeiter müssen vom für De-Mail verantwortlichen Vorgesetzten (beispielsweise Leiter des Bereichs De-Mail) im laufenden Betrieb auf ihre Fachkunde hin beurteilt werden. Ggf. müssen durch den Vorgesetzten Nachschulungen veranlasst werden. 
+<!-- page: 10 -->
 
-## - Vgl. TR De Mail: 
+# 5 Sicherheitsleitlinie
 
-- [TR DM IS GS] 6.1.3 Fachkunde und Zuverlässigkeit des Personals 
+Die Maßnahmenziele sowie die Inhalte der [27002] Kapitel 5 sind entsprechend anzuwenden.
+Vgl. TR De-Mail:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+[TR DM IS M] 3.1 Verfahren nach IT-Grundschutz
 
-16 
+<!-- page: 11 -->
 
-Personalsicherheit 7 
+# 6 Organisation der Informationssicherheit
 
-## 7.2.3 Disziplinarverfahren 
+## 6.1 Interne Organisation
 
-Die Maßnahme 7.2.3 der [27002] ist entsprechend anzuwenden. 
+### 6.1.1 Aufgaben und Zuständigkeiten im Bereich der Informationssicherheit
 
-## 7.3 Beendigung und Wechsel der Anstellung 
+Die Maßnahme 6.1.1 der [27002] ist entsprechend anzuwenden.
 
-- 7.3.1 Zuständigkeiten bei Beendigung oder Wechsel der Anstellung 
+Vgl. TR De-Mail:
 
-Die Maßnahme 7.3.1 der [27002] ist entsprechend anzuwenden. 
+• [TR DM IS M] 3.1 Verfahren nach IT-Grundschutz
 
-Bundesamt für Sicherheit in der Informationstechnik 
+### 6.1.2 Aufgabentrennung
 
-17 
+Die Maßnahme 6.1.2 der [27002] ist entsprechend anzuwenden.
 
-8 Management von organisationseigenen Werten 
+#### De-Mail spezifische Umsetzungshinweise
 
-## 8 Management von organisationseigenen Werten 
+Es muss ein Rollen- und Rechtekonzept entwickelt und dokumentiert werden, das den Grundsätzen der Funktionstrennung und nur den berechtigten Personen den Zugriff erlaubt.
 
-Die Maßnahmenziele sowie die Inhalte der [27002] Kapitel 8 sind entsprechend anzuwenden. 
+Rollenausschlüsse ergeben sich dabei aus den folgenden grundsätzlichen Einschränkungen:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+1. Keine Leitungsfunktion (wie Leiter DMDA, IT-SiBe, DSB) darf operative oder administrative Aufgaben übernehmen.
 
-18 
+2. Keine Kontrollfunktion darf operative oder administrative Aufgaben übernehmen (Überwachung des Logging / Monitoring).
 
-Zugriffskontrolle 9 
+3. Die vollen Administrationsrechte müssen auf wenige Personen reduziert werden.
 
-## 9 Zugriffskontrolle 
+4. Rollen mit Zugriff auf gespeicherte Daten oder Daten, die übertragen werden, dürfen keinen Zugriff auf die verwendeten Schlüssel haben.
 
-## 9.1 Geschäftliche Anforderungen in Bezug auf die Zugriffskontrolle 
+5. Der Zutritt zu Hardware und Netzwerkinfrastruktur darf in der gleichen Rolle abgebildet werden. Änderungen an der Hardware und der Netzinfrastruktur müssen im 4-Augen-Prinzip erfolgen und sind mittels Logging zu protokollieren.
 
-## 9.1.1 Leitlinie zur Zugangskontrolle 
+6. Die Aktivitäten zur Identitätserfassung und -verwaltung müssen für ein De-Mail-Konto von verschiedenen Personen ausgeführt werden.
 
-Die Maßnahme 9.1.1 der [27002] ist entsprechend anzuwenden. 
+Für die Umsetzung des Rollenkonzepts und der Rollenausschlüsse bietet sich die folgende Aufteilung an:
 
-- De Mail spezifsche Umsetzungshinweise 
+- Leiter DMDA
 
-## Zugangskonzept 
+- ist der Gesamtverantwortliche für den Betrieb.
 
-Zugang ist der Aufbau einer Verbindung zwischen einem IT-System und einem Nutzer, der ihm die Benutzung von Funktionen des IT-Systems ermöglicht. 
+• IT-Sicherheitsbeauftragter (IT-SiBe)
 
-Das Zugangskonzept muss festlegen, dass jedes IT-System des DMDA durch Mechanismen der Zugangskontrolle vor unberechtigtem Zugang geschützt sein muss. Es sind geeignete Mechanismen zur Authentisierung einzusetzen. 
+- übernimmt die Aufgaben im Sinne des Managers für Informationssicherheit nach ISO/IEC 27001
 
-Der Zugang zu Systemen, auf denen unverschlüsselte Daten der Nutzer verarbeitet werden, muss strikt beschränkt und kontrolliert werden. Es sind Mechanismen vorzusehen, die das unbefugte Ausleiten von Daten unterbinden. 
+• Datenschutzbeauftragter (DSB)
 
-## Zugriffskonzept 
+<!-- page: 12 -->
 
-Zugriff ist der Vorgang, der einem Nutzer eines IT-Systems Informationen zugänglich macht, die als Daten in einem IT-System gespeichert sind. Dieser Vorgang kann beispielsweise lesend, schreibend oder ausführend erfolgen. 
+- übernimmt die Aufgabe des Datenschutzbeauftragten für den Bereich De-Mail und damit insbesondere für die Erfüllung der Anforderungen aus dem [DSKritKat]
 
-Das Zugriffskonzept muss die Realisierung des Zugriffschutzes auf schützenswerte Daten darlegen. 
+• Rechenzentrumsadministrator (RZ-Admin)
 
-Das Zugriffskonzept ist so zu gestalten, dass Schlüsselinhaber keinen Zugriff auf IT-Systeme bekommen, auf denen die verschlüsselten Daten gespeichert werden. 
+- hat Zutritt zum Rechenzentrum und Zugriff auf die Hardwarekomponenten
 
-Das Zugriffskonzept muss Mechanismen beschreiben, die sicherstellen, dass nur der berechtigte Benutzer Zugriff auf die für ihn gespeicherten Daten (z. B. De-Mails) erhält. 
+- ist zuständig für alle Hardwareaufgaben
 
-Des Weiteren müssen innerhalb des Zugriffskonzepts die Zugriffsberechtigungen auf den einzelnen Systemen im Sinne des Rollenkonzepts (siehe dazu auch Kapitel 6.1.2) festgelegt werden, d. h. der System-Administrator darf über volle Zugriffsrechte auf das entsprechende System verfügen. Für alle Anwendungen auf den IT-Systemen werden durch den SystemAdministrator separate Verzeichnisse angelegt und entsprechend des Rollenkonzepts die Zugriffsrechte für die weiteren Administratoren festgelegt. 
+- begleitet andere Administratoren bei der Arbeit an Hardwarekomponenten
 
-## - Vgl. TR De Mail: 
+- hat Zugriff auf die zum Betrieb und Wartung notwendigen Logdaten
 
-- [TR DM IS GS] 6.1.2 Rollenkonzept 
+- hat keinen Zugriff auf das Sicherheitslogging
 
-- [TR DM IS GS] 6.1.2.2 Zugangskonzept 
+- hat keinen Zugriff auf Schlüsselmaterial
 
-- [TR DM IS GS] 6.1.2.3 Zugriffskonzept 
+- Log-Administrator
 
-## 9.1.2 Zugang zu Netzwerken und Netzwerkdiensten 
+- hat alleinigen Zugriff auf das Sicherheitslogging. In den Sicherheits-Logdaten werden alle wesentlichen Änderungen/Aktivitäten der Administratoren auf den Systemen festgehalten.
 
-Die Maßnahme 9.1.2 der [27002] ist entsprechend anzuwenden. 
+Die normalen Log-Daten der Systeme/Anwendungen, die zur Wartung und Betrieb genutzt werden, unterliegen nicht den Einschränkungen des Rollenkonzept.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- überwacht die System und Aktivitäten der anderen Administratoren
 
-19 
+- ist alleinig dem Leiter der Organisation unterstellt
 
-9 Zugriffskontrolle 
+- hat keinen Zutritt zum Rechenzentrum
 
-## - De Mail spezifsche Umsetzungshinweise 
+- hat keinen Zugriff auf Schlüsselmaterial
 
-Das DMDA-Netzwerk muss in Sicherheitszonen eingeteilt werden. Das externe Netz ist vom internen Netz zu trennen und in bedarfsorientierte Netzbereichen aufzuteilen: 
+• Systemadministrator (Sys-Admin)
 
-- a) Daten-Netz 
+- leistet halbautomatische Arbeiten zur Applikationssteuerung
 
-- b) Internes Netz 
+- hat keinen Zugriff auf das Sicherheitslogging
 
-- c) Externes Netz 
+- hat keinen Zutritt zum Rechenzentrum
 
-Für das Management der sicherheitskritischen Komponenten ist ein separates ManagementNetz einzurichten. Das Management-Netz muss vor Zugriffen aus anderen Netzen geschützt sein. Aufgrund dieser Anforderung ergibt sich eine Netzarchitektur, die auf dem generischen Netzplan aus [TR DM IS GS] Kapitel 2.3 aufbaut und eine beispielhafte Architektur darstellt. 
+- hat keinen Zugriff auf Schlüsselmaterial
 
-Nicht authentifizierte sowie direkte Verbindungsversuche auf interne Systeme sind zu blockieren. 
+• Anwendungsadministrator (Appl-Admin)
 
-## - Vgl. TR De Mail: 
+- betreut die Anwendungen (z. B. Webserver, E-Mailserver, usw.) und das Betriebssystem
 
-- [TR DM IS GS] 6.4.1 Sicherheitszonen 
+- führt Softwareupdates, Patches, Konfigurationsänderungen durch
 
-- [TR DM IS GS] 6.4.3 Kommunikationsverbindungen 
+- hat keinen Zugriff auf das Sicherheitslogging
 
-## 9.2 Benutzerverwaltung 
+- hat keinen Zutritt zum Rechenzentrum
 
-Die Maßnahmenziele sowie die Inhalte der [27002] Kapitel 9.2 sind entsprechend anzuwenden. 
+- hat keinen Zugriff auf Schlüsselmaterial
 
-## 9.3 Benutzerverantwortung 
+• Schlüsseladministrator (Key-Admin)
 
-Die Maßnahmenziele sowie die Inhalte der [27002] Kapitel 9.3 sind entsprechend anzuwenden. 
+- ist zuständig für die Verwaltung von allen Schlüsseln und Zertifikaten
 
-## 9.4 Kontrolle des Zugangs zu Systemen und Anwendungen 
+- hat keinen Zugriff auf das Sicherheitslogging
 
-Die Maßnahmenziele sowie die Inhalte der [27002] Kapitel 9.4 sind entsprechend anzuwenden. 
+- hat keinen Zutritt zum Rechenzentrum
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 13 -->
 
-20 
+- hat keinen Zugriff auf verschlüsselte Daten
 
-Kryptographie 10 
+• Netzwerkadministrator (Net-Admin)
 
-## 10 Kryptographie 
+- hat Zugriff auf Netzwerk- und Firewallsysteme
 
-## 10.1 Kryptographische Maßnahmen 
+- konfiguriert Firewall, Netzwerkdienst (z. B. DNS, usw.) und ähnliches
 
-## 10.1.1 Leitlinie zur Nutzung von kryptographischen Maßnahmen 
+- hat keinen Zugriff auf das Sicherheitslogging
 
-Die Maßnahme 10.1.1 der [27002] ist entsprechend anzuwenden. 
+- hat keinen Zugriff auf Schlüsselmaterial
 
-## - De Mail spezifsche Umsetzungshinweise 
+• Storageadministrator (Storage-Admin)
 
-Der DMDA muss ein Kryptokonzept unter Berücksichtigung der folgenden Anforderungen erstellen. 
+- zuständig für den Betrieb der Datenbanken bzw. anderer Speichersysteme
 
-## **Allgemeines** 
+- hat keinen Zugriff auf das Sicherheitslogging
 
-Das Kryptokonzept muss die aktuell geltenden Standards hinsichtlich der verwendeten Techniken, Algorithmen und Schlüssellängen berücksichtigen. In [TR 03116-4] sind die zurzeit geltenden Standards aufgeführt. Es ist regelmäßig zu prüfen, ob die Sicherheitseigenschaften der verwendeten Verfahren weiterhin gegeben sind. Dazu kann auf den Algorithmenkatalog für qualifizierte elektronische Signaturen [TR 02102] zurückgegriffen werden, sowie [TR 03116-4]. 
+- hat keinen Zutritt zum Rechenzentrum
 
-Im Kryptokonzept ist weiter darzulegen, auf welche Weise bei Wechsel der Schlüssel die vorhandenen Datenbestände mit den neuen Schlüsseln verschlüsselt werden. 
+- hat keinen Zugriff auf Schlüsselmaterial
 
-## - Vgl. TR De Mail: 
+Die wesentlichen Aktivitäten der Administratoren werden zuverlässig im Sicherheitslogging erfasst.
 
-- [TR DM IS GS] 6.1.8.1 Allgemeines 
+Die Rollen schließen einander aus. Das bedeutet, dass eine Person nicht gleichzeitig zwei dieser Rollen einnehmen darf.
 
-## **Transportverschlüsselung Nutzer – De-Mail-Dienst** 
+Die Rollen des Leiters DMDA, der Datenschutzbeauftragte und des IT-SiBe sind organisatorische Rollen, die keine operative Tätigkeit ausüben.
 
-Bei der Kommunikation zwischen dem Nutzer (oder De-Mail-Gateway) und dem De-MailDienst können vertrauliche Daten ausgetauscht werden. Diese Daten müssen einerseits vor dem Einblick Dritter geschützt sein, andererseits muss die Authentizität und Integrität dieser Daten gesichert sein. 
+Die anderen Rollen sind für den Betrieb der Technik zuständig. Es ist hier abhängig vom DMDA, welche Personen für einen korrekten Betrieb anwesend sein müssen, um einen korrekten und den Sicherheitsbestimmungen entsprechenden Betrieb zu gewährleisten. Damit ist gemeint, welche Rollen z. B. 24/7 verfügbar sein oder nur Rufbereitschaft gewährleisten müssen.
 
-Die Kommunikationsverbindungen zwischen Nutzer und De-Mail-Dienst müssen verschlüsselt erfolgen. 
+# Vgl. TR De-Mail:
 
-Die Systeme des DMDA müssen sich gegenüber dem Nutzer authentisieren. Der DMDA muss dem Nutzer den/die Fingerprints des/der verwendeten Zertifikats/Zertifikate in geeigneter Weise zur Kenntnis bringen. 
+• [TR DM IS GS] 6.1.2 Rollenkonzept
 
-## - Vgl. TR De Mail: 
+• [TR DM IS GS] 6.1.2.4 Rollenausschlüsse
 
-- [TR DM IS GS] 6.1.8.2 Transportverschlüsselung Nutzer – De-Mail-Dienst 
+• [TR DM IS GS] 7.1.1 Rollenkonzept (Beispiele)
 
-## **Transportverschlüsselung DMDA-DMDA** 
+## 6.1.3 Kontakt zu Behörden
 
-Die Kommunikation von einem DMDA zu einem anderen muss über einen verschlüsselten gegenseitig authentisierten Kanal erfolgen (TLS-Verbindung siehe [TR DM IT-BInfra IO]). Bei dem Kanalaufbau hat eine gegenseitige Authentisierung stattzufinden. Die verwendeten Zertifikate sind in einer Access Control List (ACL) zu hinterlegen. 
+Die Maßnahme 6.1.3 der [27002] ist entsprechend anzuwenden.
 
-Die Sperrlisten sind regelmäßig zu prüfen. Im Falle einer Revozierung eines SSL-Zertifikates muss dieses unverzüglich aus den ACLs entfernt werden. 
+### De-Mail spezifische Umsetzungshinweise
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Gemäß De-Mail-Gesetz ist die zuständige Behörde das BSI. Dabei gilt die Zuständigkeit für die Akkreditierung der DMDA und für die Aufsicht über die akkreditierten DMDA.
 
-21 
+Ansprechpartner für erforderliche Änderungsmitteilungen im Rahmen der für die Akkreditierung notwendigen Testierungsverfahren ist das Referat D24.
 
-10 Kryptographie 
+Als Aufsichtsbehörde für den Bereich Datenschutz ist die Bundesbeauftragte für den Datenschutz und die Informationsfreiheit zu nennen.
 
-Der DMDA hat Regelungen zur Kontrolle der kryptografischen Schlüssel für die gesicherte Verbindung im IT-Sicherheitskonzept zu treffen. 
+Abschließend wird auf Ziffer 16.1 „Management von Informationssicherheitsvorfällen und Verbesserungen“ hingewiesen.
 
-## - Vgl. TR De Mail: 
+<!-- page: 14 -->
 
-- [TR DM IS GS] 6.1.8.3 Transportverschlüsselung DMDA-DMDA 
+# 6.1.4 Kontakt mit Interessengruppen
 
-## **Transportverschlüsselung DMDA-intern** 
+Die Maßnahme 6.1.4 der [27002] ist entsprechend anzuwenden.
 
-Die Kommunikation zwischen den Systemen des DMDA sollte verschlüsselt erfolgen. Es ist dabei nach Möglichkeit eine gegenseitige Authentisierung vorzusehen. 
+# 6.1.5 Informationssicherheit im Projektmanagement
 
-## - Vgl. TR De Mail: 
+Die Maßnahme 6.1.5 der [27002] ist entsprechend anzuwenden.
 
-- [TR DMIS GS] 6.1.8.4 Transportverschlüsselung DMDA-intern 
+# 6.2 Mobilgeräte und Telearbeit
 
-## **Schlüsselwechsel** 
+## 6.2.1 Leitlinie zu Mobilgeräten
 
-Die verwendeten asymmetrischen Schlüssel für gespeicherte Inhalte und für die Transportverschlüsselung zwischen den DMDA sind nach drei Jahren auszutauschen. 
+Die Maßnahme 6.2.1 der [27002] ist entsprechend anzuwenden.
 
-## - Vgl. TR De Mail: 
+## 6.2.2 Telearbeit
 
-- [TR DMIS GS] 6.1.8.5 Schlüsselwechsel 
+Die Maßnahme 6.2.2 der [27002] ist entsprechend anzuwenden.
 
-## **Einsatz der qualifizierten elektronischen Signatur** 
+# 6.2.3 Remote-Administration
 
-Es wird empfohlen, in die Zertifikate, die zur qualifizierten elektronischen Signatur eingesetzt werden, eine Einschränkung hinsichtlich ihres Verwendungszwecks zu integrieren. Eine mögliche Einschränkung kann z. B. lauten: „Nur zur Erfüllung von DMDA-Diensten“. Damit soll klargestellt werden, dass sich der DMDA den Inhalt der Nachricht nicht zueigen macht, sondern lediglich den Transport der Nachricht bestätigt. 
+## De-Mail spezifische Ergänzung
 
-## - Vgl. TR De Mail: 
+Die Remote-Administration der IT-Systeme in den verschiedenen Sicherheitszonen und des Firewall-Systems selbst dürfen nur über einen gesicherten Weg erfolgen. Der Kanal, durch den die Administration der IT-Systeme und Applikationen erfolgt, muss durch starke Verschlüsselung und starke Authentisierung geschützt werden.
 
-- [TR DM IS GS] 7.1.3.1 Einsatz der qualifizierten elektronischen Signatur 
+Sofern die Remote-Administration aus Räumen erfolgt, die zu der gleichen Liegenschaft wie das Rechenzentrum des jeweiligen De-Mail-Dienstes gehören, muss der administrative Remote-Zugriff auf die IT-Systeme mindestens durch ein sicheres Passwort geschützt sein.
 
-## **Verwendung von Krypto-Hardware** 
+Sofern die Remote-Administration aus einem – in Bezug auf das Rechenzentrum – externen Gebäude erfolgt, hat eine Zwei-Faktor-Authentisierung zu erfolgen. Für die Administration der Benutzerdaten von Remote besteht ein „hoher“ Schutzbedarf. Bei der Absicherung dieses Zugangs hat der DMDA diesem Rechnung zu tragen.
 
-Es wird empfohlen Krypto-Hardware (HSM) einzusetzen. Diese bietet den Vorteil, dass kein Zugriff auf den privaten Schlüssel erfolgen kann und somit ggf. der organisatorische Aufwand für die Verwaltung/Administration reduziert werden kann. Es sind jedoch Maßnahmen zu treffen, die die Verfügbarkeit der Dienste bei einem Defekt der Hardware sicherstellen. Dies ist im Sicherheitskonzept zu berücksichtigen. 
+## Vgl. TR De-Mail:
 
-## - Vgl. TR De Mail: 
+• [TR DM IS GS] 6.3.2 Anforderungen an die Remote-Administration der IT-Systeme
 
-- [TR DM IS GS] 7.1.3.2 Verwendung von Krypto-Hardware 
+<!-- page: 15 -->
 
-## 10.1.2 Verwaltung kryptografischer Schlüssel 
+# 7 Personalsicherheit
 
-Die Maßnahme 10.1.2 der [27002] ist entsprechend anzuwenden. 
+## 7.1 Vor der Anstellung
 
-## - De Mail spezifsche Umsetzungshinweise 
+### 7.1.1 Überprüfung
 
-Bei der Schlüsselaufbewahrung muss gewährleistet werden, dass kein unbefugter Zugriff auf die Schlüssel erfolgen kann. 
+Die Maßnahme 7.1.1 der [27002] ist entsprechend anzuwenden.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+#### De-Mail spezifische Umsetzungshinweise
 
-22 
+Nach De-Mail-Gesetz muss der DMDA bzw. das bei ihm beschäftigte Personal die für den Betrieb von De-Mail-Diensten erforderliche Zuverlässigkeit und Fachkunde besitzen. In diesem Zusammenhang haben die betreffenden Mitarbeiter zum Nachweis ihrer Zuverlässigkeit ein Führungszeugnis gemäß §30 Absatz 5 BZRG bei der zuständigen Behörde vorzulegen.
 
-Kryptographie 10 
+#### Vgl. TR De-Mail:
 
-Bei der Verwendung von Softwareschlüsseln (Soft-PSE) z. B. für die TLS-Verbindung ist mit geeigneten Mitteln sicherzustellen, dass keine unberechtigten Kopien der Schlüssel erstellt werden können. 
+• [TR DM IS GS] 6.1.3 Fachkunde und Zuverlässigkeit des Personals
 
-## - Vgl. TR De Mail: 
+### 7.1.2 Arbeitsvertragsklauseln
 
-- [TR DM IS GS] 6.1.8.6 Schlüsselaufbewahrung 
+Die Maßnahme 7.1.2 der [27002] ist entsprechend anzuwenden.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 7.2 Während der Anstellung
 
-23 
+### 7.2.1 Verantwortung des Managements
 
-11 Schutz vor physischem Zugang und Umwelteinflüssen 
+Die Maßnahme 7.2.1 der [27002] ist entsprechend anzuwenden.
 
-## 11 Schutz vor physischem Zugang und Umwelteinflüssen 
+Vgl. auch 7.2.2
 
-## 11.1 Sicherheitsbereiche 
+### 7.2.2 Sensibilisierung, Aus und Weiterbildung zur Informationssicherheit
 
-## 11.1.1 Physische Sicherheitszonen 
+Die Maßnahme 7.2.2 der [27002] ist entsprechend anzuwenden.
 
-Die Maßnahme 11.1.1 der [27002] ist entsprechend anzuwenden. 
+#### De-Mail spezifische Umsetzungshinweise
 
-## - - De Mail spezifsche Umsetzungshinweise 
+Der DMDA muss die für den Betrieb von De-Mail-Diensten erforderliche Zuverlässigkeit und Fachkunde besitzen. In diesem Zusammenhang ist von besonderer Bedeutung, dass die Mitarbeiter des DMDA vor Aufnahme der Tätigkeit ausreichend geschult werden. Die Schulung beinhaltet u. a. eine Einarbeitung/Einweisung in die auszuübende Tätigkeit und eine Sensibilisierung der Mitarbeiter hinsichtlich der Sicherheitsrelevanz ihrer Arbeit sowie der datenschutzrechtlichen Rahmenbedingungen. Die Mitarbeiter müssen vom für De-Mail verantwortlichen Vorgesetzten (beispielsweise Leiter des Bereichs De-Mail) im laufenden Betrieb auf ihre Fachkunde hin beurteilt werden. Ggf. müssen durch den Vorgesetzten Nachschulungen veranlasst werden.
 
-## **Gebäude** 
+#### Vgl. TR De-Mail:
 
-Die zum Betrieb von De-Mail erforderlichen technischen Einrichtungen müssen in einem Rechenzentrum untergebracht sein. 
+• [TR DM IS GS] 6.1.3 Fachkunde und Zuverlässigkeit des Personals
 
-Die bauliche Anordnung und die Bausubstanz müssen den gängigen Richtlinien und Anordnung wie z. B. DIN, ISO, VDE, VDMA und Richtlinien des VdS entsprechen. 
+<!-- page: 16 -->
 
-- Vgl. TR De Mail: 
+# 7.2.3 Disziplinarverfahren
 
-- [TR DM IS GS] 6.2.1 Gebäude 
+Die Maßnahme 7.2.3 der [27002] ist entsprechend anzuwenden.
 
-## **Sicherheitsbereiche im Rechenzentrum** 
+# 7.3 Beendigung und Wechsel der Anstellung
 
-Alle IT-Systeme, auf denen Klartextverarbeitung stattfinden, müssen in einem separaten Sicherheitsbereich im Rechenzentrum aufgestellt und betrieben werden. Der Sicherheitsbereich muss zutrittsgeschützt und mit einer Zutrittskontrolltechnik versehen sein. 
+## 7.3.1 Zuständigkeiten bei Beendigung oder Wechsel der Anstellung
 
-Für die Administration der IT-Systeme und Anwendungen muss ein  Sicherheitsbereich eingerichtet werden. Der Sicherheitsbereich muss zutrittsgeschützt und mit einer Zutrittskontrolltechnik versehen sein. 
+Die Maßnahme 7.3.1 der [27002] ist entsprechend anzuwenden.
 
-Das Datensicherungsarchiv muss in einem weiteren Brandabschnitt untergebracht sein und zutrittsgeschützt mit einer Zutrittskontrolltechnik versehen sein. 
+<!-- page: 17 -->
 
-## - Vgl. TR De Mail: 
+# 8 Management von organisationseigenen Werten
 
-- [TR DM IS GS] 6.2.2 De-Mail-spezifische Sicherheitsbereiche im Rechenzentrum 
+Die Maßnahmenziele sowie die Inhalte der [27002] Kapitel 8 sind entsprechend anzuwenden.
 
-## **Zutrittskonzept** 
+<!-- page: 18 -->
 
-Der DMDA muss ein Zutrittskonzept erstellen. Die Anzahl der Zutrittsberechtigten muss dabei auf das notwendige Minimum beschränkt werden. Es ist sicherzustellen, dass sich in Räumen, in denen IT-Systeme mit vertraulichen Daten betrieben werden, niemals nur ein Mitarbeiter des DMDA allein aufhält (strikte Einhaltung des Vier-Augen-Prinzips). 
+# 9 Zugriffskontrolle
 
-## **Zutrittsschutz** 
+## 9.1 Geschäftliche Anforderungen in Bezug auf die Zugriffskontrolle
 
-IT- und Infrastrukturräume sind gegen unberechtigten Zutritt zu schützen. Dabei ist durch geeignete bauliche Maßnahmen oder auch die Verwendung anderer materieller Sicherungstechnik sicherzustellen, dass ein Zutritt Unbefugter hinreichend sicher ausgeschlossen werden kann. 
+### 9.1.1 Leitlinie zur Zugangskontrolle
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Die Maßnahme 9.1.1 der [27002] ist entsprechend anzuwenden.
 
-24 
+De-Mail spezifische Umsetzungshinweise
 
-Schutz vor physischem Zugang und Umwelteinflüssen 11 
+Zugangskonzept
 
-In Bezug auf externe Täter bedeutet dies, dass die eingesetzte Infrastruktur einen so hohen Widerstandswert haben muss, dass der Versuch des unbefugten Zutritts mindestens so lange abgewehrt wird, wie es dauert, bis alarmierte Einsatzkräfte eintreffen. 
+Zugang ist der Aufbau einer Verbindung zwischen einem IT-System und einem Nutzer, der ihm die Benutzung von Funktionen des IT-Systems ermöglicht.
 
-Es ist mindestens eine Gefahrenmeldeanlage zu betreiben ist, die dem Stand von Wissenschaft und Technik entspricht. Auf Alarmmeldungen muss unverzüglich und angemessen reagiert werden können. 
+Das Zugangskonzept muss festlegen, dass jedes IT-System des DMDA durch Mechanismen der Zugangskontrolle vor unberechtigtem Zugang geschützt sein muss. Es sind geeignete Mechanismen zur Authentisierung einzusetzen.
 
-Es müssen hinreichende Zutrittskontrolltechniken zum Einsatz kommen. 
+Der Zugang zu Systemen, auf denen unverschlüsselte Daten der Nutzer verarbeitet werden, muss strikt beschränkt und kontrolliert werden. Es sind Mechanismen vorzusehen, die das unbefugte Ausleiten von Daten unterbinden.
 
-Der Zutritt zu und der Aufenthalt in IT- und Infrastrukturräumen muss kontrolliert, überwacht und dokumentiert werden. 
+Zugriffskonzept
 
-Für die Infrastruktur der Räume, in denen die Systeme für De-Mail betrieben werden, wird empfohlen, die nachfolgenden Mindestanforderungen umzusetzen. Dort, wo dies aufgrund baulicher Gegebenheiten nicht möglich erscheint, sollte untersucht werden, ob ggf. der Einsatz entsprechender Schutzschränke in Betracht kommt. 
+Zugriff ist der Vorgang, der einem Nutzer eines IT-Systems Informationen zugänglich macht, die als Daten in einem IT-System gespeichert sind. Dieser Vorgang kann beispielsweise lesend, schreibend oder ausführend erfolgen.
 
-Für das Rechenzentrum sollte 
+Das Zugriffskonzept muss die Realisierung des Zugriffschutzes auf schützenswerte Daten darlegen.
 
-- die Außenhaut mindestens Widerstandsklasse WK 5 (DIN V ENV 1627 bis 1630) aufweisen, 
+Das Zugriffskonzept ist so zu gestalten, dass Schlüsselinhaber keinen Zugriff auf IT-Systeme bekommen, auf denen die verschlüsselten Daten gespeichert werden.
 
-- die Türen und Fenster analog zur Außenhaut ausgestaltet sein. 
+Das Zugriffskonzept muss Mechanismen beschreiben, die sicherstellen, dass nur der berechtigte Benutzer Zugriff auf die für ihn gespeicherten Daten (z. B. De-Mails) erhält.
 
-Für den Sicherheitsbereich sollten 
+Des Weiteren müssen innerhalb des Zugriffskonzepts die Zugriffsberechtigungen auf den einzelnen Systemen im Sinne des Rollenkonzepts (siehe dazu auch Kapitel 6.1.2) festgelegt werden, d. h. der System-Administrator darf über volle Zugriffsrechte auf das entsprechende System verfügen. Für alle Anwendungen auf den IT-Systemen werden durch den System-Administrator separate Verzeichnisse angelegt und entsprechend des Rollenkonzepts die Zugriffsrechte für die weiteren Administratoren festgelegt.
 
-- die Wände mindestens Widerstandsklasse WK 3 (DIN V ENV 1627 bis 1630) aufweisen, 
+#### Vgl. TR De-Mail:
 
-- die Türen analog zu den Wänden ausgestaltet sein. 
+• [TR DM IS GS] 6.1.2 Rollenkonzept
 
-Die Arbeitsumgebung der Administratoren muss räumlich so gestaltet sein, dass kein unbefugter Systemzugang und kein unbefugter Zugriff auf Systeme, Daten und Dokumente oder eine Kenntnisnahme vertraulicher Informationen möglich ist. 
+• [TR DM IS GS] 6.1.2.2 Zugangskonzept
 
-- Vgl. TR De Mail: 
+• [TR DM IS GS] 6.1.2.3 Zugriffskonzept
 
-- [TR DM IS GS] 6.1.2.1 Zutrittskonzept 
+### 9.1.2 Zugang zu Netzwerken und Netzwerkdiensten
 
-- [TR DM IS GS] 6.2.3 Zutrittsschutz 
+Die Maßnahme 9.1.2 der [27002] ist entsprechend anzuwenden.
 
-- [TR DM IS GS] 7.2.1 Zutrittsschutz 
+<!-- page: 19 -->
 
-## 11.1.2 Physische Zugangskontrollen 
+# De-Mail spezifische Umsetzungshinweise
 
-Die Maßnahme 11.1.2 der [27002] ist entsprechend anzuwenden. 
+Das DMDA-Netzwerk muss in Sicherheitszonen eingeteilt werden. Das externe Netz ist vom internen Netz zu trennen und in bedarfsorientierte Netzbereichen aufzuteilen:
 
-## 11.1.3 Sicherung von Büros, sonstigen Räumen und Einrichtungen 
+a) Daten-Netz
 
-Die Maßnahme 11.1.3 der [27002] ist entsprechend anzuwenden. 
+b) Internes Netz
 
-## 11.1.4 Schutz vor externen und umweltbedingten Bedrohungen 
+c) Externes Netz
 
-Die Maßnahme 11.1.4 der [27002] ist entsprechend anzuwenden. 
+Für das Management der sicherheitskritischen Komponenten ist ein separates Management-Netz einzurichten. Das Management-Netz muss vor Zugriffen aus anderen Netzen geschützt sein. Aufgrund dieser Anforderung ergibt sich eine Netzarchitektur, die auf dem generischen Netzplan aus [TR DM IS GS] Kapitel 2.3 aufbaut und eine beispielhafte Architektur darstellt.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Nicht authentifizierte sowie direkte Verbindungsversuche auf interne Systeme sind zu blockieren.
 
-25 
+## Vgl. TR De-Mail:
 
-11 Schutz vor physischem Zugang und Umwelteinflüssen 
+• [TR DM IS GS] 6.4.1 Sicherheitszonen
 
-## 11.1.5 Arbeit in Sicherheitsbereichen 
+• [TR DM IS GS] 6.4.3 Kommunikationsverbindungen
 
-Die Maßnahme 11.1.5 der [27002] ist entsprechend anzuwenden. 
+## 9.2 Benutzerverwaltung
 
-## 11.1.6 Anlieferungs- und Ladezonen 
+Die Maßnahmenziele sowie die Inhalte der [27002] Kapitel 9.2 sind entsprechend anzuwenden.
 
-Die Maßnahme 11.1.6 der [27002] ist entsprechend anzuwenden. 
+## 9.3 Benutzerverantwortung
 
-## 11.2 Sicherheit von Betriebsmitteln 
+Die Maßnahmenziele sowie die Inhalte der [27002] Kapitel 9.3 sind entsprechend anzuwenden.
 
-## 11.2.1 Platzierung und Schutz von Betriebsmitteln 
+## 9.4 Kontrolle des Zugangs zu Systemen und Anwendungen
 
-Die Maßnahme 11.2.1 der [27002] ist entsprechend anzuwenden. 
+Die Maßnahmenziele sowie die Inhalte der [27002] Kapitel 9.4 sind entsprechend anzuwenden.
 
-- De Mail spezifsche Umsetzungshinweise 
+<!-- page: 20 -->
 
-Es müssen hinreichende Zutrittskontrolltechniken zum Einsatz kommen. 
+# 10 Kryptographie
 
-Der Zutritt zu und der Aufenthalt in IT- und Infrastrukturräumen muss kontrolliert, überwacht und dokumentiert werden. 
+## 10.1 Kryptographische Maßnahmen
 
-## - Vgl. TR De Mail: 
+### 10.1.1 Leitlinie zur Nutzung von kryptographischen Maßnahmen
 
-- [TR DM IS GS] 6.2.3 Zutrittsschutz 
+Die Maßnahme 10.1.1 der [27002] ist entsprechend anzuwenden.
 
-## 11.2.2 Versorgungseinrichtungen 
+#### De-Mail spezifische Umsetzungshinweise
 
-Die Maßnahme 11.2.2 der [27002] ist entsprechend anzuwenden. 
+Der DMDA muss ein Kryptokonzept unter Berücksichtigung der folgenden Anforderungen erstellen.
 
-## 11.2.3 Sicherheit der Verkablung 
+#### Allgemeines
 
-Die Maßnahme 11.2.3 der [27002] ist entsprechend anzuwenden. 
+Das Kryptokonzept muss die aktuell geltenden Standards hinsichtlich der verwendeten Techniken, Algorithmen und Schlüssellängen berücksichtigen. In [TR 03116-4] sind die zurzeit geltenden Standards aufgeführt. Es ist regelmäßig zu prüfen, ob die Sicherheitseigenschaften der verwendeten Verfahren weiterhin gegeben sind. Dazu kann auf den Algorithmenkatalog für qualifizierte elektronische Signaturen [TR 02102] zurückgegriffen werden, sowie [TR 03116-4].
 
-## 11.2.4 Instandhaltung von Betriebsmitteln 
+Im Kryptokonzept ist weiter darzulegen, auf welche Weise bei Wechsel der Schlüssel die vorhandenen Datenbestände mit den neuen Schlüsseln verschlüsselt werden.
 
-Die Maßnahme 11.2.4 der [27002] ist entsprechend anzuwenden. 
+#### Vgl. TR De-Mail:
 
-## 11.2.5 Entfernung von Werten 
+• [TR DM IS GS] 6.1.8.1 Allgemeines
 
-Die Maßnahme 11.2.5 der [27002] ist entsprechend anzuwenden. 
+#### Transportverschlüsselung Nutzer – De-Mail-Dienst
 
-## 11.2.6 Sicherheit von Betriebsmitteln und Werten außerhalb der Betriebsgebäude 
+Bei der Kommunikation zwischen dem Nutzer (oder De-Mail-Gateway) und dem De-Mail-Dienst können vertrauliche Daten ausgetauscht werden. Diese Daten müssen einerseits vor dem Einblick Dritter geschützt sein, andererseits muss die Authentizität und Integrität dieser Daten gesichert sein.
 
-Die Maßnahme 11.2.6 der [27002] ist entsprechend anzuwenden. 
+Die Kommunikationsverbindungen zwischen Nutzer und De-Mail-Dienst müssen verschlüsselt erfolgen.
 
-## 11.2.7 Sichere Entsorgung oder Weiterverwendung von Betriebsmitteln 
+Die Systeme des DMDA müssen sich gegenüber dem Nutzer authentisieren. Der DMDA muss dem Nutzer den/die Fingerprints des/der verwendeten Zertifikats/Zertifikate in geeigneter Weise zur Kenntnis bringen.
 
-Die Maßnahme 11.2.7 der [27002] ist entsprechend anzuwenden. 
+#### Vgl. TR De-Mail:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• [TR DM IS GS] 6.1.8.2 Transportverschlüsselung Nutzer – De-Mail-Dienst
 
-26 
+#### Transportverschlüsselung DMDA-DMDA
 
-Schutz vor physischem Zugang und Umwelteinflüssen 11 
+Die Kommunikation von einem DMDA zu einem anderen muss über einen verschlüsselten gegenseitig authentisierten Kanal erfolgen (TLS-Verbindung siehe [TR DM IT-BInfra IO]). Bei dem Kanalaufbau hat eine gegenseitige Authentisierung stattzufinden. Die verwendeten Zertifikate sind in einer Access Control List (ACL) zu hinterlegen.
 
-## 11.2.8 Unbeaufsichtigte Endgeräte 
+Die Sperrlisten sind regelmäßig zu prüfen. Im Falle einer Revozierung eines SSL-Zertifikates muss dieses unverzüglich aus den ACLs entfernt werden.
 
-Die Maßnahme 11.2.8 der [27002] ist entsprechend anzuwenden. 
+<!-- page: 21 -->
 
-## 11.2.9 Der Grundsatz des aufgeräumten Schreibtischs des leeren Bildschirms 
+Der DMDA hat Regelungen zur Kontrolle der kryptografischen Schlüssel für die gesicherte Verbindung im IT-Sicherheitskonzept zu treffen.
 
-Die Maßnahme 11.2.9 der [27002] ist entsprechend anzuwenden. 
+# Vgl. TR De-Mail:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• [TR DM IS GS] 6.1.8.3 Transportverschlüsselung DMDA-DMDA
 
-27 
+# Transportverschlüsselung DMDA-intern
 
-12 Betriebssicherheit 
+Die Kommunikation zwischen den Systemen des DMDA sollte verschlüsselt erfolgen. Es ist dabei nach Möglichkeit eine gegenseitige Authentisierung vorzusehen.
 
-## 12 Betriebssicherheit 
+# Vgl. TR De-Mail:
 
-## 12.1 Betriebsverfahren und Zuständigkeiten 
+• [TR DMIS GS] 6.1.8.4 Transportverschlüsselung DMDA-intern
 
-## 12.1.1 Dokumentierte Betriebsverfahren 
+# Schlüsselwechsel
 
-Die Maßnahme 12.1.1 der [27002] ist entsprechend anzuwenden. 
+Die verwendeten asymmetrischen Schlüssel für gespeicherte Inhalte und für die Transportverschlüsselung zwischen den DMDA sind nach drei Jahren auszutauschen.
 
-## - De Mail spezifsche Umsetzungshinweise 
+# Vgl. TR De-Mail:
 
-Die Prozesse im Umgang mit den IT-Systemen des DMDA (Installation, Konfiguration, Administration) sind zu dokumentieren und nachzuweisen. Entsprechend der Dokumentation hat die sichere Installation, Konfiguration und Administration der eingesetzten IT-Systeme zu erfolgen. Die für die Mitarbeiter verfügbaren Dokumente zur Durchführung von Prozessen, Checklisten und Verfahrensanweisungen, sowie Handbücher sind in Zusammenarbeit mit den Mitarbeitern und insbes. des IT-Sicherheitsbeauftragten zu erstellen. Die Dokumentation muss möglichst einfach nachzuvollziehen zu sein. 
+• [TR DMIS GS] 6.1.8.5 Schlüsselwechsel
 
-## - Vgl. TR De Mail: 
+# Einsatz der qualifizierten elektronischen Signatur
 
-- [TR DM IS GS] 6.1.9 Dokumentation der Administrationsprozesse 
+Es wird empfohlen, in die Zertifikate, die zur qualifizierten elektronischen Signatur eingesetzt werden, eine Einschränkung hinsichtlich ihres Verwendungszwecks zu integrieren. Eine mögliche Einschränkung kann z. B. lauten: „Nur zur Erfüllung von DMDA-Diensten“. Damit soll klargestellt werden, dass sich der DMDA den Inhalt der Nachricht nicht zueigen macht, sondern lediglich den Transport der Nachricht bestätigt.
 
-Für jedes sicherheitskritische IT-System für De-Mail ist ein Betriebshandbuch zu führen. Dieses muss die aktuelle Konfiguration und Parametrisierung des Betriebssystems, der Dienste und der darauf installierten Applikationen enthalten. Änderungen an der Konfiguration sind zu vermerken und zu begründen. 
+# Vgl. TR De-Mail:
 
-## - Vgl. TR De Mail: 
+• [TR DM IS GS] 7.1.3.1 Einsatz der qualifizierten elektronischen Signatur
 
-- [TR DM IS GS] 6.3.7 Betriebshandbücher 
+# Verwendung von Krypto-Hardware
 
-## 12.1.2 Änderungsmanagement 
+Es wird empfohlen Krypto-Hardware (HSM) einzusetzen. Diese bietet den Vorteil, dass kein Zugriff auf den privaten Schlüssel erfolgen kann und somit ggf. der organisatorische Aufwand für die Verwaltung/Administration reduziert werden kann. Es sind jedoch Maßnahmen zu treffen, die die Verfügbarkeit der Dienste bei einem Defekt der Hardware sicherstellen. Dies ist im Sicherheitskonzept zu berücksichtigen.
 
-Die Maßnahme 12.1.2 der [27002] ist entsprechend anzuwenden. 
+# Vgl. TR De-Mail:
 
-## - De Mail spezifsche Umsetzungshinweise 
+• [TR DM IS GS] 7.1.3.2 Verwendung von Krypto-Hardware
 
-Auf allen Systemen des DMDA darf nur freigegebene Software installiert werden. Gleiches gilt für die einzusetzende Hardware. Die Freigabe erfolgt durch den IT-Sicherheitsbeauftragten nach definierten Kriterien und nach erfolgreicher Durchführung von Tests, soweit diese erforderlich sind. 
+## 10.1.2 Verwaltung kryptografischer Schlüssel
 
-Der IT-Sicherheitsbeauftragte ist in den Changemanagementprozess einzubinden. Der ITSicherheitsbeauftragte überwacht die zugriffsgeschützte Lagerung der Original-Datenträger der eingesetzten Software. Hardware, die vor dem Einsatz beim DMDA bereits genutzt wurde, muss vor dem Einsatz von beeinflussenden Restdaten befreit werden. 
+Die Maßnahme 10.1.2 der [27002] ist entsprechend anzuwenden.
 
-Es ist sicherzustellen, dass alle relevanten Sicherheitspatches installiert werden. Vor der Installation sind die im Rahmen des Changemanagements entwickelten Regeln zu beachten. 
+# De-Mail spezifische Umsetzungshinweise
 
-Änderungen müssen an die Zertifizierungsstelle gemeldet werden. 
+Bei der Schlüsselaufbewahrung muss gewährleistet werden, dass kein unbefugter Zugriff auf die Schlüssel erfolgen kann.
 
-## - Vgl. TR De Mail: 
+<!-- page: 22 -->
 
-- [TR DM IS GS] 6.1.4 Changemanagement 
+Bei der Verwendung von Softwareschlüsseln (Soft-PSE) z. B. für die TLS-Verbindung ist mit geeigneten Mitteln sicherzustellen, dass keine unberechtigten Kopien der Schlüssel erstellt werden können.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# Vgl. TR De-Mail:
 
-28 
+• [TR DM IS GS] 6.1.8.6 Schlüsselaufbewahrung
 
-Betriebssicherheit 12 
+<!-- page: 23 -->
 
-- [TR DM IS GS] 6.3.3 Aktualität der Software 
+# 11 Schutz vor physischem Zugang und Umwelteinflüssen
 
-- [TR DM IS GS] 7.1.2 Empfehlungen zum Changemanagement 
+## 11.1 Sicherheitsbereiche
 
-## 12.1.3 Kapazitätsmanagement 
+### 11.1.1 Physische Sicherheitszonen
 
-Die Maßnahme 12.1.3 der [27002] ist entsprechend anzuwenden. 
+Die Maßnahme 11.1.1 der [27002] ist entsprechend anzuwenden.
 
-## 12.1.4 Trennung von Entwicklungs, Test und Betriebsumgebungen 
+De-Mail-spezifische Umsetzungshinweise
 
-Die Maßnahme 12.1.4 der [27002] ist entsprechend anzuwenden. 
+#### Gebäude
 
-## 12.2 Schutz vor Malware 
+Die zum Betrieb von De-Mail erforderlichen technischen Einrichtungen müssen in einem Rechenzentrum untergebracht sein.
 
-## 12.2.1 Kontrollmaßnahmen gegen Malware 
+Die bauliche Anordnung und die Bausubstanz müssen den gängigen Richtlinien und Anordnung wie z. B. DIN, ISO, VDE, VDMA und Richtlinien des VdS entsprechen.
 
-Die Maßnahme 12.2.1 der [27002] ist entsprechend anzuwenden. 
+#### Vgl. TR De-Mail:
 
-## - De Mail spezifsche Umsetzungshinweise 
+• [TR DM IS GS] 6.2.1 Gebäude
 
-Alle IT-Systeme sind mit geeigneten Mitteln gegen Angriffe mit Schadsoftware zu schützen. Es ist sicherzustellen, dass Infektionen mit Schadprogrammen zuverlässig erkannt und die Schadsoftware unverzüglich beseitigt wird. 
+#### Sicherheitsbereiche im Rechenzentrum
 
-Durch geeignete Maßnahmen ist sicherzustellen, dass Nachrichtenentwürfe, die vom Absender dem Postfach- und Versanddienst übergeben werden, unmittelbar nach Übermittlung auf Schadsoftware geprüft werden. 
+Alle IT-Systeme, auf denen Klartextverarbeitung stattfinden, müssen in einem separaten Sicherheitsbereich im Rechenzentrum aufgestellt und betrieben werden. Der Sicherheitsbereich muss zutrittsgeschützt und mit einer Zutrittskontrolltechnik versehen sein.
 
-## - Vgl. TR De Mail: 
+Für die Administration der IT-Systeme und Anwendungen muss ein Sicherheitsbereich eingerichtet werden. Der Sicherheitsbereich muss zutrittsgeschützt und mit einer Zutrittskontrolltechnik versehen sein.
 
-- [TR DM IS GS] 6.3.5 Schadsoftwareschutz 
+Das Datensicherungsarchiv muss in einem weiteren Brandabschnitt untergebracht sein und zutrittsgeschützt mit einer Zutrittskontrolltechnik versehen sein.
 
-- [TR DM PVD Si] 5.1 Prüfung auf Schadsoftware 
+#### Vgl. TR De-Mail:
 
-## 12.3 Backup 
+• [TR DM IS GS] 6.2.2 De-Mail-spezifische Sicherheitsbereiche im Rechenzentrum
 
-## 12.3.1 Datensicherungen 
+#### Zutrittskonzept
 
-Die Maßnahme 12.3.1 der [27002] ist entsprechend anzuwenden. 
+Der DMDA muss ein Zutrittskonzept erstellen. Die Anzahl der Zutrittsberechtigten muss dabei auf das notwendige Minimum beschränkt werden. Es ist sicherzustellen, dass sich in Räumen, in denen IT-Systeme mit vertraulichen Daten betrieben werden, niemals nur ein Mitarbeiter des DMDA allein aufhält (strikte Einhaltung des Vier-Augen-Prinzips).
 
-- De Mail spezifsche Umsetzungshinweise 
+#### Zutrittsschutz
 
-Der DMDA hat zur Sicherung von Informationen ein Konzept zu erarbeiten, das die Sicherung von sämtlichen relevanten Daten festlegt. Die Wiederherstellung von Daten, die durch den berechtigten Nutzer gelöscht wurden, ist nicht verpflichtend. 
+IT- und Infrastrukturräume sind gegen unberechtigten Zutritt zu schützen. Dabei ist durch geeignete bauliche Maßnahmen oder auch die Verwendung anderer materieller Sicherungstechnik sicherzustellen, dass ein Zutritt Unbefugter hinreichend sicher ausgeschlossen werden kann.
 
-Die Datensicherung muss folgende Anforderungen erfüllen: 
+<!-- page: 24 -->
 
-- Es darf nicht zu Datenverlust von Nutzerdaten kommen. 
+In Bezug auf externe Täter bedeutet dies, dass die eingesetzte Infrastruktur einen so hohen Widerstandswert haben muss, dass der Versuch des unbefugten Zutritts mindestens so lange abgewehrt wird, wie es dauert, bis alarmierte Einsatzkräfte eintreffen.
 
-- Soweit die Daten im Speicher verschlüsselt vorliegen, sind diese auch verschlüsselt in die Datensicherung zu übernehmen. 
+Es ist mindestens eine Gefahrenmeldeanlage zu betreiben ist, die dem Stand von Wissenschaft und Technik entspricht. Auf Alarmmeldungen muss unverzüglich und angemessen reagiert werden können.
 
-- Vgl. TR De Mail: 
+Es müssen hinreichende Zutrittskontrolltechniken zum Einsatz kommen.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Der Zutritt zu und der Aufenthalt in IT- und Infrastrukturräumen muss kontrolliert, überwacht und dokumentiert werden.
 
-29 
+Für die Infrastruktur der Räume, in denen die Systeme für De-Mail betrieben werden, wird empfohlen, die nachfolgenden Mindestanforderungen umzusetzen. Dort, wo dies aufgrund baulicher Gegebenheiten nicht möglich erscheint, sollte untersucht werden, ob ggf. der Einsatz entsprechender Schutzschränke in Betracht kommt.
 
-12 Betriebssicherheit 
+Für das Rechenzentrum sollte
 
-- [TR DM IS GS] 6.1.7 Datensicherungskonzept 
+- die Außenhaut mindestens Widerstandsklasse WK 5 (DIN V ENV 1627 bis 1630) aufweisen,
 
-- [TR DM DA Si] 5.2 Backup-Konzept 
+- die Türen und Fenster analog zur Außenhaut ausgestaltet sein.
 
-## 12.3.2 Archivierungskonzept 
+Für den Sicherheitsbereich sollten
 
-- De Mail spezifsche Ergänzung 
+- die Wände mindestens Widerstandsklasse WK 3 (DIN V ENV 1627 bis 1630) aufweisen,
 
-Der DMDA hat ein Archivierungskonzept zu erstellen, in dem insbesondere die dauerhafte Archivierung von Protokollen und anderen Betriebsdaten, die durch einen De-Mail-Dienst entstehen, berücksichtigt werden muss. - Vgl. TR De Mail: 
+- die Türen analog zu den Wänden ausgestaltet sein.
 
-- [TR DM IS GS] 6.1.1 Archivierungskonzept 
+Die Arbeitsumgebung der Administratoren muss räumlich so gestaltet sein, dass kein unbefugter Systemzugang und kein unbefugter Zugriff auf Systeme, Daten und Dokumente oder eine Kenntnisnahme vertraulicher Informationen möglich ist.
 
-## 12.4 Protokollierung und Überwachung 
+## Vgl. TR De-Mail:
 
-## 12.4.1 Ereignisprotokollierung 
+• [TR DM IS GS] 6.1.2.1 Zutrittskonzept
 
-Die Maßnahme 12.4.1 der [27002] ist entsprechend anzuwenden. 
+• [TR DM IS GS] 6.2.3 Zutrittsschutz
 
-- De Mail spezifsche Umsetzungshinweise 
+• [TR DM IS GS] 7.2.1 Zutrittschutz
 
-Sicherheits-Logdaten: 
+## 11.1.2 Physische Zugangskontrollen
 
-Alle sicherheitskritischen IT-Systeme müssen für den administrativen Zugriff und für Änderungen an der Konfiguration eine Protokollierungskomponente enthalten, die in der Lage ist, jedes der folgenden Ereignisse revisionsfähig zu protokollieren: 
+Die Maßnahme 11.1.2 der [27002] ist entsprechend anzuwenden.
 
-- Anmeldevorgänge am System (erfolgreiche und nicht erfolgreiche), 
+## 11.1.3 Sicherung von Büros, sonstigen Räumen und Einrichtungen
 
-- versuchter Zugriff auf eine der Rechteverwaltung unterliegende Komponente, 
+Die Maßnahme 11.1.3 der [27002] ist entsprechend anzuwenden.
 
-- alle Administrations-Verbindungsversuche. 
+## 11.1.4 Schutz vor externen und umweltbedingten Bedrohungen
 
-Bei nicht erlaubten Verbindungsversuchen muss eine fest definierte Alarmmeldung ausgegeben werden. 
+Die Maßnahme 11.1.4 der [27002] ist entsprechend anzuwenden.
 
-Um unbefugtes teilweises oder komplettes Löschen von Daten zu verhindern und um entsprechende Nachweise zu führen, ist sicherzustellen, dass entsprechende Zugriffe durch das mit der Administration betraute Personal zuverlässig protokolliert werden. 
+<!-- page: 25 -->
 
-## Betriebs-Logdaten: 
+# 11.1.5 Arbeit in Sicherheitsbereichen
 
-Alle für den Betrieb und die Wartung relevanten Daten sollten erfasst werden, um beispielsweise auf Hardwareausfälle, Überlast-Situationen oder Fehler in der Anwendung geeignet reagieren zu können. 
+Die Maßnahme 11.1.5 der [27002] ist entsprechend anzuwenden.
 
-- Vgl. TR De Mail: 
+# 11.1.6 Anlieferungs- und Ladezonen
 
-- [TR DM IS GS] 6.3.8 Protokollierung 
+Die Maßnahme 11.1.6 der [27002] ist entsprechend anzuwenden.
 
-## 12.4.2 Schutz von Protokollinformationen 
+# 11.2 Sicherheit von Betriebsmitteln
 
-Die Maßnahme 12.4.2 der [27002] ist entsprechend anzuwenden. 
+## 11.2.1 Platzierung und Schutz von Betriebsmitteln
 
-- De Mail spezifsche Umsetzungshinweise 
+Die Maßnahme 11.2.1 der [27002] ist entsprechend anzuwenden.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+De-Mail spezifische Umsetzungshinweise
 
-30 
+Es müssen hinreichende Zutrittskontrolltechniken zum Einsatz kommen.
 
-Betriebssicherheit 12 
+Der Zutritt zu und der Aufenthalt in IT- und Infrastrukturräumen muss kontrolliert, überwacht und dokumentiert werden.
 
-Um unbefugtes teilweises oder komplettes Löschen von Sicherheis-Logdaten zu verhindern und um entsprechende Nachweise zu führen, ist sicherzustellen, dass entsprechende Zugriffe durch das mit der Administration betraute Personal zuverlässig protokolliert werden. 
+Vgl. TR De-Mail:
 
-## - Vgl. TR De Mail: 
+• [TR DM IS GS] 6.2.3 Zutrittsschutz
 
-- [TR DM IS GS] 6.3.8 Protokollierung 
+## 11.2.2 Versorgungseinrichtungen
 
-## 12.4.3 Administrator- und Betreiberprotokoll 
+Die Maßnahme 11.2.2 der [27002] ist entsprechend anzuwenden.
 
-Die Maßnahme 12.4.3 der [27002] ist entsprechend anzuwenden. 
+## 11.2.3 Sicherheit der Verkablung
 
-## - De Mail spezifsche Umsetzungshinweise 
+Die Maßnahme 11.2.3 der [27002] ist entsprechend anzuwenden.
 
-Die Prozesse im Umgang mit den IT-Systemen des DMDA (Installation, Konfiguration, Administration) sind zu dokumentieren und nachzuweisen. Entsprechend der Dokumentation hat die sichere Installation, Konfiguration und Administration der eingesetzten IT-Systeme zu erfolgen. Die für die Mitarbeiter verfügbaren Dokumente zur Durchführung von Prozessen, Checklisten und Verfahrensanweisungen, sowie Handbücher sind in Zusammenarbeit mit den Mitarbeitern und insbes. des IT-Sicherheitsbeauftragten zu erstellen. Die Dokumentation muss möglichst einfach nachzuvollziehen zu sein. 
+## 11.2.4 Instandhaltung von Betriebsmitteln
 
-## - Vgl. TR De Mail: 
+Die Maßnahme 11.2.4 der [27002] ist entsprechend anzuwenden.
 
-- [TR DM IS GS] 6.1.9 Dokumentation der Administrationsprozesse 
+## 11.2.5 Entfernung von Werten
 
-## 12.4.4 Zeitsynchronisation 
+Die Maßnahme 11.2.5 der [27002] ist entsprechend anzuwenden.
 
-Die Maßnahme 12.4.4 der [27002] ist entsprechend anzuwenden. 
+## 11.2.6 Sicherheit von Betriebsmitteln und Werten außerhalb der Betriebsgebäude
 
-## - De Mail spezifsche Umsetzungshinweise 
+Die Maßnahme 11.2.6 der [27002] ist entsprechend anzuwenden.
 
-Zeitquelle für den Zeitservice ist die gesetzliche Zeit (MEZ/MESZ), die von der PhysikalischTechnischen Bundesanstalt (PTB) als UTC (PTB) + 1 (2) realisiert und verbreitet (DFC77, Telefonzeitdienst der PTB, NTP) wird. 
+## 11.2.7 Sichere Entsorgung oder Weiterverwendung von Betriebsmitteln
 
-Folgende Anforderungen werden an den Zeitservice bei De-Mail gestellt: 
+Die Maßnahme 11.2.7 der [27002] ist entsprechend anzuwenden.
 
-- Die Uhrzeiten aller im De-Mail-System eingesetzten Komponenten sind über einen dedizierten Zeitserver, der über die oben geforderte gesetzliche Zeit verfügt, zu synchronisieren. 
+<!-- page: 26 -->
 
-- Die Synchronisierung muss über gesicherte Kanäle erfolgen. 
+# 11.2.8 Unbeaufsichtigte Endgeräte
 
-- Die Zeit wird über das separate Management-Netz verbreitet. Das Management-Netz dient unabhängig vom Netz der Nutzdaten der Administration der Systeme. Die Administration darf nur über dieses Netz möglich sein. 
+Die Maßnahme 11.2.8 der [27002] ist entsprechend anzuwenden.
 
-- Die Zeitinformation, die der Zeitserver zur Verfügung stellt, darf max. 1 Sekunde von der gesetzlichen Zeit abweichen. 
+# 11.2.9 Der Grundsatz des aufgeräumten Schreibtischs des leeren Bildschirms
 
-- Durch geeignete technische Maßnahmen ist sicherzustellen, dass die Zeit des Zeitservers nicht manipuliert werden kann. Es ist auch sicherzustellen, dass Manipulationen am Zeitsignal sicher erkannt werden. Dies kann beispielsweise durch den Abgleich mit der Systemzeit eines Referenzsystems erfolgen. 
+Die Maßnahme 11.2.9 der [27002] ist entsprechend anzuwenden.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 27 -->
 
-31 
+## 12 Betriebssicherheit
 
-12 Betriebssicherheit 
+## 12.1 Betriebsverfahren und Zuständigkeiten
 
-- Die Betriebssysteme und die Anwendungssoftware der IT-Systeme, die den Zeitservice für die jeweilige De-Mail-Infrastruktur zur Verfügung stellen, sind durch den Administrator regelmäßig, mindestens einmal täglich, auf Integrität zu überprüfen. 
+## 12.1.1 Dokumentierte Betriebsverfahren
 
-## - Vgl. TR De Mail: 
+Die Maßnahme 12.1.1 der [27002] ist entsprechend anzuwenden.
 
-- [TR DM BInfra Si] 5.1.1 Zeitservice 
+## De-Mail spezifische Umsetzungshinweise
 
-## 12.5 Kontrolle von Betriebssoftware 
+Die Prozesse im Umgang mit den IT-Systemen des DMDA (Installation, Konfiguration, Administration) sind zu dokumentieren und nachzuweisen. Entsprechend der Dokumentation hat die sichere Installation, Konfiguration und Administration der eingesetzten IT-Systeme zu erfolgen. Die für die Mitarbeiter verfügbaren Dokumente zur Durchführung von Prozessen, Checklisten und Verfahrensanweisungen, sowie Handbücher sind in Zusammenarbeit mit den Mitarbeitern und insbes. des IT-Sicherheitsbeauftragten zu erstellen. Die Dokumentation muss möglichst einfach nachzuvollziehen zu sein.
 
-## 12.5.1 Installation von Software auf betrieblichen Systemen 
+## Vgl. TR De-Mail:
 
-Die Maßnahme 12.5.1 der [27002] ist entsprechend anzuwenden. 
+• [TR DM IS GS] 6.1.9 Dokumentation der Administrationsprozesse
 
-- De Mail spezifsche Umsetzungshinweise 
+Für jedes sicherheitskritische IT-System für De-Mail ist ein Betriebshandbuch zu führen. Dieses muss die aktuelle Konfiguration und Parametrisierung des Betriebssystems, der Dienste und der darauf installierten Applikationen enthalten. Änderungen an der Konfiguration sind zu vermerken und zu begründen.
 
-Die eingesetzten IT-Systeme sind sicher zu installieren und zu betreiben. Dabei sind insbesondere die Hinweise des jeweiligen Herstellers zu berücksichtigen. 
+## Vgl. TR De-Mail:
 
-Soweit zertifizierte IT-Systeme zum Einsatz kommen, sind die Auflagen hinsichtlich der Anforderungen an die Einsatzumgebung einzuhalten. 
+• [TR DM IS GS] 6.3.7 Betriebshandbücher
 
-Alle IT-Systeme sind auf der Grundlage gehärteter Betriebssysteme zu installieren und zu betreiben. Hinsichtlich der verwendeten Betriebssysteme bedeutet dies, dass diese minimal zu installieren sind. Insbesondere sind alle nicht benötigten Dienste zu deaktivieren. Sie sind zudem zu deinstallieren, sofern dies das jeweilige Betriebssystem zulässt. Alle nicht benötigte Software darf nicht installiert werden bzw. ist zuverlässig zu deinstallieren. 
+## 12.1.2 Änderungsmanagement
 
-Vor Inbetriebnahme sind die Systeme ausgiebig auf Funktionalität zu testen. Ein besonderer Fokus muss dabei auf den Sicherheitsfunktionen liegen. Hierzu ist ein gesondertes Testkonzept zu erstellen. Die Ergebnisse der Tests sind nachvollziehbar zu dokumentieren. Dies gilt entsprechend nach der Installation von Patches und Updates. 
+Die Maßnahme 12.1.2 der [27002] ist entsprechend anzuwenden.
 
-Es gilt der Grundsatz der minimalen Rechtevergabe für Benutzer; d. h. es dürfen nur die für die Aufgabenerfüllung absolut notwendigen Rechte vergeben werden. Die Rechtevergabe ist zu dokumentieren und zu begründen. 
+## De-Mail spezifische Umsetzungshinweise
 
-Durch geeignete Maßnahmen (beispielsweise Einstellung im BIOS) ist zu erzwingen, dass ein Systemstart nur vom Standard-Laufwerk aus erfolgt. 
+Auf allen Systemen des DMDA darf nur freigegebene Software installiert werden. Gleiches gilt für die einzusetzende Hardware. Die Freigabe erfolgt durch den IT-Sicherheitsbeauftragten nach definierten Kriterien und nach erfolgreicher Durchführung von Tests, soweit diese erforderlich sind.
 
-Das Betriebssystem oder die jeweilige Applikation müssen so konfiguriert werden, dass die im Rahmen des IT-Sicherheitskonzepts festgelegten Authentisierungsmechanismen genutzt werden müssen. 
+Der IT-Sicherheitsbeauftragte ist in den Changemanagementprozess einzubinden. Der IT-Sicherheitsbeauftragte überwacht die zugriffsgeschützte Lagerung der Original-Datenträger der eingesetzten Software. Hardware, die vor dem Einsatz beim DMDA bereits genutzt wurde, muss vor dem Einsatz von beeinflussenden Restdaten befreit werden.
 
-Durch geeignete technische Maßnahmen ist sicherzustellen, dass die Anmeldung eines Berechtigten an einem für De-Mail betriebenen IT-Systems nicht durch einen Unbefugten missbraucht werden kann. Daher ist sicherzustellen, dass, sofern der angemeldete Berechtigte seinen Arbeitsplatz auch nur kurzfristig verlässt, das betroffene IT-System für weitere Zugriffe gesperrt wird. Die Sperre darf nur aufgehoben werden, wenn eine erneute Authentisierung gegenüber dem IT-System erfolgt. 
+Es ist sicherzustellen, dass alle relevanten Sicherheitspatches installiert werden. Vor der Installation sind die im Rahmen des Changemanagements entwickelten Regeln zu beachten.
 
-- Vgl. TR De Mail 
+Änderungen müssen an die Zertifizierungsstelle gemeldet werden.
 
-- [TR DM IS GS] 6.3.4 Sichere Installation und sicherer Betrieb der eingesetzten ITSysteme 
+## Vgl. TR De-Mail:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• [TR DM IS GS] 6.1.4 Changemanagement
 
-32 
+<!-- page: 28 -->
 
-Betriebssicherheit 12 
+• [TR DM IS GS] 6.3.3 Aktualität der Software
 
-## 12.5.2 Integritätsschutz für IT-Systeme 
+• [TR DM IS GS] 7.1.2 Empfehlungen zum Changemanagement
 
-## - De Mail spezifsche Ergänzung 
+## 12.1.3 Kapazitätsmanagement
 
-Alle für De-Mail betriebenen sicherheitskritischen IT-Systeme sind regelmäßig, mindestens einmal wöchentlich, mit geeigneten technischen Maßnahmen auf Integrität zu prüfen. Die Prüfung und das Ergebnis sind zuverlässig zu dokumentieren. 
+Die Maßnahme 12.1.3 der [27002] ist entsprechend anzuwenden.
 
-Sofern bei einer solchen Prüfung festgestellt wird, dass die Integrität des Systems verletzt wurde, sind unverzüglich geeignete Gegenmaßnahmen zu ergreifen. Hierzu ist präventiv ein entsprechender Ablaufplan, beispielsweise in Form einer Checkliste, zu erstellen. 
+## 12.1.4 Trennung von Entwicklungs, Test und Betriebsumgebungen
 
-## - Vgl. TR De Mail 
+Die Maßnahme 12.1.4 der [27002] ist entsprechend anzuwenden.
 
-- [TR DM IS GS] 6.3.6 Integritätsschutz für IT-Systeme 
+# 12.2 Schutz vor Malware
 
-## 12.6 Technisches Schwachstellenmanagement 
+## 12.2.1 Kontrollmaßnahmen gegen Malware
 
-## 12.6.1 Management technischer Schwachstellen 
+Die Maßnahme 12.2.1 der [27002] ist entsprechend anzuwenden.
 
-Die Maßnahme 12.6.1 der [27002] ist entsprechend anzuwenden. 
+### De-Mail spezifische Umsetzungshinweise
 
-## - De Mail spezifsche Umsetzungshinweise 
+Alle IT-Systeme sind mit geeigneten Mitteln gegen Angriffe mit Schadsoftware zu schützen. Es ist sicherzustellen, dass Infektionen mit Schadprogrammen zuverlässig erkannt und die Schadsoftware unverzüglich beseitigt wird.
 
-Es ist sicherzustellen, dass alle relevanten Sicherheitspatches installiert werden. Vor der Installation sind die im Rahmen des Changemanagements entwickelten Regeln zu beachten. 
+Durch geeignete Maßnahmen ist sicherzustellen, dass Nachrichtenentwürfe, die vom Absender dem Postfach- und Versanddienst übergeben werden, unmittelbar nach Übermittlung auf Schadsoftware geprüft werden.
 
-Sofern sicherheitszertifizierte IT-Systeme zum Einsatz kommen gilt folgendes: 
+### Vgl. TR De-Mail:
 
-- Sofern ein relevanter Patch bereits Gegenstand einer Re-Evaluierung war, so hat auch hier nach erfolgtem Freigabeverfahren die unverzügliche Installation zu erfolgen. 
+• [TR DM IS GS] 6.3.5 Schadsoftware schutz
 
-- Sofern ein Sicherheitspatch noch nicht Gegenstand der Re-Evaluierung war, ist durch das IT-Management zu entscheiden, wie zu verfahren ist. Dabei sind die möglichen Risiken gegeneinander abzuwägen. Das Ergebnis dieser Abwägung ist zu dokumentieren und umzusetzen. 
+• [TR DM PVD Si] 5.1 Prüfung auf Schadsoftware
 
-## - Vgl. TR De Mail 
+# 12.3 Backup
 
-- [TR DM IS GS] 6.3.3 Aktualität der Software 
+## 12.3.1 Datensicherungen
 
-## 12.6.2 Beschränkungen der Software-Installation 
+Die Maßnahme 12.3.1 der [27002] ist entsprechend anzuwenden.
 
-Die Maßnahme 12.6.2 der [27002] ist entsprechend anzuwenden. 
+### De-Mail spezifische Umsetzungshinweise
 
-## 12.7 Auswirkungen von Audits auf Informationssysteme 
+Der DMDA hat zur Sicherung von Informationen ein Konzept zu erarbeiten, das die Sicherung von sämtlichen relevanten Daten festlegt. Die Wiederherstellung von Daten, die durch den berechtigten Nutzer gelöscht wurden, ist nicht verpflichtend.
 
-## 12.7.1 Kontrollen für Audits von Informationssystemen 
+Die Datensicherung muss folgende Anforderungen erfüllen:
 
-Die Maßnahme 12.7.1 der [27002] ist entsprechend anzuwenden. 
+- Es darf nicht zu Datenverlust von Nutzerdaten kommen.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- Soweit die Daten im Speicher verschlüsselt vorliegen, sind diese auch verschlüsselt in die Datensicherung zu übernehmen.
 
-33 
+## Vgl. TR De-Mail:
 
-12 Betriebssicherheit 
+<!-- page: 29 -->
 
-## 12.8 Web-Applikationen 
+• [TR DM IS GS] 6.1.7 Datensicherungskonzept
 
-## 12.8.1 Schutz der Web-Applikation 
+• [TR DM DA Si] 5.2 Backup-Konzept
 
-## - De Mail spezifsche Ergänzung 
+## 12.3.2 Archivierungskonzept
 
-Die Web-Applikation ist durch geeignete Maßnahmen gegen unbefugte Zugriffe aus dem Internet und dem Intranet zu schützen. Zudem ist den aktuell bekannten Angriffen auf WebApplikationen (z. B. SQL-Injection, Shell-Injection, Cross-Site-Scripting) durch geeignete Maßnahmen zu begegnen. 
+### De-Mail spezifische Ergänzung
 
-Es müssen alle Ein- und Ausgaben durch die Web-Applikation validiert werden. So muss vermieden werden, dass Metazeichen zu den Subsystemen weitergeleitet werden. 
+Der DMDA hat ein Archivierungskonzept zu erstellen, in dem insbesondere die dauerhafte Archivierung von Protokollen und anderen Betriebsdaten, die durch einen De-Mail-Dienst entstehen, berücksichtigt werden muss.
 
-Zudem dürfen von der Web-Applikation keine detaillierten, systemspezifischen Fehlermeldungen an den Nutzer-Client weitergegeben werden. Interne Zustandsinformationen sollen ebenfalls an den Nutzer nicht übermittelt werden. 
+Vgl. TR De-Mail:
 
-Zudem ist durch geeignete Maßnahmen sicherzustellen, dass durch Nutzer nur auf die öffentlichen Verzeichnisse des Webservers zugegriffen werden kann. 
+• [TR DM IS GS] 6.1.1 Archivierungskonzept
 
-Ein Angreifer soll zudem keine Informationen über den verwendeten Webserver bekommen. Daher ist die Webserver-Identifizierung abzuschalten. 
+# 12.4 Protokollierung und Überwachung
 
-Die vom BSI herausgegebenen Best Practices [WebAppSec] sind zu berücksichtigen. 
+## 12.4.1 Ereignisprotokollierung
 
-## - Vgl. TR De Mail: 
+Die Maßnahme 12.4.1 der [27002] ist entsprechend anzuwenden.
 
-- [TR DM IS GS] 6.5.1 Schutz der Web-Applikation 
+De-Mail spezifische Umsetzungshinweise
 
-## 12.8.2 Web-Applikations-Firewall 
+Sicherheits-Logdaten:
 
-## - De Mail spezifsche Ergänzung 
+Alle sicherheitskritischen IT-Systeme müssen für den administrativen Zugriff und für Änderungen an der Konfiguration eine Protokollierungskomponente enthalten, die in der Lage ist, jedes der folgenden Ereignisse revisionsfähig zu protokollieren:
 
-Die Web-Applikation selbst ist durch eine hoch stabile Sicherheitskomponente für die WebApplikationssicherheit, die in den gesamten Datenverkehr zwischen den Nutzern und der Web-Applikation eingefügt wird, zu schützen. Dabei wird der gesamte Datenverkehr überwacht. 
+- Anmeldevorgänge am System (erfolgreiche und nicht erfolgreiche),
 
-Die Web-Applikations-Firewall gewährleistet einen zusätzlichen Schutz auf WebApplikationsebene. Damit entsteht hinter der Firewall ein zusätzlicher Sicherheitsbereich. Sämtliche Datenverbindungen in Richtung Portal- oder Web-Applikation werden in dieser Sicherheitsschleuse unterbrochen. Zugelassene Verbindungen werden permanent auf spezifische Datenstrukturen hin untersucht. Werden Angriffe erkannt, so erfolgt eine unmittelbare Unterbrechung der bestehenden Verbindung. Dies ist zu protokollieren. 
+• versuchter Zugriff auf eine der Rechteverwaltung unterliegende Komponente,
 
-## - Vgl. TR De Mail: 
+• alle Administrations-Verbindungsversuche.
 
-- [TR DM IS GS] 6.5.2 Web-Applikations-Firewall 
+Bei nicht erlaubten Verbindungsversuchen muss eine fest definierte Alarmmeldung ausgegeben werden.
 
-## 12.9 Datenbanksicherheit 
+Um unbefugtes teilweises oder komplettes Löschen von Daten zu verhindern und um entsprechende Nachweise zu führen, ist sicherzustellen, dass entsprechende Zugriffe durch das mit der Administration betraute Personal zuverlässig protokolliert werden.
 
-- De Mail spezifsche Ergänzung 
+Betriebs-Logdaten:
 
-Für den Datenbankserver gelten insbesondere folgende Mindestanforderungen: 
+Alle für den Betrieb und die Wartung relevanten Daten sollten erfasst werden, um beispielsweise auf Hardwareausfälle, Überlast-Situationen oder Fehler in der Anwendung geeignet reagieren zu können.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Vgl. TR De-Mail:
 
-34 
+• [TR DM IS GS] 6.3.8 Protokollierung
 
-Betriebssicherheit 12 
+## 12.4.2 Schutz von Protokollinformationen
 
-- Der Datenbank-Server muss im Datenbank-Netz des DMDA installiert werden. 
+Die Maßnahme 12.4.2 der [27002] ist entsprechend anzuwenden.
 
-- Die Kommunikationsverbindungen zum Datenbank-Server müssen durch die Firewall, insbesondere durch ein Application-Level-Gateway entsprechend abgesichert werden. 
+De-Mail spezifische Umsetzungshinweise
 
-- Die Administration des Datenbankrechners, des Datenbanksystems und die Pflege der Daten in der Datenbank dürfen nur über das Management-Netz erfolgen. 
+<!-- page: 30 -->
 
-- Auf der Ebene der Datenbank sind nur die unabdingbar notwendigen Berechtigungen einzurichten. 
+Um unbefugtes teilweises oder komplettes Löschen von Sicherheits-Logdaten zu verhindern und um entsprechende Nachweise zu führen, ist sicherzustellen, dass entsprechende Zugriffe durch das mit der Administration betraute Personal zuverlässig protokolliert werden.
 
-- Zugriffe aus anderen Datenbanken auf die betrachtete Datenbank sind wirksam zu unterbinden. 
+## Vgl. TR De-Mail:
 
-- Die Datenbankanwendung muss über geeignete Mechanismen eine sichere Identifikation und Authentisierung der Benutzer ermöglichen. 
+• [TR DM IS GS] 6.3.8 Protokollierung
 
-- Der unbefugte Zugriff auf vertrauliche Daten ist wirksam zu unterbinden. 
+## 12.4.3 Administrator- und Betreiberprotokoll
 
-- Die Datenbank-Anwendung muss eine Rollentrennung zwischen Administrator und Revisor unterstützen. Der Revisor darf als Einziger über die Berechtigung verfügen, die Protokolldateien auszuwerten und zu löschen. 
+Die Maßnahme 12.4.3 der [27002] ist entsprechend anzuwenden.
 
-- Zum Schutz der Datenbankintegrität muss die Datenbank-Software über ein vollständiges Transaktionssystem verfügen, welches dem ACID-Prinzip genügt. 
+### De-Mail spezifische Umsetzungshinweise
 
-- Die Datenbank ist in das Datensicherungskonzept mit einzubeziehen. 
+Die Prozesse im Umgang mit den IT-Systemen des DMDA (Installation, Konfiguration, Administration) sind zu dokumentieren und nachzuweisen. Entsprechend der Dokumentation hat die sichere Installation, Konfiguration und Administration der eingesetzten IT-Systeme zu erfolgen. Die für die Mitarbeiter verfügbaren Dokumente zur Durchführung von Prozessen, Checklisten und Verfahrensanweisungen, sowie Handbücher sind in Zusammenarbeit mit den Mitarbeitern und insbes. des IT-Sicherheitsbeauftragten zu erstellen. Die Dokumentation muss möglichst einfach nachzuvollziehen zu sein.
 
-Die Regelungen für die Überwachungs- und Kontrollmechanismen sind explizit im ITSicherheitskonzept festzulegen. 
+## Vgl. TR De-Mail:
 
-- Vgl. TR De Mail: 
+• [TR DM IS GS] 6.1.9 Dokumentation der Administrationsprozesse
 
-- [TR DM IS GS] 6.6.1 Anforderungen an die Datenbank 
+## 12.4.4 Zeitsynchronisation
 
-## 12.10 Öffentlicher Verzeichnisdienst (ÖVD) 
+Die Maßnahme 12.4.4 der [27002] ist entsprechend anzuwenden.
 
-- De Mail spezifsche Ergänzung 
+### De-Mail spezifische Umsetzungshinweise
 
-Es darf ausschließlich der Applikationsserver Schreibrechte auf den ÖVD haben. 
+Zeitquelle für den Zeitservice ist die gesetzliche Zeit (MEZ/MESZ), die von der Physikalisch-Technischen Bundesanstalt (PTB) als UTC (PTB) + 1 (2) realisiert und verbreitet (DFC77, Telefonzeitdienst der PTB, NTP) wird.
 
-Alle Schreibzugriffe auf den ÖVD werden protokolliert. Bei Schreibzugriffen, die nicht durch den Server erfolgen, muss eine Alarmierung durch das Protokollierungssystem erfolgen. 
+Folgende Anforderungen werden an den Zeitservice bei De-Mail gestellt:
 
-Alle Berechtigungsänderungen auf dem ÖVD werden protokolliert. Bei Änderungen muss eine Alarmierung durch das Protokollierungssystem erfolgen. 
+- Die Uhrzeiten aller im De-Mail-System eingesetzten Komponenten sind über einen dedizierten Zeitserver, der über die oben geforderte gesetzliche Zeit verfügt, zu synchronisieren.
 
-Die Betriebssysteme und die Anwendungssoftware der IT-Systeme, die den öffentlichen Verzeichnisdienst für den jeweiligen De-Mail-Dienst zur Verfügung stellen, sind durch den Administrator regelmäßig, mindestens einmal täglich, auf Integrität zu überprüfen. 
+• Die Synchronisierung muss über gesicherte Kanäle erfolgen.
 
-Es dürfen ausschließlich authentisierte De-Mail-Nutzer eine Verzeichnisdienstanfrage durchführen können. 
+- Die Zeit wird über das separate Management-Netz verbreitet. Das Management-Netz dient unabhängig vom Netz der Nutzdaten der Administration der Systeme. Die Administration darf nur über dieses Netz möglich sein.
 
-## - Vgl. TR De Mail: 
+• Die Zeitinformation, die der Zeitserver zur Verfügung stellt, darf max. 1 Sekunde von der gesetzlichen Zeit abweichen.
 
-- [TR DM BInfra Si] 5.1.2 ÖVD 
+- Durch geeignete technische Maßnahmen ist sicherzustellen, dass die Zeit des Zeitservers nicht manipuliert werden kann. Es ist auch sicherzustellen, dass Manipulationen am Zeitsignal sicher erkannt werden. Dies kann beispielsweise durch den Abgleich mit der Systemzeit eines Referenzsystems erfolgen.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 31 -->
 
-35 
+- Die Betriebssysteme und die Anwendungssoftware der IT-Systeme, die den Zeitservice für die jeweilige De-Mail-Infrastruktur zur Verfügung stellen, sind durch den Administrator regelmäßig, mindestens einmal täglich, auf Integrität zu überprüfen.
 
-12 Betriebssicherheit 
+## Vgl. TR De-Mail:
 
-## 12.11 Administration des DNS 
+• [TR DM BInfra Si] 5.1.1 Zeitservice
 
-## - De Mail spezifsche Ergänzung 
+# 12.5 Kontrolle von Betriebssoftware
 
-Die Einträge im DNS-Server sind regelmäßig auf ihre Korrektheit zu prüfen. Es sollte DNSSEC zum Einsatz kommen. 
+## 12.5.1 Installation von Software auf betrieblichen Systemen
 
-## - Vgl. TR De Mail: 
+Die Maßnahme 12.5.1 der [27002] ist entsprechend anzuwenden.
 
-- [TR DM BInfra Si] 5.2 Administration des DNS 
+### De-Mail spezifische Umsetzungshinweise
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Die eingesetzten IT-Systeme sind sicher zu installieren und zu betreiben. Dabei sind insbesondere die Hinweise des jeweiligen Herstellers zu berücksichtigen.
 
-36 
+Soweit zertifizierte IT-Systeme zum Einsatz kommen, sind die Auflagen hinsichtlich der Anforderungen an die Einsatzumgebung einzuhalten.
 
-Sicherheit in der Kommunikation 13 
+Alle IT-Systeme sind auf der Grundlage gehärteter Betriebssysteme zu installieren und zu betreiben. Hinsichtlich der verwendeten Betriebssysteme bedeutet dies, dass diese minimal zu installieren sind. Insbesondere sind alle nicht benötigten Dienste zu deaktivieren. Sie sind zudem zu deinstallieren, sofern dies das jeweilige Betriebssystem zulässt. Alle nicht benötigte Software darf nicht installiert werden bzw. ist zuverlässig zu deinstallieren.
 
-## 13 Sicherheit in der Kommunikation 
+Vor Inbetriebnahme sind die Systeme ausgiebig auf Funktionalität zu testen. Ein besonderer Fokus muss dabei auf den Sicherheitsfunktionen liegen. Hierzu ist ein gesondertes Testkonzept zu erstellen. Die Ergebnisse der Tests sind nachvollziehbar zu dokumentieren. Dies gilt entsprechend nach der Installation von Patches und Updates.
 
-## 13.1 Netzwerksicherheitsmanagement 
+Es gilt der Grundsatz der minimalen Rechtevergabe für Benutzer; d. h. es dürfen nur die für die Aufgabenerfüllung absolut notwendigen Rechte vergeben werden. Die Rechtevergabe ist zu dokumentieren und zu begründen.
 
-## 13.1.1 Netzwerkkontrollen 
+Durch geeignete Maßnahmen (beispielsweise Einstellung im BIOS) ist zu erzwingen, dass ein Systemstart nur vom Standard-Laufwerk aus erfolgt.
 
-Die Maßnahme 13.1.1 der [27002] ist entsprechend anzuwenden. 
+Das Betriebssystem oder die jeweilige Applikation müssen so konfiguriert werden, dass die im Rahmen des IT-Sicherheitskonzepts festgelegten Authentisierungsmechanismen genutzt werden müssen.
 
-## - De Mail spezifsche Umsetzungshinweise 
+Durch geeignete technische Maßnahmen ist sicherzustellen, dass die Anmeldung eines Berechtigten an einem für De-Mail betriebenen IT-Systems nicht durch einen Unbefugten missbraucht werden kann. Daher ist sicherzustellen, dass, sofern der angemeldete Berechtigte seinen Arbeitsplatz auch nur kurzfristig verlässt, das betroffene IT-System für weitere Zugriffe gesperrt wird. Die Sperre darf nur aufgehoben werden, wenn eine erneute Authentisierung gegenüber dem IT-System erfolgt.
 
-Die Trennung der Sicherheitszonen muss durch ein Firewall-System erfolgen. Das FirewallSystem muss dem Stand von Wissenschaft und Technik entsprechen. Es muss aus einer Kombination von Paktetfiltern und Applikation-Level-Gateway bestehen. 
+### Vgl. TR De-Mail
 
-Das Firewallsystem ist so sicher zu betreiben, dass unbefugte Zugriffe auf die dahinter liegenden IT-Systeme von außerhalb wirksam unterbunden werden. 
+- [TR DM IS GS] 6.3.4 Sichere Installation und sicherer Betrieb der eingesetzten IT-Systeme
 
-Für das System ist ein Betriebshandbuch zu führen. Die Konfiguration sowie das Patchlevel sind zu dokumentieren. Änderungen an der Hard- und Software dürfen erst in Betrieb genommen werden, wenn zuvor die Funktionalität entsprechend getestet wurde. 
+<!-- page: 32 -->
 
-Die anfallenden Protokolle sind regelmäßig, mindestens aber einmal täglich, zu überprüfen. Auf erkannte Angriffsversuche ist angemessen zu reagieren. 
+# 12.5.2 Integritätsschutz für IT-Systeme
 
-Die Wirksamkeit des Firewall-Systems ist regelmäßig durch Penetrationstests zu überprüfen. Empfohlene Einzelanforderungen sind in [WebAppsec] zu finden. 
+## De-Mail spezifische Ergänzung
 
-Nicht authentifizierte sowie direkte Verbindungsversuche auf interne Systeme sind zu blockieren. 
+Alle für De-Mail betriebenen sicherheitskritischen IT-Systeme sind regelmäßig, mindestens einmal wöchentlich, mit geeigneten technischen Maßnahmen auf Integrität zu prüfen. Die Prüfung und das Ergebnis sind zuverlässig zu dokumentieren.
 
-## - Vgl. TR De Mail: 
+Sofern bei einer solchen Prüfung festgestellt wird, dass die Integrität des Systems verletzt wurde, sind unverzüglich geeignete Gegenmaßnahmen zu ergreifen. Hierzu ist präventiv ein entsprechender Ablaufplan, beispielsweise in Form einer Checkliste, zu erstellen.
 
-- [TR DM IS GS] 6.4.2 Firewall-System (Sicherheitsgateway) 
+## Vgl. TR De-Mail
 
-- [TR DM IS GS] 6.4.3 Kommunikationsverbindungen 
+• [TR DM IS GS] 6.3.6 Integritätsschutz für IT-Systeme
 
-Die eingesetzte Firewall-Technik muss im Hinblick auf den Aspekt Informationsflusskontrolle und korrekte Umsetzung eines Regelwerks zur Informationsflusskontrolle möglichst mindestens nach CC EAL 3 evaluiert und zertifiziert sein. 
+# 12.6 Technisches Schwachstellenmanagement
 
-## - Vgl. TR De Mail: 
+## 12.6.1 Management technischer Schwachstellen
 
-- [TR DM IS GS] 6.1.10 Anforderungen an einzusetzende Hardware und Software 
+Die Maßnahme 12.6.1 der [27002] ist entsprechend anzuwenden.
 
-## 13.1.2 Sicherheit von Netzwerkdiensten 
+### De-Mail spezifische Umsetzungshinweise
 
-Die Maßnahme 13.1.2 der [27002] ist entsprechend anzuwenden. 
+Es ist sicherzustellen, dass alle relevanten Sicherheitspatches installiert werden. Vor der Installation sind die im Rahmen des Changemanagements entwickelten Regeln zu beachten.
 
-## - De Mail spezifsche Umsetzungshinweise 
+Sofern sicherheitszertifizierte IT-Systeme zum Einsatz kommen gilt folgendes:
 
-Der DMDA hat durch den Betrieb eines Intrusion Detection Systems (IDS), das dem Stand von Wissenschaft und Technik entspricht, sicherzustellen, dass Angriffe auf das De-Mail-Portal zuverlässig entdeckt werden. Es ist zudem durch geeignete organisatorische und technische Maßnahmen sicherzustellen, dass bei sicherheitskritischen Angriffen eine zuverlässige 
+- Sofern ein relevanter Patch bereits Gegenstand einer Re-Evaluierung war, so hat auch hier nach erfolgtem Freigabeverfahren die unverzügliche Installation zu erfolgen.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- Sofern ein Sicherheitspatch noch nicht Gegenstand der Re-Evaluierung war, ist durch das IT-Management zu entscheiden, wie zu verfahren ist. Dabei sind die möglichen Risiken gegeneinander abzuwägen. Das Ergebnis dieser Abwägung ist zu dokumentieren und umzusetzen.
 
-37 
+## Vgl. TR De-Mail
 
-13 Sicherheit in der Kommunikation 
+• [TR DM IS GS] 6.3.3 Aktualität der Software
 
-unverzügliche Alarmierung erfolgt und unverzüglich angemessen auf einen solchen Angriff reagiert wird. 
+## 12.6.2 Beschränkungen der Software-Installation
 
-## - Vgl. TR De Mail: 
+Die Maßnahme 12.6.2 der [27002] ist entsprechend anzuwenden.
 
-- [TR DM IS GS] 6.4.4 Intrusion Detection System 
+# 12.7 Auswirkungen von Audits auf Informationssysteme
 
-## 13.1.3 Trennung in Netzwerken 
+## 12.7.1 Kontrollen für Audits von Informationssystemen
 
-Die Maßnahme 13.1.3 der [27002] ist entsprechend anzuwenden. 
+Die Maßnahme 12.7.1 der [27002] ist entsprechend anzuwenden.
 
-## - De Mail spezifsche Umsetzungshinweise 
+<!-- page: 33 -->
 
-Die sicherheitskritischen IT-Systeme dürfen nur über ein separates Management-Netz administriert werden. Das Management-Netz muss vor Zugriffen aus anderen Netzen geschützt sein. 
+# 12.8 Web-Applikationen
 
-Ferner muss das DMDA-Netzwerk in Sicherheitszonen eingeteilt werden. Das externe Netz ist vom internen Netz zu trennen und in bedarfsorientierte Netzbereiche aufzuteilen: 
+## 12.8.1 Schutz der Web-Applikation
 
-- Daten-Netz 
+### De-Mail spezifische Ergänzung
 
-- Internes Netz 
+Die Web-Applikation ist durch geeignete Maßnahmen gegen unbefugte Zugriffe aus dem Internet und dem Intranet zu schützen. Zudem ist den aktuell bekannten Angriffen auf Web-Applikationen (z. B. SQL-Injection, Shell-Injection, Cross-Site-Scripting) durch geeignete Maßnahmen zu begegnen.
 
-- Externes Netz 
+Es müssen alle Ein- und Ausgaben durch die Web-Applikation validiert werden. So muss vermieden werden, dass Metazeichen zu den Subsystemen weitergeleitet werden.
 
-## - Vgl. TR De Mail: 
+Zudem dürfen von der Web-Applikation keine detaillierten, systemspezifischen Fehlermeldungen an den Nutzer-Client weitergegeben werden. Interne Zustandsinformationen sollen ebenfalls an den Nutzer nicht übermittelt werden.
 
-- [TR DM IS GS] 6.3.1 Einsatz eines Management Netzes 
+Zudem ist durch geeignete Maßnahmen sicherzustellen, dass durch Nutzer nur auf die öffentlichen Verzeichnisse des Webservers zugegriffen werden kann.
 
-- [TR DM IS GS] 6.4.1 Sicherheitszonen 
+Ein Angreifer soll zudem keine Informationen über den verwendeten Webserver bekommen. Daher ist die Webserver-Identifizierung abzuschalten.
 
-## 13.2 Informationsübertragung 
+Die vom BSI herausgegebenen Best Practices [WebAppSec] sind zu berücksichtigen.
 
-Die Maßnahmenziele sowie die Inhalte der [27002] Kapitel 13.2 sind entsprechend anzuwenden. 
+### Vgl. TR De-Mail:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• [TR DM IS GS] 6.5.1 Schutz der Web-Applikation
 
-38 
+## 12.8.2 Web-Applikations-Firewall
 
-Anschaffung, Entwicklung und Instandhaltung von Systemen 14 
+### De-Mail spezifische Ergänzung
 
-## 14 Anschaffung, Entwicklung und Instandhaltung von Systemen 
+Die Web-Applikation selbst ist durch eine hoch stabile Sicherheitskomponente für die Web-Applikationssicherheit, die in den gesamten Datenverkehr zwischen den Nutzern und der Web-Applikation eingefügt wird, zu schützen. Dabei wird der gesamte Datenverkehr überwacht.
 
-## 14.1 Sicherheitsanforderungen für Informationssysteme 
+Die Web-Applikations-Firewall gewährleistet einen zusätzlichen Schutz auf Web-Applikationsebene. Damit entsteht hinter der Firewall ein zusätzlicher Sicherheitsbereich. Sämtliche Datenverbindungen in Richtung Portal- oder Web-Applikation werden in dieser Sicherheitsschleuse unterbrochen. Zugelassene Verbindungen werden permanent auf spezifische Datenstrukturen hin untersucht. Werden Angriffe erkannt, so erfolgt eine unmittelbare Unterbrechung der bestehenden Verbindung. Dies ist zu protokollieren.
 
-## 14.1.1 Analyse und Spezifikation von Sicherheitsanforderungen 
+### Vgl. TR De-Mail:
 
-Die Maßnahme 14.1.1 der [27002] ist entsprechend anzuwenden. 
+• [TR DM IS GS] 6.5.2 Web-Applikations-Firewall
 
-## - De Mail spezifsche Umsetzungshinweise 
+# 12.9 Datenbanksicherheit
 
-Der Leitgedanke der De-Mail-Konzeption ist die Bereitstellung eines sicheren Kommunikationsraumes. Ein De-Mail-Dienst muss eine sichere Anmeldung, Nutzung eines PVD für sichere elektronische Post sowie die Nutzung eines ÖVD ermöglichen. Innerhalb des Kommunikationsraumes sind insbesondere folgende Grundwerte zu gewährleisten: 
+## De-Mail spezifische Ergänzung
 
-- Verfügbarkeit 
+Für den Datenbankserver gelten insbesondere folgende Mindestanforderungen:
 
-   - von Dienstleistungen, Funktionen eines IT-Systems, IT-Anwendungen oder ITNetzen oder auch von Informationen ist vorhanden, wenn diese den Benutzern jederzeit stets wie gewünscht (mit Ausnahme zumutbarer Ausfallzeiten) zur Verfügung stehen. 
+<!-- page: 34 -->
 
-- Vertraulichkeit 
+• Der Datenbank-Server muss im Datenbank-Netz des DMDA installiert werden.
 
-   - ist der Schutz vor unbefugter Preisgabe von Informationen. Vertrauliche Daten und Informationen dürfen ausschließlich Befugten in der zulässigen Weise zugänglich gemacht werden. 
+• Die Kommunikationsverbindungen zum Datenbank-Server müssen durch die Firewall, insbesondere durch ein Application-Level-Gateway entsprechend abgesichert werden.
 
-- Integrität 
+• Die Administration des Datenbankrechners, des Datenbanksystems und die Pflege der Daten in der Datenbank dürfen nur über das Management-Netz erfolgen.
 
-   - im engeren Sinne bezeichnet die Sicherstellung der Korrektheit (Unversehrtheit) von Daten und der korrekten Funktionsweise von Systemen. Wenn der Begriff Integrität auf "Daten" angewendet wird, drückt er aus, dass die Daten vollständig und unverändert sind. In der Informationstechnik wird er in der Regel aber weiter gefasst und auf "Informationen" angewendet. Der Begriff "Informationen" wird dabei für Daten verwendet, denen je nach Zusammenhang bestimmte Attribute wie z. B. Autor oder Zeitpunkt der Erstellung zugeordnet werden können. Der Verlust der Integrität von Informationen kann daher bedeuten, dass diese unerlaubt verändert, Angaben zum Autor verfälscht oder Zeitangaben zur Erstellung manipuliert wurden. 
+- Auf der Ebene der Datenbank sind nur die unabdingbar notwendigen Berechtigungen einzurichten.
 
-Bei De-Mail ist eine nutzenorientierte Datenhaltung zu realisieren. Eine strikte Trennung der Nutzer ist erforderlich, um zu verhindern, dass diese gegenseitigen Einblick in ihre Daten erhalten können. 
+- Zugriffe aus anderen Datenbanken auf die betrachtete Datenbank sind wirksam zu unterbinden.
 
-Den Sicherheitsanker in De-Mail bildet das De-Mail-Konto. Ein De-Mail-Konto ist ein Bereich in einem De-mail-Dienst, der einem Nutzer so zugeordnet ist, dass er nur von ihm genutzt werden kann. Der DMDA hat durch technische Mittel sicherzustellen, dass nur der diesem DeMail-Konto zugeordnete Nutzer Zugang zu dem ihm zugeordneten De-Mail-Konto erlangen 
+• Die Datenbankanwendung muss über geeignete Mechanismen eine sichere Identifikation und Authentisierung der Benutzer ermöglichen.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• Der unbefugte Zugriff auf vertrauliche Daten ist wirksam zu unterbinden.
 
-39 
+• Die Datenbank-Anwendung muss eine Rollentrennung zwischen Administrator und Revisor unterstützen. Der Revisor darf als Einziger über die Berechtigung verfügen, die Protokolldateien auszuwerten und zu löschen.
 
-14 Anschaffung, Entwicklung und Instandhaltung von Systemen 
+- Zum Schutz der Datenbankintegrität muss die Datenbank-Software über ein vollständiges Transaktionssystem verfügen, welches dem ACID-Prinzip genügt.
 
-kann. Das De-Mail-Konto verwaltet die Zugangsberechtigung zum De-Mail-Dienst und damit die Berechtigung, die weiteren De-Mail-Dienste zu nutzen und auf Nutzerdaten zugreifen zu können. Sämtliches Handeln eines Nutzers ist unmittelbar mit dem De-Mail-Konto verbunden und lässt sich immer darauf zurückführen. 
+• Die Datenbank ist in das Datensicherungskonzept mit einzubeziehen.
 
-Um im De-Mail-Verbund handeln zu können, muss ein Nutzer sich am De-Mail-Dienst anmelden. 
+Die Regelungen für die Überwachungs- und Kontrollmechanismen sind explizit im IT-Sicherheitskonzept festzulegen.
 
-## **Übergreifende Aspekte** 
+# Vgl. TR De-Mail:
 
-Daraus ergeben sich die im Folgenden beschriebenen übergreifenden Sicherheitsziele und Anforderungen. Diese Ziele gelten für De-Mail mit allen Diensten, die darin betrieben werden. Ergänzend sind die zu den einzelnen Diensten spezifisch definierten Anforderungen zu berücksichtigen. 
+• [TR DM IS GS] 6.6.1 Anforderungen an die Datenbank
 
-## **Wahrung der Vertraulichkeit** 
+# 12.10 Öffentlicher Verzeichnisdienst (ÖVD)
 
-Die Wahrung der Vertraulichkeit der gespeicherten und zu übertragenden Daten ist durch geeignete organisatorische und technische Maßnahmen sicherzustellen. 
+## De-Mail spezifische Ergänzung
 
-Dies beinhaltet insbesondere: 
+Es darf ausschließlich der Applikationsserver Schreibrechte auf den ÖVD haben.
 
-- Vermeidung unbefugten Zutritts, 
+Alle Schreibzugriffe auf den ÖVD werden protokolliert. Bei Schreibzugriffen, die nicht durch den Server erfolgen, muss eine Alarmierung durch das Protokollierungssystem erfolgen.
 
-- Verhinderung des unbefugten Zugangs, 
+Alle Berechtigungsänderungen auf dem ÖVD werden protokolliert. Bei Änderungen muss eine Alarmierung durch das Protokollierungssystem erfolgen.
 
-- Verhinderung des unbefugten Zugriffs auf sensible Daten und 
+Die Betriebssysteme und die Anwendungssoftware der IT-Systeme, die den öffentlichen Verzeichnisdienst für den jeweiligen De-Mail-Dienst zur Verfügung stellen, sind durch den Administrator regelmäßig, mindestens einmal täglich, auf Integrität zu überprüfen.
 
-- verschlüsselte Speicherung und Transport der Daten. 
+Es dürfen ausschließlich authentisierte De-Mail-Nutzer eine Verzeichnisdienstanfrage durchführen können.
 
-## **Wahrung der Integrität** 
+## Vgl. TR De-Mail:
 
-Durch geeignete Maßnahmen ist sicherzustellen, dass Daten nicht unbemerkt verändert werden können. Dies betrifft die Daten, die beim DMDA gespeichert sind und die Daten, die zwischen zwei DMDA übertragen werden. Sofern unbefugte Veränderungen erfolgen, müssen diese feststellbar sein. Die Konfiguration von Diensten und Systemen darf ebenfalls nicht unbefugt verändert werden. 
+• [TR DM BInfra Si] 5.1.2 ÖVD
 
-## **Sicherstellung der Verfügbarkeit** 
+<!-- page: 35 -->
 
-Durch geeignete Maßnahmen ist sicherzustellen, dass eine Verfügbarkeit von 99,5 % pro Jahr gewährleistet wird. Ein Ausfall bis zu 24 Stunden, im Falle eines katastrophalen Ereignisses bis zu 72 Stunden ist hinnehmbar. 
+# 12.11 Administration des DNS
 
-Bei längerfristigen geplanten Ausfallzeiten von mehr als drei Stunden sind die Nutzer rechtzeitig im voraus zu informieren. 
+## De-Mail spezifische Ergänzung
 
-## **Aufrechterhaltung des IT-Sicherheitsniveaus** 
+Die Einträge im DNS-Server sind regelmäßig auf ihre Korrektheit zu prüfen. Es sollte DNSSEC zum Einsatz kommen.
 
-Die Aufrechterhaltung des notwendigen IT-Sicherheitsniveaus ist durch den DMDA geeignet sicherzustellen. Zu diesem Zweck ist die Einhaltung und Fortschreibung des ITSicherheitskonzepts sicherzustellen. 
+### Vgl. TR De-Mail:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• [TR DM BInfra Si] 5.2 Administration des DNS
 
-40 
+<!-- page: 36 -->
 
-Anschaffung, Entwicklung und Instandhaltung von Systemen 14 
+# 13 Sicherheit in der Kommunikation
 
-## **Korrekte Authentisierung** 
+## 13.1 Netzwerksicherheitsmanagement
 
-Der DMDA muss sicherstellen, dass die Authentisierung der Nutzer gemäß den Anforderungen aus [TR DM ACM FU] zuverlässig und mit dem jeweils vorgegebenen Authentisierungsniveau erfolgt. 
+### 13.1.1 Netzwerkkontrollen
 
-## **Anforderungen an einzusetzende Hard- und Software** 
+Die Maßnahme 13.1.1 der [27002] ist entsprechend anzuwenden.
 
-Der eingesetzte Authentisierungsserver muss im Hinblick auf die korrekte Implementierung der Authentisierungsverfahren und der Kryptoalgorithmen dem aktuellen Stand der Technik entsprechen. 
+#### De-Mail spezifische Umsetzungshinweise
 
-Der DMDA muss sich in geeigneter Weise von der Korrektheit der Implementierung der o.g. Verfahren und Algorithmen überzeugen. 
+Die Trennung der Sicherheitszonen muss durch ein Firewall-System erfolgen. Das Firewall-System muss dem Stand von Wissenschaft und Technik entsprechen. Es muss aus einer Kombination von Pakteftiltern und Applikation-Level-Gateway bestehen.
 
-Der CSP des DMDA muss im Hinblick auf die korrekte Implementierung der verwendeten Kryptoalgorithmen und den Zugriffsschutz auf geheime Schlüssel dem Stand von Wissenschaft und Technik entsprechen. 
+Das Firewallsystem ist so sicher zu betreiben, dass unbefugte Zugriffe auf die dahinter liegenden IT-Systeme von außerhalb wirksam unterbunden werden.
 
-- Vgl. TR De Mail: 
+Für das System ist ein Betriebshandbuch zu führen. Die Konfiguration sowie das Patchlevel sind zu dokumentieren. Änderungen an der Hard- und Software dürfen erst in Betrieb genommen werden, wenn zuvor die Funktionalität entsprechend getestet wurde.
 
-- [TR DM IS GS] 5.1 Vorbemerkungen 
+Die anfallenden Protokolle sind regelmäßig, mindestens aber einmal täglich, zu überprüfen. Auf erkannte Angriffsversuche ist angemessen zu reagieren.
 
-- [TR DM IS GS] 5.2 Übergreifende Aspekte 
+Die Wirksamkeit des Firewall-Systems ist regelmäßig durch Penetrationstests zu überprüfen.
 
-- [TR DM IS GS] 6.1.10 Anforderungen an einzusetzende Hardware und Software 
+Empfohlene Einzelanforderungen sind in [WebAppsec] zu finden.
 
-## 14.1.2 Sicherung von Anwendungsdiensten in öffentlichen Netzen 
+Nicht authentifizierte sowie direkte Verbindungsversuche auf interne Systeme sind zu blockieren.
 
-Die Maßnahme 14.1.2 der [27002] ist entsprechend anzuwenden. 
+#### Vgl. TR De-Mail:
 
-## 14.1.3 Schutz von Transaktionen im Zusammenhang mit Anwendungsdiensten 
+• [TR DM IS GS] 6.4.2 Firewall-System (Sicherheitsgateway)
 
-Die Maßnahme 14.1.3 der [27002] ist entsprechend anzuwenden. 
+• [TR DM IS GS] 6.4.3 Kommunikationsverbindungen
 
-## 14.2 Sicherheit in Entwicklungs- und Unterstützungsprozessen 
+Die eingesetzte Firewall-Technik muss im Hinblick auf den Aspekt Informationsflusskontrolle und korrekte Umsetzung eines Regelwerks zur Informationsflusskontrolle möglichst mindestens nach CC EAL 3 evaluiert und zertifiziert sein.
 
-Die Maßnahmenziele sowie die Inhalte der [27002] Kapitel 14.2 sind entsprechend anzuwenden. 
+#### Vgl. TR De-Mail:
 
-## 14.3 Prüfdaten 
+• [TR DM IS GS] 6.1.10 Anforderungen an einzusetzende Hardware und Software
 
-Die Maßnahmenziele sowie die Inhalte der [27002] Kapitel 14.3 sind entsprechend anzuwenden. 
+### 13.1.2 Sicherheit von Netzwerkdiensten
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Die Maßnahme 13.1.2 der [27002] ist entsprechend anzuwenden.
 
-41 
+#### De-Mail spezifische Umsetzungshinweise
 
-15 Lieferantenbeziehungen 
+Der DMDA hat durch den Betrieb eines Intrusion Detection Systems (IDS), das dem Stand von Wissenschaft und Technik entspricht, sicherzustellen, dass Angriffe auf das De-Mail-Portal zuverlässig entdeckt werden. Es ist zudem durch geeignete organisatorische und technische Maßnahmen sicherzustellen, dass bei sicherheitskritischen Angriffen eine zuverlässige
 
-## 15 Lieferantenbeziehungen 
+<!-- page: 37 -->
 
-Die Maßnahmenziele sowie die Inhalte der [27002] Kapitel 15 sind entsprechend anzuwenden. 
+unverzügliche Alarmierung erfolgt und unverzüglich angemessen auf einen solchen Angriff reagiert wird.
 
-## - De Mail spezifsche Umsetzungshinweise 
+## Vgl. TR De-Mail:
 
-Sofern wesentliche Bereiche des IT-Verbunds (Infrastruktur, Personal) ausgelagert werden, sind weitere Anforderungen zu berücksichtigen. 
+• [TR DM IS GS] 6.4.4 Intrusion Detection System
 
-## - Vgl. TR De Mail: 
+## 13.1.3 Trennung in Netzwerken
 
-- [TR DM M Si] 3.3.4 Modellierung 
+Die Maßnahme 13.1.3 der [27002] ist entsprechend anzuwenden.
 
-Anmerkung: 
+## De-Mail spezifische Umsetzungshinweise
 
-Hier sind insbesondere die Prozesse bei den Identifizierungsdienstleistern und die von diesen an die DMDA übertragenen Informationen (Ident-Daten) zu betrachten. 
+Die sicherheitskritischen IT-Systeme dürfen nur über ein separates Management-Netz administriert werden. Das Management-Netz muss vor Zugriffen aus anderen Netzen geschützt sein.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Ferner muss das DMDA-Netzwerk in Sicherheitszonen eingeteilt werden. Das externe Netz ist vom internen Netz zu trennen und in bedarfsorientierte Netzbereiche aufzuteilen:
 
-42 
+- Daten-Netz
 
-Management von Informationssicherheitsvorfällen 16 
+- Internes Netz
 
-## 16 Management von Informationssicherheitsvorfällen 
+- Externes Netz
 
-## 16.1 Management von Informationssicherheitsvorfällen und Verbesserungen 
+## Vgl. TR De-Mail:
 
-## 16.1.1 Zuständigkeiten und Verfahren 
+• [TR DM IS GS] 6.3.1 Einsatz eines Management Netzes
 
-Die Maßnahme 16.1.1 der [27002] ist entsprechend anzuwenden. 
+• [TR DM IS GS] 6.4.1 Sicherheitszonen
 
-- De Mail spezifsche Umsetzungshinweise 
+# 13.2 Informationsübertragung
 
-In den festzulegenden Verfahren nach 16.1.1 Abschnitt b) ist der Kontakt zum BSI zu definieren. Es ist zu gewährleisten, dass entsprechende Meldungen an die nach De-Mail-Gesetz zuständige Behörde, das BSI, kommuniziert werden. Meldungen sind zu senden an 
+Die Maßnahmenziele sowie die Inhalte der [27002] Kapitel 13.2 sind entsprechend anzuwenden.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 38 -->
 
-Referat D24 
+## 14 Anschaffung, Entwicklung und Instandhaltung von Systemen
 
-Postfach 20 03 63 
+## 14.1 Sicherheitsanforderungen für Informationssysteme
 
-53133 Bonn 
+## 14.1.1 Analyse und Spezifikation von Sicherheitsanforderungen
 
-Mail-Adresse: referat-d24@bsi.bund.de oder referat-d24@bsi-bund.de-mail.de 
+Die Maßnahme 14.1.1 der [27002] ist entsprechend anzuwenden.
 
-## 16.1.2 Meldung von Informationssicherheitsereignissen 
+## De-Mail spezifische Umsetzungshinweise
 
-Die Maßnahme 16.1.2 der [27002] ist entsprechend anzuwenden. 
+Der Leitgedanke der De-Mail-Konzeption ist die Bereitstellung eines sicheren Kommunikationsraumes. Ein De-Mail-Dienst muss eine sichere Anmeldung, Nutzung eines PVD für sichere elektronische Post sowie die Nutzung eines ÖVD ermöglichen. Innerhalb des Kommunikationsraumes sind insbesondere folgende Grundwerte zu gewährleisten:
 
-## 16.1.3 Meldung von Informationssicherheitsschwachstellen 
+- Verfügbarkeit
 
-Die Maßnahme 16.1.3 der [27002] ist entsprechend anzuwenden. 
+- von Dienstleistungen, Funktionen eines IT-Systems, IT-Anwendungen oder IT-Netzen oder auch von Informationen ist vorhanden, wenn diese den Benutzern jederzeit stets wie gewünscht (mit Ausnahme zumutbarer Ausfallzeiten) zur Verfügung stehen.
 
-## 16.1.4 Bewertung von und Entscheidung über Informationssicherheitsereignisse 
+- Vertraulichkeit
 
-Die Maßnahme 16.1.4 der [27002] ist entsprechend anzuwenden. 
+- ist der Schutz vor unbefugter Preisgabe von Informationen. Vertrauliche Daten und Informationen dürfen ausschließlich Befugten in der zulässigen Weise zugänglich gemacht werden.
 
-## 16.1.5 Reaktion auf Informationssicherheitsvorfälle 
+- Integrität
 
-Die Maßnahme 16.1.5 der [27002] ist entsprechend anzuwenden. 
+im engeren Sinne bezeichnet die Sicherstellung der Korrektheit (Unversehrtheit) von Daten und der korrekten Funktionsweise von Systemen. Wenn der Begriff Integrität auf "Daten" angewendet wird, drückt er aus, dass die Daten vollständig und unverändert sind. In der Informationstechnik wird er in der Regel aber weiter gefasst und auf "Informationen" angewendet. Der Begriff "Informationen" wird dabei für Daten verwendet, denen je nach Zusammenhang bestimmte Attribute wie z. B. Autor oder Zeitpunkt der Erstellung zugeordnet werden können. Der Verlust der Integrität von Informationen kann daher bedeuten, dass diese unerlaubt verändert, Angaben zum Autor verfälscht oder Zeitangaben zur Erstellung manipuliert wurden.
 
-- De Mail spezifsche Umsetzungshinweise 
+Bei De-Mail ist eine nutzenorientierte Datenhaltung zu realisieren. Eine strikte Trennung der Nutzer ist erforderlich, um zu verhindern, dass diese gegenseitigen Einblick in ihre Daten erhalten können.
 
-Informationssicherheitsvorfälle müssen an das BSI (Kontaktdaten siehe 16.1.1) gemeldet werden. 
+Den Sicherheitsanker in De-Mail bildet das De-Mail-Konto. Ein De-Mail-Konto ist ein Bereich in einem De-mail-Dienst, der einem Nutzer so zugeordnet ist, dass er nur von ihm genutzt werden kann. Der DMDA hat durch technische Mittel sicherzustellen, dass nur der diesem De-Mail-Konto zugeordnete Nutzer Zugang zu dem ihm zugeordneten De-Mail-Konto erlangen
 
-## 16.1.6 Erkenntnisse aus Informationssicherheitsvorfällen 
+<!-- page: 39 -->
 
-Die Maßnahme 16.1.6 der [27002] ist entsprechend anzuwenden. 
+kann. Das De-Mail-Konto verwaltet die Zugangsberechtigung zum De-Mail-Dienst und damit die Berechtigung, die weiteren De-Mail-Dienste zu nutzen und auf Nutzerdaten zugreifen zu können. Sämtliches Handeln eines Nutzers ist unmittelbar mit dem De-Mail-Konto verbunden und lässt sich immer darauf zurückführen.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Um im De-Mail-Verbund handeln zu können, muss ein Nutzer sich am De-Mail-Dienst anmelden.
 
-43 
+# Übergreifende Aspekte
 
-16 Management von Informationssicherheitsvorfällen 
+Daraus ergeben sich die im Folgenden beschriebenen übergreifenden Sicherheitsziele und Anforderungen. Diese Ziele gelten für De-Mail mit allen Diensten, die darin betrieben werden. Ergänzend sind die zu den einzelnen Diensten spezifisch definierten Anforderungen zu berücksichtigen.
 
-## 16.1.7 Sammeln von Beweismaterial 
+# Wahrung der Vertraulichkeit
 
-Die Maßnahme 16.1.7 der [27002] ist entsprechend anzuwenden. 
+Die Wahrung der Vertraulichkeit der gespeicherten und zu übertragenden Daten ist durch geeignete organisatorische und technische Maßnahmen sicherzustellen.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Dies beinhaltet insbesondere:
 
-44 
+• Vermeidung unbefugten Zutritts,
 
-Informationssicherheitsaspekte des Betriebskontinuitätsmanagements 17 
+• Verhinderung des unbefugten Zugangs,
 
-## 17 Informationssicherheitsaspekte des Betriebskontinuitätsmanagements 
+• Verhinderung des unbefugten Zugriffs auf sensible Daten und
 
-## 17.1 Aufrechterhaltung der Informationssicherheit 
+• verschlüsselte Speicherung und Transport der Daten.
 
-Die Maßnahmenziele sowie die Inhalte der [27002] Kapitel 17.1 sind entsprechend anzuwenden. 
+# Wahrung der Integrität
 
-## 17.2 Redundanzen 
+Durch geeignete Maßnahmen ist sicherzustellen, dass Daten nicht unbemerkt verändert werden können. Dies betrifft die Daten, die beim DMDA gespeichert sind und die Daten, die zwischen zwei DMDA übertragen werden. Sofern unbefugte Veränderungen erfolgen, müssen diese feststellbar sein. Die Konfiguration von Diensten und Systemen darf ebenfalls nicht unbefugt verändert werden.
 
-## 17.2.1 Verfügbarkeit von informationsverarbeitenden Einrichtungen 
+# Sicherstellung der Verfügbarkeit
 
-Die Maßnahme 17.2.1 der [27002] ist entsprechend anzuwenden. 
+Durch geeignete Maßnahmen ist sicherzustellen, dass eine Verfügbarkeit von 99,5 % pro Jahr gewährleistet wird. Ein Ausfall bis zu 24 Stunden, im Falle eines katastrophalen Ereignisses bis zu 72 Stunden ist hinnehmbar.
 
-## 17.2.2 Verfügbarkeitskonzept 
+Bei längerfristigen geplanten Ausfallzeiten von mehr als drei Stunden sind die Nutzer rechtzeitig im voraus zu informieren.
 
-## - De Mail spezifsche Ergänzung 
+# Aufrechterhaltung des IT-Sicherheitsniveaus
 
-Die Architektur und die De-Mail-Infrastruktur sind so auszulegen, dass die Vorgaben an die Verfügbarkeit erfüllt werden. Dazu muss der DMDA ein entsprechendes Verfügbarkeitskonzept erstellen. Das Verfügbarkeitskonzept muss Fehlerintoleranz und Fehlertoleranz berücksichtigen. Der DMDA muss darstellen, wie er durch geeignete Maßnahmen diese Anforderungen erfüllt. 
+Die Aufrechterhaltung des notwendigen IT-Sicherheitsniveaus ist durch den DMDA geeignet sicherzustellen. Zu diesem Zweck ist die Einhaltung und Fortschreibung des IT-Sicherheitskonzepts sicherzustellen.
 
-Es ist ein Regelbetrieb von 7x24 Stunden mit hoher Verfügbarkeit vorzusehen. Durch geeignete Maßnahmen ist sicherzustellen, dass eine Verfügbarkeit von 99,5 % pro Jahr gewährleistet wird. Ein Ausfall bis zu 24 Stunden, im Falle eines katastrophalen Ereignisses bis zu 72 Stunden ist hinnehmbar. 
+<!-- page: 40 -->
 
-Bei längerfristigen geplanten Ausfallzeiten von mehr als drei Stunden sind die Nutzer rechtzeitig im voraus zu informieren. 
+# Korrekte Authentisierung
 
-## - Vgl. TR De Mail 
+Der DMDA muss sicherstellen, dass die Authentisierung der Nutzer gemäß den Anforderungen aus [TR DM ACM FU] zuverlässig und mit dem jeweils vorgegebenen Authentisierungsniveau erfolgt.
 
-- [TR DM Dachdokument] 7.5 Allgemeine Verfügbarkeit 
+# Anforderungen an einzusetzende Hard- und Software
 
-- [TR DM IS GS] 5.2.3 Sicherstellung der Verfügbarkeit 
+Der eingesetzte Authentisierungsserver muss im Hinblick auf die korrekte Implementierung der Authentisierungsverfahren und der Kryptoalgorithmen dem aktuellen Stand der Technik entsprechen.
 
-- [TR DM IS GS] 6.1.5 Verfügbarkeitskonzept 
+Der DMDA muss sich in geeigneter Weise von der Korrektheit der Implementierung der o.g. Verfahren und Algorithmen überzeugen.
 
-## 17.3 Notfallkonzept 
+Der CSP des DMDA muss im Hinblick auf die korrekte Implementierung der verwendeten Kryptoalgorithmen und den Zugriffsschutz auf geheime Schlüssel dem Stand von Wissenschaft und Technik entsprechen.
 
-## - De Mail spezifsche Ergänzung 
+## Vgl. TR De-Mail:
 
-Es muss ein Notfallkonzept erstellt werden. Als Notfälle werden alle Ereignisse betrachtet, die die Verfügbarkeit der bestehenden materiellen und technischen Infrastruktur derart bedrohen, dass besondere Maßnahmen zur Sicherung oder Wiederaufnahme des Betriebs notwendig sind. 
+• [TR DM IS GS] 5.1 Vorbemerkungen
 
-Das Notfallkonzept führt die Maßnahmen auf, die bei bestimmten Notsituationen durchzuführen sind, nennt weiterhin die entsprechenden Verantwortlichen und definiert die 
+• [TR DM IS GS] 5.2 Übergreifende Aspekte
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• [TR DM IS GS] 6.1.10 Anforderungen an einzusetzende Hardware und Software
 
-45 
+## 14.1.2 Sicherung von Anwendungsdiensten in öffentlichen Netzen
 
-17 Informationssicherheitsaspekte des Betriebskontinuitätsmanagements 
+Die Maßnahme 14.1.2 der [27002] ist entsprechend anzuwenden.
 
-einzuleitenden Schritte nach dem Notfall zur Wiedererlangung des Wirkbetriebs. Die „max. tolerierbare Ausfallzeit“ darf 24 Stunden, bei katastrophalen Ereignissen 72 Stunden nicht überschreiten. 
+## 14.1.3 Schutz von Transaktionen im Zusammenhang mit Anwendungsdiensten
 
-## - V  gl. TR De Mail 
+Die Maßnahme 14.1.3 der [27002] ist entsprechend anzuwenden.
 
-- [TR DM IS GS] 6.1.6 Notfallkonzept 
+# 14.2 Sicherheit in Entwicklungs- und Unterstützungsprozessen
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Die Maßnahmenziele sowie die Inhalte der [27002] Kapitel 14.2 sind entsprechend anzuwenden.
 
-46 
+# 14.3 Prüfdaten
 
-Richtlinienkonformität 18 
+Die Maßnahmenziele sowie die Inhalte der [27002] Kapitel 14.3 sind entsprechend anzuwenden.
 
-## 18 Richtlinienkonformität 
+<!-- page: 41 -->
 
-## 18.1 Einhaltung gesetzlicher und vertraglicher Anforderungen 
+# 15 Lieferantenbeziehungen
 
-## 18.1.1 Feststellung anwendbarer Gesetze und vertraglicher Anforderungen 
+Die Maßnahmenziele sowie die Inhalte der [27002] Kapitel 15 sind entsprechend anzuwenden.
 
-Die Maßnahme 18.1.1 der [27002] ist entsprechend anzuwenden. 
+## De-Mail spezifische Umsetzungshinweise
 
-## - De Mail spezifsche Umsetzungshinweise 
+Sofern wesentliche Bereiche des IT-Verbunds (Infrastruktur, Personal) ausgelagert werden, sind weitere Anforderungen zu berücksichtigen.
 
-Insbesondere die Vorgaben aus dem De-Mail Gesetz und die Anforderungen der Technischen Richtlinie De-Mail sind zu berücksichtigen. 
+### Vgl. TR De-Mail:
 
-Ferner sind die vom BSI veröffentlichten Verfahrensbeschreibungen zu beachten, u. a. [VB_Produkte] und [VB_Akkr_De-Mail]. 
+• [TR DM M Si] 3.3.4 Modellierung
 
-## 18.1.2 Rechte an geistigem Eigentum 
+Anmerkung:
 
-Die Maßnahme 18.1.2 der [27002] ist entsprechend anzuwenden. 
+Hier sind insbesondere die Prozesse bei den Identifizierungsdienstleistern und die von diesen an die DMDA übertragenen Informationen (Ident-Daten) zu betrachten.
 
-## 18.1.3 Schutz von Aufzeichnungen 
+<!-- page: 42 -->
 
-Die Maßnahme 18.1.3 der [27002] ist entsprechend anzuwenden. 
+# 16 Management von Informationssicherheitsvorfällen
 
-## - De Mail spezifsche Umsetzungshinweise 
+## 16.1 Management von Informationssicherheitsvorfällen und Verbesserungen
 
-Insbesondere die Vorgaben aus dem De-Mail Gesetz zu den Aufbewahrungspflichten sind zu beachten (vgl. § 13 De-Mail-Gesetz). 
+### 16.1.1 Zuständigkeiten und Verfahren
 
-## 18.1.4 Privatsphäre und Schutz von personenbezogenen Informationen 
+Die Maßnahme 16.1.1 der [27002] ist entsprechend anzuwenden.
 
-Die Maßnahme 18.1.4 der [27002] ist entsprechend anzuwenden. 
+#### De-Mail spezifische Umsetzungshinweise
 
-- De Mail spezifsche Umsetzungshinweise 
+In den festzulegenden Verfahren nach 16.1.1 Abschnitt b) ist der Kontakt zum BSI zu definieren. Es ist zu gewährleisten, dass entsprechende Meldungen an die nach De-Mail-Gesetz zuständige Behörde, das BSI, kommuniziert werden. Meldungen sind zu senden an
 
-Diese Anforderung wird durch das nach De-Mail-Gesetz geforderte Datenschutz-Zertifikat erfüllt (vgl. § 15 De-Mail-Gesetz). 
+Bundesamt für Sicherheit in der Informationstechnik
 
-## 18.1.5 Regulierung kryptographischer Kontrollmaßnahmen 
+Referat D24
 
-Die Maßnahme 18.1.5 der [27002] ist entsprechend anzuwenden. 
+Postfach 20 03 63
 
-## 18.1.6 Identifizierung der Nutzer 
+53133 Bonn
 
-## - De Mail spezifsche Ergänzung 
+Mail-Adresse: referat-d24@bsi.bund.de oder referat-d24@bsi-bund.de-mail.de
 
-## Im Sicherheitskonzept des DMDA muss mindestens festgehalten werden: 
+### 16.1.2 Meldung von Informationssicherheitsereignissen
 
-- wie die Identitätsattribute erfasst werden, 
+Die Maßnahme 16.1.2 der [27002] ist entsprechend anzuwenden.
 
-- wie die Verifikation durchgeführt wird und 
+### 16.1.3 Meldung von Informationssicherheitsschwachstellen
 
-- wie die Übermittlung der Identitätsattribute sowie der Verifikationergebnisse erfolgt. 
+Die Maßnahme 16.1.3 der [27002] ist entsprechend anzuwenden.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+### 16.1.4 Bewertung von und Entscheidung über Informationssicherheitsereignisse
 
-47 
+Die Maßnahme 16.1.4 der [27002] ist entsprechend anzuwenden.
 
-18 Richtlinienkonformität 
+### 16.1.5 Reaktion auf Informationssicherheitsvorfälle
 
-Bei der Übermittlung muss sichergestellt sein, dass: 
+Die Maßnahme 16.1.5 der [27002] ist entsprechend anzuwenden.
 
-- die Identitätsattribute korrekt sind und 
+#### De-Mail spezifische Umsetzungshinweise
 
-- vertraulich übermittelt werden. 
+Informationssicherheitsvorfälle müssen an das BSI (Kontaktdaten siehe 16.1.1) gemeldet werden.
 
-Sofern sich der DMDA zur Identifizierung der Nutzer vertrauenswürdiger Dritter bedient, hat er sicherzustellen, dass die Qualität des Gesamtprozesses einschließlich dessen Zuverlässigkeit und Fachkunde auch in diesem Fall gewährleistet wird. 
+### 16.1.6 Erkenntnisse aus Informationssicherheitsvorfällen
 
-## **Erfassung** 
+Die Maßnahme 16.1.6 der [27002] ist entsprechend anzuwenden.
 
-Die Daten zur Identität sind zuverlässig im System zu hinterlegen und dem De-Mail-Konto zuzuordnen. Die Anbindung des Kontoadministrators an das Accountmanagement muss verschlüsselt, integer und authentisiert erfolgen. Für die Authentisierung sind Mechanismen wie bei dem Authentisierungsniveau „hoch“ einzusetzen. 
+<!-- page: 43 -->
 
-## - V  gl. TR De Mail 
+# 16.1.7 Sammeln von Beweismaterial
 
-- [TR DM ACM Si] 5.1 Verifikation von Identitätsattributen 
+Die Maßnahme 16.1.7 der [27002] ist entsprechend anzuwenden.
 
-- [TR DM ACM Si] 5.2 Erfassung 
+<!-- page: 44 -->
 
-## 18.1.7 Authentisierung der Nutzer 
+# 17 Informationssicherheitsaspekte des Betriebskontinuitätsmanagements
 
-- De Mail spezifsche Ergänzung 
+## 17.1 Aufrechterhaltung der Informationssicherheit
 
-## **Authentisierungsniveaus** 
+Die Maßnahmenziele sowie die Inhalte der [27002] Kapitel 17.1 sind entsprechend anzuwenden.
 
-Für die Authentisierung des Nutzers sind folgende Authentisierungsmethoden für die beiden zugelassenen Authentisierungsniveaus vorzusehen: 
+## 17.2 Redundanzen
 
-- Normal 
+### 17.2.1 Verfügbarkeit von informationsverarbeitenden Einrichtungen
 
-Die Authentisierung erfolgt mittels Konto-Name und Passwort. Es sind insbesondere die einschlägigen Regeln zur Bildung und Gebrauch von Passwörtern zu beachten. Des Weiteren ist die maximale Gültigkeitsdauer für ein Passwort ein Jahr. 
+Die Maßnahme 17.2.1 der [27002] ist entsprechend anzuwenden.
 
-- Hoch 
+### 17.2.2 Verfügbarkeitskonzept
 
-Die Authentisierung muss mit zwei voneinander unabhängigen Sicherungsmitteln z.  B. mit Besitz und Wissen erfolgen. Das Authentisierungstoken muss sicherstellen, dass das Geheimnis nicht kopiert und ausgelesen werden kann. Des Weiteren muss die Einmaligkeit der Authentisierungsinformationen, die innerhalb eines Anmeldeprozesses übertragen werden, gewährleistet sein. Die Authentisierung muss gleichen 
+#### De-Mail spezifische Ergänzung
 
-Anforderungen bei falscher Authentisierung und den Freischaltprozess erfüllen, wie das Authentisierungsniveau „normal“. Es sind die Anforderungen an die kryptographischen Verfahren und Schlüssellängen aus [TR 02102] zu beachten. 
+Die Architektur und die De-Mail-Infrastruktur sind so auszulegen, dass die Vorgaben an die Verfügbarkeit erfüllt werden. Dazu muss der DMDA ein entsprechendes Verfügbarkeitskonzept erstellen. Das Verfügbarkeitskonzept muss Fehlerintoleranz und Fehlertoleranz berücksichtigen. Der DMDA muss darstellen, wie er durch geeignete Maßnahmen diese Anforderungen erfüllt.
 
-## **Authentisierung des Nutzers** 
+Es ist ein Regelbetrieb von 7x24 Stunden mit hoher Verfügbarkeit vorzusehen. Durch geeignete Maßnahmen ist sicherzustellen, dass eine Verfügbarkeit von 99,5 % pro Jahr gewährleistet wird. Ein Ausfall bis zu 24 Stunden, im Falle eines katastrophalen Ereignisses bis zu 72 Stunden ist hinnehmbar.
 
-Es ist sicherzustellen, dass der Nutzer keinen Zugriff auf sein De-Mail-Konto hat, bevor er sich ordnungsgemäß authentisiert hat. Der Nutzer hat sich jeweils vor Zugriff auf sein Konto gegenüber dem Dienst des DMDA mit Authentisierungsniveau „normal“ oder „hoch“ zu authentisieren. 
+Bei längerfristigen geplanten Ausfallzeiten von mehr als drei Stunden sind die Nutzer rechtzeitig im voraus zu informieren.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+#### Vgl. TR De-Mail
 
-48 
+• [TR DM Dachdokument] 7.5 Allgemeine Verfügbarkeit
 
-Richtlinienkonformität 18 
+• [TR DM IS GS] 5.2.3 Sicherstellung der Verfügbarkeit
 
-Die Authentisierungsinformationen des Nutzers werden auf ihre Gültigkeit hin geprüft. Im Erfolgsfall wird der Nutzer zur Nutzung der gestatteten Funktionen autorisiert. Im Fehlerfall wird eine Fehlermeldung ausgegeben. 
+• [TR DM IS GS] 6.1.5 Verfügbarkeitskonzept
 
-Der DMDA hat sich davon zu überzeugen, dass die bei der Erzeugung des Tokens für das Authentisierungsniveau „hoch“ eingesetzten Prozesse eine hinreichende Qualität und Vertrauenswürdigkeit in Bezug auf das angestrebte Authentisierungsniveau aufweisen. Wenn als Authentisierungstoken für das Authentisierungsniveau „hoch“ der nPA zum Einsatz kommt, darf der DMDA ohne weiteres von der Eignung des Tokens und der Ordnungsmäßigkeit der diesbezüglichen Prozesse ausgehen. 
+## 17.3 Notfallkonzept
 
-## - V  gl. TR De Mail 
+### De-Mail spezifische Ergänzung
 
-- [TR DM ACM Si] 5.3 Authentisierungsniveaus 
+Es muss ein Notfallkonzept erstellt werden. Als Notfälle werden alle Ereignisse betrachtet, die die Verfügbarkeit der bestehenden materiellen und technischen Infrastruktur derart bedrohen, dass besondere Maßnahmen zur Sicherung oder Wiederaufnahme des Betriebs notwendig sind.
 
-- [TR DM ACM Si] 5.4 Authentisierung des Nutzers 
+Das Notfallkonzept führt die Maßnahmen auf, die bei bestimmten Notsituationen durchzuführen sind, nennt weiterhin die entsprechenden Verantwortlichen und definiert die
 
-## 18.2 Informationssicherheitsprüfungen 
+<!-- page: 45 -->
 
-## 18.2.1 Unabhängige Prüfung der Informationssicherheit 
+einzuleitenden Schritte nach dem Notfall zur Wiedererlangung des Wirkbetriebs. Die „max. tolerierbare Ausfallzeit“ darf 24 Stunden, bei katastrophalen Ereignissen 72 Stunden nicht überschreiten.
 
-Die Maßnahme 18.2.1 der [27002] ist entsprechend anzuwenden. 
+# Vgl. TR De-Mail
 
-## 18.2.2 Einhaltung von Sicherheitsleitlinien und -normen 
+• [TR DM IS GS] 6.1.6 Notfallkonzept
 
-Die Maßnahme 18.2.2 der [27002] ist entsprechend anzuwenden. 
+<!-- page: 46 -->
 
-## 18.2.3 Technische Konformitätsprüfung 
+# 18 Richtlinienkonformität
 
-Die Maßnahme 18.2.3 der [27002] ist entsprechend anzuwenden. 
+## 18.1 Einhaltung gesetzlicher und vertraglicher Anforderungen
 
-## - De Mail spezifsche Umsetzungshinweise 
+### 18.1.1 Feststellung anwendbarer Gesetze und vertraglicher Anforderungen
 
-Die IT-Systeme eines jeden De-Mail-Dienstes sind regelmäßigen, anlassbezogenen, mindestens aber jährlichen, Penetrationstests zu unterziehen. Sie sind nach folgendem Schema aufzubauen: 
+Die Maßnahme 18.1.1 der [27002] ist entsprechend anzuwenden.
 
-- Recherche nach Informationen über das Zielsystem, 
+De-Mail spezifische Umsetzungshinweise
 
-- Scan der Zielsysteme auf angebotene Dienste, 
+Insbesondere die Vorgaben aus dem De-Mail Gesetz und die Anforderungen der Technischen Richtlinie De-Mail sind zu berücksichtigen.
 
-- System- und Anwendungserkennung, 
+Ferner sind die vom BSI veröffentlichten Verfahrensbeschreibungen zu beachten, u. a. [VB_Produkte] und [VB_Akkr_De-Mail].
 
-- Recherche nach Schwachstellen, 
+### 18.1.2 Rechte an geistigem Eigentum
 
-- Ausnutzen der Schwachstellen. 
+Die Maßnahme 18.1.2 der [27002] ist entsprechend anzuwenden.
 
-## - V  gl. TR De Mail 
+### 18.1.3 Schutz von Aufzeichnungen
 
-- [TR DM IS GS] 6.3.9 Regelmäßige Penetrationstests 
+Die Maßnahme 18.1.3 der [27002] ist entsprechend anzuwenden.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+De-Mail spezifische Umsetzungshinweise
 
-49 
+Insbesondere die Vorgaben aus dem De-Mail Gesetz zu den Aufbewahrungspflichten sind zu beachten (vgl. § 13 De-Mail-Gesetz).
 
-Anhang 
+### 18.1.4 Privatsphäre und Schutz von personenbezogenen Informationen
 
-## Anhang 
+Die Maßnahme 18.1.4 der [27002] ist entsprechend anzuwenden.
 
-In den Tabellen A.1 und A.2 werden die in den Kapiteln 5 bis 18 ergänzten, für De-Mail spezifischen Sicherheitskategorien, Maßnahmenziele und Maßnahmen, welche in der [27002] nicht aufgeführt sind, nochmals im Überblick dargestellt. 
+De-Mail spezifische Umsetzungshinweise
 
-Tabelle A.1 — Überblick der ergänzten Sicherheitskategorien und Maßnahmenziele 
+Diese Anforderung wird durch das nach De-Mail-Gesetz geforderte Datenschutz-Zertifikat erfüllt (vgl. § 15 De-Mail-Gesetz).
 
-|**Abschnitts-**<br>**nummer**|**Titel**|**Maßnahmenziel**|**Seite**|
-|---|---|---|---|
-|6.2.3|Remote-Administration|Gewährleistung der Informationssicherheit bei<br>Nutzung von Remote-Administration|15|
-|12.3.2|Archivierungskonzept|Langfristige Aufewahrung betriebsrelevanter<br>Informationen|30|
-|12.5.2|Integritätsschutz für IT-<br>Systeme|Sicherstellung der Integrität von betrieblichen<br>IT-Systemen|33|
-|12.8|Web-Applikationen|Schutz der Web-Applikationen|34|
-|12.9|Datenbanksicherheit|Gewährleistung der Datenbank-Sicherheit|34|
-|12.10|Öffentlicher Verzeichnisdienst<br>(ÖVD)|Gewährleistung der Sicherheit des ÖVD|35|
-|12.11|Administration des DNS|Sicherstellung der Korrektheit der DNS-Einträge|36|
-|17.2|Redundanzen|Sicherstellung der Verfügbarkeit von<br>informationsverarbeitenden Einrichtungen|45|
-|17.3|Notfallkonzept|Aufrechterhaltung des De-Mail-Betriebs|45|
-|18.1.6|Identifzierung der Nutzer|Die sichere Identifzierung des Kontoinhabers ist<br>zu gewährleisten.|47|
-|18.1.7|Authentisierung der Nutzer|Verhinderung eines unbefugten Zugriffs und<br>einer unbefugten Veränderung von<br>Authentisierungsinformationen.|48|
+### 18.1.5 Regulierung kryptographischer Kontrollmaßnahmen
 
+Die Maßnahme 18.1.5 der [27002] ist entsprechend anzuwenden.
 
+### 18.1.6 Identifizierung der Nutzer
 
-Bundesamt für Sicherheit in der Informationstechnik 
+De-Mail spezifische Ergänzung
 
-50 
+Im Sicherheitskonzept des DMDA muss mindestens festgehalten werden:
 
-Anhang 
+- wie die Identitätsattribute erfasst werden,
 
-## Tabelle A.2 — Überblick der ergänzten Maßnahmen 
+- wie die Verifikation durchgeführt wird und
 
-|**Abschnitts-**<br>**nummer**|**Titel**|**Maßnahme   (stichwortartig)**|**Seite**|
-|---|---|---|---|
-|6.2.3|Remote-Administration|Absicherung des Zugangs zur Remote-<br>Administration|15|
-|12.3.2|Archivierungskonzept|Archivierung der dauerhaft aufzubewahrenden<br>Informationen|30|
-|12.5.2|Integritätsschutz für IT-<br>Systeme|Sicherheitskritische IT-Systeme sind regelmäßig,<br>mindestens einmal wöchentlich, mit geeigneten<br>technischen Maßnahmen auf Integrität zu prüfen|33|
-|12.8.1|Schutz der Web-Applikationen|- Schutz vor unbefugtem Zugriff und vor<br>bekannten Angriffen<br>- Validierung der Ein- und Ausgaben<br>- Einschränkung der protokollspezifschen<br>Information<br>- Berücksichtigung der Best Practices<br>[WebAppSec]|34|
-|12.8.2|Web-Applikation-Firewall|Nutzung einer entsprechenden Firewall|34|
-|12.9|Datenbanksicherheit|Gewährleistung der Datenbank-Sicherheit durch<br>verschiedene Maßnahmen|34|
-|12.10|Öffentlicher Verzeichnisdienst<br>(ÖVD)|Beschränkung und Prüfung der Zugriffsrechte<br>auf den ÖVD|35|
-|12.11|Administration des DNS|Regelmäßige Überprüfung der DNS-Einträge.|36|
-|17.2.2|Verfügbarkeitskonzept|Es ist ein Verfügbarkeitskonzept zu erstellen.<br>Ferner ist der 24/7 Regelbetrieb zu gewährleisten.|45|
-|17.3|Notfallkonzept|Erstellung eines Notfallkonzepts|45|
-|18.1.6|Identifzierung der Nutzer|Anforderungen an die Identifzierung und Ident-<br>Dienstleister|47|
-|18.1.7|Authentisierung der Nutzer|Sichere Authentisierung der Nutzer|48|
+- wie die Übermittlung der Identitätsattribute sowie der Verifikationergebnisse erfolgt.
 
+<!-- page: 47 -->
 
+Bei der Übermittlung muss sichergestellt sein, dass:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+– die Identitätsattribute korrekt sind und
 
-51 
+- vertraulich übermittelt werden.
 
+Sofern sich der DMDA zur Identifizierung der Nutzer vertrauenswürdiger Dritter bedient, hat er sicherzustellen, dass die Qualität des Gesamtprozesses einschließlich dessen Zuverlässigkeit und Fachkunde auch in diesem Fall gewährleistet wird.
+
+## Erfassung
+
+Die Daten zur Identität sind zuverlässig im System zu hinterlegen und dem De-Mail-Konto zuzuordnen. Die Anbindung des Kontoadministrators an das Accountmanagement muss verschlüsselt, integer und authentisiert erfolgen. Für die Authentisierung sind Mechanismen wie bei dem Authentisierungsniveau „hoch“ einzusetzen.
+
+## Vgl. TR De-Mail
+
+• [TR DM ACM Si] 5.1 Verifikation von Identitätsattributen
+
+• [TR DM ACM Si] 5.2 Erfassung
+
+## 18.1.7 Authentisierung der Nutzer
+
+## De-Mail spezifische Ergänzung
+
+## Authentisierungsniveaus
+
+Für die Authentisierung des Nutzers sind folgende Authentisierungsmethoden für die beiden zugelassenen Authentisierungsniveaus vorzusehen:
+
+- Normal
+
+Die Authentisierung erfolgt mittels Konto-Name und Passwort. Es sind insbesondere die einschlägigen Regeln zur Bildung und Gebrauch von Passwörtern zu beachten. Des Weiteren ist die maximale Gültigkeitsdauer für ein Passwort ein Jahr.
+
+- Hoch
+
+Die Authentisierung muss mit zwei voneinander unabhängigen Sicherungsmitteln z. B. mit Besitz und Wissen erfolgen. Das Authentisierungstoken muss sicherstellen, dass das Geheimnis nicht kopiert und ausgelesen werden kann. Des Weiteren muss die Einmaligkeit der Authentisierungsinformationen, die innerhalb eines Anmeldeprozesses übertragen werden, gewährleistet sein. Die Authentisierung muss gleichen Anforderungen bei falscher Authentisierung und den Freischaltprozess erfüllen, wie das Authentisierungsniveau „normal“. Es sind die Anforderungen an die kryptographischen Verfahren und Schlüssellängen aus [TR 02102] zu beachten.
+
+## Authentisierung des Nutzers
+
+Es ist sicherzustellen, dass der Nutzer keinen Zugriff auf sein De-Mail-Konto hat, bevor er sich ordnungsgemäß authentisiert hat. Der Nutzer hat sich jeweils vor Zugriff auf sein Konto gegenüber dem Dienst des DMDA mit Authentisierungsniveau „normal“ oder „hoch“ zu authentisieren.
+
+<!-- page: 48 -->
+
+Die Authentisierungsinformationen des Nutzers werden auf ihre Gültigkeit hin geprüft. Im Erfolgsfall wird der Nutzer zur Nutzung der gestatteten Funktionen autorisiert. Im Fehlerfall wird eine Fehlermeldung ausgegeben.
+
+Der DMDA hat sich davon zu überzeugen, dass die bei der Erzeugung des Tokens für das Authentisierungsniveau „hoch“ eingesetzten Prozesse eine hinreichende Qualität und Vertrauenswürdigkeit in Bezug auf das angestrebte Authentisierungsniveau aufweisen. Wenn als Authentisierungstoken für das Authentisierungsniveau „hoch“ der nPA zum Einsatz kommt, darf der DMDA ohne weiteres von der Eignung des Tokens und der Ordnungsmäßigkeit der diesbezüglichen Prozesse ausgehen.
+
+# Vgl. TR De-Mail
+
+• [TR DM ACM Si] 5.3 Authentisierungsniveaus
+
+• [TR DM ACM Si] 5.4 Authentisierung des Nutzers
+
+# 18.2 Informationssicherheitsprüfungen
+
+## 18.2.1 Unabhängige Prüfung der Informationssicherheit
+
+Die Maßnahme 18.2.1 der [27002] ist entsprechend anzuwenden.
+
+## 18.2.2 Einhaltung von Sicherheitsleitlinien und -normen
+
+Die Maßnahme 18.2.2 der [27002] ist entsprechend anzuwenden.
+
+## 18.2.3 Technische Konformitätsprüfung
+
+Die Maßnahme 18.2.3 der [27002] ist entsprechend anzuwenden.
+
+# De-Mail spezifische Umsetzungshinweise
+
+Die IT-Systeme eines jeden De-Mail-Dienstes sind regelmäßigen, anlassbezogenen, mindestens aber jährlichen, Penetrationstests zu unterziehen. Sie sind nach folgendem Schema aufzubauen:
+
+- Recherche nach Informationen über das Zielsystem,
+
+- Scan der Zielsysteme auf angebotene Dienste,
+
+• System- und Anwendungserkennung,
+
+• Recherche nach Schwachstellen,
+
+• Ausnutzen der Schwachstellen.
+
+## Vgl. TR De-Mail
+
+• [TR DM IS GS] 6.3.9 Regelmäßige Penetrationstests
+
+<!-- page: 49 -->
+
+## Anhang
+
+In den Tabellen A.1 und A.2 werden die in den Kapiteln 5 bis 18 ergänzten, für De-Mail spezifischen Sicherheitskategorien, Maßnahmenziele und Maßnahmen, welche in der [27002] nicht aufgeführt sind, nochmals im Überblick dargestellt.
+
+Tabelle A.1 – Überblick der ergänzten Sicherheitskategorien und Maßnahmenziele
+
+<table><tr><td>Abschnitts-nummer</td><td>Titel</td><td>Maßnahmenziel</td><td>Seite</td></tr><tr><td>6.2.3</td><td>Remote-Administration</td><td>Gewährleistung der Informationssicherheit bei Nutzung von Remote-Administration</td><td>15</td></tr><tr><td>12.3.2</td><td>Archivierungskonzept</td><td>Langfristige Aufbewahrung betriebsrelevanter Informationen</td><td>30</td></tr><tr><td>12.5.2</td><td>Integritätsschutz für IT-Systeme</td><td>Sicherstellung der Integrität von betrieblichen IT-Systemen</td><td>33</td></tr><tr><td>12.8</td><td>Web-Applikationen</td><td>Schutz der Web-Applikationen</td><td>34</td></tr><tr><td>12.9</td><td>Datenbanksicherheit</td><td>Gewährleistung der Datenbank-Sicherheit</td><td>34</td></tr><tr><td>12.10</td><td>Öffentlicher Verzeichnisdienst (ÖVD)</td><td>Gewährleistung der Sicherheit des ÖVD</td><td>35</td></tr><tr><td>12.11</td><td>Administration des DNS</td><td>Sicherstellung der Korrektheit der DNS-Einträge</td><td>36</td></tr><tr><td>17.2</td><td>Redundanzen</td><td>Sicherstellung der Verfügbarkeit von informationsverarbeitenden Einrichtungen</td><td>45</td></tr><tr><td>17.3</td><td>Notfallkonzept</td><td>Aufrechterhaltung des De-Mail-Betriebs</td><td>45</td></tr><tr><td>18.1.6</td><td>Identifizierung der Nutzer</td><td>Die sichere Identifizierung des Kontoinhabers ist zu gewährleisten.</td><td>47</td></tr><tr><td>18.1.7</td><td>Authentisierung der Nutzer</td><td>Verhinderung eines unbefugten Zugriffs und einer unbefugten Veränderung von Authentisierungsinformationen.</td><td>48</td></tr></table>
+
+<!-- page: 50 -->
+
+Tabelle A.2 – Überblick der ergänzten Maßnahmen
+
+<table><tr><td>Abschnitts-nummer</td><td>Titel</td><td>Maßnahme (stichwortartig)</td><td>Seite</td></tr><tr><td>6.2.3</td><td>Remote-Administration</td><td>Absicherung des Zugangs zur Remote-Administration</td><td>15</td></tr><tr><td>12.3.2</td><td>Archivierungskonzept</td><td>Archivierung der dauerhaft aufzubewahrenden Informationen</td><td>30</td></tr><tr><td>12.5.2</td><td>Integritätsschutz für IT-Systeme</td><td>Sicherheitskritische IT-Systeme sind regelmäßig, mindestens einmal wöchentlich, mit geeigneten technischen Maßnahmen auf Integrität zu prüfen</td><td>33</td></tr><tr><td>12.8.1</td><td>Schutz der Web-Applikationen</td><td>- Schutz vor unbefugtem Zugriff und vor bekannten Angriffen- Validierung der Ein- und Ausgaben- Einschränkung der protokollspezifischen Information- Berücksichtigung der Best Practices [WebAppSec]</td><td>34</td></tr><tr><td>12.8.2</td><td>Web-Applikation-Firewall</td><td>Nutzung einer entsprechenden Firewall</td><td>34</td></tr><tr><td>12.9</td><td>Datenbanksicherheit</td><td>Gewährleistung der Datenbank-Sicherheit durch verschiedene Maßnahmen</td><td>34</td></tr><tr><td>12.10</td><td>Öffentlicher Verzeichnisdienst (ÖVD)</td><td>Beschränkung und Prüfung der Zugriffsrechte auf den ÖVD</td><td>35</td></tr><tr><td>12.11</td><td>Administration des DNS</td><td>Regelmäßige Überprüfung der DNS-Einträge.</td><td>36</td></tr><tr><td>17.2.2</td><td>Verfügbarkeitskonzept</td><td>Es ist ein Verfügbarkeitskonzept zu erstellen. Ferner ist der 24/7 Regelbetrieb zu gewährleisten.</td><td>45</td></tr><tr><td>17.3</td><td>Notfallkonzept</td><td>Erstellung eines Notfallkonzepts</td><td>45</td></tr><tr><td>18.1.6</td><td>Identifizierung der Nutzer</td><td>Anforderungen an die Identifizierung und Ident-Dienstleister</td><td>47</td></tr><tr><td>18.1.7</td><td>Authentisierung der Nutzer</td><td>Sichere Authentisierung der Nutzer</td><td>48</td></tr></table>

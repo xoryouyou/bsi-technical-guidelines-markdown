@@ -1,1414 +1,1335 @@
+---
+source: "tr/BSI-TR-03139_v2_2_pdf.pdf"
+doc: "BSI-TR-03139_v2_2_pdf"
+pages: 39
+sha256: "b81071a011a093d749f9f939661e750b35e3a6e77c902c39eba7a26076507369"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 3
+converted: 2026-12-06
+---
+
+## Inhaltsverzeichnis
+
+- [1.1 Definitions](#1-1-definitions)
+- [1.2 Overview](#1-2-overview)
+- [1.3 Document Name and Identification](#1-3-document-name-and-identification)
+- [1.4 PKI Participants](#1-4-pki-participants)
+- [2 Except for audit reasons](#2-except-for-audit-reasons)
+- [Country Verifying Certification Authority](#country-verifying-certification-authority)
+- [Document Verifier Certification Authority](#document-verifier-certification-authority)
+- [1.5 Policy Administration](#1-5-policy-administration)
+- [2.1 Repositories](#2-1-repositories)
+- [3.1 Naming](#3-1-naming)
+- [3.2 Registration](#3-2-registration)
+- [Step 2 – Implementing registration information at domestic CVCA](#step-2-implementing-registration-information-at-domestic-cvca)
+- [3.2.3 Registration of a DV](#3-2-3-registration-of-a-dv)
+- [3.2.4 Registration of an IS](#3-2-4-registration-of-an-is)
+- [4.1 Certificate Profile](#4-1-certificate-profile)
+- [4.2 Initial Certificates and Requests](#4-2-initial-certificates-and-requests)
+- [4.3 Successive Certificates and Requests (Re-key)](#4-3-successive-certificates-and-requests-re-key)
+- [4.4 Certificate Application and Issuing](#4-4-certificate-application-and-issuing)
+- [4.4.2 Certificates issued by CVCA to DV](#4-4-2-certificates-issued-by-cvca-to-dv)
+- [4.4.2.1 Certificate application](#4-4-2-1-certificate-application)
+- [4.7 Certificate Validity Periods](#4-7-certificate-validity-periods)
+- [5 Security Requirements](#5-security-requirements)
+- [5.1 Physical Controls](#5-1-physical-controls)
+- [5.2 Procedural Controls and System Access Management](#5-2-procedural-controls-and-system-access-management)
+- [5.2.1 Logging](#5-2-1-logging)
+- [5.2.2 Personnel](#5-2-2-personnel)
+- [5.2.3 Life-Cycle of security measures](#5-2-3-life-cycle-of-security-measures)
+- [5.3 Incident Handling](#5-3-incident-handling)
+- [5.3.1 Subscriber Suspension](#5-3-1-subscriber-suspension)
+- [5.3.2 Compromise and Disaster Recovery](#5-3-2-compromise-and-disaster-recovery)
+- [5.3.3 Incident and Compromise Handling Procedures](#5-3-3-incident-and-compromise-handling-procedures)
+- [5.3.4 Entity Private Key Compromise Procedures](#5-3-4-entity-private-key-compromise-procedures)
+- [5.4 CVCA or DV Termination](#5-4-cvca-or-dv-termination)
+- [6 Key Pair Security](#6-key-pair-security)
+- [6.1 Key Pair Generation](#6-1-key-pair-generation)
+- [6.2 Private Key Protection and Cryptographic Module Engineering Controls](#6-2-private-key-protection-and-cryptographic-module-engineering-controls)
+- [6.3 Key Escrow, Backup and Recovery](#6-3-key-escrow-backup-and-recovery)
+- [7 Compliance Audit and Other Assessment](#7-compliance-audit-and-other-assessment)
+- [Appendix A Definitions and Acronyms](#appendix-a-definitions-and-acronyms)
+- [A.1 Definitions](#a-1-definitions)
+- [Appendix B Hardware Requirements](#appendix-b-hardware-requirements)
+- [C.1 SPOC Initial registration](#c-1-spoc-initial-registration)
+- [C.2 SPOC CA requirements](#c-2-spoc-ca-requirements)
+- [C.3 Communication priorities](#c-3-communication-priorities)
+- [C.4 Sending notifications](#c-4-sending-notifications)
+- [D.1 Registration form commentary](#d-1-registration-form-commentary)
+- [D.2 Registration form sheets](#d-2-registration-form-sheets)
+- [Additional data needed:](#additional-data-needed)
+- [Additional data needed:](#additional-data-needed)
 
-![](markdown/tr/BSI-TR-03139_v2_2_pdf/BSI-TR-03139_v2_2_pdf.pdf-0001-00.png)
-
-
-Common Certificate Policy for the Extended Access Control Infrastructure for Travel and Residence Documents issued by EU Member States 
-
-BSI TR-03139 
-
-Version 2.2 
-
-31. July 2018 
-
-## **Foreword** 
-
-The present document has been drafted and edited by the Bundesamt für Sicherheit in der Informationstechnik. 
-
-The final version of this document is the result of the discussion and joint work of the Technical Subgroup of the Article 6 Committee. 
-
-Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 53133 Bonn Tel.: +49 22899 9582-0 E-Mail: cvca-epass@bsi.bund.de Internet: https://www.bsi.bund.de 
-
-Content 
-
-## Content 
+<!-- page: 0 -->
 
-|1|Introduction............................................................................................................................................................................ 5|
-|---|---|
-|1.1|Defnitions.............................................................................................................6|
-|1.2|Overview...............................................................................................................7|
-|1.3|Document Name and Identifcation.......................................................................7|
-|1.4|PKI Participants......................................................................................................7|
-|1.4.1|National PKI Co-ordinator..................................................................................8|
-|1.4.2|Certifcation Authorities....................................................................................8|
-|1.4.3|Registration Authorities.....................................................................................8|
-|1.4.4|Subscribers.......................................................................................................9|
-|1.4.5|Relying Parties..................................................................................................9|
-|1.4.6|SPOC – Communication between participants...................................................9|
-|1.5|Policy Administration...........................................................................................10|
-|2|Publication and Repository Responsibilities.........................................................................................................11|
-|2.1|Repositories.........................................................................................................11|
-|3|Identifcation and Registration....................................................................................................................................12|
-|3.1|Naming................................................................................................................12|
-|3.2|Registration.........................................................................................................12|
-|3.2.1|Domestic CVCA Initial Identity Validation........................................................12|
-|3.2.2|Registration of a foreign Member State...........................................................12|
-|3.2.3|Registration of a DV........................................................................................13|
-|3.2.4|Registration of an IS........................................................................................13|
-|4|Certifcate Life-Cycle Operational Requirements...............................................................................................14|
-|4.1|Certifcate Profle.................................................................................................14|
-|4.2|Initial Certifcates and Requests..........................................................................14|
-|4.3|Successive Certifcates and Requests (Re-key)....................................................14|
-|4.4<br>4.4.1|Certifcate Application and Issuing......................................................................14<br>Certifcates issued by CVCA to CVCA..............................................................14|
-|4.4.2<br>4.4.3|Certifcates issued by CVCA to DV...................................................................15<br>Certifcates issued by DV to IS........................................................................17|
-|4.5|Certifcate Acceptance.........................................................................................18|
-|4.6|Certifcate Usage.................................................................................................18|
-|4.7|Certifcate Validity Periods...................................................................................19|
-|5|Security Requirements..................................................................................................................................................... 21|
-|5.1|Physical Controls.................................................................................................21|
-|5.2|Procedural Controls and System Access Management.........................................21|
-|5.2.1|Logging...........................................................................................................22|
-|5.2.2|Personnel........................................................................................................23|
-|5.2.3|Life-Cycle of security measures.......................................................................23|
-|5.3|Incident Handling................................................................................................24|
-|5.3.1|Subscriber Suspension....................................................................................24|
-|5.3.2|Compromise and Disaster Recovery................................................................24|
-|5.3.3|Incident and Compromise Handling Procedures..............................................24|
-|5.3.4|Entity Private Key Compromise Procedures.....................................................25|
-|5.4|CVCA or DV Termination......................................................................................25|
-|6|Key Pair Security................................................................................................................................................................. 26|
-|6.1|Key Pair Generation.............................................................................................26|
+# Common Certificate Policy for the Extended Access Control Infrastruc- ture for Travel and Residence Documents issued by EU Member States
 
+BSI TR-03139
 
+Version 2.2
 
-Bundesamt für Sicherheit in der Informationstechnik 
+31. July 2018
 
-3 
+<!-- page: 1 -->
 
-Content 
+# Foreword
 
-|6.2|Private Key Protection and Cryptographic Module Engineering Controls..............26|
-|---|---|
-|6.3|Key Escrow, Backup and Recovery.......................................................................26|
-|7|Compliance Audit and Other Assessment..............................................................................................................28|
-|Appendix A|Defnitions and Acronyms.............................................................................................................................................30|
-|A.1|Defnitions...........................................................................................................30|
-|A.2|Acronyms.............................................................................................................31|
-|Appendix B|Hardware Requirements.................................................................................................................................................32|
-|Appendix C|SPOC REQUIREMENTS................................................................................................................................................... 33|
-|C.1|SPOC Initial registration.......................................................................................33|
-|C.2|SPOC CA requirements........................................................................................33|
-|C.2.1|Certifcate assurance and content...................................................................33|
-|C.2.2|Certifcate revocation information...................................................................33|
-|C.2.3|Technical and organizational requirements.....................................................33|
-|C.2.4|Validity periods................................................................................................33|
-|C.2.5|Distribution of successive SPOC root certifcates............................................33|
-|C.3|Communication priorities.....................................................................................34|
-|C.4|Sending notifcations...........................................................................................34|
-|Appendix D|Registration form............................................................................................................................................................... 35|
-|D.1|Registration form commentary............................................................................35|
-|D.2|Registration form sheets......................................................................................35|
-||Member State Registration Information – Part I Member State (National PKI Co-ordinator)......36|
-||Member State Registration Information – Part II (SPOC Root Certifcate and URL).........................37|
-||Member State Registration Information – Part III (CVCA Certifcate)......................................................38|
-||Member State Registration Information – Part IV (Document Verifers).................................................39|
+The present document has been drafted and edited by the Bundesamt für Sicherheit in der Informations-technik.
 
+The final version of this document is the result of the discussion and joint work of the Technical Subgroup of the Article 6 Committee.
 
+Bundesamt für Sicherheit in der Informationstechnik
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Postfach 20 03 63
 
-4 
+53133 Bonn
 
-Introduction 1 
+Tel.: +49 22899 9582-0
 
-## 1 Introduction 
+E-Mail: cvca-epass@bsi.bund.de
 
-The goal of the Common Certificate Policy (CP) is to achieve trust and sufficient interoperability between the Country Verifying Certification Authorities (CVCAs) and Document Verifiers (DVs) of different Member States for the Extended Access Control - Public Key Infrastructure (EAC-PKI) based on the Technical Guideline [BSI-EAC][1] to operate. Therefore, each Member State SHALL announce one National PKI Co-ordinator being responsible for its domestic PKI participants towards the other Member States. 
+Internet: https://www.bsi.bund.de
 
-This CP is established in accordance with the relevant Commission Decisions on the technical specifications on standards for security features and biometrics in passports and travel documents issued by Member States and in the technical specifications on standards for security features and biometrics in residence permits for third country nationals. 
+<!-- page: 2 -->
 
-The scope of this Common CP is the issuance of certificates granting read access to travel documents of foreign Member States (see figure 1) according to COUNCIL REGULATION (EC) No 2252/2004 and Council Regulation (EC) No 1030/2002 in their versions as last amended. 
+# Content
 
+1 Introduction......5
 
-![](markdown/tr/BSI-TR-03139_v2_2_pdf/BSI-TR-03139_v2_2_pdf.pdf-0005-05.png)
+1.1 Definitions....6
 
+1.2 Overview....7
 
-_figure 1: Certificate issuance between Member States_ 
+1.3 Document Name and Identification....7
 
-This Common CP provides a set of minimum requirements which each SPOC, CVCA and DV of a Member State must fulfil when it acts as a subscriber under the CVCA of a foreign State. A Member State may write a National CP covering the requirements for the issuing of certificates by a CVCA to domestic DVs, which is outside the scope of this Common CP. In the implementation of this Common Certificate Policy, Member 
+1.4 PKI Participants....7
 
-1 EAC-PKI does not pertain to certificates needed for Passive Authentication 
+1.4.1 National PKI Co-ordinator....8
 
-Bundesamt für Sicherheit in der Informationstechnik 
+1.4.2 Certification Authorities....8
 
-5 
+1.4.3 Registration Authorities....8
 
-1 Introduction 
+1.4.4 Subscribers....9
 
-States SHALL consider relevant examples of good practice of security and quality, including but not limited to [ETSI 102 042]. 
+1.4.5 Relying Parties....9
 
-The following figure shows the scope of this Common CP in contrast to the scope of a National Certificate Policy. 
+1.4.6 SPOC - Communication between participants....9
 
+1.5 Policy Administration....10
 
-![](markdown/tr/BSI-TR-03139_v2_2_pdf/BSI-TR-03139_v2_2_pdf.pdf-0006-03.png)
+2 Publication and Repository Responsibilities....11
 
+2.1 Repositories....11
 
-_figure 2: Scope of Common CP vs National CP_ 
+3 Identification and Registration....12
 
-## 1.1 Definitions 
+3.1 Naming....12
 
-The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in  [RFC 2119]. 
+3.2 Registration....12
 
-A **Member State** is defined to be a state participating in Regulation (EC) No 2252(2004) and Regulation (EC) 1030/2002 in their versions as last amended and concerning this document also …. 
+3.2.1 Domestic CVCA Initial Identity Validation....12
 
-- “Domestic” is defined to mean of the same Member State. 
+3.2.2 Registration of a foreign Member State....12
 
-- “Foreign” is defined to mean of another Member State or associated country. 
+3.2.3 Registration of a DV....13
 
-A “Valid Key” is defined to be a key for which the current time is within the validity period of the corresponding Subscriber Certificate and this certificate itself is considered valid. 
+3.2.4 Registration of an IS....13
 
-A **travel document** in the scope of this document is defined to be an ePassport or an eResidence Permit. A **suspension** of a CVCA, DV or IS shall be defined as followed: 
+4 Certificate Life-Cycle Operational Requirements....14
 
-There are two registration status of a CVCA, DV or IS. Their default status is not suspended; 
+4.1 Certificate Profile....14
 
-Bundesamt für Sicherheit in der Informationstechnik 
+4.2 Initial Certificates and Requests....14
 
-6 
+4.3 Successive Certificates and Requests (Re-key)....14
 
-Introduction 1 
+4.4 Certificate Application and Issuing....14
 
-- the status of their registration is set to “suspended” by their own registration authority (for CVCA) or domestic/ foreign parental registration authority (for DV or IS). 
+4.4.1 Certificates issued by CVCA to CVCA....14
 
-- certificates issued or certificate requests sent by a suspended CVCA, DV or IS SHALL NOT be trusted, processed or forwarded.[2] 
+4.4.2 Certificates issued by CVCA to DV....15
 
-This is done because suspension or revocation of certificates is not possible within the EAC-PKI due to technical reasons. 
+4.4.3 Certificates issued by DV to IS....17
 
-Further definitions and acronyms used in this policy are given in Appendix A Definitions and Acronyms. 
+4.5 Certificate Acceptance....18
 
-## 1.2 Overview 
+4.6 Certificate Usage....18
 
-This Certificate Policy operates within the Public Key Infrastructure described in [BSI-EAC] paragraph “Public Key Infrastructure”. 
+4.7 Certificate Validity Periods....19
 
-General rules for the interaction of Member State’s CVCAs within the scope of this Common Certificate Policy: 
+5 Security Requirements....21
 
-- Each Member State SHALL announce exactly one National PKI Co-ordinator being responsible for its domestic PKI participants towards the other Member States. 
+5.1 Physical Controls....21
 
-- When acting as a subscriber under the CVCA of a foreign Member State each CVCA and DV MUST fulfil the requirements of this Common Certificate Policy. 
+5.2 Procedural Controls and System Access Management....21
 
-- A Member State MUST NOT require a foreign Member State to adopt restrictions above those in this common Certificate Policy as a pre-requisite of issuing a certificate to the foreign Member State’s DVs. 
+5.2.1 Logging....22
 
-- For the issuing of certificates by a CVCA to domestic DVs a national Certificate Policy MAY be written. The requirements of a national CVCA certificate Policy SHALL NOT get into conflict with the security requirements of this Common Certificate Policy. 
+5.2.2 Personnel....23
 
-- Thus for the fulfilment of the requirements of this Certificate Policy it is required that a robust communication infrastructure is implemented for regular inter-country communication covering DV certificate issuing. The protocol defined in [ČSN 36 9791:2018] SHALL be used for routine day to day data exchanges related to EAC PKI. 
+5.2.3 Life-Cycle of security measures....23
 
-## 1.3 Document Name and Identification 
+5.3 Incident Handling....24
 
-This Common Certificate Policy is identified by its name and version number. 
+5.3.1 Subscriber Suspension....24
 
-## 1.4 PKI Participants 
+5.3.2 Compromise and Disaster Recovery....24
 
-This section gives an overview of the National PKI Co-ordinator, Certification Authorities, Registration Authorities, Subscribers, Relying Parties and technical Single Point of Contact (SPOC) of the Extended Access Control Public Key Infrastructure (EAC-PKI). 
+5.3.3 Incident and Compromise Handling Procedures....24
 
+5.3.4 Entity Private Key Compromise Procedures....25
 
-![](markdown/tr/BSI-TR-03139_v2_2_pdf/BSI-TR-03139_v2_2_pdf.pdf-0007-17.png)
+5.4 CVCA or DV Termination....25
 
+6 Key Pair Security....26
 
-**----- Start of picture text -----**<br>
-Certification  Registration  Subscriber Relying<br>Authority Authority Party<br>National PKI Co-ordinator X<br>SPOC X X<br>Country Verifying Certification Authority  X X X<br>(CVCA)<br>Document Verifier (DV) X X X X<br>Inspection System (IS) X X<br>Machine Readable Travel Document (MRTD) X<br>**----- End of picture text -----**<br>
+6.1 Key Pair Generation....26
 
+<!-- page: 3 -->
 
-_Table 1: Overview of PKI participants of an EAC-PKI_ 
+6.2 Private Key Protection and Cryptographic Module Engineering Controls......26
 
-- 2 Except for audit reasons 
+6.3 Key Escrow, Backup and Recovery....26
 
-Bundesamt für Sicherheit in der Informationstechnik 
+7 Compliance Audit and Other Assessment....28
 
-7 
+Appendix A Definitions and Acronyms....30
 
-1 Introduction 
+A.1 Definitions....30
 
-## 1.4.1 National PKI Co-ordinator 
+A.2 Acronyms....31
 
-Each Member State SHALL have exact one[3] National PKI Co-ordinator who is fully responsible for interacting with foreign Member States with respect to exchange of DV certificates and this Common Certificate Policy. That means the PKI Co-ordinator is the only contact point for and responsible for distribution of ePassport AND eResidence Permit EAC-PKI certificate issues towards foreign Member States for every action or incident of the domestic CVCAs, DVs and IS. 
+Appendix B Hardware Requirements.... 32
 
-The National PKI Co-ordinator SHALL ensure that all information received from other Member States will be distributed to its domestic SPOC, CVCAs and DVs as needed for the security and functionality of their duties. 
+Appendix C SPOC REQUIREMENTS....33
 
-## 1.4.2 Certification Authorities 
+C.1 SPOC Initial registration....33
 
-## **Country Verifying Certification Authority** 
+C.2 SPOC CA requirements....33
 
-The Root Certification Authority (CA) of a national EAC-PKI is called a Country Verifying Certification Authority (CVCA). A Member State MAY have more than one CVCA but should restrict the number of CVCAs to a minimum needed for security or national law reasons, such as a decision for issuance of different document types under separated CVCAs. 
+C.2.1 Certificate assurance and content....33
 
-The public keys of a domestic CVCA are contained in both self-signed CVCA certificates and CVCA link certificates. Both classes are called CVCA certificates. A domestic CVCA determines the access rights to sensitive data stored on domestic MRTD chips for all DVs (i.e. domestic DVs as well as foreign Member States' DVs) by issuing DV certificates entitling access control attributes. 
+C.2.2 Certificate revocation information....33
 
-A domestic CVCA issues certificates to its Certificate Holders (Subscribers). In this document, a subscriber of a CVCA is called a Document Verifier (DV). A DV is an organisational unit that manages Inspection Systems belonging together. 
+C.2.3 Technical and organizational requirements....33
 
-For the purposes of the remainder of this document the Registration Authority (RA) will be assumed to be part of the CVCA and only the term CVCA will be used. Member States MAY divide/combine the organisational affiliation and place of location of CA and RA as they wish. 
+C.2.4 Validity periods....33
 
-## **Document Verifier Certification Authority** 
+C.2.5 Distribution of successive SPOC root certificates....33
 
-Each DV SHALL be related to exactly one domestic CVCA which is 
+C.3 Communication priorities....34
 
-- allowed to sign the DV’s certificate requests to foreign CVCAs and 
+C.4 Sending notifications....34
 
-- is stated as “the domestic CVCA” of this DV concerning every rule of this document containing duties for CVCAs and/or DVs 
+Appendix D Registration form.... 35
 
-A DV operates a CA to issue certificates for its inspection systems. The Inspection System certificates issued by a DV inherit both the access rights and the validity period from the underlying DV certificate. The Document Verifier SHOULD restrict the validity period of the IS certificates[4] and MAY choose to further restrict the access rights. 
+D.1 Registration form commentary....35
 
-## 1.4.3 Registration Authorities 
+D.2 Registration form sheets....35
 
-In order to facilitate the issuance of certificates amongst  Member States and at once increase the security of doing so, most of the duties of the Registration Authority of a CVCA signing certificates requested by a DV SHALL be shifted to the Registration Authority of the national CVCA of that DV. Communication, interacting with foreign Member States and initial registration of foreign Member States SHALL be done by the National PKI Co-ordinator. 
+Member State Registration Information – Part I Member State (National PKI Co-ordinator)......36
 
-- 3 which should usually be a defined group of persons as a subsection of a governmental office for substitution purposes 
+Member State Registration Information – Part II (SPOC Root Certificate and URL)......37
 
-- 4 refer to chapter 4.7 Certificate Validity Periods 
+Member State Registration Information – Part III (CVCA Certificate)......38
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Member State Registration Information – Part IV (Document Verifiers)......39
 
-8 
+<!-- page: 4 -->
 
-Introduction 1 
+# 1 Introduction
 
-## **Country Verifying Registration Authority** 
+The goal of the Common Certificate Policy (CP) is to achieve trust and sufficient interoperability between the Country Verifying Certification Authorities (CVCAs) and Document Verifiers (DVs) of different Member States for the Extended Access Control - Public Key Infrastructure (EAC-PKI) based on the Technical Guideline [BSI-EAC]$^{1}$ to operate. Therefore, each Member State SHALL announce one National PKI Co-ordinator being responsible for its domestic PKI participants towards the other Member States.
 
-For each domestic CVCA there is only one Registration Authority (RA). Typically it is operated by the same authority as the CA. 
+This CP is established in accordance with the relevant Commission Decisions on the technical specifications on standards for security features and biometrics in passports and travel documents issued by Member States and in the technical specifications on standards for security features and biometrics in residence permits for third country nationals.
 
-The domestic RA is responsible for 
+The scope of this Common CP is the issuance of certificates granting read access to travel documents of foreign Member States (see figure 1) according to COUNCIL REGULATION (EC) No 2252/2004 and Council Regulation (EC) No 1030/2002 in their versions as last amended.
 
-- the registration of domestic DVs and of foreign Member States CVCAs which shall be authorised to read sensitive data from domestic MRTDs; 
+![Figure](images/image_000000_5dad1b2a5c2701cb.png)
 
-- provide and change if needed the suspension status of registered DVs and CVCAs 
+This Common CP provides a set of minimum requirements which each SPOC, CVCA and DV of a Member State must fulfil when it acts as a subscriber under the CVCA of a foreign State. A Member State may write a National CP covering the requirements for the issuing of certificates by a CVCA to domestic DVs, which is outside the scope of this Common CP. In the implementation of this Common Certificate Policy, Member
 
-- the listing of foreign DVs including their suspension[5] status; 
+1 EAC-PKI does not pertain to certificates needed for Passive Authentication
 
-- performing identification and authentication of certificate requests of Document Verifiers; 
+<!-- page: 5 -->
 
-- suspension of domestic DVs if they are no longer allowed to request certificates especially from foreign Member States; 
+States SHALL consider relevant examples of good practice of security and quality, including but not limited to [ETSI 102 042].
 
-- the suspension of the registration of foreign Member States in the event of security incidents; 
+The following figure shows the scope of this Common CP in contrast to the scope of a National Certificate Policy.
 
-- giving information to all foreign Member States if a domestic DV is no longer allowed to request certificates from those Member States and thus is suspended; 
+![Figure](images/image_000001_3150c72a58166894.png)
 
-- initiating the issuance of certificates to Document Verifiers; 
+## 1.1 Definitions
 
-## **Document Verifier Registration Authority** 
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119].
 
-Each Member State SHALL operate only one Registration Authority for each Document Verifier. DV RAs are responsible for 
+A Member State is defined to be a state participating in Regulation (EC) No 2252(2004) and Regulation (EC) 1030/2002 in their versions as last amended and concerning this document also ....
 
-- registration of domestic Inspection Systems; 
+- “Domestic” is defined to mean of the same Member State.
 
-- performing identification and authentication of certification requests of Inspection Systems; 
+- “Foreign” is defined to mean of another Member State or associated country.
 
-- suspension of domestic Inspection Systems if they are no longer allowed to request certificates; 
+A “Valid Key” is defined to be a key for which the current time is within the validity period of the corresponding Subscriber Certificate and this certificate itself is considered valid.
 
-- forwarding information about security incidents of the DV itself or its maintained Inspection Systems immediately to the domestic CVCA; 
+A travel document in the scope of this document is defined to be an ePassport or an eResidence Permit.
 
-- initiating the issuance of certificates to Inspection Systems; 
+A suspension of a CVCA, DV or IS shall be defined as followed:
 
-For the purposes of the remainder of this document the DV RA will be assumed to be part of the DV and only the term DV will be used. Member States MAY divide/combine the organisational affiliation and place of location of DV CA and DV RA as they wish. 
+There are two registration status of a CVCA, DV or IS. Their default status is not suspended;
 
-## 1.4.4 Subscribers 
+<!-- page: 6 -->
 
-Subscribers under this policy are Document Verifiers (DV) and Inspection Systems (IS). A DV is defined in section 1.4.2 Certification Authorities. 
+- the status of their registration is set to “suspended” by their own registration authority (for CVCA) or domestic/ foreign parental registration authority (for DV or IS).
 
-For the purposes of this Certificate Policy an Inspection System is defined as the infrastructure, hardware and software required to obtain certificates from a Member State’s DV, store and manage those certificates, and to obtain fingerprint biometrics from MRTDs using those certificates, including mechanisms controlling access to the Inspection Systems. 
+- certificates issued or certificate requests sent by a suspended CVCA, DV or IS SHALL NOT be trusted, processed or forwarded.$ ^{2} $
 
-## 1.4.5 Relying Parties 
+This is done because suspension or revocation of certificates is not possible within the EAC-PKI due to technical reasons.
 
-Relying Parties within an EAC-PKI are CVCAs, Document Verifiers, Inspection Systems, SPOC and MRTDs. A relying party is an entity which verifies the signature of a certificate or a certificate request using a trusted certification path (see section 4.6 Certificate Usage). 
+Further definitions and acronyms used in this policy are given in Appendix A Definitions and Acronyms.
 
-## 1.4.6 SPOC – Communication between participants 
+## 1.2 Overview
 
-A technical SPOC (Single Point Of Contact) acts as an interface for communication between Member States. It allows efficient on-line communication to carry out regular key management related tasks. Technical details of SPOC are defined in [ČSN 36 9791:2018] further referred to as CSN-SPOC. 
+This Certificate Policy operates within the Public Key Infrastructure described in [BSI-EAC] paragraph “Public Key Infrastructure”.
 
-5 refer to chapter 1.1 Definitions for the definition of suspension 
+General rules for the interaction of Member State's CVCAs within the scope of this Common Certificate Policy:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• Each Member State SHALL announce exactly one National PKI Co-ordinator being responsible for its domestic PKI participants towards the other Member States.
 
-9 
+- When acting as a subscriber under the CVCA of a foreign Member State each CVCA and DV MUST fulfil the requirements of this Common Certificate Policy.
 
-1 Introduction 
+- A Member State MUST NOT require a foreign Member State to adopt restrictions above those in this common Certificate Policy as a pre-requisite of issuing a certificate to the foreign Member State’s DVs.
 
-Each Member State MUST operate exactly one SPOC which SHALL comply with the additional requirements specified in Appendix C and the requirements of CSN-SPOC. That means the SPOC of a Member State is the technical communication interface towards other Member States concerning ePassport AND eResidence Permit EAC-PKI certificate issues. 
+- For the issuing of certificates by a CVCA to domestic DVs a national Certificate Policy MAY be written. The requirements of a national CVCA certificate Policy SHALL NOT get into conflict with the security requirements of this Common Certificate Policy.
 
-For communication between Member States all CVCAs MUST be able to carry out such communications using SPOC. All key management tasks MUST be carried out by using SPOC. 
+- Thus for the fulfilment of the requirements of this Certificate Policy it is required that a robust communication infrastructure is implemented for regular inter-country communication covering DV certificate issuing. The protocol defined in [ČSN 36 9791:2018] SHALL be used for routine day to day data exchanges related to EAC PKI.
 
-As an exceptional communication channel email SHALL be used especially to cover the situation when SPOC communication channel is not available. The email address used in this context is part of the Member State’s registration. This means that states can use email communication for manually exchanging request/certificates even if the automatic SPOC system of one or both states hasn't been implemented yet or when it is out of order. 
+## 1.3 Document Name and Identification
 
-In the event of disruption to a Member State’s normal communication channels it MUST notify registered Member States’ SPOCs that certificate requests SHOULD be submitted by the alternate channel. This SHALL be done in a time-frame that minimises the risk of current certificates expiring. When the SPOC communication is possible again, this SHALL be communicated to all registered Member States’ SPOCs via General Message according to CSN-SPOC. 
+This Common Certificate Policy is identified by its name and version number.
 
-Both SPOC and email communication SHALL only be used after a successful diplomatic exchange of the registration information. 
+## 1.4 PKI Participants
 
-Further requirements on SPOC initial registration, SPOC CA requirements and sending notifications are defined in Appendix C of this document. 
+This section gives an overview of the National PKI Co-ordinator, Certification Authorities, Registration Authorities, Subscribers, Relying Parties and technical Single Point of Contact (SPOC) of the Extended Access Control Public Key Infrastructure (EAC-PKI).
 
-## 1.5 Policy Administration 
+<table><tr><td></td><td>Certification Authority</td><td>Registration Authority</td><td>Subscriber</td><td>Relying Party</td></tr><tr><td>National PKI Co-ordinator</td><td></td><td>X</td><td></td><td></td></tr><tr><td>SPOC</td><td></td><td>X</td><td></td><td>X</td></tr><tr><td>Country Verifying Certification Authority (CVCA)</td><td>X</td><td>X</td><td></td><td>X</td></tr><tr><td>Document Verifier (DV)</td><td>X</td><td>X</td><td>X</td><td>X</td></tr><tr><td>Inspection System (IS)</td><td></td><td></td><td>X</td><td>X</td></tr><tr><td>Machine Readable Travel Document (MRTD)</td><td></td><td></td><td></td><td>X</td></tr></table>
 
-European Commission DG HOME 1049 Brussels Belgium 
+Table 1: Overview of PKI participants of an EAC-PKI
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 2 Except for audit reasons
 
-10 
+<!-- page: 7 -->
 
-Publication and Repository Responsibilities 2 
+# 1.4.1 National PKI Co-ordinator
 
-## 2 Publication and Repository Responsibilities 
+Each Member State SHALL have exact one $ ^{3} $ National PKI Co-ordinator who is fully responsible for interacting with foreign Member States with respect to exchange of DV certificates and this Common Certificate Policy. That means the PKI Co-ordinator is the only contact point for and responsible for distribution of ePassport AND eResidence Permit EAC-PKI certificate issues towards foreign Member States for every action or incident of the domestic CVCAs, DVs and IS.
 
-The European Commission is responsible for maintaining a list of contact details for National PKI Co-ordinators at the European level. The content and integrity of this list is preserved by diplomatic means. The corresponding information is available on the website of the Directorate General for Justice, Freedom and Security (DG-HOME) of the European Commission. 
+The National PKI Co-ordinator SHALL ensure that all information received from other Member States will be distributed to its domestic SPOC, CVCAs and DVs as needed for the security and functionality of their duties.
 
-## 2.1 Repositories 
+# 1.4.2 Certification Authorities
 
-Each **CVCA** MUST operate a repository containing the certificates and requests signed by this CVCA (CVCA certificates, CVCA link certificates, DV certificates and DV requests) as well as registration data of domestic DVs and foreign Member States and suspension status lists of foreign DVs. The certificates in this repository SHALL be stored for at least the corresponding certificate validity time plus the validity of the MRTDs the certificate may be used by plus six months. 
+## Country Verifying Certification Authority
 
-Note: Each CVCA SHALL have full access to and control over its repository, if two CVCAs are operated at the same location they MAY use the same physical repository. 
+The Root Certification Authority (CA) of a national EAC-PKI is called a Country Verifying Certification Authority (CVCA). A Member State MAY have more than one CVCA but should restrict the number of CVCAs to a minimum needed for security or national law reasons, such as a decision for issuance of different document types under separated CVCAs.
 
-Each **DV** MUST operate a repository containing the certificates and requests signed by this DV (DV certificates, DV requests and IS certificates) as well as registration data of the maintained Inspection Systems. The certificates in the DV repositories SHALL be stored for at least the corresponding certificate validity time plus one year. 
+The public keys of a domestic CVCA are contained in both self-signed CVCA certificates and CVCA link certificates. Both classes are called CVCA certificates. A domestic CVCA determines the access rights to sensitive data stored on domestic MRTD chips for all DVs (i.e. domestic DVs as well as foreign Member States' DVs) by issuing DV certificates entitling access control attributes.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+A domestic CVCA issues certificates to its Certificate Holders (Subscribers). In this document, a subscriber of a CVCA is called a Document Verifier (DV). A DV is an organisational unit that manages Inspection Systems belonging together.
 
-11 
+For the purposes of the remainder of this document the Registration Authority (RA) will be assumed to be part of the CVCA and only the term CVCA will be used. Member States MAY divide/combine the organisational affiliation and place of location of CA and RA as they wish.
 
-3 Identification and Registration 
+## Document Verifier Certification Authority
 
-## 3 Identification and Registration 
+Each DV SHALL be related to exactly one domestic CVCA which is
 
-## 3.1 Naming 
+- allowed to sign the DV's certificate requests to foreign CVCAs and
 
-As defined in [BSI-EAC] the Certification Authority Reference (CAR) is used to identify the public key to be used to verify the signature of the certification authority (CVCA or DV). 
+- is stated as “the domestic CVCA” of this DV concerning every rule of this document containing duties for CVCAs and/or DVs
 
-The CAR MUST be equal to the Certificate Holder Reference (CHR) in the corresponding certificate of the certification authority. 
+A DV operates a CA to issue certificates for its inspection systems. The Inspection System certificates issued by a DV inherit both the access rights and the validity period from the underlying DV certificate. The Document Verifier SHOULD restrict the validity period of the IS certificates $ ^{4} $ and MAY choose to further restrict the access rights.
 
-The CHR SHALL identify a public key of the certificate holder. It MUST be a unique identifier relative to the issuing certification authority. It SHALL consist of the following concatenated elements: 
+# 1.4.3 Registration Authorities
 
-1. The [ISO 3166-1] ALPHA-2 country code of the certificate holder’s country; 
+In order to facilitate the issuance of certificates amongst Member States and at once increase the security of doing so, most of the duties of the Registration Authority of a CVCA signing certificates requested by a DV SHALL be shifted to the Registration Authority of the national CVCA of that DV. Communication, interacting with foreign Member States and initial registration of foreign Member States SHALL be done by the National PKI Co-ordinator.
 
-2. An [ISO/IEC 8859-1]mnemonic that represents the certificate holder with a length up to 9 characters; 
+3 which should usually be a defined group of persons as a subsection of a governmental office for substitution purposes
 
-3. An [ISO/IEC 8859-1] numeric or alphanumeric sequence number consisting of five characters. The sequence number MAY be reset if all available sequence numbers are exhausted. 
+4 refer to chapter 4.7 Certificate Validity Periods
 
-It is RECOMMENDED to start the sequence number with the [ISO 3166-1] ALPHA-2 country code of the certifying certification authority. If this recommendation is followed, the remaining three characters SHALL be assigned as an alpha-numeric sequence number. 
+<!-- page: 8 -->
 
-NOTE: It is not guaranteed that the CHR is a unique identifier in general. There is no problem, if two DVs of different MS have the same HolderMnemonic as the CHR of the DV requests and certificates always also contains the Country Code of the DV's domestic country. If the foreign MS has more than one CVCA, the requests and certificates are still unique due to the (inner) CAR. 
+# Country Verifying Registration Authority
 
-The identity of Certification Authorities and Certificate Holders (subscribers) SHALL be defined as follows: 
+For each domestic CVCA there is only one Registration Authority (RA). Typically it is operated by the same authority as the CA.
 
-- CVCA certificate: 
+The domestic RA is responsible for
 
-   - **∘** Certification Authority Reference (CAR): domestic CVCA identity; 
+- the registration of domestic DVs and of foreign Member States CVCAs which shall be authorised to read sensitive data from domestic MRTDs;
 
-   - **∘** Certificate Holder Reference (CHR): domestic CVCA identity; 
+• provide and change if needed the suspension status of registered DVs and CVCAs
 
-- DV certificate: 
+- the listing of foreign DVs including their suspension$ ^{5} $ status;
 
-   - **∘** Certification Authority Reference (CAR): domestic CVCA identity or foreign authorised Member State CVCA (see section 3.3) identity; 
+• performing identification and authentication of certificate requests of Document Verifiers;
 
-   - **∘** Certificate Holder Reference (CHR): domestic DV identity[6] ; 
+- suspension of domestic DVs if they are no longer allowed to request certificates especially from foreign Member States;
 
-- IS certificate: 
+- the suspension of the registration of foreign Member States in the event of security incidents;
 
-   - **∘** Certification Authority Reference (CAR): domestic DV identity; 
+- giving information to all foreign Member States if a domestic DV is no longer allowed to request certificates from those Member States and thus is suspended;
 
-   - **∘** Certificate Holder Reference (CHR): domestic IS identity. 
+- initiating the issuance of certificates to Document Verifiers;
 
-## 3.2 Registration 
+# Document Verifier Registration Authority
 
-## 3.2.1 Domestic CVCA Initial Identity Validation 
+Each Member State SHALL operate only one Registration Authority for each Document Verifier.
 
-Each Member State SHALL clearly identify who is responsible for the authentication and the definition of the identity of each CVCA and the National PKI Co-ordinator. 
+DV RAs are responsible for
 
-## 3.2.2 Registration of a foreign Member State 
+• registration of domestic Inspection Systems;
 
-Member State registration SHALL be carried out under the supervision of the European Commission. The registration of a Member State's CVCA consists of two steps: 
+• performing identification and authentication of certification requests of Inspection Systems;
 
-## **Step 1 – Submitting registration via European Commission** 
+- suspension of domestic Inspection Systems if they are no longer allowed to request certificates;
 
-A Member State's National PKI Co-ordinator SHALL submit the filled and officially signed registration form (Appendix D Registration form) to the European Commission for distribution to other participating Member 
+- forwarding information about security incidents of the DV itself or its maintained Inspection Systems immediately to the domestic CVCA;
 
-- 6 The Holder Mnemonic of the DV is always defined by its domestic CVCA of the DV or the DV itself. 
+- initiating the issuance of certificates to Inspection Systems;
 
-Bundesamt für Sicherheit in der Informationstechnik 
+For the purposes of the remainder of this document the DV RA will be assumed to be part of the DV and only the term DV will be used. Member States MAY divide/combine the organisational affiliation and place of location of DV CA and DV RA as they wish.
 
-12 
+# 1.4.4 Subscribers
 
-Identification and Registration 3 
+Subscribers under this policy are Document Verifiers (DV) and Inspection Systems (IS). A DV is defined in section 1.4.2 Certification Authorities.
 
-States by diplomatic means securing the authenticity and integrity of the information. This part of registration MAY also be done bilateral between Member States, but the European Commission SHOULD be informed about the registration. 
+For the purposes of this Certificate Policy an Inspection System is defined as the infrastructure, hardware and software required to obtain certificates from a Member State's DV, store and manage those certificates, and to obtain fingerprint biometrics from MRTDs using those certificates, including mechanisms controlling access to the Inspection Systems.
 
-## **Step 2 – Implementing registration information at domestic CVCA** 
+# 1.4.5 Relying Parties
 
-The registration information MUST be distributed to the Member State's National PKI Co-ordinator and further to its CVCAs and SPOC in a way securing the authenticity and integrity of the data. 
+Relying Parties within an EAC-PKI are CVCAs, Document Verifiers, Inspection Systems, SPOC and MRTDs. A relying party is an entity which verifies the signature of a certificate or a certificate request using a trusted certification path (see section 4.6 Certificate Usage).
 
-When receiving the registration data a Member State's National PKI Co-ordinator and further to its CVCAs and SPOC MUST verify if the integrity of the information has not been compromised. 
+# 1.4.6 SPOC – Communication between participants
 
-Particularly critical is that the digital certificate data of the Member State's CVCA certificate and the SPOC root certificate MUST be checked against the cryptographic fingerprints listed on the registration form. 
+A technical SPOC (Single Point Of Contact) acts as an interface for communication between Member States. It allows efficient on-line communication to carry out regular key management related tasks. Technical details of SPOC are defined in [ČSN 36 9791:2018] further referred to as CSN-SPOC.
 
-Only if these checks lead to a positive result the registration data SHALL be implemented at the CVCA and hence the registration SHALL be completed by requesting all newer CVCA Certificates from the registered Member State via SPOC communication (“GetCACertificates” according to CSN-SPOC). 
+5 refer to chapter 1.1 Definitions for the definition of suspension
 
-In event of a change to any of the registration information above, the National PKI Co-ordinator SHALL submit the updated version to the European Commission for distribution to other participating Member States. Before performing an update of a registration the Registration Authority MUST verify if the integrity of the information has not been compromised. 
+<!-- page: 9 -->
 
-The National PKI Co-ordinator of the Member State having applied for being registered SHALL be informed if the registration has been accepted or rejected (including the reason) within 4 weeks by each Member State having received that application. This message SHOULD be sent by National PKI Co-ordinators of these Member States. 
+Each Member State MUST operate exactly one SPOC which SHALL comply with the additional requirements specified in Appendix C and the requirements of CSN-SPOC. That means the SPOC of a Member State is the technical communication interface towards other Member States concerning ePassport AND eResidence Permit EAC-PKI certificate issues.
 
-## 3.2.3 Registration of a DV 
+For communication between Member States all CVCAs MUST be able to carry out such communications using SPOC. All key management tasks MUST be carried out by using SPOC.
 
-The initial registration of a DV to a CVCA Registration Authority is done by the RA of the domestic CVCA of the DV. This registration process SHALL contain an appropriate check of the identity of the DV, authenticity of registration data (including initial certificate request), audit certification, the DV’s certificate policy (based on this Common Certificate Policy) and if applicable the public part of the certificate practice statement and the permissions the DV SHALL have for applying for certificates. 
+As an exceptional communication channel email SHALL be used especially to cover the situation when SPOC communication channel is not available. The email address used in this context is part of the Member State's registration. This means that states can use email communication for manually exchanging request/certificates even if the automatic SPOC system of one or both states hasn't been implemented yet or when it is out of order.
 
-Only if all these data are correct, the domestic CVCA SHALL register the DV and sign initial DV requests to foreign Member State's CVCAs. 
+In the event of disruption to a Member State's normal communication channels it MUST notify registered Member States' SPOCs that certificate requests SHOULD be submitted by the alternate channel. This SHALL be done in a time-frame that minimises the risk of current certificates expiring. When the SPOC communication is possible again, this SHALL be communicated to all registered Member States' SPOCs via General Message according to CSN-SPOC.
 
-The registration of a DV to a foreign Member State's CVCA is done based on the known CHR of the DV and is completed  by accepting the initial request of the DV signed by a known valid CVCA Certificate of its domestic CVCA. The CHR of a DV SHALL either be defined by the domestic CVCA of the DV or by the DV itself. Thereafter the Member State's CVCA SHALL list the DV as valid and not suspended until a notification of an incident concerning the fulfilment of security requirements according to this CP or the termination of the DV is known. 
+Both SPOC and email communication SHALL only be used after a successful diplomatic exchange of the registration information.
 
-## 3.2.4 Registration of an IS 
+Further requirements on SPOC initial registration, SPOC CA requirements and sending notifications are defined in Appendix C of this document.
 
-DVs SHALL have a proper mechanism in place to identify an authenticated Inspection System. The key generation of an Inspection System SHALL be processed under consideration of sections 4.4.3, 5 and 6. The initial request of an IS MUST be transmitted to the DV in a secure way. The DV MUST check if the integrity and authenticity of the request data is uncompromised. 
+## 1.5 Policy Administration
 
-Bundesamt für Sicherheit in der Informationstechnik 
+European Commission
 
-13 
+DG HOME
 
-4 Certificate Life-Cycle Operational Requirements 
+1049 Brussels
 
-## 4 Certificate Life-Cycle Operational Requirements 
+Belgium
 
-## 4.1 Certificate Profile 
+<!-- page: 10 -->
 
-CVCA certificates, CVCA link certificates, DV certificates and IS certificates SHALL be produced according to the certificate profile specified in [BSI-EAC] “CV Certificates”. 
+# 2 Publication and Repository Responsibilities
 
-## 4.2 Initial Certificates and Requests 
+The European Commission is responsible for maintaining a list of contact details for National PKI Co-ordinators at the European level. The content and integrity of this list is preserved by diplomatic means. The corresponding information is available on the website of the Directorate General for Justice, Freedom and Security (DG-HOME) of the European Commission.
 
-An initial certificate of a DV or IS is defined as 
+## 2.1 Repositories
 
-- being the first certificate of the same Certificate Holder or 
+Each CVCA MUST operate a repository containing the certificates and requests signed by this CVCA (CVCA certificates, CVCA link certificates, DV certificates and DV requests) as well as registration data of domestic DVs and foreign Member States and suspension status lists of foreign DVs. The certificates in this repository SHALL be stored for at least the corresponding certificate validity time plus the validity of the MRTDs the certificate may be used by plus six months.
 
-- being the first certificate after a suspension has been canceled or 
+Note: Each CVCA SHALL have full access to and control over its repository, if two CVCAs are operated at the same location they MAY use the same physical repository.
 
-- being a new certificate after the previous certificate had expired before a new request or link certificate could be generated. 
+Each DV MUST operate a repository containing the certificates and requests signed by this DV (DV certificates, DV requests and IS certificates) as well as registration data of the maintained Inspection Systems. The certificates in the DV repositories SHALL be stored for at least the corresponding certificate validity time plus one year.
 
-An initial certificate of a DV or IS SHALL be issued based on an initial request of that DV or IS according to [BSI-EAC]. 
+<!-- page: 11 -->
 
-Certificates MUST NOT be issued without generating a new key pair for the corresponding certificate. 
+# 3 Identification and Registration
 
-## 4.3 Successive Certificates and Requests (Re-key) 
+## 3.1 Naming
 
-A successive certificate is every certificate of the same Certificate Holder (Subscriber) except an initial one (see above). 
+As defined in [BSI-EAC] the Certification Authority Reference (CAR) is used to identify the public key to be used to verify the signature of the certification authority (CVCA or DV).
 
-A successive certificate SHALL only be issued conform to the following rules: 
+The CAR MUST be equal to the Certificate Holder Reference (CHR) in the corresponding certificate of the certification authority.
 
-   - a) A new key pair is generated by the Certificate Holder; 
+The CHR SHALL identify a public key of the certificate holder. It MUST be a unique identifier relative to the issuing certification authority. It SHALL consist of the following concatenated elements:
 
-   - b) The certificate contains a different (successive) sequence number in the CHR than the previous certificate(s) of the Certificate Holder; 
+1. The [ISO 3166-1] ALPHA-2 country code of the certificate holder's country;
 
-   - c) The certificate is issued in accordance with 4.4 Certificate Application and Issuing. 
+2. An [ISO/IEC 8859-1]mnemonic that represents the certificate holder with a length up to 9 characters;
 
-   - d) In case of a security incident  due to private key compromise, the cause for the incident MUST be detected and the corresponding security problem MUST be solved before issuance of a new **initial** certificate MAY be performed (see chapter 4.2 Initial Certificates and Requests). 
+3. An [ISO/IEC 8859-1] numeric or alphanumeric sequence number consisting of five characters. The sequence number MAY be reset if all available sequence numbers are exhausted.
 
-- A successive certificate for a DV or IS SHALL only be issued where one of the following conditions apply: 
+It is RECOMMENDED to start the sequence number with the [ISO 3166-1] ALPHA-2 country code of the certifying certification authority. If this recommendation is followed, the remaining three characters SHALL be assigned as an alpha-numeric sequence number.
 
-   - a) Where the DV or IS certificate is about to expire, in this case [BSI-EAC]chapter “Certificate Requests” MUST be followed. 
+NOTE: It is not guaranteed that the CHR is a unique identifier in general. There is no problem, if two DVs of different MS have the same HolderMnemonic as the CHR of the DV requests and certificates always also contains the Country Code of the DV's domestic country. If the foreign MS has more than one CVCA, the requests and certificates are still unique due to the (inner) CAR.
 
-   - b) Where a certificate requires modification due to changes in the DV\IS attributes; 
+The identity of Certification Authorities and Certificate Holders (subscribers) SHALL be defined as follows:
 
-Certificates MUST NOT be issued without generating a new key pair for the corresponding certificate. 
+- CVCA certificate:
 
-## 4.4 Certificate Application and Issuing 
+- Certification Authority Reference (CAR): domestic CVCA identity;
 
-Certification Authorities (CVCA and DV) SHALL take measures against the forgery of certificates and ensure that the procedure of issuing the certificate is securely linked to the associated registration. 
+- Certificate Holder Reference (CHR): domestic CVCA identity;
 
-## 4.4.1 Certificates issued by CVCA to CVCA 
+- DV certificate:
 
-Each Member State SHALL define which entity is responsible to authorise the CVCA creation. 
+- Certification Authority Reference (CAR): domestic CVCA identity or foreign authorised Member State CVCA (see section 3.3) identity;
 
-A CVCA SHALL only issue a self signed CVCA certificate or a CVCA link certificate to a former CVCA certificate of the same CVCA[7] . This SHALL be done during a key ceremony which fulfils at least the security requirements in chapters 5 and 6 of this Common Certificate Policy. CVCAs MUST check that a certificate request is authorised and valid. 
+- Certificate Holder Reference (CHR): domestic DV identity$^{6}$;
 
-- 7 or a new CVCA being the replacement for a terminated CVCA according to chapter 5.4. 
+- IS certificate:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- Certification Authority Reference (CAR): domestic DV identity;
 
-14 
+- Certificate Holder Reference (CHR): domestic IS identity.
 
-Certificate Life-Cycle Operational Requirements 4 
+## 3.2 Registration
 
-When the validity of a CVCA certificate is going to end the CVCA SHALL generate a new key pair and issue a self-signed CVCA certificate and a CVCA link certificate[8] . 
+### 3.2.1 Domestic CVCA Initial Identity Validation
 
-The CVCA link certificate SHALL contain 
+Each Member State SHALL clearly identify who is responsible for the authentication and the definition of the identity of each CVCA and the National PKI Co-ordinator.
 
-- the public key of the new key pair, 
+### 3.2.2 Registration of a foreign Member State
 
-- a signature generated with the private key of the previous CVCA certificate, 
+Member State registration SHALL be carried out under the supervision of the European Commission. The registration of a Member State's CVCA consists of two steps:
 
-- the same validity period as the new CVCA certificate holding the same public key 
+#### Step 1 – Submitting registration via European Commission
 
-according to [BSI-EAC]. The CVCA certificate and the CVCA link certificate SHALL be distributed to all foreign Member States registered at the CVCA via the “SendCertificates” message according to CSN-SPOC. 
+A Member State's National PKI Co-ordinator SHALL submit the filled and officially signed registration form (Appendix D Registration form) to the European Commission for distribution to other participating Member
 
-The CVCAs / SPOCs receiving a new CVCA certificate and a corresponding CVCA link certificate SHALL check the validity and authenticity of the certificate: 
+6 The Holder Mnemonic of the DV is always defined by its domestic CVCA of the DV or the DV itself.
 
-- if the certificate is correct according to syntax, authenticity and validity, the receiving CVCA SHALL update its registration information on the issuing CVCA with the CVCA certificate and CVCA link certificate as the new trusted CVCA certificate; 
+<!-- page: 12 -->
 
-- if the certificate is not correct the receiving Member State SHALL inform the issuing CVCA of the CVCA (link) certificate. This MAY be done by response on “SendCertificate” message according to CSNSPOC automatically. 
+States by diplomatic means securing the authenticity and integrity of the information. This part of registration MAY also be done bilateral between Member States, but the European Commission SHOULD be informed about the registration.
 
-## 4.4.2 Certificates issued by CVCA to DV 
+## Step 2 – Implementing registration information at domestic CVCA
 
-Following successful registration as per 3.2.3 above, DV Certificate Application SHALL be carried out in accordance with [BSI-EAC] (chapters “Certificate Requests” and BSI-EAC “Document Verifiers”). 
+The registration information MUST be distributed to the Member State's National PKI Co-ordinator and further to its CVCAs and SPOC in a way securing the authenticity and integrity of the data.
 
-The DV certificate request SHALL always contain the inner CAR (this is only recommended in [BSI-EAC]) in order to distinguish between the different CVCAs if there is  more than one CVCA in the Member State receiving the certificate request.  Otherwise, the Member States may not be able to identify the CVCA which is responsible for signing the corresponding DV certificate. All DV requests MUST contain an outer signature (according to Table 2) to ensure the integrity and authenticity of the request. 
+When receiving the registration data a Member State's National PKI Co-ordinator and further to its CVCAs and SPOC MUST verify if the integrity of the information has not been compromised.
 
-## 4.4.2.1 Certificate application 
+Particularly critical is that the digital certificate data of the Member State's CVCA certificate and the SPOC root certificate MUST be checked against the cryptographic fingerprints listed on the registration form.
 
-The following steps MUST be processed if a certificate SHALL be issued by a foreign Member State's CVCA to a domestic DV: 
+Only if these checks lead to a positive result the registration data SHALL be implemented at the CVCA and hence the registration SHALL be completed by requesting all newer CVCA Certificates from the registered Member State via SPOC communication (“GetCACertificates” according to CSN-SPOC).
 
+In event of a change to any of the registration information above, the National PKI Co-ordinator SHALL submit the updated version to the European Commission for distribution to other participating Member States. Before performing an update of a registration the Registration Authority MUST verify if the integrity of the information has not been compromised.
 
-![](markdown/tr/BSI-TR-03139_v2_2_pdf/BSI-TR-03139_v2_2_pdf.pdf-0015-15.png)
+The National PKI Co-ordinator of the Member State having applied for being registered SHALL be informed if the registration has been accepted or rejected (including the reason) within 4 weeks by each Member State having received that application. This message SHOULD be sent by National PKI Co-ordinators of these Member States.
 
+## 3.2.3 Registration of a DV
 
-**----- Start of picture text -----**<br>
-Step  Indication Initial Request Successive Request [9] Party in-<br>no. volved<br>1 Generate key  the DV generates a key pair according to [BSI-EAC] and in consid- DV<br>pair eration of the security requirements of chapters 5 and 6 of this<br>document;<br>2 Generate certi- the DV generates a certificate request out of the new generated  DV<br>ficate request public key considering the naming scheme of chapter 3.1 and<br>[BSI-EAC] and generates the inner signature (see [BSI-EAC]) with<br>the corresponding private key;<br>**----- End of picture text -----**<br>
+The initial registration of a DV to a CVCA Registration Authority is done by the RA of the domestic CVCA of the DV. This registration process SHALL contain an appropriate check of the identity of the DV, authenticity of registration data (including initial certificate request), audit certification, the DV's certificate policy (based on this Common Certificate Policy) and if applicable the public part of the certificate practice statement and the permissions the DV SHALL have for applying for certificates.
 
+Only if all these data are correct, the domestic CVCA SHALL register the DV and sign initial DV requests to foreign Member State's CVCAs.
 
-- 8 The CVCA link-certificate will be used as part of the trusted path for the MRTDs to be read and to prove the authenticity of the new CVCA certificate and the self-signed CVCA certificate is used to prove the possession and operational reliability of the corresponding private key. 
+The registration of a DV to a foreign Member State's CVCA is done based on the known CHR of the DV and is completed by accepting the initial request of the DV signed by a known valid CVCA Certificate of its domestic CVCA. The CHR of a DV SHALL either be defined by the domestic CVCA of the DV or by the DV itself.
 
-- 9 Initial / successive request concerning the Member State's CVCA which shall sign the DV certificate. 
+Thereafter the Member State's CVCA SHALL list the DV as valid and not suspended until a notification of an incident concerning the fulfilment of security requirements according to this CP or the termination of the DV is known.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 3.2.4 Registration of an IS
 
-15 
+DVs SHALL have a proper mechanism in place to identify an authenticated Inspection System. The key generation of an Inspection System SHALL be processed under consideration of sections 4.4.3, 5 and 6. The initial request of an IS MUST be transmitted to the DV in a secure way. The DV MUST check if the integrity and authenticity of the request data is uncompromised.
 
-4 Certificate Life-Cycle Operational Requirements 
+<!-- page: 13 -->
 
+# 4 Certificate Life-Cycle Operational Requirements
 
-![](markdown/tr/BSI-TR-03139_v2_2_pdf/BSI-TR-03139_v2_2_pdf.pdf-0016-01.png)
+## 4.1 Certificate Profile
 
+CVCA certificates, CVCA link certificates, DV certificates and IS certificates SHALL be produced according to the certificate profile specified in [BSI-EAC] “CV Certificates”.
 
-**----- Start of picture text -----**<br>
-3 Generate outer  - The request MUST be signed with  DV<br>signature (suc- the private key corresponding to<br>cessive request) a still valid DV certificate which<br>has been issued by the same<br>Member State the request shall be<br>sent to. [10]<br>4 Send Request to  The request MUST be sub- The signed request MUST be sub- DV<br>CVCA/ SPOC mitted to the corresponding  mitted to the domestic<br>domestic [11]  CVCA of the DV  CVCA/SPOC.<br>in a secure way.<br>5 Check suspen- The domestic CVCA/SPOC MUST check if the DV is still allowed  Domestic<br>sion status     (do- to request certificates from foreign Member States i.e. it is not  CVCA/<br>mestic) suspended before processing the Request. A request of a suspen- SPOC<br>ded DV MUST be refused.<br>6 Check integrity The CVCA MUST check if the  It is RECOMMENDED to check  Domestic<br>authenticity and integrity of  the authenticity and integrity of  CVCA/<br>the DV request is correct,  the request within the  SPOC<br>otherwise the request MUST  CVCA/SPOC by automatic means.<br>be refused.<br>7 Generate outer  An outer signature has to be  - Domestic<br>signature (initial  added to the request by the  CVCA<br>request) corresponding domestic<br>CVCA. Then forward the re-<br>quest to the domestic SPOC.<br>8 Submit request  The request SHALL be submitted to the foreign SPOC following  Domestic<br>to foreign SPOC the requirements of CSN-SPOC. SPOC<br>9 Check outer sig- The foreign SPOC/CVCA MUST check if the outer signature of  Foreign<br>nature the request is created with a key which is valid with respect to: CVCA/<br>SPOC<br>a still valid root certificate of  a still valid certificate of that DV,<br>the DV's domestic CVCA  issued by the foreign Member<br>which is registered as valid at  State's CVCA itself.<br>the foreign Member State's<br>CVCA.<br>10 Check suspen- The foreign Member State's CVCA MUST check if the DV is still  Foreign<br>sion status (for- allowed to apply for certificates concerning the information  CVCA/<br>eign) provided by the DV's domestic CVCA or if the foreign Member  SPOC<br>State has suspended the DV itself, i.e. checking registration status<br>of the DV.<br>11 Issue certificate? If both checks of the two previous steps lead to a positive result  Foreign<br>the foreign CVCA MUST generate a certificate corresponding to  CVCA<br>the received request. Otherwise the request MUST be rejected.<br>12 Send response The foreign Member State's SPOC sends a response message to  Foreign<br>the DV's domestic SPOC, containing either the DV certificate or  SPOC<br>the refusal of the certificate application.<br>**----- End of picture text -----**<br>
+## 4.2 Initial Certificates and Requests
 
+An initial certificate of a DV or IS is defined as
 
-10 If a private CVCA, DV or IS key is unusable for non-critical reasons, as a delayed successive request, a new initial request SHALL be produced (see also chapter 5.3.3). 
+- being the first certificate of the same Certificate Holder or
 
-11 Domestic/foreign means in the context of this table same/other Member State than the DV 
+- being the first certificate after a suspension has been canceled or
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- being a new certificate after the previous certificate had expired before a new request or link certificate could be generated.
 
-16 
+An initial certificate of a DV or IS SHALL be issued based on an initial request of that DV or IS according to [BSI-EAC].
 
+Certificates MUST NOT be issued without generating a new key pair for the corresponding certificate.
 
-![](markdown/tr/BSI-TR-03139_v2_2_pdf/BSI-TR-03139_v2_2_pdf.pdf-0017-00.png)
+## 4.3 Successive Certificates and Requests (Re-key)
 
+A successive certificate is every certificate of the same Certificate Holder (Subscriber) except an initial one (see above).
 
-**----- Start of picture text -----**<br>
-Certificate Life-Cycle Operational Requirements 4<br>13 Check certificate The domestic SPOC checks the syntax of the certificate by auto- Domestic<br>matic means and sends the result of this check as response to the  SPOC<br>foreign SPOC (see CSN-SPOC)<br>14 Forward re- The domestic SPOC of the DV forwards the response of the Mem- Domestic<br>sponse ber State's CVCA to the DV SPOC<br>15 Implement certi- DV implements the certificate DV<br>ficate<br>**----- End of picture text -----**<br>
+A successive certificate SHALL only be issued conform to the following rules:
 
+a) A new key pair is generated by the Certificate Holder;
 
-_Table 2: Generating and processing a DV Request_ 
+b) The certificate contains a different (successive) sequence number in the CHR than the previous certificate(s) of the Certificate Holder;
 
-## 4.4.2.2 Application period and response time 
+c) The certificate is issued in accordance with 4.4 Certificate Application and Issuing.
 
-The CVCA MUST process the certificate request within a timeframe of 7 days. 
+d) In case of a security incident due to private key compromise, the cause for the incident MUST be detected and the corresponding security problem MUST be solved before issuance of a new initial certificate MAY be performed (see chapter 4.2 Initial Certificates and Requests).
 
-In the event that a CVCA system is non-operational for more than this time frame, it MUST inform all subscribing domestic DVs and foreign Member State CVCAs no later than 7 days before the loss of service, if planned, and as soon as is reasonably possible in the event of an unplanned loss of service. 
+A successive certificate for a DV or IS SHALL only be issued where one of the following conditions apply:
 
-For getting a new DV certificate at least 11 days SHOULD be scheduled, if there is need for a fall back to communication via email 3 additional days SHOULD be considered. 
+a) Where the DV or IS certificate is about to expire, in this case [BSI-EAC]chapter “Certificate Requests” MUST be followed.
 
-This time frame has been calculated as follows: 
+b) Where a certificate requires modification due to changes in the DV\IS attributes;
 
-- the key ceremony and internal quality assurance(1/2 day) 
+Certificates MUST NOT be issued without generating a new key pair for the corresponding certificate.
 
-- generating the corresponding certificate request (1/2 day) 
+## 4.4 Certificate Application and Issuing
 
-- submitting the request to signing authority via domestic SPOC (1 day) 
+Certification Authorities (CVCA and DV) SHALL take measures against the forgery of certificates and ensure that the procedure of issuing the certificate is securely linked to the associated registration.
 
-- response time of signing authority (7 days) 
+### 4.4.1 Certificates issued by CVCA to CVCA
 
-- getting the certificate via domestic SPOC (1 day) 
+Each Member State SHALL define which entity is responsible to authorise the CVCA creation.
 
-- import of the certificate (1 day) 
+A CVCA SHALL only issue a self signed CVCA certificate or a CVCA link certificate to a former CVCA certificate of the same CVCA $ ^{7} $ . This SHALL be done during a key ceremony which fulfils at least the security requirements in chapters 5 and 6 of this Common Certificate Policy. CVCAs MUST check that a certificate request is authorised and valid.
 
-If the kind of installation of a DV’s infrastructure requires a greater amount of time for one of the steps above, the DV SHOULD increase the time frame for generating a new DV Certificate Request accordingly. 
+7 or a new CVCA being the replacement for a terminated CVCA according to chapter 5.4.
 
-## 4.4.3 Certificates issued by DV to IS 
+<!-- page: 14 -->
 
-Inspection Systems MAY submit certificate requests upon completion of successful registration as per 3.2.4 above. 
+When the validity of a CVCA certificate is going to end the CVCA SHALL generate a new key pair and issue a self-signed CVCA certificate and a CVCA link certificate $ ^{8} $ .
 
-A DV SHALL only issue a certificate to an IS that is compliant with this Common Certificate Policy and that is using the certificates in accordance with part 4.6 of this document. 
+The CVCA link certificate SHALL contain
 
+• the public key of the new key pair,
 
-![](markdown/tr/BSI-TR-03139_v2_2_pdf/BSI-TR-03139_v2_2_pdf.pdf-0017-17.png)
+- a signature generated with the private key of the previous CVCA certificate,
 
+- the same validity period as the new CVCA certificate holding the same public key
 
-**----- Start of picture text -----**<br>
-Step  Indication Initial Request Successive Request [12] Party<br>no. involved<br>1 Generate  The IS generates a key pair according to [BSI-EAC] and in considera- Inspection<br>key pair tion of the security requirements of chapters 5 and 6 of this docu- System<br>ment.<br>2 Generate  The IS generates a certificate request out of the new generated pub- Inspection<br>certificate  lic key considering the naming scheme of chapter 3.1 and BSI-EAC  System<br>request and generates the inner signature (see [BSI-EAC]) with the corres-<br>ponding private key;<br>**----- End of picture text -----**<br>
+according to [BSI-EAC]. The CVCA certificate and the CVCA link certificate SHALL be distributed to all foreign Member States registered at the CVCA via the “SendCertificates” message according to CSN-SPOC.
 
+The CVCAs / SPOCs receiving a new CVCA certificate and a corresponding CVCA link certificate SHALL check the validity and authenticity of the certificate:
 
-12 Initial / Successive Request concerning the Member State's CVCA which shall sign the DV certificate. 
+- if the certificate is correct according to syntax, authenticity and validity, the receiving CVCA SHALL update its registration information on the issuing CVCA with the CVCA certificate and CVCA link certificate as the new trusted CVCA certificate;
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- if the certificate is not correct the receiving Member State SHALL inform the issuing CVCA of the CVCA (link) certificate. This MAY be done by response on “SendCertificate” message according to CSN-SPOC automatically.
 
-17 
+## 4.4.2 Certificates issued by CVCA to DV
 
-4 Certificate Life-Cycle Operational Requirements 
+Following successful registration as per 3.2.3 above, DV Certificate Application SHALL be carried out in accordance with [BSI-EAC] (chapters “Certificate Requests” and BSI-EAC “Document Verifiers”).
 
+The DV certificate request SHALL always contain the inner CAR (this is only recommended in [BSI-EAC]) in order to distinguish between the different CVCAs if there is more than one CVCA in the Member State receiving the certificate request. Otherwise, the Member States may not be able to identify the CVCA which is responsible for signing the corresponding DV certificate. All DV requests MUST contain an outer signature (according to Table 2) to ensure the integrity and authenticity of the request.
 
-![](markdown/tr/BSI-TR-03139_v2_2_pdf/BSI-TR-03139_v2_2_pdf.pdf-0018-01.png)
+## 4.4.2.1 Certificate application
 
+The following steps MUST be processed if a certificate SHALL be issued by a foreign Member State's CVCA to a domestic DV:
 
-**----- Start of picture text -----**<br>
--<br>3 Generate  The request SHOULD contain  Inspection<br>outer  an outer signature generated  System<br>signature with the private key corres-<br>ponding to a still valid IS certi-<br>ficate. If this mechanism is not<br>used, then another mechanism<br>of equivalent security MUST be<br>used.<br>4 Submit The request MUST be submitted  The request MUST be submitted  Inspection<br> request to the corresponding DV in a way  to the DV. System<br>ensuring any compromise of the<br>authenticity or integrity of the re-<br>quest can be detected. E.g. by sub-<br>mitting a cryptographic finger-<br>print of the request via a different<br>channel.<br>5 Check  The DV MUST check if the au- The DV MUST check if the  DV<br>request thenticity and integrity of the IS  outer signature is correct and<br>request is not compromised and  generated with the private key<br>if the request is conformant to  corresponding to a still valid IS<br>[BSI-EAC] and chapter 3.1 of this  certificate and if the request is<br>CP; conformant to [BSI-EAC] and<br>chapter 3.1 of this CP;<br>6 Check  The DV MUST check if the IS is still allowed to request certificates i.e.  DV<br>registration  the registration of the IS is not suspended.<br>status<br>7 Issue  The DV MAY issue a certificate corresponding to the request if the  DV<br>certificate ? checks of the previous two steps lead to a positive result otherwise<br>the IS request MUST be refused;<br>8 Send  The DV SHALL send a response message to the IS containing either  DV<br>response the IS certificate or the refusal of the certificate application.<br>9 Implement  The IS implements the certificate. IS<br>certificate<br>**----- End of picture text -----**<br>
+<table><tr><td>Step no.</td><td>Indication</td><td>Initial Request</td><td>Successive Request9</td><td>Party involved</td></tr><tr><td>1</td><td>Generate key pair</td><td colspan="2">the DV generates a key pair according to [BSI-EAC] and in consideration of the security requirements of chapters 5 and 6 of this document;</td><td>DV</td></tr><tr><td>2</td><td>Generate certificate request</td><td colspan="2">the DV generates a certificate request out of the new generated public key considering the naming scheme of chapter 3.1 and [BSI-EAC] and generates the inner signature (see [BSI-EAC]) with the corresponding private key;</td><td>DV</td></tr></table>
 
+8 The CVCA link-certificate will be used as part of the trusted path for the MRTDs to be read and to prove the authenticity of the new CVCA certificate and the self-signed CVCA certificate is used to prove the possession and operational reliability of the corresponding private key.
 
-_Table 3: Generating and processing an IS Request_ 
+9 Initial / successive request concerning the Member State's CVCA which shall sign the DV certificate.
 
-## 4.5 Certificate Acceptance 
+<!-- page: 15 -->
 
-CVCA self signed certificate SHALL be accepted by the entity responsible for the CVCA after its creation at the end of the key ceremony. 
+<table><tr><td>3</td><td>Generate outer signature (successive request)</td><td>-</td><td>The request MUST be signed with the private key corresponding to a still valid DV certificate which has been issued by the same Member State the request shall be sent to.10</td><td>DV</td></tr><tr><td>4</td><td>Send Request to CVCA/ SPOC</td><td>The request MUST be submitted to the corresponding domestic11 CVCA of the DV in a secure way.</td><td>The signed request MUST be submitted to the domestic CVCA/SPOC.</td><td>DV</td></tr><tr><td>5</td><td>Check suspension status (domestic)</td><td colspan="2">The domestic CVCA/SPOC MUST check if the DV is still allowed to request certificates from foreign Member States i.e. it is not suspended before processing the Request. A request of a suspended DV MUST be refused.</td><td>Domestic CVCA/ SPOC</td></tr><tr><td>6</td><td>Check integrity</td><td>The CVCA MUST check if the authenticity and integrity of the DV request is correct, otherwise the request MUST be refused.</td><td>It is RECOMMENDED to check the authenticity and integrity of the request within the CVCA/SPOC by automatic means.</td><td>Domestic CVCA/ SPOC</td></tr><tr><td>7</td><td>Generate outer signature (initial request)</td><td>An outer signature has to be added to the request by the corresponding domestic CVCA. Then forward the request to the domestic SPOC.</td><td>-</td><td>Domestic CVCA</td></tr><tr><td>8</td><td>Submit request to foreign SPOC</td><td colspan="2">The request SHALL be submitted to the foreign SPOC following the requirements of CSN-SPOC.</td><td>Domestic SPOC</td></tr><tr><td rowspan="2">9</td><td rowspan="2">Check outer signature</td><td colspan="2">The foreign SPOC/CVCA MUST check if the outer signature of the request is created with a key which is valid with respect to:</td><td rowspan="2">Foreign CVCA/ SPOC</td></tr><tr><td>a still valid root certificate of the DV&#x27;s domestic CVCA which is registered as valid at the foreign Member State&#x27;s CVCA.</td><td>a still valid certificate of that DV, issued by the foreign Member State&#x27;s CVCA itself.</td></tr><tr><td>10</td><td>Check suspension status (foreign)</td><td colspan="2">The foreign Member State&#x27;s CVCA MUST check if the DV is still allowed to apply for certificates concerning the information provided by the DV&#x27;s domestic CVCA or if the foreign Member State has suspended the DV itself, i.e. checking registration status of the DV.</td><td>Foreign CVCA/ SPOC</td></tr><tr><td>11</td><td>Issue certificate?</td><td colspan="2">If both checks of the two previous steps lead to a positive result the foreign CVCA MUST generate a certificate corresponding to the received request. Otherwise the request MUST be rejected.</td><td>Foreign CVCA</td></tr><tr><td>12</td><td>Send response</td><td colspan="2">The foreign Member State&#x27;s SPOC sends a response message to the DV&#x27;s domestic SPOC, containing either the DV certificate or the refusal of the certificate application.</td><td>Foreign SPOC</td></tr></table>
 
-A DV or IS SHALL be deemed to have accepted a certificate upon its receipt. 
+10 If a private CVCA, DV or IS key is unusable for non-critical reasons, as a delayed successive request, a new initial request SHALL be produced (see also chapter 5.3.3).
 
-## 4.6 Certificate Usage 
+11 Domestic/foreign means in the context of this table same/other Member State than the DV
 
-Inspection System certificates are used to enable read access only to fingerprint biometrics stored on the MRTDs as indicated in the certificates  according to COUNCIL REGULATION (EC) No 2252/2004. For a Member State CVCA, keys pairs and certificates are used for the following purpose: 
+<!-- page: 16 -->
 
-- CVCA private key SHALL be used to sign CVCA certificates, CVCA link certificates and domestic and foreign DV certificates and DV certificate requests to be provided to foreign authorised Member States CVCAs (see section 3.3); 
+<table><tr><td>13</td><td>Check certificate</td><td>The domestic SPOC checks the syntax of the certificate by automatic means and sends the result of this check as response to the foreign SPOC (see CSN-SPOC)</td><td>Domestic SPOC</td></tr><tr><td>14</td><td>Forward response</td><td>The domestic SPOC of the DV forwards the response of the Member State&#x27;s CVCA to the DV</td><td>Domestic SPOC</td></tr><tr><td>15</td><td>Implement certificate</td><td>DV implements the certificate</td><td>DV</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Table 2: Generating and processing a DV Request
 
-18 
+# 4.4.2.2 Application period and response time
 
-Certificate Life-Cycle Operational Requirements 4 
+The CVCA MUST process the certificate request within a timeframe of 7 days.
 
-- CVCA certificate SHALL be used to verify signatures of domestic or foreign Member State DV certificates and CVCA link certificates issued by this CVCA and DV requests signed by this CVCA; 
+In the event that a CVCA system is non-operational for more than this time frame, it MUST inform all subscribing domestic DVs and foreign Member State CVCAs no later than 7 days before the loss of service, if planned, and as soon as is reasonably possible in the event of an unplanned loss of service.
 
-- DV private keys SHALL be used to sign domestic IS certificates and successive DV requests; 
+For getting a new DV certificate at least 11 days SHOULD be scheduled, if there is need for a fall back to communication via email 3 additional days SHOULD be considered.
 
-- DV certificates SHALL be used to verify signatures of IS certificates issued by this DV. 
+This time frame has been calculated as follows:
 
-Note: Every DV and IS has several key pairs (and certificates) in use at the same time as one key pair is needed for each Member State (including own domestic one) issuing MRTDs. A CVCA has only one key pair in use at the same time excluding the short interval needed for signing the CVCA link certificate. 
+• the key ceremony and internal quality assurance(1/2 day)
 
-The trusted certification path for a domestic MRTD being read by an IS of an authorized foreign Member State: 
+• generating the corresponding certificate request (1/2 day)
 
-- authorised foreign Member State IS certificate, 
+- submitting the request to signing authority via domestic SPOC (1 day)
 
-- corresponding authorized foreign Member State DV certificate signed by the domestic CVCA certificate corresponding to the MRTD and 
+• response time of signing authority (7 days)
 
-- consists of zero or more domestic CVCA link certificates completing a certificate chain up to the domestic CVCA public key stored on the MRTD. 
+• getting the certificate via domestic SPOC (1 day)
 
-Certificates and paths of certificates SHALL be validated and interpreted by relying parties according to [ISO/IEC 7816-4]and [BSI-EAC]. 
+- import of the certificate (1 day)
 
+If the kind of installation of a DV's infrastructure requires a greater amount of time for one of the steps above, the DV SHOULD increase the time frame for generating a new DV Certificate Request accordingly.
 
-![](markdown/tr/BSI-TR-03139_v2_2_pdf/BSI-TR-03139_v2_2_pdf.pdf-0019-10.png)
+# 4.4.3 Certificates issued by DV to IS
 
+Inspection Systems MAY submit certificate requests upon completion of successful registration as per 3.2.4 above.
 
-_figure 3 Trusted certificate path_ 
+A DV SHALL only issue a certificate to an IS that is compliant with this Common Certificate Policy and that is using the certificates in accordance with part 4.6 of this document.
 
-## 4.7 Certificate Validity Periods 
+<table><tr><td>Step no.</td><td>Indication</td><td>Initial Request</td><td>Successive Request\( ^{12} \)</td><td>Party involved</td></tr><tr><td>1</td><td>Generate key pair</td><td>The IS generates a key pair according to [BSI-EAC] and in consideration of the security requirements of chapters 5 and 6 of this document.</td><td></td><td>Inspection System</td></tr><tr><td>2</td><td>Generate certificate request</td><td>The IS generates a certificate request out of the new generated public key considering the naming scheme of chapter 3.1 and BSI-EAC and generates the inner signature (see [BSI-EAC]) with the corresponding private key;</td><td></td><td>Inspection System</td></tr></table>
 
-Certificate validity periods are defined in the following table: 
+12 Initial / Successive Request concerning the Member State's CVCA which shall sign the DV certificate.
 
+<!-- page: 17 -->
 
-![](markdown/tr/BSI-TR-03139_v2_2_pdf/BSI-TR-03139_v2_2_pdf.pdf-0019-14.png)
+<table><tr><td>3</td><td>Generate outer signature</td><td>-</td><td>The request SHOULD contain an outer signature generated with the private key corresponding to a still valid IS certificate. If this mechanism is not used, then another mechanism of equivalent security MUST be used.</td><td>Inspection System</td></tr><tr><td>4</td><td>Submit request</td><td>The request MUST be submitted to the corresponding DV in a way ensuring any compromise of the authenticity or integrity of the request can be detected. E.g. by submitting a cryptographic fingerprint of the request via a different channel.</td><td>The request MUST be submitted to the DV.</td><td>Inspection System</td></tr><tr><td>5</td><td>Check request</td><td>The DV MUST check if the authenticity and integrity of the IS request is not compromised and if the request is conformant to [BSI-EAC] and chapter 3.1 of this CP;</td><td>The DV MUST check if the outer signature is correct and generated with the private key corresponding to a still valid IS certificate and if the request is conformant to [BSI-EAC] and chapter 3.1 of this CP;</td><td>DV</td></tr><tr><td>6</td><td>Check registration status</td><td colspan="2">The DV MUST check if the IS is still allowed to request certificates i.e. the registration of the IS is not suspended.</td><td>DV</td></tr><tr><td>7</td><td>Issue certificate ?</td><td colspan="2">The DV MAY issue a certificate corresponding to the request if the checks of the previous two steps lead to a positive result otherwise the IS request MUST be refused;</td><td>DV</td></tr><tr><td>8</td><td>Send response</td><td colspan="2">The DV SHALL send a response message to the IS containing either the IS certificate or the refusal of the certificate application.</td><td>DV</td></tr><tr><td>9</td><td>Implement certificate</td><td colspan="2">The IS implements the certificate.</td><td>IS</td></tr></table>
 
+Table 3: Generating and processing an IS Request
 
-**----- Start of picture text -----**<br>
-Entity Minimum Validity Period Maximum Validity Period<br>CVCA certificate<br>6 months 3 years<br>(link and self-signed)<br>**----- End of picture text -----**<br>
+# 4.5 Certificate Acceptance
 
+CVCA self signed certificate SHALL be accepted by the entity responsible for the CVCA after its creation at the end of the key ceremony.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+A DV or IS SHALL be deemed to have accepted a certificate upon its receipt.
 
-19 
+# 4.6 Certificate Usage
 
-4 Certificate Life-Cycle Operational Requirements 
+Inspection System certificates are used to enable read access only to fingerprint biometrics stored on the MRTDs as indicated in the certificates according to COUNCIL REGULATION (EC) No 2252/2004.
 
+For a Member State CVCA, keys pairs and certificates are used for the following purpose:
 
-![](markdown/tr/BSI-TR-03139_v2_2_pdf/BSI-TR-03139_v2_2_pdf.pdf-0020-01.png)
+- CVCA private key SHALL be used to sign CVCA certificates, CVCA link certificates and domestic and foreign DV certificates and DV certificate requests to be provided to foreign authorised Member States CVCAs (see section 3.3);
 
+<!-- page: 18 -->
 
-**----- Start of picture text -----**<br>
-Document Verifier certificate 2 weeks 3 months<br>Inspection System certificate 1 day 1 month<br>**----- End of picture text -----**<br>
+- CVCA certificate SHALL be used to verify signatures of domestic or foreign Member State DV certificates and CVCA link certificates issued by this CVCA and DV requests signed by this CVCA;
 
+- DV private keys SHALL be used to sign domestic IS certificates and successive DV requests;
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- DV certificates SHALL be used to verify signatures of IS certificates issued by this DV.
 
-20 
+Note: Every DV and IS has several key pairs (and certificates) in use at the same time as one key pair is needed for each Member State (including own domestic one) issuing MRTDs. A CVCA has only one key pair in use at the same time excluding the short interval needed for signing the CVCA link certificate.
 
-Security Requirements 5 
+The trusted certification path for a domestic MRTD being read by an IS of an authorized foreign Member State:
 
-## 5 Security Requirements 
+• authorised foreign Member State IS certificate,
 
-## 5.1 Physical Controls 
+- corresponding authorized foreign Member State DV certificate signed by the domestic CVCA certificate corresponding to the MRTD and
 
-Each CVCA and DV SHALL ensure that it operates its services in a secure environment. This SHALL include: 
+- consists of zero or more domestic CVCA link certificates completing a certificate chain up to the domestic CVCA public key stored on the MRTD.
 
-- **Site location and construction:** The CVCA/DV are operated in a physically protected area. 
+Certificates and paths of certificates SHALL be validated and interpreted by relying parties according to [ISO/IEC 7816-4] and [BSI-EAC].
 
-- **Physical access:** Access to the CVCA/DV is controlled and audited. Only authorised persons have physical access to the CVCA/DV environment. 
+![Figure](images/image_000002_abed315f4eb6c6d9.png)
 
-- **Media storage:** The storage media are protected against unauthorised or unintended use, access, disclosure, or damage by people or other threats (e.g. fire, water). 
+## 4.7 Certificate Validity Periods
 
-- **Waste disposal:** Procedures for the disposal of waste are implemented in order to avoid unauthorised use, access, or disclosure of sensitive data. 
+Certificate validity periods are defined in the following table:
 
-- **Off-site backup:** An off-site backup of critical data MAY be installed. 
+<table><tr><td>Entity</td><td>Minimum Validity Period</td><td>Maximum Validity Period</td></tr><tr><td>CVCA certificate (link and self-signed)</td><td>6 months</td><td>3 years</td></tr></table>
 
-## 5.2 Procedural Controls and System Access Management 
+<!-- page: 19 -->
 
-Every CVCA and DV SHALL implement security measures in order to protect the authenticity, integrity and confidentiality of their data and the accurate functioning  of their IT systems. A **Security Concept** SHALL be written for each CVCA and DV which: 
+<table><tr><td>Document Verifier certificate</td><td>2 weeks</td><td>3 months</td></tr><tr><td>Inspection System certificate</td><td>1 day</td><td>1 month</td></tr></table>
 
-- lists any IT systems being part of the Certification Authority, Registration Authority or SPOC, being directly connected to one of these or handles data for the registration or certification process; 
+<!-- page: 20 -->
 
-- describes any process being part of the tasks of CVCA, DV or SPOC; 
+## 5 Security Requirements
 
-- describes the roles needed (see below); 
+## 5.1 Physical Controls
 
-- describes security measures and incident handling. 
+Each CVCA and DV SHALL ensure that it operates its services in a secure environment. This SHALL include:
 
-The following items SHALL be covered : 
+- Site location and construction: The CVCA/DV are operated in a physically protected area.
 
-- **Protection of the IT system:** IT security mechanisms (e.g. firewalls) SHALL be implemented to protect the internal network domains from external network domains accessible by third parties. Each interface of the IT systems used SHALL be considered for implementing appropriate security measures; 
+- Physical access: Access to the CVCA/DV is controlled and audited. Only authorised persons have physical access to the CVCA/DV environment.
 
-- **Trusted roles:** Processes of SPOC, CA and RA tasks SHALL be attached to trusted roles. At least the following roles SHALL be available: system administrator, auditor, RA operator and CA operator. This SHALL be realised by organisational measures as well as IT controls and SHALL include user account management, auditing and timely modification or removal of access. 
+- Media storage: The storage media are protected against unauthorised or unintended use, access, disclosure, or damage by people or other threats (e.g. fire, water).
 
-- **Separation of trusted roles:** the IT systems SHALL provide sufficient computer security controls for the separation of trusted roles. Distinct trusted roles MUST NOT be adopted by the same person. 
+- Waste disposal: Procedures for the disposal of waste are implemented in order to avoid unauthorised use, access, or disclosure of sensitive data.
 
-- **Access Control:** authentication of roles SHALL be enforced by the IT system for system access. Access to data or functionalities SHALL only be granted to trusted roles allocated to the corresponding task. 
+- Off-site backup: An off-site backup of critical data MAY be installed.
 
-- **Two person principle:** Separation of duties SHALL be implemented for critical tasks by a two person principle. 
+## 5.2 Procedural Controls and System Access Management
 
-- **Substitution concept:** for the case of unavailability of personnel covering trusted roles the substitution MUST be planned. Also in case of substitution a person SHALL not have the possibility to cover [multiple] separated roles. 
+Every CVCA and DV SHALL implement security measures in order to protect the authenticity, integrity and confidentiality of their data and the accurate functioning of their IT systems. A Security Concept SHALL be written for each CVCA and DV which:
 
-- **Separated systems:** communication between separated IT systems MUST be secured against manipulation and access of third parties. IT systems SHOULD be separated according to their need of availability, internet communication (e.g. SPOC) and confidentiality, integrity of data (e.g. CA). 
+- lists any IT systems being part of the Certification Authority, Registration Authority or SPOC, being directly connected to one of these or handles data for the registration or certification process;
 
-- **Sensitive data:** Sensitive data SHALL be protected against unauthorised access or modification. Sensitive data SHALL be protected (e.g. using encryption and an authenticity/integrity protecting mechanism) when exchanged over networks which are not secure. 
+• describes any process being part of the tasks of CVCA, DV or SPOC;
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• describes the roles needed (see below);
 
-21 
+• describes security measures and incident handling.
 
-5 Security Requirements 
+The following items SHALL be covered :
 
-- **Suspension of subscribers:** each CVCA and DV SHALL provide adequate mechanisms for suspension of registered subscribers (foreign CVCAs, DVs resp. IS). These mechanisms SHALL prevent the issuing of certificates or signing of certificate requests of suspended subscribers. 
+- Protection of the IT system: IT security mechanisms (e.g. firewalls) SHALL be implemented to protect the internal network domains from external network domains accessible by third parties. Each interface of the IT systems used SHALL be considered for implementing appropriate security measures;
 
-- **Logging:** each modification of sensitive data SHALL be logged which includes private key operations as well as registration information and status. Subchapter 5.2.1 defines the details on the logging requirement. 
+- Trusted roles: Processes of SPOC, CA and RA tasks SHALL be attached to trusted roles. At least the following roles SHALL be available: system administrator, auditor, RA operator and CA operator. This SHALL be realised by organisational measures as well as IT controls and SHALL include user account management, auditing and timely modification or removal of access.
 
-- **Archival:** archived records SHALL be held for a period of time as appropriate for providing necessary legal evidence in accordance with the applicable legislation of the Member State. 
+- Separation of trusted roles: the IT systems SHALL provide sufficient computer security controls for the separation of trusted roles. Distinct trusted roles MUST NOT be adopted by the same person.
 
-- **Personnel:** IT systems SHALL be operated by qualified and experienced staff. Subchapter 5.2.2 defines the details on the personnel requirement. 
+- Access Control: authentication of roles SHALL be enforced by the IT system for system access. Access to data or functionalities SHALL only be granted to trusted roles allocated to the corresponding task.
 
-- **Life-Cycle of security measures:** security measures SHALL be updated regularly during the life-cycle of the PKI. Subchapter 5.2.3 defines the details on the life-cycle requirement. 
+- Two person principle: Separation of duties SHALL be implemented for critical tasks by a two person principle.
 
-- **Testing system:** it is strongly RECOMMENDED to operate a testing system which is constructed very similar or identical to the real SPOC, registration and certification systems in order to test new security measures, software updates and interoperability with IT systems of foreign Member States; 
+- Substitution concept: for the case of unavailability of personnel covering trusted roles the substitution MUST be planned. Also in case of substitution a person SHALL not have the possibility to cover [multiple] separated roles.
 
-For each IS a **Security Concept** SHALL be written which describes 
+- Separated systems: communication between separated IT systems MUST be secured against manipulation and access of third parties. IT systems SHOULD be separated according to their need of availability, internet communication (e.g. SPOC) and confidentiality, integrity of data (e.g. CA).
 
-- the type and structure of the IS, 
+- Sensitive data: Sensitive data SHALL be protected against unauthorised access or modification. Sensitive data SHALL be protected (e.g. using encryption and an authenticity/integrity protecting mechanism) when exchanged over networks which are not secure.
 
-- describes every IT system being part or hosting parts of the IS, 
+<!-- page: 21 -->
 
-- the security measures and incident handling. 
+- Suspension of subscribers: each CVCA and DV SHALL provide adequate mechanisms for suspension of registered subscribers (foreign CVCAs, DVs resp. IS). These mechanisms SHALL prevent the issuing of certificates or signing of certificate requests of suspended subscribers.
 
-The following items SHALL be concerned for the **Security Concept** of an IS: 
+- Logging: each modification of sensitive data SHALL be logged which includes private key operations as well as registration information and status. Subchapter 5.2.1 defines the details on the logging requirement.
 
-- **Protection of the IS:** IT security mechanisms (e.g. firewalls, Anti-Virus Software) SHALL be implemented on each IT system being part or hosting parts of the IS[13] . Each interface of the IT systems used SHALL be considered for implementing appropriate security measures. 
+- Archival: archived records SHALL be held for a period of time as appropriate for providing necessary legal evidence in accordance with the applicable legislation of the Member State.
 
-- **Access Control:** authentication of roles SHALL be enforced by the IT system for system access. Access to data or functionalities SHALL only be granted to trusted roles allocated to the corresponding task. 
+- Personnel: IT systems SHALL be operated by qualified and experienced staff. Subchapter 5.2.2 defines the details on the personnel requirement.
 
-- **Separated systems:** If applicable the communication between separated IT systems MUST be secured against manipulation and access of third parties. IT systems SHOULD be separated according to their need of availability, internet communication and confidentiality, integrity of data. 
+- Life-Cycle of security measures: security measures SHALL be updated regularly during the life-cycle of the PKI. Subchapter 5.2.3 defines the details on the life-cycle requirement.
 
-- **Sensitive data:** Sensitive data SHALL be protected against unauthorised access or modification. Sensitive data SHALL be protected (e.g. using encryption and an authenticity/integrity protecting mechanism) when exchanged over networks which are not secure. 
+- Testing system: it is strongly RECOMMENDED to operate a testing system which is constructed very similar or identical to the real SPOC, registration and certification systems in order to test new security measures, software updates and interoperability with IT systems of foreign Member States;
 
-- **Logging:** Subchapter 5.2.1 defines the details on the logging requirement for IS. 
+For each IS a Security Concept SHALL be written which describes
 
-- **Archival:** archived records SHALL be held for a period of time as appropriate for providing necessary legal evidence in accordance with the applicable legislation of the Member State. 
+• the type and structure of the IS,
 
-- **Personnel:** Inspection Systems SHALL be operated and administrated by qualified and experienced staff. Subchapter 5.2.2 defines the details on the personnel requirement. 
+• describes every IT system being part or hosting parts of the IS,
 
-- **Life-Cycle of security measures:** security measures SHALL be updated regularly during the life-cycle of the IS. Subchapter 5.2.3 defines the details on the life-cycle requirement. 
+• the security measures and incident handling.
 
-## 5.2.1 Logging 
+The following items SHALL be concerned for the Security Concept of an IS:
 
-Each SPOC, CVCA, DV and IS MUST implement appropriate logging procedures to analyse and recognise any proper and improper use of its system within the EAC-PKI. 
+- Protection of the IS: IT security mechanisms (e.g. firewalls, Anti-Virus Software) SHALL be implemented on each IT system being part or hosting parts of the IS$ ^{13} $. Each interface of the IT systems used SHALL be considered for implementing appropriate security measures.
 
-SPOCs, CVCAs and DVs SHALL ensure that: 
+- Access Control: authentication of roles SHALL be enforced by the IT system for system access. Access to data or functionalities SHALL only be granted to trusted roles allocated to the corresponding task.
 
-- **Events to be logged:** the following events are logged: 
+- Separated systems: If applicable the communication between separated IT systems MUST be secured against manipulation and access of third parties. IT systems SHOULD be separated according to their need of availability, internet communication and confidentiality, integrity of data.
 
-   - **∘** creation, use and destruction of **keys and certificates,** 
+- Sensitive data: Sensitive data SHALL be protected against unauthorised access or modification. Sensitive data SHALL be protected (e.g. using encryption and an authenticity/integrity protecting mechanism) when exchanged over networks which are not secure.
 
-13 The security mechanisms depend on type and structure of the IS. 
+- Logging: Subchapter 5.2.1 defines the details on the logging requirement for IS.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- Archival: archived records SHALL be held for a period of time as appropriate for providing necessary legal evidence in accordance with the applicable legislation of the Member State.
 
-22 
+- Personnel: Inspection Systems SHALL be operated and administrated by qualified and experienced staff. Subchapter 5.2.2 defines the details on the personnel requirement.
 
-Security Requirements 5 
+- Life-Cycle of security measures: security measures SHALL be updated regularly during the life-cycle of the IS. Subchapter 5.2.3 defines the details on the life-cycle requirement.
 
-   - **∘** creation and modification of **registration entries** ; 
+## 5.2.1 Logging
 
-   - **∘** all requests and reports relating to **incident notification and suspension** of registrations, as well as the resulting actions; 
+Each SPOC, CVCA, DV and IS MUST implement appropriate logging procedures to analyse and recognise any proper and improper use of its system within the EAC-PKI.
 
-- **Logging mode:** the precise time of the concerning event and if applicable the trusted role having triggered or executed the event is recorded; 
+SPOCs, CVCAs and DVs SHALL ensure that:
 
-- **Integrity and confidentiality:** the confidentiality and integrity of current and archived records is maintained. Events are logged in a way that they cannot be easily deleted or destroyed (except for transfer to long-term media) within the time period they are REQUIRED to be held; 
+• Events to be logged: the following events are logged:
 
-- **Archival:** The logs SHALL be archived at least until the next full audit according to chapter 7 “Compliance Audit and Other Assessment“ has been completed. If the original media cannot retain the data for the required period, a mechanism to periodically transfer the archived data to new media will be defined by the archive site. Access to archives SHALL be restricted to authorised operators only. 
+- creation, use and destruction of keys and certificates,
 
-- **Documentation:** The specific events and data to be logged are documented; 
+13 The security mechanisms depend on type and structure of the IS.
 
-IS SHALL fulfil the following requirements for logging: 
+<!-- page: 22 -->
 
-- **Key management:** an IS SHALL log each key management event as generating and deleting private keys; 
+- creation and modification of registration entries;
 
-- **Certificate Management:** an IS SHALL log the issuing of certificate requests and if corresponding certificates are received; 
+- all requests and reports relating to incident notification and suspension of registrations, as well as the resulting actions;
 
-- **Access control:** an IS SHALL log each attempt of getting access to the IS functionalities; 
+- Logging mode: the precise time of the concerning event and if applicable the trusted role having triggered or executed the event is recorded;
 
-- **Protection:** The log is protected against modification or deletion; 
+- Integrity and confidentiality: the confidentiality and integrity of current and archived records is maintained. Events are logged in a way that they cannot be easily deleted or destroyed (except for transfer to long-term media) within the time period they are REQUIRED to be held;
 
-- **Audit trail:** Records SHALL be kept to enable the auditor to confirm that misuse can be detected; 
+- Archival: The logs SHALL be archived at least until the next full audit according to chapter 7 “Compliance Audit and Other Assessment” has been completed. If the original media cannot retain the data for the required period, a mechanism to periodically transfer the archived data to new media will be defined by the archive site. Access to archives SHALL be restricted to authorised operators only.
 
-- **Prohibited logging:** Inspection Systems SHALL NOT log or transmit fingerprints obtained from MRTDs. Any traces of these biometrics SHALL be explicitly deleted immediately after finishing the comparison process between fingerprints acquired from the bearer and fingerprints read from the MRTD. 
+- Documentation: The specific events and data to be logged are documented;
 
-## 5.2.2 Personnel 
+IS SHALL fulfil the following requirements for logging:
 
-The following requirements SHALL be maintained concerning personnel of the SPOC, CVCA, DV or IS: 
+- Key management: an IS SHALL log each key management event as generating and deleting private keys;
 
-- **Knowledge** : Personnel SHALL possess of the expert knowledge, experience and qualifications necessary for the offered services and as appropriate to the job function; 
+- Certificate Management: an IS SHALL log the issuing of certificate requests and if corresponding certificates are received;
 
-- **Reliability:** Personnel SHALL undergo domestic security screening appropriate to the role(s) they are carrying out. 
+- Access control: an IS SHALL log each attempt of getting access to the IS functionalities;
 
-- **Conflicts of interest:** Personnel SHALL be free from conflicts of interest; 
+- Protection: The log is protected against modification or deletion;
 
-- **Completing checks:** Personnel SHALL NOT have access to the trusted functions until any necessary checks are completed; 
+- Audit trail: Records SHALL be kept to enable the auditor to confirm that misuse can be detected;
 
-- **Clear instructions:** Personnel SHALL be clearly instructed on their duties and tasks; 
+- Prohibited logging: Inspection Systems SHALL NOT log or transmit fingerprints obtained from MRTDs. Any traces of these biometrics SHALL be explicitly deleted immediately after finishing the comparison process between fingerprints acquired from the bearer and fingerprints read from the MRTD.
 
-- **Accountability:** Personnel SHALL be accountable for their activities. 
+## 5.2.2 Personnel
 
-## 5.2.3 Life-Cycle of security measures 
+The following requirements SHALL be maintained concerning personnel of the SPOC, CVCA, DV or IS:
 
-Security of SPOC, CVCA, DV and IS SHALL be sustained by fulfilling the following requirements: 
+- Knowledge: Personnel SHALL possess of the expert knowledge, experience and qualifications necessary for the offered services and as appropriate to the job function;
 
-- **Searching for security news:** Administrators SHALL search for news on security risks, attacks and countermeasures concerning the  hardware, software, algorithms and protocols being used at least once per month; 
+- Reliability: Personnel SHALL undergo domestic security screening appropriate to the role(s) they are carrying out.
 
-- **Up-to-date security:** New security patches for software, algorithms or protocols SHOULD be implemented promptly after being tested appropriately; 
+- Conflicts of interest: Personnel SHALL be free from conflicts of interest;
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- Completing checks: Personnel SHALL NOT have access to the trusted functions until any necessary checks are completed;
 
-23 
+- Clear instructions: Personnel SHALL be clearly instructed on their duties and tasks;
 
-5 Security Requirements 
+• Accountability: Personnel SHALL be accountable for their activities.
 
-- **Closing gaps:** Security measures SHALL be updated immediately if a security gap is discovered; 
+## 5.2.3 Life-Cycle of security measures
 
-- **Change control:** change control procedures MUST be part of the Security Concept, and be documented, and used for releases, modifications and emergency software fixes for any operational software of CVCAs, DVs and ISs. 
+Security of SPOC, CVCA, DV and IS SHALL be sustained by fulfilling the following requirements:
 
-- **Security training:** Personnel SHALL be trained on new security risks and countermeasures at least once every six months; 
+- Searching for security news: Administrators SHALL search for news on security risks, attacks and countermeasures concerning the hardware, software, algorithms and protocols being used at least once per month;
 
-- **Retraining on duties:** Personnel SHALL be retrained on duties and tasks at least once per year; 
+- Up-to-date security: New security patches for software, algorithms or protocols SHOULD be implemented promptly after being tested appropriately;
 
-- **Review Security Concept:** The Security Concept SHALL be reviewed and updated and be compared with its realisation at least once per year; 
+<!-- page: 23 -->
 
-## 5.3 Incident Handling 
+- Closing gaps: Security measures SHALL be updated immediately if a security gap is discovered;
 
-## 5.3.1 Subscriber Suspension 
+- Change control: change control procedures MUST be part of the Security Concept, and be documented, and used for releases, modifications and emergency software fixes for any operational software of CVCAs, DVs and ISs.
 
-A CVCA, DV or IS SHALL be suspended in case of 
+- Security training: Personnel SHALL be trained on new security risks and countermeasures at least once every six months;
 
-- any incidents as key compromise or other security vulnerabilities 
+- Retraining on duties: Personnel SHALL be retrained on duties and tasks at least once per year;
 
-- being no longer conformant to this Common Certificate Policy 
+- Review Security Concept: The Security Concept SHALL be reviewed and updated and be compared with its realisation at least once per year;
 
-A DV or IS SHALL be also suspended if it is no longer allowed to apply for certificates of foreign Member States. 
+## 5.3 Incident Handling
 
-The suspension MUST be processed by all SPOCs, CVCAs and DVs having registered the suspended CVCA, DV or IS. 
+## 5.3.1 Subscriber Suspension
 
-## 5.3.2 Compromise and Disaster Recovery 
+A CVCA, DV or IS SHALL be suspended in case of
 
-CVCAs SHALL take reasonable measures to ensure that continuity of service is maintained, including: 
+- any incidents as key compromise or other security vulnerabilities
 
-- Measures to minimise the impact of disruption to power services; 
+- being no longer conformant to this Common Certificate Policy
 
-- Measures to minimise the impact of events such as flooding or fire; 
+A DV or IS SHALL be also suspended if it is no longer allowed to apply for certificates of foreign Member States.
 
-- Measures to minimise the impact of the loss of availability of key staff; 
+The suspension MUST be processed by all SPOCs, CVCAs and DVs having registered the suspended CVCA, DV or IS.
 
-## 5.3.3 Incident and Compromise Handling Procedures 
+## 5.3.2 Compromise and Disaster Recovery
 
-Any CVCA, DV and IS SHALL ensure in the event of a disaster, including compromise of the participant’s private key, that operations are restored as soon as possible. In particular, the following requirements hold: 
+CVCAs SHALL take reasonable measures to ensure that continuity of service is maintained, including:
 
-- Each CVCA SHALL define and maintain a continuity plan to enact in case of disaster. 
+• Measures to minimise the impact of disruption to power services;
 
-- CVCA systems data necessary to resume CVCA operations SHALL be backed up and stored in safe places suitable to allow the CVCA to return to operations in case of incidents/disasters in timely manner. 
+• Measures to minimise the impact of events such as flooding or fire;
 
-- Back up and restore functions SHALL be performed by the relevant trusted roles. 
+• Measures to minimise the impact of the loss of availability of key staff;
 
-- The EAC-PKI business continuity plan (or disaster recovery plan) SHALL address the compromise or suspected compromise of a private key as a disaster and the planned processes SHALL be in place (see also Section 5.3.4). 
+## 5.3.3 Incident and Compromise Handling Procedures
 
-If a private CVCA, DV or IS key is unusable for non-critical reasons, as a delayed successive request, a new initial request SHALL be produced as described in chapter 4.2 Initial Certificates and Requests. 
+Any CVCA, DV and IS SHALL ensure in the event of a disaster, including compromise of the participant's private key, that operations are restored as soon as possible. In particular, the following requirements hold:
 
-If a private CVCA, DV or IS key is unusable for critical reasons as e.g. key compromise the security problem having caused the compromise MUST be solved first, before a new initial request SHALL be produced as described in chapter 4.2 Initial Certificates and Requests. 
+• Each CVCA SHALL define and maintain a continuity plan to enact in case of disaster.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- CVCA systems data necessary to resume CVCA operations SHALL be backed up and stored in safe places suitable to allow the CVCA to return to operations in case of incidents/disasters in timely manner.
 
-24 
+- Back up and restore functions SHALL be performed by the relevant trusted roles.
 
-Security Requirements 5 
+- The EAC-PKI business continuity plan (or disaster recovery plan) SHALL address the compromise or suspected compromise of a private key as a disaster and the planned processes SHALL be in place (see also Section 5.3.4).
 
-## 5.3.4 Entity Private Key Compromise Procedures 
+If a private CVCA, DV or IS key is unusable for non-critical reasons, as a delayed successive request, a new initial request SHALL be produced as described in chapter 4.2 Initial Certificates and Requests.
 
-A Document Verifier SHALL immediately inform its National PKI Co-ordinator which informs all foreign Member States’ National PKI Co-ordinators that have issued certificates for this DV about private key compromise or misuse. Domestic and foreign CVCAs SHALL immediately suspend that DV. 
+If a private CVCA, DV or IS key is unusable for critical reasons as e.g. key compromise the security problem having caused the compromise MUST be solved first, before a new initial request SHALL be produced as described in chapter 4.2 Initial Certificates and Requests.
 
-Following suspension of a CVCA or DV by its domestic CVCA the use of a private key is immediately and permanently discontinued. 
+<!-- page: 24 -->
 
-If an Inspection System is lost, stolen or its private key is compromised or control over the private key has been lost, the responsible Document Verifier SHALL be informed. The DV SHALL immediately suspend the IS in order to prevent the issuance of new certificates for this IS. In case of key compromise which includes the possibility of unauthorised private key use on lost or stolen Inspection Systems the Member States involved MUST be informed. 
+## 5.3.4 Entity Private Key Compromise Procedures
 
-Following suspension of an IS the use of a private key is immediately and permanently discontinued. 
+A Document Verifier SHALL immediately inform its National PKI Co-ordinator which informs all foreign Member States' National PKI Co-ordinators that have issued certificates for this DV about private key compromise or misuse. Domestic and foreign CVCAs SHALL immediately suspend that DV.
 
-The incident information to foreign Member States SHALL be distributed via SPOC and via the National PKI Co-ordinator using the wording of section C.4 Sending notifications. 
+Following suspension of a CVCA or DV by its domestic CVCA the use of a private key is immediately and permanently discontinued.
 
-The incident report and the solution of the security problem having caused the incident SHOULD be shared with all Member States. 
+If an Inspection System is lost, stolen or its private key is compromised or control over the private key has been lost, the responsible Document Verifier SHALL be informed. The DV SHALL immediately suspend the IS in order to prevent the issuance of new certificates for this IS. In case of key compromise which includes the possibility of unauthorised private key use on lost or stolen Inspection Systems the Member States involved MUST be informed.
 
-## 5.4 CVCA or DV Termination 
+Following suspension of an IS the use of a private key is immediately and permanently discontinued.
 
-In the event of a CVCA terminating its operations the following requirements SHALL be fulfilled: 
+The incident information to foreign Member States SHALL be distributed via SPOC and via the National PKI Co-ordinator using the wording of section C.4 Sending notifications.
 
-   - **Notification of foreign National PKI-Coordinators:** the terminating CVCA SHALL notify each registered foreign National PKI Co-ordinator, and those being registered, of the termination and,  which CVCA if any, will take over its tasks; 
+The incident report and the solution of the security problem having caused the incident SHOULD be shared with all Member States.
 
-   - **Notification of European Commission:** the European Commission SHALL be notified by the terminating CVCA’s  Member State’s National PKI Co-ordinator about the termination of the CVCA; 
+## 5.4 CVCA or DV Termination
 
-   - **Continuity of certificate path:** Any replacement of a CVCA MUST continue to provide certificates for MRTDs issued under the original CVCA. For this reason a link certificate MUST be issued which contains the first public key of the new CVCA and is signed by a valid private key of the  CVCA being replaced; 
+In the event of a CVCA terminating its operations the following requirements SHALL be fulfilled:
 
-   - **Destruction of keys:** The CVCA SHALL destroy, or withdraw from use, its private keys; 
+- Notification of foreign National PKI-Coordinators: the terminating CVCA SHALL notify each registered foreign National PKI Co-ordinator, and those being registered, of the termination and, which CVCA if any, will take over its tasks;
 
-- In the event of a DV terminating its operations 
+- Notification of European Commission: the European Commission SHALL be notified by the terminating CVCA's Member State's National PKI Co-ordinator about the termination of the CVCA;
 
-   - **Notify domestic CVCA:** The DV SHALL notify its domestic CVCA 
+- Continuity of certificate path: Any replacement of a CVCA MUST continue to provide certificates for MRTDs issued under the original CVCA. For this reason a link certificate MUST be issued which contains the first public key of the new CVCA and is signed by a valid private key of the CVCA being replaced;
 
-   - **Notify foreign CVCAs:** The domestic National PKI-Coordinator of the DV SHALL notify the National PKI Co-ordinators of the foreign CVCA which the DV is registered at[14] . 
+- Destruction of keys: The CVCA SHALL destroy, or withdraw from use, its private keys;
 
-   - **Suspend DV’s registration:** All notified CVCAs SHALL suspend the DV's registration for the further issuance of certificates. 
+In the event of a DV terminating its operations
 
-   - **Destruction of keys:** The DV SHALL destroy, or withdraw from use, its private keys. 
+- Notify domestic CVCA: The DV SHALL notify its domestic CVCA
 
-> 14 For the case where a DV has not yet received the first certificate from those CVCAs but has applied for one. 
+- Notify foreign CVCAs: The domestic National PKI-Coordinator of the DV SHALL notify the National PKI Co-ordinators of the foreign CVCA which the DV is registered at$ ^{14} $.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- Suspend DV's registration: All notified CVCAs SHALL suspend the DV's registration for the further issuance of certificates.
 
-25 
+- Destruction of keys: The DV SHALL destroy, or withdraw from use, its private keys.
 
-6 Key Pair Security 
+14 For the case where a DV has not yet received the first certificate from those CVCAs but has applied for one.
 
-## 6 Key Pair Security 
+<!-- page: 25 -->
 
-## 6.1 Key Pair Generation 
+## 6 Key Pair Security
 
-CVCAs and DVs SHALL ensure that their keys are generated 
+## 6.1 Key Pair Generation
 
-- in controlled environments according to Section 5 “Management, Procedural and Physical Controls” of this document; 
+CVCAs and DVs SHALL ensure that their keys are generated
 
-- within a cryptographic module which is compliant with Appendix B; 
+- in controlled environments according to Section 5 “Management, Procedural and Physical Controls” of this document;
 
-- and distributed in accordance with [BSI-EAC] and this policy; 
+- within a cryptographic module which is compliant with Appendix B;
 
-- CVCAs and DVs SHALL ensure that the integrity and authenticity of their public keys and any associated parameters are maintained during distribution to DVs and IS. 
+• and distributed in accordance with [BSI-EAC] and this policy;
 
-## 6.2 Private Key Protection and Cryptographic Module Engineering Controls 
+- CVCAs and DVs SHALL ensure that the integrity and authenticity of their public keys and any associated parameters are maintained during distribution to DVs and IS.
 
-Private keys of CVCAs, DVs and IS SHALL be held and used adhering the following rules: 
+## 6.2 Private Key Protection and Cryptographic Module Engineering Controls
 
-- **Trustworthy device:** Private keys SHALL be held and used within a cryptographic module which is compliant with Appendix B Hardware Requirements and SHALL only leave the cryptographic module for back-up purposes according to 6.3 Key Escrow, Backup and Recovery. 
+Private keys of CVCAs, DVs and IS SHALL be held and used adhering the following rules:
 
-- **Lifecycle of trustworthy device:** The security of trustworthy devices MUST be ensured throughout their lifecycle including ensuring that the cryptographic module is not tampered with during shipment or storage, functions correctly when in operation and any private keys stored on the equipment are destroyed upon module retirement. 
+- Trustworthy device: Private keys SHALL be held and used within a cryptographic module which is compliant with Appendix B Hardware Requirements and SHALL only leave the cryptographic module for back-up purposes according to 6.3 Key Escrow, Backup and Recovery.
 
-- **Access control of trustworthy device:** Where keys are stored in a cryptographic module, access controls SHALL be in place to ensure keys are not accessible outside the cryptographic module. Measures SHALL be in place to prevent unauthorised use of private keys. 
+- Lifecycle of trustworthy device: The security of trustworthy devices MUST be ensured throughout their lifecycle including ensuring that the cryptographic module is not tampered with during shipment or storage, functions correctly when in operation and any private keys stored on the equipment are destroyed upon module retirement.
 
-- **Key destruction:** Private signing keys MUST NOT be used beyond the end of their lifecycle and all copies of the key SHALL be destroyed or put beyond use at the end of their life. 
+- Access control of trustworthy device: Where keys are stored in a cryptographic module, access controls SHALL be in place to ensure keys are not accessible outside the cryptographic module. Measures SHALL be in place to prevent unauthorised use of private keys.
 
-## 6.3 Key Escrow, Backup and Recovery 
+- Key destruction: Private signing keys MUST NOT be used beyond the end of their lifecycle and all copies of the key SHALL be destroyed or put beyond use at the end of their life.
 
-If key back-up for CVCA or DV private keys is done this MUST be executed according the processes described in chapter 6.2 Private Key Protection and Cryptographic Module Engineering Controls in this Certificate Policy and the following rules: 
+## 6.3 Key Escrow, Backup and Recovery
 
-- Backup copies of the private key SHALL be stored and recovered only by personnel in trusted roles using, at least, dual control in a physically secured environment. The number of personnel authorised to carry out this function SHOULD be kept to a minimum but SHOULD allow for personnel redundancy in case of unavailability of key personnel. 
+If key back-up for CVCA or DV private keys is done this MUST be executed according the processes described in chapter 6.2 Private Key Protection and Cryptographic Module Engineering Controls in this Certificate Policy and the following rules:
 
-- Backup copies of the private keys SHALL be protected in a way that ensures the same or greater level of protection as provided by the cryptographic module. 
+- Backup copies of the private key SHALL be stored and recovered only by personnel in trusted roles using, at least, dual control in a physically secured environment. The number of personnel authorised to carry out this function SHOULD be kept to a minimum but SHOULD allow for personnel redundancy in case of unavailability of key personnel.
 
-- Backup copies of the private keys of the domestic CVCA MUST NOT be used anywhere except for restoration of the service of the domestic cryptographic module. 
+- Backup copies of the private keys SHALL be protected in a way that ensures the same or greater level of protection as provided by the cryptographic module.
 
-Private keys of CVCA, DV or IS SHALL not be escrowed. Private keys of IS SHALL not be backed up. Private keys of DV SHOULD NOT be backed up and/or recovered. As shown in the following table: 
+- Backup copies of the private keys of the domestic CVCA MUST NOT be used anywhere except for restoration of the service of the domestic cryptographic module.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Private keys of CVCA, DV or IS SHALL not be escrowed. Private keys of IS SHALL not be backed up. Private keys of DV SHOULD NOT be backed up and/or recovered. As shown in the following table:
 
-26 
+<!-- page: 26 -->
 
-Key Pair Security 6 
+<table><tr><td></td><td>CVCA</td><td>DV</td><td>IS</td></tr><tr><td>Back-up</td><td>SHOULD</td><td>SHOULD NOT</td><td>SHALL NOT</td></tr><tr><td>Escrow</td><td>SHALL NOT</td><td>SHALL NOT</td><td>SHALL NOT</td></tr></table>
 
+If a private key of a DV or IS is unusable for non-critical reasons, the DV or IS SHOULD generate a new key pair and request for a new certificate at its signing authority (see chapter 5.3.3).
 
-![](markdown/tr/BSI-TR-03139_v2_2_pdf/BSI-TR-03139_v2_2_pdf.pdf-0027-01.png)
+A CVCA private key SHOULD be backed up in order to secure the certificate chain needed to maintain read access to the MRTDs.
 
+<!-- page: 27 -->
 
-**----- Start of picture text -----**<br>
-CVCA DV IS<br>Back-up SHOULD SHOULD NOT SHALL NOT<br>Escrow SHALL NOT SHALL NOT SHALL NOT<br>**----- End of picture text -----**<br>
+## 7 Compliance Audit and Other Assessment
 
+Each DV SHALL be audited according to the following requirements:
 
-If a private key of a DV or IS is unusable for non-critical reasons, the DV or IS SHOULD generate a new key pair and request for a new certificate at its signing authority (see chapter 5.3.3). 
+- Auditor qualification (only DV)$^{15}$: DVs MUST select an independently acting and accredited company/organisation ("Auditing Body") or certified auditors to audit the DV according to this Common Certificate Policy. The Auditing Body MUST either be accredited for this purpose by its national accreditation body or authorised by a responsible government office.
 
-A CVCA private key SHOULD be backed up in order to secure the certificate chain needed to maintain read access to the MRTDs. 
+- Control by authority (DV): the Security Concept, its realisation and the conformity to this Common CP of DVs SHALL be (additionally) controlled by a domestic authority.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- Audit basis: The Audit SHALL be based on [ISO/IEC 27001] and [ISO/IEC 27002]
 
-27 
+- Checking requirement realisation: The audit and control MUST not only check that procedural security controls are specified but also that they are adhered to in practice. This also includes the registration process, the receipt of the initial certificate request and the suspension procedure for Inspection Systems subscribing to the DV.
 
-7 Compliance Audit and Other Assessment 
+- Iteration of audits and controls: Audits and controls MUST be performed at least every three years. The Auditing Body and the controlling authority SHALL carry out a review at least once a year by a team of one or more auditors to ensure ongoing compliance with this CP.
 
-## 7 Compliance Audit and Other Assessment 
+- Being not conformant: In the event that an audit indicates that a DV is not conformant to this Common CP, or its certification becomes invalid or expires, the DV MUST notify its domestic National PKI Co-ordinator which SHALL notify all foreign Member State's National PKI Co-ordinators$^{16}$ to suspend the DV for requesting certificates. The foreign Member States MUST NOT issue any further DV certificates to this DV.
 
-Each DV SHALL be audited according to the following requirements: 
+- Availability of audit results: The certificate of conformity MUST be made available to other Member States and the Commission.
 
-- **Auditor qualification (only DV)[15] :** DVs MUST select an independently acting and accredited company/organisation ("Auditing Body") or certified auditors to audit the DV according to this Common Certificate Policy. The Auditing Body MUST either be accredited for this purpose by its national accreditation body or authorised by a responsible government office. 
+- Reuse of audit results: The conformity of the DV to its national Certificate Policy and its Certificate Practice Statement if applicable MAY also be proven by this audit, for this those documents have to be considered additionally.
 
-- **Control by authority (DV):** the Security Concept, its realisation and the conformity to this Common CP of DVs SHALL be (additionally) controlled by a domestic authority. 
+It is RECOMMENDED that a DV implements an Information Security Management System (ISMS) for its CA and RA functionality in accordance to [ISO/IEC 27001]. The ISMS is based on an ISMS policy of which its scope is defined by the Common Certificate Policy and if applicable the associated Certificate Practise Statement.
 
-- **Audit basis:** The Audit SHALL be based on [ISO/IEC 27001] and [ISO/IEC 27002] 
+15 An audit for the SPOC is not required. See Appendix C for more information.
 
-- **Checking requirement realisation:** The audit and control MUST not only check that procedural security controls are specified but also that they are adhered to in practice. This also includes the registration process, the receipt of the initial certificate request and the suspension procedure for Inspection Systems subscribing to the DV. 
+16 This means all foreign Member States the DV's Member State is registered at.
 
-- **Iteration of audits and controls:** Audits and controls MUST be performed at least every three years. The Auditing Body and the controlling authority SHALL carry out a review at least once a year by a team of one or more auditors to ensure ongoing compliance with this CP. 
+<!-- page: 28 -->
 
-- **Being not conformant:** In the event that an audit indicates that a DV is not conformant to this Common CP, or its certification becomes invalid or expires, the DV MUST notify its domestic National PKI Co-ordinator which SHALL notify all foreign Member State’s National PKI Co-ordinators[16] to suspend the DV for requesting certificates. The foreign Member States MUST NOT issue any further DV certificates to this DV. 
+References
 
-- **Availability of audit results:** The certificate of conformity MUST be made available to other Member States and the Commission. 
+<table><tr><td>[BSI-EAC]</td><td>Bundesamt für Sicherheit in der Informationstechnik: Technical Guideline TR-03110 ‘Advanced Security Mechanisms for Machine Readable Travel Documents – Extended Access Control (EAC)’, Part 1 and Part 3</td></tr><tr><td>[ETSI 102 042]</td><td>ETSI: ETSI TS 102 042 V.2.4.1 Electronic Signatures and Infrastructures (ESI);Policy requirements for certification authorities issuing public key certificates</td></tr><tr><td>[RFC 2119]</td><td>Network Working Group: Key words for use in RFCs to Indicate Requirement Levels</td></tr><tr><td>[ČSN 36 9791:2018]</td><td>ČESKÁ TECHNICKÁ NORMA: Information technology – Country Verifying Certification Authority Key management Protocol for SPOC</td></tr><tr><td>[ISO 3166-1]</td><td>International Organization for Standardization: Codes for the representation of names of countries and their subdivisions - Part 1: Country codes</td></tr><tr><td>[ISO/IEC 8859-1]</td><td>International Organization for Standardization: ISO/IEC 8859-1: Information technology -- 8-bit single-byte coded graphic character sets -- Part 1: Latin alphabet No. 1</td></tr><tr><td>[ISO/IEC 7816-4]</td><td>International Organization for Standardization: Identification cards – Integrated circuit cards –Part 4: Organization, security and commands for interchange</td></tr><tr><td>[ISO/IEC 27001]</td><td>International Organization for Standardization: Information technology – Security techniques – Information security management systems – Requirements</td></tr><tr><td>[ISO/IEC 27002]</td><td>International Organization for Standardization: Information technology – Security techniques – Code of practice for information security controls</td></tr><tr><td>[FIPS PUB 140-2]</td><td>National Institute of Standards and Technology : Security Requirements for Cryptographic Modules</td></tr><tr><td>[PP-SSCD]</td><td>CEN: CEN/TC 224: prEN 14169-1 Protection profiles for Secure signature creation device - Part 2: Device with key generation</td></tr><tr><td>[PP-QSCD]</td><td>CEN: CEN: EN 419 211-2: Protection Profile for Secure signature creation device – Part 2: Device with key generation</td></tr><tr><td>[BSI-PP]</td><td>BSI: BSI-PP-0045-2009: Cryptographic Modules Security Level &quot;Enhanced&quot; Version 1.01</td></tr><tr><td>[CEN EN 419221-5]</td><td>CEN: CEN: EN 419 221-5: Protection Profiles for TSP Cryptographic Modules – Part 5: Cryptographic Module for Trust Services</td></tr></table>
 
-- **Reuse of audit results:** The conformity of the DV to its national Certificate Policy and its Certificate Practice Statement if applicable MAY also be proven by this audit, for this those documents have to be considered additionally. 
+<!-- page: 29 -->
 
-It is RECOMMENDED that a DV implements an Information Security Management System (ISMS) for its CA and RA functionality in accordance to [ISO/IEC 27001]. The ISMS is based on an ISMS policy of which its scope is defined by the Common Certificate Policy and if applicable the associated Certificate Practise Statement. 
+## Appendix A Definitions and Acronyms
 
-> 15 An audit for the SPOC is not required. See Appendix C for more information. 
+## A.1 Definitions
 
-- 16 This means all foreign Member States the DV’s Member State is registered at. 
+1. Certification Authority (CA) – An entity that issues certificates
 
-Bundesamt für Sicherheit in der Informationstechnik 
+2. Certificate Revocation List (CRL) – A list of revoked certificates;
 
-28 
+3. Certificate Policy (CP) – A named set of rules that indicates the applicability of a certificate to a particular community and/or class of application with common security requirement;
 
-Compliance Audit and Other Assessment 7 
+4. Certificate Practice Statement (CPS) – A statement of the practise that a certification authority employs in issuing, managing, revoking and renewing or re-keying certificates;
 
-## **References** 
+5. Common Certificate Policy – The outline Certificate Policy published by the Commission which sets the minimum requirements for Member States National Certificate Policies to meet, in order to be included within the EAC-PKI.
 
-[BSI-EAC] Bundesamt für Sicherheit in der Informationstechnik: Technical Guideline TR-03110 ‘Advanced Security Mechanisms for Machine Readable Travel Documents – Extended Access Control (EAC)’, Part 1 and Part 3 
+6. Common Criteria (CC) - Common Criteria for Information Technology Security Evaluation, the title of a set of documents describing a particular set of IT security evaluation criteria.
 
-- [ETSI 102 042] ETSI: ETSI TS 102 042 V.2.4.1 Electronic Signatures and Infrastructures (ESI);Policy requirements for certification authorities issuing public key certificates 
+7. Extended Access Control Public Key Infrastructure (EAC-PKI) – The infrastructure required to control access to fingerprint biometrics on Passports and Travel Documents utilising Extended Access Control.
 
-[RFC 2119] Network Working Group: Key words for use in RFCs to Indicate Requirement Levels 
+8. Document Verifier (DV) – an entity within the EAC-PKI that requests certificates from CVCAs and, on the basis of those certificates, issues certificates to Inspection Systems;
 
-- [ČSN 36 9791:2018]ČESKÁ TECHNICKÁ NORMA: Information technology – Country Verifying Certification Authority Key management Protocol for SPOC 
+9. Evaluation Assurance Level (EAL) – a numeric grade assigned to an IT system or product following the completion of a Common Criteria security evaluation
 
-- [ISO 3166-1] International Organization for Standardization: Codes for the representation of names of countries and their subdivisions - Part 1: Country codes 
+10. Inspection System (IS) – the operational system that reads fingerprint biometrics from MRTDs.
 
-- [ISO/IEC 8859-1] International Organization for Standardization: ISO/IEC 8859-1: Information technology -- 8-bit single-byte coded graphic character sets -- Part 1: Latin alphabet No. 1 
+11. International Civil Aviation Organisation (ICAO) – A UN organisation tasked with fostering the planning and development of international air transport. In this role it sets international standards for MRTD's
 
-- [ISO/IEC 7816-4] International Organization for Standardization: Identification cards — Integrated circuit cards —Part 4: Organization, security and commands for interchange 
+12. Key ceremony - A procedure whereby a key pair is generated using a cryptographic module and where the public key is certified.
 
-- [ISO/IEC 27001] International Organization for Standardization: Information technology — Security techniques — Information security management systems — Requirements 
+13. Link certificate – Link certificates ensure business continuity without exchanging a new trusted self-signed root CVCA certificate out-of-band.
 
-- [ISO/IEC 27002] International Organization for Standardization: Information technology — Security techniques — Code of practice for information security controls 
+14. Machine Readable Travel Document (MRTD) – An international travel document containing eye- and machine-readable data;
 
-- [FIPS PUB 140-2] National Institute of Standards and Technology : Security Requirements for Cryptographic Modules 
+15. National Certificate Policy – a Members States Certificate Policy for management of the process of issuing and receiving certificates to domestic DVs;
 
-- [PP-SSCD] CEN: CEN/TC 224: prEN 14169-1 Protection profiles for Secure signature creation device - Part 2: Device with key generation 
+16. National PKI Co-ordinator – Person or group of persons which is fully responsible for interacting with foreign Member States with respect to exchange of DV certificates and this Common Certificate Policy
 
-[PP-QSCD] CEN: CEN: EN 419 211-2: Protection Profile for Secure signature creation device  — Part 2: Device with key generation [BSI-PP] BSI: BSI-PP-0045-2009: Cryptographic Modules Security Level "Enhanced" Version 1.01 [CEN EN 419221-5]CEN: CEN: EN 419 221-5: Protection Profiles for TSP Cryptographic Modules – Part 5: Cryptographic Module for Trust Services 
+17. Object Identifier – a unique numerical sequence allowing a document to be identified;
 
-Bundesamt für Sicherheit in der Informationstechnik 
+18. Public Part of the Certification Practice Statement – A subset of the provisions of a complete CPS that is made public by a CA
 
-29 
+19. Registration Authority (RA) – An entity that establishes enrolment procedures for certificate applicants, performs identification and authentication of certificate applicants, initiate or pass along incident and suspend information of Subscribers, and approve applications for re-keying certificates on behalf of a CA
 
-Appendix A Definitions and Acronyms 
+20. Security Concept – A Security Concept is a documentation of all tasks, duties, involved personnel and IT-Systems, and the interfaces of IT-Systems of a CA/RA. Further a Security Concept describes in detail the countermeasures against threats and (organisational and technical) security measures to be realised.
 
-## Appendix A Definitions and Acronyms 
+21. Single Point of Contact (SPOC) – Technical communication interface according to CSN-SPOC.
 
-## A.1 Definitions 
+22. Trusted certification path – A chain of multiple certificates needed to validate a certificate containing the required public key. A certificate chain consists of one or more CVCA certificates, link certificates as appropriate, a DV certificate and the IS certificate.
 
-1. _Certification Authority (CA)_ – An entity that issues certificates 
+<!-- page: 30 -->
 
-2. _Certificate Revocation List (CRL)_ – A list of revoked certificates; 
+# A.2 Acronyms
 
-3. _Certificate Policy (CP) –_ A named set of rules that indicates the applicability of a certificate to a particular community and/or class of application with common security requirement; 
+1. CA Certification Authority
 
-4. _Certificate Practice Statement (CPS)_ – A statement of the practise that a certification authority employs in issuing, managing, revoking and renewing or re-keying certificates; 
+2. CC Common Criteria
 
-5. _Common Certificate Policy_ – The outline Certificate Policy published by the Commission which sets the minimum requirements for Member States National Certificate Policies to meet, in order to be included within the EAC-PKI. 
+3. CDP Certificate Revocation List Distribution Point
 
-6. _Common Criteria (CC) -_ Common Criteria for Information Technology Security Evaluation, the title of a set of documents describing a particular set of IT security evaluation criteria. 
+4. CP Certificate Policy
 
-7. _Extended Access Control Public Key Infrastructure (EAC-PKI)_ – The infrastructure required to control access to fingerprint biometrics on Passports and Travel Documents utilising Extended Access Control. 
+5. CPS Certification Practice Statement
 
-8. _Document Verifier (DV)_ – an entity within the EAC-PKI that requests certificates from CVCAs and, on the basis of those certificates, issues certificates to Inspection Systems; 
+6. CRL Certificate Revocation List
 
-9. _Evaluation Assurance Level (EAL)_ – a numeric grade assigned to an IT system or product following the completion of a Common Criteria security evaluation 
+7. CV RA Country Verifying Registration Authority
 
-10. _Inspection System (IS)_ – the operational system that reads fingerprint biometrics from MRTDs. 
+8. CVCA Country Verifying Certification Authority
 
-11. _International Civil Aviation Organisation (ICAO)_ – A UN organisation tasked with fostering the planning and development of international air transport. In this role it sets international standards for MRTD’s 
+9. EAC-PKI Extended Access Control Public Key Infrastructure
 
-12. _Key ceremony -_ A procedure whereby a key pair is generated using a cryptographic module and where the public key is certified. 
+10. DV Document Verifier
 
-13. _Link certificate_ – Link certificates ensure business continuity without exchanging a new trusted selfsigned root CVCA certificate out-of-band. 
+11. EAC Extended Access Control
 
-14. _Machine Readable Travel Document (MRTD)_ – An international travel document containing eye- and machine-readable data; 
+12. EAL Evaluation Assurance Level
 
-15. _National Certificate Policy_ – a Members States Certificate Policy for management of the process of issuing and receiving certificates to domestic DVs; 
+13. ICAO International Civil Aviation Organisation
 
-16. _National PKI Co-ordinator_ – Person or group of persons which is fully responsible for interacting with foreign Member States with respect to exchange of DV certificates and this Common Certificate Policy 
+14. IS Inspection System
 
-17. _Object Identifier_ – a unique numerical sequence allowing a document to be identified; 
+15. MRTD Machine-Readable Travel Document
 
-18. _Public Part of the Certification Practice Statement_ – A subset of the provisions of a complete CPS that is made public by a CA 
+16. OID Object Identifier
 
-19. _Registration Authority (RA)_ – An entity that establishes enrolment procedures for certificate applicants, performs identification and authentication of certificate applicants, initiate or pass along incident and suspend information of Subscribers, and approve applications for re-keying certificates on behalf of a CA 
+17. RA Registration Authority
 
-20. _Security Concept_ – A Security Concept is a documentation of all tasks, duties, involved personnel and IT-Systems, and the interfaces of IT-Systems of a CA/RA. Further a Security Concept describes in detail the countermeasures against threats and (organisational and technical) security measures to be realised. 
+18. SPOC Single Point of Contact
 
-21. _Single Point of Contact (SPOC)_ – Technical communication interface according to CSN-SPOC. 
+<!-- page: 31 -->
 
-22. _Trusted certification path –_ A chain of multiple certificates needed to validate a certificate containing the required public key. A certificate chain consists of one or more CVCA certificates, link certificates as appropriate, a DV certificate and the IS certificate. 
+## Appendix B Hardware Requirements
 
-Bundesamt für Sicherheit in der Informationstechnik 
+The cryptographic modules used by Certification Authorities or Inspection Systems SHALL be evaluated and certified in accordance with one of the following standards:
 
-30 
+• [FIPS PUB 140-2] level 3 or higher
 
-Definitions and Acronyms Appendix A 
+• [PP-SSCD] / [PP-QSCD]
 
-## A.2 Acronyms 
+- BSI Cryptographic Modules Security Level “Enhanced”[BSI-PP]/ CEN Protection Profile for TSP Cryptographic Modules [CEN EN 419221-5]
 
-|1. CA|Certifcation Authority|
-|---|---|
-|2. CC|Common Criteria|
-|3. CDP|Certifcate Revocation List Distribution Point|
-|4. CP|Certifcate Policy|
-|5. CPS|Certifcation Practice Statement|
-|6. CRL|Certifcate Revocation List|
-|7. CV RA|Country Verifying Registration Authority|
-|8. CVCA|Country Verifying Certifcation Authority|
-|9. EAC-PKI|Extended Access Control Public Key Infrastructure|
-|10. DV|Document Verifer|
-|11. EAC|Extended Access Control|
-|12. EAL|Evaluation Assurance Level|
-|13. ICAO|International Civil Aviation Organisation|
-|14. IS|Inspection System|
-|15. MRTD|Machine-Readable Travel Document|
-|16. OID|Object Identifer|
-|17. RA|Registration Authority|
-|18. SPOC|Single Point of Contact|
+<!-- page: 32 -->
 
+# Appendix C SPOC REQUIREMENTS
 
+The SPOC is simply a communication interface and therefore not inherently security relevant. All objects sent or received (excluding General Messages) via the SPOC are signed by the CVCA of the sending/receiving Member State. The CVCA certificates acting as trust anchors are exchanged in a trustworthy manner during registration. Therefore, the SPOC has no special security requirements attached, and also does not need to be audited. Since certificate exchange is also possible via other means, e.g. email, there are also no availability requirements for the SPOC.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## C.1 SPOC Initial registration
 
-31 
+It is RECOMMENDED to do SPOC initial registration together with the Member State's CVCA registration as defined in section 3.2 and Appendix D.
 
-Appendix B Hardware Requirements 
+## C.2 SPOC CA requirements
 
-## Appendix B Hardware Requirements 
+### C.2.1 Certificate assurance and content
 
-The cryptographic modules used by Certification Authorities or Inspection Systems SHALL be evaluated and certified in accordance with one of the following standards: 
+The CA issuing SPOC communication certificates SHALL be under governmental control. The certificates issued by the SPOC CA SHALL fulfil requirements (naming, key usage, extensions) defined in CSN-SPOC. The SPOC Root CA Certificate Policy MUST assure the OIDs identifying SPOC certificates are assigned only to certificates belonging to the SPOC.
 
-- [FIPS PUB 140-2] level 3 or higher 
+### C.2.2 Certificate revocation information
 
-- [PP-SSCD] / [PP-QSCD] 
+The certificates SHALL contain valid CDP extension. At least one distribution point SHALL be reachable via HTTP. CRL regular issuing period MUST be max. 90 days, in case a certificate is revoked, the CRL including revoked certificate MUST be published no later than 72 hours after the certificate revocation. The corresponding CRL SHALL be checked at each TLS connection establishment using SPOC communication.
 
-- BSI Cryptographic Modules Security Level “Enhanced”[BSI-PP]/ CEN Protection Profile for TSP Cryptographic Modules [CEN EN 419221-5] 
+### C.2.3 Technical and organizational requirements
 
-Bundesamt für Sicherheit in der Informationstechnik 
+The SPOC Root CA SHALL fulfil the same level of requirements as specified for CVCA in chapters 5 Security Requirements and 6 Key Pair Security.
 
-32 
+Server and Client private keys used for SPOC communication SHOULD be stored in a secure cryptographic module, while the SPOC Root CA private key SHALL be stored in a secure cryptographic module. The module containing the SPOC root CA private key SHALL fulfil requirements specified in Appendix B.
 
-SPOC REQUIREMENTS Appendix C 
+### C.2.4 Validity periods
 
-## Appendix C SPOC REQUIREMENTS 
+The certificates used for SPOC communication SHALL have the following validity periods:
 
-The SPOC is simply a communication interface and therefore not inherently security relevant. All objects sent or received (excluding General Messages) via the SPOC are signed by the CVCA of the sending/receiving Member State. The CVCA certificates acting as trust anchors are exchanged in a trustworthy manner during registration. Therefore, the SPOC has no special security requirements attached, and also does not need to be audited. Since certificate exchange is also possible via other means, e.g. email, there are also no availability requirements for the SPOC. 
+- SPOC root CA certificate validity period:
 
-## C.1 SPOC Initial registration 
+- up to 13 years if the CSCA certificate is used as SPOC root CA certificate
 
-It is RECOMMENDED to do SPOC initial registration together with the Member State’s CVCA registration as defined in section 3.2 and Appendix D. 
+- 5-7 years if any other CA certificate is used as SPOC root CA certificate
 
-## C.2 SPOC CA requirements 
+- SPOC client and server certificates validity period: 6-18 months
 
-## C.2.1 Certificate assurance and content 
+### C.2.5 Distribution of successive SPOC root certificates
 
-The CA issuing SPOC communication certificates SHALL be under governmental control. The certificates issued by the SPOC CA SHALL fulfil requirements (naming, key usage, extensions) defined in CSN-SPOC. The SPOC Root CA Certificate Policy MUST assure the OIDs identifying SPOC certificates are assigned only to certificates belonging to the SPOC. 
+The issuance of a successive SPOC root CA certificate SHALL comprise the issuance of a link certificate between the actual SPOC root CA certificate and the successive SPOC root CA certificate. The pathLength-Constraint in the SPOC Root-CA certificate MAY be 0, 1 or 2.$^{17}$
 
-## C.2.2 Certificate revocation information 
+17 The X.509 RFC 5280 defines "A pathLenConstraint of zero indicates that no non-self-issued intermediate CA certificates may follow in a valid certification path. Where it appears, the pathLenConstraint field MUST be
 
-The certificates SHALL contain valid CDP extension. At least one distribution point SHALL be reachable via HTTP. CRL regular issuing period MUST be max. 90 days, in case a certificate is revoked, the CRL including revoked certificate MUST be published no later than 72 hours after the certificate revocation. The corresponding CRL SHALL be checked at each TLS connection establishment using SPOC communication. 
+<!-- page: 33 -->
 
-## C.2.3 Technical and organizational requirements 
+The issuance of a successive SPOC root CA certificate SHALL be announced 90 days before TLS $ ^{18} $ certificates signed by this certificate will be used for communication. The announcement SHALL include the last date of use for the old certificates and the first date of use of the new ones.
 
-The SPOC Root CA SHALL fulfil the same level of requirements as specified for CVCA in chapters 5 Security Requirements and 6 Key Pair Security. 
+The announcement of a successive SPOC root CA certificate SHALL be done via SPOC General Message and additionally SHALL be sent to the European Commission.
 
-Server and Client private keys used for SPOC communication SHOULD be stored in a secure cryptographic module, while the SPOC Root CA private key SHALL be stored in a secure cryptographic module. The module containing the SPOC root CA private key SHALL fulfil requirements specified in Appendix B. 
+The successive SPOC root CA certificate and the corresponding link certificate SHOULD be distributed by email using the addresses from the registration form at least 10 days before first day of use for SPOC communication. Additionally, part II of the registration form MUST be filled in with the new certificate data and be delivered to the European Commission.
 
-## C.2.4 Validity periods 
+If the issuance of a link certificate is not possible e.g. after a security incident, the new SPOC root CA certificate MUST be distributed as an initial SPOC root CA certificate according to chapter 3.2.2 Registration of a foreign Member State.
 
-The certificates used for SPOC communication SHALL have the following validity periods: 
+## C.3 Communication priorities
 
-- SPOC root CA certificate validity period: 
+Whenever possible, an automated web service interface SHALL be used to exchange data. When the web service interface of respective SPOC is not available for more than 72 hours, the client (initiator of the TCP connection) SHALL contact SPOC using registration information to find the solution for urgent communication requests.
 
-   - **∘** up to 13 years if the CSCA certificate is used as SPOC root CA certificate 
+## C.4 Sending notifications
 
-   - **∘** 5-7 years if any other CA certificate is used as SPOC root CA certificate 
+To send the notification the SPOC SHALL be used. General Message as defined in CSN-SPOC SHALL be used to transport notification. It is RECOMMENDED to use wording as specified in the following table for the subject and body part of the message. For additional purposes of General Messages individual wording MAY be used as needed.
 
-- SPOC client and server certificates validity period: 6-18 months 
+<table><tr><td>Reference to CP</td><td>Subject</td><td>Body</td></tr><tr><td>[EUCP] sec. 1.4.6</td><td>Disruption of CVCA communication channel</td><td>Country SPOC Web-service interface will not be operational from [date, time] to [date, time]. During the period use email.</td></tr><tr><td>[EUCP] sec. 1.4.6</td><td>Suspension of CVCA service</td><td>CVCA service will be suspended from [date] to [date].</td></tr><tr><td>[EUCP] sec. 1.4.6</td><td>Reactivation of SPOC service</td><td>Country SPOC Web-service interface has been re-activated</td></tr><tr><td>[EUCP] sec. 5.3.4</td><td>[IS|DV|CVCA] private key [lost/stolen/ compromised]</td><td>Private key belonging to [CHR] was [lost/stolen/compromised] on [date].</td></tr><tr><td>[EUCP] sec. 4.5</td><td>Certificate inaccurate</td><td>Attached certificate was found inaccurate.</td></tr><tr><td>[EUCP] sec. 5.4</td><td>[CVCA|DV] Termination</td><td>[CVCA|DV] identified by [CHR] will terminate operation from [date]. For further information contact [contact details].</td></tr><tr><td>[EUCP] sec. 7</td><td>DV not compliant</td><td>The DV [CHR] is no longer compliant to Common CP requirements.</td></tr></table>
 
-## C.2.5 Distribution of successive SPOC root certificates 
+greater than or equal to zero."
 
-The issuance of a successive SPOC root CA certificate SHALL comprise the issuance of a link certificate between the actual SPOC root CA certificate and the successive SPOC root CA certificate. The pathLengthConstraint in the SPOC Root-CA certificate MAY be 0, 1 or 2.[17] 
+18 It is allowed to have named curves in the SPOC TLS certificates instead of using explicit domain parameters. Doc 9303 states “The elliptic curve domain parameters used to generate the ECDSA key pair MUST be described explicitly in the parameters of the public key”, but this relates only to CSCA, DS and SOD. Using explicit domain parameter in the SPOC Root-CA certificate and named curve in the SPOC TLS certificate is not a change of algorithm.
 
-- 17 The X.509 RFC 5280 defines "A pathLenConstraint of zero indicates that no non-self-issued intermediate CA certificates may follow in a valid certification path.  Where it appears, the pathLenConstraint field MUST be 
+<!-- page: 34 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# Appendix D Registration form
 
-33 
+Appendix D contains the registration form which SHALL be used for registration of a Member State's CVCA at foreign Member States' CVCAs according to section 3.2. The registration form consists of three parts:
 
-Appendix C SPOC REQUIREMENTS 
+- the first part contains the registration information of the Member State, its National PKI Co-ordinator and the declaration of being conformant to this Common Certificate Policy,
 
-The issuance of a successive SPOC root CA certificate SHALL be announced 90 days before TLS[18] certificates signed by this certificate will be used for communication. The announcement SHALL include the last date of use for the old certificates and the first date of use of the new ones. 
+- the second part contains the technical information on the SPOC and
 
-The announcement of a successive SPOC root CA certificate SHALL be done via SPOC General Message and additionally SHALL be sent to the European Commission. 
+- the third part contains information on the CVCA Certificate. If a Member State wants to register more than one CVCA it SHALL fill in (only) this part of the registration form once per CVCA.
 
-The successive SPOC root CA certificate and the corresponding link certificate SHOULD be distributed by email using the addresses from the registration form at least 10 days before first day of use for SPOC communication. Additionally, part II of the registration form MUST be filled in with the new certificate data and be delivered to the European Commission. 
+- the fourth part contains information on the Document Verifiers. If a Member State wants to register more than one DV it SHALL fill in (only) this part of the registration form once per DV$ ^{19} $.
 
-If the issuance of a link certificate is not possible e.g. after a security incident, the new SPOC root CA certificate MUST be distributed as an initial SPOC root CA certificate according to chapter 3.2.2 Registration of a foreign Member State. 
+The registration form can be found at the next pages.
 
-## C.3 Communication priorities 
+## D.1 Registration form commentary
 
-Whenever possible, an automated web service interface SHALL be used to exchange data. When the web service interface of respective SPOC is not available for more than 72 hours, the client (initiator of the TCP connection) SHALL contact SPOC using registration information to find the solution for urgent communication requests. 
+### CVCA certificate:
 
-## C.4 Sending notifications 
+The CVCA certificate used for registration SHOULD be the oldest CVCA certificate of that CVCA which might be stored as trust anchor in a still valid travel document. Which means the CVCA certificate been valid at the day x:
 
-To send the notification the SPOC SHALL be used. General Message as defined in CSN-SPOC SHALL be used to transport notification. It is RECOMMENDED to use wording as specified in the following table for the subject and body part of the message. For additional purposes of General Messages individual wording MAY be used as needed. 
+• x = actual date – (travel document validity + CVCA certificate validity)
 
+or the earliest CVCA certificate after day  $ x^{20} $ .
 
-![](markdown/tr/BSI-TR-03139_v2_2_pdf/BSI-TR-03139_v2_2_pdf.pdf-0034-09.png)
+### Certificate encoding:
 
+The CVCA certificate MUST be binary and the SPOC root certificate MUST be DER encoded for certificate exchange and generating cryptographic fingerprints.
 
-**----- Start of picture text -----**<br>
-Reference to CP Subject Body<br>[EUCP] sec. 1.4.6 Disruption of CVCA commu- Country SPOC Web-service interface will not be op-<br>nication channel erational from [date, time] to [date, time]. During<br>the period use email.<br>[EUCP] sec. 1.4.6 Suspension of CVCA service CVCA service will be suspended from [date] to<br>[date].<br>[EUCP] sec. 1.4.6 Reactivation of SPOC service Country SPOC Web-service interface has been re-<br>activated<br>[EUCP] sec. 5.3.4 [IS|DV|CVCA] private key  Private key belonging to [CHR] was<br>[lost/stolen/ compromised] [lost/stolen/compromised] on [date].<br>[EUCP] sec. 4.5 Certificate inaccurate Attached certificate was found inaccurate.<br>[EUCP] sec. 5.4 [CVCA|DV] Termination [CVCA|DV] identified by [CHR] will terminate oper-<br>ation from [date]. For further information contact<br>[contact details].<br>[EUCP] sec. 7 DV not compliant The DV [CHR] is no longer compliant to Common<br>CP requirements.<br>**----- End of picture text -----**<br>
+### Hash algorithm:
 
+The hash values needed for the registration form SHALL be SHA-256 but additional hash values and algorithms MAY be added. Registration forms filled according to the previous version of this CP used SHA-1 as hash algorithm and remain valid.
 
-greater than or equal to zero.” 
+## D.2 Registration form sheets
 
-18 It is allowed to have named curves in the SPOC TLS certificates instead of using explicit domain parameters. Doc 9303 states “The elliptic curve domain parameters used to generate the ECDSA key pair MUST be described explicitly in the parameters of the public key”, but this relates only to CSCA, DS and SOD. Using explicit domain parameter in the SPOC Root-CA certificate and named curve in the SPOC TLS certificate is not a change of algorithm. 
+The registration form sheet can be found on the following three pages:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+19 This part can also be filled in and exchanged afterwards, if the DV is not established or has not been audited yet at the point of time of the Member State to Member State registration.
 
-34 
+20 E.g. actual date = 12.10.2012, max. validity of German ePassport = 10 years, max. validity of CVCA Certificate = 3 years, so 12.10.2012 - (10+3 years) = 12.10.1999, earliest CVCA Certificate of Germany issued in 2008. Until 2021 this will be the German CVCA Certificate for initial registration, but not for signing certificates.
 
-Registration form Appendix D 
+<!-- page: 35 -->
 
-## Appendix D Registration form 
+# Member State Registration Information – Part I Member State (National PKI Co-ordinator)
 
-Appendix D contains the registration form which SHALL be used for registration of a Member State’s CVCA at foreign Member States’ CVCAs according to section 3.2. The registration form consists of three parts: 
+With this document the National PKI Co-ordinator of the Member State indicated below declares the Certification Authority / Registration Authority of each of its CVCAs and its SPOC to conform to the Common Certificate Policy. Each CVCA will only grant the permission to request DV certificates from foreign Member States to domestic DVs also declaring their conformity to the Common Certificate Policy.
 
-- the first part contains the registration information of the Member State, its National PKI Co-ordinator and the declaration of being conformant to this Common Certificate Policy, 
+<table><tr><td>Member State</td><td></td></tr><tr><td>Organization Name21</td><td></td></tr><tr><td>Postal Address</td><td></td></tr><tr><td>Physical Contact Details</td><td></td></tr><tr><td>Telephone Number</td><td></td></tr><tr><td>Fax Number (OPTIONAL)</td><td></td></tr><tr><td>Contact E-Mail Address22</td><td></td></tr></table>
 
-- the second part contains the technical information on the SPOC and 
+(date, signature)
 
-- the third part contains information on the CVCA Certificate. If a Member State wants to register more than one CVCA it SHALL fill in (only) this part of the registration form once per CVCA. 
+(seal)
 
-- the fourth part contains information on the Document Verifiers. If a Member State wants to register more than one DV it SHALL fill in (only) this part of the registration form once per DV[19] . 
+21 Organisation which the National PKI Co-ordinator is part of
 
-The registration form can be found at the next pages. 
+22 This SHOULD be the E-Mail group address of the National PKI Co-ordinator.
 
-## D.1 Registration form commentary 
+<!-- page: 36 -->
 
-## **CVCA certificate:** 
+# Member State Registration Information – Part II (SPOC Root Certificate and URL)
 
-The CVCA certificate used for registration SHOULD be the oldest CVCA certificate of that CVCA which might be stored as trust anchor in a still valid travel document. Which means the CVCA certificate been valid at the day x: 
+<table><tr><td>SPOC URL23</td><td></td></tr><tr><td>Common Name (CN)</td><td></td></tr><tr><td>Cryptographic Fingerprint SPOC Root Certificate (SHA-256)</td><td></td></tr><tr><td>Certificate will be used from (date)</td><td></td></tr><tr><td>Certificate is linked to24: Common Name, Serial Number</td><td></td></tr><tr><td>In case of certificate change: Actual certificate will be used until (date)</td><td></td></tr></table>
 
-• x = actual date – (travel document validity + CVCA certificate validity) or the earliest CVCA certificate after day x[20] . 
+## Additional data needed:
 
-## **Certificate encoding:** 
+- SPOC CA root certificate
 
-The CVCA certificate MUST be binary and the SPOC root certificate MUST be DER encoded for certificate exchange and generating cryptographic fingerprints. 
+(date, signature)
 
-## **Hash algorithm:** 
+(seal)
 
-The hash values needed for the registration form SHALL be SHA-256 but additional hash values and algorithms MAY be added. Registration forms filled according to the previous version of this CP used SHA-1 as hash algorithm and remain valid. 
+23 see CSN-SPOC for details
 
-## D.2 Registration form sheets 
+24 This MUST only be filled in if the SPOC Root Certificate is a successive certificate.
 
-The registration form sheet can be found on the following three pages: 
+<!-- page: 37 -->
 
-- 19 This part can also be filled in and exchanged afterwards, if the DV is not established or has not been audited yet at the point of time of the Member State to Member State registration. 
+# Member State Registration Information – Part III (CVCA Certificate)
 
-- 20 E.g. actual date = 12.10.2012, max. validity of German ePassport = 10 years, max. validity of CVCA Certificate = 3 years, so 12.10.2012 – (10+3 years) = 12.10.1999, earliest CVCA Certificate of Germany issued in 2008. Until 2021 this will be the German CVCA Certificate for initial registration, but not for signing certificates. 
+<table><tr><td>Certificate Holder Reference (CHR)</td><td></td></tr><tr><td>Cryptographic Fingerprint CVCA Certificate (SHA-256)</td><td></td></tr><tr><td>CVCA Description\( ^{25} \)</td><td></td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## Additional data needed:
 
-35 
+- CVCA Certificate
 
-Member State Registration Information – Part I Member State (National PKI Co-ordinator) 
+(date, signature)
 
-## Member State Registration Information – Part I Member State (National PKI Co-ordinator) 
+(seal)
 
-With this document the National PKI Co-ordinator of the Member State indicated below declares the Certification Authority / Registration Authority of each of its CVCAs and its SPOC to conform to the Common Certificate Policy. Each CVCA will only grant the permission to request DV certificates from foreign Member States to domestic DVs also declaring their conformity to the Common Certificate Policy. 
+25 Information such as: document type the certificate is used for
 
-**Member State Organization Name[21] Postal Address Physical Contact Details Telephone Number Fax Number (OPTIONAL) Contact E-Mail Address[22]** 
+<!-- page: 38 -->
 
-__________________________ 
+# Member State Registration Information – Part IV (Document Verifiers)
 
-(date, signature)                                                                                                                                                  (seal) 
+<table><tr><td>Organisation Name</td><td></td></tr><tr><td>Maintaining domestic CVCA (Name and Holder Mnemonic)</td><td></td></tr><tr><td>Holder Mnemonic of the Document Verifier</td><td></td></tr><tr><td>Purpose(s) for reading fingerprints from MRTD</td><td></td></tr><tr><td>Subscribing Inspection Systems\( ^{26} \)</td><td></td></tr></table>
 
-> 21 Organisation which the National PKI Co-ordinator is part of 22 This SHOULD be the E-Mail group address of the National PKI Co-ordinator. 
+(date, signature)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+(seal)
 
-36 
-
-Member State Registration Information – Part II  (SPOC Root Certificate and URL) 
-
-## Member State Registration Information – Part II (SPOC Root Certificate and URL) 
-
-**SPOC URL[23] Common Name (CN) Cryptographic Fingerprint SPOC Root Certificate (SHA-256)** 
-
-**Certificate will be used from (date) Certificate is linked to[24] : Common Name, Serial Number In case of certificate change: Actual certificate will be used until (date)** 
-
-## **Additional data needed:** 
-
-- SPOC CA root certificate 
-
-__________________________ 
-
-(date, signature)                                                                                                                                                                 (seal) 
-
-24 This MUST only to be filled in if the SPOC Root Certificate is a successive certificate. 
-
-23 see CSN-SPOC for details 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-37 
-
-Member State Registration Information – Part III  (CVCA Certificate) 
-
-Member State Registration Information – Part III (CVCA Certificate) 
-
-**Certificate Holder Reference (CHR)** 
-
-**Cryptographic Fingerprint CVCA Certificate (SHA-256)** 
-
-**CVCA Description[25]** 
-
-## **Additional data needed:** 
-
-- CVCA Certificate 
-
-__________________________ 
-
-(date, signature)                                                                                                                                                            (seal) 
-
-- 25 Information such as: document type the certificate is used for 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-38 
-
-Member State Registration Information – Part IV  (Document Verifiers) 
-
-# Member State Registration Information – Part IV (Document Verifiers) 
-
-**Organisation Name Maintaining domestic CVCA (Name and Holder Mnemonic) Holder Mnemonic of the Document Verifier Purpose(s) for reading fingerprints from MRTD Subscribing Inspection Systems[26]** 
-
-________________________ 
-
-(date, signature)                                                                                                                                                            (seal) 
-
-> 26 A list of the organisations using Inspection Systems subscribing to the DV 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-39 
-
+26 A list of the organisations using Inspection Systems subscribing to the DV

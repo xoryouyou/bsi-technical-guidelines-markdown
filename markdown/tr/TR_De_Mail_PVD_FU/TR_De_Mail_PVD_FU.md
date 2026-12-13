@@ -1,2123 +1,803 @@
+---
+source: "tr/TR_De_Mail_PVD_FU.pdf"
+doc: "TR_De_Mail_PVD_FU"
+pages: 76
+sha256: "c644a2de3716af3710f097fd7e4798cf005b3e15294287b1eb994a688c92e7fa"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 2
+converted: 2026-12-06
+---
 
-![](markdown/tr/TR_De_Mail_PVD_FU/TR_De_Mail_PVD_FU.pdf-0001-00.png)
+## Inhaltsverzeichnis
 
+- [Inhaltsverzeichnis](#inhaltsverzeichnis)
+- [Abbildungsverzeichnis](#abbildungsverzeichnis)
+- [Tabellenverzeichnis](#tabellenverzeichnis)
+- [3.1 Postfachdienst und Postfach](#3-1-postfachdienst-und-postfach)
+- [3.1.2 Empfang und Abruf von Nachrichten](#3-1-2-empfang-und-abruf-von-nachrichten)
+- [3.1.2.3 Abruf der Nachrichten](#3-1-2-3-abruf-der-nachrichten)
+- [3.1.2.4 Entschlüsselung der Nachrichten und Überprüfung von Signaturen](#3-1-2-4-entschl-sselung-der-nachrichten-und-berpr-fung-von-signaturen)
+- [3.1.3 Weitere Funktionen des Postfachdienstes und des Postfaches](#3-1-3-weitere-funktionen-des-postfachdienstes-und-des-postfaches)
+- [3.1.3.2 Automatisierte Weiterleitung an eine andere De-Mail-Adresse](#3-1-3-2-automatisierte-weiterleitung-an-eine-andere-de-mail-adresse)
+- [3.1.3.3 Nachsendeauftrag an eine andere De-Mail-Adresse](#3-1-3-3-nachsendeauftrag-an-eine-andere-de-mail-adresse)
+- [3.1.3.4 Export von Nachrichten](#3-1-3-4-export-von-nachrichten)
+- [3.1.3.5 Zugriff auf Adressbuch und ÖVD](#3-1-3-5-zugriff-auf-adressbuch-und-vd)
+- [3.1.3.6 Weiterleiten und Beantworten von Nachrichten](#3-1-3-6-weiterleiten-und-beantworten-von-nachrichten)
+- [3.2.1 Benachrichtigung bei falscher Adressierung oder vollständiger Sperrung](#3-2-1-benachrichtigung-bei-falscher-adressierung-oder-vollst-ndiger-sperrung)
+- [3.2.2 Transport von Nachrichten innerhalb von De-Mail](#3-2-2-transport-von-nachrichten-innerhalb-von-de-mail)
+- [3.3 Versandoptionen](#3-3-versandoptionen)
+- [3.3.1 Persönlich](#3-3-1-pers-nlich)
+- [3.3.2 Absenderbestätigt](#3-3-2-absenderbest-tigt)
+- [3.3.3 Versandbestätigung](#3-3-3-versandbest-tigung)
+- [3.3.4 Eingangsbestätigung](#3-3-4-eingangsbest-tigung)
+- [3.3.5 Abholbestätigung](#3-3-5-abholbest-tigung)
+- [4.1 Speicherplatz](#4-1-speicherplatz)
+- [4.2 Transportzeiten](#4-2-transportzeiten)
+- [4.3 System-Adressen](#4-3-system-adressen)
+- [5.1 Nachrichten](#5-1-nachrichten)
+- [5.2 Bestätigungen und Bestätigungsnachrichten](#5-2-best-tigungen-und-best-tigungsnachrichten)
+- [5.3 Meldungen und Meldungsnachrichten](#5-3-meldungen-und-meldungsnachrichten)
+- [6.1 Erstellen von Nachrichten durch den Absender](#6-1-erstellen-von-nachrichten-durch-den-absender)
+- [7.1 Durch das System ausgeführte Funktionen](#7-1-durch-das-system-ausgef-hrte-funktionen)
 
+<!-- page: 0 -->
 
-![](markdown/tr/TR_De_Mail_PVD_FU/TR_De_Mail_PVD_FU.pdf-0001-01.png)
+# BSI – Technische Richtlinie
 
+Bezeichnung: Postfach- und Versanddienst Funktionalitätsspezifikation
 
-## BSI – Technische Richtlinie 
+Anwendungsbereich: De-Mail
 
-Bezeichnung: Postfach- und Versanddienst Funktionalitätsspezifikation Anwendungsbereich: De-Mail Kürzel: BSI TR 01201 Teil 3.1 Version: 1.8 
+Kürzel: BSI TR 01201 Teil 3.1
 
-Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 53133 Bonn Tel.: +49 22899 9582-0 E-Mail: de-mail@bsi.bund.de Internet: https://www.bsi.bund.de © Bundesamt für Sicherheit in der Informationstechnik 2024 
+Version: 1.8
 
-## **Inhaltsverzeichnis** 
+<!-- page: 1 -->
 
-|1|Einleitung....................................................................................................................................5|
-|---|---|
-|2|Gesamtüberblick.........................................................................................................................6|
-|3|Funktionale Anforderungen........................................................................................................8|
-|3.1|Postfachdienst und Postfach................................................................................................................8|
-|3.2|Versanddienst....................................................................................................................................12|
-|3.3|Versandoptionen................................................................................................................................13|
-|4|Besondere nicht-funktionale Anforderungen............................................................................16|
-|4.1|Speicherplatz......................................................................................................................................16|
-|4.2|Transportzeiten..................................................................................................................................16|
-|4.3|System-Adressen...............................................................................................................................16|
-|5|Datenstrukturen.........................................................................................................................17|
-|5.1|Nachrichten........................................................................................................................................17|
-|5.2|Bestätigungen und Bestätigungsnachrichten.....................................................................................21|
-|5.3|Meldungen und Meldungsnachrichten..............................................................................................21|
-|6|Funktionale Beschreibung.........................................................................................................23|
-|6.1|Erstellen von Nachrichten durch den Absender................................................................................23|
-|6.2|Entgegennahme von Nachrichten durch Postfachdienst des Absenders...........................................28|
-|6.3|Transport von Nachrichten durch Versanddienst des Absenders......................................................37|
-|6.4|Transport von Nachrichten durch Versanddienst des Empfängers....................................................40|
-|6.5|Empfangen der Nachrichten durch Postfachdienst des Empfängers.................................................44|
-|6.6|Abrufen der Nachrichten durch Empfänger......................................................................................57|
-|6.7|Empfang und Lesen der Nachricht durch Empfänger.......................................................................61|
-|7|Weitere Funktionen...................................................................................................................64|
-|7.1|Durch das System ausgeführte Funktionen.......................................................................................64|
-|7.2|Durch den Nutzer initiierte Funktionen.............................................................................................65|
-|8|Obligatorische und optionale Funktionalität.............................................................................76|
+Bundesamt für Sicherheit in der Informationstechnik
 
+Postfach 20 03 63
 
+53133 Bonn
 
-## **Abbildungsverzeichnis** 
+Tel.: +49 22899 9582-0
 
-Abbildung 1: Architekturüberblick über den PVD..............................................................................6 Abbildung 2: Transport von Nachrichten innerhalb von De-Mail.....................................................13 
+E-Mail: de-mail@bsi.bund.de
 
-## **Tabellenverzeichnis** 
+Internet: https://www.bsi.bund.de
 
-Tabelle 1: Liste der in dem PVD verwendeten System-Adressen......................................................16 Tabelle 2: Metadaten einer Nachricht................................................................................................21 Tabelle 3: Schritte zum Erstellen von Nachrichten............................................................................28 Tabelle 4: Schritte zum Versenden von Nachrichten.........................................................................37 Tabelle 5: Schritte zum Transport von Nachrichten durch Versanddienst des Absenders................40 Tabelle 6: Schritte zum Transport von Nachrichten durch Versanddienst des Empfängers..............43 Tabelle 7: Schritte zum Empfangen der Nachrichten.........................................................................56 
+© Bundesamt für Sicherheit in der Informationstechnik 2024
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 2 -->
 
-3 
+## Inhaltsverzeichnis
 
-Tabelle 8: Schritte zum Abrufen und Lesen der Nachrichten............................................................61 Tabelle 9: Durch das System ausgeführte Funktionen.......................................................................65 Tabelle 10: Durch den Nutzer initiierte Funktionen...........................................................................75 Tabelle 11: Obligatorische und optionale Funktionalität...................................................................76 
+1 Einleitung......5
 
-Bundesamt für Sicherheit in der Informationstechnik 
+2 Gesamtüberblick....6
 
-4 
+3 Funktionale Anforderungen......8
 
-1 Einleitung 
+3.1 Postfachdienst und Postfach....8
 
-## **1 Einleitung** 
+3.2 Versanddienst....12
 
-Dieses Modul beinhaltet die funktionalen Spezifikationen des Postfach- und Versanddienstes und ist Bestandteil von [TR DM PVD M]. 
+3.3 Versandoptionen....13
 
-In diesem Modul werden die zwingenden Anforderungen an den PVD von De-Mail technikneutral beschrieben. Eine Spezifikation von Protokollen und zugehörigen Parametern erfolgt nur dort, wo dies aus funktionaler Sicht explizit erforderlich ist. 
+4 Besondere nicht-funktionale Anforderungen....16
 
-Bundesamt für Sicherheit in der Informationstechnik 
+4.1 Speicherplatz....16
 
-5 
+4.2 Transportzeiten....16
 
-2 Gesamtüberblick 
+4.3 System-Adressen....16
 
-## **2 Gesamtüberblick** 
+5 Datenstrukturen....17
 
-Der Postfachdienst von De-Mail ermöglicht dem Nutzer als elektronischer Briefkasten, elektronische Nachrichten sowohl zu versenden als auch zu empfangen. Der Versanddienst ist für das verbindliche Versenden der Nachrichten verantwortlich. Beide Dienste sind eng miteinander verknüpft. Einerseits kann ein Nutzer ohne Postfachdienst keine an ihn adressierten Nachrichten empfangen, und andererseits wird der Versanddienst benötigt, um Nachrichten von einem Nutzer an einen anderen zu versenden. Die Abbildung 1 gibt einen Überblick über die Architektur des PVD. Die Bestandteile der Architektur und deren Zusammenwirken werden in den nachfolgenden Abschnitten beschrieben. 
+5.1 Nachrichten....17
 
+5.2 Bestätigungen und Bestätigungsnachrichten....21
 
-![](markdown/tr/TR_De_Mail_PVD_FU/TR_De_Mail_PVD_FU.pdf-0006-03.png)
+5.3 Meldungen und Meldungsnachrichten....21
 
+6 Funktionale Beschreibung....23
 
-_Abbildung 1: Architekturüberblick über den PVD_ 
+6.1 Erstellen von Nachrichten durch den Absender....23
 
-Absender und Empfänger von Nachrichten greifen über einen lokalen Web- oder NachrichtenClient auf ihren Postfachdienst zu. 
+6.2 Entgegennahme von Nachrichten durch Postfachdienst des Absenders....28
 
-Der Postfachdienst erlaubt dem Nutzer, elektronische Nachrichten sowohl zu versenden als auch zu empfangen (siehe Abschnitt 3.1). Er sichert vor dem Versand von Nachrichten deren Integrität und schützt die Nachrichten durch Verschlüsselung vor dem Einblick unberechtigter Dritter. Beim Empfang entschlüsselt der Dienst die Nachrichten und prüft deren Integrität vor Abruf durch den Empfänger. 
+6.3 Transport von Nachrichten durch Versanddienst des Absenders....37
 
-Empfangene und versendete Nachrichten werden im Postfach des Nutzers gespeichert und können dort von diesem verwaltet werden. Mit dem Postfach werden die De-Mail-Adressen des De-MailKontos des Nutzers verbunden (primäre und pseudonyme Adressen, vgl. [TR DM ACM FU]). Unter dieser Adresse ist er einerseits als Empfänger erreichbar, andererseits kann er Nachrichten darunter als Absender versenden. 
+6.4 Transport von Nachrichten durch Versanddienst des Empfängers....40
 
-Zugriff erhält ein Nutzer auf sein Postfach über den Postfachdienst, wenn er sich an seinem DeMail-Konto erfolgreich angemeldet hat (s. a. [TR DM ACM FU]). Das Authentisierungsniveau, mit dem der Nutzer sich am De-Mail-Konto anmeldet, wird sowohl beim Versand einer Nachricht als auch beim Lesen von empfangenen Nachrichten berücksichtigt. 
+6.5 Empfangen der Nachrichten durch Postfachdienst des Empfängers....44
 
-Möchte der Absender die Nachricht zusätzlich elektronisch signieren und/oder Ende-zu-Endeverschlüsseln, so kann er dies mit einer lokalen Signaturanwendungskomponente (SAK) bzw. mit 
+6.6 Abrufen der Nachrichten durch Empfänger....57
 
-Bundesamt für Sicherheit in der Informationstechnik 
+6.7 Empfang und Lesen der Nachricht durch Empfänger....61
 
-6 
+7 Weitere Funktionen....64
 
-2 Gesamtüberblick 
+7.1 Durch das System ausgeführte Funktionen....64
 
-einer lokalen Verschlüsselungskomponente durchführen. Diese Komponenten können auch in dem lokalen Web- oder Nachrichten-Client, mit dem er die Nachrichten erstellt, integriert sein und können auch unabhängig von De-Mail genutzt werden. Auf diese Weise signierte und/oder verschlüsselte Nachrichten kann der Empfänger ebenfalls mit lokalen Komponenten entschlüsseln und vorhandene Signaturen prüfen. Der DMDA gewährleistet die transparente Weiterleitung von bereits auf Nutzerseite verschlüsselten und/oder signierten Nachrichten. 
+7.2 Durch den Nutzer initiierte Funktionen....65
 
-Für das zuverlässige Versenden von elektronischen Nachrichten steht dem Nutzer der Versanddienst zur Verfügung (siehe Abschnitt 3.2). Dieser ermöglicht es, Nachrichten zu versenden und vom DMDA entsprechende Bestätigungen darüber zu erlangen, ob die Nachrichten versendet oder im Postfach des Empfängers eingegangen sind. 
+8 Obligatorische und optionale Funktionalität....76
 
-Nachrichten, die innerhalb des De-Mail-Verbundes versendet oder empfangen werden, werden obligatorisch auf Schadsoftware geprüft. Für qualifiziert signierte Nachrichtenanhänge kann der DMDA des Empfängers optional eine Signaturprüfung durchführen. 
+## Abbildungsverzeichnis
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Abbildung 1: Architekturüberblick über den PVD......6
 
-7 
+Abbildung 2: Transport von Nachrichten innerhalb von De-Mail....13
 
-3 Funktionale Anforderungen 
+## Tabellenverzeichnis
 
-## **3 Funktionale Anforderungen** 
+Tabelle 1: Liste der in dem PVD verwendeten System-Adressen....16
 
-Die funktionalen Anforderungen an den PVD von De-Mail werden in diesem Abschnitt beschrieben. 
+Tabelle 2: Metadaten einer Nachricht....21
 
-## **3.1 Postfachdienst und Postfach** 
+Tabelle 3: Schritte zum Erstellen von Nachrichten....28
 
-Jeder Nutzer von De-Mail besitzt mindestens ein Postfach. Auf dieses erhält er über den Postfachdienst Zugriff, wenn er sich an seinem De-Mail-Konto erfolgreich angemeldet hat (vgl. [TR DM ACM FU]). Das Authentisierungsniveau, mit dem der Nutzer sich am De-Mail-Konto angemeldet hat, wird sowohl beim Versand einer Nachricht als auch beim Abruf von Nachrichten (siehe Abschnitt 3.1.2.3) berücksichtigt. 
+Tabelle 4: Schritte zum Versenden von Nachrichten....37
 
-In dem Postfach werden vom Nutzer versendete und an ihn übermittelte Nachrichten abgelegt. Zusätzlich können in dem Postfach z. B. Entwürfe von Nachrichten gespeichert werden. 
+Tabelle 5: Schritte zum Transport von Nachrichten durch Versanddienst des Absenders......40
 
-Nachrichten werden an den Versanddienst für den zuverlässigen Transport an den oder die Empfänger übergeben und, wenn gefordert, Bestätigungen für den Versand, Eingang oder Abholung ausgestellt. 
+Tabelle 6: Schritte zum Transport von Nachrichten durch Versanddienst des Empfängers......43
 
-## **3.1.1 Erstellen und Versenden von Nachrichten** 
+Tabelle 7: Schritte zum Empfangen der Nachrichten....56
 
-Bei der Erstellung der Nachrichten kann der Nutzer mindestens auswählen 
+<!-- page: 3 -->
 
-- Versandoptionen (vgl. Abschnitt 3.3) 
+Tabelle 8: Schritte zum Abrufen und Lesen der Nachrichten....61
 
-- Absenderadresse 
+Tabelle 9: Durch das System ausgeführte Funktionen....65
 
-   - Der Nutzer hat die Auswahl zwischen der primären und einer ggf. gewählten pseudonymen De-Mail-Adresse, die dem De-Mail-Konto zugeordnet ist. Andere Adressen können nicht genutzt werden. 
+Tabelle 10: Durch den Nutzer initiierte Funktionen....75
 
-- Empfängeradresse 
+Tabelle 11: Obligatorische und optionale Funktionalität....76
 
-   - Die Adressen können aus dem persönlichen Adressbuch, dem ÖVD oder manuell eingegeben werden. Es werden die Adressierungsarten „To:“ (Primärer Adressat), „CC:“ ( _Carbon Copy_ , Kopie) und „BCC:“ ( _Blind Carbon Copy_ , Blindkopie) unterstützt. 
+<!-- page: 4 -->
 
-- Nachrichtentext 
+# 1 Einleitung
 
-- Anhänge 
+Dieses Modul beinhaltet die funktionalen Spezifikationen des Postfach- und Versanddienstes und ist Bestandteil von [TR DM PVD M].
 
-   - Die Anhänge können von dem lokalen Dateisystem des Nutzers oder aus der DA (optional) ausgewählt werden. 
+In diesem Modul werden die zwingenden Anforderungen an den PVD von De-Mail technikneutral beschrieben. Eine Spezifikation von Protokollen und zugehörigen Parametern erfolgt nur dort, wo dies aus funktionaler Sicht explizit erforderlich ist.
 
-Des Weiteren kann die Nachricht optional durch den Nutzer mit einer (qualifizierten) Signatur versehen oder zusätzlich Ende-zu-Ende-verschlüsselt werden. Dies hat der DMDA in geeigneter Weise zu ermöglichen. 
+<!-- page: 5 -->
 
-## **3.1.1.1 Übergabe einer Nachricht an den Postfachdienst zum Versand** 
+# 2 Gesamtüberblick
 
-Die erstellte Nachricht wird vom lokalen Web- oder Nachrichten-Client mitsamt den ausgewählten Versandoptionen an den Postfachdienst des DMDA des Absenders übergeben. 
+Der Postfachdienst von De-Mail ermöglicht dem Nutzer als elektronischer Briefkasten, elektronische Nachrichten sowohl zu versenden als auch zu empfangen. Der Versanddienst ist für das verbindliche Versenden der Nachrichten verantwortlich. Beide Dienste sind eng miteinander verknüpft. Einerseits kann ein Nutzer ohne Postfachdienst keine an ihn adressierten Nachrichten empfangen, und andererseits wird der Versanddienst benötigt, um Nachrichten von einem Nutzer an einen anderen zu versenden. Die Abbildung 1 gibt einen Überblick über die Architektur des PVD. Die Bestandteile der Architektur und deren Zusammenwirken werden in den nachfolgenden Abschnitten beschrieben.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+![Figure](images/image_000000_1ca48647c3b3ebcf.png)
 
-8 
+Absender und Empfänger von Nachrichten greifen über einen lokalen Web- oder Nachrichten-Client auf ihren Postfachdienst zu.
 
-3 Funktionale Anforderungen 
+Der Postfachdienst erlaubt dem Nutzer, elektronische Nachrichten sowohl zu versenden als auch zu empfangen (siehe Abschnitt 3.1). Er sichert vor dem Versand von Nachrichten deren Integrität und schützt die Nachrichten durch Verschlüsselung vor dem Einblick unberechtigter Dritter. Beim Empfang entschlüsselt der Dienst die Nachrichten und prüft deren Integrität vor Abruf durch den Empfänger.
 
-Hat der Absender sich mit dem Authentisierungsniveau „normal“ am Postfachdienst angemeldet, so darf dieser pro Tag höchstens 100 Nachrichten versenden, wobei insgesamt (d.h. für alle 100 Nachrichten zusammen) höchstens 300 Empfänger adressiert werden dürfen. Dies soll verhindern, dass über eine kompromittierte De-Mail-Adresse Massensendungen verteilt werden. 
+Empfangene und versendete Nachrichten werden im Postfach des Nutzers gespeichert und können dort von diesem verwaltet werden. Mit dem Postfach werden die De-Mail-Adressen des De-Mail-Kontos des Nutzers verbunden (primäre und pseudonyme Adressen, vgl. [TR DM ACM FU]). Unter dieser Adresse ist er einerseits als Empfänger erreichbar, andererseits kann er Nachrichten darunter als Absender versenden.
 
-Nach Entgegennahme der Nachricht durch den Postfachdienst prüft dieser die Nachricht auf Schadsoftware (vgl. Abschnitt 3.1.3.1), sofern die Nachricht nicht Ende-zu-Ende verschlüsselt ist. Wenn keine Schadsoftware gefunden worden ist, werden notwendige Metadaten der Nachricht, wie z. B. die korrekte Absender-Adresse oder die aktuelle Zeit, kontrolliert und ggf. ergänzt. Falls Schadsoftware gefunden worden ist, wird der Nutzer über das weitere Vorgehen informiert. 
+Zugriff erhält ein Nutzer auf sein Postfach über den Postfachdienst, wenn er sich an seinem De-Mail-Konto erfolgreich angemeldet hat (s. a. [TR DM ACM FU]). Das Authentisierungsniveau, mit dem der Nutzer sich am De-Mail-Konto anmeldet, wird sowohl beim Versand einer Nachricht als auch beim Lesen von empfangenen Nachrichten berücksichtigt.
 
-Der Postfachdienst versieht die Nachricht unter Einbeziehung der Metadaten mit einer Integritätssicherung. Die Nachricht wird über einen sicheren Kommunikationskanal an den Versanddienst übertragen und verschlüsselt im Postfach abgelegt (s. a. Abschnitt 3.2.2). Falls vom Absender eine Versandbestätigung angefordert wurde, wird ihm diese von seinem Versanddienst ausgestellt und in Form einer Nachricht in sein Postfach abgelegt. 
+Möchte der Absender die Nachricht zusätzlich elektronisch signieren und/oder Ende-zu-Ende-verschlüsseln, so kann er dies mit einer lokalen Signaturanwendungskomponente (SAK) bzw. mit
 
-## **3.1.2 Empfang und Abruf von Nachrichten** 
+<!-- page: 6 -->
 
-## **3.1.2.1 Ablage von Nachrichten im Postfach des Empfängers** 
+einer lokalen Verschlüsselungskomponente durchführen. Diese Komponenten können auch in dem lokalen Web- oder Nachrichten-Client, mit dem er die Nachrichten erstellt, integriert sein und können auch unabhängig von De-Mail genutzt werden. Auf diese Weise signierte und/oder verschlüsselte Nachrichten kann der Empfänger ebenfalls mit lokalen Komponenten entschlüsseln und vorhandene Signaturen prüfen. Der DMDA gewährleistet die transparente Weiterleitung von bereits auf Nutzerseite verschlüsselten und/oder signierten Nachrichten.
 
-Der Postfachdienst des Empfängers nimmt von seinem Versanddienst die übermittelten Nachrichten entgegen, legt diese im Postfach des Empfängers ab und erstellt eine Eingangsbestätigung, falls dies der Absender der Nachricht angefordert hat. Diese wird in einer separaten Nachricht an den Absender übermittelt. Der Empfänger der ursprünglichen Nachricht erhält eine Kopie der Eingangsbestätigung. 
+Für das zuverlässige Versenden von elektronischen Nachrichten steht dem Nutzer der Versanddienst zur Verfügung (siehe Abschnitt 3.2). Dieser ermöglicht es, Nachrichten zu versenden und vom DMDA entsprechende Bestätigungen darüber zu erlangen, ob die Nachrichten versendet oder im Postfach des Empfängers eingegangen sind.
 
-## **3.1.2.2 Darstellung der Nachrichten im Postfach** 
+Nachrichten, die innerhalb des De-Mail-Verbundes versendet oder empfangen werden, werden obligatorisch auf Schadsoftware geprüft. Für qualifiziert signierte Nachrichtenanhänge kann der DMDA des Empfängers optional eine Signaturprüfung durchführen.
 
-Im Postfach des Nutzers gespeicherte Nachrichten werden durch den Postfachdienst zu einer Liste zusammengefasst und entsprechend im lokalen Web- oder Nachrichten-Client dargestellt. Neu empfangene und noch nicht gelesene Nachrichten werden besonders gekennzeichnet. Weiterhin werden verschiedene Merkmale der Nachricht kenntlich gemacht. Der Nutzer hat die Möglichkeit, die Nachrichten nach diesen Merkmalen zu sortieren oder anzeigen zu lassen. 
+<!-- page: 7 -->
 
-Nach folgenden Merkmalen muss in der Übersicht der eingegangenen Nachrichten mindestens differenziert werden können: 
+# 3 Funktionale Anforderungen
 
-- Betreff der Nachricht, 
+Die funktionalen Anforderungen an den PVD von De-Mail werden in diesem Abschnitt beschrieben.
 
-- Absendezeitpunkt der Nachricht, 
+## 3.1 Postfachdienst und Postfach
 
-- Name des Absenders bzw. seine Adresse, 
+Jeder Nutzer von De-Mail besitzt mindestens ein Postfach. Auf dieses erhält er über den Postfachdienst Zugriff, wenn er sich an seinem De-Mail-Konto erfolgreich angemeldet hat (vgl. [TR DM ACM FU]). Das Authentisierungsniveau, mit dem der Nutzer sich am De-Mail-Konto angemeldet hat, wird sowohl beim Versand einer Nachricht als auch beim Abruf von Nachrichten (siehe Abschnitt 3.1.2.3) berücksichtigt.
 
-- Vorhandensein von Nachrichtenanhängen, 
+In dem Postfach werden vom Nutzer versendete und an ihn übermittelte Nachrichten abgelegt. Zusätzlich können in dem Postfach z. B. Entwürfe von Nachrichten gespeichert werden.
 
-- Hinweis, ob vom Absender die Versandoptionen „Persönlich“ und/oder „Absenderbestätigt“ gewählt worden sind. 
+Nachrichten werden an den Versanddienst für den zuverlässigen Transport an den oder die Empfänger übergeben und, wenn gefordert, Bestätigungen für den Versand, Eingang oder Abholung ausgestellt.
 
-Folgende Informationen können optional in der Übersichtsansicht, müssen obligatorisch jedenfalls in der Einzelansicht einer Nachricht ersichtlich sein: 
+### 3.1.1 Erstellen und Versenden von Nachrichten
 
-- Name des Empfängers bzw. seine Adresse, 
+Bei der Erstellung der Nachrichten kann der Nutzer mindestens auswählen
 
-- Authentisierungsniveau des Absenders, 
+• Versandoptionen (vgl. Abschnitt 3.3)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• Absenderadresse
 
-9 
+Der Nutzer hat die Auswahl zwischen der primären und einer ggf. gewählten pseudonymen De-Mail-Adresse, die dem De-Mail-Konto zugeordnet ist. Andere Adressen können nicht genutzt werden.
 
-## 3 Funktionale Anforderungen 
+- Empfängeradresse
 
-- Vorhandensein einer Verschlüsselung, 
+Die Adressen können aus dem persönlichen Adressbuch, dem ÖVD oder manuell eingegeben werden. Es werden die Adressierungsarten „To:“ (Primärer Adressat), „CC:“ (Carbon Copy, Kopie) und „BCC:“ (Blind Carbon Copy, Blindkopie) unterstützt.
 
-- Vorhandensein von Signaturen (ggf. inkl. Prüfergebnisse), 
+- Nachrichtentext
 
-- Hinweis, ob vom Absender eine Versand-, Eingangs- und/oder Abholbestätigung angefordert worden ist. 
+- Anhänge
 
-## **3.1.2.3 Abruf der Nachrichten** 
+Die Anhänge können von dem lokalen Dateisystem des Nutzers oder aus der DA (optional) ausgewählt werden.
 
-Der Postfachdienst muss sicherstellen, dass der Nutzer mit Authentisierungsniveau „normal“ nicht auf Nachrichten zugreifen kann, falls für die Nachricht die Versandoption „persönlich“ oder die Versandoption „Abholbestätigung“ gewählt wurde. 
+Des Weiteren kann die Nachricht optional durch den Nutzer mit einer (qualifizierten) Signatur versehen oder zusätzlich Ende-zu-Ende-verschlüsselt werden. Dies hat der DMDA in geeigneter Weise zu ermöglichen.
 
-Sofern ein ausreichendes Authentisierungsniveau gegeben ist, entschlüsselt der Postfachdienst die Nachricht und überträgt diese an den Nutzer. 
+#### 3.1.1.1 Übergabe einer Nachricht an den Postfachdienst zum Versand
 
-## **3.1.2.4 Entschlüsselung der Nachrichten und Überprüfung von Signaturen** 
+Die erstellte Nachricht wird vom lokalen Web- oder Nachrichten-Client mitsamt den ausgewählten Versandoptionen an den Postfachdienst des DMDA des Absenders übergeben.
 
-Bei Ende-zu-Ende verschlüsselten Nachrichten oder Nachrichtenanhängen kann eine lokale Entschlüsselungskomponente dem Nutzer ermöglichen, diese auf seinem System zu entschlüsseln. Unabhängig von einer Signaturprüfung (s. a. Abschnitt 3.2.2) durch den DMDA, die optional durchgeführt werden kann, kann der Empfänger auch eine eigene, auf seinem lokalen System installierte Verifikationskomponente zur Prüfung der Signaturen nutzen. 
+<!-- page: 8 -->
 
-Der DMDA hat den Einsatz derartiger Komponenten in geeigneter Weise zu unterstützen. 
+Hat der Absender sich mit dem Authentisierungsniveau „normal“ am Postfachdienst angemeldet, so darf dieser pro Tag höchstens 100 Nachrichten versenden, wobei insgesamt (d.h. für alle 100 Nachrichten zusammen) höchstens 300 Empfänger adressiert werden dürfen. Dies soll verhindern, dass über eine kompromittierte De-Mail-Adresse Massensendungen verteilt werden.
 
-## **3.1.3 Weitere Funktionen des Postfachdienstes und des Postfaches** 
+Nach Entgegennahme der Nachricht durch den Postfachdienst prüft dieser die Nachricht auf Schadsoftware (vgl. Abschnitt 3.1.3.1), sofern die Nachricht nicht Ende-zu-Ende verschlüsselt ist. Wenn keine Schadsoftware gefunden worden ist, werden notwendige Metadaten der Nachricht, wie z. B. die korrekte Absender-Adresse oder die aktuelle Zeit, kontrolliert und ggf. ergänzt. Falls Schadsoftware gefunden worden ist, wird der Nutzer über das weitere Vorgehen informiert.
 
-Neben Erstellung, Versand und Empfang von Nachrichten unterstützt der Postfachdienst von DeMail in diesem Zusammenhang relevante Funktionen, die in den nachfolgenden Abschnitten aufgeführt werden. 
+Der Postfachdienst versieht die Nachricht unter Einbeziehung der Metadaten mit einer Integritätssicherung. Die Nachricht wird über einen sicheren Kommunikationskanal an den Versanddienst übertragen und verschlüsselt im Postfach abgelegt (s. a. Abschnitt 3.2.2). Falls vom Absender eine Versandbestätigung angefordert wurde, wird ihm diese von seinem Versanddienst ausgestellt und in Form einer Nachricht in sein Postfach abgelegt.
 
-## **3.1.3.1 Prüfung auf Schadsoftware** 
+## 3.1.2 Empfang und Abruf von Nachrichten
 
-Der Postfachdienst überprüft Nachrichten vom Absender, die er an diesen für den Versand übergeben hat, auf Schadsoftware. Nachrichten, in denen Schadsoftware festgestellt wurde, dürfen nicht weiterversendet werden, der Absender ist entsprechend zu informieren und die Nachricht in einen dafür vorgesehenen Ordner zu verschieben oder zu löschen. 
+### 3.1.2.1 Ablage von Nachrichten im Postfach des Empfängers
 
-Nachrichten, die der Postfachdienst des Empfängers entgegen nimmt, werden ebenfalls auf Schadsoftware geprüft. Nachrichten, in denen Schadsoftware festgestellt wurde, dürfen dem Empfänger nicht übermittelt werden. Sowohl der Absender als auch der Empfänger der Nachricht erhalten eine entsprechende Information. 
+Der Postfachdienst des Empfängers nimmt von seinem Versanddienst die übermittelten Nachrichten entgegen, legt diese im Postfach des Empfängers ab und erstellt eine Eingangsbestätigung, falls dies der Absender der Nachricht angefordert hat. Diese wird in einer separaten Nachricht an den Absender übermittelt. Der Empfänger der ursprünglichen Nachricht erhält eine Kopie der Eingangsbestätigung.
 
-Wurde vom DMDA des Empfängers keine Schadsoftware gefunden, wird die Nachricht zugestellt. Beim Abruf der Nachricht darf der Nutzer diese erneut auf Schadsoftware untersuchen lassen. Wird nun eine solche gefunden, darf der Nutzer erst nach einem expliziten Warnhinweis auf diese Nachricht zugreifen, die sich dann in einem dafür vorgesehenen Ordner befinden muss. 
+### 3.1.2.2 Darstellung der Nachrichten im Postfach
 
-## **3.1.3.2 Automatisierte Weiterleitung an eine andere De-Mail-Adresse** 
+Im Postfach des Nutzers gespeicherte Nachrichten werden durch den Postfachdienst zu einer Liste zusammengefasst und entsprechend im lokalen Web- oder Nachrichten-Client dargestellt. Neu empfangene und noch nicht gelesene Nachrichten werden besonders gekennzeichnet. Weiterhin werden verschiedene Merkmale der Nachricht kenntlich gemacht. Der Nutzer hat die Möglichkeit, die Nachrichten nach diesen Merkmalen zu sortieren oder anzeigen zu lassen.
 
-Der Nutzer muss die Möglichkeit haben an sein De-Mail-Konto gesendete Nachrichten automatisch an eine andere De-Mail-Adresse weiterleiten zu lassen. Bei der automatisierten Weiterleitung wird 
+Nach folgenden Merkmalen muss in der Übersicht der eingegangenen Nachrichten mindestens differenziert werden können:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- Betreff der Nachricht,
 
-10 
+• Absendezeitpunkt der Nachricht,
 
-3 Funktionale Anforderungen 
+• Name des Absenders bzw. seine Adresse,
 
-die Nachricht im Postfach des Nutzers abgelegt, bevor eine Kopie an die Weiterleitungs-Adresse gesendet wird. Die Weiterleitung an eine Adresse, die keine De-Mail-Adresse ist, ist unzulässig. Eine ggf. angeforderte Eingangsbestätigung wird bei Ablage der Nachricht nur im Postfach des ursprünglichen Empfängers erzeugt. 
+• Vorhandensein von Nachrichtenanhängen,
 
-Für Nachrichten mit der Versandoption „persönlich“  kann der Nutzer eine Weiterleitung ausschließen. In diesem Fall erfolgt keine Weiterleitung, sondern nur eine Benachrichtigung an die Weiterleitungsadresse über den Eingang einer Nachricht (vgl §5 Absatz 11„De-Mail-G). Andernfalls wird eine Kopie der Nachricht ebenfalls mit Versandoption „persönlich“ an die Weiterleitungsadresse weitergeleitet. 
+- Hinweis, ob vom Absender die Versandoptionen „Persönlich“ und/oder „Absenderbestätigt“ gewählt worden sind.
 
-Für Nachrichten mit der Versandoption „Abholbestätigung“ erfolgt keine Weiterleitung, sondern eine Benachrichtigung an die Weiterleitungsadresse. 
+Folgende Informationen können optional in der Übersichtsansicht, müssen obligatorisch jedenfalls in der Einzelansicht einer Nachricht ersichtlich sein:
 
-## **3.1.3.3 Nachsendeauftrag an eine andere De-Mail-Adresse** 
+• Name des Empfängers bzw. seine Adresse,
 
-Von der automatisierten Weiterleitung ist der Nachsendeauftrag an eine andere De-Mail-Adresse abzugrenzen. Innerhalb eines Auflösungsantrags zu seinem De-Mail-Konto (vgl. [TR DM ACM FU]) muss der DMDA dem Nutzer die Möglichkeit anbieten, einen Nachsendeauftrag an eine andere De-Mail-Adresse zu stellen. Alle empfangenen Nachrichten werden während einer festgelegten Übergangszeit an diese weitergeleitet. Bei einem Nachsendeauftrag wird keine Kopie im Postfach des Nutzers abgelegt. Eine ggf. angeforderte Eingangsbestätigung oder Abholbestätigung wird erst durch den Postfachdienst erzeugt, an den die Nachricht nachgesendet worden ist. 
+• Authentisierungsniveau des Absenders,
 
-## **3.1.3.4 Export von Nachrichten** 
+<!-- page: 9 -->
 
-Der Nutzer muss die Möglichkeit haben, empfangene und versendete Nachrichten und deren Anhänge auf sein lokales System zu exportieren. Der Export erfolgt durch den Postfachdienst auf Anforderung des Nutzers, inkl. des Integritätsschutzes (vgl. Abschnitt 3.2.2). 
+• Vorhandensein einer Verschlüsselung,
 
-**3.1.3.5 Zugriff auf Adressbuch und ÖVD** Über den Postfachdienst kann der Nutzer auf die Kontaktdaten zugreifen, die in dem Adressbuch seines De-Mail-Kontos hinterlegt sind. 
+• Vorhandensein von Signaturen (ggf. inkl. Prüfergebnisse),
 
-Zusätzlich zu dem persönlichen Adressbuch kann der Nutzer auch den ÖVD von De-Mail (siehe [TR DM IT-BInfra FU]) nutzen, in dem die freigegebenen Kontaktdaten der De-Mail-Nutzer veröffentlicht sind. 
+- Hinweis, ob vom Absender eine Versand-, Eingangs- und/oder Abholbestätigung angefordert worden ist.
 
-## **3.1.3.6 Weiterleiten und Beantworten von Nachrichten** 
+## 3.1.2.3 Abruf der Nachrichten
 
-Der Nutzer hat die Möglichkeit, eine Nachricht an andere De-Mail-Empfänger weiterzuleiten und diese zu beantworten. Standardmäßig wird die ursprüngliche Nachricht als Anhang einer neuen Nachricht weitergeleitet, sodass die Metadaten der ursprünglichen Nachricht erhalten bleiben. Andere Weiterleitungsformate (z. B. ein „>“ vor jeder Zeile der ursprünglichen Nachricht) kann der Nutzer konfigurieren. Es ergeben sich die gleichen Anforderungen wie für eine neue Nachricht (vgl. Abschnitt 3.1.1). 
+Der Postfachdienst muss sicherstellen, dass der Nutzer mit Authentisierungsniveau „normal“ nicht auf Nachrichten zugreifen kann, falls für die Nachricht die Versandoption „persönlich“ oder die Versandoption „Abholbestätigung“ gewählt wurde.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Sofern ein ausreichendes Authentisierungsniveau gegeben ist, entschlüsselt der Postfachdienst die Nachricht und überträgt diese an den Nutzer.
 
-11 
+## 3.1.2.4 Entschlüsselung der Nachrichten und Überprüfung von Signaturen
 
-## 3 Funktionale Anforderungen 
+Bei Ende-zu-Ende verschlüsselten Nachrichten oder Nachrichtenanhängen kann eine lokale Entschlüsselungskomponente dem Nutzer ermöglichen, diese auf seinem System zu entschlüsseln. Unabhängig von einer Signaturprüfung (s. a. Abschnitt 3.2.2) durch den DMDA, die optional durchgeführt werden kann, kann der Empfänger auch eine eigene, auf seinem lokalen System installierte Verifikationskomponente zur Prüfung der Signaturen nutzen.
 
-## **3.1.3.7 Ablage von Nachrichten in Kategorien** 
+Der DMDA hat den Einsatz derartiger Komponenten in geeigneter Weise zu unterstützen.
 
-Nachrichten können vom Nutzer in eigene Kategorien sortiert werden. Eine Kategorie entspricht einem Ordner, in dem die Nachricht abgelegt werden kann. Die Möglichkeit einer Zuordnung zu mehreren Kategorien kann optional durch den DMDA angeboten werden. 
+## 3.1.3 Weitere Funktionen des Postfachdienstes und des Postfaches
 
-Es ist optional auch möglich, Nachrichten automatisch bei Empfang im Postfach entsprechenden Kategorien zuzuordnen. Eine Administration dieser Regeln erfolgt durch den Nutzer selbst. 
+Neben Erstellung, Versand und Empfang von Nachrichten unterstützt der Postfachdienst von De-Mail in diesem Zusammenhang relevante Funktionen, die in den nachfolgenden Abschnitten aufgeführt werden.
 
-## **3.1.3.8 Suchfunktionen für Nachrichten** 
+### 3.1.3.1 Prüfung auf Schadsoftware
 
-Der Nutzer muss eine Suchfunktion des Postfachdienstes nutzen können, um Nachrichten innerhalb seines Postfaches aufzufinden. Optional können Anhänge von Nachrichten mit Office- und PDFDokumenten durchsucht werden, sofern diese nicht Ende-zu-Ende-verschlüsselt sind. 
+Der Postfachdienst überprüft Nachrichten vom Absender, die er an diesen für den Versand übergeben hat, auf Schadsoftware. Nachrichten, in denen Schadsoftware festgestellt wurde, dürfen nicht weiterversendet werden, der Absender ist entsprechend zu informieren und die Nachricht in einen dafür vorgesehenen Ordner zu verschieben oder zu löschen.
 
-## **3.1.3.9 Löschen von Nachrichten** 
+Nachrichten, die der Postfachdienst des Empfängers entgegen nimmt, werden ebenfalls auf Schadsoftware geprüft. Nachrichten, in denen Schadsoftware festgestellt wurde, dürfen dem Empfänger nicht übermittelt werden. Sowohl der Absender als auch der Empfänger der Nachricht erhalten eine entsprechende Information.
 
-Nachrichten dürfen durch den Nutzer nur in einem 2-Stufen-Prozess gelöscht werden können: 
+Wurde vom DMDA des Empfängers keine Schadsoftware gefunden, wird die Nachricht zugestellt. Beim Abruf der Nachricht darf der Nutzer diese erneut auf Schadsoftware untersuchen lassen. Wird nun eine solche gefunden, darf der Nutzer erst nach einem expliziten Warnhinweis auf diese Nachricht zugreifen, die sich dann in einem dafür vorgesehenen Ordner befinden muss.
 
-1. Stufe: Verschieben der zu löschenden Nachricht in einen Papierkorb, in dem zu löschende Dokumente abgelegt werden. 
+## 3.1.3.2 Automatisierte Weiterleitung an eine andere De-Mail-Adresse
 
-2. Stufe: Endgültiges und unwiederbringliches Löschen von allen bzw. einzelnen Nachrichten aus dem Papierkorb. 
+Der Nutzer muss die Möglichkeit haben an sein De-Mail-Konto gesendete Nachrichten automatisch an eine andere De-Mail-Adresse weiterleiten zu lassen. Bei der automatisierten Weiterleitung wird
 
-Nachrichten, bei denen sich der Empfänger mit Authentisierungsniveau „hoch“ anmelden muss, um auf die Nachrichten zugreifen zu können, dürfen nur gelöscht werden, wenn sich der Empfänger auf diesem Authentisierungsniveau angemeldet hat. Dies gilt auch für Abholbestätigungen, da sie mit der Versandoption „persönlich“ gekennzeichnet sind, sowie für Nachrichten, für die eine Abholbestätigung ausgestellt wurde/werden soll. Eine Nachricht, für die eine Versand- oder Eingangsbestätigung erteilt worden ist, darf durch den Empfänger mit Authentisierungsniveau „normal“ erst 90 Tage nach ihrem Eingang gelöscht werden können. 
+<!-- page: 10 -->
 
-## **3.2 Versanddienst** 
+die Nachricht im Postfach des Nutzers abgelegt, bevor eine Kopie an die Weiterleitungs-Adresse gesendet wird. Die Weiterleitung an eine Adresse, die keine De-Mail-Adresse ist, ist unzulässig. Eine ggf. angeforderte Eingangsbestätigung wird bei Ablage der Nachricht nur im Postfach des ursprünglichen Empfängers erzeugt.
 
-Der Versanddienst stellt zusammen mit dem Postfachdienst sicher, dass Nachrichten von einem DeMail-Nutzer zu einem anderen De-Mail-Nutzer vertraulich und verbindlich übermittelt werden. Weiterhin ermöglichen beide Dienste, Bestätigungen darüber zu erlangen, ob die Nachricht versendet wurde oder im Postfach des Empfängers eingegangen ist (siehe Abschnitte 3.2.2). 
+Für Nachrichten mit der Versandoption „persönlich“ kann der Nutzer eine Weiterleitung ausschließen. In diesem Fall erfolgt keine Weiterleitung, sondern nur eine Benachrichtigung an die Weiterleitungsadresse über den Eingang einer Nachricht (vgl §5 Absatz 11„De-Mail-G). Andernfalls wird eine Kopie der Nachricht ebenfalls mit Versandoption „persönlich“ an die Weiterleitungsadresse weitergeleitet.
 
-## **3.2.1 Benachrichtigung bei falscher Adressierung oder vollständiger Sperrung** 
+Für Nachrichten mit der Versandoption „Abholbestätigung“ erfolgt keine Weiterleitung, sondern eine Benachrichtigung an die Weiterleitungsadresse.
 
-Bei Empfang einer Nachricht an 
+## 3.1.3.3 Nachsendeauftrag an eine andere De-Mail-Adresse
 
-- eine nicht existierende De-Mail-Adresse oder 
+Von der automatisierten Weiterleitung ist der Nachsendeauftrag an eine andere De-Mail-Adresse abzugrenzen. Innerhalb eines Auflösungsantrags zu seinem De-Mail-Konto (vgl. [TR DM ACM FU]) muss der DMDA dem Nutzer die Möglichkeit anbieten, einen Nachsendeauftrag an eine andere De-Mail-Adresse zu stellen. Alle empfangenen Nachrichten werden während einer festgelegten Übergangszeit an diese weitergeleitet. Bei einem Nachsendeauftrag wird keine Kopie im Postfach des Nutzers abgelegt. Eine ggf. angeforderte Eingangsbestätigung oder Abholbestätigung wird erst durch den Postfachdienst erzeugt, an den die Nachricht nachgesendet worden ist.
 
-- an ein vollständig gesperrtes De-Mail-Konto (vgl. [TR DM ACM FU]), 
+## 3.1.3.4 Export von Nachrichten
 
-sendet der Versanddienst eine Fehlermeldung an den Absender. Es darf keine Eingangsbestätigung ausgestellt werden. 
+Der Nutzer muss die Möglichkeit haben, empfangene und versendete Nachrichten und deren Anhänge auf sein lokales System zu exportieren. Der Export erfolgt durch den Postfachdienst auf Anforderung des Nutzers, inkl. des Integritätsschutzes (vgl. Abschnitt 3.2.2).
 
-## **3.2.2 Transport von Nachrichten innerhalb von De-Mail** 
+## 3.1.3.5 Zugriff auf Adressbuch und ÖVD
 
-Die Übermittlung der Nachrichten vom Postfachdienst des Absenders zum Postfachdienst des Empfängers erfolgt innerhalb von De-Mail ausschließlich über sichere Transportkanäle (vgl. [TR DM IS GS] bzw. [TR DM IS 27001]). 
+Über den Postfachdienst kann der Nutzer auf die Kontaktdaten zugreifen, die in dem Adressbuch seines De-Mail-Kontos hinterlegt sind.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Zusätzlich zu dem persönlichen Adressbuch kann der Nutzer auch den ÖVD von De-Mail (siehe [TR DM IT-BInfra FU]) nutzen, in dem die freigegebenen Kontaktdaten der De-Mail-Nutzer veröffentlicht sind.
 
-12 
+## 3.1.3.6 Weiterleiten und Beantworten von Nachrichten
 
-3 Funktionale Anforderungen 
+Der Nutzer hat die Möglichkeit, eine Nachricht an andere De-Mail-Empfänger weiterzuleiten und diese zu beantworten. Standardmäßig wird die ursprüngliche Nachricht als Anhang einer neuen Nachricht weitergeleitet, sodass die Metadaten der ursprünglichen Nachricht erhalten bleiben. Andere Weiterleitungsformate (z. B. ein „>“ vor jeder Zeile der ursprünglichen Nachricht) kann der Nutzer konfigurieren. Es ergeben sich die gleichen Anforderungen wie für eine neue Nachricht (vgl. Abschnitt 3.1.1).
 
+<!-- page: 11 -->
 
-![](markdown/tr/TR_De_Mail_PVD_FU/TR_De_Mail_PVD_FU.pdf-0013-01.png)
+# 3.1.3.7 Ablage von Nachrichten in Kategorien
 
+Nachrichten können vom Nutzer in eigene Kategorien sortiert werden. Eine Kategorie entspricht einem Ordner, in dem die Nachricht abgelegt werden kann. Die Möglichkeit einer Zuordnung zu mehreren Kategorien kann optional durch den DMDA angeboten werden.
 
-_Abbildung  2: Transport von Nachrichten innerhalb von De-Mail_ 
+Es ist optional auch möglich, Nachrichten automatisch bei Empfang im Postfach entsprechenden Kategorien zuzuordnen. Eine Administration dieser Regeln erfolgt durch den Nutzer selbst.
 
-Unmittelbar nach Entgegennahme der Nachricht vom Sender überprüft der Postfachdienst die Nachricht auf Schadsoftware und die übermittelten Metadaten auf Validität. Der DMDA ergänzt weitere Metadaten wie z. B. die aktuelle Zeit und versieht die Nachricht inklusive der Metadaten mit einer Integritätssicherung. Die Metadaten sind der Nachricht eindeutig zugeordnet. Anschließend wird die Nachricht sowohl für den Postfachdienst des Empfängers als auch für den Postfachdienst des Absenders verschlüsselt. Die so gesicherte Nachricht wird vom Postfachdienst sowohl in das Postfach des Absenders als auch an den Versanddienst des Absenders übertragen. 
+# 3.1.3.8 Suchfunktionen für Nachrichten
 
-Der Versanddienst des Absenders übermittelt die gesicherte Nachricht anschließend an den Versanddienst des Empfängers, der prüft, ob er die Nachricht zustellen kann. Im positiven Fall leitet er die Nachricht an den Postfachdienst weiter. Nach Entgegennahme durch den Postfachdienst wird die Nachricht wiederum temporär entschlüsselt und auf Schadsoftware geprüft. Die Nachricht wird im Postfach des Empfängers verschlüsselt abgelegt. 
+Der Nutzer muss eine Suchfunktion des Postfachdienstes nutzen können, um Nachrichten innerhalb seines Postfaches aufzufinden. Optional können Anhänge von Nachrichten mit Office- und PDF-Dokumenten durchsucht werden, sofern diese nicht Ende-zu-Ende-verschlüsselt sind.
 
-Ein Abruf von Nachrichten durch den Empfänger erfolgt über einen sicheren Transportkanal. Der Postfachdienst prüft hierbei, ob das aktuelle Authentisierungsniveau des Empfängers für den Zugriff auf die konkrete Nachricht ausreicht. Nachfolgend entschlüsselt der Postfachdienst die abgerufene Nachricht, kontrolliert die Integritätssicherung und übermittelt sie an den lokalen Weboder Nachrichten-Client. 
+# 3.1.3.9 Löschen von Nachrichten
 
-## **3.3 Versandoptionen** 
+Nachrichten dürfen durch den Nutzer nur in einem 2-Stufen-Prozess gelöscht werden können:
 
-Die Einführung elektronischer Versandoptionen mit einer definierten und standardisierten Anzahl von Produktausprägungen ist eine wesentliche Aufgabe von De-Mail. 
+1. Stufe: Verschieben der zu löschenden Nachricht in einen Papierkorb, in dem zu löschende Dokumente abgelegt werden.
 
-Bei dem Versand von Nachrichten innerhalb von De-Mail sind die folgenden Merkmale von wesentlicher Bedeutung: 
+2. Stufe: Endgültiges und unwiederbringliches Löschen von allen bzw. einzelnen Nachrichten aus dem Papierkorb.
 
-- Authentizität des Empfängers einer Nachricht 
+Nachrichten, bei denen sich der Empfänger mit Authentisierungsniveau „hoch“ anmelden muss, um auf die Nachrichten zugreifen zu können, dürfen nur gelöscht werden, wenn sich der Empfänger auf diesem Authentisierungsniveau angemeldet hat. Dies gilt auch für Abholbestätigungen, da sie mit der Versandoption „persönlich“ gekennzeichnet sind, sowie für Nachrichten, für die eine Abholbestätigung ausgestellt wurde/werden soll. Eine Nachricht, für die eine Versand- oder Eingangsbestätigung erteilt worden ist, darf durch den Empfänger mit Authentisierungsniveau „normal“ erst 90 Tage nach ihrem Eingang gelöscht werden können.
 
-- Authentizität des Absenders einer Nachricht 
+# 3.2 Versanddienst
 
-- Bestätigungen über den jeweiligen Zustand einer Nachricht 
+Der Versanddienst stellt zusammen mit dem Postfachdienst sicher, dass Nachrichten von einem De-Mail-Nutzer zu einem anderen De-Mail-Nutzer vertraulich und verbindlich übermittelt werden. Weiterhin ermöglichen beide Dienste, Bestätigungen darüber zu erlangen, ob die Nachricht versendet wurde oder im Postfach des Empfängers eingegangen ist (siehe Abschnitte 3.2.2).
 
-- Integritätssicherung von Nachrichten 
+## 3.2.1 Benachrichtigung bei falscher Adressierung oder vollständiger Sperrung
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Bei Empfang einer Nachricht an
 
-13 
+- eine nicht existierende De-Mail-Adresse oder
 
-## 3 Funktionale Anforderungen 
+• an ein vollständig gesperrtes De-Mail-Konto (vgl. [TR DM ACM FU]),
 
-Die oben aufgeführten Merkmale sind in den nachfolgend beschriebenen Versandoptionen abgebildet. 
+sendet der Versanddienst eine Fehlermeldung an den Absender. Es darf keine Eingangsbestätigung ausgestellt werden.
 
-Alle Versandoptionen müssen vom DMDA angeboten werden. Die Versandoptionen können einzeln auswählbar sein. Der DMDA kann Kombinationen der Versandoptionen anbieten. 
+## 3.2.2 Transport von Nachrichten innerhalb von De-Mail
 
-In der Bezeichnung muss sichergestellt sein, dass alle Versandoptionen für den Nutzer klar erkennbar sind. Der Nutzer ist bei Kombinationen darüber zu informieren, welche Versandoptionen in diesen enthalten sind. 
+Die Übermittlung der Nachrichten vom Postfachdienst des Absenders zum Postfachdienst des Empfängers erfolgt innerhalb von De-Mail ausschließlich über sichere Transportkanäle (vgl. [TR DM IS GS] bzw. [TR DM IS 27001]).
 
-## **3.3.1 Persönlich** 
+<!-- page: 12 -->
 
-Hiermit kann der Absender zum Ausdruck bringen, dass er besonderen Wert auf den sicheren Zugang seiner Nachricht beim Empfänger selbst legt. Hier muss das erforderliche Authentisierungsniveau des Empfängers „hoch“ sein, um die Nachricht lesen zu können. Um diese Option wählen zu können, muss das Authentisierungsniveau des Absenders ebenfalls „hoch“ sein. Verfügt der Empfänger nicht über das Authentisierungsniveau "hoch", wird die Nachricht von seinem Postfachdienst mit einer Fehlermeldung an den Absender zurückgeschickt. 
+![Figure](images/image_000001_c769d79e68834726.png)
 
-## **3.3.2 Absenderbestätigt** 
+Unmittelbar nach Entgegennahme der Nachricht vom Sender überprüft der Postfachdienst die Nachricht auf Schadsoftware und die übermittelten Metadaten auf Validität. Der DMDA ergänzt weitere Metadaten wie z. B. die aktuelle Zeit und versieht die Nachricht inklusive der Metadaten mit einer Integritätssicherung. Die Metadaten sind der Nachricht eindeutig zugeordnet.
 
-Hiermit kann der Absender gegenüber dem Empfänger zum Ausdruck bringen, dass er sich zum Absenden der Nachricht sicher angemeldet hat. Um diese Option wählen zu können, muss das Authentisierungsniveau des Absenders „hoch“ sein. Der DMDA des Absenders versieht die Nachricht und die Metadaten mit einer qualifizierten Signatur. 
+Anschließend wird die Nachricht sowohl für den Postfachdienst des Empfängers als auch für den Postfachdienst des Absenders verschlüsselt. Die so gesicherte Nachricht wird vom Postfachdienst sowohl in das Postfach des Absenders als auch an den Versanddienst des Absenders übertragen.
 
-Die Versandoption darf nicht von natürlichen Personen in Kombination mit einer PseudonymAdresse verwendet werden können. 
+Der Versanddienst des Absenders übermittelt die gesicherte Nachricht anschließend an den Versanddienst des Empfängers, der prüft, ob er die Nachricht zustellen kann. Im positiven Fall leitet er die Nachricht an den Postfachdienst weiter. Nach Entgegennahme durch den Postfachdienst wird die Nachricht wiederum temporär entschlüsselt und auf Schadsoftware geprüft. Die Nachricht wird im Postfach des Empfängers verschlüsselt abgelegt.
 
-## **3.3.3 Versandbestätigung** 
+Ein Abruf von Nachrichten durch den Empfänger erfolgt über einen sicheren Transportkanal. Der Postfachdienst prüft hierbei, ob das aktuelle Authentisierungsniveau des Empfängers für den Zugriff auf die konkrete Nachricht ausreicht. Nachfolgend entschlüsselt der Postfachdienst die abgerufene Nachricht, kontrolliert die Integritätssicherung und übermittelt sie an den lokalen Web- oder Nachrichten-Client.
 
-Hiermit erhält der Absender einen Nachweis über den ordnungsgemäßen Versand seiner Nachricht. Die Versandbestätigung wird vom Versanddienst des Absenders erzeugt und diesem per Nachricht übermittelt. 
+## 3.3 Versandoptionen
 
-## **3.3.4 Eingangsbestätigung** 
+Die Einführung elektronischer Versandoptionen mit einer definierten und standardisierten Anzahl von Produktausprägungen ist eine wesentliche Aufgabe von De-Mail.
 
-Hiermit erhalten Absender und Empfänger einen Nachweis darüber, wann der DMDA des Empfängers die Nachricht im Postfach des Empfängers abgelegt hat. Die Eingangsbestätigung wird vom Postfachdienst des Empfängers erzeugt und dem Absender sowie dem Empfänger der ursprünglichen Nachricht per Nachricht übermittelt. 
+Bei dem Versand von Nachrichten innerhalb von De-Mail sind die folgenden Merkmale von wesentlicher Bedeutung:
 
-## **3.3.5 Abholbestätigung** 
+- Authentizität des Empfängers einer Nachricht
 
-Hiermit erhalten Absender und Empfänger einen Nachweis darüber, wann der DMDA die Nachricht im Postfach des Empfängers abgelegt hat und dass sich der Empfänger nach dem Eingang der Nachricht an seinem De-Mail-Konto mit Authentisierungsniveau „hoch“ angemeldet hat. Die Abholbestätigung wird vom Postfachdienst des Empfängers erzeugt, wenn sich der Empfänger das erste Mal nach dem Ablegen der Nachricht in seinem Postfach mit Authentisierungsniveau „hoch“ anmeldet. Es ist die Nachrichtenoption „persönlich“ zu setzen. 
+- Authentizität des Absenders einer Nachricht
 
-Die Abholbestätigung wird dem Absender sowie dem Empfänger der ursprünglichen Nachricht per Nachricht übermittelt. 
+- Bestätigungen über den jeweiligen Zustand einer Nachricht
 
-Diese Option steht beim Versand nur berechtigten öffentlichen Stellen zur Verfügung. Für den Versand muss der Versender mit dem Authentisierungsniveau „hoch“ angemeldet sein. 
+- Integritätssicherung von Nachrichten
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 13 -->
 
-14 
+Die oben aufgeführten Merkmale sind in den nachfolgend beschriebenen Versandoptionen abgebildet.
 
-3 Funktionale Anforderungen 
+Alle Versandoptionen müssen vom DMDA angeboten werden. Die Versandoptionen können einzeln auswählbar sein. Der DMDA kann Kombinationen der Versandoptionen anbieten.
 
-Verfügt der Empfänger nicht über die Möglichkeit sich mit dem Authentisierungsniveau „hoch“ anzumelden, wird eine entsprechende Meldungsnachricht erzeugt. 
+In der Bezeichnung muss sichergestellt sein, dass alle Versandoptionen für den Nutzer klar erkennbar sind. Der Nutzer ist bei Kombinationen darüber zu informieren, welche Versandoptionen in diesen enthalten sind.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 3.3.1 Persönlich
 
-15 
+Hiermit kann der Absender zum Ausdruck bringen, dass er besonderen Wert auf den sicheren Zugang seiner Nachricht beim Empfänger selbst legt. Hier muss das erforderliche Authentisierungsniveau des Empfängers „hoch“ sein, um die Nachricht lesen zu können. Um diese Option wählen zu können, muss das Authentisierungsniveau des Absenders ebenfalls „hoch“ sein. Verfügt der Empfänger nicht über das Authentisierungsniveau "hoch", wird die Nachricht von seinem Postfachdienst mit einer Fehlermeldung an den Absender zurückgeschickt.
 
-4 Besondere nicht-funktionale Anforderungen 
+## 3.3.2 Absenderbestätigt
 
-## **4 Besondere nicht-funktionale Anforderungen** 
+Hiermit kann der Absender gegenüber dem Empfänger zum Ausdruck bringen, dass er sich zum Absenden der Nachricht sicher angemeldet hat. Um diese Option wählen zu können, muss das Authentisierungsniveau des Absenders „hoch“ sein. Der DMDA des Absenders versieht die Nachricht und die Metadaten mit einer qualifizierten Signatur.
 
-## **4.1 Speicherplatz** 
+Die Versandoption darf nicht von natürlichen Personen in Kombination mit einer Pseudonym-Adresse verwendet werden können.
 
-Jeder Nutzer eines De-Mail-Kontos hat einen Mindest-Speicherplatz (vgl. [TR DM]) zur Verfügung. Die Größenbegrenzung einer Nachricht darf in der Inter-DMDA-Kommunikation nicht unter 45 MiB (brutto) liegen. Dem Nutzer werden damit Nachrichten mit einer Maximalgröße von 20 MiB (netto) ermöglicht. 
+## 3.3.3 Versandbestätigung
 
-Der Nutzer muss gewarnt werden, sobald der freie Speicherplatz seines Postfaches nur noch über weniger als 10% des maximalen Speicherplatzes verfügt. 
+Hiermit erhält der Absender einen Nachweis über den ordnungsgemäßen Versand seiner Nachricht. Die Versandbestätigung wird vom Versanddienst des Absenders erzeugt und diesem per Nachricht übermittelt.
 
-Wenn der Speicherplatz belegt ist, kann der DMDA den Versand weiterer Nachrichten unterbinden. Der Empfang von Nachrichten muss weiterhin möglich sein. 
+## 3.3.4 Eingangsbestätigung
 
-## **4.2 Transportzeiten** 
+Hiermit erhalten Absender und Empfänger einen Nachweis darüber, wann der DMDA des Empfängers die Nachricht im Postfach des Empfängers abgelegt hat. Die Eingangsbestätigung wird vom Postfachdienst des Empfängers erzeugt und dem Absender sowie dem Empfänger der ursprünglichen Nachricht per Nachricht übermittelt.
 
-Nachrichten, die über den PVD versendet werden, müssen spätestens acht Stunden nach Absendung beim DMDA des Empfängers im Postfach liegen und durch den Empfänger abgerufen werden können. Erfolgt der Versand von Nachrichten an einen Empfänger eines anderen DMDAs, muss der DMDA des Absenders die Nachricht spätestens nach 4 Stunden dem DMDA des Empfängers übermittelt haben. 
+## 3.3.5 Abholbestätigung
 
-## **4.3 System-Adressen** 
+Hiermit erhalten Absender und Empfänger einen Nachweis darüber, wann der DMDA die Nachricht im Postfach des Empfängers abgelegt hat und dass sich der Empfänger nach dem Eingang der Nachricht an seinem De-Mail-Konto mit Authentisierungsniveau „hoch“ angemeldet hat. Die Abholbestätigung wird vom Postfachdienst des Empfängers erzeugt, wenn sich der Empfänger das erste Mal nach dem Ablegen der Nachricht in seinem Postfach mit Authentisierungsniveau „hoch“ anmeldet. Es ist die Nachrichtenoption „persönlich“ zu setzen.
 
-In der nachfolgenden Tabelle werden die System-Adressen (siehe [TR DM ACM FU]) aufgelistet, die innerhalb des PVD verwendet werden müssen. 
+Die Abholbestätigung wird dem Absender sowie dem Empfänger der ursprünglichen Nachricht per Nachricht übermittelt.
 
-|**_Verwendungszweck_**|**_De-Mail-Adresse_**|
-|---|---|
-|Versandbestätigung|Versandbestaetigung@<DMDA>|
-|Eingangsbestätigung|Eingangsbestaetigung@<DMDA>|
-|Abholbestätigung|Abholbestaetigung@<DMDA>|
-|Warnungvor Schadsoftware|Schadsoftware-Warnung@<DMDA>|
-|Meldung|Meldung@<DMDA>|
+Diese Option steht beim Versand nur berechtigten öffentlichen Stellen zur Verfügung. Für den Versand muss der Versender mit dem Authentisierungsniveau „hoch“ angemeldet sein.
 
+<!-- page: 14 -->
 
+Verfügt der Empfänger nicht über die Möglichkeit sich mit dem Authentisierungsniveau „hoch“ anzumelden, wird eine entsprechende Meldungsnachricht erzeugt.
 
-_Tabelle 1: Liste der in dem PVD verwendeten System-Adressen_ 
+<!-- page: 15 -->
 
-Weitere Adressen können durch den DMDA für eigene Verwendungszwecke selbst definiert werden. 
+# 4 Besondere nicht-funktionale Anforderungen
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 4.1 Speicherplatz
 
-16 
+Jeder Nutzer eines De-Mail-Kontos hat einen Mindest-Speicherplatz (vgl. [TR DM]) zur Verfügung. Die Größenbegrenzung einer Nachricht darf in der Inter-DMDA-Kommunikation nicht unter 45 MiB (brutto) liegen. Dem Nutzer werden damit Nachrichten mit einer Maximalgröße von 20 MiB (netto) ermöglicht.
 
-5 Datenstrukturen 
+Der Nutzer muss gewarnt werden, sobald der freie Speicherplatz seines Postfaches nur noch über weniger als 10% des maximalen Speicherplatzes verfügt.
 
-## **5 Datenstrukturen** 
+Wenn der Speicherplatz belegt ist, kann der DMDA den Versand weiterer Nachrichten unterbinden. Der Empfang von Nachrichten muss weiterhin möglich sein.
 
-Im PVD sind insbesondere „Nachrichten“, „Bestätigungsnachrichten“ und „Meldungsnachrichten“ zu unterscheiden. 
+## 4.2 Transportzeiten
 
-## **5.1 Nachrichten** 
+Nachrichten, die über den PVD versendet werden, müssen spätestens acht Stunden nach Absendung beim DMDA des Empfängers im Postfach liegen und durch den Empfänger abgerufen werden können. Erfolgt der Versand von Nachrichten an einen Empfänger eines anderen DMDAs, muss der DMDA des Absenders die Nachricht spätestens nach 4 Stunden dem DMDA des Empfängers übermittelt haben.
 
-Konzeptuell ist von einer Nachricht ein Nachrichtenentwurf als Vorstufe zu einer Nachricht zu unterscheiden. Eine Nachricht, die noch nicht vom Postfachdienst vollständig entgegengenommen und für den Versand vorbereitet worden ist, gilt als Nachrichtenentwurf. Eine Nachricht ist für den Versand vorbereitet, wenn die Metadaten in der Nachricht durch den Postfachdienst (siehe Abschnitt 6, Schritt 29) gesetzt worden sind. 
+## 4.3 System-Adressen
 
-Nachrichten bestehen aus Metadaten und dem Nachrichtentext. 
+In der nachfolgenden Tabelle werden die System-Adressen (siehe [TR DM ACM FU]) aufgelistet, die innerhalb des PVD verwendet werden müssen.
 
-Die Metadaten werden zusammen mit der Nachricht übermittelt und an entsprechender Stelle im Kontrollfluss des PVD ausgewertet. In Abhängigkeit der eingestellten Werte werden die dazu vorgesehenen Aktivitäten ausgeführt. Die Metadaten einer Nachricht sind im folgenden aufgeführt: 
+<table><tr><td>Verwendungszweck</td><td>De-Mail-Adresse</td></tr><tr><td>Versandbestätigung</td><td>Versandbestaetigung@</td></tr><tr><td>Eingangsbestätigung</td><td>Eingangsbestaetigung@</td></tr><tr><td>Abholbestätigung</td><td>Abholbestaetigung@</td></tr><tr><td>Warnung vor Schadsoftware</td><td>Schadsoftware-Warnung@</td></tr><tr><td>Meldung</td><td>Meldung@</td></tr></table>
 
-|**_Nr._**|**_Bezeichnung_**|**_Werte_**|**_Beschreibung_**|
-|---|---|---|---|
-|**1**|Versandbestätigung|ja / nein|Dieses Feld entspricht der Versandoption<br>„Versandbestätigung“. Es ist auf „ja“ gesetzt, falls<br>diese Option in Schritt 1 ausgewählt wurde. In<br>diesem Fall generiert der PVD des Absenders eine<br>Versandbestätigung, sobald diese Nachricht<br>versendet worden ist (Schritt 36 ff.).|
-|2|Eingangsbestätigung|ja / nein|Dieses Feld entspricht der Versandoption<br>„Eingangsbestätigung“. Es ist auf „ja“ gesetzt,<br>falls diese Option in Schritt 1 ausgewählt wurde.<br>In diesem Fall generiert der PVD des Empfängers<br>eine Eingangsbestätigung, sobald diese Nachricht<br>im Postfach des Empfängers abgelegt worden ist<br>(Schritt 67 ff.).|
-|3|Abholbestätigung|ja / nein|Dieses Feld entspricht der Versandoption<br>„Abholbestätigung“. Es ist auf „ja“ gesetzt, falls<br>diese Option in Schritt 1 ausgewählt wurde. Der<br>Absender muss zum Zeitpunkt des Versendens mit<br>Authentisierungsniveau „hoch“ am De-Mail-<br>Konto angemeldet sein (Prüfung erfolgt in Schritt<br>19). Eine Abholbestätigung darf nur durch<br>berechtigte öffentliche Stellen angefordert werden<br>(Prüfung erfolgt in Schritt 24).|
+Tabelle 1: Liste der in dem PVD verwendeten System-Adressen
 
+Weitere Adressen können durch den DMDA für eigene Verwendungszwecke selbst definiert werden.
 
+<!-- page: 16 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# 5 Datenstrukturen
 
-17 
+Im PVD sind insbesondere „Nachrichten“, „Bestätigungsnachrichten“ und „Meldungsnachrichten“ zu unterscheiden.
 
-5 Datenstrukturen 
+## 5.1 Nachrichten
 
-|**_Nr._**|**_Bezeichnung_**|**_Werte_**|**_Beschreibung_**|
-|---|---|---|---|
-||||Ist diese Versandoption gesetzt, generiert der PVD<br>des Empfängers eine Abholbestätigung, nachdem<br>diese Nachricht in dessen Postfach abgelegt<br>worden ist und der Nutzer sich das nächste Mal an<br>seinem De-Mail-Konto mit<br>Authentisierungsniveau „hoch“ anmeldet.|
-|4|Absenderbestätigt|ja / nein|Dieses Feld entspricht der Versandoption<br>„Absenderbestätigt“. Es ist auf „ja“ gesetzt, falls<br>diese Option ausgewählt wurde. Der Absender<br>muss zum Zeitpunkt des Versendens mit<br>Authentisierungsniveau „hoch“ am De-Mail-<br>Konto angemeldet sein (Prüfung erfolgt in Schritt<br>19).|
-|5|Persönlich|ja / nein|Dieses Feld entspricht der Versandoption<br>„Persönlich“. Es ist auf „ja“ gesetzt, falls diese<br>Option ausgewählt wurde. Der Empfänger muss<br>zum Zeitpunkt des Abrufs mit<br>Authentisierungsniveau „hoch“ am De-Mail-<br>Konto angemeldet sein (Prüfung erfolgt in Schritt<br>78). Der Absender muss zum Zeitpunkt des<br>Versendens mit Authentisierungsniveau „hoch“<br>am De-Mail-Konto angemeldet sein (Prüfung<br>erfolgt in Schritt 19).|
-|6|Absender-Adresse|De-Mail-<br>Adresse|Die vom Absender in Schritt 2 gewählte De-Mail-<br>Adresse, unter der die Nachricht versendet werden<br>soll (Prüfung der Gültigkeit erfolgt in Schritt 12).|
-|7|Empfänger-<br>Adresse(n) (auch für<br>CC, BCC)|De-Mail-<br>Adresse|Die vom Absender in Schritt 3 gewählten<br>Empfänger-Adressen, an die die Nachricht<br>versendet werden soll (Prüfung auf Validität in<br>Schritt 15).<br>Hinweis: Nur die eigene BCC-Adresse wird für<br>den jeweiligen BCC-Empfänger innerhalb der<br>Metadaten auf der Empfänger-Seite belassen.|
-|8|Betreff|Text|Der vom Absender in Schritt 4 angegebene<br>„Betreff“ zur Nachricht.|
-|9|Nachrichten-<br>Kennung des<br>Absenders|Text|Die vom Absender in Schritt 4 angegebene<br>„Nachrichten-Kennung“ ermöglicht dem<br>Absender, einer Nachricht zusätzlich zum Betreff<br>eine Information mitzugeben. Anhand dieser|
+Konzeptuell ist von einer Nachricht ein Nachrichtenentwurf als Vorstufe zu einer Nachricht zu unterscheiden. Eine Nachricht, die noch nicht vom Postfachdienst vollständig entgegengenommen und für den Versand vorbereitet worden ist, gilt als Nachrichtenentwurf. Eine Nachricht ist für den Versand vorbereitet, wenn die Metadaten in der Nachricht durch den Postfachdienst (siehe Abschnitt 6, Schritt 29) gesetzt worden sind.
 
+Nachrichten bestehen aus Metadaten und dem Nachrichtentext.
 
+Die Metadaten werden zusammen mit der Nachricht übermittelt und an entsprechender Stelle im Kontrollfluss des PVD ausgewertet. In Abhängigkeit der eingestellten Werte werden die dazu vorgesehenen Aktivitäten ausgeführt. Die Metadaten einer Nachricht sind im folgenden aufgeführt:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Nr.</td><td>Bezeichnung</td><td>Werte</td><td>Beschreibung</td></tr><tr><td>1</td><td>Versandbestätigung</td><td>ja / nein</td><td>Dieses Feld entspricht der Versandoption „Versandbestätigung“. Es ist auf „ja“ gesetzt, falls diese Option in Schritt 1 ausgewählt wurde. In diesem Fall generiert der PVD des Absenders eine Versandbestätigung, sobald diese Nachricht versendet worden ist (Schritt 36 ff.).</td></tr><tr><td>2</td><td>Eingangsbestätigung</td><td>ja / nein</td><td>Dieses Feld entspricht der Versandoption „Eingangsbestätigung“. Es ist auf „ja“ gesetzt, falls diese Option in Schritt 1 ausgewählt wurde. In diesem Fall generiert der PVD des Empfängers eine Eingangsbestätigung, sobald diese Nachricht im Postfach des Empfängers abgelegt worden ist (Schritt 67 ff.).</td></tr><tr><td>3</td><td>Abholbestätigung</td><td>ja / nein</td><td>Dieses Feld entspricht der Versandoption „Abholbestätigung“. Es ist auf „ja“ gesetzt, falls diese Option in Schritt 1 ausgewählt wurde. Der Absender muss zum Zeitpunkt des Versendens mit Authentisierungsniveau „hoch“ am De-Mail-Konto angemeldet sein (Prüfung erfolgt in Schritt 19). Eine Abholbestätigung darf nur durch berechtigte öffentliche Stellen angefordert werden (Prüfung erfolgt in Schritt 24).</td></tr></table>
 
-18 
+<!-- page: 17 -->
 
-5 Datenstrukturen 
+<table><tr><td>Nr.</td><td>Bezeichnung</td><td>Werte</td><td>Beschreibung</td></tr><tr><td></td><td></td><td></td><td>Ist diese Versandoption gesetzt, generiert der PVD des Empfängers eine Abholbestätigung, nachdem diese Nachricht in dessen Postfach abgelegt worden ist und der Nutzer sich das nächste Mal an seinem De-Mail-Konto mit Authentisierungsniveau „hoch“ anmeldet.</td></tr><tr><td>4</td><td>Absenderbestätigt</td><td>ja / nein</td><td>Dieses Feld entspricht der Versandoption „Absenderbestätigt“. Es ist auf „ja“ gesetzt, falls diese Option ausgewählt wurde. Der Absender muss zum Zeitpunkt des Versendens mit Authentisierungsniveau „hoch“ am De-Mail-Konto angemeldet sein (Prüfung erfolgt in Schritt 19).</td></tr><tr><td>5</td><td>Persönlich</td><td>ja / nein</td><td>Dieses Feld entspricht der Versandoption „Persönlich“. Es ist auf „ja“ gesetzt, falls diese Option ausgewählt wurde. Der Empfänger muss zum Zeitpunkt des Abrufs mit Authentisierungsniveau „hoch“ am De-Mail-Konto angemeldet sein (Prüfung erfolgt in Schritt 78). Der Absender muss zum Zeitpunkt des Versendens mit Authentisierungsniveau „hoch“ am De-Mail-Konto angemeldet sein (Prüfung erfolgt in Schritt 19).</td></tr><tr><td>6</td><td>Absender-Adresse</td><td>De-Mail-Adresse</td><td>Die vom Absender in Schritt 2 gewählte De-Mail-Adresse, unter der die Nachricht versendet werden soll (Prüfung der Gültigkeit erfolgt in Schritt 12).</td></tr><tr><td>7</td><td>Empfänger-Adresse(n) (auch für CC, BCC)</td><td>De-Mail-Adresse</td><td>Die vom Absender in Schritt 3 gewählten Empfänger-Adressen, an die die Nachricht versendet werden soll (Prüfung auf Validität in Schritt 15).Hinweis: Nur die eigene BCC-Adresse wird für den jeweiligen BCC-Empfänger innerhalb der Metadaten auf der Empfänger-Seite belassen.</td></tr><tr><td>8</td><td>Betreff</td><td>Text</td><td>Der vom Absender in Schritt 4 angegebene „Betreff“ zur Nachricht.</td></tr><tr><td>9</td><td>Nachrichten-Kennung des Absenders</td><td>Text</td><td>Die vom Absender in Schritt 4 angegebene „Nachrichten-Kennung“ ermöglicht dem Absender, einer Nachricht zusätzlich zum Betreff eine Information mitzugeben. Anhand dieser</td></tr></table>
 
-|**_Nr._**|**_Bezeichnung_**|**_Werte_**|**_Beschreibung_**|
-|---|---|---|---|
-||||Kennung kann er andere Nachrichten, die die<br>Nachrichten-Kennung referenzieren, wie z. B.<br>Bestätigungsnachrichten, einem internen Vorgang<br>zuordnen.|
-|10|Antwort-Adresse|De-Mail-<br>Adresse|Optionale Angabe, an welche De-Mail-Adresse<br>eine Antwort auf diese Nachricht adressiert<br>werden soll (wird in Schritt 3 gesetzt). An diese<br>Adresse werden auch eventuell angeforderte<br>Bestätigungsnachrichten gesendet (Prüfung auf<br>Validität in Schritt 12).|
-|11|Authentisierungs-<br>niveau|normal/hoch|Das Authentisierungsniveau, mit dem der<br>Absender zum Zeitpunkt des Versendens der<br>Nachricht am De-Mail-Konto angemeldet war<br>(wird in Schritt 29 gesetzt).|
-|12|Authentisierungs-<br>Mechanismus|Text|Bezeichnung des Authentisierungsmechanismus,<br>mit dem der Absender sich zum Zeitpunkt des<br>Versendens der Nachricht am De-Mail-Konto<br>angemeldet hatte (wird in Schritt 29 gesetzt).<br>Hinweis: Dieses Feld wird im PVD nicht weiter<br>ausgewertet. Es soll jedoch Absendern und<br>Empfängern ermöglichen, sich bilateral auf einen<br>für ein bestimmtes Fachverfahren notwendigen<br>Authentisierungsmechanismus zu verständigen.|
-|13|Versanddatum und -<br>zeit|Datum & Zeit|Datum und sekundengenaue Zeitangabe für den<br>Zeitpunkt, an dem der Postfachdienst die<br>Nachricht an den Versanddienst weiterleitet (wird<br>in Schritt 29 gesetzt).|
-|14|Message-ID|Text|Eindeutige Kennung der Nachricht, die vom<br>Postfachdienst generiert wird. Mit dieser Kennung<br>soll es möglich sein, Nachrichten im Rahmen<br>einer Postfach-internen Verwaltung schnell zu<br>referenzieren (wird in Schritt 29 gesetzt).|
-|15|De-Mail-Server|Text|Eindeutige Bezeichnung des DMDA-Servers, der<br>diese Metadaten erstellt (wird in Schritt 29<br>gesetzt).|
-|16|Nachrichten-Typ|Bestätigungs-<br>nachricht/<br>Meldungs-|In diesem Feld können spezielle Nachrichten, die<br>automatisiert vom Empfänger-System behandelt<br>werden sollen, als solche gekennzeichnet werden|
+<!-- page: 18 -->
 
+<table><tr><td>Nr.</td><td>Bezeichnung</td><td>Werte</td><td>Beschreibung</td></tr><tr><td></td><td></td><td></td><td>Kennung kann er andere Nachrichten, die die Nachrichten-Kennung referenzieren, wie z. B. Bestätigungsnachrichten, einem internen Vorgang zuordnen.</td></tr><tr><td>10</td><td>Antwort-Adresse</td><td>De-Mail-Adresse</td><td>Optionale Angabe, an welche De-Mail-Adresse eine Antwort auf diese Nachricht adressiert werden soll (wird in Schritt 3 gesetzt). An diese Adresse werden auch eventuell angeforderte Bestätigungsnachrichten gesendet (Prüfung auf Validität in Schritt 12).</td></tr><tr><td>11</td><td>Authentisierungs-niveau</td><td>normal/hoch</td><td>Das Authentisierungsniveau, mit dem der Absender zum Zeitpunkt des Versendens der Nachricht am De-Mail-Konto angemeldet war (wird in Schritt 29 gesetzt).</td></tr><tr><td>12</td><td>Authentisierungs-Mechanismus</td><td>Text</td><td>Bezeichnung des Authentisierungsmechanismus, mit dem der Absender sich zum Zeitpunkt des Versendens der Nachricht am De-Mail-Konto angemeldet hatte (wird in Schritt 29 gesetzt).Hinweis: Dieses Feld wird im PVD nicht weiter ausgewertet. Es soll jedoch Absendern und Empfängern ermöglichen, sich bilateral auf einen für ein bestimmtes Fachverfahren notwendigen Authentisierungsmechanismus zu verständigen.</td></tr><tr><td>13</td><td>Versanddatum und -zeit</td><td>Datum &amp; Zeit</td><td>Datum und sekundengenaue Zeitangabe für den Zeitpunkt, an dem der Postfachdienst die Nachricht an den Versanddienst weiterleitet (wird in Schritt 29 gesetzt).</td></tr><tr><td>14</td><td>Message-ID</td><td>Text</td><td>Eindeutige Kennung der Nachricht, die vom Postfachdienst generiert wird. Mit dieser Kennung soll es möglich sein, Nachrichten im Rahmen einer Postfach-internen Verwaltung schnell zu referenzieren (wird in Schritt 29 gesetzt).</td></tr><tr><td>15</td><td>De-Mail-Server</td><td>Text</td><td>Eindeutige Bezeichnung des DMDA-Servers, der diese Metadaten erstellt (wird in Schritt 29 gesetzt).</td></tr><tr><td>16</td><td>Nachrichten-Typ</td><td>Bestätigungs-nachricht/ Meldungs-</td><td>In diesem Feld können spezielle Nachrichten, die automatisiert vom Empfänger-System behandelt werden sollen, als solche gekennzeichnet werden</td></tr></table>
 
+<!-- page: 19 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Nr.</td><td>Bezeichnung</td><td>Werte</td><td>Beschreibung</td></tr><tr><td></td><td></td><td>nachricht/ nicht weiter spezifizierte De-Mail-Nachricht</td><td>(siehe z. B. Schritt 29, Schritt 38, Schritt 56 und Schritt 69). Damit soll verhindert werden, dass der Inhalt aller Nachrichten aufwändig analysiert werden muss, um die entsprechenden Nachrichten zu identifizieren.Innerhalb des PVD sind als spezielle Nachrichten Bestätigungs- und Meldungsnachrichten vorgesehen.</td></tr><tr><td>17</td><td>Hash-Wert / Signatur</td><td>Message Digest / Signatur</td><td>Message Digest, der über die Metadaten-Felder 1 bis 16, sowie über alle Abschnitte des Nachrichtentexts berechnet wird. Der Message Digest wird vom Postfachdienst des Absenders in Schritt 29 erstellt.Falls die Versandoption „Absenderbestätigt“ vom Nutzer gewählt wurde und dieser auch mit Authentisierungsniveau „hoch“ am De-Mail-Konto zum Zeitpunkt des Nachrichtenversandes angemeldet war, wird in Schritt 31 eine qualifizierte Signatur erzeugt und in dem Feld gespeichert.Die Metadaten werden nach Versand durch den Postfachdienst des Absenders im Kontrollfluss des PVD nicht verändert.</td></tr><tr><td>18</td><td>Signaturzertifikat des DMDA</td><td>Signatur</td><td>Dieses Feld wird durch den DMDA nur gesetzt (Schritt 31), falls die Versandoption „Absenderbestätigt“, vom Nutzer gewählt wurde und dieser auch mit Authentisierungsniveau „hoch“ am De-Mail-Konto zum Zeitpunkt des Nachrichtenversandes angemeldet war.Dieses Feld enthält das für die Signatur verwendete Zertifikat des DMDA.</td></tr><tr><td>19</td><td>Empfänger-Adressen für den Transport</td><td>De-Mail-Adresse</td><td>Hinweis: Beim Transport können die Empfänger-Adressen bei Weiterleitungen umgeschrieben werden (vgl. Schritt 50 und Schritt 72). Im Initial-Zustand müssen diese Adressen denen von Nr. 7 entsprechen (erfolgt in Schritt 29).</td></tr><tr><td>20</td><td>Weiterleitungs-Absender</td><td>De-Mail-Adresse</td><td>Dieses Feld wird durch den Postfachdienst des Empfängers nur gesetzt (Schritt 72), falls eine</td></tr></table>
 
-19 
+<!-- page: 20 -->
 
-5 Datenstrukturen 
+<table><tr><td>Nr.</td><td>Bezeichnung</td><td>Werte</td><td>Beschreibung</td></tr><tr><td></td><td></td><td></td><td>automatische Weiterleitung eingerichtet wurde. Das Feld wird auf die De-Mail-Adresse gesetzt, von der die Nachricht weitergeleitet wird.</td></tr><tr><td>21</td><td>Vollständiger Name des Kontoinhabers</td><td>Nat.Pers.: vollständiger Vor- und Nachname / PseudonymIn stitution: vollständiger Name / Bezeichnung der Institution</td><td>Das Feld enthält bei nat. Personen den Namen und die Vornamen bzw. nur das Pseudonym bei Pseudonymadressen und bei Institutionen den Namen oder die Bezeichnung des Kontoinhabers.</td></tr></table>
 
-|**_Nr._**|**_Bezeichnung_**|**_Werte_**|**_Beschreibung_**|
-|---|---|---|---|
-|||nachricht/<br>nicht weiter<br>spezifizierte<br>De-Mail-<br>Nachricht|(siehe z. B. Schritt 29, Schritt 38, Schritt 56 und<br>Schritt 69). Damit soll verhindert werden, dass der<br>Inhalt aller Nachrichten aufwändig analysiert<br>werden muss, um die entsprechenden Nachrichten<br>zu identifizieren.<br>Innerhalb des PVD sind als spezielle Nachrichten<br>Bestätigungs- und Meldungsnachrichten<br>vorgesehen.|
-|17|Hash-Wert / Signatur|Message<br>Digest /<br>Signatur|Message Digest, der über die Metadaten-Felder 1<br>bis 16, sowie über alle Abschnitte des<br>Nachrichtentexts berechnet wird. Der Message<br>Digest wird vom Postfachdienst des Absenders in<br>Schritt 29 erstellt.<br>Falls die Versandoption „Absenderbestätigt“ vom<br>Nutzer gewählt wurde und dieser auch mit<br>Authentisierungsniveau „hoch“ am De-Mail-<br>Konto zum Zeitpunkt des Nachrichtenversandes<br>angemeldet war, wird in Schritt 31 eine<br>qualifizierte Signatur erzeugt und in dem Feld<br>gespeichert.<br>Die Metadaten werden nach Versand durch den<br>Postfachdienst des Absenders im Kontrollfluss des<br>PVD nicht verändert.|
-|18|Signaturzertifikat des<br>DMDA|Signatur|Dieses Feld wird durch den DMDA nur gesetzt<br>(Schritt 31), falls die Versandoption<br>„Absenderbestätigt„ vom Nutzer gewählt wurde<br>und dieser auch mit Authentisierungsniveau<br>„hoch“ am De-Mail-Konto zum Zeitpunkt des<br>Nachrichtenversandes angemeldet war.<br>Dieses Feld enthält das für die Signatur<br>verwendete Zertifikat des DMDA.|
-|19|Empfänger-Adressen<br>für den Transport|De-Mail-<br>Adresse|Hinweis: Beim Transport können die Empfänger-<br>Adressen bei Weiterleitungen umgeschrieben<br>werden (vgl. Schritt 50 und Schritt 72). Im Initial-<br>Zustand müssen diese Adressen denen von Nr. 7<br>entsprechen (erfolgt in Schritt 29).|
-|20|Weiterleitungs-<br>Absender|De-Mail-<br>Adresse|Dieses Feld wird durch den Postfachdienst des<br>Empfängers nur gesetzt (Schritt 72), falls eine|
+Tabelle 2: Metadaten einer Nachricht
 
+Die Metadaten 1 bis 5 („Versandoptionen“) entsprechen den vom Absender einer Nachricht ausgewählten Versandoptionen (vgl. Abschnitt 3.3). Falls ein Nutzer eine Nachricht oder Nachrichtenanhänge (qualifiziert) signiert oder Ende-zu-Ende-verschlüsselt, so werden in diesem Fall die ausgewählten Nachrichten-Teile direkt signiert und/oder verschlüsselt, ohne dies in den Metadaten explizit zu speichern.
 
+Die Metadaten 6 bis 10 („Adressen und Betreff“) werden bei der Erstellung des Nachrichtentwurfs (vgl. Abschnitt 6.1) durch den Nutzer spezifiziert. Die Metadaten 11 bis 19 („interne Verwaltungsdaten“) werden vom Postfachdienst des Absenders erstellt bzw. vordefiniert, wenn aus dem Nachrichtentwurf eine Nachricht geworden ist (Schritt 29 und Schritt 31). Das Metadatum „Weiterleitungs-Absender“ (Feld 20) wird erst vom PVD des jeweiligen Empfängers gesetzt, von dem die Nachricht weitergeleitet wird.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 5.2 Bestätigungen und Bestätigungsnachrichten
 
-20 
+Bestätigungsnachrichten sind Nachrichten, die vom PVD generiert werden, wenn eine Versand-, Eingangs- oder Abholbestätigung angefordert wurde.
 
-5 Datenstrukturen 
+Die Inhalte der Bestätigungsnachrichten sind in [TR DM PVD IO] beschrieben.
 
-|**_Nr._**|**_Bezeichnung_**|**_Werte_**|**_Beschreibung_**|
-|---|---|---|---|
-||||automatische Weiterleitung eingerichtet wurde.<br>Das Feld wird auf die De-Mail-Adresse gesetzt,<br>von der die Nachricht weitergeleitet wird.|
-|21|Vollständiger Name<br>des Kontoinhabers|Nat.Pers.:<br>vollständiger<br>Vor- und<br>Nachname /<br>PseudonymIn<br>stitution:<br>vollständiger<br>Name /<br>Bezeichnung<br>der Institution|Das Feld enthält bei nat. Personen den Namen und<br>die Vornamen bzw. nur das Pseudonym bei<br>Pseudonymadressen und bei Institutionen den<br>Namen oder die Bezeichnung des Kontoinhabers.|
+## 5.3 Meldungen und Meldungsnachrichten
 
+Meldungen sind Informationen des DMDA an den Nutzer, um ihn über bestimmte Ereignisse zu informieren.
 
+Wenn in diesem Dokument von einer „Meldungsnachricht“ gesprochen wird, so ist die Meldung in Form einer Meldungsnachricht zu verschicken. Ist hingegen nur von „Meldung“ die Rede, so kann diese in Abhängigkeit von der Benutzerschnittstelle auch anders verschickt bzw. dargestellt werden.
 
-## _Tabelle 2: Metadaten einer Nachricht_ 
+<!-- page: 21 -->
 
-Die Metadaten 1 bis 5 („Versandoptionen“) entsprechen den vom Absender einer Nachricht ausgewählten Versandoptionen (vgl. Abschnitt 3.3). Falls ein Nutzer eine Nachricht oder Nachrichtenanhänge (qualifiziert) signiert oder Ende-zu-Ende-verschlüsselt, so werden in diesem Fall die ausgewählten Nachrichten-Teile direkt signiert und/oder verschlüsselt, ohne dies in den Metadaten explizit zu speichern. 
+Die Inhalte einer Meldungsnachricht sind in [TR DM PVD IO] spezifiziert.
 
-Die Metadaten 6 bis 10 („Adressen und Betreff“) werden bei der Erstellung des Nachrichtenentwurfs (vgl. Abschnitt 6.1) durch den Nutzer spezifiziert. Die Metadaten 11 bis 19 („interne Verwaltungsdaten“) werden vom Postfachdienst des Absenders erstellt bzw. vordefiniert, wenn aus dem Nachrichtenentwurf eine Nachricht geworden ist (Schritt 29 und Schritt 31). Das Metadatum „Weiterleitungs-Absender“ (Feld 20) wird erst vom PVD des jeweiligen Empfängers gesetzt, von dem die Nachricht weitergeleitet wird. 
+<!-- page: 22 -->
 
-## **5.2 Bestätigungen und Bestätigungsnachrichten** 
+# 6 Funktionale Beschreibung
 
-Bestätigungsnachrichten sind Nachrichten, die vom PVD generiert werden, wenn eine Versand-, Eingangs- oder Abholbestätigung angefordert wurde. 
+Im Folgenden werden die einzelnen Schritte für das Erstellen, Versenden, Empfangen und Abrufen von Nachrichten mit dem PVD von De-Mail beschrieben. Funktionen, die der Nutzer interaktiv aufrufen kann, wenn er an seinem Postfach angemeldet ist, werden in Abschnitt 7 dargestellt. Die referenzierten Funktionen des Accountmanagements, der Schadsoftwareprüfung und des Zeitdienstes werden in [TR DM ACM FU] und [TR DM IT-BInfra FU] erläutert.
 
-Die Inhalte der Bestätigungsnachrichten sind in [TR DM PVD IO] beschrieben. 
+Im Kontrollfluss des PVD werden an verschiedenen Stellen neue Nachrichten, wie z. B. Bestätigungsnachrichten, automatisch erzeugt und an den Empfänger versendet. In diesen Fällen werden die in diesem Abschnitt beschriebenen Schritte für das Erstellen und Versenden von Nachrichten rekursiv durchlaufen. Die die Nachricht erzeugende Stelle wird damit zum Absender einer Nachricht.
 
-## **5.3 Meldungen und Meldungsnachrichten** 
+Es werden in den nachfolgenden Tabellen die wichtigsten Fehlerfälle dargestellt, die vom DMDA bei dem von ihm angebotenen PVD mindestens zu berücksichtigen sind. Weitere können durch den DMDA hinzugefügt werden. Die Darstellung der Fehlerfälle für den Nutzer kann durch den DMDA gewählt werden.
 
-Meldungen sind Informationen des DMDA an den Nutzer, um ihn über bestimmte Ereignisse zu informieren. 
+## 6.1 Erstellen von Nachrichten durch den Absender
 
-Wenn in diesem Dokument von einer „Meldungsnachricht“ gesprochen wird, so ist die Meldung in Form einer Meldungsnachricht zu verschicken. Ist hingegen nur von „Meldung“ die Rede, so kann diese in Abhängigkeit von der Benutzerschnittstelle auch anders verschickt bzw. dargestellt werden. 
+Die vorgegebene Reihenfolge für das Erstellen einer Nachricht (Schritt 1 bis Schritt 4) ist beispielhaft zu verstehen.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Schritt 1</td><td>Versandoption festlegen</td></tr><tr><td>Kurzbeschreibung</td><td>Der Absender erstellt einen neuen Nachrichtenentwurf und legt die Versandoptionen der Nachricht fest (vgl. Abschnitt 3.3).</td></tr><tr><td>Akteure</td><td>Absender</td></tr><tr><td>Auslöser</td><td>Absender</td></tr><tr><td>Vorbedingung</td><td>Fall a) Der Absender ist am De-Mail-Konto über Web-Schnittstelle angemeldet.Fall b) Der Absender verwendet einen lokalen Nachrichten-Client.</td></tr><tr><td>Input</td><td>Werte der Versandoptionen (ja/nein)Versand-, Eingangs- und/oder AbholbestätigungenPersönlichAbsenderbestätigt</td></tr><tr><td>Ergebnis</td><td>Versandoptionen für den entsprechenden Nachrichtententwurf festgelegt</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Absender erstellt einen neuen Nachrichtententwurf durch die Funktionen „Neue Nachricht“, „Beantworten“ oder „Weiterleiten“</td></tr></table>
 
-21 
+<!-- page: 23 -->
 
-5 Datenstrukturen 
+<table><tr><td></td><td>• Absender legt die Versandoptionen fest</td></tr><tr><td>Fehlerfälle</td><td></td></tr><tr><td>Schritt 2</td><td>Absender-Adresse auswählen</td></tr><tr><td>Kurzbeschreibung</td><td>Der Absender wählt aus, unter welcher zur Verfügung stehenden Absender-Adresse die Nachricht versendet werden soll.</td></tr><tr><td>Akteure</td><td>Absender</td></tr><tr><td>Auslöser</td><td>Absender</td></tr><tr><td>Vorbedingung</td><td>Fall a) Der Absender ist am De-Mail-Konto über Web-Schnittstelle angemeldet.Fall b) Der Absender verwendet einen lokalen Nachrichten-Client.</td></tr><tr><td>Input</td><td>Default-Absender-Adresse oder Auswahl der ihm zur Verfügung stehenden Absender-Adressen (primäre De-Mail-Adresse bzw. zum De-Mail-Konto zugehörige und gültige Pseudonym-Adressen).</td></tr><tr><td>Ergebnis</td><td>Absender-Adresse festgelegt</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Für Fall a)Absender übernimmt die durch die Applikation angezeigte Default-Absender-Adresse ohne Änderung, oderAbsender wählt aus den zur Verfügung stehenden Kennungen eine Absender-Adresse aus.Für Fall b)Absender übernimmt die durch die Applikation angezeigte Default-Absender-Adresse ohne Änderung, oderAbsender wählt aus den zur Verfügung stehenden Kennungen eine Absender-Adresse aus, oderAbsender editiert die Absender-Adresse frei.Hinweis: Nutzt der Absender einen lokalen Nachrichten-Client, hängt es von diesem ab, ob die Absender-Adresse frei editiert werden kann oder nur vorgegebene ausgewählt werden können.Die ausgewählte Absender-Adresse wird in den Metadaten des Nachrichtentenwurfs gespeichert.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Ungültiges AdressformatFC-02: Keine De-Mail-Adresse</td></tr><tr><td>Schritt 3</td><td>Empfänger-Adressen und optionale Antwort-Adresse angeben</td></tr><tr><td>Kurzbeschreibung</td><td>Der Absender legt die Empfänger der Nachricht durch Angabe der Empfänger-Adressen fest. Weiterhin kann er optional auch eine Antwort-Adresse angeben.</td></tr></table>
 
-Die Inhalte einer Meldungsnachricht sind in [TR DM PVD IO] spezifiziert. 
+<!-- page: 24 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Akteure</td><td>Absender</td></tr><tr><td>Auslöser</td><td>Absender</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Empfänger-Adressen (De-Mail-Adresse) und Antwort-Adresse (De-Mail-Adresse)</td></tr><tr><td>Ergebnis</td><td>Empfänger-Adressen angegeben</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Absender editiert die Empfängeradressen frei oder wählt sie aus seinem persönlichen Adressbuch oder dem ÖVD (vgl. Funktion 7, Abschnitt 7) ausEmpfänger-Adressen und Antwort-Adresse werden in den Metadaten des Nachrichtentwurfes gespeichert.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Ungültiges Adressformat</td></tr><tr><td>Schritt 4</td><td>Nachrichteninhalt editieren und Anhänge hinzufügen</td></tr><tr><td>Kurzbeschreibung</td><td>Der Absender editiert den Betreff der Nachricht, den Nachrichteninhalt und fügt ggf. Dateianhänge hinzu.</td></tr><tr><td>Akteure</td><td>Absender, DA (optional)</td></tr><tr><td>Auslöser</td><td>Absender</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachrichtentext, Dateianhänge</td></tr><tr><td>Ergebnis</td><td>Nachricht editiert und ggf. Dateianhänge hinzugefügt</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Absender editiertden BetreffNachrichten-Kennung (optional)NachrichtentextAbsender fügt Anhänge hinzuvon lokaler Festplateaaus der DA (optional)Daten in Nachrichtentwurf speichern</td></tr><tr><td>Fehlerfälle</td><td></td></tr><tr><td>Schritt 5</td><td>Entscheidungsknoten: Ende-zu-Ende Signatur erwünscht?</td></tr><tr><td>Kurzbeschreibung</td><td>Auswertung, ob der Absender den Nachrichtentwurf elektronisch signieren möchte.</td></tr></table>
 
-22 
+<!-- page: 25 -->
 
-6 Funktionale Beschreibung 
+<table><tr><td>ja</td><td>Schritt 6</td></tr><tr><td>nein</td><td>Schritt 7</td></tr><tr><td>Schritt 6</td><td>Elektronisch signieren</td></tr><tr><td>Kurzbeschreibung</td><td>Der Absender signiert den Nachrichtentwurf und/oder Anhänge des Nachrichtentwurfs.</td></tr><tr><td>Akteure</td><td>Signaturanwendungskomponente (SAK)</td></tr><tr><td>Auslöser</td><td>Absender</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachrichtentwurf</td></tr><tr><td>Ergebnis</td><td>Signierter Nachrichtentwurf</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Übergabe der zu signierenden Informationen an eine SAKSignieren des Nachrichtentwurfs innerhalb der SAKIntegration der signierten Nachrichtenbestandteile und der Signatur in den Nachrichtentwurf</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Warnung: Versenden der Adresse unter einer Pseudonym-Adresse, Zertifikatsinformationen können weitere Informationen zur Person enthalten.FC-02: Keine SAK gefundenFC-03: Keine gültige SSEE gefunden</td></tr><tr><td>Schritt 7</td><td>Entscheidungsknoten: Ende-zu-Ende-Verschlüsselung erwünscht?</td></tr><tr><td>Kurzbeschreibung</td><td>Auswertung, ob der Absender den Nachrichtentwurf Ende-zu-Ende-verschlüsseln möchte.</td></tr><tr><td>ja</td><td>Schritt 8</td></tr><tr><td>nein</td><td>Schritt 9</td></tr><tr><td>Schritt 8</td><td>Nachrichtentwurf verschlüsseln</td></tr><tr><td>Kurzbeschreibung</td><td>Der Absender verschlüsselt den Nachrichtentwurf für die Empfänger.</td></tr><tr><td>Akteure</td><td>Absender</td></tr><tr><td>Auslöser</td><td>Absender</td></tr><tr><td>Vorbedingung</td><td>Der Absender hat die Empfänger-Adressen angegeben und den Nachrichtentwurf ggf. signiert.Die Zertifikate der Empfänger liegen dem Absender über das persönliche Adressbuch oder den ÖVD vor.</td></tr><tr><td>Input</td><td>Nachrichtentwurf</td></tr><tr><td>Ergebnis</td><td>Verschlüsselter Nachrichtentwurf</td></tr></table>
 
-## **6 Funktionale Beschreibung** 
+<!-- page: 26 -->
 
-Im Folgenden werden die einzelnen Schritte für das Erstellen, Versenden, Empfangen und Abrufen von Nachrichten mit dem PVD von De-Mail beschrieben. Funktionen, die der Nutzer interaktiv aufrufen kann, wenn er an seinem Postfach angemeldet ist, werden in Abschnitt 7 dargestellt. Die referenzierten Funktionen des Accountmanagements, der Schadsoftwareprüfung und des Zeitdienstes werden in [TR DM ACM FU] und [TR DM IT-BInfra FU] erläutert. 
+<table><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Der zu verschlüsselnde Nachrichtenentwurf inklusive der Dateianhänge wird an eine Verschlüsselungsfunktion übergeben.Die Verschlüsselungsfunktion sucht die Zertifikate der Empfänger im persönlichen Adressbuch und/oder dem ÖVD.Die Zertifikate werden hinsichtlich der Vertrauenswürdigkeit und der Gültigkeit verifiziert.Es werden die symmetrischen Verschlüsselungsschlüssel generiert.Der Nachrichtentext des Nachrichtenentwurfs wird mit dem Verschlüsselungsschlüssel verschlüsselt.Der Verschlüsselungsschlüssel wird mit den öffentlichen Schlüsseln des Absenders und der Empfänger verschlüsselt.Der symmetrische Verschlüsselungsschlüssel wird sicher gelöscht.Die Verschlüsselungsinformationen und die verschlüsselten Nachrichtenbestandteile werden in den Nachrichtenentwurf eingebettet.Der zu verschlüsselnde Inhalt wird verworfen.Hinweis: Die Generierung des Verschlüsselungsschlüssels und die Verschlüsselung des Nachrichtenentwurfs müssen auf dem System des Nutzers erfolgen. Der zu verschlüsselnde Nachrichtenentwurf darf nicht auf dem DMDA-Server temporär zwischengespeichert werden.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Kein Zertifikat gefundenFC-02: Zertifikat nicht vertrauenswürdigFC-03: Zertifikat ungültig</td></tr><tr><td>Schritt 9</td><td>Nachrichtenentwurf an Postfachdienst Absender versenden</td></tr><tr><td>Kurzbeschreibung</td><td>Der Nachrichtenentwurf wird vom Web- oder Nachrichten-Client des Absenders zu dessen Postfachdienst gesendet.</td></tr><tr><td>Akteure</td><td>Absender, Postfachdienst Absender</td></tr><tr><td>Auslöser</td><td>Absender</td></tr><tr><td>Vorbedingung</td><td>Absender an seinem De-Mail-Konto angemeldetSicherer Kanal zwischen Client des Nutzers und dem Postfachdienst des Absenders aufgebaut</td></tr><tr><td>Input</td><td>Nachrichtenentwurf</td></tr><tr><td>Ergebnis</td><td>Nachrichtenentwurf ist zum Postfachdienst des Absenders abgeschickt</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Nachrichtenentwurf wird vom zum Postfachdienst übermittelt</td></tr></table>
 
-Im Kontrollfluss des PVD werden an verschiedenen Stellen neue Nachrichten, wie z. B. Bestätigungsnachrichten, automatisch erzeugt und an den Empfänger versendet. In diesen Fällen werden die in diesem Abschnitt beschriebenen Schritte für das Erstellen und Versenden von Nachrichten rekursiv durchlaufen. Die die Nachricht erzeugende Stelle wird damit zum Absender einer Nachricht. 
+<!-- page: 27 -->
 
-Es werden in den nachfolgenden Tabellen die wichtigsten Fehlerfälle dargestellt, die vom DMDA bei dem von ihm angebotenen PVD mindestens zu berücksichtigen sind. Weitere können durch den DMDA hinzugefügt werden. Die Darstellung der Fehlerfälle für den Nutzer kann durch den DMDA gewählt werden. 
+<table><tr><td>Fehlerfälle</td><td>FC-01: Nutzer nicht am De-Mail-Konto angemeldetFC-02: Absender nicht autorisiert, Nachrichten zu verschicken (z.B. De-Mail-Konto gesperrt)FC-03: Postfachdienst hat Nachrichtentwurf nicht vollständig angenommen</td></tr></table>
 
-## **6.1 Erstellen von Nachrichten durch den Absender** 
+Tabelle 3: Schritte zum Erstellen von Nachrichten
 
-Die vorgegebene Reihenfolge für das Erstellen einer Nachricht (Schritt 1 bis Schritt 4) ist beispielhaft zu verstehen. 
+# 6.2 Entgegennahme von Nachrichten durch Postfachdienst des Absenders
 
-|**Schritt 1**|**_Versandoption festlegen_**|
-|---|---|
-|Kurzbeschreibung|Der Absender erstellt einen neuen Nachrichtenentwurf und legt die<br>Versandoptionen der Nachricht fest (vgl. Abschnitt 3.3).|
-|Akteure|Absender|
-|Auslöser|Absender|
-|Vorbedingung|Fall a)<br>Der Absender ist am De-Mail-Konto über Web-Schnittstelle<br>angemeldet.<br>Fall b)<br>Der Absender verwendet einen lokalen Nachrichten-Client.|
-|Input|Werte der Versandoptionen (ja/nein)<br>**•**<br>Versand-, Eingangs- und/oder Abholbestätigungen<br>**•**<br>Persönlich<br>**•**<br>Absenderbestätigt|
-|Ergebnis|Versandoptionen für den entsprechenden Nachrichtenentwurf festgelegt|
-|Nachbedingung||
-|Ablauf|**•**<br>Absender erstellt einen neuen Nachrichtenentwurf durch die<br>Funktionen „Neue Nachricht“, „Beantworten“oder „Weiterleiten“|
+<table><tr><td>Schritt 10</td><td>Nachrichtentwurf vom Absender empfangen</td></tr><tr><td>Kurzbeschreibung</td><td>Der Postfachdienst des Absenders empfängt den Nachrichtentwurf vom System des Absenders.</td></tr><tr><td>Akteure</td><td>Postfachdienst Absender</td></tr><tr><td>Auslöser</td><td>Absender</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachrichtentwurf</td></tr><tr><td>Ergebnis</td><td>Nachrichtentwurf vom Postfachdienst angenommen</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Nachrichtentwurf wird vom Postfachdienst empfangenPrüfen, ob Nachricht syntaktisch korrekt ist</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Nachrichtentwurf nicht vollständig übertragenFC-02: Nachricht enthält syntaktische Fehler</td></tr><tr><td>Schritt 11</td><td>Nachrichtentwurf im Postausgang ablegen</td></tr><tr><td>Kurzbeschreibung</td><td>Der Nachrichtentwurf wird vom Postfachdienst im Postausgang des Absender-Postfaches abgelegt.</td></tr><tr><td>Akteure</td><td>Postfachdienst Absender</td></tr><tr><td>Auslöser</td><td>Postfachdienst Absender</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachrichtentwurf</td></tr><tr><td>Ergebnis</td><td>Nachrichtentwurf im Postausgang</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Nachrichtentwurf wird im Postausgang des Absender-Postfaches abgelegt.</td></tr></table>
 
+<!-- page: 28 -->
 
+<table><tr><td>Fehlerfälle</td><td>FC-01: Kapazitätsgrenze des Absender-Postfaches erreicht</td></tr><tr><td>Schritt 12</td><td>Prüfung Absender-Adresse</td></tr><tr><td>Kurzbeschreibung</td><td>Prüfung, ob die im Nachrichtenentwurf angegebene Absender-Adresse dem De-Mail-Konto zugeordnet ist.</td></tr><tr><td>Akteure</td><td>Postfachdienst Absender, Account-Dienst</td></tr><tr><td>Auslöser</td><td>Postfachdienst Absender</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachrichtenentwurf</td></tr><tr><td>Ergebnis</td><td>Ergebnis der Prüfung (ok / nicht ok)</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Unter Zuhilfenahme des De-Mail-Kontos, an dem der Absender angemeldet ist, werden die dem De-Mail-Konto zugeordneten De-Mail-Adresse ermittelt.Absender-Adresse (Nr. 6) des Nachrichtenentwurfs prüfen, ob diese dem De-Mail-Konto zugeordnet ist.Prüfung, ob die optionale Antwort-Adresse (Nr. 10) eine De-Mail-Adresse ist.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Antwort-Adresse ist keine De-Mail-Adresse</td></tr><tr><td>Schritt 13</td><td>Entscheidungsknoten: Prüfung OK?</td></tr><tr><td>Kurzbeschreibung</td><td>Ergebnis der Prüfung, ob Absender-Adresse dem De-Mail-Konto des Absenders zugeordnet ist.</td></tr><tr><td>ja</td><td>Schritt 15</td></tr><tr><td>nein</td><td>Schritt 14</td></tr><tr><td>Schritt 14</td><td>Meldung an Absender</td></tr><tr><td>Kurzbeschreibung</td><td>Der Postfachdienst erzeugt eine Meldung für den Absender, dass in seinem Nachrichtenentwurf eine ihm nicht zugeordnete Absender-Adresse gefunden wurde.</td></tr><tr><td>Akteure</td><td>Postfachdienst Absender</td></tr><tr><td>Auslöser</td><td>Postfachdienst Absender</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Prüfergebnis aus Schritt 12</td></tr><tr><td>Ergebnis</td><td>Meldung</td></tr><tr><td>Nachbedingung</td><td>Anhalten</td></tr><tr><td>Ablauf</td><td>Meldung an den NutzerNachrichtenentwurf löschen und aus Postausgang entfernen</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 29 -->
 
-23 
+<table><tr><td>Fehlerfälle</td><td>FC-01: Meldung konnte nicht abgesendet/dargestellt werden.</td></tr><tr><td>Schritt 15</td><td>Prüfung der Empfänger-Adressen</td></tr><tr><td>Kurzbeschreibung</td><td>Prüfung des Nachrichtenentwurfs, ob die dort eingetragenen Empfänger-Adressen De-Mail-Adressen sind.</td></tr><tr><td>Akteure</td><td>Postfachdienst Absender</td></tr><tr><td>Auslöser</td><td>Postfachdienst Absender</td></tr><tr><td>Vorbedingung</td><td>Es sind Empfänger im Nachrichtenentwurf angegeben.</td></tr><tr><td>Input</td><td>Nachrichtenentwurf</td></tr><tr><td>Ergebnis</td><td>Ergebnis der Prüfung (ok / nicht ok)</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Prüfen, ob jede Empfänger-Adresse eine De-Mail-Adresse ist</td></tr><tr><td>Fehlerfälle</td><td></td></tr><tr><td>Schritt 16</td><td>Entscheidungsknoten: Prüfung OK?</td></tr><tr><td>Kurzbeschreibung</td><td>Ergebnis der Empfänger-Adressen-Prüfung auswerten</td></tr><tr><td>ja</td><td>Schritt 18</td></tr><tr><td>nein</td><td>Schritt 17</td></tr><tr><td>Schritt 17</td><td>Meldung an Absender</td></tr><tr><td>Kurzbeschreibung</td><td>Der Postfachdienst erzeugt eine Meldung für den Absender, dass in seinem Nachrichtenentwurf Empfänger außerhalb von De-Mail adressiert sind.</td></tr><tr><td>Akteure</td><td>Postfachdienst Absender</td></tr><tr><td>Auslöser</td><td>Postfachdienst Absender</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Prüfergebnis aus Schritt 15</td></tr><tr><td>Ergebnis</td><td>Meldung</td></tr><tr><td>Nachbedingung</td><td>Anhalten</td></tr><tr><td>Ablauf</td><td>• Meldung an den Nutzer• Nachrichtenentwurf löschen und aus Postausgang entfernen</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Meldung konnte nicht abgesendet/dargestellt werden</td></tr><tr><td>Schritt 18</td><td>Aktuelles Authentisierungsniveau des Absenders ermitteln</td></tr><tr><td>Kurzbeschreibung</td><td>Das aktuelle Authentisierungsniveau des Absenders wird ermittelt.</td></tr><tr><td>Akteure</td><td>Postfachdienst Absender, Account-Dienst</td></tr><tr><td>Auslöser</td><td>Postfachdienst Absender</td></tr><tr><td>Vorbedingung</td><td></td></tr></table>
 
-## 6 Funktionale Beschreibung 
+<!-- page: 30 -->
 
-||**•**<br>Absender legt die Versandoptionen fest|
-|---|---|
-|Fehlerfälle||
-|**Schritt 2**|**_Absender-Adresse auswählen_**|
-|Kurzbeschreibung|Der Absender wählt aus, unter welcher zur Verfügung stehenden Absender-<br>Adresse die Nachricht versendet werden soll.|
-|Akteure|Absender|
-|Auslöser|Absender|
-|Vorbedingung|Fall a)<br>Der Absender ist am De-Mail-Konto über Web-Schnittstelle<br>angemeldet.<br>Fall b)<br>Der Absender verwendet einen lokalen Nachrichten-Client.|
-|Input|Default-Absender-Adresse oder Auswahl der ihm zur Verfügung stehenden<br>Absender-Adressen (primäre De-Mail-Adresse bzw. zum De-Mail-Konto<br>zugehörige und gültige Pseudonym-Adressen).|
-|Ergebnis|Absender-Adresse festgelegt|
-|Nachbedingung||
-|Ablauf|Für Fall a)<br>**•**<br>Absender übernimmt die durch die Applikation angezeigte Default-<br>Absender-Adresse ohne Änderung, oder<br>**•**<br>Absender wählt aus den zur Verfügung stehenden Kennungen eine<br>Absender-Adresse aus.<br>Für Fall b)<br>**•**<br>Absender übernimmt die durch die Applikation angezeigte Default-<br>Absender-Adresse ohne Änderung, oder<br>**•**<br>Absender wählt aus den zur Verfügung stehenden Kennungen eine<br>Absender-Adresse aus, oder<br>**•**<br>Absender editiert die Absender-Adresse frei.<br>Hinweis: Nutzt der Absender einen lokalen Nachrichten-Client,<br>hängt es von diesem ab, ob die Absender-Adresse frei editiert<br>werden kann oder nur vorgegebene ausgewählt werden können.<br>**•**<br>Die ausgewählte Absender-Adresse wird in den Metadaten des<br>Nachrichtenentwurfs gespeichert.|
-|Fehlerfälle|FC-01: Ungültiges Adressformat<br>FC-02: Keine De-Mail-Adresse|
-|**Schritt 3**|**_Empfänger-Adressen und optionale Antwort-Adresse angeben_**|
-|Kurzbeschreibung|Der Absender legt die Empfänger der Nachricht durch Angabe der<br>Empfänger-Adressen fest. Weiterhin kann er optional auch eine Antwort-<br>Adresse angeben.|
+<table><tr><td>Input</td><td>Nutzer-Kennung des De-Mail-Kontos, Nachrichtentwurf</td></tr><tr><td>Ergebnis</td><td>Aktuelles Authentisierungsniveau des Absenders</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>De-Mail-Konto ermittelnAnfrage an Account-Dienst, welches aktuelle Authentisierungsniveau der Absender besitzt</td></tr><tr><td>Fehlerfälle</td><td></td></tr><tr><td>Schritt 19</td><td>Entscheidungsknoten: Authentisierungsniveau für Versandoptionen OK?</td></tr><tr><td>Kurzbeschreibung</td><td>Wert für Versandoption „Absenderbestätigt“ aus Metadaten des Nachrichtenentwurfs ermittelnWert für Versandoption „Persönlich“ aus Metadaten des Nachrichtenentwurfs ermittelnWert für Versandoption „Abholbestätigung“ aus Metadaten des Nachrichtenentwurfs ermittelnPrüfung, ob die Versandoption „Abholbestätigung“, „Absenderbestätigt“ und/oder „Persönlich“ im Nachrichtenentwurf gewählt wurde und ob in diesem Fall das Authentisierungsniveau des Absenders „hoch“ ist.</td></tr><tr><td>ja</td><td>Schritt 21</td></tr><tr><td>nein</td><td>Schritt 20</td></tr><tr><td>Schritt 20</td><td>Meldung an Absender: „Versandoptionen „Abholbestätigung“, „Absenderbestätigt“ und „Persönlich“ erfordern Authentisierungsniveau „hoch“</td></tr><tr><td>Kurzbeschreibung</td><td>Der Postfachdienst erzeugt eine Meldung für den Absender mit der Aufforderung, sich mit Authentisierungsniveau „hoch“ am De-Mail-Konto anzumelden.</td></tr><tr><td>Akteure</td><td>Postfachdienst Absender</td></tr><tr><td>Auslöser</td><td>Postfachdienst Absender</td></tr><tr><td>Vorbedingung</td><td>Prüfung Versandoption „Abholbestätigung“, „Absenderbestätigt“ / „Persönlich“ nicht ok</td></tr><tr><td>Input</td><td>Nachrichtentwurf</td></tr><tr><td>Ergebnis</td><td>Meldung</td></tr><tr><td>Nachbedingung</td><td>Anhalten</td></tr><tr><td>Ablauf</td><td>Meldung an den NutzerNachrichtentwurf löschen und aus Postausgang entfernen</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Meldung konnte nicht abgesendet/dargestellt werden</td></tr><tr><td>Schritt 21</td><td>Entscheidungsknoten: Prüfung, ob Pseudonym-Adresse als Absender</td></tr></table>
 
+<!-- page: 31 -->
 
+<table><tr><td></td><td>gewählt und Versandoption „Absenderbestätigt“?</td></tr><tr><td>Kurzbeschreibung</td><td>Wert für Versandoption „Absenderbestätigt“ aus Metadaten des Nachrichtenentwurfs ermittelnWert für Absenderadresse aus Metadaten des Nachrichtenentwurfs ermittelnPrüfung, ob Pseudonym-Adresse als Absender gewählt und Versandoption „Absenderbestätigt“?</td></tr><tr><td>ja</td><td>Schritt 22</td></tr><tr><td>nein</td><td>Schritt 23</td></tr><tr><td>Schritt 22</td><td>Meldung an Absender: Versandoption „Absenderbestätigt“ kann nicht in Kombination mit einer Pseudonymadresse verwendet werden.</td></tr><tr><td>Kurzbeschreibung</td><td>Der Postfachdienst erzeugt eine Meldung für den Absender mit dem Hinweis, dass die Versandoption „Absenderbestätigt“ nicht in Kombination mit einer Pseudonymadresse verwendet werden kann.</td></tr><tr><td>Akteure</td><td>Postfachdienst Absender</td></tr><tr><td>Auslöser</td><td>Postfachdienst Absender</td></tr><tr><td>Vorbedingung</td><td>Pseudonym-Adresse als Absender gewählt und Versandoption „Absenderbestätigt“</td></tr><tr><td>Input</td><td>Nachrichtenentwurf</td></tr><tr><td>Ergebnis</td><td>Meldung</td></tr><tr><td>Nachbedingung</td><td>Anhalten</td></tr><tr><td>Ablauf</td><td>Meldung an den NutzerNachrichtenentwurf löschen und aus Postausgang entfernen</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Meldung konnte nicht abgesendet/dargestellt werden</td></tr><tr><td>Schritt 23</td><td>Prüfung der Berechtigung zur Nutzung Versandoption „Abholbestätigung“</td></tr><tr><td>Kurzbeschreibung</td><td>Prüfung des Nachrichtenentwurfs, ob eine Berechtigung zur Nutzung der Versandoption Abholbestätigung für den Nutzer besteht</td></tr><tr><td>Akteure</td><td>Postfachdienst Absender, Account-Dienst</td></tr><tr><td>Auslöser</td><td>Postfachdienst Absender</td></tr><tr><td>Vorbedingung</td><td>Es ist die Versandoption „Abholbestätigung“ im Nachrichtenentwurf angegeben.</td></tr><tr><td>Input</td><td>Nachrichtenentwurf</td></tr><tr><td>Ergebnis</td><td>Ergebnis der Prüfung (ok / nicht ok)</td></tr><tr><td>Nachbedingung</td><td></td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 32 -->
 
-24 
+<table><tr><td>Ablauf</td><td>Prüfen, ob die Nutzung der Versandoption „Abholbestätigung“ durch den Nutzer möglich ist (vgl. [TR DM ACM FU])</td></tr><tr><td>Fehlerfälle</td><td></td></tr><tr><td>Schritt 24</td><td>Entscheidungsknoten: Berechtigung zur Nutzung der Versandoption „Abholbestätigung“ OK?</td></tr><tr><td>Kurzbeschreibung</td><td>Ergebnis der Berechtigung zur Nutzung der Versandoption „Abholbestätigung“ auswerten.</td></tr><tr><td>ja</td><td>Schritt 26</td></tr><tr><td>nein</td><td>Schritt 25</td></tr><tr><td>Schritt 25</td><td>Meldung an Absender: „Versandoption „Abholbestätigung“ nicht gestattet</td></tr><tr><td>Kurzbeschreibung</td><td>Der Postfachdienst erzeugt eine Meldung für den Absender, dass die Nutzung der Versandoption „Abholbestätigung“ aufgrund der Berechtigungen nicht möglich ist</td></tr><tr><td>Akteure</td><td>Postfachdienst Absender</td></tr><tr><td>Auslöser</td><td>Postfachdienst Absender</td></tr><tr><td>Vorbedingung</td><td>Berechtigung zur Nutzung der Versandoption „Abholbestätigung“ nicht OK</td></tr><tr><td>Input</td><td>Nachrichtenentwurf</td></tr><tr><td>Ergebnis</td><td>Meldung</td></tr><tr><td>Nachbedingung</td><td>Anhalten</td></tr><tr><td>Ablauf</td><td>Meldung an den NutzerNachrichtenentwurf löschen und aus Postausgang entfernen</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Meldung konnte nicht abgesendet/dargestellt werden</td></tr><tr><td>Schritt 26</td><td>Auf Nachrichtenbegrenzung und Schadsoftware prüfen</td></tr><tr><td>Kurzbeschreibung</td><td>Hat der Absender sich nur mit dem Authentisierungsniveau „normal“ am Postfachdienst angemeldet, so kann er nur eine begrenzte Anzahl von Nachrichten in einem bestimmten Zeitraum versenden (vgl. 3.1.1.1)Danach erfolgt eine Prüfung auf Schadsoftware.</td></tr><tr><td>Akteure</td><td>Postfachdienst Absender, Account-Dienst, Schadsoftware-Dienst</td></tr><tr><td>Auslöser</td><td>Postfachdienst Absender</td></tr><tr><td>Vorbedingung</td><td>Prüfung der Berechtigung bei Nutzung der Versandoption „Abholbestätigung“ OK</td></tr><tr><td>Input</td><td>Nachrichtenentwurf</td></tr><tr><td>Ergebnis</td><td>Ergebnis der Schadsoftware-Prüfung</td></tr><tr><td>Nachbedingung</td><td></td></tr></table>
 
-6 Funktionale Beschreibung 
+<!-- page: 33 -->
 
-|Akteure|Absender|
-|---|---|
-|Auslöser|Absender|
-|Vorbedingung||
-|Input|Empfänger-Adressen (De-Mail-Adresse) und Antwort-Adresse (De-Mail-<br>Adresse)|
-|Ergebnis|Empfänger-Adressen angegeben|
-|Nachbedingung||
-|Ablauf|**•**<br>Absender editiert die Empfängeradressen frei oder wählt sie aus<br>seinem persönlichen Adressbuch oder dem ÖVD (vgl. Funktion 7,<br>Abschnitt 7) aus<br>**•**<br>Empfänger-Adressen und Antwort-Adresse werden in den<br>Metadaten des Nachrichtenentwurfes gespeichert.|
-|Fehlerfälle|FC-01: Ungültiges Adressformat|
-|**Schritt 4**|<br>**_Nachrichteninhalt editieren und Anhänge hinzufügen_**|
-|Kurzbeschreibung|Der Absender editiert den Betreff der Nachricht, den Nachrichteninhalt und<br>fügt ggf. Dateianhänge hinzu.|
-|Akteure|Absender, DA (optional)|
-|Auslöser|Absender|
-|Vorbedingung||
-|Input|Nachrichtentext, Dateianhänge|
-|Ergebnis|Nachricht editiert und ggf. Dateianhänge hinzugefügt|
-|Nachbedingung||
-|Ablauf|**•**<br>Absender editiert<br>**◦**<br>den Betreff<br>**◦**<br>Nachrichten-Kennung (optional)<br>**◦**<br>Nachrichtentext<br>**•**<br>Absender fügt Anhänge hinzu<br>**◦**<br>von lokaler Festplatte<br>**◦**<br>aus der DA (optional)<br>**•**<br>Daten in Nachrichtenentwurf speichern|
-|Fehlerfälle||
-|**Schritt 5**|**_Entscheidungsknoten: Ende-zu-Ende Signatur erwünscht?_**|
-|Kurzbeschreibung|Auswertung, ob der Absender den Nachrichtenentwurf elektronisch<br>signieren möchte.|
+<table><tr><td>Ablauf</td><td>Falls Authentisierungsniveau des Absenders „normal“, dannAnzahl der versendeten Nachrichten für den vergangenen Zeitraum bestimmen,Prüfen, ob noch weitere Nachrichten mit Authentisierungsniveau „normal“ verschickt werden können (vgl. Abschnitt 3.1.1.1.).Nachrichtenentwurf an Schadsoftware-Dienst übergeben (s. a. Funktion 2, Abschnitt 7).</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Nachrichtenentwurf nicht prüfbar</td></tr><tr><td>Schritt 27</td><td>Entscheidungsknoten: Prüfung OK?</td></tr><tr><td>Kurzbeschreibung</td><td>Ergebnis der Schadsoftware-Prüfung auswerten</td></tr><tr><td>ja</td><td>Schritt 29</td></tr><tr><td>nein</td><td>Schritt 28</td></tr><tr><td>Schritt 28</td><td>Meldung an Absender</td></tr><tr><td>Kurzbeschreibung</td><td>Der Postfachdienst erzeugt eine Meldung dasszum aktuellen Zeitpunkt keine Nachrichten mit Authentisierungsniveau „normal“ versenden darf oderin seinem Nachrichtenentwurf Schadsoftware gefunden wurde.</td></tr><tr><td>Akteure</td><td>Postfachdienst Absender</td></tr><tr><td>Auslöser</td><td>Postfachdienst Absender</td></tr><tr><td>Vorbedingung</td><td>Schadsoftware-Prüfung durchgeführt</td></tr><tr><td>Input</td><td>Ergebnis der Schadsoftware-Prüfung</td></tr><tr><td>Ergebnis</td><td>Meldung</td></tr><tr><td>Nachbedingung</td><td>Anhalten</td></tr><tr><td>Ablauf</td><td>Meldung an den NutzerDie Nachricht ist in einen dafür vorgesehenen Ordner zu verschieben oder der Nachrichtentwurf ist zu löschen und aus dem Postausgang zu entfernen</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Meldung konnte nicht abgesendet/dargestellt werden</td></tr><tr><td>Schritt 29</td><td>Metadaten setzen und Integrität sichern</td></tr><tr><td>Kurzbeschreibung</td><td>Die Metadaten in dem Nachrichtentwurf, die nicht durch den Nutzer vorgegeben werden, werden durch den Postfachdienst ausgefüllt.Anschließend wird der Hash-Wert zum Nachrichtentwurf berechnet und in den Metadaten gespeichert.</td></tr><tr><td>Akteure</td><td>Postfachdienst Absender, Zeitdienst, Account-Dienst</td></tr><tr><td>Auslöser</td><td>Postfachdienst Absender</td></tr></table>
 
+<!-- page: 34 -->
 
+<table><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachrichtentwurf</td></tr><tr><td>Ergebnis</td><td>Aktuelle Metadaten in der Nachricht gesetzt</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Falls Empfänger mit BCC adressiert werden, müssen in diesem Schritt a) die BCC-Empfänger-Adressen aus Element &lt;Empfänger-Adresse(n)&gt; (Nr. 7) und Element &lt;Empfänger-Adressen für den Transport&gt; (Nr. 19) entfernt werden, sowie b) für die BCC-Empfänger-Adressen jeweils eigene Nachrichten mit eigener eindeutiger Message-ID in Element &lt;Message-ID&gt; (Nr. 14) generiert werden (siehe nachfolgende Beschreibung).Hinweis: Dieses Vorgehen ermöglicht, dass die BCC-Empfänger für die über TO und CC adressierten Empfänger nicht erkennbar sind, und trotzdem die Hash-Werte für jeden Nachrichten-Empfänger korrekt erstellt werden.Folgende Metadaten werden vom Postfachdienst in der Nachricht gesetzt:Zeit in Element &lt;Versanddatum und –Zeit&gt; (Nr. 13) der Metadaten schreiben.Aktuelles Authentisierungsniveau in Element &lt;Authentisierungsniveau&gt; (Nr. 11) schreiben.Aktuellen Authentisierungs-Mechanismus in Element &lt;Authentisierungs-Mechanismus&gt; (Nr. 12) schreiben.Name des aktuellen Servers in Element &lt;De-Mail-Server&gt; (Nr. 15) schreiben.Empfänger-Adressen aus dem Element &lt;Empfänger-Adresse(n)&gt; (Nr. 7) in das Element &lt;Empfänger-Adressen für den Transport&gt; (Nr. 19) schreiben.In Element &lt;Nachrichten-Typ&gt; (Nr. 16) den Typ der Nachricht setzen.Eindeutige Message-ID generieren und in Element &lt;Message-ID&gt; (Nr. 14) schreiben.Hash-Wert über Metadaten Nr. 1 bis Nr. 16 und Nachrichtentext berechnen und in Element &lt;Hash-Wert&gt; (Nr. 17) schreiben.Hinweis: Mit dem Setzen der Metadaten innerhalb des Nachrichtenentwurfes wird aus diesem eine Nachricht.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Keine De-Mail-Zeit ermittelbar</td></tr><tr><td>Schritt 30</td><td>Entscheidungsknoten: Nachricht signieren?</td></tr><tr><td>Kurzbeschreibung</td><td>Prüfung, ob die Nachricht signiert verschickt werden soll. Dies ist der Fall,</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 35 -->
 
-25 
+<table><tr><td></td><td>wenn• die Versandoption „absenderbestätigt“ gesetzt ist oder• es sich um eine Bestätigungsnachricht handelt</td></tr><tr><td>ja</td><td>Schritt 31</td></tr><tr><td>nein</td><td>Schritt 32</td></tr><tr><td>Schritt 31</td><td>Signatur durch DMDA</td></tr><tr><td>Kurzbeschreibung</td><td>Der DMDA signiert den Hash-Wert (Nr. 17) in den Metadaten. der Nachricht, dass er diese Nachricht vom Absender unverändert entgegengenommen hat, dieser mit Authentisierungsniveau „hoch“ am De-Mail-Konto angemeldet war und die Versandoption „Absenderbestätigt“ gewählt hat.</td></tr><tr><td>Akteure</td><td>Postfachdienst Absender</td></tr><tr><td>Auslöser</td><td>Postfachdienst Absender</td></tr><tr><td>Vorbedingung</td><td>Versandoption „Absenderbestätigte“ Nachricht vom Absender gewählt oder es handelt sich um eine Bestätigungsnachricht</td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Qualifizierte elektronische Signatur über Hash-Wert (Nr. 17) in Element &lt;Signatur des DMDA&gt; (Nr. 18) der Metadaten der Nachricht gespeichert.</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>• Hash-Wert aus Metadaten (Nr. 17) der Nachricht mit einer qualifizierten elektronischen Signatur signieren.• Signatur in Feld &lt;Signatur des DMDA&gt; (Nr. 18) der Metadaten der Nachricht speichern.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Signatur konnte nicht erstellt werden.</td></tr><tr><td>Schritt 32</td><td>Nachrichteninhalt verschlüsseln</td></tr><tr><td>Kurzbeschreibung</td><td>Die Nachricht wird ohne Metadaten an den eigenen (sendenden) und den empfangenden DMDA verschlüsselt.</td></tr><tr><td>Akteure</td><td>Postfachdienst Absender</td></tr><tr><td>Auslöser</td><td>Postfachdienst Absender</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht, Verschlüsselungsschlüssel des eigenen und des empfangenden DMDA</td></tr><tr><td>Ergebnis</td><td>Verschlüsselte Nachricht</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>• Nachricht mit Verschlüsselungsschlüssel des Empfänger-DMDA und des Absender-DMDA verschlüsseln</td></tr></table>
 
-6 Funktionale Beschreibung 
+<!-- page: 36 -->
 
-|ja|Schritt 6|
-|---|---|
-|nein|Schritt 7|
-|**Schritt 6**|**_Elektronisch signieren_**|
-|Kurzbeschreibung|Der Absender signiert den Nachrichtenentwurf und/oder Anhänge des<br>Nachrichtenentwurfs.|
-|Akteure|Signaturanwendungskomponente (SAK)|
-|Auslöser|Absender|
-|Vorbedingung||
-|Input|Nachrichtenentwurf|
-|Ergebnis|Signierter Nachrichtenentwurf|
-|Nachbedingung||
-|Ablauf|**•**<br>Übergabe der zu signierenden Informationen an eine SAK<br>**•**<br>Signieren des Nachrichtenentwurfs innerhalb der SAK<br>**•**<br>Integration der signierten Nachrichtenbestandteile und der Signatur<br>in den Nachrichtenentwurf|
-|Fehlerfälle|FC-01: Warnung: Versenden der Adresse unter einer Pseudonym-Adresse,<br>Zertifikatsinformationen können weitere Informationen zur Person<br>enthalten.<br>FC-02: Keine SAK gefunden<br>FC-03: Keine gültige SSEE gefunden|
-|**Schritt 7**|<br>**_Entscheidungsknoten: Ende-zu-Ende-Verschlüsselung erwünscht?_**|
-|Kurzbeschreibung|Auswertung, ob der Absender den Nachrichtenentwurf Ende-zu-Ende-<br>verschlüsseln möchte.|
-|ja|Schritt 8|
-|nein|Schritt 9|
-|**Schritt 8**|**_Nachrichtenentwurf verschlüsseln_**|
-|Kurzbeschreibung|Der Absender verschlüsselt den Nachrichtenentwurf für die Empfänger.|
-|Akteure|Absender|
-|Auslöser|Absender|
-|Vorbedingung|Der Absender hat die Empfänger-Adressen angegeben und den<br>Nachrichtenentwurf ggf. signiert.<br>Die Zertifikate der Empfänger liegen dem Absender über das persönliche<br>Adressbuch oder den ÖVD vor.|
-|Input|Nachrichtenentwurf|
-|Ergebnis|Verschlüsselter Nachrichtenentwurf|
+<table><tr><td></td><td>Nicht-verschlüsselte Nachricht wird durch verschlüsselte Nachricht ersetztLöschen der nicht-verschlüsselten Nachricht</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Verschlüsselung nicht durchführbar</td></tr><tr><td>Schritt 33</td><td>Nachricht an Versanddienst Absender übermitteln</td></tr><tr><td>Kurzbeschreibung</td><td>Die (verschlüsselte) Nachricht wird vom Postfachdienst des Absenders zum Versanddienst des Absenders übermittelt.</td></tr><tr><td>Akteure</td><td>Postfachdienst Absender, Versanddienst Absender</td></tr><tr><td>Auslöser</td><td>Postfachdienst Absender</td></tr><tr><td>Vorbedingung</td><td>Sicherer Kommunikationskanal zwischen Postfachdienst und Versanddienst</td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Nachricht zum Versanddienst gesendet</td></tr><tr><td>Nachbedingung</td><td>Anhalten</td></tr><tr><td>Ablauf</td><td>Nachricht wird vom Postfachdienst des Absenders zum Versanddienst des Absenders übermittelt.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Versanddienst hat Nachricht nicht vollständig angenommen.</td></tr><tr><td>Schritt 34</td><td>Nachricht als gesendet kennzeichnen</td></tr><tr><td>Kurzbeschreibung</td><td>Nach erfolgreicher Übermittlung der Nachricht vom Postfachdienst zum Versanddienst wird sie im Postfach des Senders als „gesendet“ gekennzeichnet.</td></tr><tr><td>Akteure</td><td>Postfachdienst Absender</td></tr><tr><td>Auslöser</td><td>Postfachdienst Absender</td></tr><tr><td>Vorbedingung</td><td>Erfolgreiche Übermittlung der Nachricht vom Postfachdienst zum Versanddienst.</td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Nachricht als gesendet gekennzeichnet</td></tr><tr><td>Nachbedingung</td><td>Anhalten</td></tr><tr><td>Ablauf</td><td>Nachricht als „gesendet“ kennzeichnen</td></tr><tr><td>Fehlerfälle</td><td></td></tr></table>
 
+Tabelle 4: Schritte zum Versenden von Nachrichten
 
+# 6.3 Transport von Nachrichten durch Versanddienst des Absenders
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Schritt 35</td><td>Nachricht vom Postfachdienst des Absenders entgegennehmen</td></tr><tr><td>Kurzbeschreibung</td><td>Nachricht wird vom Postfachdienst des Absenders entgegengenommen.</td></tr></table>
 
-26 
+<!-- page: 37 -->
 
-6 Funktionale Beschreibung 
+<table><tr><td>Akteure</td><td>Versanddienst Absender, Postfachdienst Absender</td></tr><tr><td>Auslöser</td><td>Postfachdienst Absender</td></tr><tr><td>Vorbedingung</td><td>Schritt 33sicherer Kommunikationskanal zwischen Postfachdienst und Versanddienst</td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Nachricht vom Postfachdienst des Absenders entgegennehmen</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Nachricht wird entgegengenommen</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Nachricht nicht vollständig übertragen</td></tr><tr><td>Schritt 36</td><td>Prüfung, ob Versandbestätigung erstellt werden soll</td></tr><tr><td>Kurzbeschreibung</td><td>Metadaten der Nachricht auswerten, ob eine Versandbestätigung angefordert wurde. Im Rahmen von automatisierten Weiterleitungen und Nachsendeaufträgen darf keine erneute Versandbestätigung erstellt werden, da eine Versandbestätigung nur vom ursprünglichen Absender angefordert werden soll.</td></tr><tr><td>Akteure</td><td>Versanddienst Absender</td></tr><tr><td>Auslöser</td><td>Versanddienst Absender</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Versandbestätigung erstellen / nicht erstellen</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Wert für Versandoption „Versandbestätigung“ ermittelnPrüfung, ob Empfänger-Adresse in den Elementen &lt;Empfänger-Adresse(n)&gt; (Nr.) und &lt;Empfänger-Adressen für den Transport&gt; (Nr.) unterschiedlich sind,dann ist Nachricht ein Nachsendeauftrag oder Weiterleitung und es wird keine Versandbestätigung erstellt</td></tr><tr><td>Fehlerfall</td><td></td></tr><tr><td>Schritt 37</td><td>Entscheidungsknoten: Versandbestätigung?</td></tr><tr><td>Kurzbeschreibung</td><td>Metadaten der Nachricht auswerten, ob eine Versandbestätigung angefordert wurde.Hinweis: Im Rahmen von automatisierten Weiterleitungen (siehe Schritt 70) und Nachsendeaufträgen (siehe Schritt 50) darf keine erneute Versandbestätigung erstellt werden, da eine Versandbestätigung nur vom ursprünglichen Absender angefordert werden soll.</td></tr><tr><td>ja</td><td>Schritt 38</td></tr></table>
 
-|Nachbedingung||
-|---|---|
-|Ablauf|**•**<br>Der zu verschlüsselnde Nachrichtenentwurf inklusive der<br>Dateianhänge wird an eine Verschlüsselungsfunktion übergeben.<br>**•**<br>Die Verschlüsselungsfunktion sucht die Zertifikate der Empfänger<br>im persönlichen Adressbuch und/oder dem ÖVD.<br>**•**<br>Die Zertifikate werden hinsichtlich der Vertrauenswürdigkeit und<br>der Gültigkeit verifiziert.<br>**•**<br>Es werden die symmetrischen Verschlüsselungsschlüssel generiert.<br>**•**<br>Der Nachrichtentext des Nachrichtenentwurfs wird mit dem<br>Verschlüsselungsschlüssel verschlüsselt.<br>**•**<br>Der Verschlüsselungsschlüssel wird mit den öffentlichen Schlüsseln<br>des Absenders und der Empfänger verschlüsselt.<br>**•**<br>Der symmetrische Verschlüsselungsschlüssel wird sicher gelöscht.<br>**•**<br>Die Verschlüsslungsinformationen und die verschlüsselten<br>Nachrichtenbestandteile werden in den Nachrichtenentwurf<br>eingebettet.<br>**•**<br>Der zu verschlüsselnde Inhalt wird verworfen.<br>Hinweis: Die Generierung des Verschlüsselungsschlüssels und die<br>Verschlüsselung des Nachrichtenentwurfs müssen auf dem System des<br>Nutzers erfolgen. Der zu verschlüsselnde Nachrichtenentwurf darf nicht auf<br>dem DMDA-Server temporär zwischengespeichert werden.|
-|Fehlerfälle|FC-01:Kein Zertifikat gefunden<br>FC-02:Zertifikat nicht vertrauenswürdig<br>FC-03:Zertifikat ungültig|
-|**Schritt 9**|<br>**_Nachrichtenentwurf an Postfachdienst Absender versenden_**|
-|Kurzbeschreibung|Der Nachrichtenentwurf wird vom Web- oder Nachrichten-Client des<br>Absenders zu dessen Postfachdienst gesendet.|
-|Akteure|Absender, Postfachdienst Absender|
-|Auslöser|Absender|
-|Vorbedingung|**•**<br>Absender an seinem De-Mail-Konto angemeldet<br>**•**<br>Sicherer Kanal zwischen Client des Nutzers und dem Postfachdienst<br>des Absenders aufgebaut|
-|Input|Nachrichtenentwurf|
-|Ergebnis|Nachrichtenentwurf ist zum Postfachdienst des Absenders abgeschickt|
-|Nachbedingung||
-|Ablauf|Nachrichtenentwurf wird vom zum Postfachdienst übermittelt|
+<!-- page: 38 -->
 
+<table><tr><td>nein</td><td>Schritt 40</td></tr><tr><td>Schritt 38</td><td>Versandbestätigung erstellen</td></tr><tr><td>Kurzbeschreibung</td><td>Vom Versanddienst des Absenders wird eine Versandbestätigung erstellt.</td></tr><tr><td>Akteure</td><td>Versanddienst Absender</td></tr><tr><td>Auslöser</td><td>Versanddienst Absender</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Bestätigungsnachricht</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Versandbestätigung erzeugen (siehe Abschnitt 5)Bestätigungsnachricht auf Grundlage der Versandbestätigung erstellenEs werden keine Versandoptionen gesetzt, nur falls in der ursprünglichen Nachricht die Versandoption „Persönlich“ gesetzt war, wird auch die Bestätigungsnachricht mit der Versandoption „Persönlich“ versendet.Empfänger-Adresse ist auf die Absender-Adresse bzw. falls angegeben, auf die Antwort-Adresse, der ursprünglichen Nachricht zu setzenElement &lt;Nachrichten-Kennung des Absenders&gt; (Nr. 9) von der ursprünglichen Nachricht in die Bestätigungsnachricht übernehmen.Absender-Adresse ist auf die System-Adresse des DMDA für Versandbestätigungen zu setzenDie Bestätigung ist mit einer qualifizierten elektronischen Signatur zu signieren</td></tr><tr><td>Fehlerfälle</td><td>FC-01: keine Signaturerstellung möglich</td></tr><tr><td>Schritt 39</td><td>Bestätigungsnachricht an Absender versenden</td></tr><tr><td>Kurzbeschreibung</td><td>Eine Bestätigungsnachricht mit der Versandbestätigung wird zum Absender versendet.</td></tr><tr><td>Akteure</td><td>Versanddienst Absender, Postfachdienst Absender</td></tr><tr><td>Auslöser</td><td>Versanddienst Absender</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Versandbestätigung</td></tr><tr><td>Ergebnis</td><td>Bestätigungsnachricht versendet</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Die Bestätigungsnachricht versenden</td></tr></table>
 
+<!-- page: 39 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Fehlerfälle</td><td>FC-01: Nachricht kann nicht versendet werden</td></tr><tr><td>Schritt 40</td><td>Nachricht an Versanddienst Empfänger übermitteln</td></tr><tr><td>Kurzbeschreibung</td><td>Die Nachricht wird, für Empfänger innerhalb von De-Mail, zum Versanddienst des Empfängers übermittelt.</td></tr><tr><td>Akteure</td><td>Versanddienst Absender, Versanddienst Empfänger</td></tr><tr><td>Auslöser</td><td>Versanddienst Absender</td></tr><tr><td>Vorbedingung</td><td>Sicherer Kanal zwischen Versanddiensten von Absender und Empfänger aufgebaut</td></tr><tr><td>Input</td><td>Transportgesicherte Nachricht</td></tr><tr><td>Ergebnis</td><td>Nachricht zum Versanddienst Empfänger übermittelt</td></tr><tr><td>Nachbedingung</td><td>Anhalten</td></tr><tr><td>Ablauf</td><td>Die Adresse des Versanddienst Empfänger aus Empfänger-Adresse ermittelnNachricht zum Versanddienst Empfänger übermitteln</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Nachricht vom Versanddienst Empfänger nicht vollständig angenommen</td></tr></table>
 
-27 
+Tabelle 5: Schritte zum Transport von Nachrichten durch Versanddienst des Absenders
 
-6 Funktionale Beschreibung 
+# 6.4 Transport von Nachrichten durch Versanddienst des Empfängers
 
-|Fehlerfälle|FC-01: Nutzer nicht am De-Mail-Konto angemeldet<br>FC-02: Absender nicht autorisiert, Nachrichten zu verschicken (z.B. De-<br>Mail-Konto gesperrt)<br>FC-03: Postfachdienst hat Nachrichtenentwurf nicht vollständig<br>angenommen|
-|---|---|
+<table><tr><td>Schritt 41</td><td>Nachricht vom Versanddienst des Absenders entgegennehmen</td></tr><tr><td>Kurzbeschreibung</td><td>Der Versanddienst des Empfängers nimmt die Nachricht vom Versanddienst des Absenders entgegen.</td></tr><tr><td>Akteure</td><td>Versanddienst Empfänger, Versanddienst Absender</td></tr><tr><td>Auslöser</td><td>Versanddienst Absender</td></tr><tr><td>Vorbedingung</td><td>Sicherer Kanal zwischen Versanddiensten des Absenders und Empfängers aufgebaut</td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Nachricht vom Versanddienst des Empfängers entgegengenommen</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Nachricht wird entgegengenommen.Prüfen, ob Nachricht syntaktisch korrekt ist.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Nachricht nicht vollständig übertragenFC-02: Nachricht enthält syntaktische FehlerMeldungsnachrichten sind auch bei Auftreten syntaktischer Fehler</td></tr></table>
 
+<!-- page: 40 -->
 
+<table><tr><td></td><td>zuzustellen, sofern die folgenden Header syntaktisch korrekt befüllt sind:X-de-mail-senderX-de-mail-chosen-recipientSubjectX-de-mail-originator-providerX-de-mail-message-typeX-de-mail-actual-recipientFür den Typ der Meldungsnachricht “X-de-mail-notification-type” kann “other” angenommen werden, sofern kein anderer gültiger Meldungsnachrichtentyp angegeben ist.</td></tr><tr><td>Schritt 42</td><td>Zustellbarkeit prüfen</td></tr><tr><td>Kurzbeschreibung</td><td>Der Versanddienst des Empfängers überprüft, ob die Nachricht zustellbar ist:Der Empfänger muss existieren.Bei Nachrichten mit gewählter Versandoption „Persönlich“:der Empfänger muss sich mit Authentisierungsniveau „hoch“ am De-Mail-Konto anmelden können.Bei Nachrichten mit gewählter Versandoption „Abholbestätigung“:der Empfänger muss sich mit Authentisierungsniveau „hoch“ am De-Mail-Konto anmelden können.Das De-Mail-Konto des Empfängers darf nicht vollständig gesperrt sein.</td></tr><tr><td>Akteure</td><td>Versanddienst Empfänger, Account-Dienst Empfänger, Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Versanddienst Empfänger, Account-Dienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Prüfergebnis: Nachricht ist zustellbar oder nicht</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Empfänger-Adresse aus Nachricht ermittelnAnfrage beim Accountmanagement, ob Empfänger existiertFalls nein: nicht zustellbarAnfrage beim Postfachdienst, ob Nachsendeauftrag aktivfalls nein, zusätzlich prüfen:Bei Versandoption „Persönlich“: Anfrage beim Account-</td></tr></table>
 
-_Tabelle 3: Schritte zum Erstellen von Nachrichten_ 
+<!-- page: 41 -->
 
-## **6.2 Entgegennahme von Nachrichten durch Postfachdienst des Absenders** 
+<table><tr><td></td><td>Dienst, ob Empfänger „persönliche“ Nachrichten abrufen kannFalls nein: nicht zustellbarAnfrage beim Account-Dienst, ob das De-Mail-Konto vollständig gesperrt istFalls ja: nicht zustellbarAnfragen auswerten</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Account-Dienst nicht erreichbarFC-02: Postfachdienst nicht erreichbarFC-03: Versanddienst für Empfänger-Adresse nicht zuständig (weil z.B. falscher DMDA)</td></tr><tr><td>Schritt 43</td><td>Entscheidungsknoten: Zustellbarkeit OK?</td></tr><tr><td>Kurzbeschreibung</td><td>Das Ergebnis der Prüfung der Zustellbarkeit wird ausgewertet.ja: bei Ergebnis „OK“nein: bei Ergebnissen: „Empfänger unbekannt“, „Empfänger kann keine Nachrichten mit Versandoption „Persönlich“ abrufen“ oder „Empfänger-De-Mail-Konto vollständig gesperrt“</td></tr><tr><td>ja</td><td>Schritt 44</td></tr><tr><td>nein</td><td>Schritt 45</td></tr><tr><td>Schritt 44</td><td>Nachricht an den Postfachdienst Empfänger übermitteln</td></tr><tr><td>Kurzbeschreibung</td><td>Die Nachricht wird vom Versanddienst des Empfängers zum Postfachdienst des Empfängers übermittelt.</td></tr><tr><td>Akteure</td><td>Versanddienst Empfänger, Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Versanddienst Empfänger</td></tr><tr><td>Vorbedingung</td><td>Sicherer Kommunikationskanal zwischen Versanddienst und Postfachdienst</td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Nachricht an den Postfachdienst des Empfängers übermittelt</td></tr><tr><td>Nachbedingung</td><td>Anhalten</td></tr><tr><td>Ablauf</td><td>Nachricht wird zum Postfachdienst des Empfängers übermittelt</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Nachricht vom Postfachdienst des Empfängers nicht vollständig angenommen.</td></tr><tr><td>Schritt 45</td><td>Meldungsnachricht an ursprünglichen Absender versenden</td></tr><tr><td>Kurzbeschreibung</td><td></td></tr><tr><td>Akteure</td><td>Versanddienst Empfänger</td></tr></table>
 
-|**Schritt 10**|**_Nachrichtenentwurf vom Absender empfangen_**|
-|---|---|
-|Kurzbeschreibung|Der Postfachdienst des Absenders empfängt den Nachrichtenentwurf vom<br>System des Absenders.|
-|Akteure|Postfachdienst Absender|
-|Auslöser|Absender|
-|Vorbedingung||
-|Input|Nachrichtenentwurf|
-|Ergebnis|Nachrichtenentwurf vom Postfachdienst angenommen|
-|Nachbedingung||
-|Ablauf|**•**<br>Nachrichtenentwurf wird vom Postfachdienst empfangen<br>**•**<br>Prüfen, ob Nachricht syntaktisch korrekt ist|
-|Fehlerfälle|FC-01: Nachrichtenentwurf nicht vollständig übertragen<br>FC-02: Nachricht enthält syntaktische Fehler|
-|**Schritt 11**|<br>**_Nachrichtenentwurf im Postausgang ablegen_**|
-|Kurzbeschreibung|Der Nachrichtenentwurf wird vom Postfachdienst im Postausgang des<br>Absender-Postfaches abgelegt.|
-|Akteure|Postfachdienst Absender|
-|Auslöser|Postfachdienst Absender|
-|Vorbedingung||
-|Input|Nachrichtenentwurf|
-|Ergebnis|Nachrichtenentwurf im Postausgang|
-|Nachbedingung||
-|Ablauf|Nachrichtenentwurf wird im Postausgang des Absender-Postfaches<br>abgelegt.|
+<!-- page: 42 -->
 
+<table><tr><td>Auslöser</td><td>Versanddienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Prüfergebnis, (ursprüngliche) Nachricht</td></tr><tr><td>Ergebnis</td><td>Meldungsnachricht an den Absender versendet</td></tr><tr><td>Nachbedingung</td><td>Anhalten</td></tr><tr><td>Ablauf</td><td>Absender-Adresse aus der ursprünglichen Nachricht ermittelnFalls Absender-Adresse eine System-Adresse ist (d.h. die ursprüngliche Nachricht ist i.d.R. eine Meldungs- oder Bestätigungsnachricht), danndie ursprüngliche Nachricht löschenAnhaltenansonsten:Meldungstext muss das Prüfergebnis und die entsprechende Empfänger-Adresse beinhalten und der Meldungstext muss ermöglichen, die ursprüngliche Nachricht zu referenzieren.Meldungsnachricht erstellen.Keine Versandoptionen werden gesetzt.Element. Nachrichten-Kennung des Absenders.&gt; (Nr. 9) von der ursprünglichen Nachricht in die Meldungsnachricht übernehmen.Prüfung, ob ein Element.&lt;Weiterleitungs-Absender&gt; (Nr. 20) gesetzt ist.Falls ja: Empfänger-Adresse ist auf Weiterleitungs-Absender zu setzen.Falls nein: Empfänger-Adresse ist auf die Absender- bzw. falls angegeben, auf die Antwort-Adresse, der ursprünglichen Nachricht zu setzen.Absender-Adresse ist auf die System-Adresse für Meldungsnachrichten zu setzen.Die Meldungsnachricht wird an den Versanddienst des Absenders übermitteltUrsprüngliche Nachricht, die nicht im Postfach des Empfängers abgelegt werden kann, löschen</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Meldungsnachricht kann nicht versendet werden.</td></tr></table>
 
+Tabelle 6: Schritte zum Transport von Nachrichten durch Versanddienst des Empfängers
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 43 -->
 
-28 
+# 6.5 Empfangen der Nachrichten durch Postfachdienst des Empfängers
 
-6 Funktionale Beschreibung 
+<table><tr><td>Schritt 46</td><td>Nachricht vom Versanddienst Empfänger entgegennehmen</td></tr><tr><td>Kurzbeschreibung</td><td>Die vom Versanddienst des Empfängers übermittelte Nachricht wird vom Postfachdienst des Empfängers entgegengenommen.</td></tr><tr><td>Akteure</td><td>Versanddienst Empfänger, Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Versanddienst Empfänger</td></tr><tr><td>Vorbedingung</td><td>Sicherer Kommunikationskanal zwischen Versanddienst und Postfachdienst des Empfängers</td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Nachricht vom Postfachdienst des Empfängers entgegengenommen</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Nachricht wird vom Postfachdienst Empfänger entgegengenommen.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Nachricht nicht vollständig übertragen.</td></tr><tr><td>Schritt 47</td><td>Von Kopie der Nachrichten Domänen-Verschlüsselung entfernen</td></tr><tr><td>Kurzbeschreibung</td><td>Der Postfachdienst des Empfängers erstellt eine Kopie der empfangenen Nachricht und entfernt von dieser die Domänen-Verschlüsselung.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Entschlüsselte Nachrichten-Kopie</td></tr><tr><td>Nachbedingung</td><td>Spätestens nach Beendigung / Abbruch der Schritte zum „Empfang von Nachrichten durch den Postfachdienst des Empfängers“ muss die entschlüsselte Nachrichten-Kopie gelöscht werden.</td></tr><tr><td>Ablauf</td><td>Kopie der verschlüsselten Nachrichten erstellen und diese entschlüsseln. Hinweis: Im weiteren Verlauf wird bis zur Ablage der Nachricht in das Postfach des Empfänger mit der entschlüsselten Kopie weitergearbeitet (sofern nicht anders angegeben).</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Entschlüsselung konnte nicht durchgeführt werden.</td></tr><tr><td>Schritt 48</td><td>Integritätssicherung prüfen</td></tr><tr><td>Kurzbeschreibung</td><td>Die Integritätsicherung der Nachricht wird geprüft.Bei normalen Nachrichten handelt es sich um einen Hash-Wert.Bei Nachrichten mit der Versandoption „Absenderbestätigt“ und</td></tr></table>
 
-|Fehlerfälle|FC-01: Kapazitätsgrenze des Absender-Postfaches erreicht|
-|---|---|
-|**Schritt 12**|<br>**_Prüfung Absender-Adresse_**|
-|Kurzbeschreibung|Prüfung, ob die im Nachrichtenentwurf angegebene Absender-Adresse dem<br>De-Mail-Konto zugeordnet ist.|
-|Akteure|Postfachdienst Absender, Account-Dienst|
-|Auslöser|Postfachdienst Absender|
-|Vorbedingung||
-|Input|Nachrichtenentwurf|
-|Ergebnis|Ergebnis der Prüfung (ok / nicht ok)|
-|Nachbedingung||
-|Ablauf|**•**<br>Unter Zuhilfenahme des De-Mail-Kontos, an dem der Absender<br>angemeldet ist, werden die dem De-Mail-Konto zugeordneten De-<br>Mail-Adresse ermittelt.<br>**•**<br>Absender-Adresse (Nr. 6) des Nachrichtenentwurfs prüfen, ob diese<br>dem De-Mail-Konto zugeordnet ist.<br>**•**<br>Prüfung, ob die optionale Antwort-Adresse (Nr. 10) eine De-Mail-<br>Adresse ist.|
-|Fehlerfälle|FC-01: Antwort-Adresse ist keine De-Mail-Adresse|
-|**Schritt 13**|**_Entscheidungsknoten: Prüfung OK?_**|
-|Kurzbeschreibung|Ergebnis der Prüfung, ob Absender-Adresse dem De-Mail-Konto des<br>Absenders zugeordnet ist.|
-|ja|Schritt 15|
-|nein|Schritt 14|
-|**Schritt 14**|**_Meldung an Absender_**|
-|Kurzbeschreibung|Der Postfachdienst erzeugt eine Meldung für den Absender, dass in seinem<br>Nachrichtenentwurf eine ihm nicht zugeordnete Absender-Adresse<br>gefunden wurde.|
-|Akteure|Postfachdienst Absender|
-|Auslöser|Postfachdienst Absender|
-|Vorbedingung||
-|Input|Prüfergebnis aus Schritt 12|
-|Ergebnis|Meldung|
-|Nachbedingung|Anhalten|
-|Ablauf|**•**<br>Meldung an den Nutzer<br>**•**<br>Nachrichtenentwurf löschen und aus Postausgang entfernen|
+<!-- page: 44 -->
 
+<table><tr><td></td><td>Bestätigungsnachrichten handelt es sich um eine Signatur.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht, Signatur, Zertifikat (von DMDA des Absender)</td></tr><tr><td>Ergebnis</td><td>Prüfergebnis</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Berechnung des Hash-Wertes und Vergleich mit dem in den Metadaten der Nachricht gespeicherten Hash (Metadaten Nr. 17).Bei Signatur durch DMDA (Metadaten Nr. 17)Mathematische Prüfung der Signatur mit Signaturprüfschlüssel aus ZertifikatPrüfung der Gültigkeit des ZertifikatesPrüfung ZertifikatskettePrüfung Status des ZertifikatesAggregation der Prüfergebnisse</td></tr><tr><td>Fehlerfälle</td><td>FC-01: IntegritätsverletzungFC-02: Zertifikat ungültigFC-03: Der Status des Zertifikates konnte nicht online geprüft werdenFC-04: Keine Signatur bei einer Nachricht mit Versandoption „Absenderbestätigt“</td></tr><tr><td>Schritt 49</td><td>Entscheidungsknoten: Nachsendeauftrag aktiv?</td></tr><tr><td>Kurzbeschreibung</td><td>Überprüfung, ob vom Empfänger ein Nachsendeauftrag1 (an eine andere De-Mail-Adresse) verlangt wurde (siehe Funktion 3 in Abschnitt 7).</td></tr><tr><td>ja</td><td>Schritt 50</td></tr><tr><td>nein</td><td>Schritt 54</td></tr><tr><td>Schritt 50</td><td>Nachricht als Nachsendeauftrag aufbereiten</td></tr><tr><td>Kurzbeschreibung</td><td>Der Empfänger der Nachricht wird an die im Nachsendeauftrag angegebene Adresse umgeschrieben.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td>Nachsendeauftrag ist aktiv</td></tr></table>
 
+1 Von einem Nachsendeauftrag ist eine Weiterleitung (siehe Schritt 71) zu unterscheiden. Bei einem Nachsendeauftrag werden Eingangsbestätigungen erst durch den Postfachdienst ausgestellt, an den der Nachsendeauftrag gerichtet war.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 45 -->
 
-29 
+<table><tr><td>Input</td><td>Nachricht, Nachsendeauftrag</td></tr><tr><td>Ergebnis</td><td>Nachricht mit geänderter Empfänger-Adresse</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Prüfung auf Nachrichten-Schleife (forwarding loop)Empfänger-Adresse aus Nachsendeauftrag ermittelnEmpfänger-Adresse aus Nachsendeauftrag in Element &lt;Empfänger-Adressen für den Transport&gt; (Feld 19) schreiben.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Nachrichten-Schleife entdeckt</td></tr><tr><td>Schritt 51</td><td>Nachrichteninhalt an neuen Empfänger verschlüsseln</td></tr><tr><td>Kurzbeschreibung</td><td>Die Nachricht wird ohne Metadaten an den eigenen und den neuen empfangenden DMDA verschlüsselt (s. a. Schritt 32).</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht, Verschlüsselungsschlüssel des eigenen und des neuen empfangenden DMDA</td></tr><tr><td>Ergebnis</td><td>Verschlüsselte Nachricht</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Nachricht mit Verschlüsselungsschlüssel des eigenen DMDA und des neuen Empfänger-DMDA verschlüsseln.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Verschlüsselung nicht durchführbar</td></tr><tr><td>Schritt 52</td><td>Nachrichten-Kopie ohne Domänen-Verschlüsselung löschen</td></tr><tr><td>Kurzbeschreibung</td><td>Der Postfachdienst löscht die entschlüsselte Kopie der Nachricht.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht ohne Domänen-Verschlüsselung</td></tr><tr><td>Ergebnis</td><td>Entschlüsselte Nachricht ist gelöscht</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Entschlüsselte Nachrichten löschen</td></tr><tr><td>Fehlerfälle</td><td></td></tr><tr><td>Schritt 53</td><td>Nachricht an neuen Empfänger versenden</td></tr><tr><td>Kurzbeschreibung</td><td>Die Nachricht wird über eigenen Versanddienst zum neuen Empfänger versendet.</td></tr></table>
 
-6 Funktionale Beschreibung 
+<!-- page: 46 -->
 
-|Fehlerfälle|FC-01: Meldung konnte nicht abgesendet/dargestellt werden.|
-|---|---|
-|**Schritt 15**|<br>**_Prüfung der Empfänger-Adressen_**|
-|Kurzbeschreibung|Prüfung des Nachrichtenentwurfs, ob die dort eingetragenen Empfänger-<br>Adressen De-Mail-Adressen sind.|
-|Akteure|Postfachdienst Absender|
-|Auslöser|Postfachdienst Absender|
-|Vorbedingung|Es sind Empfänger im Nachrichtenentwurf angegeben.|
-|Input|Nachrichtenentwurf|
-|Ergebnis|Ergebnis der Prüfung (ok / nicht ok)|
-|Nachbedingung||
-|Ablauf|Prüfen, ob jede Empfänger-Adresse eine De-Mail-Adresse ist|
-|Fehlerfälle||
-|**Schritt 16**|**_Entscheidungsknoten: Prüfung OK?_**|
-|Kurzbeschreibung|Ergebnis der Empfänger-Adressen-Prüfung auswerten|
-|ja|Schritt 18|
-|nein|Schritt 17|
-|**Schritt 17**|**_Meldung an Absender_**|
-|Kurzbeschreibung|Der Postfachdienst erzeugt eine Meldung für den Absender, dass in seinem<br>Nachrichtenentwurf Empfänger außerhalb von De-Mail adressiert sind.|
-|Akteure|Postfachdienst Absender|
-|Auslöser|Postfachdienst Absender|
-|Vorbedingung||
-|Input|Prüfergebnis aus Schritt 15|
-|Ergebnis|Meldung|
-|Nachbedingung|Anhalten|
-|Ablauf|**•**<br>Meldung an den Nutzer<br>**•**<br>Nachrichtenentwurf löschen und aus Postausgang entfernen|
-|Fehlerfälle|FC-01: Meldung konnte nicht abgesendet/dargestellt werden|
-|**Schritt 18**|<br>**_Aktuelles Authentisierungsniveau des Absenders ermitteln_**|
-|Kurzbeschreibung|Das aktuelle Authentisierungsniveau des Absenders wird ermittelt.|
-|Akteure|Postfachdienst Absender, Account-Dienst|
-|Auslöser|Postfachdienst Absender|
-|Vorbedingung||
+<table><tr><td>Akteure</td><td>Postfachdienst Empfänger, Versanddienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td>Sicherer Kommunikationskanal zwischen Postfachdienst Empfänger und Versanddienst Empfänger</td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Nachricht an Versanddienst Empfänger versendet</td></tr><tr><td>Nachbedingung</td><td>Aufgrund des Nachsendeauftrags darf der Versanddienst keine Versandbestätigung ausstellen.Anhalten</td></tr><tr><td>Ablauf</td><td>Nachricht an den neuen Empfänger ohne weitere Änderungen in den Metadaten versendenHinweis: Eine ggf. angeforderte Versandbestätigung des ursprünglichen Absenders wird an dieser Stelle nicht ausgestellt.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Versanddienst hat Nachricht nicht vollständig angenommen.</td></tr><tr><td>Schritt 54</td><td>Auf Schadsoftware prüfen</td></tr><tr><td>Kurzbeschreibung</td><td>Nachricht wird auf Schadsoftware geprüft.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger, Schadsoftware-Dienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Nachricht auf Schadsoftware geprüft</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Wenn Nachricht nicht Ende-zu-Ende-verschlüsselt, Nachricht an Schadsoftware-Dienst übergeben (s. a. Funktion 2, Abschnitt 7)</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Schadsoftware-Prüfung konnte nicht durchgeführt werden.FC-02: Nachricht für Empfänger verschlüsselt, nicht prüfbar.</td></tr><tr><td>Schritt 55</td><td>Entscheidungsknoten: Schadsoftware-Prüfung OK?</td></tr><tr><td>Kurzbeschreibung</td><td>Ergebnis der Schadsoftware-Prüfung auswerten</td></tr><tr><td>ja</td><td>Schritt 58</td></tr><tr><td>nein</td><td>Schritt 56</td></tr><tr><td>Schritt 56</td><td>Meldungs-/Bestätigungnachricht über gefundene Schadsoftware versenden</td></tr><tr><td>Kurzbeschreibung</td><td>Der Postfachdienst versendet eine Meldungsnachricht über gefundene Schadsoftware an den Absender und Empfänger. Bei Nachrichten, die eine Versand- und/oder Eingangsbestätigung angefordert haben, wird anstelle</td></tr></table>
 
+<!-- page: 47 -->
 
+<table><tr><td></td><td>der einfachen Meldungsnachricht eine Schadsoftware-Bestätigungsnachricht an den Absender und Empfänger gesendet.In der Schadsoftware-Meldungs- oder Bestätigungsnachricht wird zum Ausdruck gebracht, dass eine Kenntnisnahme aufgrund der enthaltenen Schadsoftware ggf. nicht möglich ist.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht, Ergebnis</td></tr><tr><td>Ergebnis</td><td>Meldung und/oder Bestätigung über gefundene Schadsoftware erstellt und versendet</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Prüfung, ob Nachricht eine Versand-, Eingangs- und/oder Abholbestätigung erfordertFalls nein:Eine Meldungsnachricht an den Absender (oder falls angegeben an dessen Antwort-Adresse) und den Empfänger der ursprünglichen Nachricht erzeugen, dass die empfangene Nachricht Schadsoftware enthält.Element. Nachrichten-Kennung des Absenders. (Nr. 9) von der ursprünglichen Nachricht in die Meldungsnachricht übernehmenMeldung versenden/darstellenFalls ja:Schadsoftware-Bestätigung erzeugen mit dem expliziten Hinweis, dass für die betreffende Nachricht eine Versand-, Eingangs-und/oder Abholbestätigung angefordert worden ist.Schadsoftware-Bestätigung um den Hinweis ergänzen, dass aufgrund der gefundenen Schadsoftware nicht von einer Kenntnisnahme der Nachricht durch den Empfänger ausgegangen werden kein.Die Bestätigung ist mit einer qualifizierten elektronischen Signatur zu signieren.Bestätigungsnachricht auf Grundlage der Schadsoftware-Bestätigung erstellenKeine Versandoptionen werden gesetztElement. Nachrichten-Kennung des Absenders. (Nr. 9) von der ursprünglichen Nachricht in die Schadsoftware-Bestätigungsnachricht übernehmen.</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 48 -->
 
-30 
+<table><tr><td></td><td>○ Empfänger-Adresse ist auf den Absender der ursprünglichen Nachricht zu setzen (mit Absender- oder falls angegeben mit seiner Antwort-Adresse)○ In Kopie (Carbon Copy, CC) ist der Empfänger der ursprünglichen Nachricht zu setzen○ Absender-Adresse ist auf die System-Adresse des DMDA für Schadsoftware-Warnung zu setzen• Die Bestätigungsnachricht versenden</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Meldung konnte nicht abgesendet/dargestellt werden.FC-02: Signatur konnte nicht erstellt werden.FC-03: Bestätigungsnachricht konnte nicht versendet werden.</td></tr><tr><td>Schritt 57</td><td>Nachricht mit Schadsoftware löschen</td></tr><tr><td>Kurzbeschreibung</td><td>Der Postfachdienst löscht die Nachricht mit der gefundenen Schadsoftware.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht mit Schadsoftware</td></tr><tr><td>Ergebnis</td><td>Nachricht ist gelöscht</td></tr><tr><td>Nachbedingung</td><td>Anhalten</td></tr><tr><td>Ablauf</td><td>Der Postfachdienst löscht die Nachricht mit der gefundenen Schadsoftware.</td></tr><tr><td>Fehlerfälle</td><td></td></tr><tr><td>Schritt 58</td><td>Entscheidungsknoten: Versandoption „Persönlich“ oder Abholbestätigung?</td></tr><tr><td>Kurzbeschreibung</td><td>Metadaten der Nachricht auswerten, ob die Versandoption „Persönlich“ oder „Abholbestätigung“ gewählt wurde.</td></tr><tr><td>ja</td><td>Schritt 59</td></tr><tr><td>nein</td><td>Schritt 60</td></tr><tr><td>Schritt 59</td><td>Meldung an Empfänger versenden</td></tr><tr><td>Kurzbeschreibung</td><td>Der Postfachdienst des Empfängers kann eine Meldung mit der Information für den Empfänger erstellen, dass für ihn eine (andere) Nachricht mit der Versandoption „Persönlich“ oder „Abholbestätigung“ vorliegt, die zum Abruf und zum Lesen das Authentisierungsniveau „hoch“ erfordert. Die Abholbestätigung hat die höhere Priorität, wenn beide Versandoptionen gewählt wurden.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr></table>
 
-6 Funktionale Beschreibung 
+<!-- page: 49 -->
 
-|Input|Nutzer-Kennung des De-Mail-Kontos, Nachrichtenentwurf|
-|---|---|
-|Ergebnis|Aktuelles Authentisierungsniveau des Absenders|
-|Nachbedingung||
-|Ablauf|**•**<br>De-Mail-Konto ermitteln<br>**•**<br>Anfrage an Account-Dienst, welches aktuelle<br>Authentisierungsniveau der Absender besitzt|
-|Fehlerfälle||
-|**Schritt 19**|**_Entscheidungsknoten: Authentisierungsniveau für Versandoptionen OK?_**|
-|Kurzbeschreibung|Wert für Versandoption „Absenderbestätigt“ aus Metadaten des<br>Nachrichtenentwurfs ermitteln<br>Wert für Versandoption „Persönlich“ aus Metadaten des<br>Nachrichtenentwurfs ermitteln<br>Wert für Versandoption „Abholbestätigung“ aus Metadaten des<br>Nachrichtenentwurfs ermitteln<br>Prüfung, ob die Versandoption „Abholbestätigung“, „Absenderbestätigt“<br>und/oder „Persönlich“ im Nachrichtenentwurf gewählt wurde und ob in<br>diesem Fall das Authentisierungsniveau des Absenders „hoch“ist.|
-|ja|Schritt 21|
-|nein|Schritt 20|
-|**Schritt 20**|**_Meldung an Absender: „Versandoptionen ‚Abholbestätigung’,_**<br>**_‚Absenderbestätigt’ und ‚Persönlich’ erfordern  Authentisierungsniveau_**<br>**_‚hoch’“_**|
-|Kurzbeschreibung|Der Postfachdienst erzeugt eine Meldung für den Absender mit der<br>Aufforderung, sich mit Authentisierungsniveau „hoch“ am De-Mail-Konto<br>anzumelden.|
-|Akteure|Postfachdienst Absender|
-|Auslöser|Postfachdienst Absender|
-|Vorbedingung|Prüfung Versandoption „Abholbestätigung“, „Absenderbestätigt“ /<br>„Persönlich“nicht ok|
-|Input|Nachrichtenentwurf|
-|Ergebnis|Meldung|
-|Nachbedingung|Anhalten|
-|Ablauf|**•**<br>Meldung an den Nutzer<br>**•**<br>Nachrichtenentwurf löschen und aus Postausgang entfernen|
-|Fehlerfälle|FC-01: Meldung konnte nicht abgesendet/dargestellt werden|
-|**Schritt 21**|<br>**_Entscheidungsknoten: Prüfung, ob Pseudonym-Adresse als Absender_**|
+<table><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td></td></tr><tr><td>Ergebnis</td><td>Meldung an den Empfänger versendet</td></tr><tr><td>Nachbedingung</td><td>Anhalten</td></tr><tr><td>Ablauf</td><td>Meldung erstellen.Informationstext einfügen, dass eine Nachricht vorliegt und mit dem Authentisierungsniveau „hoch“ abgerufen werden muss. Bei Nachrichten, für die eine Versand- und/oder eine Eingangsbestätigung angefordert worden ist, ist explizit darauf hinzuweisen.Die Meldung an den Empfänger versenden.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Meldung kann nicht versendet werden.</td></tr><tr><td>Schritt 60</td><td>Entscheidungsknoten: Spezieller Nachrichten-Typ?</td></tr><tr><td>Kurzbeschreibung</td><td>Feststellen, ob Nachricht ein spezieller Nachrichten-Typ (Metadaten Nr. 16) ist, um Validitätsprüfungen durchzuführen.Hinweis: Dieser Schritt, Schritt 61 und Schritt 62 sind optional und können – müssen jedoch nicht – vom DMDA angeboten werden.</td></tr><tr><td>ja</td><td>Schritt 61</td></tr><tr><td>nein</td><td>Schritt 63</td></tr><tr><td>Schritt 61</td><td>Validitätsprüfung für spezielle Nachrichten-Typen durchführen</td></tr><tr><td>Kurzbeschreibung</td><td>Der Postfachdienst führt für spezielle Nachrichten-Typen2 eine Validitätsprüfung durch. Der Nachrichten-Typ ist in den Metadaten (Nr. 16) einer Nachricht definiert.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td>Spezieller Nachrichten-Typ</td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Prüfprotokoll der Validitätsprüfung</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Bei Bestätigungsnachrichten:Prüfung, ob Nachrichten-spezifische Absender-Adresse des DMDA für Versand-, Eingangs- und Abholbestätigung verwendet wurde.Prüfung, ob Aussteller der Bestätigung auch zum Absender der</td></tr></table>
 
+2 Andere De-Mail-Dienste können neue Nachrichten-Typen definieren und damit auch neue spezifische Validitätsprüfungen für diesen Schritt erfordern.
 
+<!-- page: 50 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td></td><td>Nachricht passt.Bei Meldungsnachrichten:Prüfung, ob Nachrichten-spezifische Absender-Adresse verwendet wurde.Prüfung, ob Aussteller der Meldung auch zum Absender der Nachricht passt.</td></tr><tr><td>Fehlerfälle</td><td></td></tr><tr><td>Schritt 62</td><td>Ergebnis der Prüfung als Meldung versenden</td></tr><tr><td>Kurzbeschreibung</td><td>Das Ergebnis (Prüfprotokoll) der Validitätsprüfung wird als Meldung an den Empfänger versendet.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht, Prüfprotokoll der Validitätsprüfung</td></tr><tr><td>Ergebnis</td><td>Prüfprotokoll als Meldung an Empfänger versendet</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Aus dem Protokoll der Validitätsprüfung eine Meldung erzeugen.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Die Meldung konnte nicht versendet werden.</td></tr><tr><td>Schritt 63</td><td>Nachricht signiert und nicht verschlüsselt?</td></tr><tr><td>Kurzbeschreibung</td><td>Feststellen, ob die Nachricht oder Nachrichtenanhänge durch den Absender qualifiziert signiert wurden und nicht verschlüsselt sind.Hinweis:Dieser Schritt, Schritt 64 und Schritt 65 sind optional und können aber vom DMDA angeboten werden.</td></tr><tr><td>ja</td><td>Schritt 64</td></tr><tr><td>nein</td><td>Schritt 66</td></tr><tr><td>Schritt 64</td><td>Signatur- und Zertifikatsprüfung für Anhänge durchführen</td></tr><tr><td>Kurzbeschreibung</td><td>Der Postfachdienst führt eine Prüfung der qualifizierten Signatur(en) sowie des Zertifikates für Nachrichtenanhänge durch.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td>Nachricht qualifiziert signiert und nicht verschlüsselt</td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Prüfprotokoll der Signatur- und Zertifikatsprüfung</td></tr><tr><td>Nachbedingung</td><td></td></tr></table>
 
-31 
+<!-- page: 51 -->
 
-## 6 Funktionale Beschreibung 
+<table><tr><td>Ablauf</td><td>Mathematische Prüfung der qualifizierten Signatur(en) mit Signaturprüfschlüssel aus ZertifikatPrüfung der Gültigkeit des ZertifikatesPrüfung ZertifikatskettePrüfung Status des ZertifikatesPrüfergebnisse zusammenfassen in Prüfprotokoll</td></tr><tr><td>Fehlerfälle</td><td>FC-01: IntegritätsverletzungFC-02: Zertifikat ungültigFC-03: Der Status des Zertifikates konnte nicht online geprüft werden</td></tr><tr><td>Schritt 65</td><td>Ergebnis der Prüfung als Meldung versenden</td></tr><tr><td>Kurzbeschreibung</td><td>Das Ergebnis (Prüfprotokoll) der Signatur- und Zertifikatsprüfung wird als Meldung an den Empfänger versendet.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht, Prüfprotokoll</td></tr><tr><td>Ergebnis</td><td>Prüfprotokoll als Meldung versendet.</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Aus dem Protokoll der Signatur- und Zertifikatsprüfung eine Meldung erzeugen.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Meldung kann nicht versendet werden.</td></tr><tr><td>Schritt 66</td><td>Nachricht mit Domänen-Sicherung ins Postfach des Empfängers ablegen</td></tr><tr><td>Kurzbeschreibung</td><td>Der Postfachdienst des Empfängers legt die empfangene Nachricht verschlüsselt ins Postfach des Empfängers ab.Hinweis: Ab diesem Schritt ist die Nachricht im Eingangsbereich des Empfängers.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht mit Domänen-Sicherung</td></tr><tr><td>Ergebnis</td><td>Nachricht im Postfach des Empfängers abgelegt</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Nachricht mit der nicht entfernten Domänen-Verschlüsselung im Postfach des Empfängers ablegen</td></tr></table>
 
-||**_gewählt und Versandoption „Absenderbestätigt“?_**|
-|---|---|
-|Kurzbeschreibung|Wert für Versandoption „Absenderbestätigt“ aus Metadaten des<br>Nachrichtenentwurfs ermitteln<br>Wert für Absenderadresse aus Metadaten des Nachrichtenentwurfs<br>ermitteln<br>Prüfung, ob Pseudonym-Adresse als Absender gewählt und Versandoption<br>„Absenderbestätigt“?|
-|ja|Schritt 22|
-|nein|Schritt 23|
-|**Schritt 22**|**_Meldung an Absender: Versandoption „Absenderbestätigt“ kann nicht in_**<br>**_Kombination mit einer Pseudonymadresse verwendet werden._**|
-|Kurzbeschreibung|Der Postfachdienst erzeugt eine Meldung für den Absender mit dem<br>Hinweis, dass die Versandoption „Absenderbestätigt“ nicht in Kombination<br>mit einer Pseudonymadresse verwendet werden kann.|
-|Akteure|Postfachdienst Absender|
-|Auslöser|Postfachdienst Absender|
-|Vorbedingung|Pseudonym-Adresse als Absender gewählt und Versandoption<br>„Absenderbestätigt“|
-|Input|Nachrichtenentwurf|
-|Ergebnis|Meldung|
-|Nachbedingung|Anhalten|
-|Ablauf|**•**<br>Meldung an den Nutzer<br>**•**<br>Nachrichtenentwurf löschen und aus Postausgang entfernen|
-|Fehlerfälle|FC-01: Meldung konnte nicht abgesendet/dargestellt werden|
-|**Schritt 23**|<br>**_Prüfung der Berechtigung zur Nutzung Versandoption_**<br>**_„Abholbestätigung“_**|
-|Kurzbeschreibung|Prüfung des Nachrichtenentwurfs, ob eine Berechtigung zur Nutzung der<br>Versandoption Abholbestätigung für den Nutzer besteht|
-|Akteure|Postfachdienst Absender, Account-Dienst|
-|Auslöser|Postfachdienst Absender|
-|Vorbedingung|Es ist die Versandoption „Abholbestätigung“ im Nachrichtenentwurf<br>angegeben.|
-|Input|Nachrichtenentwurf|
-|Ergebnis|Ergebnis der Prüfung (ok / nicht ok)|
-|Nachbedingung||
+<!-- page: 52 -->
 
+<table><tr><td></td><td>Aufruf Funktion 11 (siehe Abschnitt 7) zur automatischen Sortierung von NachrichtenOptional: Meldung versenden, dass eine neue Nachricht eingetroffen ist3</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Nachricht kann nicht ins Postfach des Empfängers abgelegt werden</td></tr><tr><td>Schritt 67</td><td>Prüfung, ob Eingangsbestätigung erstellt werden soll</td></tr><tr><td>Kurzbeschreibung</td><td>Metadaten der Nachricht auswerten, ob eine Eingangsbestätigung angefordert wurde. Im Rahmen von automatisierten Weiterleitungen (siehe Schritt 70) darf keine erneute Eingangsbestätigung erstellt werden, da eine Eingangsbestätigung nur vom ursprünglichen Empfänger verschickt werden soll.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Eingangsbestätigung erstellen / nicht erstellen</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Wert für Versandoption „Eingangsbestätigung“ ermittelnPrüfung, ob das Elemente &lt;Weiterleitungs-Absender&gt; (Nr.) und gesetzt ist, dann handelt es sich um eine weitergeleitete Nachricht und es wird keine Eingangsbestätigung erstellen</td></tr><tr><td>Fehlerfälle</td><td></td></tr><tr><td>Schritt 68</td><td>Entscheidungsknoten: Eingangsbestätigung?</td></tr><tr><td>Kurzbeschreibung</td><td>Metadaten der Nachricht auswerten, ob eine Eingangsbestätigung gewünscht wird.</td></tr><tr><td>Ja</td><td>Schritt 69</td></tr><tr><td>Nein</td><td>Schritt 71</td></tr><tr><td>Schritt 69</td><td>Eingangsbestätigung erstellen</td></tr><tr><td>Kurzbeschreibung</td><td>Vom Postfachdienst des Empfängers wird eine Eingangsbestätigung erstellt.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht ohne Domänen-Verschlüsselung</td></tr><tr><td>Ergebnis</td><td>Eingangsbestätigung</td></tr></table>
 
+3 Diese Meldung kann bspw. genutzt werden, um den Nutzer auf seinen Wunsch hin über den Eingang neuer Nachrichten mittels SMS zu informieren.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 53 -->
 
-32 
+<table><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Berechnung des Hash-Wertes und Vergleich mit dem in den Metadaten der Nachricht gespeicherten (Metadatum Nr. 17)4.Falls Vergleich der Hash-Werte OK:Eingangsbestätigung erstellen (siehe Abschnitt 5.2).Die Bestätigung ist mit einer qualifizierten elektronischen Signatur zu signieren.Falls Vergleich der Hash-Werte nicht OK:Es ist eine Meldung an den Empfänger und Absender der Nachricht zu übermitteln.Die Meldung ist mit einer qualifizierten elektronischen Signatur zu signieren.Bestätigungsnachricht auf Grundlage der Eingangsbestätigung erstellen.Es werden keine Versandoptionen gesetzt, nur falls in der ursprünglichen Nachricht die Versandoption „Persönlich“ gesetzt war, wird auch die Bestätigungsnachricht mit der Versandoption „Persönlich“ versendet.Element &lt;Nachrichten-Kennung des Absenders&gt; (Nr. 9) von der ursprünglichen Nachricht in die Bestätigungsnachricht übernehmen.Die Empfänger-Adresse ist auf die Absender- bzw. falls angegeben, auf die Antwort-Adresse, der ursprünglichen Nachricht zu setzen.In Kopie (Carbon Copy, CC) ist der Empfänger der ursprünglichen Nachricht zu setzen.Absender-Adresse ist auf die System-Adresse des DMDA für Eingangsbestätigungen zu setzen.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Berechneter Hash-Wert stimmt nicht mit dem in den Metadaten gespeicherten Hash-Wert überein.FC-02: Keine Signaturerstellung möglich.</td></tr><tr><td>Schritt 70</td><td>Bestätigungsnachricht an Absender und Empfänger versenden</td></tr><tr><td>Kurzbeschreibung</td><td>Die Bestätigungsnachricht wird an den Absender und den Empfänger der Nachricht versendet.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr></table>
 
-6 Funktionale Beschreibung 
+4 Eine Prüfung des Hash-Wertes erfolgt auch bereits in Schritt 48. Das Ergebnis dieser Berechnung kann verwendet werden.
 
-|Ablauf|Prüfen, ob die Nutzung der Versandoption „Abholbestätigung“ durch den<br>Nutzer möglich ist (vgl. [TR DM ACM FU])|
-|---|---|
-|Fehlerfälle||
-|**Schritt 24**|**_Entscheidungsknoten: Berechtigung zur Nutzung der Versandoption_**<br>**_„Abholbestätigung“ OK?_**|
-|Kurzbeschreibung|Ergebnis der Berechtigung zur Nutzung der Versandoption<br>„Abholbestätigung“auswerten.|
-|ja|Schritt 26|
-|nein|Schritt 25|
-|**Schritt 25**|**_Meldung an Absender: „Versandoption ‚Abholbestätigung’ nicht_**<br>**_gestattet_**|
-|Kurzbeschreibung|Der Postfachdienst erzeugt eine Meldung für den Absender, dass die<br>Nutzung der Versandoption „Abholbestätigung“ aufgrund der<br>Berechtigungen nicht möglich ist|
-|Akteure|Postfachdienst Absender|
-|Auslöser|Postfachdienst Absender|
-|Vorbedingung|Berechtigung zur Nutzung der Versandoption „Abholbestätigung“nicht OK|
-|Input|Nachrichtenentwurf|
-|Ergebnis|Meldung|
-|Nachbedingung|Anhalten|
-|Ablauf|**•**<br>Meldung an den Nutzer<br>**•**<br>Nachrichtenentwurf löschen und aus Postausgang entfernen|
-|Fehlerfälle|FC-01: Meldung konnte nicht abgesendet/dargestellt werden|
-|**Schritt 26**|<br>**_Auf Nachrichtenbegrenzung und Schadsoftware prüfen_**|
-|Kurzbeschreibung|Hat der Absender sich nur mit dem Authentisierungsniveau „normal“ am<br>Postfachdienst angemeldet, so kann er nur eine begrenzte Anzahl von<br>Nachrichten in einem bestimmten Zeitraum versenden (vgl. 3.1.1.1)<br>Danach erfolgt eine Prüfung auf Schadsoftware.|
-|Akteure|Postfachdienst Absender, Account-Dienst, Schadsoftware-Dienst|
-|Auslöser|Postfachdienst Absender|
-|Vorbedingung|Prüfung der Berechtigung bei Nutzung der Versandoption<br>„Abholbestätigung“OK|
-|Input|Nachrichtenentwurf|
-|Ergebnis|Ergebnis der Schadsoftware-Prüfung|
-|Nachbedingung||
+<!-- page: 54 -->
 
+<table><tr><td>Input</td><td>Eingangsbestätigung</td></tr><tr><td>Ergebnis</td><td>Bestätigungsnachricht versendet</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Die Bestätigungsnachricht versenden.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Nachricht kann nicht versendet werden.</td></tr><tr><td>Schritt 71</td><td>Entscheidungsknoten: Weiterleitung aktiv?</td></tr><tr><td>Kurzbeschreibung</td><td>Überprüfung, ob vom Empfänger eine automatische Weiterleitung5 aktiviert wurde (siehe Funktion 8 in Abschnitt 7).</td></tr><tr><td>Ja</td><td>Schritt 72</td></tr><tr><td>Nein</td><td>Schritt 75</td></tr><tr><td>Schritt 72</td><td>Nachricht zur Weiterleitung aufbereiten</td></tr><tr><td>Kurzbeschreibung</td><td>Der Empfänger der Nachricht wird an die im Weiterleitungsauftrag angegebene Adresse umgeschrieben.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td>Weiterleitung ist aktiv</td></tr><tr><td>Input</td><td>Nachricht, Weiterleitungsauftrag</td></tr><tr><td>Ergebnis</td><td>Nachricht mit geänderter Empfänger-Adresse</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Prüfung auf Nachrichten-Schleife (forwarding loop).Wird eine Nachrichtenschleife festgestellt, wird die Nachricht nicht weitergeleitet.Empfänger-Adresse aus Weiterleitungsauftrag in Element &lt;Empfänger-Adressen für den Transport&gt; (Nr. 19) schreiben.In Element &lt;Weiterleitungs-Absender&gt; (Nr. 20) die aktuelle De-Mail-Adresse des Empfängers schreiben.Hinweis: Alle anderen Metadaten bleiben erhalten. Insbesondere erfolgt keine erneute Integritätssicherung.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Nachrichten-Schleife entdeckt.</td></tr><tr><td>Schritt 73</td><td>Nachrichteninhalt an neuen Empfänger verschlüsseln</td></tr><tr><td>Kurzbeschreibung</td><td>Die Nachricht wird ohne Metadaten an den neuen Empfänger-DMDA verschlüsselt (s. a. Schritt 32).</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr></table>
 
+5 Weiterleitungen sind von Nachsendeaufträgen zu unterscheiden (siehe 6.5).
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 55 -->
 
-33 
+<table><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht, Verschlüsselungsschlüssel des neuen Empfänger-DMDA</td></tr><tr><td>Ergebnis</td><td>Verschlüsselte Nachricht</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Nachricht mit Verschlüsselungsschlüssel des eigenen DMDA und des neuen Empfänger-DMDA verschlüsseln</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Verschlüsselung nicht durchführbar</td></tr><tr><td>Schritt 74</td><td>Nachricht an neuen Empfänger versenden</td></tr><tr><td>Kurzbeschreibung</td><td>Die Nachricht wird über eigenen Versanddienst an neuen Empfänger versendet.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger, Versanddienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td>Sicherer Kommunikationskanal zwischen Postfachdienst Empfänger und Versanddienst Empfänger aufgebaut</td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Nachricht an Versanddienst Empfänger versendet</td></tr><tr><td>Nachbedingung</td><td>Aufgrund der Weiterleitung darf der Versanddienst keine neue Versandbestätigung ausstellen.</td></tr><tr><td>Ablauf</td><td>Nachricht an den neuen Empfänger versenden.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Versanddienst hat Nachricht nicht vollständig angenommen.</td></tr><tr><td>Schritt 75</td><td>Nachrichten-Kopie ohne Domänen-Verschlüsselung löschen</td></tr><tr><td>Kurzbeschreibung</td><td>Der Postfachdienst löscht die entschlüsselte Kopie der Nachricht.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht ohne Domänen-Verschlüsselung</td></tr><tr><td>Ergebnis</td><td>Entschlüsselte Nachricht ist gelöscht</td></tr><tr><td>Nachbedingung</td><td>Anhalten</td></tr><tr><td>Ablauf</td><td>Entschlüsselte Nachrichten löschen.</td></tr><tr><td>Fehlerfälle</td><td></td></tr></table>
 
-6 Funktionale Beschreibung 
+Tabelle 7: Schritte zum Empfangen der Nachrichten
 
-|Ablauf|**•**<br>Falls Authentisierungsniveau des Absenders „normal“, dann<br>**◦**<br>Anzahl der versendeten Nachrichten für den vergangenen<br>Zeitraum bestimmen,<br>**◦**<br>Prüfen, ob noch weitere Nachrichten mit<br>Authentisierungsniveau „normal“ verschickt werden können<br>(vgl. Abschnitt 3.1.1.1).<br>**•**<br>Nachrichtenentwurf an Schadsoftware-Dienst übergeben (s. a.<br>Funktion 2, Abschnitt 7).|
-|---|---|
-|Fehlerfälle|FC-01: Nachrichtenentwurf nicht prüfbar|
-|**Schritt 27**|<br>**_Entscheidungsknoten: Prüfung OK?_**|
-|Kurzbeschreibung|Ergebnis der Schadsoftware-Prüfung auswerten|
-|ja|Schritt 29|
-|nein|Schritt 28|
-|**Schritt 28**|**_Meldung an Absender_**|
-|Kurzbeschreibung|Der Postfachdienst erzeugt eine Meldung dass<br>**•**<br>zum aktuellen Zeitpunkt keine Nachrichten mit<br>Authentisierungsniveau „normal“ versenden darf oder<br>**•**<br>in seinem Nachrichtenentwurf Schadsoftware gefunden wurde.|
-|Akteure|Postfachdienst Absender|
-|Auslöser|Postfachdienst Absender|
-|Vorbedingung|Schadsoftware-Prüfung durchgeführt|
-|Input|Ergebnis der Schadsoftware-Prüfung|
-|Ergebnis|Meldung|
-|Nachbedingung|Anhalten|
-|Ablauf|**•**<br>Meldung an den Nutzer<br>**•**<br>Die Nachricht ist in einen dafür vorgesehenen Ordner zu<br>verschieben oder der Nachrichtenentwurf ist zu löschen und aus<br>dem Postausgang zu entfernen|
-|Fehlerfälle|FC-01: Meldung konnte nicht abgesendet/dargestellt werden|
-|**Schritt 29**|<br>**_Metadaten setzen und Integrität sichern_**|
-|Kurzbeschreibung|Die Metadaten in dem Nachrichtenentwurf, die nicht durch den Nutzer<br>vorgegeben werden, werden durch den Postfachdienst ausgefüllt.<br>Anschließend wird der Hash-Wert zum Nachrichtenentwurf berechnet und<br>in den Metadaten gespeichert.|
-|Akteure|Postfachdienst Absender, Zeitdienst, Account-Dienst|
-|Auslöser|Postfachdienst Absender|
+<!-- page: 56 -->
 
+6.6 Abrufen der Nachrichten durch Empfänger
 
+<table><tr><td>Schritt 76</td><td>Empfänger greift auf Postfachdienst zu</td></tr><tr><td>Kurzbeschreibung</td><td>Der Empfänger greift auf den Postfachdienst zu, um eingegangene Nachrichten abzurufen.</td></tr><tr><td>Akteure</td><td>Empfänger, Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Empfänger</td></tr><tr><td>Vorbedingung</td><td>Empfänger an seinem De-Mail-Konto angemeldetSicherer Kommunikationskanal aufgebaut</td></tr><tr><td>Input</td><td></td></tr><tr><td>Ergebnis</td><td>Postfachdienst geöffnet</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>- Autorisierung des Empfängers prüfen.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Nutzer nicht am De-Mail-Konto angemeldet.FC-02: Empfänger nicht autorisiert, Nachrichten abzurufen.</td></tr><tr><td>Schritt 77</td><td>Aktuelles Authentisierungsniveau des Empfängers ermitteln</td></tr><tr><td>Kurzbeschreibung</td><td>Das aktuelle Authentisierungsniveau des Empfängers wird ermittelt.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger, Account-Dienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nutzer-Kennung des De-Mail-Kontos</td></tr><tr><td>Ergebnis</td><td>Aktuelles Authentisierungsniveau</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>De-Mail-Konto ermitteln.Anfrage an Account-Dienst, welches aktuelle Authentisierungsniveau der Empfänger besitzt.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Account-Dienst nicht erreichbar.</td></tr><tr><td>Schritt 78</td><td>Entscheidungsknoten: Aktuelles Authentisierungsniveau „hoch“</td></tr><tr><td>Kurzbeschreibung</td><td>Prüfen, ob das aktuelle Authentisierungsniveau des Empfängers „hoch“ ist.</td></tr><tr><td>ja</td><td>Schritt 79</td></tr><tr><td>nein</td><td>Schritt 80</td></tr><tr><td>Schritt 79</td><td>Alle Nachrichten zum Abruf anbieten</td></tr><tr><td>Kurzbeschreibung</td><td>Alle Nachrichten werden zum Abruf angeboten.</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 57 -->
 
-34 
+<table><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Liste aller Nachrichten</td></tr><tr><td>Ergebnis</td><td>Alle vorhandenen Nachrichten aufgelistet.</td></tr><tr><td>Nachbedingung</td><td>Schritt 81</td></tr><tr><td>Ablauf</td><td>Nachrichten auflisten</td></tr><tr><td>Fehlerfälle</td><td></td></tr><tr><td>Schritt 80</td><td>Nur Nachrichten mit Authentisierungsniveau-Empfänger &lt; „hoch“ zum Abruf anbieten</td></tr><tr><td>Kurzbeschreibung</td><td>Nur Nachrichten, die mit Authentisierungsniveau “normal“ gelesen werden dürfen, werden zum Abruf angeboten (d.h. keine Nachrichten mit der Versandoption „Persönlich“ und „Abholbestätigung“).</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Liste aller Nachrichten</td></tr><tr><td>Ergebnis</td><td>Alle vorhandenen Nachrichten mit Authentisierungsniveau-Empfänger &lt; „hoch“ aufgelistet</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Nur Nachrichten anzeigen, für die die Versandoption „Persönlich“ und Abholbestätigung“ nicht gewählt wurden.Falls Nachrichten vorhanden sind, die nur mit Authentifizierungsniveau „hoch“ einsehbar sind, wird mit einer Meldung auf diese Tatsache hingewiesen.</td></tr><tr><td>Fehlerfälle</td><td></td></tr><tr><td>Schritt 81</td><td>Nachrichten auswählen</td></tr><tr><td>Kurzbeschreibung</td><td>Der Empfänger wählt eine oder mehrere Nachrichten zum Abruf aus.</td></tr><tr><td>Akteure</td><td>Empfänger, Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Empfänger</td></tr><tr><td>Vorbedingung</td><td>Liste von auswählbaren Nachrichten</td></tr><tr><td>Input</td><td>Nachrichtenliste</td></tr><tr><td>Ergebnis</td><td>Ausgewählte Nachrichten</td></tr><tr><td>Nachbedingung</td><td></td></tr></table>
 
-6 Funktionale Beschreibung 
+<!-- page: 58 -->
 
-|Vorbedingung||
-|---|---|
-|Input|Nachrichtentwurf|
-|Ergebnis|Aktuelle Metadaten in der Nachricht gesetzt|
-|Nachbedingung||
-|Ablauf|Falls Empfänger mit BCC adressiert werden, müssen in diesem Schritt<br>a) die BCC-Empfänger-Adressen aus Element <Empfänger-<br>Adresse(n)> (Nr. 7) und Element <Empfänger-Adressen für den<br>Transport> (Nr. 19) entfernt werden, sowie<br>b) für die BCC-Empfänger-Adressen jeweils eigene Nachrichten mit<br>eigener eindeutiger Message-ID in Element <Message-ID> (Nr. 14)<br>generiert werden (siehe nachfolgende Beschreibung).<br>Hinweis: Dieses Vorgehen ermöglicht, dass die BCC-Empfänger für die<br>über TO und CC adressierten Empfänger nicht erkennbar sind, und<br>trotzdem die Hash-Werte für jeden Nachrichten-Empfänger korrekt erstellt<br>werden.<br>Folgende Metadaten werden vom Postfachdienst in der Nachricht gesetzt:<br>**•**<br>Zeit in Element <Versanddatum und –Zeit> (Nr. 13) der Metadaten<br>schreiben.<br>**•**<br>Aktuelles Authentisierungsniveau in Element<br><Authentisierungsniveau> (Nr. 11) schreiben.<br>**•**<br>Aktuellen Authentisierungs-Mechanismus in Element<br><Authentisierungs-Mechanismus> (Nr. 12) schreiben.<br>**•**<br>Name des aktuellen Servers in Element <De-Mail-Server> (Nr. 15)<br>schreiben.<br>**•**<br>Empfänger-Adressen aus dem Element <Empfänger-Adresse(n)><br>(Nr. 7) in das Element <Empfänger-Adressen für den Transport><br>(Nr. 19) schreiben.<br>**•**<br>In Element <Nachrichten-Typ> (Nr. 16) den Typ der Nachricht<br>setzen.<br>**•**<br>Eindeutige Message-ID generieren und in Element <Message-ID><br>(Nr. 14) schreiben.<br>**•**<br>Hash-Wert über Metadaten Nr. 1 bis Nr. 16 und Nachrichtentext<br>berechnen und in Element <Hash-Wert> (Nr. 17) schreiben.<br>Hinweis: Mit dem Setzen der Metadaten innerhalb des<br>Nachrichtenentwurfes wird aus diesem eine Nachricht.|
-|Fehlerfälle|FC-01: Keine De-Mail-Zeit ermittelbar|
-|**Schritt 30**|**_Entscheidungsknoten: Nachricht signieren?_**|
-|Kurzbeschreibung|Prüfung, ob die Nachricht signiert verschickt werden soll. Dies ist der Fall,|
+<table><tr><td>Ablauf</td><td>Empfänger wählt Nachrichten aus Nachrichtenliste aus.</td></tr><tr><td>Fehlerfälle</td><td></td></tr><tr><td>Schritt 82</td><td>Nachrichteninhalt entschlüsseln</td></tr><tr><td>Kurzbeschreibung</td><td>Zum Abruf oder zum Lesen der Nachrichten entschlüsselt der Postfachdienst die Nachrichten (s. a. Schritt 47).</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht(en), Entschlüsselungsschlüssel</td></tr><tr><td>Ergebnis</td><td>Entschlüsselte Nachrichten-Kopie</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Ursprünglich verschlüsselte Nachrichten verbleiben in Postfach des Empfängers.Kopie der verschlüsselten Nachrichten erstellen und diese entschlüsseln.Hinweis: Im weiteren Verlauf wird bis zum vollständigen Abruf der Nachrichten durch den Empfänger mit den entschlüsselten Kopien weitergearbeitet (sofern nicht anders angegeben).</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Entschlüsselung konnte nicht durchgeführt werden.</td></tr><tr><td>Schritt 83</td><td>Integritätssicherung prüfen</td></tr><tr><td>Kurzbeschreibung</td><td>Eine durch den Postfachdienst des Absenders angebrachte Integritätssicherung (Hash-Wert und – sofern Versandoption „Absenderbestätigt“ gewählt – die Signatur des DMDA) wird vom Postfachdienst des Empfängers geprüft.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht, Signatur, Zertifikat (DMDA Absender)</td></tr><tr><td>Ergebnis</td><td>Prüfergebnis</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Berechnung des Hash-Wertes und Vergleich mit dem in den Metadaten der Nachricht gespeicherten Hash-Wertes (Metadatum Nr. 17).Bei Signatur durch DMDA (Metadatum Nr. 18)Mathematische Prüfung der Signatur mit Signaturprüfschlüssel aus Zertifikat</td></tr></table>
 
+<!-- page: 59 -->
 
+<table><tr><td></td><td>Prüfung der Gültigkeit des Zertifikates (sofern vorhanden)Prüfung Zertifikatskette (sofern vorhanden)Prüfung Status des Zertifikates (sofern vorhanden)Aggregation der PrüfergebnisseHinweis: Eine Prüfung der Integritätssicherung erfolgte bereits bei der Annahme der Nachricht durch den Versanddienst des Empfängers in Schritt 48. In Schritt 83 muss zumindest die Berechnung des Hash-Wertes inkl. Vergleich mit dem Wert aus den Metadaten und die mathematische Prüfung der Signatur des DMDA neu erfolgen, um zwischenzeitliche Änderungen an der Nachricht erkennen zu können.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: IntegritätsverletzungFC-02: Zertifikat ungültigFC-03: Der Status des Zertifikates konnte nicht online geprüft werdenFC-04: Keine Signatur bei einer Nachricht mit Versandoption „Absenderbestätigt“</td></tr><tr><td>Schritt 84</td><td>Nachricht zum Empfänger übertragen</td></tr><tr><td>Kurzbeschreibung</td><td>Die Nachricht wird vom Postfachdienst des Empfängers zum Client des Empfängers übertragen.</td></tr><tr><td>Akteure</td><td>Empfänger, Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td>Sicherer Kanal zwischen Postfachdienst Empfänger und Client</td></tr><tr><td>Input</td><td>NachrichtParameter, ob Integritätssicherung zusammen mit der Nachricht übertragen werden soll (vgl. Funktion 14 in Abschnitt 7)</td></tr><tr><td>Ergebnis</td><td>Nachricht übertragen</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Ermittlung, ob die Integritätssicherung zusammen mit der Nachricht übertragen werden soll.Übertragung der Nachricht vom Postfachdienst zum Client des Empfängers.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Client hat Nachricht nicht entgegengenommen.</td></tr><tr><td>Schritt 85</td><td>Nachrichten-Kopie ohne Domänen-Verschlüsselung löschen</td></tr><tr><td>Kurzbeschreibung</td><td>Der Postfachdienst löscht die entschlüsselte Kopie der Nachricht.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 60 -->
 
-35 
+<table><tr><td>Input</td><td>Nachricht ohne Domänen-Verschlüsselung</td></tr><tr><td>Ergebnis</td><td>Entschlüsselte Nachricht ist gelöscht</td></tr><tr><td>Nachbedingung</td><td>Anhalten</td></tr><tr><td>Ablauf</td><td>Entschlüsselte Nachricht löschen.</td></tr><tr><td>Fehlerfälle</td><td></td></tr></table>
 
-6 Funktionale Beschreibung 
+Tabelle 8: Schritte zum Abrufen und Lesen der Nachrichten
 
-||wenn<br>**•**<br>die Versandoption „absenderbestätigt“ gesetzt ist oder<br>**•**<br>es sich um eine Bestätigungsnachricht handelt|
-|---|---|
-|ja|Schritt 31|
-|nein|Schritt 32|
-|**Schritt 31**|**_Signatur durch DMDA_**|
-|Kurzbeschreibung|Der DMDA signiert den Hash-Wert (Nr. 17) in den Metadaten. der<br>Nachricht, dass er diese Nachricht vom Absender unverändert<br>entgegengenommen hat, dieser mit Authentisierungsniveau „hoch“ am De-<br>Mail-Konto angemeldet war und die Versandoption „Absenderbestätigt“<br>gewählt hat.|
-|Akteure|Postfachdienst Absender|
-|Auslöser|Postfachdienst Absender|
-|Vorbedingung|Versandoption „Absenderbestätigte“ Nachricht vom Absender gewählt oder<br>es handelt sich um eine Bestätigungsnachricht|
-|Input|Nachricht|
-|Ergebnis|Qualifizierte elektronische Signatur über Hash-Wert (Nr. 17) in Element<br><Signatur des DMDA>(Nr. 18) der Metadaten der Nachricht gespeichert.|
-|Nachbedingung||
-|Ablauf|**•**<br>Hash-Wert aus Metadaten (Nr. 17) der Nachricht mit einer<br>qualifizierten elektronischen Signatur signieren.<br>**•**<br>Signatur in Feld <Signatur des DMDA> (Nr. 18) der Metadaten der<br>Nachricht speichern.|
-|Fehlerfälle|FC-01: Signatur konnte nicht erstellt werden.|
-|**Schritt 32**|<br>**_Nachrichteninhalt verschlüsseln_**|
-|Kurzbeschreibung|Die Nachricht wird ohne Metadaten an den eigenen (sendenden) und den<br>empfangenden DMDA verschlüsselt.|
-|Akteure|Postfachdienst Absender|
-|Auslöser|Postfachdienst Absender|
-|Vorbedingung||
-|Input|Nachricht, Verschlüsselungsschlüssel des eigenen und des empfangenden<br>DMDA|
-|Ergebnis|Verschlüsselte Nachricht|
-|Nachbedingung||
-|Ablauf|**•**<br>Nachricht mit Verschlüsselungsschlüssel des Empfänger-DMDA<br>und des Absender-DMDA verschlüsseln|
+6.7 Empfang und Lesen der Nachricht durch Empfänger
 
+<table><tr><td>Schritt 86</td><td>Nachricht vom Postfachdienst entgegennehmen</td></tr><tr><td>Kurzbeschreibung</td><td>Der Client des Empfängers nimmt die Nachricht vom Postfachdienst des Empfängers entgegen.</td></tr><tr><td>Akteure</td><td>Empfänger, Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Postfachdienst Empfänger</td></tr><tr><td>Vorbedingung</td><td>Sicherer Kanal zwischen Kommunikationspartnern aufgebaut</td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Nachricht vom Client des Empfängers entgegengenommen</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Der Client des Empfängers nimmt die Nachricht vom Postfachdienst entgegen.Prüfen, ob Nachricht syntaktisch korrekt ist.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Nachricht nicht vollständig übertragen.FC-02: Nachricht enthält syntaktische Fehler.Meldungsnachrichten sind gemäß Schritt 41 auch bei Auftreten syntaktischer Fehler zuzustellen.</td></tr><tr><td>Schritt 87</td><td>Entscheidungsknoten: Nachricht -verschlüsselt?</td></tr><tr><td>Kurzbeschreibung</td><td>Feststellen, ob die Nachricht Ende-zu-Ende-verschlüsselt ist.</td></tr><tr><td>ja</td><td>Schritt 88</td></tr><tr><td>nein</td><td>Schritt 89</td></tr><tr><td>Schritt 88</td><td>Nachricht entschlüsseln</td></tr><tr><td>Kurzbeschreibung</td><td>Die Nachricht wird lokal beim Empfänger entschlüsselt.</td></tr><tr><td>Akteure</td><td>Empfänger</td></tr><tr><td>Auslöser</td><td>Empfänger</td></tr><tr><td>Vorbedingung</td><td>Nachricht ist verschlüsselt</td></tr></table>
 
+<!-- page: 61 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Input</td><td>Nachricht, Entschlüsselungsschlüssel von Empfänger</td></tr><tr><td>Ergebnis</td><td>Entschlüsselte Nachricht</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Die zu entschlüsselnde Nachricht inklusive der Anhänge wird an die Entschlüsselungsfunktion übergeben.Die Entschlüsselungsfunktion greift auf den privaten Schlüssel des Empfängers zu.Die Entschlüsselungsfunktion entschlüsselt mit dem privaten Schlüssel des Empfängers den symmetrischen Verschlüsselungsschlüssel der Nachricht.Der Nachrichtentext der Nachricht inklusive der Dateianhänge wird mit dem symmetrischen Verschlüsselungschlüssel entschlüsselt.Hinweis: Die Entschlüsselung der Nachricht muss auf dem System des Nutzers erfolgen. Die entschlüsselte Nachricht darf auf dem DMDA-Server auch nicht temporär zwischengespeichert werden.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Nachricht konnte nicht entschlüsselt werden.</td></tr><tr><td>Schritt 89</td><td>Entscheidungsknoten: Signatur prüfen?</td></tr><tr><td>Kurzbeschreibung</td><td>Feststellen, ob eine Signatur vorhanden ist und der Empfänger die Signatur prüfen möchte.</td></tr><tr><td>ja</td><td>Schritt 90</td></tr><tr><td>nein</td><td>Schritt 91</td></tr><tr><td>Schritt 90</td><td>Signatur- und Zertifikatsprüfung durchführen</td></tr><tr><td>Kurzbeschreibung</td><td>Der Client des Empfängers führt eine Prüfung der Signatur sowie des Zertifikates durch.</td></tr><tr><td>Akteure</td><td>Empfänger</td></tr><tr><td>Auslöser</td><td>Empfänger</td></tr><tr><td>Vorbedingung</td><td>Nachricht signiert</td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Ergebnis der Prüfung</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Mathematische Prüfung der Signatur mit Signaturprüfschlüssel aus ZertifikatPrüfung der Gültigkeit des ZertifikatesPrüfung ZertifikatskettePrüfung Status des ZertifikatesPrüfergebnisse zusammenfassen in Prüfprotokoll</td></tr></table>
 
-36 
+<!-- page: 62 -->
 
-6 Funktionale Beschreibung 
+<table><tr><td>Fehlerfälle</td><td>FC-01: IntegritätsverletzungFC-02: Zertifikat ungültigFC-03: Der Status des Zertifikates konnte nicht online geprüft werden.</td></tr><tr><td>Schritt 91</td><td>Nachricht darstellen</td></tr><tr><td>Kurzbeschreibung</td><td>Die Nachricht, die Ergebnisse der Signatur- und Zertifikatsprüfung des Clients, sowie die Prüfprotokolle vom Postfachdienst werden dargestellt.</td></tr><tr><td>Akteure</td><td>Empfänger</td></tr><tr><td>Auslöser</td><td>Empfänger</td></tr><tr><td>Vorbedingung</td><td></td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Nachricht dargestellt</td></tr><tr><td>Nachbedingung</td><td>Anhalten</td></tr><tr><td>Ablauf</td><td>Die Nachricht, die Ergebnisse der Signatur- und Zertifikatsprüfung des Clients sowie ggf. vorhandene Prüfprotokolle vom Postfachdienst darstellen.</td></tr><tr><td>Fehlerfälle</td><td></td></tr></table>
 
-||**•**<br>Nicht-verschlüsselte Nachricht wird durch verschlüsselte Nachricht<br>ersetzt<br>**•**<br>Löschen der nicht-verschlüsselten Nachricht|
-|---|---|
-|Fehlerfälle|FC-01: Verschlüsselung nicht durchführbar|
-|**Schritt 33**|<br>**_Nachricht an Versanddienst Absender übermitteln_**|
-|Kurzbeschreibung|Die (verschlüsselte) Nachricht wird vom Postfachdienst des Absenders zum<br>Versanddienst des Absenders übermittelt.|
-|Akteure|Postfachdienst Absender, Versanddienst Absender|
-|Auslöser|Postfachdienst Absender|
-|Vorbedingung|Sicherer Kommunikationskanal zwischen Postfachdienst und Versanddienst|
-|Input|Nachricht|
-|Ergebnis|Nachricht zum Versanddienst gesendet|
-|Nachbedingung|Anhalten|
-|Ablauf|Nachricht wird vom Postfachdienst des Absenders zum Versanddienst des<br>Absenders übermittelt.|
-|Fehlerfälle|FC-01: Versanddienst hat Nachricht nicht vollständig angenommen.|
-|**Schritt 34**|<br>**_Nachricht als gesendet kennzeichnen_**|
-|Kurzbeschreibung|Nach erfolgreicher Übermittlung der Nachricht vom Postfachdienst zum<br>Versanddienst wird sie im Postfach des Senders als „gesendet“<br>gekennzeichnet.|
-|Akteure|Postfachdienst Absender|
-|Auslöser|Postfachdienst Absender|
-|Vorbedingung|Erfolgreiche Übermittlung der Nachricht vom Postfachdienst zum<br>Versanddienst.|
-|Input|Nachricht|
-|Ergebnis|Nachricht als gesendet gekennzeichnet|
-|Nachbedingung|Anhalten|
-|Ablauf|Nachricht als „gesendet“kennzeichnen|
-|Fehlerfälle||
+<!-- page: 63 -->
 
+# 7 Weitere Funktionen
 
+Die in diesem Abschnitt beschriebenen Funktionen werden entweder vom System ausgeführt oder können vom Nutzer interaktiv aufgerufen werden, während dieser am De-Mail-Konto angemeldet ist.
 
-_Tabelle 4: Schritte zum Versenden von Nachrichten_ 
+## 7.1 Durch das System ausgeführte Funktionen
 
-## **6.3 Transport von Nachrichten durch Versanddienst des Absenders** 
+<table><tr><td>Funktion 1</td><td>Abholbestätigungen versenden</td></tr><tr><td>Kurzbeschreibung</td><td>Für alle Nachrichten in dem Postfach, die eine Abholbestätigung erfordern und für die noch keine Abholbestätigung erstellt und versendet wurde, wird jeweils eine Abholbestätigung erstellt und versendet.</td></tr><tr><td>Akteure</td><td>Postfachdienst Empfänger</td></tr><tr><td>Auslöser</td><td>Empfänger</td></tr><tr><td>Vorbedingung</td><td>Anmeldung am De-Mail-Konto mit Authentisierungsniveau „hoch“. Nachrichten, die eine Abholbestätigung erfordern und für die noch keine Abholbestätigung erstellt und versendet wurde</td></tr><tr><td>Input</td><td>Nachrichten, die eine Abholbestätigung erfordern</td></tr><tr><td>Ergebnis</td><td>Erfolgter Versand der Abholbestätigungen für Nachrichten, die mit dieser Versandoption erstellt wurdenNachrichten wurden gekennzeichnet, dass die Abholbestätigung versendet wurde</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Selektion der Nachrichten mit der Versandoption „Abholbestätigung“, mit folgenden Bedingung:noch keine Abholbestätigung erstellt und versendetkeine automatisch weitergeleiteten Nachrichten sindBestätigungsnachrichten auf Grundlage der Abholbestätigung erstellen.Es wird jeweils die Versandoption „Persönlich“ gesetzt.Element. Nachrichten-Kennung des Absenders&gt; (Nr. 9) von der ursprünglichen Nachricht in die jeweilige Bestätigungsnachricht übernehmen.Die Empfänger-Adresse ist auf die Absender- bzw. falls angegeben, auf die Antwort-Adresse, der jeweiligen ursprünglichen Nachricht zu setzen.In Kopie (Carbon Copy, CC) ist der Empfänger der jeweiligen ursprünglichen Nachricht zu setzen.</td></tr></table>
 
-**Schritt 35** _**Nachricht vom Postfachdienst des Absenders entgegennehmen**_ 
+<!-- page: 64 -->
 
-Kurzbeschreibung Nachricht wird vom Postfachdienst des Absenders entgegengenommen. 
+<table><tr><td></td><td>Absender-Adresse ist auf die System-Adresse des DMDA für Abholbestätigungen zu setzen.Die Bestätigungsnachrichten versenden.Kennzeichnung der Nachrichten, für die eine Abholbestätigung erstellt wurden</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Nachricht kann nicht versendet werden</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 9: Durch das System ausgeführte Funktionen
 
-37 
+# 7.2 Durch den Nutzer initiierte Funktionen
 
-6 Funktionale Beschreibung 
+<table><tr><td>Funktion 2</td><td>Schadsoftware-Dienst: Prüfung auf Schadsoftware</td></tr><tr><td>Kurzbeschreibung</td><td>Es erfolgt eine Prüfung der vom Nutzer ausgewählten Nachrichten auf Schadsoftware (z.B. Viren, Würmer und Trojaner)</td></tr><tr><td>Akteure</td><td>Nutzer, Postfachdienst</td></tr><tr><td>Auslöser</td><td>Nutzer</td></tr><tr><td>Vorbedingung</td><td>Prüfprogramme mit aktuellen Prüfkonfigurationen</td></tr><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>Warnung, wenn Inhalt Schadsoftware enthält</td></tr><tr><td>Nachbedingung</td><td>Auf Nachrichten mit Schadsoftware darf ein Nutzer nur nach expliziter Warnung zugreifen, dass das Öffnen der Nachricht auf eigene Gefahr erfolgt und er sich mit dem Absender in Verbindung setzen sollte.</td></tr><tr><td>Ablauf</td><td>Nachrichten werden zum Schadsoftware-Scanner übergebenBei Erkennung von Schadsoftware werden die Nachrichten entsprechend gekennzeichnet. Auf Nachrichten mit Schadsoftware darf der Nutzer nur nach expliziter Warnung zugreifen.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Dateianhang unbekannt und kann nicht auf Schadsoftware geprüft werden.</td></tr><tr><td>Funktion 3</td><td>Nachsendeauftrag an eine andere De-Mail-Adresse einrichten</td></tr><tr><td>Kurzbeschreibung</td><td>Der Nutzer stellt einen Nachsendeauftrag an eine andere De-Mail-Adresse. Alle empfangenen Nachrichten werden während einer festgelegten Übergangszeit an diese weitergeleitet.(siehe Abschnitt 3.1.3.2).</td></tr><tr><td>Akteure</td><td>Nutzer, Postfachdienst</td></tr><tr><td>Auslöser</td><td>Nutzer</td></tr><tr><td>Vorbedingung</td><td>Anmeldung am De-Mail-Konto mit Authentisierungsniveau „hoch“, Antrag auf Vertragbeendigung des De-Mail-Kontos liegt vor (vgl. [TR DM</td></tr></table>
 
-|Akteure|Versanddienst Absender, Postfachdienst Absender|
-|---|---|
-|Auslöser|Postfachdienst Absender|
-|Vorbedingung|Schritt 33<br>sicherer Kommunikationskanal zwischen Postfachdienst und Versanddienst|
-|Input|Nachricht|
-|Ergebnis|Nachricht vom Postfachdienst des Absenders entgegennehmen|
-|Nachbedingung||
-|Ablauf|Nachricht wird entgegengenommen|
-|Fehlerfälle|FC-01: Nachricht nicht vollständig übertragen|
-|**Schritt 36**|<br>**_Prüfung, ob Versandbestätigung erstellt werden soll_**|
-|Kurzbeschreibung|Metadaten der Nachricht auswerten, ob eine Versandbestätigung<br>angefordert wurde. Im Rahmen von automatisierten Weiterleitungen und<br>Nachsendeaufträgen darf keine erneute Versandbestätigung erstellt werden,<br>da eine Versandbestätigung nur vom ursprünglichen Absender angefordert<br>werden soll.|
-|Akteure|Versanddienst Absender|
-|Auslöser|Versanddienst Absender|
-|Vorbedingung||
-|Input|Nachricht|
-|Ergebnis|Versandbestätigung erstellen / nicht erstellen|
-|Nachbedingung||
-|Ablauf|**•**<br>Wert für Versandoption „Versandbestätigung“ ermitteln<br>**•**<br>Prüfung, ob Empfänger-Adresse in den Elementen <Empfänger-<br>Adresse(n)> (Nr. ) und <Empfänger-Adressen für den Transport><br>(Nr. ) unterschiedlich sind,<br>**•**<br>dann ist Nachricht ein Nachsendeauftrag oder Weiterleitung und es<br>wird keine Versandbestätigung erstellt|
-|Fehlerfall||
-|**Schritt 37**|**_Entscheidungsknoten: Versandbestätigung?_**|
-|Kurzbeschreibung|Metadaten der Nachricht auswerten, ob eine Versandbestätigung<br>angefordert wurde.<br>Hinweis: Im Rahmen von automatisierten Weiterleitungen (siehe Schritt<br>70) und Nachsendeaufträgen (siehe Schritt 50) darf keine erneute<br>Versandbestätigung erstellt werden, da eine Versandbestätigung nur vom<br>ursprünglichen Absender angefordert werden soll.|
-|ja|Schritt 38|
+<!-- page: 65 -->
 
+<table><tr><td></td><td>ACM FUJ).</td></tr><tr><td>Input</td><td>Nachsendeauftrag</td></tr><tr><td>Ergebnis</td><td>Nachsendeauftrag aktiviert</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Nutzer stellt einen Nachsendeauftrag.DMDA prüft, ob eine Vertragsbeendigung des De-Mail-Kontos beantragt wurde.Nachsendeauftrag wird mit der Vertragsbeendigung des De-Mail-Kontos aktiviert.Nach einem vorgegebenem Zeitraum wird der Nachsendeauftrag automatisch deaktiviert.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Keine Änderung möglich, da nicht hinreichendes Authentisierungsniveau bei der Anmeldung genutzt.FC-02: De-Mail-Konto-Vertragsbeendigung nicht beantragtFC-03: Keine gültige De-Mail-Adresse.FC-04: Zeitraum der Aktivierung nicht zulässig.FC-05: Angegebene De-Mail-Adresse für den Nachsendeauftrag entspricht der aktuellen De-Mail-Adresse</td></tr><tr><td>Funktion 4</td><td>Export von Nachrichten</td></tr><tr><td>Kurzbeschreibung</td><td>Der Nutzer exportiert Nachrichten aus seinem Postfach zu seinem lokalen IT-System.</td></tr><tr><td>Akteure</td><td>Nutzer, Postfachdienst</td></tr><tr><td>Auslöser</td><td>Nutzer</td></tr><tr><td>Vorbedingung</td><td>Anmeldung am De-Mail-Konto</td></tr><tr><td>Input</td><td>Kennung(en) der zu exportierenden Nachricht(en)</td></tr><tr><td>Ergebnis</td><td>Nachricht(en) inkl. Anhänge und Metadaten; Bestätigungen; Signatur-Prüfprotokolle sind in ein für Im- und Export standardisiertes De-Mail-Format exportiert</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Nachrichten werden durch entsprechende Kennungen (bspw. Message-ID) ausgewählt.Der Nutzer wählt einen Speicherort auf seinem lokalen IT-System für die zu exportierenden Nachricht(en).Die Nachricht(en) wird in ein für Im- und Export standardisiertes De-Mail-Format konvertiert.</td></tr></table>
 
+<!-- page: 66 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td></td><td>Die Nachricht mitsamt den Metadaten und der Integritätssicherung wird zum lokalen IT-System des Nutzers übertragen und dort gespeichert.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Authentisierungsniveau des Anfragenden ist kleiner als das Authentisierungsniveau (Versandoption „Persönlich“ oder „Abholbestätigung“) der NachrichtFC-02: Keine Nachricht ausgewählt.</td></tr><tr><td>Funktion 5</td><td>Import von Nachrichten (optional)</td></tr><tr><td>Kurzbeschreibung</td><td>Der Nutzer importiert Nachrichten von seinem lokalen IT-System zu seinem Postfach.</td></tr><tr><td>Akteure</td><td>Nutzer, Postfachdienst</td></tr><tr><td>Auslöser</td><td>Nutzer</td></tr><tr><td>Vorbedingung</td><td>Anmeldung am De-Mail-Konto mit hinreichendem Authentisierungsniveau</td></tr><tr><td>Input</td><td>Importdatei in einem für Im- und Export standardisiertem De-Mail-Format</td></tr><tr><td>Ergebnis</td><td>Nachricht(en) (Nachricht(en) inkl. Anhänge und Metadaten; Bestätigungen; Signatur-Prüfprotokolle) sind im Postfach.</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Importdatei wird für den Import ausgewählt.Die Datei wird zum DMDA versandt.Die Nachrichten werden in das Postfach abgelegt, zuvor sollte eine Schadsoftwareprüfung durchgeführt werden..</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Keine Nachricht gefunden.FC-02: Nachricht existiert bereits im Postfach.</td></tr><tr><td>Funktion 6</td><td>Zugriff auf persönliches Adressbuch</td></tr><tr><td>Kurzbeschreibung</td><td>Der Nutzer greift auf sein persönliches Adressbuch zu, um Kontakte einzusehen, zu erfassen, zu ändern oder zu löschen (vgl. [TR DM IT-BInfra FU]).</td></tr><tr><td>Akteure</td><td>Nutzer, Postfachdienst</td></tr><tr><td>Auslöser</td><td>Nutzer</td></tr><tr><td>Vorbedingung</td><td>Anmeldung am De-Mail-Konto</td></tr><tr><td>Input</td><td>Folgende Möglichkeiten zum Auffinden eines Kontakts existieren:Liste der vorhandenen KontakteSuche über Bestandteile der KontaktdatenLesen der KontaktdatenDarstellung mit Kopier- bzw. Übernahmemöglichkeit der Kontaktdaten</td></tr></table>
 
-38 
+<!-- page: 67 -->
 
-6 Funktionale Beschreibung 
+<table><tr><td></td><td>Editieren der KontaktdatenErfassung von neuen oder geänderten Daten zum Kontakt Löschung des KontaktesAuswahl bzw. Angabe des zu löschenden Kontaktes</td></tr><tr><td>Ergebnis</td><td>Kontakt angelegt, geändert, gelöscht, gelesen</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Adressbuch wird geöffnetBei Einsicht, Löschung oder Änderung eines Kontakts:Auffinden des entsprechenden KontaktsDarstellung des KontaktsÄnderung oder Löschung des KontaktsBei Erfassung eines neuen Kontaktes:neu anlegenmanuelle ErfassungKontaktinformationen aus Nachricht entnehmenKontaktinformationen vom ÖVD übernehmenSpeicherung</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Kontakt enthält keine DatenFC-02: Übernahme von Empfängeradresse und Zertifikat nicht möglich</td></tr><tr><td>Funktion 7</td><td>Anfrage an ÖVD</td></tr><tr><td>Kurzbeschreibung</td><td>Der Nutzer greift auf den ÖVD seines DMDAs zu</td></tr><tr><td>Akteure</td><td>Nutzer, ÖVD</td></tr><tr><td>Auslöser</td><td>Nutzer</td></tr><tr><td>Vorbedingung</td><td>Anmeldung am De-Mail-Konto</td></tr><tr><td>Input</td><td>Suchbegriffe (Kombination [Vorname, Name, [Ort oder Unternehmen]] oder De-Mail-Adresse)</td></tr><tr><td>Ergebnis</td><td>Informationen aus ÖVD (De-Mail-Adresse, Zertifikate, etc.)</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>ÖVD aufrufenSuchbegriff(e) eingebenSuchergebnisse des ÖVD auswertenSuchergebnisse in Nachrichtenentwurf oder persönliches Adressbuch übernehmen</td></tr></table>
 
-|nein|Schritt 40|
-|---|---|
-|**Schritt 38**|**_Versandbestätigung erstellen_**|
-|Kurzbeschreibung|Vom Versanddienst des Absenders wird eine Versandbestätigung erstellt.|
-|Akteure|Versanddienst Absender|
-|Auslöser|Versanddienst Absender|
-|Vorbedingung||
-|Input|Nachricht|
-|Ergebnis|Bestätigungsnachricht|
-|Nachbedingung||
-|Ablauf|**•**<br>Versandbestätigung erzeugen (siehe Abschnitt 5)<br>**•**<br>Bestätigungsnachricht auf Grundlage der Versandbestätigung<br>erstellen<br>**•**<br>Es werden keine Versandoptionen gesetzt, nur falls in der<br>ursprünglichen Nachricht die Versandoption „Persönlich“ gesetzt<br>war, wird auch die Bestätigungsnachricht mit der Versandoption<br>„Persönlich“ versendet.<br>**•**<br>Empfänger-Adresse ist auf die Absender-Adresse bzw. falls<br>angegeben, auf die Antwort-Adresse, der ursprünglichen Nachricht<br>zu setzen<br>**•**<br>Element <Nachrichten-Kennung des Absenders> (Nr. 9) von der<br>ursprünglichen Nachricht in die Bestätigungsnachricht übernehmen.<br>**•**<br>Absender-Adresse ist auf die System-Adresse des DMDA für<br>Versandbestätigungen zu setzen<br>**•**<br>Die Bestätigung ist mit einer qualifizierten elektronischen Signatur<br>zu signieren|
-|Fehlerfälle|FC-01: keine Signaturerstellung möglich|
-|**Schritt 39**|<br>**_Bestätigungsnachricht an Absender versenden_**|
-|Kurzbeschreibung|Eine Bestätigungsnachricht mit der Versandbestätigung wird zum Absender<br>versendet.|
-|Akteure|Versanddienst Absender, Postfachdienst Absender|
-|Auslöser|Versanddienst Absender|
-|Vorbedingung||
-|Input|Versandbestätigung|
-|Ergebnis|Bestätigungsnachricht versendet|
-|Nachbedingung||
-|Ablauf|Die Bestätigungsnachricht versenden|
+<!-- page: 68 -->
 
+<table><tr><td>Fehlerfälle</td><td>FC-01: Zu wenig Merkmal zur SucheFC-02: Über 200 Treffer. Schränken Sie die Suche weiter ein.</td></tr><tr><td>Funktion 8</td><td>Automatisierte Weiterleitungen von Nachrichten verwalten (Erstellen, Löschen, Ändern)</td></tr><tr><td>Kurzbeschreibung</td><td>Der Nutzer verwaltet eine Weiterleitung von Nachrichten. Hierbei kann die automatisierte Weiterleitung erstellt, geändert oder auch gelöscht werden.(siehe Abschnitt 3.1.3.2).</td></tr><tr><td>Akteure</td><td>Nutzer, Postfachdienst</td></tr><tr><td>Auslöser</td><td>Nutzer</td></tr><tr><td>Vorbedingung</td><td>Anmeldung am De-Mail-Konto mit Authentisierungsniveau „hoch“.Nur bei Änderung oder Löschung: Weiterleitung existiert bereits</td></tr><tr><td>Input</td><td>a) Bei Erstellung: Angabe einer Weiterleitungsadresse (De-Mail-Adresse)b) Bei Änderung: andere Weiterleitungsadresse (De-Mail-Adresse)c) Bei Löschung: Markierung der zu löschenden Weiterleitungsadresse</td></tr><tr><td>Ergebnis</td><td>a+b) Weiterleitungsfunktion definiert bzw. geändertc) Angaben zur Weiterleitungsfunktion gelöscht</td></tr><tr><td>Nachbedingung</td><td>Ist eine Weiterleitungsfunktion aktiviert, muss der Nutzer bei jedem Zugriff auf sein Postfach darauf hingewiesen werden</td></tr><tr><td>Ablauf</td><td>Bei Erstellung und Änderung:Nutzer definiert die WeiterleitungsadresseNutzer bestätigt die editierte AdresseBei Löschung:Nutzer löscht die Angaben zur WeiterleitungsfunktionNutzer bestätigt die Löschung</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Weiterleitungsadresse ist keine De-Mail-AdresseFC-02: Keine De-Mail-Adresse angegebenFC-03: Weiterleitungsadresse entspricht der aktuellen De-Mail-Adresse</td></tr><tr><td>Funktion 9</td><td>Verwaltung von Kategorien</td></tr><tr><td>Kurzbeschreibung</td><td>Der Nutzer legt beliebige eigene Kategorien in seinem Postfach an bzw. benennt diese um oder löscht diese. Eine hierarchische Anordnung der Kategorien ist optional möglich.</td></tr><tr><td>Akteure</td><td>Nutzer, Postfachdienst</td></tr><tr><td>Auslöser</td><td>Nutzer</td></tr></table>
 
+<!-- page: 69 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Vorbedingung</td><td>Anmeldung am De-Mail-KontoBei Umbenennen oder Löschung: Vorhandensein von zu behandelnden Kategorien</td></tr><tr><td>Input</td><td>a) Funktion Erstellen: Kategorie-Bezeichnungb) Funktion Löschen: Kategorie-Bezeichnungc) Funktion Umbenennung: Kategorie-Bezeichnung_alt, Kategorie-Bezeichnung_neu</td></tr><tr><td>Ergebnis</td><td>a) Kategorie existiertb) Kategorie existiert nicht mehrc) Kategorie existiert mit neuem Namen (vorherige Zuordnungen von Nachrichten bleiben bestehen)</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>a) Funktion ErstellenAufruf der Funktion zum Erstellen von Kategorien im PostfachAngabe der Bezeichnung (ggf. inklusive der übergeordneten Kategorien)Bestätigung und Anlegen der Kategorieb) Funktion LöschenAufruf der Funktion zum Löschen von Kategorien im PostfachAngabe der Bezeichnung (ggf. inklusive der übergeordneten Kategorien)Bestätigungund Löschen der Kategoriec) Funktion UmbenennungAufruf der Funktion zum Umbenennen von Kategorien im PostfachAuswahl der umzubenennenden KategorieAngabe der neuen BezeichnungBestätigungund Umbenennung der Kategorie</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Kategorie kann nicht gelöscht werden, da noch Nachrichten zugeordnet sindFC-02: Kategorie-Bezeichnung schon vorhanden</td></tr><tr><td>Funktion 10</td><td>Manuelle Zuordnung von Nachrichten zu Kategorien</td></tr><tr><td>Kurzbeschreibung</td><td>Der Nutzer ordnet manuell Nachrichten den im Postfach angelegten</td></tr></table>
 
-39 
+<!-- page: 70 -->
 
-## 6 Funktionale Beschreibung 
+<table><tr><td></td><td>Kategorien zu.</td></tr><tr><td>Akteure</td><td>Nutzer, Postfachdienst</td></tr><tr><td>Auslöser</td><td>Nutzer</td></tr><tr><td>Vorbedingung</td><td>Anmeldung am De-Mail-Konto mit hinreichendem Authentisierungsniveau</td></tr><tr><td>Input</td><td>Nachrichten, Kategorien</td></tr><tr><td>Ergebnis</td><td>Nachrichten sind in Kategorien auffindbar</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Markierung der entsprechenden NachrichtenAufruf der Funktion zur Zuordnung zu einer KategorieWahl bzw. Anlegen der KategorieBestätigung zum Verschieben (optional)</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Keine Nachrichten zum Verschieben vorhanden/gewähltFC-02: Kategorie nicht definiert</td></tr><tr><td>Funktion 11</td><td>Verwaltung von Regeln zur automatische Zuordnung von Nachrichten zu Kategorien</td></tr><tr><td>Kurzbeschreibung</td><td>Der Nutzer definiert, ändert oder löscht Regeln, nach denen Nachrichten automatisch nach dem Empfang im Postfach vom Nutzer angegebenen Kategorien zugeordnet werden.</td></tr><tr><td>Akteure</td><td>Nutzer, Postfachdienst</td></tr><tr><td>Auslöser</td><td>Nutzer</td></tr><tr><td>Vorbedingung</td><td>Anmeldung am De-Mail-KontoBei Löschung, Änderung: Vorhandensein einer Regel</td></tr><tr><td>Input</td><td>a) ErstellungDefinition zur Parametrisierung eines Regelwerkes zum automatisierten Zuordnen von NachrichtenParameter sind dabei mindestens:- Zeichenkette im Betreff der Nachricht- Absender-Adresse bzw. Domäne des Absenders- Versandoption „Absenderbestätigt“ ja/nein- Versandoption „Persönlich“ ja/nein- Versandoption „Versandbestätigung ja/nein- Versandoption „Eingangsbestätigung ja/nein- Versandoption „Abholbestätigung ja/nein- Ende-zu-Ende-Verschlüsselung ja/nein</td></tr></table>
 
-|Fehlerfälle|FC-01: Nachricht kann nicht versendet werden|
-|---|---|
-|**Schritt 40**|**_Nachricht an Versanddienst Empfänger übermitteln_**|
-|Kurzbeschreibung|Die Nachricht wird, für Empfänger innerhalb von De-Mail, zum<br>Versanddienst des Empfängers übermittelt.|
-|Akteure|Versanddienst Absender, Versanddienst Empfänger|
-|Auslöser|Versanddienst Absender|
-|Vorbedingung|Sicherer Kanal zwischen Versanddiensten von Absender und Empfänger<br>aufgebaut|
-|Input|Transportgesicherte Nachricht|
-|Ergebnis|Nachricht zum Versanddienst Empfänger übermittelt|
-|Nachbedingung|Anhalten|
-|Ablauf|**•**<br>Die Adresse des Versanddienst Empfänger aus Empfänger-Adresse<br>ermitteln<br>**•**<br>Nachricht zum Versanddienst Empfänger übermitteln|
-|Fehlerfälle|FC-01: Nachricht vom Versanddienst Empfänger nicht vollständig<br>angenommen|
+<!-- page: 71 -->
 
+<table><tr><td></td><td>- Signatur der Nachricht ja/nein- Dateianhänge (ja/nein, Speichergröße)- Nachrichten-TypBezeichnung der RegelAngabe der Abarbeitungsreihenfolge hinsichtlich bereits existierender Regelnb) ÄnderungAngabe der Änderungen hinsichtlich Bezeichnung und/oder Parameter der Regelc) LöschungAngabe der zu löschenden Regel</td></tr><tr><td>Ergebnis</td><td>a) Neue Regel erstelltb) Definierte Regel geändertc) Definierte Regel gelöscht</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>a) Regel erstellenAngabe eines BezeichnersAngabe der ParameterAngabe der AbarbeitungsreihenfolgeBestätigung der Regeldefinition (Bezeichnung und Parameter)b) Regel ändernAuswahl der Zu ändernden RegelAngabe der zu ändernden ParameterBestätigung der Regeldefinitionc) Regel löschenAuswahl der zu löschenden RegelBestätigung zum Löschen</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Parameter der Regel nicht nutzbarFC-02: Bezeichnung existiert bereits</td></tr><tr><td>Funktion 12</td><td>Such- bzw. Filter-/Sortierfunktionen für Nachrichten</td></tr><tr><td>Kurzbeschreibung</td><td>Der Nutzer sucht anhand von Suchkriterien bzw. Filterdefinitionen oder über Sortierungen nach Nachrichten in seinem Postfach.Hinweis: Die Suche in Anhängen von Nachrichten ist optional.</td></tr></table>
 
+<!-- page: 72 -->
 
-_Tabelle 5: Schritte zum Transport von Nachrichten durch Versanddienst des Absenders_ 
+<table><tr><td>Akteure</td><td>Nutzer, Postfachdienst</td></tr><tr><td>Auslöser</td><td>Nutzer</td></tr><tr><td>Vorbedingung</td><td>Anmeldung am De-Mail-Konto mit hinreichendem Authentisierungsniveau</td></tr><tr><td>Input</td><td>Filter- bzw. Sortierkriterien (Absender-/ Empfänger-Adresse, Subjekt, Versanddatum, Versandoption, Signatur/Verschlüsselung, Bestätigungen/Meldung)und/oderSuchkriterien (Wort bzw. Wortgruppen in Verbindung mit einer Definition, über welche Felder/Attribute (Nachrichtentext, Dateianhänge, Metadaten-Attribute) die Suchfunktion angewandt wirdHinweis: Es werden nur Nachrichten angezeigt, für die ein ausreichendes Authentisierungsniveau vorliegt.</td></tr><tr><td>Ergebnis</td><td>Liste der gefundenen Nachrichten</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Such- bzw. Filter-/Sortierkriterien angebenSuche/Filterung bzw. Sortierung startenSuchergebnisse darstellen</td></tr><tr><td>Fehlerfälle</td><td></td></tr><tr><td>Funktion 13</td><td>Löschen von Nachrichten</td></tr><tr><td>Kurzbeschreibung</td><td>Der Nutzer löscht Nachrichten aus seinen Postfach-Kategorien. Dabei ist zu unterscheiden:a) Löschen durch Zuordnung zu der Kategorie „Papierkorb“ undb) Endgültiges und unwiederbringliches Löschen aus der Kategorie „Papierkorb“Versand- und Eingangsbestätigungen und Nachrichten für die eine Versand- oder Eingangsbestätigung ausgestellt wurde, müssen mindestens mit Authentisierungsniveau „hoch“ gelöscht werden oder älter als 90 Tagesein.Nachrichten mit der Versandoption „persönlich“ können nur mit dem Authentisierungsniveau „hoch“ gelöscht werden.Ahholbestätigungen und Nachrichten, für die eine Abholbestätigung ausgestellt wurde, können nur mit Authentisierungsniveau „hoch“ gelöscht werden.</td></tr><tr><td>Akteure</td><td>Nutzer, Postfachdienst</td></tr><tr><td>Auslöser</td><td>Nutzer</td></tr><tr><td>Vorbedingung</td><td>Anmeldung am De-Mail-Konto</td></tr></table>
 
-## **6.4 Transport von Nachrichten durch Versanddienst des Empfängers** 
+<!-- page: 73 -->
 
-|**Schritt 41**|**_Nachricht vom Versanddienst des Absenders entgegennehmen_**|
-|---|---|
-|Kurzbeschreibung|Der Versanddienst des Empfängers nimmt die Nachricht vom<br>Versanddienst des Absenders entgegen.|
-|Akteure|Versanddienst Empfänger, Versanddienst Absender|
-|Auslöser|Versanddienst Absender|
-|Vorbedingung|Sicherer Kanal zwischen Versanddiensten des Absenders und Empfängers<br>aufgebaut|
-|Input|Nachricht|
-|Ergebnis|Nachricht vom Versanddienst des Empfängers entgegengenommen|
-|Nachbedingung||
-|Ablauf|**•**<br>Nachricht wird entgegengenommen.<br>**•**<br>Prüfen, ob Nachricht syntaktisch korrekt ist.|
-|Fehlerfälle|FC-01: Nachricht nicht vollständig übertragen<br>FC-02: Nachricht enthält syntaktische Fehler<br>Meldungsnachrichten sind auch bei Auftreten syntaktischer Fehler|
+<table><tr><td>Input</td><td>Nachricht</td></tr><tr><td>Ergebnis</td><td>a) Nachricht in Papierkorb-Kategorieb) Nachricht gelöscht</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Zu löschende Nachricht(en) auswählena) Zuordnung der zu löschenden Nachricht zu der Kategorie Papierkorbb) endgültiges und unwiederbringliches Löschen aus dem Papierkorb nach einer Bestätigung durch den NutzerHinweis: Es können nur Nachrichten ausgewählt werden, für die ein ausreichendes Authentisierungsniveau vorliegt.</td></tr><tr><td>Fehlerfälle</td><td>FC-01: Nicht löschbar, da aktuelles Authentisierungsniveau niedriger ist als für ein Lesen der Nachricht benötigt wird (Versandoption „Persönlich“).FC-02: Nicht löschbar, da Nachricht mit Eingangs- bzw. Abholbestätigung nur mit Authentisierungsniveau „hoch“ gelöscht werden kann oder älter als 90 Tage sein muss.FC-03: Nicht löschbar, da Nachricht eine Bestätigungsnachricht ist und nur mit Authentisierungsniveau „hoch“ gelöscht werden kann oder älter als 90 Tage sein muss.</td></tr><tr><td>Funktion 14</td><td>Konfiguration der Übermittlung der Integritätssicherung</td></tr><tr><td>Kurzbeschreibung</td><td>Der Nutzer konfiguriert, bei welchen Protokollen die Integritätssicherung der Nachrichten mit auf den lokalen PC des Nutzers übertragen werden soll, da ggf. bei einigen Clients Probleme bei der Verarbeitung der Integritätssicherung auftreten können.</td></tr><tr><td>Akteure</td><td>Nutzer, Postfachdienst</td></tr><tr><td>Auslöser</td><td>Nutzer</td></tr><tr><td>Vorbedingung</td><td>Anmeldung am De-Mail-Konto</td></tr><tr><td>Input</td><td>Angabe des ProtokollsAngabe ob Integritätssicherung übermittelt werden soll (Ja/Nein)</td></tr><tr><td>Ergebnis</td><td>Konfiguration der Übermittlung der Integritätssicherung bei ausgewählten Protokoll</td></tr><tr><td>Nachbedingung</td><td></td></tr><tr><td>Ablauf</td><td>Nutzer öffnet entsprechenden DialogNutzer wählt Aktivierung/Deaktivierung für ProtokollNutzer speichert die Änderung</td></tr><tr><td>Fehlerfälle</td><td></td></tr></table>
 
+<!-- page: 74 -->
 
+Tabelle 10: Durch den Nutzer initiierte Funktionen
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 75 -->
 
-40 
+# 8 Obligatorische und optionale Funktionalität
 
-6 Funktionale Beschreibung 
+Die hier beschriebene Funktionalität des PVD ist obligatorisch, sofern sie in den vorherigen Abschnitten oder in der nachfolgenden Tabelle nicht explizit als optional gekennzeichnet ist.
 
-||zuzustellen, sofern die folgenden Header syntaktisch korrekt befüllt sind:<br>**•**<br>X-de-mail-sender<br>**•**<br>X-de-mail-chosen-recipient<br>**•**<br>Subject<br>**•**<br>X-de-mail-originator-provider<br>**•**<br>X-de-mail-message-type<br>**•**<br>X-de-mail-actual-recipient<br>Für den Typ der Meldungsnachricht “X-de-mail-notification-type” kann<br>“other” angenommen werden, sofern kein anderer gültiger<br>Meldungsnachrichtentyp angegeben ist.|
-|---|---|
-|**Schritt 42**|<br>**_Zustellbarkeit prüfen_**|
-|Kurzbeschreibung|Der Versanddienst des Empfängers überprüft, ob die Nachricht zustellbar<br>ist:<br>**•**<br>Der Empfänger muss existieren.<br>**•**<br>Bei Nachrichten mit gewählter Versandoption „Persönlich“:<br>**◦**<br>der Empfänger muss sich mit Authentisierungsniveau „hoch“<br>am De-Mail-Konto anmelden können.<br>**•**<br>Bei Nachrichten mit gewählter Versandoption „Abholbestätigung“:<br>**◦**<br>der Empfänger muss sich mit Authentisierungsniveau „hoch“<br>am De-Mail-Konto anmelden können.<br>**•**<br>Das De-Mail-Konto des Empfängers darf nicht vollständig gesperrt<br>sein.|
-|Akteure|Versanddienst Empfänger, Account-Dienst Empfänger, Postfachdienst<br>Empfänger|
-|Auslöser|Versanddienst Empfänger, Account-Dienst Empfänger|
-|Vorbedingung||
-|Input|Nachricht|
-|Ergebnis|Prüfergebnis: Nachricht ist zustellbar oder nicht|
-|Nachbedingung||
-|Ablauf|**•**<br>Empfänger-Adresse aus Nachricht ermitteln<br>**•**<br>Anfrage beim Accountmanagement, ob Empfänger existiert<br>**◦**<br>Falls nein: nicht zustellbar<br>**•**<br>Anfrage beim Postfachdienst, ob Nachsendeauftrag aktiv<br>**◦**<br>falls nein, zusätzlich prüfen:<br>**▪**<br>Bei Versandoption „Persönlich“: Anfrage beim Account-|
+<table><tr><td>Funktionalität</td><td>Referenz</td><td>Status6</td></tr><tr><td>Erstellen und Versenden von Nachrichten</td><td>Kap. 3.1.1</td><td>+</td></tr><tr><td>Empfang von Nachrichten</td><td>Kap. 3.1.2</td><td>+</td></tr><tr><td>Prüfung auf Schadsoftware</td><td>Kap. 3.1.3.1</td><td>+</td></tr><tr><td>Automatisierte Weiterleitung an eine andere De-Mail-Adresse</td><td>Kap. 3.1.3.2</td><td>+</td></tr><tr><td>Nachsendeauftrag an eine andere De-Mail-Adresse</td><td>Kap. 3.1.3.3</td><td>+</td></tr><tr><td>Export von Nachrichten und -inhalten</td><td>Kap. 3.1.3.4</td><td>+</td></tr><tr><td>Zugriff auf persönliches Adressbuch</td><td>Kap. 3.1.3.5</td><td>+</td></tr><tr><td>Zugriff auf ÖVD</td><td>Kap. 3.1.3.5</td><td>+</td></tr><tr><td>Weiterleiten und Beantworten von Nachrichten</td><td>Kap. 3.1.3.6</td><td>+</td></tr><tr><td>Ablage von Nachrichten in Kategorien</td><td>Kap. 3.1.3.7</td><td>+</td></tr><tr><td>Suchfunktionen für Nachrichten</td><td>Kap. 3.1.3.8</td><td>+</td></tr><tr><td>Löschen von Nachrichten</td><td>Kap. 3.1.3.9</td><td>+</td></tr><tr><td>Benachrichtigung bei falscher Adressierung</td><td>Kap. 3.2.1</td><td>+</td></tr><tr><td>Transport von Nachrichten innerhalb von De-Mail</td><td>Kap. 3.2.2</td><td>+</td></tr><tr><td>Durchleitung von Ende-zu-Ende gesicherten (signierten und/oder verschlüsselten) Nachrichten</td><td>Kap. 3.2.2</td><td>+</td></tr><tr><td>Versandoptionen</td><td>Kap. 3.3</td><td>+</td></tr></table>
 
+Tabelle 11: Obligatorische und optionale Funktionalität
 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-41 
-
-## 6 Funktionale Beschreibung 
-
-||Dienst, ob Empfänger „persönliche“ Nachrichten abrufen<br>kann<br>**•**<br>Falls nein: nicht zustellbar<br>**•**<br>Anfrage beim Account-Dienst, ob das De-Mail-Konto vollständig<br>gesperrt ist<br>**◦**<br>Falls ja: nicht zustellbar<br>**•**<br>Anfragen auswerten|
-|---|---|
-|Fehlerfälle|FC-01: Account-Dienst nicht erreichbar<br>FC-02: Postfachdienst nicht erreichbar<br>FC-03: Versanddienst für Empfänger-Adresse nicht zuständig (weil z.B.<br>falscher DMDA)|
-|**Schritt 43**|<br>**_Entscheidungsknoten: Zustellbarkeit OK?_**|
-|Kurzbeschreibung|Das Ergebnis der Prüfung der Zustellbarkeit wird ausgewertet.<br>**•**<br>ja: bei Ergebnis „OK“<br>**•**<br>nein: bei Ergebnissen: „Empfänger unbekannt“, „Empfänger kann<br>keine Nachrichten mit Versandoption ‚Persönlich’ abrufen“ oder<br>„Empfänger-De-Mail-Konto vollständig gesperrt“|
-|ja|Schritt 44|
-|nein|Schritt 45|
-|**Schritt 44**|**_Nachricht an den Postfachdienst Empfänger übermitteln_**|
-|Kurzbeschreibung|Die Nachricht wird vom Versanddienst des Empfängers zum<br>Postfachdienst des Empfängers übermittelt.|
-|Akteure|Versanddienst Empfänger, Postfachdienst Empfänger|
-|Auslöser|Versanddienst Empfänger|
-|Vorbedingung|Sicherer Kommunikationskanal zwischen Versanddienst und<br>Postfachdienst|
-|Input|Nachricht|
-|Ergebnis|Nachricht an den Postfachdienst des Empfängers übermittelt|
-|Nachbedingung|Anhalten|
-|Ablauf|Nachricht wird zum Postfachdienst des Empfängers übermittelt|
-|Fehlerfälle|FC-01: Nachricht vom Postfachdienst des Empfängers nicht vollständig<br>angenommen.|
-|**Schritt 45**|**_Meldungsnachricht an ursprünglichen Absender versenden_**|
-|Kurzbeschreibung||
-|Akteure|Versanddienst Empfänger|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-42 
-
-6 Funktionale Beschreibung 
-
-|Auslöser|Versanddienst Empfänger|
-|---|---|
-|Vorbedingung||
-|Input|Prüfergebnis, (ursprüngliche) Nachricht|
-|Ergebnis|Meldungsnachricht an den Absender versendet|
-|Nachbedingung|Anhalten|
-|Ablauf|**•**<br>Absender-Adresse aus der ursprünglichen Nachricht ermitteln<br>**•**<br>Falls Absender-Adresse eine System-Adresse ist (d.h. die<br>ursprüngliche Nachricht ist i.d.R. eine Meldungs- oder<br>Bestätigungsnachricht), dann<br>**◦**<br>die ursprüngliche Nachricht löschen<br>**◦**<br>Anhalten<br>**•**<br>ansonsten:<br>**◦**<br>Meldungstext muss das Prüfergebnis und die entsprechende<br>Empfänger-Adresse beinhalten und der Meldungstext muss<br>ermöglichen, die ursprüngliche Nachricht zu referenzieren.<br>**◦**<br>Meldungsnachricht erstellen.<br>**◦**<br>Keine Versandoptionen werden gesetzt.<br>**◦**<br>Element <Nachrichten-Kennung des Absenders> (Nr. 9) von der<br>ursprünglichen Nachricht in die Meldungsnachricht<br>übernehmen.<br>**◦**<br>Prüfung, ob ein Element <Weiterleitungs-Absender> (Nr. 20)<br>gesetzt ist.<br>**▪**<br>Falls ja: Empfänger-Adresse ist auf Weiterleitungs-<br>Absender zu setzen.<br>**▪**<br>Falls nein: Empfänger-Adresse ist auf die Absender- bzw.<br>falls angegeben, auf die Antwort-Adresse, der<br>ursprünglichen Nachricht zu setzen.<br>**•**<br>Absender-Adresse ist auf die System-Adresse für<br>Meldungsnachrichten zu setzen.<br>**•**<br>Die Meldungsnachricht wird an den Versanddienst des Absenders<br>übermittelt<br>**•**<br>Ursprüngliche Nachricht, die nicht im Postfach des Empfängers<br>abgelegt werden kann, löschen|
-|Fehlerfälle|FC-01: Meldungsnachricht kann nicht versendet werden.|
-
-
-
-_Tabelle 6: Schritte zum Transport von Nachrichten durch Versanddienst des Empfängers_ 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-43 
-
-## 6 Funktionale Beschreibung 
-
-## **6.5 Empfangen der Nachrichten durch Postfachdienst des Empfängers** 
-
-|**Schritt 46**|**_Nachricht vom Versanddienst Empfänger entgegennehmen_**|
-|---|---|
-|Kurzbeschreibung|Die vom Versanddienst des Empfängers übermittelte Nachricht wird vom<br>Postfachdienst des Empfängers entgegengenommen.|
-|Akteure|Versanddienst Empfänger, Postfachdienst Empfänger|
-|Auslöser|Versanddienst Empfänger|
-|Vorbedingung|Sicherer Kommunikationskanal zwischen Versanddienst und Postfachdienst<br>des Empfängers|
-|Input|Nachricht|
-|Ergebnis|Nachricht vom Postfachdienst des Empfängers entgegengenommen|
-|Nachbedingung||
-|Ablauf|Nachricht wird vom Postfachdienst Empfänger entgegengenommen.|
-|Fehlerfälle|FC-01: Nachricht nicht vollständig übertragen.|
-|**Schritt 47**|<br>**_Von Kopie der Nachrichten Domänen-Verschlüsselung entfernen_**|
-|Kurzbeschreibung|Der Postfachdienst des Empfängers erstellt eine Kopie der empfangenen<br>Nachricht und entfernt von dieser die Domänen-Verschlüsselung.|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung||
-|Input|Nachricht|
-|Ergebnis|Entschlüsselte Nachrichten-Kopie|
-|Nachbedingung|Spätestens nach Beendigung / Abbruch der Schritte zum „Empfang von<br>Nachrichten durch den Postfachdienst des Empfängers“ muss die<br>entschlüsselte Nachrichten-Kopie gelöscht werden.|
-|Ablauf|Kopie der verschlüsselten Nachrichten erstellen und diese entschlüsseln.<br>Hinweis: Im weiteren Verlauf wird bis zur Ablage der Nachricht in das<br>Postfach des Empfänger mit der entschlüsselten Kopie weitergearbeitet<br>(sofern nicht anders angegeben).|
-|Fehlerfälle|FC-01: Entschlüsselung konnte nicht durchgeführt werden.|
-|**Schritt 48**|<br>**_Integritätssicherung prüfen_**|
-|Kurzbeschreibung|Die Integritätsicherung der Nachricht wird geprüft.<br>Bei normalen Nachrichten handelt es sich um einen Hash-Wert.<br>Bei Nachrichten mit der Versandoption „Absenderbestätigt“und|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-44 
-
-6 Funktionale Beschreibung 
-
-||Bestätigungsnachrichten handelt es sich um eine Signatur.|
-|---|---|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung||
-|Input|Nachricht, Signatur, Zertifikat (von DMDA des Absender)|
-|Ergebnis|Prüfergebnis|
-|Nachbedingung||
-|Ablauf|**•**<br>Berechnung des Hash-Wertes und Vergleich mit dem in den<br>Metadaten der Nachricht gespeicherten Hash (Metadaten Nr. 17).<br>**•**<br>Bei Signatur durch DMDA (Metadaten Nr. 17)<br>**◦**<br>Mathematische Prüfung der Signatur mit Signaturprüfschlüssel<br>aus Zertifikat<br>**◦**<br>Prüfung der Gültigkeit des Zertifikates<br>**◦**<br>Prüfung Zertifikatskette<br>**◦**<br>Prüfung Status des Zertifikates<br>**•**<br>Aggregation der Prüfergebnisse|
-|Fehlerfälle|FC-01: Integritätsverletzung<br>FC-02: Zertifikat ungültig<br>FC-03: Der Status des Zertifikates konnte nicht online geprüft werden<br>FC-04: Keine Signatur bei einer Nachricht mit Versandoption<br>„Absenderbestätigt“|
-|**Schritt 49**|**_Entscheidungsknoten: Nachsendeauftrag aktiv?_**|
-|Kurzbeschreibung|Überprüfung, ob vom Empfänger ein Nachsendeauftrag1(an eine andere<br>De-Mail-Adresse) verlangt wurde (siehe Funktion 3 in Abschnitt 7).|
-|ja|Schritt 50|
-|nein|Schritt 54|
-|**Schritt 50**|**_Nachricht als Nachsendeauftrag aufbereiten_**|
-|Kurzbeschreibung|Der Empfänger der Nachricht wird an die im Nachsendeauftrag angegebene<br>Adresse umgeschrieben.|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung|Nachsendeauftrag ist aktiv|
-
-
-
-- 1 Von einem Nachsendeauftrag ist eine Weiterleitung (siehe Schritt 71) zu unterscheiden. Bei einem Nachsendeauftrag werden Eingangsbestätigungen erst durch den Postfachdienst ausgestellt, an den der Nachsendeauftrag gerichtet war. 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-45 
-
-6 Funktionale Beschreibung 
-
-|Input|Nachricht, Nachsendeauftrag|
-|---|---|
-|Ergebnis|Nachricht mit geänderter Empfänger-Adresse|
-|Nachbedingung||
-|Ablauf|**•**<br>Prüfung auf Nachrichten-Schleife (_forwarding loop_)<br>**•**<br>Empfänger-Adresse aus Nachsendeauftrag ermitteln<br>**•**<br>Empfänger-Adresse aus Nachsendeauftrag in Element <Empfänger-<br>Adressen für den Transport>(Feld 19) schreiben.|
-|Fehlerfälle|FC-01: Nachrichten-Schleife entdeckt|
-|**Schritt 51**|**_Nachrichteninhalt an neuen Empfänger verschlüsseln_**|
-|Kurzbeschreibung|Die Nachricht wird ohne Metadaten an den eigenen und den neuen<br>empfangenden DMDA verschlüsselt (s. a. Schritt 32).|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung||
-|Input|Nachricht, Verschlüsselungsschlüssel des eigenen und des neuen<br>empfangenden DMDA|
-|Ergebnis|Verschlüsselte Nachricht|
-|Nachbedingung||
-|Ablauf|Nachricht mit Verschlüsselungsschlüssel des eigenen DMDA und des neuen<br>Empfänger-DMDA verschlüsseln.|
-|Fehlerfälle|FC-01: Verschlüsselung nicht durchführbar|
-|**Schritt 52**|<br>**_Nachrichten-Kopie ohne Domänen-Verschlüsselung löschen_**|
-|Kurzbeschreibung|Der Postfachdienst löscht die entschlüsselte Kopie der Nachricht.|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung||
-|Input|Nachricht ohne Domänen-Verschlüsselung|
-|Ergebnis|Entschlüsselte Nachricht ist gelöscht|
-|Nachbedingung||
-|Ablauf|Entschlüsselte Nachrichten löschen|
-|Fehlerfälle||
-|**Schritt 53**|**_Nachricht an neuen Empfänger versenden_**|
-|Kurzbeschreibung|Die Nachricht wird über eigenen Versanddienst zum neuen Empfänger<br>versendet.|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-46 
-
-6 Funktionale Beschreibung 
-
-|Akteure|Postfachdienst Empfänger, Versanddienst Empfänger|
-|---|---|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung|Sicherer Kommunikationskanal zwischen Postfachdienst Empfänger und<br>Versanddienst Empfänger|
-|Input|Nachricht|
-|Ergebnis|Nachricht an Versanddienst Empfänger versendet|
-|Nachbedingung|**•**<br>Aufgrund des Nachsendeauftrags darf der Versanddienst keine<br>Versandbestätigung ausstellen.<br>**•**<br>Anhalten|
-|Ablauf|Nachricht an den neuen Empfänger ohne weitere Änderungen in den<br>Metadaten versenden<br>Hinweis: Eine ggf. angeforderte Versandbestätigung des ursprünglichen<br>Absenders wird an dieser Stelle nicht ausgestellt.|
-|Fehlerfälle|FC-01: Versanddienst hat Nachricht nicht vollständig angenommen.|
-|**Schritt 54**|<br>**_Auf Schadsoftware prüfen_**|
-|Kurzbeschreibung|Nachricht wird auf Schadsoftware geprüft.|
-|Akteure|Postfachdienst Empfänger, Schadsoftware-Dienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung||
-|Input|Nachricht|
-|Ergebnis|Nachricht auf Schadsoftware geprüft|
-|Nachbedingung||
-|Ablauf|Wenn Nachricht nicht Ende-zu-Ende-verschlüsselt, Nachricht an<br>Schadsoftware-Dienst übergeben (s. a. Funktion 2, Abschnitt 7)|
-|Fehlerfälle|FC-01: Schadsoftware-Prüfung konnte nicht durchgeführt werden.<br>FC-02: Nachricht für Empfänger verschlüsselt, nicht prüfbar.|
-|**Schritt 55**|<br>**_Entscheidungsknoten: Schadsoftware-Prüfung OK?_**|
-|Kurzbeschreibung|Ergebnis der Schadsoftware-Prüfung auswerten|
-|ja|Schritt 58|
-|nein|Schritt 56|
-|**Schritt 56**|**_Meldungs-/Bestätigungnachricht über gefundene Schadsoftware_**<br>**_versenden_**|
-|Kurzbeschreibung|Der Postfachdienst versendet eine Meldungsnachricht über gefundene<br>Schadsoftware an den Absender und Empfänger. Bei Nachrichten, die eine<br>Versand-und/oder Eingangsbestätigung angefordert haben, wird anstelle|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-47 
-
-## 6 Funktionale Beschreibung 
-
-||der einfachen Meldungsnachricht eine Schadsoftware-<br>Bestätigungsnachricht an den Absender und Empfänger gesendet.<br>In der Schadsoftware-Meldungs- oder Bestätigungsnachricht wird zum<br>Ausdruck gebracht, dass eine Kenntnisnahme aufgrund der enthaltenen<br>Schadsoftware ggf. nicht möglich ist.|
-|---|---|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung||
-|Input|Nachricht, Ergebnis|
-|Ergebnis|Meldung und/oder Bestätigung über gefundene Schadsoftware erstellt und<br>versendet|
-|Nachbedingung||
-|Ablauf|**•**<br>Prüfung, ob Nachricht eine Versand-, Eingangs- und/oder<br>Abholbestätigung erfordert<br>**•**<br>Falls nein:<br>**◦**<br>Eine Meldungsnachricht an den Absender (oder falls angegeben<br>an dessen Antwort-Adresse) und den Empfänger der<br>ursprünglichen Nachricht erzeugen, dass die empfangene<br>Nachricht Schadsoftware enthält.<br>**◦**<br>Element <Nachrichten-Kennung des Absenders> (Nr. 9) von der<br>ursprünglichen Nachricht in die Meldungsnachricht übernehmen<br>**◦**<br>Meldung versenden/darstellen<br>**•**<br>Falls ja:<br>**◦**<br>Schadsoftware-Bestätigung erzeugen mit dem expliziten<br>Hinweis, dass für die betreffende Nachricht eine Versand-,<br>Eingangs-und/oder Abholbestätigung angefordert worden ist.<br>**◦**<br>Schadsoftware-Bestätigung um den Hinweis ergänzen, dass<br>aufgrund der gefundenen Schadsoftware nicht von einer<br>Kenntnisnahme der Nachricht durch den Empfänger<br>ausgegangen werden kann.<br>**◦**<br>Die Bestätigung ist mit einer qualifizierten elektronischen<br>Signatur zu signieren.<br>**◦**<br>Bestätigungsnachricht auf Grundlage der Schadsoftware-<br>Bestätigung erstellen<br>**◦**<br>Keine Versandoptionen werden gesetzt<br>**◦**<br>Element <Nachrichten-Kennung des Absenders> (Nr. 9) von der<br>ursprünglichen Nachricht in die Schadsoftware-<br>Bestätigungsnachricht übernehmen.|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-48 
-
-6 Funktionale Beschreibung 
-
-||**◦**<br>Empfänger-Adresse ist auf den Absender der ursprünglichen<br>Nachricht zu setzen (mit Absender- oder falls angegeben mit<br>seiner Antwort-Adresse)<br>**◦**<br>In Kopie (Carbon Copy, CC) ist der Empfänger der<br>ursprünglichen Nachricht zu setzen<br>**◦**<br>Absender-Adresse ist auf die System-Adresse des DMDA für<br>Schadsoftware-Warnung zu setzen<br>**•**<br>Die Bestätigungsnachricht versenden|
-|---|---|
-|Fehlerfälle|FC-01: Meldung konnte nicht abgesendet/dargestellt werden.<br>FC-02: Signatur konnte nicht erstellt werden.<br>FC-03: Bestätigungsnachricht konnte nicht versendet werden.|
-|**Schritt 57**|<br>**_Nachricht mit Schadsoftware löschen_**|
-|Kurzbeschreibung|Der Postfachdienst löscht die Nachricht mit der gefundenen Schadsoftware.|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung||
-|Input|Nachricht mit Schadsoftware|
-|Ergebnis|Nachricht ist gelöscht|
-|Nachbedingung|Anhalten|
-|Ablauf|Der Postfachdienst löscht die Nachricht mit der gefundenen Schadsoftware.|
-|Fehlerfälle||
-|**Schritt 58**|**_Entscheidungsknoten: Versandoption „Persönlich“ oder_**<br>**_Abholbestätigung?_**|
-|Kurzbeschreibung|Metadaten der Nachricht auswerten, ob die Versandoption „Persönlich“<br>oder „Abholbestätigung“gewählt wurde.|
-|ja|Schritt 59|
-|nein|Schritt 60|
-|**Schritt 59**|**_Meldung an Empfänger versenden_**|
-|Kurzbeschreibung|Der Postfachdienst des Empfängers kann eine Meldung mit der Information<br>für den Empfänger erstellen, dass für ihn eine (andere) Nachricht mit der<br>Versandoption „Persönlich“ oder „Abholbestätigung“ vorliegt, die zum<br>Abruf und zum Lesen das Authentisierungsniveau „hoch“ erfordert. Die<br>Abholbestätigung hat die höhere Priorität, wenn beide Versandoptionen<br>gewählt wurden.|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-49 
-
-6 Funktionale Beschreibung 
-
-|Vorbedingung||
-|---|---|
-|Input||
-|Ergebnis|Meldung an den Empfänger versendet|
-|Nachbedingung|Anhalten|
-|Ablauf|**•**<br>Meldung erstellen.<br>**•**<br>Informationstext einfügen, dass eine Nachricht vorliegt und mit dem<br>Authentisierungsniveau „hoch“ abgerufen werden muss. Bei<br>Nachrichten, für die eine Versand- und/oder eine<br>Eingangsbestätigung angefordert worden ist, ist explizit darauf<br>hinzuweisen.<br>**•**<br>Die Meldung an den Empfänger versenden.|
-|Fehlerfälle|FC-01: Meldung kann nicht versendet werden.|
-|**Schritt 60**|<br>**_Entscheidungsknoten: Spezieller Nachrichten-Typ?_**|
-|Kurzbeschreibung|Feststellen, ob Nachricht ein spezieller Nachrichten-Typ (Metadaten Nr. 16)<br>ist, um Validitätsprüfungen durchzuführen.<br>Hinweis: Dieser Schritt, Schritt 61 und Schritt 62 sind optional und können<br>–müssen jedoch nicht–vom DMDA angeboten werden.|
-|ja|Schritt 61|
-|nein|Schritt 63|
-|**Schritt 61**|**_Validitätsprüfung für spezielle Nachrichten-Typen durchführen_**|
-|Kurzbeschreibung|Der Postfachdienst führt für spezielle Nachrichten-Typen2eine<br>Validitätsprüfung durch. Der Nachrichten-Typ ist in den Metadaten (Nr. 16)<br>einer Nachricht definiert.|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung|Spezieller Nachrichten-Typ|
-|Input|Nachricht|
-|Ergebnis|Prüfprotokoll der Validitätsprüfung|
-|Nachbedingung||
-|Ablauf|**•**<br>Bei Bestätigungsnachrichten:<br>**◦**<br>Prüfung, ob Nachrichten-spezifische Absender-Adresse des<br>DMDA für Versand-, Eingangs- und Abholbestätigung<br>verwendet wurde.<br>**◦**<br>Prüfung, ob Aussteller der Bestätigung auch zum Absender der|
-
-
-
-2 Andere De-Mail-Dienste können neue Nachrichten-Typen definieren und damit auch neue spezifische Validitätsprüfungen für diesen Schritt erfordern. 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-50 
-
-6 Funktionale Beschreibung 
-
-||Nachricht passt.<br>**•**<br>Bei Meldungsnachrichten:<br>**◦**<br>Prüfung, ob Nachrichten-spezifische Absender-Adresse<br>verwendet wurde.<br>**◦**<br>Prüfung, ob Aussteller der Meldung auch zum Absender der<br>Nachricht passt.|
-|---|---|
-|Fehlerfälle||
-|**Schritt 62**|**_Ergebnis der Prüfung als Meldung versenden_**|
-|Kurzbeschreibung|Das Ergebnis (Prüfprotokoll) der Validitätsprüfung wird als Meldung an<br>den Empfänger versendet.|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung||
-|Input|Nachricht, Prüfprotokoll der Validitätsprüfung|
-|Ergebnis|Prüfprotokoll als Meldung an Empfänger versendet|
-|Nachbedingung||
-|Ablauf|Aus dem Protokoll der Validitätsprüfung eine Meldung erzeugen.|
-|Fehlerfälle|FC-01: Die Meldung konnte nicht versendet werden.|
-|**Schritt 63**|<br>**_Nachricht signiert und nicht verschlüsselt?_**|
-|Kurzbeschreibung|Feststellen, ob die Nachricht oder Nachrichtenanhänge durch den Absender<br>qualifiziert signiert wurden und nicht verschlüsselt sind.<br>Hinweis:Dieser Schritt, Schritt 64 und Schritt 65 sind optional und können<br>aber vom DMDA angeboten werden.|
-|ja|Schritt 64|
-|nein|Schritt 66|
-|**Schritt 64**|**_Signatur- und Zertifikatsprüfung für Anhänge durchführen_**|
-|Kurzbeschreibung|Der Postfachdienst führt eine Prüfung der qualifizierten Signatur(en) sowie<br>des Zertifikates für Nachrichtenanhänge durch.|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung|Nachricht qualifiziert signiert und nicht verschlüsselt|
-|Input|Nachricht|
-|Ergebnis|Prüfprotokoll der Signatur-und Zertifikatsprüfung|
-|Nachbedingung||
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-51 
-
-## 6 Funktionale Beschreibung 
-
-|Ablauf|**•**<br>Mathematische Prüfung der qualifizierten Signatur(en) mit<br>Signaturprüfschlüssel aus Zertifikat<br>**•**<br>Prüfung der Gültigkeit des Zertifikates<br>**•**<br>Prüfung Zertifikatskette<br>**•**<br>Prüfung Status des Zertifikates<br>**•**<br>Prüfergebnisse zusammenfassen in Prüfprotokoll|
-|---|---|
-|Fehlerfälle|FC-01: Integritätsverletzung<br>FC-02: Zertifikat ungültig<br>FC-03: Der Status des Zertifikates konnte nicht online geprüft werden|
-|**Schritt 65**|<br>**_Ergebnis der Prüfung als Meldung versenden_**|
-|Kurzbeschreibung|Das Ergebnis (Prüfprotokoll) der Signatur- und Zertifikatsprüfung wird als<br>Meldung an den Empfänger versendet.|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung||
-|Input|Nachricht, Prüfprotokoll|
-|Ergebnis|Prüfprotokoll als Meldung versendet.|
-|Nachbedingung||
-|Ablauf|Aus dem Protokoll der Signatur- und Zertifikatsprüfung eine Meldung<br>erzeugen.|
-|Fehlerfälle|FC-01: Meldung kann nicht versendet werden.|
-|**Schritt 66**|<br>**_Nachricht mit Domänen-Sicherung ins Postfach des Empfängers ablegen_**|
-|Kurzbeschreibung|Der Postfachdienst des Empfängers legt die empfangene Nachricht<br>verschlüsselt ins Postfach des Empfängers ab.<br>Hinweis: Ab diesem Schritt ist die Nachricht im Eingangsbereich des<br>Empfängers.|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung||
-|Input|Nachricht mit Domänen-Sicherung|
-|Ergebnis|Nachricht im Postfach des Empfängers abgelegt|
-|Nachbedingung||
-|Ablauf|**•**<br>Nachricht mit der nicht entfernten Domänen-Verschlüsselung im<br>Postfach des Empfängers ablegen|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-52 
-
-6 Funktionale Beschreibung 
-
-||**•**<br>Aufruf Funktion 11 (siehe Abschnitt 7) zur automatischen<br>Sortierung von Nachrichten<br>**•**<br>Optional: Meldung versenden, dass eine neue Nachricht eingetroffen<br>ist3|
-|---|---|
-|Fehlerfälle|FC-01: Nachricht kann nicht ins Postfach des Empfängers abgelegt werden|
-|**Schritt 67**|<br>**_Prüfung, ob Eingangsbestätigung erstellt werden soll_**|
-|Kurzbeschreibung|Metadaten der Nachricht auswerten, ob eine Eingangsbestätigung<br>angefordert wurde. Im Rahmen von automatisierten Weiterleitungen (siehe<br>Schritt 70) darf keine erneute Eingangsbestätigung erstellt werden, da eine<br>Eingangsbestätigung nur vom ursprünglichen Empfänger verschickt werden<br>soll.|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung||
-|Input|Nachricht|
-|Ergebnis|Eingangsbestätigung erstellen / nicht erstellen|
-|Nachbedingung||
-|Ablauf|**•**<br>Wert für Versandoption „Eingangsbestätigung“ ermitteln<br>**•**<br>Prüfung, ob das Elemente <Weiterleitungs-Absender)> (Nr. ) und<br>gesetzt ist, dann handelt es sich um eine weitergeleitete Nachricht<br>und es wird keine Eingangsbestätigung erstellen|
-|Fehlerfälle||
-|**Schritt 68**|**_Entscheidungsknoten: Eingangsbestätigung?_**|
-|Kurzbeschreibung|Metadaten der Nachricht auswerten, ob eine Eingangsbestätigung<br>gewünscht wird.|
-|Ja|Schritt 69|
-|Nein|Schritt 71|
-|**Schritt 69**|**_Eingangsbestätigung erstellen_**|
-|Kurzbeschreibung|Vom Postfachdienst des Empfängers wird eine Eingangsbestätigung erstellt.|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung||
-|Input|Nachricht ohne Domänen-Verschlüsselung|
-|Ergebnis|Eingangsbestätigung|
-
-
-
-3 Diese Meldung kann bspw. genutzt werden, um den Nutzer auf seinen Wunsch hin über den Eingang neuer Nachrichten mittels SMS zu informieren. 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-53 
-
-6 Funktionale Beschreibung 
-
-|Nachbedingung||
-|---|---|
-|Ablauf|**•**<br>Berechnung des Hash-Wertes und Vergleich mit dem in den<br>Metadaten der Nachricht gespeicherten (Metadatum Nr. 17)4.<br>**•**<br>Falls Vergleich der Hash-Werte OK:<br>**◦**<br>Eingangsbestätigung erstellen (siehe Abschnitt 5.2).<br>**◦**<br>Die Bestätigung ist mit einer qualifizierten elektronischen<br>Signatur zu signieren.<br>**•**<br>Falls Vergleich der Hash-Werte nicht OK:<br>**◦**<br>Es ist eine Meldung an den Empfänger und Absender der<br>Nachricht zu übermitteln.<br>**◦**<br>Die Meldung ist mit einer qualifizierten elektronischen Signatur<br>zu signieren.<br>**◦**<br>Bestätigungsnachricht auf Grundlage der Eingangsbestätigung<br>erstellen.<br>**•**<br>Es werden keine Versandoptionen gesetzt, nur falls in der<br>ursprünglichen Nachricht die Versandoption „Persönlich“ gesetzt<br>war, wird auch die Bestätigungsnachricht mit der Versandoption<br>„Persönlich“ versendet.<br>**•**<br>Element <Nachrichten-Kennung des Absenders> (Nr. 9) von der<br>ursprünglichen Nachricht in die Bestätigungsnachricht übernehmen.<br>**•**<br>Die Empfänger-Adresse ist auf die Absender- bzw. falls angegeben,<br>auf die Antwort-Adresse, der ursprünglichen Nachricht zu setzen.<br>**•**<br>In Kopie (Carbon Copy, CC) ist der Empfänger der ursprünglichen<br>Nachricht zu setzen.<br>**•**<br>Absender-Adresse ist auf die System-Adresse des DMDA für<br>Eingangsbestätigungen zu setzen.|
-|Fehlerfälle|FC-01: Berechneter Hash-Wert stimmt nicht mit dem in den Metadaten<br>gespeicherten Hash-Wert überein.<br>FC-02: Keine Signaturerstellung möglich.|
-|**Schritt 70**|<br>**_Bestätigungsnachricht an Absender und Empfänger versenden_**|
-|Kurzbeschreibung|Die Bestätigungsnachricht wird an den Absender und den Empfänger der<br>Nachricht versendet.|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung||
-
-
-
-4 Eine Prüfung des Hash-Wertes erfolgt auch bereits in Schritt 48. Das Ergebnis dieser Berechnung kann verwendet werden. 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-54 
-
-6 Funktionale Beschreibung 
-
-|Input|Eingangsbestätigung|
-|---|---|
-|Ergebnis|Bestätigungsnachricht versendet|
-|Nachbedingung||
-|Ablauf|Die Bestätigungsnachricht versenden.|
-|Fehlerfälle|FC-01: Nachricht kann nicht versendet werden.|
-|**Schritt 71**|**_Entscheidungsknoten: Weiterleitung aktiv?_**|
-|Kurzbeschreibung|Überprüfung, ob vom Empfänger eine automatische Weiterleitung5aktiviert<br>wurde (siehe Funktion 8 in Abschnitt 7).|
-|Ja|Schritt 72|
-|Nein|Schritt 75|
-|**Schritt 72**|**_Nachricht zur Weiterleitung aufbereiten_**|
-|Kurzbeschreibung|Der Empfänger der Nachricht wird an die im Weiterleitungsauftrag<br>angegebene Adresse umgeschrieben.|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung|Weiterleitung ist aktiv|
-|Input|Nachricht, Weiterleitungsauftrag|
-|Ergebnis|Nachricht mit geänderter Empfänger-Adresse|
-|Nachbedingung||
-|Ablauf|**•**<br>Prüfung auf Nachrichten-Schleife (forwarding loop).<br>**◦**<br>Wird eine Nachrichtenschleife festgestellt, wird die Nachricht<br>nicht weitergeleitet.<br>**•**<br>Empfänger-Adresse aus Weiterleitungsauftrag in Element<br><Empfänger-Adressen für den Transport> (Nr. 19) schreiben.<br>**•**<br>In Element <Weiterleitungs-Absender> (Nr. 20) die aktuelle De-<br>Mail-Adresse des Empfängers schreiben.<br>Hinweis: Alle anderen Metadaten bleiben erhalten. Insbesondere erfolgt<br>keine erneute Integritätssicherung.|
-|Fehlerfälle|FC-01: Nachrichten-Schleife entdeckt.|
-|**Schritt 73**|**_Nachrichteninhalt an neuen Empfänger verschlüsseln_**|
-|Kurzbeschreibung|Die Nachricht wird ohne Metadaten an den neuen Empfänger-DMDA<br>verschlüsselt (s. a. Schritt 32).|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-
-
-
-5 Weiterleitungen sind von Nachsendeaufträgen zu unterscheiden (siehe 6.5). 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-55 
-
-6 Funktionale Beschreibung 
-
-|Vorbedingung||
-|---|---|
-|Input|Nachricht, Verschlüsselungsschlüssel des neuen Empfänger-DMDA|
-|Ergebnis|Verschlüsselte Nachricht|
-|Nachbedingung||
-|Ablauf|Nachricht mit Verschlüsselungsschlüssel des eigenen DMDA und des neuen<br>Empfänger-DMDA verschlüsseln|
-|Fehlerfälle|FC-01: Verschlüsselung nicht durchführbar|
-|**Schritt 74**|<br>**_Nachricht an neuen Empfänger versenden_**|
-|Kurzbeschreibung|Die Nachricht wird über eigenen Versanddienst an neuen Empfänger<br>versendet.|
-|Akteure|Postfachdienst Empfänger, Versanddienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung|Sicherer Kommunikationskanal zwischen Postfachdienst Empfänger und<br>Versanddienst Empfänger aufgebaut|
-|Input|Nachricht|
-|Ergebnis|Nachricht an Versanddienst Empfänger versendet|
-|Nachbedingung|Aufgrund der Weiterleitung darf der Versanddienst keine neue<br>Versandbestätigung ausstellen.|
-|Ablauf|Nachricht an den neuen Empfänger versenden.|
-|Fehlerfälle|FC-01: Versanddienst hat Nachricht nicht vollständig angenommen.|
-|**Schritt 75**|<br>**_Nachrichten-Kopie ohne Domänen-Verschlüsselung löschen_**|
-|Kurzbeschreibung|Der Postfachdienst löscht die entschlüsselte Kopie der Nachricht.|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung||
-|Input|Nachricht ohne Domänen-Verschlüsselung|
-|Ergebnis|Entschlüsselte Nachricht ist gelöscht|
-|Nachbedingung|Anhalten|
-|Ablauf|Entschlüsselte Nachrichten löschen.|
-|Fehlerfälle||
-
-
-
-_Tabelle 7: Schritte zum Empfangen der Nachrichten_ 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-56 
-
-6 Funktionale Beschreibung 
-
-## **6.6 Abrufen der Nachrichten durch Empfänger** 
-
-|**Schritt 76**|**_Empfänger greift auf Postfachdienst zu_**|
-|---|---|
-|Kurzbeschreibung|Der Empfänger greift auf den Postfachdienst zu, um eingegangene<br>Nachrichten abzurufen.|
-|Akteure|Empfänger, Postfachdienst Empfänger|
-|Auslöser|Empfänger|
-|Vorbedingung|Empfänger an seinem De-Mail-Konto angemeldet<br>Sicherer Kommunikationskanal aufgebaut|
-|Input||
-|Ergebnis|Postfachdienst geöffnet|
-|Nachbedingung||
-|Ablauf|-<br>Autorisierung des Empfängers prüfen.|
-|Fehlerfälle|FC-01: Nutzer nicht am De-Mail-Konto angemeldet.<br>FC-02: Empfänger nicht autorisiert, Nachrichten abzurufen.|
-|**Schritt 77**|<br>**_Aktuelles Authentisierungsniveau des Empfängers ermitteln_**|
-|Kurzbeschreibung|Das aktuelle Authentisierungsniveau des Empfängers wird ermittelt.|
-|Akteure|Postfachdienst Empfänger, Account-Dienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung||
-|Input|Nutzer-Kennung des De-Mail-Kontos|
-|Ergebnis|Aktuelles Authentisierungsniveau|
-|Nachbedingung||
-|Ablauf|De-Mail-Konto ermitteln.<br>Anfrage an Account-Dienst, welches aktuelle Authentisierungsniveau der<br>Empfänger besitzt.|
-|Fehlerfälle|FC-01: Account-Dienst nicht erreichbar.|
-|**Schritt 78**|**_Entscheidungsknoten: Aktuelles Authentisierungsniveau „hoch“_**|
-|Kurzbeschreibung|Prüfen, ob das aktuelle Authentisierungsniveau des Empfängers „hoch“ist.|
-|ja|Schritt 79|
-|nein|Schritt 80|
-|**Schritt 79**|**_Alle Nachrichten zum Abruf anbieten_**|
-|Kurzbeschreibung|Alle Nachrichten werden zum Abruf angeboten.|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-57 
-
-## 6 Funktionale Beschreibung 
-
-|Akteure|Postfachdienst Empfänger|
-|---|---|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung||
-|Input|Liste aller Nachrichten|
-|Ergebnis|Alle vorhandenen Nachrichten aufgelistet.|
-|Nachbedingung|Schritt 81|
-|Ablauf|Nachrichten auflisten|
-|Fehlerfälle||
-|**Schritt 80**|**_Nur Nachrichten mit Authentisierungsniveau-Empfänger < „hoch“ zum_**<br>**_Abruf anbieten_**|
-|Kurzbeschreibung|Nur Nachrichten, die mit Authentisierungsniveau “normal“ gelesen werden<br>dürfen, werden zum Abruf angeboten (d.h. keine Nachrichten mit der<br>Versandoption „Persönlich“und „Abholbestätigung“).|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung||
-|Input|Liste aller Nachrichten|
-|Ergebnis|Alle vorhandenen Nachrichten mit Authentisierungsniveau-Empfänger <<br>„hoch“aufgelistet|
-|Nachbedingung||
-|Ablauf|**•**<br>Nur Nachrichten anzeigen, für die die Versandoption „Persönlich“<br>und Abholbestätigung“ nicht gewählt wurden-<br>**•**<br>Falls Nachrichten vorhanden sind, die nur mit<br>Authentifizierungsniveau „hoch“ einsehbar sind, wird mit einer<br>Meldung auf diese Tatsache hingewiesen.|
-|Fehlerfälle||
-|**Schritt 81**|**_Nachrichten auswählen_**|
-|Kurzbeschreibung|Der Empfänger wählt eine oder mehrere Nachrichten zum Abruf aus.|
-|Akteure|Empfänger, Postfachdienst Empfänger|
-|Auslöser|Empfänger|
-|Vorbedingung|Liste von auswählbaren Nachrichten|
-|Input|Nachrichtenliste|
-|Ergebnis|Ausgewählte Nachrichten|
-|Nachbedingung||
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-58 
-
-6 Funktionale Beschreibung 
-
-|Ablauf|Empfänger wählt Nachrichten aus Nachrichtenliste aus.|
-|---|---|
-|Fehlerfälle||
-|**Schritt 82**|**_Nachrichteninhalt entschlüsseln_**|
-|Kurzbeschreibung|Zum Abruf oder zum Lesen der Nachrichten entschlüsselt der<br>Postfachdienst die Nachrichten (s. a. Schritt 47).|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung||
-|Input|Nachricht(en), Entschlüsselungsschlüssel|
-|Ergebnis|Entschlüsselte Nachrichten-Kopie|
-|Nachbedingung||
-|Ablauf|**•**<br>Ursprünglich verschlüsselte Nachrichten verbleiben in Postfach des<br>Empfängers.<br>**•**<br>Kopie der verschlüsselten Nachrichten erstellen und diese<br>entschlüsseln.<br>Hinweis: Im weiteren Verlauf wird bis zum vollständigen Abruf der<br>Nachrichten durch den Empfänger mit den entschlüsselten Kopien<br>weitergearbeitet (sofern nicht anders angegeben).|
-|Fehlerfälle|FC-01: Entschlüsselung konnte nicht durchgeführt werden.|
-|**Schritt 83**|<br>**_Integritätssicherung prüfen_**|
-|Kurzbeschreibung|Eine durch den Postfachdienst des Absenders angebrachte<br>Integritätssicherung (Hash-Wert und – sofern Versandoption<br>„Absenderbestätigt“ gewählt – die Signatur des DMDA) wird vom<br>Postfachdienst des Empfängers geprüft.|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung||
-|Input|Nachricht, Signatur, Zertifikat (DMDA Absender)|
-|Ergebnis|Prüfergebnis|
-|Nachbedingung||
-|Ablauf|**•**<br>Berechnung des Hash-Wertes und Vergleich mit dem in den<br>Metadaten der Nachricht gespeicherten Hash-Wertes (Metadatum<br>Nr. 17).<br>**•**<br>Bei Signatur durch DMDA (Metadatum Nr. 18)<br>**◦**<br>Mathematische Prüfung der Signatur mit Signaturprüfschlüssel<br>aus Zertifikat|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-59 
-
-6 Funktionale Beschreibung 
-
-||**◦**<br>Prüfung der Gültigkeit des Zertifikates (sofern vorhanden)<br>**◦**<br>Prüfung Zertifikatskette (sofern vorhanden)<br>**◦**<br>Prüfung Status des Zertifikates (sofern vorhanden)<br>**•**<br>Aggregation der Prüfergebnisse<br>Hinweis: Eine Prüfung der Integritätssicherung erfolgte bereits bei der<br>Annahme der Nachricht durch den Versanddienst des Empfängers in Schritt<br>48. In Schritt 83 muss zumindest die Berechnung des Hash-Wertes inkl.<br>Vergleich mit dem Wert aus den Metadaten und die mathematische<br>Prüfung der Signatur des DMDA neu erfolgen, um zwischenzeitliche<br>Änderungen an der Nachricht erkennen zu können.|
-|---|---|
-|Fehlerfälle|FC-01: Integritätsverletzung<br>FC-02: Zertifikat ungültig<br>FC-03: Der Status des Zertifikates konnte nicht online geprüft werden<br>FC-04: Keine Signatur bei einer Nachricht mit Versandoption<br>„Absenderbestätigt“|
-|**Schritt 84**|**_Nachricht zum Empfänger übertragen_**|
-|Kurzbeschreibung|Die Nachricht wird vom Postfachdienst des Empfängers zum Client des<br>Empfängers übertragen.|
-|Akteure|Empfänger, Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung|Sicherer Kanal zwischen Postfachdienst Empfänger und Client|
-|Input|**•**<br>Nachricht<br>**•**<br>Parameter, ob Integritätssicherung zusammen mit der Nachricht<br>übertragen werden soll (vgl. Funktion 14 in Abschnitt 7)|
-|Ergebnis|Nachricht übertragen|
-|Nachbedingung||
-|Ablauf|**•**<br>Ermittlung, ob die Integritätssicherung zusammen mit der Nachricht<br>übertragen werden soll.<br>**•**<br>Übertragung der Nachricht vom Postfachdienst zum Client des<br>Empfängers.|
-|Fehlerfälle|FC-01: Client hat Nachricht nicht entgegengenommen.|
-|**Schritt 85**|<br>**_Nachrichten-Kopie ohne Domänen-Verschlüsselung löschen_**|
-|Kurzbeschreibung|Der Postfachdienst löscht die entschlüsselte Kopie der Nachricht.|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung||
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-60 
-
-6 Funktionale Beschreibung 
-
-|Input|Nachricht ohne Domänen-Verschlüsselung|
-|---|---|
-|Ergebnis|Entschlüsselte Nachricht ist gelöscht|
-|Nachbedingung|Anhalten|
-|Ablauf|Entschlüsselte Nachricht löschen.|
-|Fehlerfälle||
-
-
-
-_Tabelle 8: Schritte zum Abrufen und Lesen der Nachrichten_ 
-
-## **6.7 Empfang und Lesen der Nachricht durch Empfänger** 
-
-|**Schritt 86**|**_Nachricht vom Postfachdienst entgegennehmen_**|
-|---|---|
-|Kurzbeschreibung|Der Client des Empfängers nimmt die Nachricht vom Postfachdienst des<br>Empfängers entgegen.|
-|Akteure|Empfänger, Postfachdienst Empfänger|
-|Auslöser|Postfachdienst Empfänger|
-|Vorbedingung|Sicherer Kanal zwischen Kommunikationspartnern aufgebaut|
-|Input|Nachricht|
-|Ergebnis|Nachricht vom Client des Empfängers entgegengenommen|
-|Nachbedingung||
-|Ablauf|Der Client des Empfängers nimmt die Nachricht vom Postfachdienst<br>entgegen.<br>Prüfen, ob Nachricht syntaktisch korrekt ist.|
-|Fehlerfälle|FC-01: Nachricht nicht vollständig übertragen.<br>FC-02: Nachricht enthält syntaktische Fehler.<br>Meldungsnachrichten sind gemäß Schritt 41 auch bei Auftreten<br>syntaktischer Fehler zuzustellen.|
-|**Schritt 87**|<br>**_Entscheidungsknoten: Nachricht-verschlüsselt?_**|
-|Kurzbeschreibung|Feststellen, ob die Nachricht Ende-zu-Ende-verschlüsselt ist.|
-|ja|Schritt 88|
-|nein|Schritt 89|
-|**Schritt 88**|**_Nachricht entschlüsseln_**|
-|Kurzbeschreibung|Die Nachricht wird lokal beim Empfänger entschlüsselt.|
-|Akteure|Empfänger|
-|Auslöser|Empfänger|
-|Vorbedingung|Nachricht ist verschlüsselt|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-61 
-
-6 Funktionale Beschreibung 
-
-|Input|Nachricht, Entschlüsselungsschlüssel von Empfänger|
-|---|---|
-|Ergebnis|Entschlüsselte Nachricht|
-|Nachbedingung||
-|Ablauf|**•**<br>Die zu entschlüsselnde Nachricht inklusive der Anhänge wird an die<br>Entschlüsselungsfunktion übergeben.<br>**•**<br>Die Entschlüsselungsfunktion greift auf den privaten Schlüssel des<br>Empfängers zu.<br>**•**<br>Die Entschlüsselungsfunktion entschlüsselt mit dem privaten<br>Schlüssel des Empfängers den symmetrischen<br>Verschlüsselungsschlüssel der Nachricht.<br>**•**<br>Der Nachrichtentext der Nachricht inklusive der Dateianhänge wird<br>mit dem symmetrischen Verschlüsselungschlüssel entschlüsselt.<br>Hinweis: Die Entschlüsselung der Nachricht muss auf dem System des<br>Nutzers erfolgen. Die entschlüsselte Nachricht darf auf dem DMDA-Server<br>auch nicht temporär zwischengespeichert werden.|
-|Fehlerfälle|FC-01: Nachricht konnte nicht entschlüsselt werden.|
-|**Schritt 89**|**_Entscheidungsknoten: Signatur prüfen?_**|
-|Kurzbeschreibung|Feststellen, ob eine Signatur vorhanden ist und der Empfänger die Signatur<br>prüfen möchte.|
-|ja|Schritt 90|
-|nein|Schritt 91|
-|**Schritt 90**|**_Signatur- und Zertifikatsprüfung durchführen_**|
-|Kurzbeschreibung|Der Client des Empfängers führt eine Prüfung der Signatur sowie des<br>Zertifikates durch.|
-|Akteure|Empfänger|
-|Auslöser|Empfänger|
-|Vorbedingung|Nachricht signiert|
-|Input|Nachricht|
-|Ergebnis|Ergebnis der Prüfung|
-|Nachbedingung||
-|Ablauf|**•**<br>Mathematische Prüfung der Signatur mit Signaturprüfschlüssel aus<br>Zertifikat<br>**•**<br>Prüfung der Gültigkeit des Zertifikates<br>**•**<br>Prüfung Zertifikatskette<br>**•**<br>Prüfung Status des Zertifikates<br>**•**<br>Prüfergebnisse zusammenfassen in Prüfprotokoll|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-62 
-
-6 Funktionale Beschreibung 
-
-|Fehlerfälle|FC-01: Integritätsverletzung<br>FC-02: Zertifikat ungültig<br>FC-03: Der Status des Zertifikates konnte nicht online geprüft werden.|
-|---|---|
-|**Schritt 91**|<br>**_Nachricht darstellen_**|
-|Kurzbeschreibung|Die Nachricht, die Ergebnisse der Signatur- und Zertifikatsprüfung des<br>Clients, sowie die Prüfprotokolle vom Postfachdienst werden dargestellt.|
-|Akteure|Empfänger|
-|Auslöser|Empfänger|
-|Vorbedingung||
-|Input|Nachricht|
-|Ergebnis|Nachricht dargestellt|
-|Nachbedingung|Anhalten|
-|Ablauf|Die Nachricht, die Ergebnisse der Signatur- und Zertifikatsprüfung des<br>Clients sowie ggf. vorhandene Prüfprotokolle vom Postfachdienst<br>darstellen.|
-|Fehlerfälle||
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-63 
-
-7 Weitere Funktionen 
-
-## **7 Weitere Funktionen** 
-
-Die in diesem Abschnitt beschriebenen Funktionen werden entweder vom System ausgeführt oder können vom Nutzer interaktiv aufgerufen werden, während dieser am De-Mail-Konto angemeldet ist. 
-
-## **7.1 Durch das System ausgeführte Funktionen** 
-
-|**Funktion 1**|**_Abholbestätigungen versenden_**|
-|---|---|
-|Kurzbeschreibung|Für alle Nachrichten in dem Postfach, die eine Abholbestätigung erfordern<br>und für die noch keine Abholbestätigung erstellt und versendet wurde, wird<br>jeweils eine Abholbestätigung erstellt und versendet.|
-|Akteure|Postfachdienst Empfänger|
-|Auslöser|Empfänger|
-|Vorbedingung|Anmeldung am De-Mail-Konto mit Authentisierungsniveau „hoch“.<br>Nachrichten, die eine Abholbestätigung erfordern und für die noch keine<br>Abholbestätigung erstellt und versendet wurde|
-|Input|Nachrichten, die eine Abholbestätigung erfordern|
-|Ergebnis|**•**<br>Erfolgter Versand der Abholbestätigungen für Nachrichten, die mit<br>dieser Versandoption erstellt wurden<br>**•**<br>Nachrichten wurden gekennzeichnet, dass die Abholbestätigung<br>versendet wurde|
-|Nachbedingung||
-|Ablauf|**•**<br>Selektion der Nachrichten mit der Versandoption<br>„Abholbestätigung“, mit folgenden Bedingung:<br>**◦**<br>noch keine Abholbestätigung erstellt und versendet<br>**◦**<br>keine automatisch weitergeleiteten Nachrichten sind<br>**•**<br>Bestätigungsnachrichten auf Grundlage der Abholbestätigung<br>erstellen.<br>**•**<br>Es wird jeweils die Versandoption „Persönlich“ gesetzt.<br>**•**<br>Element <Nachrichten-Kennung des Absenders> (Nr. 9) von der<br>ursprünglichen Nachricht in die jeweilige Bestätigungsnachricht<br>übernehmen.<br>**•**<br>Die Empfänger-Adresse ist auf die Absender- bzw. falls angegeben,<br>auf die Antwort-Adresse, der jeweiligen ursprünglichen Nachricht<br>zu setzen.<br>**•**<br>In Kopie (Carbon Copy, CC) ist der Empfänger der jeweiligen<br>ursprünglichen Nachricht zu setzen.|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-64 
-
-7 Weitere Funktionen 
-
-||**•**<br>Absender-Adresse ist auf die System-Adresse des DMDA für<br>Abholbestätigungen zu setzen.<br>**•**<br>Die Bestätigungsnachrichten versenden.<br>**•**<br>Kennzeichnung der Nachrichten, für die eine Abholbestätigung<br>erstellt wurden|
-|---|---|
-|Fehlerfälle|FC-01: Nachricht kann nicht versendet werden|
-
-
-
-_Tabelle 9: Durch das System ausgeführte Funktionen_ 
-
-## **7.2 Durch den Nutzer initiierte Funktionen** 
-
-|**Funktion 2**|**_Schadsoftware-Dienst: Prüfung auf Schadsoftware_**|
-|---|---|
-|Kurzbeschreibung|Es erfolgt eine Prüfung der vom Nutzer ausgewählten Nachrichten auf<br>Schadsoftware (z.B. Viren, Würmer und Trojaner)|
-|Akteure|Nutzer, Postfachdienst|
-|Auslöser|Nutzer|
-|Vorbedingung|Prüfprogramme mit aktuellen Prüfkonfigurationen|
-|Input|Nachricht|
-|Ergebnis|Warnung, wenn Inhalt Schadsoftware enthält|
-|Nachbedingung|Auf Nachrichten mit Schadsoftware darf ein Nutzer nur nach expliziter<br>Warnung zugreifen, dass das Öffnen der Nachricht auf eigene Gefahr<br>erfolgt und er sich mit dem Absender in Verbindung setzen sollte.|
-|Ablauf|**•**<br>Nachrichten werden zum Schadsoftware-Scanner übergeben<br>**•**<br>Bei Erkennung von Schadsoftware werden die Nachrichten<br>entsprechend gekennzeichnet. Auf Nachrichten mit Schadsoftware<br>darf der Nutzer nur nach expliziter Warnung zugreifen.|
-|Fehlerfälle|FC-01: Dateianhang unbekannt und kann nicht auf Schadsoftware geprüft<br>werden.|
-|**Funktion 3**|**_Nachsendeauftrag an eine andere De-Mail-Adresse einrichten_**|
-|Kurzbeschreibung|Der Nutzer stellt einen Nachsendeauftrag an eine andere De-Mail-Adresse.<br>Alle empfangenen Nachrichten werden während einer festgelegten<br>Übergangszeit an diese weitergeleitet.<br>(siehe Abschnitt 3.1.3.2).|
-|Akteure|Nutzer, Postfachdienst|
-|Auslöser|Nutzer|
-|Vorbedingung|Anmeldung am De-Mail-Konto mit Authentisierungsniveau „hoch“,<br>Antrag auf Vertragbeendigung des De-Mail-Kontos liegt vor (vgl. [TR DM|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-65 
-
-7 Weitere Funktionen 
-
-||ACM FU]).|
-|---|---|
-|Input|Nachsendeauftrag|
-|Ergebnis|Nachsendeauftrag aktiviert|
-|Nachbedingung||
-|Ablauf|**•**<br>Nutzer stellt einen Nachsendeauftrag.<br>**•**<br>DMDA prüft, ob eine Vertragsbeendigung des De-Mail-Kontos<br>beantragt wurde.<br>**•**<br>Nachsendeauftrag wird mit der Vertragsbeendigung des De-Mail-<br>Kontos aktiviert.<br>**•**<br>**•**<br>Nach einem vorgegebenem Zeitraum wird der Nachsendeauftrag<br>automatisch deaktiviert.|
-|Fehlerfälle|FC-01: Keine Änderung möglich, da nicht hinreichendes<br>Authentisierungsniveau bei der Anmeldung genutzt.<br>FC-02: De-Mail-Konto-Vertragsbeendigung nicht beantragt<br>FC-03: Keine gültige De-Mail-Adresse.<br>FC-04: Zeitraum der Aktivierung nicht zulässig.<br>FC-05: Angegebene De-Mail-Adresse für den Nachsendeauftrag entspricht<br>der aktuellen De-Mail-Adresse|
-|**Funktion 4**|**_Export von Nachrichten_**|
-|Kurzbeschreibung|Der Nutzer exportiert Nachrichten aus seinem Postfach zu seinem lokalen<br>IT-System.|
-|Akteure|Nutzer, Postfachdienst|
-|Auslöser|Nutzer|
-|Vorbedingung|Anmeldung am De-Mail-Konto|
-|Input|Kennung(en) der zu exportierenden Nachricht(en)|
-|Ergebnis|Nachricht(en) inkl. Anhänge und Metadaten; Bestätigungen; Signatur-<br>Prüfprotokolle sind in ein für Im- und Export standardisiertes De-Mail-<br>Format exportiert|
-|Nachbedingung||
-|Ablauf|**•**<br>Nachrichten werden durch entsprechende Kennungen (bspw.<br>Message-ID) ausgewählt.<br>**•**<br>Der Nutzer wählt einen Speicherort auf seinem lokalen IT-System<br>für die zu exportierenden Nachricht(en).<br>**•**<br>Die Nachricht(en) wird in ein für Im- und Export standardisiertes<br>De-Mail-Format konvertiert.|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-66 
-
-7 Weitere Funktionen 
-
-||**•**<br>Die Nachricht mitsamt den Metadaten und der Integritätssicherung<br>wird zum lokalen IT-System des Nutzers übertragen und dort<br>gespeichert.|
-|---|---|
-|Fehlerfälle|FC-01: Authentisierungsniveau des Anfragenden ist kleiner als das<br>Authentisierungsniveau (Versandoption „Persönlich“ oder<br>„Abholbestätigung“) der Nachricht<br>FC-02: Keine Nachricht ausgewählt.|
-|**Funktion 5**|<br>**_Import von Nachrichten (optional)_**|
-|Kurzbeschreibung|Der Nutzer importiert Nachrichten von seinem lokalen IT-System zu<br>seinem Postfach.|
-|Akteure|Nutzer, Postfachdienst|
-|Auslöser|Nutzer|
-|Vorbedingung|Anmeldung am De-Mail-Konto mit hinreichendem Authentisierungsniveau|
-|Input|Importdatei in einem für Im-und Export standardisiertem De-Mail-Format|
-|Ergebnis|Nachricht(en) (Nachricht(en) inkl. Anhänge und Metadaten; Bestätigungen;<br>Signatur-Prüfprotokolle) sind im Postfach.|
-|Nachbedingung||
-|Ablauf|**•**<br>Importdatei wird für den Import ausgewählt.<br>**•**<br>Die Datei wird zum DMDA versandt.<br>**•**<br>Die Nachrichten werden in das Postfach abgelegt, zuvor sollte eine<br>Schadsoftwareprüfung durchgeführt werden..|
-|Fehlerfälle|FC-01: Keine Nachricht gefunden.<br>FC-02: Nachricht existiert bereits im Postfach.|
-|**Funktion 6**|**_Zugriff auf persönliches Adressbuch_**|
-|Kurzbeschreibung|Der Nutzer greift auf sein persönliches Adressbuch zu, um Kontakte<br>einzusehen, zu erfassen, zu ändern oder zu löschen (vgl. [TR DM IT-BInfra<br>FU]).|
-|Akteure|Nutzer, Postfachdienst|
-|Auslöser|Nutzer|
-|Vorbedingung|Anmeldung am De-Mail-Konto|
-|Input|Folgende Möglichkeiten zum Auffinden eines Kontakts existieren:<br>**•**<br>Liste der vorhandenen Kontakte<br>**•**<br>Suche über Bestandteile der Kontaktdaten<br>Lesen der Kontaktdaten<br>**•**<br>Darstellung mit Kopier- bzw. Übernahmemöglichkeit der<br>Kontaktdaten|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-67 
-
-7 Weitere Funktionen 
-
-||Editieren der Kontaktdaten<br>**•**<br>Erfassung von neuen oder geänderten Daten zum Kontakt<br>Löschung des Kontaktes<br>**•**<br>Auswahl bzw. Angabe des zu löschenden Kontaktes|
-|---|---|
-|Ergebnis|Kontakt angelegt, geändert, gelöscht, gelesen|
-|Nachbedingung||
-|Ablauf|**•**<br>Adressbuch wird geöffnet<br>**•**<br>Bei Einsicht, Löschung oder Änderung eines Kontakts:<br>**◦**<br>Auffinden des entsprechenden Kontakts<br>**◦**<br>Darstellung des Kontakts<br>**◦**<br>Änderung oder Löschung des Kontakts<br>**•**<br>Bei Erfassung eines neuen Kontaktes:<br>**◦**<br>neu anlegen<br>**◦**<br>manuelle Erfassung<br>**▪**<br>Kontaktinformationen aus Nachricht entnehmen<br>**▪**<br>Kontaktinformationen vom ÖVD übernehmen<br>**•**<br>Speicherung|
-|Fehlerfälle|FC-01: Kontakt enthält keine Daten<br>FC-02: Übernahme von Empfängeradresse und Zertifikat nicht möglich|
-|**Funktion 7**|<br>**_Anfrage an ÖVD_**|
-|Kurzbeschreibung|Der Nutzer greift auf den ÖVD seines DMDAs zu|
-|Akteure|Nutzer, ÖVD|
-|Auslöser|Nutzer|
-|Vorbedingung|Anmeldung am De-Mail-Konto|
-|Input|Suchbegriffe (Kombination [Vorname, Name, [Ort oder Unternehmen]]<br>oder De-Mail-Adresse)|
-|Ergebnis|Informationen aus ÖVD (De-Mail-Adresse, Zertifikate, etc.)|
-|Nachbedingung||
-|Ablauf|**•**<br>ÖVD aufrufen<br>**•**<br>Suchbegriff(e) eingeben<br>**•**<br>Suchergebnisse des ÖVD auswerten<br>**•**<br>Suchergebnisse in Nachrichtenentwurf oder persönliches<br>Adressbuch übernehmen|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-68 
-
-7 Weitere Funktionen 
-
-|Fehlerfälle|FC-01: Zu wenig Merkmal zur Suche<br>FC-02: Über 200 Treffer. Schränken Sie die Suche weiter ein.|
-|---|---|
-|**Funktion 8**|**_Automatisierte Weiterleitungen von Nachrichten verwalten (Erstellen,_**<br>**_Löschen, Ändern)_**|
-|Kurzbeschreibung|Der Nutzer verwaltet eine Weiterleitung von Nachrichten. Hierbei kann die<br>automatisierte Weiterleitung erstellt, geändert oder auch gelöscht werden.<br>(siehe Abschnitt 3.1.3.2).|
-|Akteure|Nutzer, Postfachdienst|
-|Auslöser|Nutzer|
-|Vorbedingung|Anmeldung am De-Mail-Konto mit Authentisierungsniveau „hoch“.<br>Nur bei Änderung oder Löschung: Weiterleitung existiert bereits|
-|Input|a) Bei Erstellung: Angabe einer Weiterleitungsadresse (De-Mail-<br>Adresse)<br>b) Bei Änderung: andere Weiterleitungsadresse (De-Mail-Adresse)<br>c) Bei Löschung: Markierung der zu löschenden Weiterleitungsadresse|
-|Ergebnis|a+b) Weiterleitungsfunktion definiert bzw. geändert<br>c) Angaben zur Weiterleitungsfunktion gelöscht|
-|Nachbedingung|Ist eine Weiterleitungsfunktion aktiviert, muss der Nutzer bei jedem Zugriff<br>auf sein Postfach darauf hingewiesen werden|
-|Ablauf|**•**<br>Bei Erstellung und Änderung:<br>**◦**<br>Nutzer definiert die Weiterleitungsadresse<br>**◦**<br>Nutzer bestätigt die editierte Adresse<br>**•**<br>Bei Löschung:<br>**◦**<br>Nutzer löscht die Angaben zur Weiterleitungsfunktion<br>**◦**<br>Nutzer bestätigt die Löschung|
-|Fehlerfälle|FC-01: Weiterleitungsadresse ist keine De-Mail-Adresse<br>FC-02: Keine De-Mail-Adresse angegeben<br>FC-03: Weiterleitungsadresse entspricht der aktuellen De-Mail-Adresse|
-|**Funktion 9**|<br>**_Verwaltung von Kategorien_**|
-|Kurzbeschreibung|Der Nutzer legt beliebige eigene Kategorien in seinem Postfach an bzw.<br>benennt diese um oder löscht diese. Eine hierarchische Anordnung der<br>Kategorien ist optional möglich.|
-|Akteure|Nutzer, Postfachdienst|
-|Auslöser|Nutzer|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-69 
-
-7 Weitere Funktionen 
-
-|Vorbedingung|Anmeldung am De-Mail-Konto<br>Bei Umbenennen oder Löschung: Vorhandensein von zu behandelnden<br>Kategorien|
-|---|---|
-|Input|a) Funktion Erstellen: Kategorie-Bezeichnung<br>b) Funktion Löschen: Kategorie-Bezeichnung<br>c) Funktion Umbenennung: Kategorie-Bezeichnung_alt, Kategorie-<br>Bezeichnung_neu|
-|Ergebnis|a) Kategorie existiert<br>b) Kategorie existiert nicht mehr<br>c) Kategorie existiert mit neuem Namen (vorherige Zuordnungen von<br>Nachrichten bleiben bestehen)|
-|Nachbedingung||
-|Ablauf|a) Funktion Erstellen<br><br>Aufruf der Funktion zum Erstellen von Kategorien im<br>Postfach<br><br>Angabe der Bezeichnung (ggf. inklusive der übergeordneten<br>Kategorien)<br><br>Bestätigung und Anlegen der Kategorie<br>b) Funktion Löschen<br><br>Aufruf der Funktion zum Löschen von Kategorien im<br>Postfach<br><br>Angabe der Bezeichnung (ggf. inklusive der übergeordneten<br>Kategorien)<br><br>Bestätigung und Löschen der Kategorie<br>c) Funktion Umbenennung<br><br>Aufruf der Funktion zum Umbenennen von Kategorien im<br>Postfach<br><br>Auswahl der umzubenennenden Kategorie<br><br>Angabe der neuen Bezeichnung<br><br>Bestätigung und Umbenennung der Kategorie|
-|Fehlerfälle|FC-01: Kategorie kann nicht gelöscht werden, da noch Nachrichten<br>zugeordnet sind<br>FC-02: Kategorie-Bezeichnung schon vorhanden|
-|**Funktion 10**|<br>**_Manuelle Zuordnung von Nachrichten zu Kategorien_**|
-|Kurzbeschreibung|Der Nutzer ordnet manuell Nachrichten den im Postfach angelegten|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-70 
-
-7 Weitere Funktionen 
-
-||Kategorien zu.|
-|---|---|
-|Akteure|Nutzer, Postfachdienst|
-|Auslöser|Nutzer|
-|Vorbedingung|Anmeldung am De-Mail-Konto mit hinreichendem Authentisierungsniveau|
-|Input|Nachrichten, Kategorien|
-|Ergebnis|Nachrichten sind in Kategorien auffindbar|
-|Nachbedingung||
-|Ablauf|**•**<br>Markierung der entsprechenden Nachrichten<br>**•**<br>Aufruf der Funktion zur Zuordnung zu einer Kategorie<br>**•**<br>Wahl bzw. Anlegen der Kategorie<br>**•**<br>Bestätigung zum Verschieben (optional)|
-|Fehlerfälle|FC-01: Keine Nachrichten zum Verschieben vorhanden/gewählt<br>FC-02: Kategorie nicht definiert|
-|**Funktion 11**|<br>**_Verwaltung von Regeln zur automatische Zuordnung von Nachrichten zu_**<br>**_Kategorien_**|
-|Kurzbeschreibung|Der Nutzer definiert, ändert oder löscht Regeln, nach denen Nachrichten<br>automatisch nach dem Empfang im Postfach vom Nutzer angegebenen<br>Kategorien zugeordnet werden.|
-|Akteure|Nutzer, Postfachdienst|
-|Auslöser|Nutzer|
-|Vorbedingung|Anmeldung am De-Mail-Konto<br>Bei Löschung, Änderung: Vorhandensein einer Regel|
-|Input|a) Erstellung<br><br>Definition zur Parametrisierung eines Regelwerkes zum<br>automatisierten Zuordnen von Nachrichten<br>Parameter sind dabei mindestens:<br>-<br>Zeichenkette im Betreff der Nachricht<br>-<br>Absender-Adresse bzw. Domäne des Absenders<br>-<br>Versandoption „Absenderbestätigt“ ja/nein<br>-<br>Versandoption „Persönlich“ ja/nein<br>-<br>Versandoption „Versandbestätigung ja/nein<br>-<br>Versandoption „Eingangsbestätigung ja/nein<br>-<br>Versandoption „Abholbestätigung ja/nein<br>-<br>Ende-zu-Ende-Verschlüsselung ja/nein|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-71 
-
-7 Weitere Funktionen 
-
-||-<br>Signatur der Nachricht ja/nein<br>-<br>Dateianhänge (ja/nein, Speichergröße)<br>-<br>Nachrichten-Typ<br><br>Bezeichnung der Regel<br><br>Angabe der Abarbeitungsreihenfolge hinsichtlich bereits<br>existierender Regeln<br>b) Änderung<br><br>Angabe der Änderungen hinsichtlich Bezeichnung und/oder<br>Parameter der Regel<br>c) Löschung<br><br>Angabe der zu löschenden Regel|
-|---|---|
-|Ergebnis|a) Neue Regel erstellt<br>b) Definierte Regel geändert<br>c) Definierte Regel gelöscht|
-|Nachbedingung||
-|Ablauf|a) Regel erstellen<br><br>Angabe eines Bezeichners<br><br>Angabe der Parameter<br><br>Angabe der Abarbeitungsreihenfolge<br><br>Bestätigung der Regeldefinition (Bezeichnung und Parameter)<br>b) Regel ändern<br><br>Auswahl der Zu ändernden Regel<br><br>Angabe der zu ändernden Parameter<br><br>Bestätigung der Regeldefinition<br>c) Regel löschen<br><br>Auswahl der zu löschenden Regel<br><br>Bestätigung zum Löschen|
-|Fehlerfälle|FC-01: Parameter der Regel nicht nutzbar<br>FC-02: Bezeichnung existiert bereits|
-|**Funktion 12**|<br>**_Such- bzw. Filter-/Sortierfunktionen für Nachrichten_**|
-|Kurzbeschreibung|Der Nutzer sucht anhand von Suchkriterien bzw. Filterdefinitionen oder<br>über Sortierungen nach Nachrichten in seinem Postfach.<br>Hinweis: Die Suche in Anhängen von Nachrichten ist optional.|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-72 
-
-7 Weitere Funktionen 
-
-|Akteure|Nutzer, Postfachdienst|
-|---|---|
-|Auslöser|Nutzer|
-|Vorbedingung|Anmeldung am De-Mail-Konto mit hinreichendem Authentisierungsniveau|
-|Input|**•**<br>Filter- bzw. Sortierkriterien (Absender-/ Empfänger-Adresse,<br>Subjekt, Versanddatum, Versandoption, Signatur/Verschlüsselung,<br>Bestätigungen/Meldung)<br>und/oder<br>**•**<br>Suchkriterien (Wort bzw. Wortgruppen in Verbindung mit einer<br>Definition, über welche Felder/Attribute (Nachrichtentext,<br>Dateianhänge, Metadaten-Attribute) die Suchfunktion angewandt<br>wird<br>Hinweis: Es werden nur Nachrichten angezeigt, für die ein ausreichendes<br>Authentisierungsniveau vorliegt.|
-|Ergebnis|Liste der gefundenen Nachrichten|
-|Nachbedingung||
-|Ablauf|**•**<br>Such- bzw. Filter-/Sortierkriterien angeben<br>**•**<br>Suche/Filterung bzw. Sortierung starten<br>**•**<br>Suchergebnisse darstellen|
-|Fehlerfälle||
-|**Funktion 13**|**_Löschen von Nachrichten_**|
-|Kurzbeschreibung|Der Nutzer löscht Nachrichten aus seinen Postfach-Kategorien. Dabei ist zu<br>unterscheiden:<br>a) Löschen durch Zuordnung zu der Kategorie „Papierkorb“ und<br>b) Endgültiges und unwiederbringliches Löschen aus der Kategorie<br>„Papierkorb“<br>Versand- und Eingangsbestätigungen und Nachrichten für die eine<br>Versand- oder Eingangsbestätigung ausgestellt wurde, müssen mindestens<br>mit Authentisierungsniveau „hoch“ gelöscht werden oder älter als 90 Tage<br>sein.<br>Nachrichten mit der Versandoption „persönlich“ können nur mit dem<br>Authentisierungsniveau „hoch“ gelöscht werden.<br>Abholbestätigungen und Nachrichten, für die eine Abholbestätigung<br>ausgestellt wurde, können nur mit Authentisierungsniveau „hoch“ gelöscht<br>werden.|
-|Akteure|Nutzer, Postfachdienst|
-|Auslöser|Nutzer|
-|Vorbedingung|Anmeldung am De-Mail-Konto|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-73 
-
-7 Weitere Funktionen 
-
-|Input|Nachricht|
-|---|---|
-|Ergebnis|a) Nachricht in Papierkorb-Kategorie<br>b) Nachricht gelöscht|
-|Nachbedingung||
-|Ablauf|Zu löschende Nachricht(en) auswählen<br>a) Zuordnung der zu löschenden Nachricht zu der Kategorie<br>Papierkorb<br>b) endgültiges und unwiederbringliches Löschen aus dem Papierkorb<br>nach einer Bestätigung durch den Nutzer<br>Hinweis: Es können nur Nachrichten ausgewählt werden, für die ein<br>ausreichendes Authentisierungsniveau vorliegt.|
-|Fehlerfälle|FC-01: Nicht löschbar, da aktuelles Authentisierungsniveau niedriger ist<br>als für ein Lesen der Nachricht benötigt wird (Versandoption<br>„Persönlich“).<br>FC-02: Nicht löschbar, da Nachricht mit Eingangs- bzw. Abholbestätigung<br>nur mit Authentisierungsniveau „hoch“ gelöscht werden kann oder älter als<br>90 Tage sein muss.<br>FC-03: Nicht löschbar, da Nachricht eine Bestätigungsnachricht ist und nur<br>mit Authentisierungsniveau „hoch“ gelöscht werden kann oder älter als 90<br>Tage sein muss.|
-|**Funktion 14**|<br>**_Konfiguration der Übermittlung der Integritätssicherung_**|
-|Kurzbeschreibung|Der Nutzer konfiguriert, bei welchen Protokollen die Integritätssicherung<br>der Nachrichten mit auf den lokalen PC des Nutzers übertragen werden<br>soll, da ggf. bei einigen Clients Probleme bei der Verarbeitung der<br>Integritätssicherung auftreten können.|
-|Akteure|Nutzer, Postfachdienst|
-|Auslöser|Nutzer|
-|Vorbedingung|Anmeldung am De-Mail-Konto|
-|Input|**•**<br>Angabe des Protokolls<br>**•**<br>Angabe ob Integritätssicherung übermittelt werden soll (Ja/Nein)|
-|Ergebnis|Konfiguration der Übermittlung der Integritätssicherung bei ausgewählten<br>Protokoll|
-|Nachbedingung||
-|Ablauf|**•**<br>Nutzer öffnet entsprechenden Dialog<br>**•**<br>Nutzer wählt Aktivierung/Deaktivierung für Protokoll<br>**•**<br>Nutzer speichert die Änderung|
-|Fehlerfälle||
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-74 
-
-7 Weitere Funktionen 
-
-_Tabelle 10: Durch den Nutzer initiierte Funktionen_ 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-75 
-
-8 Obligatorische und optionale Funktionalität 
-
-## **8 Obligatorische und optionale Funktionalität** 
-
-Die hier beschriebene Funktionalität des PVD ist obligatorisch, sofern sie in den vorherigen Abschnitten oder in der nachfolgenden Tabelle nicht explizit als optional gekennzeichnet ist. 
-
-|**_Funktionalität_**|**_Referenz_**|**_Status6_**|
-|---|---|---|
-|Erstellen und Versenden von Nachrichten|Kap. 3.1.1|+|
-|Empfang von Nachrichten|Kap. 3.1.2|+|
-|Prüfung auf Schadsoftware|Kap. 3.1.3.1|+|
-|Automatisierte Weiterleitung an eine andere De-Mail-Adresse|Kap. 3.1.3.2|+|
-|Nachsendeauftrag an eine andere De-Mail-Adresse|Kap. 3.1.3.3|+|
-|Export von Nachrichten und-inhalten|Kap. 3.1.3.4|+|
-|Zugriff auf persönliches Adressbuch|Kap. 3.1.3.5|+|
-|Zugriff auf ÖVD|Kap. 3.1.3.5|+|
-|Weiterleiten und Beantworten von Nachrichten|Kap. 3.1.3.6|+|
-|Ablage von Nachrichten in Kategorien|Kap. 3.1.3.7|+|
-|Suchfunktionen für Nachrichten|Kap. 3.1.3.8|+|
-|Löschen von Nachrichten|Kap. 3.1.3.9|+|
-|Benachrichtigung bei falscher Adressierung|Kap. 3.2.1|+|
-|Transport von Nachrichten innerhalb von De-Mail|Kap. 3.2.2|+|
-|Durchleitung von Ende-zu-Ende gesicherten (signierten und/oder<br>verschlüsselten) Nachrichten|Kap. 3.2.2|+|
-|Versandoptionen|Kap. 3.3|+|
-
-
-
-_Tabelle 11: Obligatorische und optionale Funktionalität_ 
-
-6 „+“ Funktionalität ist obligatorisch, „–“ Funktionalität ist optional 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-76 
-
+6 „+“ Funktionalität ist obligatorisch, „-“ Funktionalität ist optional

@@ -1,448 +1,634 @@
-## Technical Guideline TR-03112-6 - eCard-API-Framework 
+---
+source: "tr/TR-03112-api_teil6_ergaenzung.pdf"
+doc: "TR-03112-api_teil6_ergaenzung"
+pages: 17
+sha256: "4f4273740e477cd8045bf0ed94a02d0a1895e06b3ccef27fd628820b9211c6c2"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 3
+converted: 2026-12-06
+---
 
-## Amendment: IFD Service 
+## Inhaltsverzeichnis
 
-Version 1.1 30.09.2021 
+- [1.1 Key Words](#1-1-key-words)
+- [3.1 Discovery](#3-1-discovery)
+- [3.2 Pairing](#3-2-pairing)
+- [3.3 Communication Establishment](#3-3-communication-establishment)
+- [3.4 Un-Pairing](#3-4-un-pairing)
+- [4.1 Android](#4-1-android)
+- [5.1 Message Formats](#5-1-message-formats)
+- [5.2 EstablishContext](#5-2-establishcontext)
+- [5.3 Connect](#5-3-connect)
+- [5.3.2 Response](#5-3-2-response)
+- [5.4 Disconnect](#5-4-disconnect)
+- [5.4.1 Message](#5-4-1-message)
+- [5.4.2 Response](#5-4-2-response)
+- [5.5.1 Message](#5-5-1-message)
+- [5.5.2 Response](#5-5-2-response)
+- [5.6.1 Message](#5-6-1-message)
+- [5.6.2 Response](#5-6-2-response)
+- [5.7.1 Message](#5-7-1-message)
+- [5.7.2 Response](#5-7-2-response)
+- [5.8.1 Requesting Status information](#5-8-1-requesting-status-information)
+- [5.8.2 IFDStatus](#5-8-2-ifdstatus)
 
-Federal Office for Information Security Post Box 20 03 63 D-53133 Bonn Phone: +49 22899 9582-0 E-Mail: eid@bsi.bund.de Internet: https://www.bsi.bund.de © Federal Office for Information Security 2021 
+<!-- page: 0 -->
 
-Table of Contents 
+# Technical Guideline TR-03112-6 - eCard-API-Framework
 
-## Table of Contents 
+Amendment: IFD Service
 
-|1|Introduction......................................................................................................................................................................................... 5|
-|---|---|
-|1.1|Key Words....................................................................................................................................................................................... 5|
-|2|Encoding.......................................................................................................................................................................................... 5|
-|3|Connecting UD and Remote IFD................................................................................................................................................6|
-|3.1|Discovery......................................................................................................................................................................................... 6|
-|3.2|Pairing............................................................................................................................................................................................... 6|
-|3.3|Communication Establishment............................................................................................................................................6|
-|3.4|Un-Pairing...................................................................................................................................................................................... 7|
-|4|Connecting UD and Local IFD..................................................................................................................................................... 8|
-|4.1|Android............................................................................................................................................................................................ 8|
-|5|IFD Interface Messages.................................................................................................................................................................. 10|
-|5.1|Message Formats....................................................................................................................................................................... 10|
-|5.1.1|Generic Message Format.................................................................................................................................................10|
-|5.1.2|Response Message Format.............................................................................................................................................10|
-|5.1.3|Error Message Format...................................................................................................................................................... 10|
-|5.2|EstablishContext........................................................................................................................................................................ 11|
-|5.2.1|Message................................................................................................................................................................................... 11|
-|5.2.2|Response................................................................................................................................................................................. 11|
-|5.3|Connect.......................................................................................................................................................................................... 11|
-|5.3.1|Message................................................................................................................................................................................... 11|
-|5.3.2|Response................................................................................................................................................................................. 12|
-|5.4|Disconnect.................................................................................................................................................................................... 12|
-|5.4.1|Message................................................................................................................................................................................... 12|
-|5.4.2|Response................................................................................................................................................................................. 12|
-|5.5|Transmit........................................................................................................................................................................................ 13|
-|5.5.1|Message................................................................................................................................................................................... 13|
-|5.5.2|Response................................................................................................................................................................................. 13|
-|5.6|EstablishPACEChannel........................................................................................................................................................... 13|
-|5.6.1|Message................................................................................................................................................................................... 14|
-|5.6.2|Response................................................................................................................................................................................. 14|
-|5.7|ModifyPIN.................................................................................................................................................................................... 14|
-|5.7.1|Message................................................................................................................................................................................... 15|
-|5.7.2|Response................................................................................................................................................................................. 15|
-|5.8|GetIFDStatus............................................................................................................................................................................... 15|
-|5.8.1|Requesting Status information....................................................................................................................................15|
-|5.8.2|IFDStatus................................................................................................................................................................................ 15|
+Version 1.1
 
+30.09.2021
 
+![Figure](images/image_000000_ed6c15831cc0abe0.png)
 
-Federal Office for Information Security 
+<!-- page: 1 -->
 
-3 
+Federal Office for Information Security
 
-Introduction 1 
+Post Box 20 03 63
 
-## 1 Introduction 
+D-53133 Bonn
 
-This specification deals with connecting and interfacing to a terminal. The terminal is called **IFD** in the following. This specification supports different scenarios. An example for a **remote IFD** is an eID-Client on a local computer (called **User Device** or **UD** ) in conjunction with a card terminal connected via a local network, e.g. a smart phone in the same local network as the User Device.  An example for a **local IFD** , i.e. the terminal / IFD is hosted on the same device as the UD, is one App offering card based services to other external Apps on a mobile device. 
+Phone: +49 22899 9582-0
 
-A card terminal can support several readers (e.g. contact / contactless interfaces, or several devices connected to the IFD, which acts as a server in that case), which are called **Slots** in the following. 
+E-Mail: eid@bsi.bund.de
 
+Internet: https://www.bsi.bund.de
 
-![](markdown/tr/TR-03112-api_teil6_ergaenzung/TR-03112-api_teil6_ergaenzung.pdf-0005-04.png)
+© Federal Office for Information Security 2021
 
+<!-- page: 2 -->
 
-**----- Start of picture text -----**<br>
-Slot<br>IFD UD<br>Slot<br>**----- End of picture text -----**<br>
+# Table of Contents
 
+1 Introduction......5
 
-_Figure 1: Terms used for the components and their interaction_ 
+1.1 Key Words....5
 
-Additionally, the specification differentiates between IFDs implementing their own user verification (i.e. PIN Pad), and implementations where the user verification is implemented by the UD. In the latter case, the IFD can be implemented without user interface / GUI, i.e. as a pure background service. 
+2 Encoding....5
 
-_Note: The term card is used generically in this specification, e.g. encompasses also Secure Elements in other forms than a chip card, such as an embedded secure element in a mobile device._ 
+3 Connecting UD and Remote IFD....6
 
-## 1.1 Key Words 
+3.1 Discovery....6
 
-The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “MAY”, and “OPTIONAL” in this document are to be interpreted as described in [RFC 2119]. The key word “CONDITIONAL” is to be interpreted as follows: 
+3.2 Pairing....6
 
-CONDITIONAL: The usage of an item is dependent on the usage of other items. It is therefore further qualified under which conditions the item is REQUIRED or RECOMMENDED. 
+3.3 Communication Establishment....6
 
-## 2 Encoding 
+3.4 Un-Pairing....7
 
-All messages between IFD and UD SHALL be encoded as JSON messages ([RFC 7159]). 
+4 Connecting UD and Local IFD....8
 
-The messages SHALL follow the following rules: 
+4.1 Android....8
 
-- Absent values or absent OPTIONAL/CONDITIONAL parameters SHALL be encoded as null. 
+5 IFD Interface Messages....10
 
-- Binary values (e.g. file contents or APDUs) SHALL be encoded as hexadecimal strings in big-endian format. 
+5.1 Message Formats.... 10
 
-- Several messages MAY be sent at the same time. In this case, the messages MUST be grouped in an array of messages. 
+5.1.1 Generic Message Format.... 10
 
-Federal Office for Information Security 
+5.1.2 Response Message Format.... 10
 
-5 
+5.1.3 Error Message Format.... 10
 
-3 Connecting UD and Remote IFD 
+5.2 EstablishContext.... 11
 
-## 3 Connecting UD and Remote IFD 
+5.2.1 Message.... 11
 
-## 3.1 Discovery 
+5.2.2 Response.... 11
 
-An IFD with an active reader announces itself via UDP broadcast to port 24727 with the following message: 
+5.3 Connect.... 11
 
-{ "msg" : "REMOTE_IFD", "IFDName" : <string, human readable name of the reader>, "IFDID" : <string, IFD communication certificate>, "SupportedAPI" : <array of supported APIs>, "port" : <number, port number where the IFD can be reached>, "pairing" : <boolean, true iff the IFD accepts pairing attempts> } 
+5.3.1 Message.... 11
 
-The IFDName SHALL be a name of the IFD suitable for display to the user. Since this name might be not unique (e.g. if the make and model of the IFD is used as IFDName), IFDID is used to further disambiguate IFDs. The IFDID SHALL contain the PEM-encoded (see [RFC 7468]) certificate used by the IFD for pairing (see section 3.2). 
+5.3.2 Response.... 12
 
-Support for the protocol/protocol version defined in this specification is indicated by including IFDInterface_WebSocket_v2 in the SupportedAPI field. Further versions of this protocol will be denoted by v3, v4 and so on. 
+5.4 Disconnect.... 12
 
-## 3.2 Pairing 
+5.4.1 Message.... 12
 
-To initiate the pairing of a UD and an IFD, a short password (e.g. a 4 digit numeric password) is exchanged between them out of band. Examples are generation of the password by one Device and manually entering it on the other Device, or using a QR code for transfer. 
+5.4.2 Response.... 12
 
-The UD initiates a TLS connection to the IFD with a PSK-cipher suite. UD and IFD MUST support TLS_RSA_PSK_WITH_AES_256_CBC_SHA and MAY support additional PSK-cipher suites compliant to [TR-03116], Part 4. Both UD and IFD use self-signed certificates for this connection. The certificates SHOULD be as small as possible and MUST NOT contain any identifying information beyond the contained public key. The pre-exchanged short password is used as PSK. 
+5.5 Transmit.... 13
 
-If the connection is established successfully (i.e. the short password is correct), the UD and the IFD register the certificate of the communication partner as the identity of the other side used for communication establishment (see below). To exchange human readable name for the UD and the IFD, an EstablishContext Message/Response pair (see section 5.2) SHOULD be exchanged. 
+5.5.1 Message.... 13
 
-The established channel MUST NOT be used for further communication. For further communication, an authenticated channel as described in the next section MUST be used. 
+5.5.2 Response.... 13
 
-_Note: Since RSA_PSK does not protect the short password against passive brute force attack, the short password MUST have a limited validity time, e.g. a few minutes, and/or the number of attempts to guess the short password MUST be strictly limited._ 
+5.6 EstablishPACEchannel.... 13
 
-## 3.3 Communication Establishment 
+5.6.1 Message.... 14
 
-To set up communication, a mutually authenticated TLS connection using the certificates registered during pairing (see above) is established. For the TLS connection, including cipher suite support, conformance to [TR-03116], Part 4, is REQUIRED. 
+5.6.2 Response.... 14
 
-Federal Office for Information Security 
+5.7 ModifyPIN.... 14
 
-6 
+5.7.1 Message.... 15
 
-Connecting UD and Remote IFD 3 
+5.7.2 Response.... 15
 
-If the connection establishment fails due to an unknown certificate, this is signalled by the TLS stack by a certificate related error. In this case, also the other peer SHOULD delete the certificate. 
+5.8 GetIFDStatus....15
 
-After the TLS connection is established, bidirectional WebSocket ([RFC 6455]) communication is initiated by the UD. 
+5.8.1 Requesting Status information....15
 
-The IFD SHOULD NOT perform UDP broadcasts while a connection is established and MUST reject further connection attempts after a connection is established until this connection is released. 
+5.8.2 IFDStatus....15
 
-## 3.4 Un-Pairing 
+<!-- page: 3 -->
 
-The IFD and the UD SHOULD offer the user the capability to un-pair devices. Un-pairing is performed by de-registering the certificate registered in the Pairing step. 
+![Figure](images/image_000001_72dffe005d7f7f71.png)
 
-Federal Office for Information Security 
+<!-- page: 4 -->
 
-7 
+# 1 Introduction
 
-4 Connecting UD and Local IFD 
+This specification deals with connecting and interfacing to a terminal. The terminal is called IFD in the following. This specification supports different scenarios. An example for a remote IFD is an eID-Client on a local computer (called User Device or UD) in conjunction with a card terminal connected via a local network, e.g. a smart phone in the same local network as the User Device. An example for a local IFD, i.e. the terminal / IFD is hosted on the same device as the UD, is one App offering card based services to other external Apps on a mobile device.
 
-## 4 Connecting UD and Local IFD 
+A card terminal can support several readers (e.g. contact / contactless interfaces, or several devices connected to the IFD, which acts as a server in that case), which are called Slots in the following.
 
-Connecting an UD[1] with a local IFD, i.e. an IFD on the same device, uses operating system specific mechanisms. 
+![Figure](images/image_000002_6fe18ed11d912980.png)
 
-## 4.1 Android 
+Additionally, the specification differentiates between IFDs implementing their own user verification (i.e. PIN Pad), and implementations where the user verification is implemented by the UD. In the latter case, the IFD can be implemented without user interface / GUI, i.e. as a pure background service.
 
-To initiate the connection of a UD and a Local IFD, a long password (e.g. a 256-bit secure random string) is exchanged between them out of band via a platform-specific mechanism. On Android, the IFD SHALL be provided via a Service of a host application. The UD SHOULD then bind to the Service (`Context.bindService`) and provide the password via a String parameter of the Intent used to start the Service (`Intent.putExtra("PSK", password)`). Verifying the authenticity of the IFD host application e.g. by checking the APK signature key is REQUIRED. Specific implementation details SHALL be documented by the IFD host application. 
+Note: The term card is used generically in this specification, e.g. encompasses also Secure Elements in other forms than a chip card, such as an embedded secure element in a mobile device.
 
-Upon receipt of the password, the IFD opens a listening TLS socket on port 24727. The socket MUST only accept connections from the same machine, all other connections MUST be rejected. UD and IFD MUST support TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA256 and MAY support additional PSK-cipher suites compliant to [TR-03116], Part 4. The pre-exchanged password (see above) is used as PSK. Certificates MUST NOT be verified nor stored on either end of the connection. 
+## 1.1 Key Words
 
-The UD initiates the TLS-PSK connection to the IFD. After the TLS connection is established, the bidirectional WebSocket ([RFC 6455]) communication is initiated by the UD. 
+The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “MAY”, and “OPTIONAL” in this document are to be interpreted as described in [RFC 2119]. The key word “CONDITIONAL” is to be interpreted as follows:
 
-The IFD MUST reject further connection attempts after a connection is established until this connection is released and a new password is exchanged. If the connection fails due to an invalid PSK, the IFD MUST also reject further connection attempts until a new long password is exchanged. 
+CONDITIONAL: The usage of an item is dependent on the usage of other items. It is therefore further qualified under which conditions the item is REQUIRED or RECOMMENDED.
 
-_Note: Different to the Remote IFD no permanent pairing of UD and IFD occurs, each connection SHALL use a new long password when it is established._ 
+# 2 Encoding
 
-fun startIfdWebSocketService(context: Context, ifdHostPackage: String = "com.governikus.ausweisapp2") { // Create random password val password = UUID.randomUUID().toString() // Create Intent to start IFD Service val ifdServiceIntent = Intent("$ifdHostPackage.START_IFD_WEBSOCKET_SERVICE").apply { setPackage(ifdHostPackage) putExtra("PSK", password) } // Define callbacks, to get notified when the WebSocket is available val ifdServiceConnection = object : ServiceConnection { override fun onServiceConnected(className: ComponentName, service: IBinder) { // WebSocket should be started and available via "wss://[::1]:24727" val webSocket = connectToWebsocket("wss://[::1]:24727", password) webSocket.send(…) 
+All messages between IFD and UD SHALL be encoded as JSON messages ([RFC 7159]).
 
-- 1 Please note, that UD in the terms of [TR-03112] does not refer to the user’s handset device, but e.g. to the eIDClient on that device. 
+The messages SHALL follow the following rules:
 
-Federal Office for Information Security 
+- Absent values or absent OPTIONAL/CONDITIONAL parameters SHALL be encoded as null.
 
-8 
+- Binary values (e.g. file contents or APDUs) SHALL be encoded as hexadecimal strings in big-endian format.
 
-Connecting UD and Local IFD 4 
+- Several messages MAY be sent at the same time. In this case, the messages MUST be grouped in an array of messages.
 
-} override fun onServiceDisconnected(className: ComponentName) { // WebSocket no longer available } } // Start/Bind the IFD Service context.bindService(ifdServiceIntent, ifdServiceConnection, AppCompatActivity.BIND_AUTO_CREATE) } 
+<!-- page: 5 -->
 
-_Example 1: Example for connecting to the Local IFD Service of the governmental eID-Client “AusweisApp2[2] ”_ 
+# 3 Connecting UD and Remote IFD
 
-2 https://www.ausweisapp.bund.de and https://github.com/Governikus/AusweisApp2 
+## 3.1 Discovery
 
-Federal Office for Information Security 
+An IFD with an active reader announces itself via UDP broadcast to port 24727 with the following message:
 
-9 
+{
+    "msg"    : "REMOTE_IFD",
+    "IFDName"    : <string, human readable name of the reader>,
+    "IFDID"    : <string, IFD communication certificate>,
+    "SupportedAPI"    : <array of supported APIs>,
+    "port"    : <number, port number where the IFD can be reached>,
+    "pairing"    : <boolean, true iff the IFD accepts pairing attempts>
+}
 
-5 IFD Interface Messages 
+The IFDName SHALL be a name of the IFD suitable for display to the user. Since this name might be not unique (e.g. if the make and model of the IFD is used as IFDName), IFDID is used to further disambiguate IFDs. The IFDID SHALL contain the PEM-encoded (see [RFC 7468]) certificate used by the IFD for pairing (see section 3.2).
 
-## 5 IFD Interface Messages 
+Support for the protocol/protocol version defined in this specification is indicated by including IFDInterface_WebSocket_v2 in the SupportedAPI field. Further versions of this protocol will be denoted by v3, v4 and so on.
 
-All messages are sent inside the WebSocket connection between UD and IFD established according to section 3 or section 4. 
+## 3.2 Pairing
 
-## 5.1 Message Formats 
+To initiate the pairing of a UD and an IFD, a short password (e.g. a 4 digit numeric password) is exchanged between them out of band. Examples are generation of the password by one Device and manually entering it on the other Device, or using a QR code for transfer.
 
-All messages contain a ContextHandle for addressing. A ContextHandle SHOULD be chosen as a random pseudo-unique identifier by the IFD, in order to enable the UD to distinguish different IFDs. 
+The UD initiates a TLS connection to the IFD with a PSK-cipher suite. UD and IFD MUST support TLS_RSA_PSK_WITH_AES_256_CBC_SHA and MAY support additional PSK-cipher suites compliant to [TR-03116], Part 4. Both UD and IFD use self-signed certificates for this connection. The certificates SHOULD be as small as possible and MUST NOT contain any identifying information beyond the contained public key. The pre-exchanged short password is used as PSK.
 
-To distinguish several Slots of the same IFD, a SlotHandle is contained in slot specific messages. 
+If the connection is established successfully (i.e. the short password is correct), the UD and the IFD register the certificate of the communication partner as the identity of the other side used for communication establishment (see below). To exchange human readable name for the UD and the IFD, an EstablishContext Message/Response pair (see section 5.2) SHOULD be exchanged.
 
-## 5.1.1 Generic Message Format 
+The established channel MUST NOT be used for further communication. For further communication, an authenticated channel as described in the next section MUST be used.
 
-The generic message format is given as 
+Note: Since RSA_PSK does not protect the short password against passive brute force attack, the short password MUST have a limited validity time, e.g. a few minutes, and/or the number of attempts to guess the short password MUST be strictly limited.
 
-{ "msg" : <string, message type>, "ContextHandle" : <string>, "SlotHandle" : <string>, ... } 
+## 3.3 Communication Establishment
 
-In some message, when no context/connection is established, the ContextHandle / the SlotHandle are omitted. 
+To set up communication, a mutually authenticated TLS connection using the certificates registered during pairing (see above) is established. For the TLS connection, including cipher suite support, conformance to [TR-03116], Part 4, is REQUIRED.
 
-## 5.1.2 Response Message Format 
+<!-- page: 6 -->
 
-The generic format of response messages is an extension of the generic format by result elements: 
+If the connection establishment fails due to an unknown certificate, this is signalled by the TLS stack by a certificate related error. In this case, also the other peer SHOULD delete the certificate.
 
-{ "msg" : <string, response message type>, "ContextHandle" : <string>, "SlotHandle" : <string>, "ResultMajor" : <string>, "ResultMinor" : <string>, ... } 
+After the TLS connection is established, bidirectional WebSocket ([RFC 6455]) communication is initiated by the UD.
 
-For ResultMajor / ResultMinor see the corresponding descriptions in [TR-03112], part 6. 
+The IFD SHOULD NOT perform UDP broadcasts while a connection is established and MUST reject further connection attempts after a connection is established until this connection is released.
 
-## 5.1.3 Error Message Format 
+## 3.4 Un-Pairing
 
-In case an error is encountered which is not related to a valid message (e.g. an unknown message), the party encountering the error SHALL send an error message: 
+The IFD and the UD SHOULD offer the user the capability to un-pair devices. Un-pairing is performed by de-registering the certificate registered in the Pairing step.
 
-{ "msg" : "IFDERROR", "ContextHandle" : <string>, "SlotHandle" : <string>, "ResultMajor" : <string>, 
+<!-- page: 7 -->
 
-Federal Office for Information Security 
+# 4 Connecting UD and Local IFD
 
-10 
+Connecting an  $ UD^{1} $  with a local IFD, i.e. an IFD on the same device, uses operating system specific mechanisms.
 
-IFD Interface Messages 5 
+## 4.1 Android
 
-"ResultMinor" : <string> 
+To initiate the connection of a UD and a Local IFD, a long password (e.g. a 256-bit secure random string) is exchanged between them out of band via a platform-specific mechanism. On Android, the IFD SHALL be provided via a Service of a host application. The UD SHOULD then bind to the Service ('Context.bindService') and provide the password via a String parameter of the Intent used to start the Service ('Intent.putExtra("PSK", password)'). Verifying the authenticity of the IFD host application e.g. by checking the APK signature key is REQUIRED. Specific implementation details SHALL be documented by the IFD host application.
 
-} 
+Upon receipt of the password, the IFD opens a listening TLS socket on port 24727. The socket MUST only accept connections from the same machine, all other connections MUST be rejected. UD and IFD MUST support TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA256 and MAY support additional PSK-cipher suites compliant to [TR-03116], Part 4. The pre-exchanged password (see above) is used as PSK. Certificates MUST NOT be verified nor stored on either end of the connection.
 
-If the error is not related to a defined Slot / a defined Context, the corresponding Handles are omitted from the error message. 
+The UD initiates the TLS-PSK connection to the IFD. After the TLS connection is established, the bidirectional WebSocket ([RFC 6455]) communication is initiated by the UD.
 
-## 5.2 EstablishContext 
+The IFD MUST reject further connection attempts after a connection is established until this connection is released and a new password is exchanged. If the connection fails due to an invalid PSK, the IFD MUST also reject further connection attempts until a new long password is exchanged.
 
-See also [TR-03112], part 6, section 3.1.1. 
+Note: Different to the Remote IFD no permanent pairing of UD and IFD occurs, each connection SHALL use a new long password when it is established.
 
-## 5.2.1 Message 
+fun startIfdWebSocketService(context: Context, ifdHostPackage: String = "com.governikus.ausweisapp2") {
+    // Create random password
+    val password = UUID.randomUUID().toString()
+    // Create Intent to start IFD Service
+    val ifdServiceIntent =
+Intent("SifdHostPackage.START_IFD_WEBSOCKET_SERVICE").apply {
+    setPackage(ifdHostPackage)
+    putExtra("PSK", password)
+    }
+    // Define callbacks, to get notified when the WebSocket is available
+    val ifdServiceConnection = object : ServiceConnection {
+    override fun onServiceConnected(className: ComponentName, service: IBinder) {
+    // WebSocket should be started and available via "wss://[:1]:24727"
+    val webSocket = connectToWebsocket("wss://[:1]:24727", password)
+    webSocket.send(...)
 
-To negotiate the protocol version for subsequent communication, and to establish a Context, the following message is sent immediately after communication establishment (see section 3.3). This message MUST be the first message send by the UD after the WebSocket connection between UD and IFD is established. 
+1 Please note, that UD in the terms of [TR-03112] does not refer to the user's handset device, but e.g. to the eID-Client on that device.
 
-{ "msg" : "IFDEstablishContext", "Protocol" : <string>, "UDName" : <string> } 
+<!-- page: 8 -->
 
-The element Protocol MUST contain the identifier of one of the supported protocols advertised by the IFD in SuportedAPI during discovery. 
+}
+override fun onServiceDisconnected(className: ComponentName) {
+    // WebSocket no longer available
+}
+}
+// Start/Bind the IFD Service
+context.bindService(ifdServiceIntent, ifdServiceConnection,
+AppCompatActivity.BIND_AUTO_CREATE)
+}
 
-The element UDName SHALL contain the human readable name of the UD, suitable for display to the user. 
+Example 1: Example for connecting to the Local IFD Service of the governmental eID-Client “AusweisApp2”
 
-## 5.2.2 Response 
+2 https://www.ausweisapp.bund.de and https://github.com/Governikus/AusweisApp2
 
-Upon receiving an EstablishContext message, the IFD SHALL send the following message as response containing the ContextHandle chosen by the IFD. 
+<!-- page: 9 -->
 
-{ "msg" : "IFDEstablishContextResponse", "ContextHandle" : <string>, "ResultMajor" : <string>, "ResultMinor" : <string>, "IFDName" : <string> } 
+# 5 IFD Interface Messages
 
-The element IFDName SHALL contain the human readable name of the IFD, suitable for display to the user. The name SHOULD be identical to the IFDName advertised for discovery (see section 3.1). 
+All messages are sent inside the WebSocket connection between UD and IFD established according to section 3 or section 4.
 
-## 5.3 Connect 
+## 5.1 Message Formats
 
-See also [TR-03112], part 6, section 3.2.1. 
+All messages contain a ContextHandle for addressing. A ContextHandle SHOULD be chosen as a random pseudo-unique identifier by the IFD, in order to enable the UD to distinguish different IFDs.
 
-## 5.3.1 Message 
+To distinguish several Slots of the same IFD, a SlotHandle is contained in slot specific messages.
 
-This message is used by the UD to connect to a card available in a Slot of the IFD. 
+### 5.1.1 Generic Message Format
 
-Federal Office for Information Security 
+The generic message format is given as
 
-11 
+{
+    "msg"    : <string, message type>,
+    "ContextHandle" : <string>,
+    "SlotHandle"    : <string>,
+    ...
+}
 
-5 IFD Interface Messages 
+In some message, when no context/connection is established, the ContextHandle / the SlotHandle are omitted.
 
-{ "msg" : "IFDConnect", "ContextHandle" : <string>, "SlotName" : <string>, "exclusive" : <boolean> } 
+### 5.1.2 Response Message Format
 
-If exclusive is set to true, no other application can connect to the card until the connection is released by the UD, i.e. the IFD MUST refuse any communication attempt to the card by other applications. 
+The generic format of response messages is an extension of the generic format by result elements:
 
-## 5.3.2 Response 
+```xml
+{
+    "msg"    : <string, response message type>,
+    "ContextHandle"    : <string>,
+    "SlotHandle"    : <string>,
+    "ResultMajor"    : <string>,
+    "ResultMinor"    : <string>,
+    ...
+}
+```
 
-The IFD SHALL send a ConnectResponse message after receiving a Connect message from the UD. If the connection to the card was established successfully, a unique SlotHandle MUST be returned. If the connection failed, no handle is returned. 
+For ResultMajor / ResultMinor see the corresponding descriptions in [TR-03112], part 6.
 
-{ "msg" : "IFDConnectResponse", "ContextHandle" : <string>, "SlotHandle" : <string>, "ResultMajor" : <string>, "ResultMinor" : <string> } 
+### 5.1.3 Error Message Format
 
-## 5.4 Disconnect 
+In case an error is encountered which is not related to a valid message (e.g. an unknown message), the party encountering the error SHALL send an error message:
 
-See also [TR-03112], part 6, section 3.2.2. 
+```xml
+{
+    "msg"    : "IFDERROR",
+    "ContextHandle" : <string>,
+    "SlotHandle" : <string>,
+    "ResultMajor" : <string>,
+```
 
-## 5.4.1 Message 
+<!-- page: 10 -->
 
-This message can be send by either the UD or the IFD to disconnect a card. After this message the SlotHandle is invalid, using the handle in further messages SHALL yield an error. 
+"ResultMinor" : <string>
+}
 
-{ "msg" : "IFDDisconnect", "ContextHandle" : <string>, "SlotHandle" : <string> } 
+If the error is not related to a defined Slot / a defined Context, the corresponding Handles are omitted from the error message.
 
-## 5.4.2 Response 
+## 5.2 EstablishContext
 
-This message SHALL be sent as answer to a Disconnect message. 
+See also [TR-03112], part 6, section 3.1.1.
 
-{ "msg" : "IFDDisconnectResponse", "ContextHandle" : <string>, "SlotHandle" : <string>, "ResultMajor" : <string>, "ResultMinor" : <string> } 
+### 5.2.1 Message
 
-Federal Office for Information Security 
+To negotiate the protocol version for subsequent communication, and to establish a Context, the following message is sent immediately after communication establishment (see section 3.3). This message MUST be the first message send by the UD after the WebSocket connection between UD and IFD is established.
 
-12 
+{
+    "msg" : "IFDEstablishContext",
+    "Protocol" : <string>,
+    "UDName" : <string>
+}
 
-IFD Interface Messages 5 
+The element Protocol MUST contain the identifier of one of the supported protocols advertised by the IFD in SuportedAPI during discovery.
 
-## 5.5 Transmit 
+The element UDName SHALL contain the human readable name of the UD, suitable for display to the user.
 
-See also [TR-03112], part 6, section 3.2.5. 
+### 5.2.2 Response
 
-## 5.5.1 Message 
+Upon receiving an EstablishContext message, the IFD SHALL send the following message as response containing the ContextHandle chosen by the IFD.
 
-The Transmit function sends one APDU to the IFD. The IFD in turn sends the APDU to the connected card. 
+```xml
+{
+    "msg" : "IFDEstablishContextResponse",
+    "ContextHandle" : <string>,
+    "ResultMajor" : <string>,
+    "ResultMinor" : <string>,
+    "IFDName" : <string>
+}
+```
 
-{ "msg" : "IFDTransmit", "ContextHandle" : <string>, "SlotHandle" : <string>, "InputAPDU" : <string>, "DisplayText" : <string> } 
+The element IFDName SHALL contain the human readable name of the IFD, suitable for display to the user. The name SHOULD be identical to the IFDName advertised for discovery (see section 3.1).
 
-- InputAPDU Contains the APDU which is to be sent to the eCard. 
+## 5.3 Connect
 
-   - (REQUIRED) 
+See also [TR-03112], part 6, section 3.2.1.
 
-- DisplayText (OPTIONAL) Contains a free text to be displayed to the user, e.g. to inform the user about the progress of the overall process. If no text is passed, the previous text stays unchanged. 
+### 5.3.1 Message
 
-If a PACE Secure Messaging channel between card and IFD is active (see section 5.6), the IFD SHALL encrypt and MAC the APDU before transmitting them to the card. 
+This message is used by the UD to connect to a card available in a Slot of the IFD.
 
-## 5.5.2 Response 
+<!-- page: 11 -->
 
-This message is used by the IFD to return the response APDU to the command APDU transmitted via Transmit to the UD. 
+```xml
+{
+    "msg"    : "IFDConnect",
+    "ContextHandle" : <string>,
+    "SlotName"    : <string>,
+    "exclusive"    : <boolean>
+}
+```
 
-{ "msg" : "IFDTransmitResponse", "ContextHandle" : <string>, "SlotHandle" : <string>, "ResultMajor" : <string>, "ResultMinor" : <string>, "ResponseAPDU" : <string> } 
+If exclusive is set to true, no other application can connect to the card until the connection is released by the UD, i.e. the IFD MUST refuse any communication attempt to the card by other applications.
 
-If a PACE Secure Messaging channel between card and IFD is active (see section 5.6), the IFD SHALL return the decrypted and verified plain response APDU. 
+## 5.3.2 Response
 
-## 5.6 EstablishPACEChannel 
+The IFD SHALL send a ConnectResponse message after receiving a Connect message from the UD. If the connection to the card was established successfully, a unique SlotHandle MUST be returned. If the connection failed, no handle is returned.
 
-See also [TR-03112], part 6, section 3.3.1. 
+```xml
+{
+    "msg"    : "IFDConnectResponse",
+    "ContextHandle"    : <string>,
+    "SlotHandle"    : <string>,
+    "ResultMajor"    : <string>,
+    "ResultMinor"    : <string>
+}
+```
 
-Remote IFDs supporting a PIN Pad and all local IFDs SHALL support the command EstablishPACEChannel as defined in [TR-03119], section D.1, and [PC/SC], Part 10 AMD1, section 2.6.16. This command is mapped to messages for the IFD Interface using the data structures defined in [PC/SC], Part 10 AMD1, section 2.6.16 (without the FEATURE_EXECUTE_PACE header defined in section 2.5.12), and [TR-03119], section D.2 as defined below. 
+## 5.4 Disconnect
 
-Federal Office for Information Security 
+See also [TR-03112], part 6, section 3.2.2.
 
-13 
+## 5.4.1 Message
 
-5 IFD Interface Messages 
+This message can be send by either the UD or the IFD to disconnect a card. After this message the SlotHandle is invalid, using the handle in further messages SHALL yield an error.
 
-For local IFDs without PIN Pad, the command is used to send the PIN acquired by the UD to the IFD, the IFD in turn performs PIN verification as required by the card. 
+{
+    "msg"    : "IFDDisconnect",
+    "ContextHandle"    : <string>,
+    "SlotHandle"    : <string>
+}
 
-For remote IFDs without PIN Pad, transmitting a PIN via this command MUST be rejected by the IFD, instead the UD performs PIN verification directly as required by card, e.g. via performing PACE using Transmit to send the corresponding APDUs. 
+## 5.4.2 Response
 
-## 5.6.1 Message 
+This message SHALL be sent as answer to a Disconnect message.
 
-{ "msg" : "IFDEstablishPACEChannel", "ContextHandle" : <string>, "SlotHandle" : <string>, "ExpectedPINLength" : <number, see below>, "InputData" : <string, see below> } 
+```xml
+{
+    "msg"    : "IFDDisconnectResponse",
+    "ContextHandle"    : <string>,
+    "SlotHandle"    : <string>,
+    "ResultMajor"    : <string>,
+    "ResultMinor"    : <string>
+}
+```
 
-The InputData SHALL contain the input data for EstablishPACEChannel as defined in [PC/SC], Part 10 AMD1, section 2.6.16, including the extension defined in [TR-03119], section D.2. 
+<!-- page: 12 -->
 
-As a hint about the state of the card, the OPTIONAL ExpectedPinLength MAY contain the length of the required PIN entry the UD expects according to its knowledge of the state of the card. This MAY be used by the IFD to provide additional information to the user or to simplify the PIN entry. Own knowledge of the IFD about the state of the card supersedes the information obtained from this hint. 
+# 5.5 Transmit
 
-## 5.6.2 Response 
+See also [TR-03112], part 6, section 3.2.5.
 
-{ "msg" : "IFDEstablishPACEChannelResponse", "ContextHandle" : <string>, "SlotHandle" : <string>, "ResultMajor" : <string>, "ResultMinor" : <string>, "ResultCode" : <string, see below>, "OutputData" : <string, see below> } 
+## 5.5.1 Message
 
-The ResultCode SHALL contain a result value as defined in the result value table of [PC/SC], Part 10 AMD1, section 2.5.12. 
+The Transmit function sends one APDU to the IFD. The IFD in turn sends the APDU to the connected card.
 
-The OutputData SHALL contain the output data for EstablishPACEChannel as defined in [PC/SC], Part 10 AMD1, section 2.6.16. 
+```xml
+{
+    "msg"    : "IFDTransmit",
+    "ContextHandle" : <string>,
+    "SlotHandle" : <string>,
+    "InputAPDU" : <string>,
+    "DisplayText" : <string>
+}
+- InputAPDU (REQUIRED)
+Contains the APDU which is to be sent to the eCard.
+- DisplayText (OPTIONAL)
+Contains a free text to be displayed to the user, e.g. to inform the user about the progress of the overall process. If no text is passed, the previous text stays unchanged.
+```
 
-## 5.7 ModifyPIN 
+If a PACE Secure Messaging channel between card and IFD is active (see section 5.6), the IFD SHALL encrypt and MAC the APDU before transmitting them to the card.
 
-See also [TR-03112], part 6, section 3.3.2. 
+## 5.5.2 Response
 
-Remote IFDs supporting a PIN Pad and all local IFDs SHALL support the command ModifyPIN as defined in [TR-03119], section D.1, and [PC/SC], Part 10 to support PIN Management. This command is mapped to messages for the IFD Interface using the data structures defined in [PC/SC], Part 10 as defined below. 
+This message is used by the IFD to return the response APDU to the command APDU transmitted via Transmit to the UD.
 
-For local IFDs without PIN Pad, the command is used to send the PIN acquired by the UD to the IFD, the IFD in turn performs PIN update as required by the card. For remote IFDs without PIN Pad modifying a PIN 
+```xml
+{
+    "msg" : "IFDTransmitResponse",
+    "ContextHandle" : <string>,
+    "SlotHandle" : <string>,
+    "ResultMajor" : <string>,
+    "ResultMinor" : <string>,
+    "ResponseAPDU" : <string>
+}
+```
 
-Federal Office for Information Security 
+If a PACE Secure Messaging channel between card and IFD is active (see section 5.6), the IFD SHALL return the decrypted and verified plain response APDU.
 
-14 
+# 5.6 EstablishPACEChannel
 
-IFD Interface Messages 5 
+See also [TR-03112], part 6, section 3.3.1.
 
-via this command MUST be rejected by the IFD, instead the UD performs the PIN modification directly as required by card, e.g. via using Transmit to send the corresponding APDUs. 
+Remote IFDs supporting a PIN Pad and all local IFDs SHALL support the command EstablishPACEChannel as defined in [TR-03119], section D.1, and [PC/SC], Part 10 AMD1, section 2.6.16. This command is mapped to messages for the IFD Interface using the data structures defined in [PC/SC], Part 10 AMD1, section 2.6.16 (without the FEATURE_EXECUTE_PACE header defined in section 2.5.12), and [TR-03119], section D.2 as defined below.
 
-## 5.7.1 Message 
+<!-- page: 13 -->
 
-{ "msg" : "IFDModifyPIN", "ContextHandle" : <string>, "SlotHandle" : <string>, "InputData" : <string, see below> } 
+For local IFDs without PIN Pad, the command is used to send the PIN acquired by the UD to the IFD, the IFD in turn performs PIN verification as required by the card.
 
-The InputData SHALL contain the structure PIN_MODIFY as defined in [PC/SC], Part 10, section 2.5.3. 
+For remote IFDs without PIN Pad, transmitting a PIN via this command MUST be rejected by the IFD, instead the UD performs PIN verification directly as required by card, e.g. via performing PACE using Transmit to send the corresponding APDUs.
 
-## 5.7.2 Response 
+## 5.6.1 Message
 
-{ "msg" : "IFDModifyPINResponse", "ContextHandle" : <string>, "SlotHandle" : <string>, "ResultMajor" : <string>, "ResultMinor" : <string>, "OutputData" : <string, see below> } 
+{
+    "msg" : "IFDEEstablishPACEChannel",
+    "ContextHandle" : <string>,
+    "SlotHandle" : <string>,
+    "ExpectedPINLength" : <number, see below>,
+    "InputData" : <string, see below>
+}
 
-The OutputData SHALL contain the response as defined in [PC/SC], Part 10, section 2.6.3. 
+The InputData SHALL contain the input data for EstablishPACEChannel as defined in [PC/SC], Part 10 AMD1, section 2.6.16, including the extension defined in [TR-03119], section D.2.
 
-## 5.8 GetIFDStatus 
+As a hint about the state of the card, the OPTIONAL ExpectedPinLength MAY contain the length of the required PIN entry the UD expects according to its knowledge of the state of the card. This MAY be used by the IFD to provide additional information to the user or to simplify the PIN entry. Own knowledge of the IFD about the state of the card supersedes the information obtained from this hint.
 
-## 5.8.1 Requesting Status information 
+## 5.6.2 Response
 
-This message can be send by the UD to trigger the IFD to send a Status message. 
+```xml
+{
+    "msg" : "IFDEestablishPACEchannelResponse",
+    "ContextHandle" : <string>,
+    "SlotHandle" : <string>,
+    "ResultMajor" : <string>,
+    "ResultMinor" : <string>,
+    "ResultCode" : <string, see below>,
+    "OutputData" : <string, see below>
+}
+```
 
-{ "msg" : "IFDGetStatus", "ContextHandle" : <string>, "SlotName" : <string> } 
+The ResultCode SHALL contain a result value as defined in the result value table of [PC/SC], Part 10 AMD1, section 2.5.12.
 
-If SlotName is empty, an IFDStatus message for all Slots is requested, otherwise a message for the named Slot is requested. 
+The OutputData SHALL contain the output data for EstablishPACEChannel as defined in [PC/SC], Part 10 AMD1, section 2.6.16.
 
-## 5.8.2 IFDStatus 
+# 5.7 ModifyPIN
 
-This IFD SHALL send this message 
+See also [TR-03112], part 6, section 3.3.2.
 
-- immediately after establishing a context with a UD (see section 5.2.1/5.2.2) for each Slot, 
+Remote IFDs supporting a PIN Pad and all local IFDs SHALL support the command ModifyPIN as defined in [TR-03119], section D.1, and [PC/SC], Part 10 to support PIN Management. This command is mapped to messages for the IFD Interface using the data structures defined in [PC/SC], Part 10 as defined below.
 
-- upon change of the state of the IFD or one of the Slots for the affected Slots, and 
+For local IFDs without PIN Pad, the command is used to send the PIN acquired by the UD to the IFD, the IFD in turn performs PIN update as required by the card. For remote IFDs without PIN Pad modifying a PIN
 
-- upon request by the UD via the IFDGetStatus message (see above) for the requested Slots. 
+<!-- page: 14 -->
 
-{ "msg" : "IFDStatus", 
+via this command MUST be rejected by the IFD, instead the UD performs the PIN modification directly as required by card, e.g. via using Transmit to send the corresponding APDUs.
 
-Federal Office for Information Security 
+## 5.7.1 Message
 
-15 
+{
+    "msg" : "IFDModifyPIN",
+    "ContextHandle" : <string>,
+    "SlotHandle" : <string>,
+    "InputData" : <string, see below>
+}
 
-5 IFD Interface Messages 
+The InputData SHALL contain the structure PIN_MODIFY as defined in [PC/SC], Part 10, section 2.5.3.
 
-"ContextHandle" : <string>, "SlotName" : <string>, "PINPad" : <boolean>, "MaxAPDULength" : <number>, "ConnectedReader" : <boolean>, "CardAvailable" : <boolean>, "EFATR" : <string>, "EFDIR" : <string> } 
+## 5.7.2 Response
 
-The message encapsulates the capabilities and current status of an IFD / Slot, and comprises the following elements: 
+```xml
+{
+    "msg" : "IFDModifyPINResponse",
+    "ContextHandle" : <string>,
+    "SlotHandle" : <string>,
+    "ResultMajor" : <string>,
+    "ResultMinor" : <string>,
+    "OutputData" : <string, see below>
+}
+```
 
-- SlotName (REQUIRED) SHALL contain a human readable name of the Slot, suitable for display to the user, followed by OPTIONAL technical information in parentheses “(...)”. It is RECOMMENDED to omit the technical information for display to the user. The SlotName MUST be unique for the IFD. 
+The OutputData SHALL contain the response as defined in [PC/SC], Part 10, section 2.6.3.
 
-- **•** PINPad (REQUIRED) SHALL be set to true if a PACE-capable PIN Pad is available and activated. Note that the status of this flag may change if the user activates/deactivates a pin entry capability on the IFD. 
+# 5.8 GetIFDStatus
 
-- **•** MaxAPDULength (REQUIRED) SHALL contain the maximum length for APDUs supported by the IFD / Slot. 
+## 5.8.1 Requesting Status information
 
-- **•** ConnectedReader (REQUIRED) SHALL be set to true if the reader is available. 
+This message can be send by the UD to trigger the IFD to send a Status message.
 
-- **•** CardAvailable (REQUIRED) SHALL be set to true if and only if a card is present and recognized, and is available for Connect (i.e. not exclusively connected, see section 5.3). 
+{
+    "msg" : "IFDGetStatus",
+    "ContextHandle" : <string>,
+    "SlotName" : <string>
+}
 
-- **•** EFATR (CONDITIONAL) If a card is available, this element SHALL contain the contents of EF.ATR/INFO of the card to enable recognition by the UD. 
+If SlotName is empty, an IFDStatus message for all Slots is requested, otherwise a message for the named Slot is requested.
 
-- **•** EFDIR (CONDITIONAL) If a card is available and contains a transparent file EF.DIR, this element SHALL contain the content of EF.DIR. 
+## 5.8.2 IFDStatus
 
-Federal Office for Information Security 
+This IFD SHALL send this message
 
-16 
+- immediately after establishing a context with a UD (see section 5.2.1/5.2.2) for each Slot,
 
-IFD Interface Messages 5 
+- upon change of the state of the IFD or one of the Slots for the affected Slots, and
 
-## **References** 
+- upon request by the UD via the IFDGetStatus message (see above) for the requested Slots.
 
-[PC/SC] PC/SC Workgroup: PC/SC Workgroup Specifications 1.0/2.0 [RFC 2119] IETF: RFC 2119: S. Bradner: Key words for use in RFCs to Indicate Requirement Levels [RFC 6455] IETF: RFC 6455: I. Fette, A. Melnikov: The WebSocket Protocol [RFC 7159] IETF: RFC 7159: Bray, T.: The JavaScript Object Notation (JSON) Data Interchange Format [RFC 7468] IETF: RFC 7468: S. Josefsson, S. Leonard: Textual Encodings of PKIX, PKCS, and CMS Structures [TR-03112] BSI: Technische Richtlinie TR-03112, eCard-API-Framework [TR-03116] BSI: TR-03116: Kryptographische Vorgaben für Projekte der Bundesregierung [TR-03119] BSI: TR-03119: Requirements for Smart Card Readers Supporting eID and eSign Based on Extended Access Control 
+{
+    "msg" : "IFDStatus",
 
-Federal Office for Information Security 
+<!-- page: 15 -->
 
-17 
+```xml
+"ContextHandle" : <string>,
+"SlotName" : <string>,
+"PINPad" : <boolean>,
+"MaxAPDULength" : <number>,
+"ConnectedReader" : <boolean>,
+"CardAvailable" : <boolean>,
+"EFATR" : <string>,
+"EFDIR" : <string>
+}
+```
 
+The message encapsulates the capabilities and current status of an IFD / Slot, and comprises the following elements:
+
+- SlotName (REQUIRED)
+
+SHALL contain a human readable name of the Slot, suitable for display to the user, followed by OPTIONAL technical information in parentheses “( . . . )”. It is RECOMMENDED to omit the technical information for display to the user. The SlotName MUST be unique for the IFD.
+
+- PINPad (REQUIRED)
+
+SHALL be set to true if a PACE-capable PIN Pad is available and activated. Note that the status of this flag may change if the user activates/deactivates a pin entry capability on the IFD.
+
+- MaxAPDULength (REQUIRED)
+
+SHALL contain the maximum length for APDUs supported by the IFD / Slot.
+
+- ConnectedReader (REQUIRED)
+
+SHALL be set to true if the reader is available.
+
+- CardAvailable (REQUIRED)
+
+SHALL be set to true if and only if a card is present and recognized, and is available for Connect (i.e. not exclusively connected, see section 5.3).
+
+• EFATR (CONDITIONAL)
+
+If a card is available, this element SHALL contain the contents of EF.ATR/INFO of the card to enable recognition by the UD.
+
+• EFDIR (CONDITIONAL)
+
+If a card is available and contains a transparent file EF.DIR, this element SHALL contain the content of EF.DIR.
+
+<!-- page: 16 -->
+
+References
+
+<table><tr><td>[PC/SC]</td><td>PC/SC Workgroup: PC/SC Workgroup Specifications 1.0/2.0</td></tr><tr><td>[RFC 2119]</td><td>IETF: RFC 2119: S. Bradner: Key words for use in RFCs to Indicate Requirement Levels</td></tr><tr><td>[RFC 6455]</td><td>IETF: RFC 6455: I. Fette, A. Melnikov: The WebSocket Protocol</td></tr><tr><td>[RFC 7159]</td><td>IETF: RFC 7159: Bray, T.: The JavaScript Object Notation (JSON) Data Interchange Format</td></tr><tr><td>[RFC 7468]</td><td>IETF: RFC 7468: S. Josefsson, S. Leonard: Textual Encodings of PKIX, PKCS, and CMS Structures</td></tr><tr><td>[TR-03112]</td><td>BSI: Technische Richtlinie TR-03112, eCard-API-Framework</td></tr><tr><td>[TR-03116]</td><td>BSI: TR-03116: Kryptographische Vorgaben für Projekte der Bundesregierung</td></tr><tr><td>[TR-03119]</td><td>BSI: TR-03119: Requirements for Smart Card Readers Supporting eID and eSign Based on Extended Access Control</td></tr></table>

@@ -1,50 +1,82 @@
-## Standalone Schemata: TR-ESOR V 1.2.2 (+xmlmime) 
+---
+source: "tr/BSI_TR_03125_Schemata-1_2_2.pdf"
+doc: "BSI_TR_03125_Schemata-1_2_2"
+pages: 5
+sha256: "74569777e63350fc874c5f2ae3d9a777a647141be2ca618c3112e6690f5b6a7d"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 4
+converted: 2026-12-06
+---
 
-Datum: 04.07.2019 
+## Inhaltsverzeichnis
 
-Version: 1.2.2 
+- [1 Änderungen gegenüber TR-ESOR V 1.2](#1-nderungen-gegen-ber-tr-esor-v-1-2)
+- [2 Hinweis zum Punkt 5.](#2-hinweis-zum-punkt-5)
 
-Status: Final 
+<!-- page: 0 -->
 
-## 1 Änderungen gegenüber TR-ESOR V 1.2 
+# Standalone Schemata: TR-ESOR V 1.2.2 (+xmlmime)
 
-Es haben sich folgende Änderungen am XML-Schema gegenüber der Version 1.2 der TR-ESOR ergeben: 
+Datum: 04.07.2019
 
-|**1**|**tr-esor-interfaces-v1.2.xsd**→**tr-esor-interfaces-v1.2+xmlmime.xsd**|
-|---|---|
-|||
-|**2**|**tr-esor-S-4-v1.2.wsdl**→**tr-esor-S-4-v1.2+xmlmime.wsdl**|
+Version: 1.2.2
 
+Status: Final
 
+## 1 Änderungen gegenüber TR-ESOR V 1.2
 
-**3 tr-esor-xaip-v1.2.xsd** → **tr-esor-xaip-v1.2+xmlmime.xsd** 
+Es haben sich folgende Änderungen am XML-Schema gegenüber der Version 1.2 der TR-ESOR ergeben:
 
+<table><tr><td>1</td><td>tr-esor-interfaces-v1.2.xsd → tr-esor-interfaces-v1.2+xmlmime.xsd</td></tr><tr><td colspan="2"></td></tr><tr><td>2</td><td>tr-esor-S-4-v1.2.wsdl → tr-esor-S-4-v1.2+xmlmime.wsdl</td></tr></table>
 
-![](markdown/tr/BSI_TR_03125_Schemata-1_2_2/BSI_TR_03125_Schemata-1_2_2.pdf-0002-01.png)
+<!-- page: 1 -->
 
+![Figure](images/image_000000_bb9690ffde43bcbc.png)
 
+<!-- page: 2 -->
 
-![](markdown/tr/BSI_TR_03125_Schemata-1_2_2/BSI_TR_03125_Schemata-1_2_2.pdf-0003-00.png)
+![Figure](images/image_000001_7109e1582acc58df.png)
 
+![Figure](images/image_000002_51c955d4e71f51ee.png)
 
-**3 tr-esor-xaip-v1.2-Profil_XBDP_v1.0.xsd: import aus tr-esor-xaip-v1.2+xmlmime.xsd** 
+<!-- page: 3 -->
 
+![Figure](images/image_000003_160680350a6a0d91.png)
 
-![](markdown/tr/BSI_TR_03125_Schemata-1_2_2/BSI_TR_03125_Schemata-1_2_2.pdf-0003-02.png)
+<!-- page: 4 -->
 
+```sql
+96: <xs:element name="metaDataObject" type="xaip:metaDataObjectType"/>
+97: <xs:complexType name="metaDataObjectType">
+98: <xs:complexContent>
+99: <xs:extension base="xs:anyType">
+100: <xs:attribute name="metaDataID" type="xs:ID" use="required"/>
+101: <xs:attribute name="dataObjectID" type="xs:IDREF" use="required"/>
+102: <xs:attribute name="category" type="xs:string"/>
+103: <xs:attribute name="classification" type="xs:string"/>
+104: <xs:attribute name="type" type="xs:string"/>
+105: </xs:extension>
+106: </xs:complexContent>
+107: </xs:complexType>
+108: <xs:element name="dataObjectCheckSum" type="xaip:checkSumType"/>
+```
 
-|**4**|**Neue Datei …deps/xmlmime.xsd**|
-|---|---|
-|||
-|**5**|**Type des Attributes „dataObjectID“ des Elements xaip:metaDataObject in der Datei tr-esor-xaip-v1.2+xmlmime.xsd**|
+```xml
+96: <xs:element name="metaDataObject" type="xaip:metaDataObjectType"/>
+97: <xs:complexType name="metaDataObjectType">
+98: <xs:complexContent>
+99: <xs:extension base="xs:anyType">
+100: <xs:attribute name="metaDataID" type="xs:ID" use="required"/>
+101: <xs:attribute name="dataObjectID" type="xs:IDREFS" use="required"/>
+102: <xs:attribute name="category" type="xs:string"/>
+103: <xs:attribute name="classification" type="xs:string"/>
+104: <xs:attribute name="type" type="xs:string"/>
+105: </xs:extension>
+106: </xs:complexContent>
+107: </xs:complexType>
+108: <xs:element name="dataObjectCheckSum" type="xaip:checkSumType"/>
+```
 
+## 2 Hinweis zum Punkt 5.
 
-
-
-![](markdown/tr/BSI_TR_03125_Schemata-1_2_2/BSI_TR_03125_Schemata-1_2_2.pdf-0005-00.png)
-
-
-## 2 Hinweis zum Punkt 5. 
-
-Die Änderung des Typs des Attributes „dataObjectID“ von „xs:IDREF“ in „xs:IDREFS“ lässt die Gültigkeit der bereits bestehenden Instanzen von XAIP (bis die Version 1.2.1 von TR-ESOR) unberührt, daher wird als unkritisch angesehen. 
-
+Die Änderung des Typs des Attributes „dataObjectID“ von „xs:IDREF“ in „xs:IDREFS“ lässt die Gültigkeit der bereits bestehenden Instanzen von XAIP (bis die Version 1.2.1 von TR-ESOR) unberührt, daher wird als unkritisch angesehen.

@@ -1,1552 +1,1257 @@
-## Ergebnisse der Prüfung gemäß TR03107-1 in Version 1.1.1 
-
-Produkt XY 
-
-Version des Prüfberichtes: 0.15 
-
-Gemäß Prüfberichtsschema in Version: 1.05 11.12.2020 
-
-Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 53133 Bonn Tel.: +49 22899 9582-0 E-Mail: eid@bsi.bund.de Internet: https://www.bsi.bund.de © Bundesamt für Sicherheit in der Informationstechnik 2020 
-
-Inhaltsverzeichnis 
-
-## Inhaltsverzeichnis 
-
-|1|Einleitung............................................................................................................................................................................................... 7|
-|---|---|
-|2|Beschreibung des Authentisierungsverfahrens...................................................................................................................8|
-|2.1|Allgemeine Angaben.................................................................................................................................................................. 8|
-|2.2|Zertifzierungen............................................................................................................................................................................ 8|
-|2.3|URLs bzw. Online-Verfügbarkeit..........................................................................................................................................8|
-|2.4|Angestrebtes Vertrauensniveau............................................................................................................................................9|
-|2.5|Aufistung der eingesetzten Protokolle.............................................................................................................................9|
-|2.6|Festlegung des Authentisierungsmittels...........................................................................................................................9|
-|2.7|Anwendbarkeit der Module.................................................................................................................................................... 9|
-|2.8|Zeitraum der Prüfung............................................................................................................................................................. 10|
-|2.9|Annahmen.................................................................................................................................................................................... 10|
-|3|Generischer Anforderungskatalog...........................................................................................................................................11|
-|3.1|Generische Anforderung G1: Identitätsprüfung nach [TR-03147]....................................................................11|
-|3.2|Generische Anforderung G2: Ausgabe nur an berechtigte Inhaber...................................................................11|
-|3.3|Generische Anforderung G3: Explizite Aktivierung.................................................................................................11|
-|3.4|Generische Anforderung G4: Geschäftsbedingungen und Verhaltensregeln...............................................11|
-|3.5|Generische Anforderung G5: Änderungen der Geschäftsbedingungen..........................................................11|
-|3.6|Generische Anforderung G6: Sicherheit des Authentisierungsprotokolls.....................................................12|
-|3.7|Generische Anforderung G7: Forward Secrecy...........................................................................................................12|
-|3.8|Generische Anforderung G8: Dynamisches Authentisierungsprotokoll........................................................12|
-|3.9|Generische Anforderung G9: Sperrung..........................................................................................................................12|
-|3.10|Generische Anforderung G10: Übermittlung der Sperrmeldung.......................................................................13|
-|3.11|Generische Anforderung G11: Attributsänderung....................................................................................................13|
-|3.12|Generische Anforderung G12: Absicherung von Kommunikationsbeziehungen......................................13|
-|3.13|Generische Anforderung G13: Kryptographie.............................................................................................................13|
-|3.14|Generische Anforderung G14: Speicherung privater Schlüssel...........................................................................14|
-|3.15|Generische Anforderung G15: Speicherung öffentlicher Schlüssel..................................................................14|
-|3.16|Generische Anforderung G16: Agilität............................................................................................................................14|
-|3.17|Generische Anforderung G17: Nutzerumgebung......................................................................................................14|
-|3.18|Generische Anforderung G18: Eindeutige Inhaberidentifzierung...................................................................14|
-|3.19|Generische Anforderung G19: Geheimhaltung der Nutzerkennung................................................................15|
-|3.20|Generische Anforderung G20: Dienstbindung an den Sitzungskontext.........................................................15|
-|3.21|Generische Anforderung G21: Nutzerbindung an den Sitzungskontext........................................................15|
-|3.22|Generische Anforderung G22: Übermittlung der Identitätsattribute..............................................................15|
-|3.23|Generische Anforderung G23: Identifzierung des Dienstes.................................................................................15|
-|3.24|Generische Anforderung G24: Multi-Faktor................................................................................................................16|
-|3.25|Generische Anforderung G25: Widerstandsfähigkeit des Authentisierungsmittels..................................16|
-|4|Prüfobjektspezifsche Module....................................................................................................................................................17|
-|4.1|Anforderungskatalog zu Stellen.........................................................................................................................................17|
-|4.1.1|Spezifsche Anforderung S1: Stellen..........................................................................................................................17|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-3 
-
-Inhaltsverzeichnis 
-
-|4.2|Anforderungskatalog zum Authentisierungsmittel Besitz....................................................................................17|
-|---|---|
-|4.2.1<br>4.2.2|Spezifsche Anforderung B1: Ausgabe des Tokens..............................................................................................17<br>Spezifsche Anforderung B2: Anforderungen an den Token..........................................................................17|
-|4.2.3|Spezifsche Anforderung B3: Besondere Anforderungen für das Vertrauensniveau „hoch“...........18|
-|4.3|Anforderungskatalog zum Authentisierungsmittel Wissen.................................................................................18|
-|4.3.1<br>4.3.2|Spezifsche Anforderung W1: Ausgabe des Wissens...........................................................................................18<br>Spezifsche Anforderung W2: Anforderungen an das Wissen.......................................................................18|
-|4.3.3<br>4.3.4|Spezifsche Anforderung W3: Passwortgebrauch................................................................................................18<br>Spezifsche Anforderung W4: Passwortentropie.................................................................................................18|
-|4.4|Anforderungskatalog zum Authentisierungsmittel Biometrie...........................................................................19|
-|4.4.1|Spezifsche Anforderung Bio1: Anforderungen an die Biometrie...............................................................19|
-|4.4.2|Spezifsche Anforderung Bio2: Sicherheit Biometrie........................................................................................19|
-|4.5|Anforderungskatalog zu Multi-Faktor Authentisierung........................................................................................19|
-|4.5.1<br>4.5.2|Spezifsche Anforderung MF1: Verknüpfung Sicherungsfaktoren.............................................................19<br>Spezifsche Anforderung MF2: Fehlschlagen eines Faktors............................................................................19|
-|4.5.3<br>4.5.4|Spezifsche Anforderung MF3: Resistenz beider Faktoren..............................................................................19<br>GenerischeSpezifsche Anforderung MF4: Ausgabe über getrennte Übermittlungswege...............20|
-|4.6|Anforderungskatalog zum Authentisierungsmittel eID.........................................................................................20|
-|4.6.1|Spezifsche Anforderung eID1: eID-Funktion.......................................................................................................20|
-|4.7|Anforderungskatalog zum Authentisierungsmittel Softwaretoken.................................................................20|
-|4.7.1<br>4.7.2|Spezifsche Anforderung SW1: Schlüsselspeicherung......................................................................................20<br>Spezifsche Anforderung SW2: Erzeugung und Löschung der Schlüssel.................................................20|
-|4.8|Anforderungskatalog zum Authentisierungsmittel OTP.......................................................................................20|
-|4.8.1<br>4.8.2|Spezifsche Anforderung OTP1: TANs......................................................................................................................20<br>Spezifsche Anforderung OTP2: TAN-Generatoren...........................................................................................21|
-|4.9|Anforderungskatalog zum Authentisierungsmittel smsTAN...............................................................................21|
-|4.9.1<br>4.9.2<br>4.9.3|Spezifsche Anforderung sms1: Registrierung der SIM....................................................................................21<br>Spezifsche Anforderung sms2: Displaysperre......................................................................................................21<br>Spezifsche Anforderung sms3: Getrennter Kanal..............................................................................................21|
-|4.10|Anforderungskatalog zur Reaktivierung........................................................................................................................22|
-|4.10.1<br>4.10.2|<br>Spezifsche Anforderung R1: Identifzierung........................................................................................................22<br> <br>Spezifsche Anforderung R2: Kompromittierung...............................................................................................22|
-|5|Ergebnis der Prüfung..................................................................................................................................................................... 23|
-|5.1|Vertrauensniveau des Prüfobjekts.....................................................................................................................................23|
-|5.2|Begründung................................................................................................................................................................................. 23|
-|6|Informationen zu den Prüfern..................................................................................................................................................24|
-|7|Anhang.................................................................................................................................................................................................. 25|
-|7.1|Fragebogen zur allgemeinen Beschreibung des Authentisierungsverfahrens.............................................25|
-|7.1.1|Allgemeine Angaben......................................................................................................................................................... 25|
-|7.1.2|Zertifzierungen................................................................................................................................................................... 25|
-|7.1.3|URLs bzw. Online-Verfügbarkeit.................................................................................................................................26|
-|7.1.4|Allgemeine Beschreibung des Prüfobjekts.............................................................................................................26|
-|7.1.5|Angestrebtes Vertrauensniveau...................................................................................................................................26|
-|7.1.6|Aufistung der eingesetzten Protokolle....................................................................................................................26|
-|7.1.7|Festlegung des Authentisierungsmittels.................................................................................................................27|
-|7.1.8|Nutzung von externen Stellen......................................................................................................................................27|
-|7.1.9|Reaktivierung....................................................................................................................................................................... 27|
-|7.2|Prüfobjektbezogener Fragenkatalog................................................................................................................................27|
+---
+source: "tr/TR-03107-1_Pruefberichtsvorlage.pdf"
+doc: "TR-03107-1_Pruefberichtsvorlage"
+pages: 39
+sha256: "5def3205c3b8fc2bc6ec931c45aa828ea88e09c491e1832117e31e4e257eb2d0"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 1
+converted: 2026-12-06
+---
+
+## Inhaltsverzeichnis
+
+- [Ergebnisse der Prüfung gemäß TR-03107-1 in Version 1.1.1](#ergebnisse-der-pr-fung-gem-tr-03107-1-in-version-1-1-1)
+- [Inhaltsverzeichnis](#inhaltsverzeichnis)
+- [Tabellenverzeichnis](#tabellenverzeichnis)
+- [1 Einleitung](#1-einleitung)
+- [2 Beschreibung des Authentisierungsverfahrens](#2-beschreibung-des-authentisierungsverfahrens)
+- [2.1 Allgemeine Angaben](#2-1-allgemeine-angaben)
+- [2.2 Zertifizierungen](#2-2-zertifizierungen)
+- [2.3 URLs bzw. Online-Verfügbarkeit](#2-3-urls-bzw-online-verf-gbarkeit)
+- [2.4 Angestrebtes Vertrauensniveau](#2-4-angestrebtes-vertrauensniveau)
+- [2.5 Auflistung der eingesetzten Protokolle](#2-5-auflistung-der-eingesetzten-protokolle)
+- [2.6 Festlegung des Authentisierungsmittels](#2-6-festlegung-des-authentisierungsmittels)
+- [2.7 Anwendbarkeit der Module](#2-7-anwendbarkeit-der-module)
+- [3.1 Generische Anforderung G1: Identitätsprüfung nach [TR-03147]](#3-1-generische-anforderung-g1-identit-tspr-fung-nach-tr-03147)
+- [3.2 Generische Anforderung G2: Ausgabe nur an berechtigte Inhaber](#3-2-generische-anforderung-g2-ausgabe-nur-an-berechtigte-inhaber)
+- [3.3 Generische Anforderung G3: Explizite Aktivierung](#3-3-generische-anforderung-g3-explizite-aktivierung)
+- [3.4 Generische Anforderung G4: Geschäftsbedingungen und Verhaltensregeln](#3-4-generische-anforderung-g4-gesch-ftsbedingungen-und-verhaltensregeln)
+- [3.5 Generische Anforderung G5: Änderungen der Geschäftsbedingungen](#3-5-generische-anforderung-g5-nderungen-der-gesch-ftsbedingungen)
+- [3.6 Generische Anforderung G6: Sicherheit des Authentisierungsprotokolls](#3-6-generische-anforderung-g6-sicherheit-des-authentisierungsprotokolls)
+- [3.7 Generische Anforderung G7: Forward Secrecy](#3-7-generische-anforderung-g7-forward-secrecy)
+- [3.8 Generische Anforderung G8: Dynamisches Authentisierungsprotokoll](#3-8-generische-anforderung-g8-dynamisches-authentisierungsprotokoll)
+- [3.9 Generische Anforderung G9: Sperrung](#3-9-generische-anforderung-g9-sperrung)
+- [3.14 Generische Anforderung G14: Speicherung privater Schlüssel](#3-14-generische-anforderung-g14-speicherung-privater-schl-ssel)
+- [3.15 Generische Anforderung G15: Speicherung öffentlicher Schlüssel](#3-15-generische-anforderung-g15-speicherung-ffentlicher-schl-ssel)
+- [3.16 Generische Anforderung G16: Agilität](#3-16-generische-anforderung-g16-agilit-t)
+- [3.17 Generische Anforderung G17: Nutzerumgebung](#3-17-generische-anforderung-g17-nutzerumgebung)
+- [3.18 Generische Anforderung G18: Eindeutige Inhaberidentifizierung](#3-18-generische-anforderung-g18-eindeutige-inhaberidentifizierung)
+- [3.19 Generische Anforderung G19: Geheimhaltung der Nutzerkennung](#3-19-generische-anforderung-g19-geheimhaltung-der-nutzerkennung)
+- [3.20 Generische Anforderung G20: Dienstbindung an den Sitzungskontext](#3-20-generische-anforderung-g20-dienstbindung-an-den-sitzungskontext)
+- [3.21 Generische Anforderung G21: Nutzerbindung an den Sitzungskontext](#3-21-generische-anforderung-g21-nutzerbindung-an-den-sitzungskontext)
+- [3.22 Generische Anforderung G22: Übermittlung der Identitätsattribute](#3-22-generische-anforderung-g22-bermittlung-der-identit-tsattribute)
+- [3.23 Generische Anforderung G23: Identifizierung des Dienstes](#3-23-generische-anforderung-g23-identifizierung-des-dienstes)
+- [3.24 Generische Anforderung G24: Multi-Faktor](#3-24-generische-anforderung-g24-multi-faktor)
+- [3.25 Generische Anforderung G25: Widerstandsfähigkeit des Authentisierungsmittels](#3-25-generische-anforderung-g25-widerstandsf-higkeit-des-authentisierungsmittels)
+- [4.1 Anforderungskatalog zu Stellen](#4-1-anforderungskatalog-zu-stellen)
+- [4.2 Anforderungskatalog zum Authentisierungsmittel Besitz](#4-2-anforderungskatalog-zum-authentisierungsmittel-besitz)
+- [4.2.3 Spezifische Anforderung B3: Besondere Anforderungen für das Vertrauensniveau „hoch“](#4-2-3-spezifische-anforderung-b3-besondere-anforderungen-f-r-das-vertrauensniveau-hoch)
+- [4.3 Anforderungskatalog zum Authentisierungsmittel Wissen](#4-3-anforderungskatalog-zum-authentisierungsmittel-wissen)
+- [4.3.1 Spezifische Anforderung W1: Ausgabe des Wissens](#4-3-1-spezifische-anforderung-w1-ausgabe-des-wissens)
+- [4.3.2 Spezifische Anforderung W2: Anforderungen an das Wissen](#4-3-2-spezifische-anforderung-w2-anforderungen-an-das-wissen)
+- [4.3.3 Spezifische Anforderung W3: Passwortgebrauch](#4-3-3-spezifische-anforderung-w3-passwortgebrauch)
+- [4.3.4 Spezifische Anforderung W4: Passwortentropie](#4-3-4-spezifische-anforderung-w4-passwortentropie)
+- [4.4.1 Spezifische Anforderung Bio1: Anforderungen an die Biometrie](#4-4-1-spezifische-anforderung-bio1-anforderungen-an-die-biometrie)
+- [4.4.2 Spezifische Anforderung Bio2: Sicherheit Biometrie](#4-4-2-spezifische-anforderung-bio2-sicherheit-biometrie)
+- [4.5.1 Spezifische Anforderung MF1: Verknüpfung Sicherungsfaktoren](#4-5-1-spezifische-anforderung-mf1-verkn-pfung-sicherungsfaktoren)
+- [4.5.2 Spezifische Anforderung MF2: Fehlschlagen eines Faktors](#4-5-2-spezifische-anforderung-mf2-fehlschlagen-eines-faktors)
+- [4.5.3 Spezifische Anforderung MF3: Resistenz beider Faktoren](#4-5-3-spezifische-anforderung-mf3-resistenz-beider-faktoren)
+- [4.6.1 Spezifische Anforderung eID1: eID-Funktion](#4-6-1-spezifische-anforderung-eid1-eid-funktion)
+- [4.7.1 Spezifische Anforderung SW1: Schlüsselspeicherung](#4-7-1-spezifische-anforderung-sw1-schl-sselspeicherung)
+- [4.7.2 Spezifische Anforderung SW2: Erzeugung und Löschung der Schlüssel](#4-7-2-spezifische-anforderung-sw2-erzeugung-und-l-schung-der-schl-ssel)
+- [4.8.1 Spezifische Anforderung OTP1: TANs](#4-8-1-spezifische-anforderung-otp1-tans)
+- [4.8.2 Spezifische Anforderung OTP2: TAN-Generatoren](#4-8-2-spezifische-anforderung-otp2-tan-generatoren)
+- [4.9.1 Spezifische Anforderung sms1: Registrierung der SIM](#4-9-1-spezifische-anforderung-sms1-registrierung-der-sim)
+- [4.9.2 Spezifische Anforderung sms2: Displaysperre](#4-9-2-spezifische-anforderung-sms2-displaysperre)
+- [4.9.3 Spezifische Anforderung sms3: Getrennter Kanal](#4-9-3-spezifische-anforderung-sms3-getrennter-kanal)
+- [4.10.1 Spezifische Anforderung R1: Identifizierung](#4-10-1-spezifische-anforderung-r1-identifizierung)
+- [4.10.2 Spezifische Anforderung R2: Kompromittierung](#4-10-2-spezifische-anforderung-r2-kompromittierung)
+- [5.1 Vertrauensniveau des Prüfobjekts](#5-1-vertrauensniveau-des-pr-fobjekts)
+- [5.2 Begründung](#5-2-begr-ndung)
+- [1. Prüfer](#1-pr-fer)
+- [2. Prüfer](#2-pr-fer)
+- [7.1 Fragebogen zur allgemeinen Beschreibung des Authentisierungsverfahrens](#7-1-fragebogen-zur-allgemeinen-beschreibung-des-authentisierungsverfahrens)
+- [7.1.3 URLs bzw. Online-Verfügbarkeit](#7-1-3-urls-bzw-online-verf-gbarkeit)
+- [7.1.4 Allgemeine Beschreibung des Prüfobjekts](#7-1-4-allgemeine-beschreibung-des-pr-fobjekts)
+- [7.1.5 Angestrebtes Vertrauensniveau](#7-1-5-angestrebtes-vertrauensniveau)
+- [7.1.6 Auflistung der eingesetzten Protokolle](#7-1-6-auflistung-der-eingesetzten-protokolle)
+- [7.1.7 Festlegung des Authentisierungsmittels](#7-1-7-festlegung-des-authentisierungsmittels)
+- [7.1.8 Nutzung von externen Stellen](#7-1-8-nutzung-von-externen-stellen)
+- [7.1.9 Reaktivierung](#7-1-9-reaktivierung)
+- [7.2 Prüfobjektbezogener Fragenkatalog](#7-2-pr-fobjektbezogener-fragenkatalog)
+- [7.2.1 Generische Fragen](#7-2-1-generische-fragen)
 
+<!-- page: 0 -->
 
+## Ergebnisse der Prüfung gemäß TR-03107-1 in Version 1.1.1
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Produkt XY
 
-4 
+Version des Prüfberichtes: 0.15
 
-Inhaltsverzeichnis 
+Gemäß Prüfberichtsschema in Version: 1.05
+11.12.2020
 
-|7.2.1|Generische Fragen.............................................................................................................................................................. 27|
-|---|---|
-|7.2.2|Fragen zu Stellen................................................................................................................................................................. 32|
-|7.2.3|Fragen zum Authentisierungsmittel Besitz............................................................................................................34|
-|7.2.4|Fragen zum Authentisierungsmittel Wissen.........................................................................................................34|
-|7.2.5|Fragen zum Authentisierungsmittel Biometrie...................................................................................................36|
-|7.2.6|Fragen zur Multi-Faktor Authentisierung..............................................................................................................36|
-|7.2.7|Fragen zum Authentisierungsmittel eID.................................................................................................................37|
-|7.2.8|Fragen zum Authentisierungsmittel Softwaretoken.........................................................................................37|
-|7.2.9|Fragen zum Authentisierungsmittel OTP...............................................................................................................38|
-|7.2.10|<br>Fragen zum Authentisierungsmittel smsTAN.......................................................................................................38|
-|7.2.11|<br>Fragen zur Reaktivierung...............................................................................................................................................39|
-||Literaturverzeichnis........................................................................................................................................................................ 40|
+![Figure](images/image_000000_be7239934f77ea67.png)
 
+<!-- page: 1 -->
 
+Bundesamt für Sicherheit in der Informationstechnik
 
-## Tabellenverzeichnis 
+Postfach 20 03 63
 
-Tabelle 1: Anwendbarkeit von Modulen.............................................................................................................................................10 Tabelle 2: Generische Fragen.................................................................................................................................................................... 31 Tabelle 3: Fragen zu Stellen....................................................................................................................................................................... 32 Tabelle 4: Fragen zum Authentisierungsmittel Besitz..................................................................................................................33 Tabelle 5: Fragen zum Authentisierungsmittel Wissen...............................................................................................................35 Tabelle 6: Fragen zum Authentisierungsmittel Biometrie.........................................................................................................35 Tabelle 7: Fragen zur Multi-Faktor Authentisierung....................................................................................................................36 Tabelle 8: Fragen zum Authentisierungsmittel eID.......................................................................................................................36 Tabelle 9: Fragen zum Authentisierungsmittel Softwaretoken...............................................................................................37 Tabelle 10: Fragen zum Authentisierungsmittel OTP..................................................................................................................38 Tabelle 11: Fragen zum Authentisierungsmittel smsTAN..........................................................................................................38 Tabelle 12: Fragen zur Reaktivierung...................................................................................................................................................39 
+53133 Bonn
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tel.: +49 22899 9582-0
 
-5 
+E-Mail: eid@bsi.bund.de
 
-Einleitung 1 
+Internet: https://www.bsi.bund.de
 
-## 1 Einleitung 
+© Bundesamt für Sicherheit in der Informationstechnik 2020
 
-Die [TR-03107-1] bewertet Verfahren zu elektronischen Identitäten und Vertrauensdiensten für verschiedene Prozesse des E-Governments. Die Kriterien sollen es ermöglichen, diese Verfahren zu definierten Vertrauensniveaus zuzuordnen. Dafür werden unterschiedliche Kriterien betrachtet, die generisch oder spezifisch für einen bestimmten Prozess sind. Im Rahmen des Prüfverfahrens wurden die relevanten Kriterien auf das in diesem Dokument betrachtete Prüfobjekt angewendet und die Ergebnisse ausgewertet. Eine maßgebliche Rolle spielen hierbei die Angaben des Verfahrensbetreibers sowie Zertifizierungen, welche im Rahmen der Prüfung herangezogen wurden und als Grundlage der Bewertung dienen. 
+<!-- page: 2 -->
 
-Der vorliegende Prüfbericht gliedert sich in mehrere Abschnitte, welche sich jeweils mit den unterschiedlichen zu dem Prüfobjekt gehörenden Komponenten befassen. Er beinhaltet und bewertet nur diejenigen Anforderungen der [TR-03107-1], welche auch tatsächlich für das zu analysierende Prüfobjekt relevant sind. Weiterhin werden nur Authentisierungs- und Identifizierungsprozesse im E-Government betrachtet. Prozesse zum Zweck der Abgabe einer Willenserklärung oder zur Dokumentenübermittlung werden hier nicht berücksichtigt. Dies stellt jedoch keine Einschränkung hinsichtlich der zu betrachtenden „Mechanismen / Funktionen“ oder „Kriterien“ gemäß der [TR-03107-1] dar. Als Identifizierung wird in diesem Dokument sowohl die Identifizierung von Personen, als auch von Diensteanbietern verstanden. 
+## Inhaltsverzeichnis
 
-Sämtliche Referenzen in diesem Dokument beziehen sich, soweit nicht anderweitig erwähnt, auf die zugrunde liegende Version der [TR-03107-1]. Die Bewertungsgrundlage für die hier dokumentierten Ergebnisse stellt, neben dieser Technischen Richtlinie selbst, insbesondere auch [Bew/TR-03107] in der zugehörigen Version dar. 
+1 Einleitung....7
 
-Bundesamt für Sicherheit in der Informationstechnik 
+2 Beschreibung des Authentisierungsverfahrens......8
 
-7 
+2.1 Allgemeine Angaben....8
 
-2 Beschreibung des Authentisierungsverfahrens 
+2.2 Zertifizierungen....8
 
-## 2 Beschreibung des Authentisierungsverfahrens 
+2.3 URLs bzw. Online-Verfügbarkeit......8
 
-Dieser Prüfbericht bezieht sich auf eine konkrete Ausprägung des analysierten Verfahrens. Dies bedeutet, dass das Ergebnis einen eindeutigen Bezug zu einem bestimmten Prüfobjekt (Authentisierungsverfahren in einer bestimmten Konfiguration mitsamt dem zugehörigen E-Government-Onlinedienst) eines bestimmten Betreibers hat. Insbesondere sind die Ergebnisse nicht notwendigerweise auf andere Ausprägungen des Authentisierungsverfahrens, z. B. andere Versionsnummern oder Konfigurationen, übertragbar. Die untersuchte Konstellation ist in diesem Kapitel eindeutig festgehalten. 
+2.4 Angestrebtes Vertrauensniveau....9
 
-## 2.1 Allgemeine Angaben 
+2.5 Auflistung der eingesetzten Protokolle....9
 
-Hier werden die allgemeinen Angaben zum Prüfobjekt aufgeführt. Die Prüfung bezieht sich ausschließlich auf folgendes Authentisierungsverfahren: 
+2.6 Festlegung des Authentisierungsmittels....9
 
-- Angaben zum Verfahrensbetreiber 
+2.7 Anwendbarkeit der Module....9
 
-   - __________________________________________________________________________________________________________ 
+2.8 Zeitraum der Prüfung....10
 
-- Kontaktdaten des technischen Ansprechpartners auf Seiten des Verfahrensbetreibers 
+2.9 Annahmen....10
 
-__________________________________________________________________________________________________________ 
+3 Generischer Anforderungskatalog....11
 
-- Name und Versionsnummer des Prüfobjekts 
+3.1 Generische Anforderung G1: Identitätsprüfung nach [TR-03147]......11
 
-__________________________________________________________________________________________________________ 
+3.2 Generische Anforderung G2: Ausgabe nur an berechtigte Inhaber....11
 
-- Auflistung aller Module des Prüfobjekts mit Namen und Version 
+3.3 Generische Anforderung G3: Explizite Aktivierung....11
 
-__________________________________________________________________________________________________________ 
+3.4 Generische Anforderung G4: Geschäftsbedingungen und Verhaltensregeln....11
 
-__________________________________________________________________________________________________________ 
+3.5 Generische Anforderung G5: Änderungen der Geschäftsbedingungen....11
 
-__________________________________________________________________________________________________________ 
+3.6 Generische Anforderung G6: Sicherheit des Authentisierungsprotokolls....12
 
-__________________________________________________________________________________________________________ 
+3.7 Generische Anforderung G7: Forward Secrecy....12
 
-__________________________________________________________________________________________________________ 
+3.8 Generische Anforderung G8: Dynamisches Authentisierungsprotokoll....12
 
-## 2.2 Zertifizierungen 
+3.9 Generische Anforderung G9: Sperrung....12
 
-Falls das Prüfobjekt oder von diesem verwendete Bestandteile bereits zertifiziert wurden (Common Criteria, ISO, IT-Grundschutz, Technische Richtlinien, Pentests etc.), sind diese Zertifizierungen im Folgenden aufgeführt. 
+3.10 Generische Anforderung G10: Übermittlung der Sperrmeldung....13
 
-- Das Produkt besitzt folgende Zertifizierungen 
+3.11 Generische Anforderung G11: Attributsänderung....13
 
-__________________________________________________________________________________________________________ 
+3.12 Generische Anforderung G12: Absicherung von Kommunikationsbeziehungen....13
 
-__________________________________________________________________________________________________________ 
+3.13 Generische Anforderung G13: Kryptographie....13
 
-__________________________________________________________________________________________________________ 
+3.14 Generische Anforderung G14: Speicherung privater Schlüssel....14
 
-__________________________________________________________________________________________________________ 
+3.15 Generische Anforderung G15: Speicherung öffentlicher Schlüssel....14
 
-__________________________________________________________________________________________________________ 
+3.16 Generische Anforderung G16: Agilität....14
 
-## 2.3 URLs bzw. Online-Verfügbarkeit 
+3.17 Generische Anforderung G17: Nutzerumgebung....14
 
-Die Prüfung bezieht sich auf ein Prüfobjekt, welches den Nutzern Zugriff auf Dienste im E-Government-Bereich anbietet und besitzt dementsprechend Onlineschnittstellen, die bei der Prüfung zu berücksichtigen sind. Im Folgenden sind sämtliche URLs angeben, welche dabei benutzt werden. 
+3.18 Generische Anforderung G18: Eindeutige Inhaberidentifizierung....14
 
-- Das Produkt steht unter folgenden URLs zur Verfügung 
+3.19 Generische Anforderung G19: Geheimhaltung der Nutzerkennung....15
 
-Bundesamt für Sicherheit in der Informationstechnik 
+3.20 Generische Anforderung G20: Dienstbindung an den Sitzungskontext....15
 
-8 
+3.21 Generische Anforderung G21: Nutzerbindung an den Sitzungskontext....15
 
-Beschreibung des Authentisierungsverfahrens 2 
+3.22 Generische Anforderung G22: Übermittlung der Identitätsattribute....15
 
-## 2.4 Angestrebtes Vertrauensniveau 
+3.23 Generische Anforderung G23: Identifizierung des Dienstes....15
 
-Bitte legen Sie fest, für welches Vertrauensniveau Sie eine Prüfung Ihres Verfahrens anvisieren. Ohne Angaben kann das höchstmögliche Vertrauensniveau in der Prüfung ermittelt werden. Dies kann allerdings erheblichen zeitlichen und organisatorischen Zusatzaufwand verursachen. 
+3.24 Generische Anforderung G24: Multi-Faktor....16
 
-_normal_ [  ] 
+3.25 Generische Anforderung G25: Widerstandsfähigkeit des Authentisierungsmittels....16
 
-_substantiell_ [  ] 
+4 Prüfobjektspezifische Module....17
 
-_hoch_ [  ] 
+4.1 Anforderungskatalog zu Stellen....17
 
-## 2.5 Auflistung der eingesetzten Protokolle 
+4.1.1 Spezifische Anforderung S1: Stellen....17
 
-Bei einem Authentisierungsverfahren kommen meistens mehrere Protokolle zum Einsatz (z. B. TLS, SAML, Kerberos etc.). Um einen Überblick über die relevanten Protokolle zu geben, listen Sie bitte diese auf. Bitte ergänzen Sie nach Möglichkeit entsprechende Zusatzinformationen (z. B. SAML mit WebSSO-Profil). 
+<!-- page: 3 -->
 
-- Das Produkt verwendet folgende Protokolle 
+4.2 Anforderungskatalog zum Authentisierungsmittel Besitz....17
 
-__________________________________________________________________________________________________________ 
+4.2.1 Spezifische Anforderung B1: Ausgabe des Tokens....17
 
-__________________________________________________________________________________________________________ 
+4.2.2 Spezifische Anforderung B2: Anforderungen an den Token....17
 
-__________________________________________________________________________________________________________ 
+4.2.3 Spezifische Anforderung B3: Besondere Anforderungen für das Vertrauensniveau „hoch“......18
 
-__________________________________________________________________________________________________________ 
+4.3 Anforderungskatalog zum Authentisierungsmittel Wissen....18
 
-__________________________________________________________________________________________________________ 
+4.3.1 Spezifische Anforderung W1: Ausgabe des Wissens....18
 
-## 2.6 Festlegung des Authentisierungsmittels 
+4.3.2 Spezifische Anforderung W2: Anforderungen an das Wissen....18
 
-Falls Ihr Authentisierungsverfahren mehrere Authentisierungsmittel unterstützt (z. B. Benutzername/Passwort, Softwaretoken und Hardwaretoken), muss hier eine Festlegung getroffen werden, welches Mittel als Grundlage für die Bewertung gelten soll. Eine Feststellung des Sicherheitsniveaus bezieht sich dann genau auf dieses bestimmte Authentisierungsmittel. Sollten mehrere Authentisierungsmittel bewertet werden, so müssen separate Vertrauensniveaubewertungen durchgeführt werden. 
+4.3.3 Spezifische Anforderung W3: Passwortgebrauch....18
 
-- Die Vertrauensniveaubewertung bezieht sich auf folgendes Authentisierungsmittel 
+4.3.4 Spezifische Anforderung W4: Passwortentropie....18
 
-__________________________________________________________________________________________________________ 
+4.4 Anforderungskatalog zum Authentisierungsmittel Biometrie....19
 
-## 2.7 Anwendbarkeit der Module 
+4.4.1 Spezifische Anforderung Bio1: Anforderungen an die Biometrie....19
 
-Für die Feststellung des Vertrauensniveaus werden unterschiedliche Aspekte des Authentisierungsverfahrens betrachtet, die in mehrere spezifische Module unterteilt sind. Meistens sind nicht alle diese Aspekte auf ein bestimmtes Authentisierungsverfahren anwendbar. So ist z. B. das Modul zum Authentisierungsmittel Biometrie nur dann relevant, wenn Biometrie tatsächlich für die Authentisierung zum Einsatz kommt. Andernfalls muss dieses Modul ausgeblendet werden. 
+4.4.2 Spezifische Anforderung Bio2: Sicherheit Biometrie....19
 
-In diesem Abschnitt soll die Anwendbarkeit von spezifischen Modulen auf das Prüfobjekt beschrieben werden. Dabei soll klar ersichtlich sein, warum ein bestimmtes Modul anwendbar oder nicht anwendbar ist. Die nicht anwendbaren Module bleiben dann bei der Prüfung unberücksichtigt. Zu beachten ist, dass die generischen Anforderungen so definiert sind, dass sie grundsätzlich immer anwendbar sind. Die Entscheidung betrifft daher nur spezifische Module. 
+4.5 Anforderungskatalog zu Multi-Faktor Authentisierung....19
 
-Bundesamt für Sicherheit in der Informationstechnik 
+4.5.1 Spezifische Anforderung MF1: Verknüpfung Sicherungsfaktoren....19
 
-9 
+4.5.2 Spezifische Anforderung MF2: Fehlschlagen eines Faktors....19
 
-2 Beschreibung des Authentisierungsverfahrens 
+4.5.3 Spezifische Anforderung MF3: Resistenz beider Faktoren....19
 
-|**Modul**|**Anwendbarkeit**|**Begründung**|
-|---|---|---|
-|Stellen|||
-|Authentisierungsmittel Besitz|||
-|Authentisierungsmittel Wissen|||
-|Authentisierungsmittel Biometrie|||
-|Multi-Faktor Authentisierung|||
-|Authentisierungsmittel eID|||
-|Authentisierungsmittel Softwaretoken|||
-|Authentisierungsmittel OTP|||
-|Authentisierungsmittel smsTAN|||
-|Reaktivierung|||
+4.5.4 GenerischeSpezifische Anforderung MF4: Ausgabe über getrennte Übermittlungswege......20
 
+4.6 Anforderungskatalog zum Authentisierungsmittel eID....20
 
+4.6.1 Spezifische Anforderung eID1: eID-Funktion....20
 
-_Tabelle 1: Anwendbarkeit von Modulen_ 
+4.7 Anforderungskatalog zum Authentisierungsmittel Softwaretoken....20
 
-## 2.8 Zeitraum der Prüfung 
+4.7.1 Spezifische Anforderung SW1: Schlüsselspeicherung....20
 
-Die Prüfung fand vom TT.MM.JJJJ bis zum TT.MM.JJJJ statt. 
+4.7.2 Spezifische Anforderung SW2: Erzeugung und Löschung der Schlüssel....20
 
-## 2.9 Annahmen 
+4.8 Anforderungskatalog zum Authentisierungsmittel OTP....20
 
-Folgende Annahmen gelten für die in diesem Prüfbericht beschriebenen Ergebnisse. 
+4.8.1 Spezifische Anforderung OTP1: TANs....20
 
-|**ID**|**Annahme**|
-|---|---|
-|A.1||
+4.8.2 Spezifische Anforderung OTP2: TAN-Generatoren....21
 
+4.9 Anforderungskatalog zum Authentisierungsmittel smsTAN....21
 
+4.9.1 Spezifische Anforderung sms1: Registrierung der SIM....21
 
-Bundesamt für Sicherheit in der Informationstechnik 
+4.9.2 Spezifische Anforderung sms2: Displaysperre....21
 
-10 
+4.9.3 Spezifische Anforderung sms3: Getrennter Kanal....21
 
-Generischer Anforderungskatalog 3 
+4.10 Anforderungskatalog zur Reaktivierung....22
 
-## 3 Generischer Anforderungskatalog 
+4.10.1 Spezifische Anforderung R1: Identifizierung....22
 
-Dieses Kapitel beinhaltet mechanismenübergreifende Anforderungen, welche für sämtliche Verfahren relevant sind. 
+4.10.2 Spezifische Anforderung R2: Kompromittierung....22
 
-## 3.1 Generische Anforderung G1: Identitätsprüfung nach [TR-03147] 
+5 Ergebnis der Prüfung....23
 
-**Referenz** : 3.2.1 Identitätsprüfung 
+5.1 Vertrauensniveau des Prüfobjekts....23
 
-**Anforderung** : Die Identitätsprüfung wurde gemäß den Anforderungen aus [TR-03147] bewertet. 
+5.2 Begründung....23
 
-**Bewertung:** 
+6 Informationen zu den Prüfern....24
 
-**Begründung:** 
+7 Anhang....25
 
-## 3.2 Generische Anforderung G2: Ausgabe nur an berechtigte Inhaber 
+7.1 Fragebogen zur allgemeinen Beschreibung des Authentisierungsverfahrens......25
 
-**Referenz** : 3.2.2 Ausgabe der Authentisierungsmittel 
+7.1.1 Allgemeine Angaben....25
 
-**Anforderung** : _Es muss sichergestellt werden, dass Authentisierungsmittel nur an den berechtigten Inhaber ausgegeben werden._ 
+7.1.2 Zertifizierungen....25
 
-**Bewertung** : 
+7.1.3 URLs bzw. Online-Verfügbarkeit....26
 
-**Begründung** : 
+7.1.4 Allgemeine Beschreibung des Prüfobjekts....26
 
-## 3.3 Generische Anforderung G3: Explizite Aktivierung 
+7.1.5 Angestrebtes Vertrauensniveau....26
 
-**Referenz** : 3.2.2 Ausgabe der Authentisierungsmittel 
+7.1.6 Auflistung der eingesetzten Protokolle....26
 
-**Anforderung** : _Für das Vertrauensniveau hoch ist eine explizite Aktivierung der Authentisierungsmittel durch den Inhaber notwendig. Die Aktivierung muss so gestaltet sein, dass sie nur durch den berechtigten Inhaber erfolgt bzw. dieser zuverlässig eine unberechtigte Aktivierung erkennen kann._ 
+7.1.7 Festlegung des Authentisierungsmittels....27
 
-**Bewertung** : 
+7.1.8 Nutzung von externen Stellen....27
 
-**Begründung** : 
+7.1.9 Reaktivierung....27
 
-## 3.4 Generische Anforderung G4: Geschäftsbedingungen und Verhaltensregeln 
+7.2 Prüfobjektbezogener Fragenkatalog....27
 
-**Referenz** : 3.2.3 Informationen für den Inhaber 
+<!-- page: 4 -->
 
-**Anforderung** : _Dem Inhaber der Authentisierungsmittel müssen in geeigneter Weise die Geschäftsbedingungen sowie notwendige Verhaltensregeln zum Umgang mit den Authentisierungsmitteln übermittelt werden._ 
+7.2.1 Generische Fragen.... 27
 
-**Bewertung** : 
+7.2.2 Fragen zu Stellen.... 32
 
-**Begründung** : 
+7.2.3 Fragen zum Authentisierungsmittel Besitz.... 34
 
-## 3.5 Generische Anforderung G5: Änderungen der Geschäftsbedingun- 
+7.2.4 Fragen zum Authentisierungsmittel Wissen.... 34
 
-## gen 
+7.2.5 Fragen zum Authentisierungsmittel Biometrie.... 36
 
-**Referenz** : 3.2.3 Informationen für den Inhaber 
+7.2.6 Fragen zur Multi-Faktor Authentisierung.... 36
 
-Bundesamt für Sicherheit in der Informationstechnik 
+7.2.7 Fragen zum Authentisierungsmittel eID.... 37
 
-11 
+7.2.8 Fragen zum Authentisierungsmittel Softwaretoken.... 37
 
-3 Generischer Anforderungskatalog 
+7.2.9 Fragen zum Authentisierungsmittel OTP.... 38
 
-**Anforderung** : _Dem Inhaber der Authentisierungsmittel müssen in geeigneter Weise die Geschäftsbedingungen sowie notwendige Verhaltensregeln zum Umgang mit den Authentisierungsmitteln übermittelt werden. Wenn sich die Geschäftsbedingungen oder notwendigen Verhaltensregeln ändern, müssen alle betroffenen Stellen und insbesondere der Authentisierungsmittelinhaber geeignet über die Änderungen informiert werden._ 
+7.2.10 Fragen zum Authentisierungsmittel smsTAN.... 38
 
-**Bewertung** : 
+7.2.11 Fragen zur Reaktivierung.... 39
 
-**Begründung** : 
+Literaturverzeichnis....40
 
-## 3.6 Generische Anforderung G6: Sicherheit des Authentisierungsproto- 
+## Tabellenverzeichnis
 
-## kolls 
+Tabelle 1: Anwendbarkeit von Modulen....10
 
-**Referenz** : 3.3.2 Authentisierungsprotokoll 
+Tabelle 2: Generische Fragen....31
 
-**Anforderung** : _Das Authentisierungsprotokoll muss gegen Angreifer mit Angriffspotential gemäß Abschnitt 3.1 sicher sein._ 
+Tabelle 3: Fragen zu Stellen....32
 
-**Bewertung** : 
+Tabelle 4: Fragen zum Authentisierungsmittel Besitz....33
 
-**Begründung** : 
+Tabelle 5: Fragen zum Authentisierungsmittel Wissen....35
 
-## 3.7 Generische Anforderung G7: Forward Secrecy 
+Tabelle 6: Fragen zum Authentisierungsmittel Biometrie....35
 
-**Referenz** : 3.3.2 Authentisierungsprotokoll 
+Tabelle 7: Fragen zur Multi-Faktor Authentisierung....36
 
-**Anforderung** : _Sofern für einen Mechanismus die Vertraulichkeit ein Sicherheitsziel ist, so sollen kryptographische Verfahren eingesetzt werden, die Vorwärtssicherheit (Forward Secrecy) bieten._ 
+Tabelle 8: Fragen zum Authentisierungsmittel eID....36
 
-**Bewertung** : 
+Tabelle 9: Fragen zum Authentisierungsmittel Softwaretoken....37
 
-**Begründung** : 
+Tabelle 10: Fragen zum Authentisierungsmittel OTP....38
 
-## 3.8 Generische Anforderung G8: Dynamisches Authentisierungsproto- 
+Tabelle 11: Fragen zum Authentisierungsmittel smsTAN....38
 
-## koll 
+Tabelle 12: Fragen zur Reaktivierung....39
 
-**Referenz** : 3.3.2 Authentisierungsprotokoll 
+<!-- page: 5 -->
 
-**Anforderung** : _Für die Vertrauensniveaus substantiell und hoch muss das Authentisierungsprotokoll dynamisch sein, d.h. das Verfahren muss dazu geeignet sein nachzuweisen, dass sich die Authentisierungsmittel im Augenblick der Authentisierung unter Kontrolle des Inhabers befinden. Dieser Nachweis muss für jede Authentisierung neu erzeugt werden._ 
+## 1 Einleitung
 
-**Bewertung** : 
+Die [TR-03107-1] bewertet Verfahren zu elektronischen Identitäten und Vertrauensdiensten für verschiedene Prozesse des E-Governments. Die Kriterien sollen es ermöglichen, diese Verfahren zu definierten Vertrauensniveaus zuzuordnen. Dafür werden unterschiedliche Kriterien betrachtet, die generisch oder spezifisch für einen bestimmten Prozess sind. Im Rahmen des Prüfverfahrens wurden die relevanten Kriterien auf das in diesem Dokument betrachtete Prüfobjekt angewendet und die Ergebnisse ausgewertet. Eine maßgebliche Rolle spielen hierbei die Angaben des Verfahrensbetreibers sowie Zertifizierungen, welche im Rahmen der Prüfung herangezogen wurden und als Grundlage der Bewertung dienen.
 
-**Begründung** : 
+Der vorliegende Prüfbericht gliedert sich in mehrere Abschnitte, welche sich jeweils mit den unterschiedlichen zu dem Prüfobjekt gehörenden Komponenten befassen. Er beinhaltet und bewertet nur diejenigen Anforderungen der [TR-03107-1], welche auch tatsächlich für das zu analysierende Prüfobjekt relevant sind. Weiterhin werden nur Authentisierungs- und Identifizierungsprozesse im E-Government betrachtet. Prozesse zum Zweck der Abgabe einer Willenserklärung oder zur Dokumentenübermittlung werden hier nicht berücksichtigt. Dies stellt jedoch keine Einschränkung hinsichtlich der zu betrachtenden „Mechanismen / Funktionen“ oder „Kriterien“ gemäß der [TR-03107-1] dar. Als Identifizierung wird in diesem Dokument sowohl die Identifizierung von Personen, als auch von Diensteanbietern verstanden.
 
-## 3.9 Generische Anforderung G9: Sperrung 
+Sämtliche Referenzen in diesem Dokument beziehen sich, soweit nicht anderweitig erwähnt, auf die zu-grunde liegende Version der [TR-03107-1]. Die Bewertungsgrundlage für die hier dokumentierten Ergebnis-se stellt, neben dieser Technischen Richtlinie selbst, insbesondere auch [Bew/TR-03107] in der zugehörigen Version dar.
 
-**Referenz** : 3.4 Rückruf/Sperrung, 3.4.1 Sperrung 
+<!-- page: 6 -->
 
-**Anforderung** : _Im Falle der Kompromittierung von Authentisierungsmitteln muss es dem Inhaber möglich sein, die Authentisierungsmittel zu sperren;_ 
+## 2 Beschreibung des Authentisierungsverfahrens
 
-_Für alle Vertrauensniveaus muss der Rückruf bzw. Sperrung von Authentisierungsmitteln durch den Inhaber möglich sein._ 
+Dieser Prüfbericht bezieht sich auf eine konkrete Ausprägung des analysierten Verfahrens. Dies bedeutet, dass das Ergebnis einen eindeutigen Bezug zu einem bestimmten Prüfobjekt (Authentisierungsverfahren in einer bestimmten Konfiguration mitsamt dem zugehörigen E-Government-Onlinedienst) eines bestimmten Betreibers hat. Insbesondere sind die Ergebnisse nicht notwendigerweise auf andere Ausprägungen des Authentisierungsverfahrens, z. B. andere Versionsnummern oder Konfigurationen, übertragbar. Die untersuchte Konstellation ist in diesem Kapitel eindeutig festgehalten.
 
-**Bewertung** : 
+## 2.1 Allgemeine Angaben
 
-## **Begründung** : 
+Hier werden die allgemeinen Angaben zum Prüfobjekt aufgeführt. Die Prüfung bezieht sich ausschließlich auf folgendes Authentisierungsverfahren:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• Angaben zum Verfahrensbetreiber
 
-12 
+- Kontaktdaten des technischen Ansprechpartners auf Seiten des Verfahrensbetreibers
 
-Generischer Anforderungskatalog 3 
+• Name und Versionsnummer des Prüfobjekts
 
-## 3.10 Generische Anforderung G10: Übermittlung der Sperrmeldung 
+• Auflistung aller Module des Prüfobjekts mit Namen und Version
 
-**Referenz** : 3.4.1 Sperrung 
+## 2.2 Zertifizierungen
 
-**Anforderung** : _Die Möglichkeit zur Übermittlung der Sperrmeldung muss über öffentliche Kommunikationswege verfügbar sein und den Inhabern von Authentisierungsmitteln in geeigneter Weise bekannt gemacht werden._ 
+Falls das Prüfobjekt oder von diesem verwendete Bestandteile bereits zertifiziert wurden (Common Criteria, ISO, IT-Grundschutz, Technische Richtlinien, Pentests etc.), sind diese Zertifizierungen im Folgenden aufgeführt.
 
-**Bewertung** : 
+• Das Produkt besitzt folgende Zertifizierungen
 
-**Begründung** : 
+## 2.3 URLs bzw. Online-Verfügbarkeit
 
-## 3.11 Generische Anforderung G11: Attributsänderung 
+Die Prüfung bezieht sich auf ein Prüfobjekt, welches den Nutzern Zugriff auf Dienste im E-Government-Bereich anbietet und besitzt dementsprechend Onlineschnittstellen, die bei der Prüfung zu berücksichtigen sind. Im Folgenden sind sämtliche URLs angeben, welche dabei benutzt werden.
 
-**Referenz** : 3.4 Rückruf/Sperrung, 3.2.1 Identitätsprüfung 
+• Das Produkt steht unter folgenden URLs zur Verfügung
 
-**Anforderung** : _Ein Rückruf von Authentisierungsmitteln ist auch dann notwendig, wenn die authentisierten Identitätsattribute nicht mehr gültig sind (z. B. Namensänderung) oder der Inhaber nicht mehr zum Besitz berechtigt ist._ 
+<!-- page: 7 -->
 
-_Sowohl für externe als auch interne Attribute muss festgelegt sein, inwiefern deren Gültigkeit erlischt, wenn sich die zugrunde liegende nachgewiesene Identität der Entität ändert._ 
+## 2.4 Angestrebtes Vertrauensniveau
 
-**Bewertung** : 
+Bitte legen Sie fest, für welches Vertrauensniveau Sie eine Prüfung Ihres Verfahrens anvisieren. Ohne Angaben kann das höchstmögliche Vertrauensniveau in der Prüfung ermittelt werden. Dies kann allerdings erheblichen zeitlichen und organisatorischen Zusatzaufwand verursachen.
 
-**Begründung** : 
+normal [ ]
 
-## 3.12 Generische Anforderung G12: Absicherung von Kommunikationsbeziehungen 
+substantiell [ ]
 
-**Referenz** : 3.6 Absicherung von Kommunikationsbeziehungen 
+hoch [ ]
 
-**Anforderung** : Diverse Anforderungen aus Abschnitt 3.6 aus [TR-03107-1] „ _Absicherung von Kommunikationsbeziehungen_ “. 
+## 2.5 Auflistung der eingesetzten Protokolle
 
-_Für das Vertrauensniveau normal ist eine Absicherung der Kommunikation zwischen den beteiligten Stellen auf Transportebene ausreichend._ 
+Bei einem Authentisierungsverfahren kommen meistens mehrere Protokolle zum Einsatz (z. B. TLS, SAML, Kerberos etc.). Um einen Überblick über die relevanten Protokolle zu geben, listen Sie bitte diese auf. Bitte ergänzen Sie nach Möglichkeit entsprechende Zusatzinformationen (z. B. SAML mit WebSSO-Profil).
 
-_Für die Vertrauensniveaus substantiell und hoch ist eine Ende-zu-Ende-Beziehung zwischen den beteiligten Stellen notwendig._ 
+• Das Produkt verwendet folgende Protokolle
 
-**Bewertung** : 
+## 2.6 Festlegung des Authentisierungsmittels
 
-**Begründung** : 
+Falls Ihr Authentisierungsverfahren mehrere Authentisierungsmittel unterstützt (z. B. Benutzername/Passwort, Softwaretoken und Hardwaretoken), muss hier eine Festlegung getroffen werden, welches Mittel als Grundlage für die Bewertung gelten soll. Eine Feststellung des Sicherheitsniveaus bezieht sich dann genau auf dieses bestimmte Authentisierungsmittel. Sollten mehrere Authentisierungsmittel bewertet werden, so müssen separate Vertrauensniveaubewertungen durchgeführt werden.
 
-## 3.13 Generische Anforderung G13: Kryptographie 
+• Die Vertrauensniveaubewertung bezieht sich auf folgendes Authentisierungsmittel
 
-**Referenz** : 3.7 Kryptographie 
+## 2.7 Anwendbarkeit der Module
 
-**Anforderung** : _Für verschiedene Mechanismen werden konkrete kryptographische Anforderungen in den verschiedenen Teilen der [TR-03116] festgelegt, die jeweils in den Beschreibungen der Mechanismen referenziert werden. Sofern die [TR-03116] für einen Mechanismus keine Vorgaben enthält, so sind die Anforderungen aus [TR-02102] einzuhalten._ 
+Für die Feststellung des Vertrauensniveaus werden unterschiedliche Aspekte des Authentisierungsverfahrens betrachtet, die in mehrere spezifische Module unterteilt sind. Meistens sind nicht alle diese Aspekte auf ein bestimmtes Authentisierungsverfahren anwendbar. So ist z. B. das Modul zum Authentisierungsmittel Biometrie nur dann relevant, wenn Biometrie tatsächlich für die Authentisierung zum Einsatz kommt. Andernfalls muss dieses Modul ausgeblendet werden.
 
-**Bewertung** : 
+In diesem Abschnitt soll die Anwendbarkeit von spezifischen Modulen auf das Prüfobjekt beschrieben werden. Dabei soll klar ersichtlich sein, warum ein bestimmtes Modul anwendbar oder nicht anwendbar ist. Die nicht anwendbaren Module bleiben dann bei der Prüfung unberücksichtigt. Zu beachten ist, dass die generischen Anforderungen so definiert sind, dass sie grundsätzlich immer anwendbar sind. Die Entscheidung betrifft daher nur spezifische Module.
 
-**Begründung** : 
+<!-- page: 8 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Modul</td><td>Anwendbarkeit</td><td>Begründung</td></tr><tr><td>Stellen</td><td></td><td></td></tr><tr><td>Authentisierungsmittel Besitz</td><td></td><td></td></tr><tr><td>Authentisierungsmittel Wissen</td><td></td><td></td></tr><tr><td>Authentisierungsmittel Biometrie</td><td></td><td></td></tr><tr><td>Multi-Faktor Authentisierung</td><td></td><td></td></tr><tr><td>Authentisierungsmittel eID</td><td></td><td></td></tr><tr><td>Authentisierungsmittel Softwaretoken</td><td></td><td></td></tr><tr><td>Authentisierungsmittel OTP</td><td></td><td></td></tr><tr><td>Authentisierungsmittel smsTAN</td><td></td><td></td></tr><tr><td>Reaktivierung</td><td></td><td></td></tr></table>
 
-13 
+Tabelle 1: Anwendbarkeit von Modulen
 
-3 Generischer Anforderungskatalog 
+# 2.8 Zeitraum der Prüfung
 
-## 3.14 Generische Anforderung G14: Speicherung privater Schlüssel 
+Die Prüfung fand vom TT.MM.JJJJ bis zum TT.MM.JJJJ statt.
 
-**Referenz** : 3.7.1 Schlüsselspeicherung 
+# 2.9 Annahmen
 
-**Anforderung** : _Private kryptographische Schlüssel aller Entitäten eines Authentisierungssystems (einschließlich des Inhabers von Authentisierungsmitteln) müssen sicher, das heißt vertraulich, gespeichert werden. Dies setzt voraus, dass der private Schlüssel gegen Kopieren geschützt ist und die Verwendung des Schlüssels durch Unberechtigte verhindert wird._ 
+Folgende Annahmen gelten für die in diesem Prüfbericht beschriebenen Ergebnisse.
 
-**Bewertung** : 
+<table><tr><td>ID</td><td>Annahme</td></tr><tr><td>A.1</td><td></td></tr></table>
 
-**Begründung** : 
+<!-- page: 9 -->
 
-## 3.15 Generische Anforderung G15: Speicherung öffentlicher Schlüssel 
+# 3 Generischer Anforderungskatalog
 
-**Referenz** : 3.7.1 Schlüsselspeicherung 
+Dieses Kapitel beinhaltet mechanismenübergreifende Anforderungen, welche für sämtliche Verfahren relevant sind.
 
-**Anforderung** : _[...] müssen öffentliche Schlüssel, die für die Authentifizierung genutzt werden, sicher, also gegen Manipulation geschützt, gespeichert werden._ 
+## 3.1 Generische Anforderung G1: Identitätsprüfung nach [TR-03147]
 
-**Bewertung** : 
+Referenz: 3.2.1 Identitätsprüfung
 
-**Begründung** : 
+Anforderung: Die Identitätsprüfung wurde gemäß den Anforderungen aus [TR-03147] bewertet.
 
-## 3.16 Generische Anforderung G16: Agilität 
+Bewertung:
 
-**Referenz** : 3.7.2 Agilität 
+Begründung:
 
-**Anforderung** : _Die kryptographischen Verfahren müssen so gestaltet sein, dass sie neuen kryptographischen Erkenntnissen angepasst werden können._ 
+## 3.2 Generische Anforderung G2: Ausgabe nur an berechtigte Inhaber
 
-**Bewertung** : 
+Referenz: 3.2.2 Ausgabe der Authentisierungsmittel
 
-**Begründung** : 
+Anforderung: Es muss sichergestellt werden, dass Authentisierungsmittel nur an den berechtigten Inhaber ausgegeben werden.
 
-## 3.17 Generische Anforderung G17: Nutzerumgebung 
+Bewertung:
 
-**Referenz** : 3.8 Anforderungen an die Nutzerumgebung 
+Begründung:
 
-**Anforderung** : _Es muss sichergestellt werden, dass die Mechanismen mit entsprechend den Empfehlungen [des BSI für Bürger zur Absicherung des lokalen Endgeräts] konfigurierten Rechnern verwendbar sind, Mechanismen dürfen keine Anforderungen stellen, die den Empfehlungen des BSI [für Bürger zur Absicherung des lokalen_ Endgeräts _] widersprechen._ 
+## 3.3 Generische Anforderung G3: Explizite Aktivierung
 
-**Bewertung** : 
+Referenz: 3.2.2 Ausgabe der Authentisierungsmittel
 
-**Begründung** : 
+Anforderung: Für das Vertrauensniveau hoch ist eine explizite Aktivierung der Authentisierungsmittel durch den Inhaber notwendig. Die Aktivierung muss so gestaltet sein, dass sie nur durch den berechtigten Inhaber erfolgt bzw. dieser zuverlässig eine unberechtigte Aktivierung erkennen kann.
 
-## 3.18 Generische Anforderung G18: Eindeutige Inhaberidentifizierung 
+Bewertung:
 
-**Referenz** : 4 Authentisierungsverfahren 
+Begründung:
 
-**Anforderung** : _Authentisierungsverfahren müssen den Inhaber der Authentisierungsmittel gegenüber der Gegenstelle eindeutig identifizieren (üblicherweise durch die Registrierung einer eindeutigen Kennung des Authentisierungsmittels bei der Gegenstelle)._ 
+## 3.4 Generische Anforderung G4: Geschäftsbedingungen und Verhaltensregeln
 
-**Bewertung** : 
+Referenz: 3.2.3 Informationen für den Inhaber
 
-**Begründung** : 
+Anforderung: Dem Inhaber der Authentisierungsmittel müssen in geeigneter Weise die Geschäftsbedingungen sowie notwendige Verhaltensregeln zum Umgang mit den Authentisierungsmitteln übermittelt werden.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Bewertung:
 
-14 
+Begründung:
 
-Generischer Anforderungskatalog 3 
+## 3.5 Generische Anforderung G5: Änderungen der Geschäftsbedingungen
 
-## 3.19 Generische Anforderung G19: Geheimhaltung der Nutzerkennung 
+Referenz: 3.2.3 Informationen für den Inhaber
 
-**Referenz** : 4 Authentisierungsverfahren 
+<!-- page: 10 -->
 
-**Anforderung** : _Das Authentisierungsverfahren muss einerseits diese Kennung der Gegenstelle gegenüber entsprechend der Anforderungen des jeweiligen Vertrauensniveaus nachweisen, Dritten darf die Kennung aus Datenschutzgründen aber nicht bekannt werden._ 
+Anforderung: Dem Inhaber der Authentisierungsmittel müssen in geeigneter Weise die Geschäftsbedingungen sowie notwendige Verhaltensregeln zum Umgang mit den Authentisierungsmitteln übermittelt werden. Wenn sich die Geschäftsbedingungen oder notwendigen Verhaltensregeln ändern, müssen alle betroffenen Stellen und insbesondere der Authentisierungsmittelinhaber geeignet über die Änderungen informiert werden.
 
-**Bewertung** : 
+Bewertung:
 
-**Begründung** : 
+Begründung:
 
-## 3.20 Generische Anforderung G20: Dienstbindung an den Sitzungskon- 
+## 3.6 Generische Anforderung G6: Sicherheit des Authentisierungsprotokolls
 
-## text 
+Referenz: 3.3.2 Authentisierungsprotokoll
 
-**Referenz** : 6.2.3 Bindung der Identifizierung an den Sitzungskontext 
+Anforderung: Das Authentisierungsprotokoll muss gegen Angreifer mit Angriffspotential gemäß Abschnitt 3.1 sicher sein.
 
-**Anforderung** : _Als Bestandteil des Aufbaus eines Sitzungskontextes muss sichergestellt werden, dass die Identifizierungen des Dienstes an diese Sitzung gebunden werden. Dies umfasst, dass die Identität eindeutig einer bestimmten Session und nicht lediglich einem bestimmten Kommunikationsendpunkt zugeordnet werden muss und auch nur dort gültig sein darf. Für die Vertrauensniveaus substantiell/hoch muss diese Bindung über geeignete technische/kryptographische Mechanismen erfolgen, etwa kryptographisch sichere Session-Identifier/-Cookies._ 
+Bewertung:
 
-**Bewertung** : 
+Begründung:
 
-**Begründung** : 
+## 3.7 Generische Anforderung G7: Forward Secrecy
 
-## 3.21 Generische Anforderung G21: Nutzerbindung an den Sitzungskon- 
+Referenz: 3.3.2 Authentisierungsprotokoll
 
-## text 
+Anforderung: Sofern für einen Mechanismus die Vertraulichkeit ein Sicherheitsziel ist, so sollen kryptographische Verfahren eingesetzt werden, die Vorwärtssicherheit (Forward Secrecy) bieten.
 
-**Referenz** : 5.2.3 Bindung der Identifizierung an den Sitzungskontext 
+Bewertung:
 
-**Anforderung** : _Die übertragene Identität muss an den Sitzungskontext gebunden werden. Dies bedeutet unter anderem, dass die Identität einer Person eindeutig einer bestimmten Session und nicht lediglich einem bestimmten Kommunikationsendpunkt zugeordnet werden muss und auch nur dort gültig sein darf. Für die Vertrauensniveaus substantiell/hoch muss diese Bindung über geeignete technische/kryptographische Mechanismen erfolgen._ 
+Begründung:
 
-**Bewertung** : 
+## 3.8 Generische Anforderung G8: Dynamisches Authentisierungsprotokoll
 
-**Begründung** : 
+Referenz: 3.3.2 Authentisierungsprotokoll
 
-## 3.22 Generische Anforderung G22: Übermittlung der Identitätsattribute 
+Anforderung: Für die Vertrauensniveaus substantiell und hoch muss das Authentisierungsprotokoll dynamisch sein, d.h. das Verfahren muss dazu geeignet sein nachzuweisen, dass sich die Authentisierungsmittel im Augenblick der Authentisierung unter Kontrolle des Inhabers befinden. Dieser Nachweis muss für jede Authentisierung neu erzeugt werden.
 
-**Referenz** : 5.2.4 Vertraulichkeit der Identitätsattribute 
+Bewertung:
 
-**Anforderung** : _Es muss sichergestellt sein, dass Identitätsattribute erst nach erfolgter Freigabe durch die Person übermittelt werden._ 
+Begründung:
 
-**Bewertung** : 
+## 3.9 Generische Anforderung G9: Sperrung
 
-**Begründung** : 
+Referenz: 3.4 Rückruf/Sperrung, 3.4.1 Sperrung
 
-## 3.23 Generische Anforderung G23: Identifizierung des Dienstes 
+Anforderung: Im Falle der Kompromittierung von Authentisierungsmitteln muss es dem Inhaber möglich sein, die Authentisierungsmittel zu sperren;
 
-**Referenz** : 5.2.2 Identifizierung des Dienstanbieters, 5.2.4 Vertraulichkeit der Identitätsattribute 
+Für alle Vertrauensniveaus muss der Rückruf bzw. Sperrung von Authentisierungsmitteln durch den Inhaber möglich sein.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Bewertung:
 
-15 
+Begründung:
 
-3 Generischer Anforderungskatalog 
+<!-- page: 11 -->
 
-**Anforderung** : _Eine vorhergehende Identifizierung des Dienstes (und damit verbunden der Aufbau einer sicheren Verbindung) ist Voraussetzung für die nachfolgenden Kriterien und muss daher mindestens mit dem angestrebten Vertrauensniveau der Identifizierung einer Person erfolgen;_ 
+# 3.10 Generische Anforderung G10: Übermittlung der Sperrmeldung
 
-_Die Vertraulichkeit der Identitätsattribute einer Person setzt eine Identifizierung des empfangenden Dienstanbieters auf gleichem Vertrauensniveau wie die Identifizierung der Person voraus._ 
+Referenz: 3.4.1 Sperrung
 
-**Bewertung** : 
+Anforderung: Die Möglichkeit zur Übermittlung der Sperrmeldung muss über öffentliche Kommunikationswege verfügbar sein und den Inhabern von Authentisierungsmitteln in geeigneter Weise bekannt gemacht werden.
 
-**Begründung** : 
+Bewertung:
 
-## 3.24 Generische Anforderung G24: Multi-Faktor 
+Begründung:
 
-**Referenz** : 3.3.1.4 Zwei-Faktor-Authentifizierung 
+# 3.11 Generische Anforderung G11: Attributsänderung
 
-**Anforderung** : _Zur Erreichung des Vertrauensniveaus substantiell ist grundsätzlich die Nutzung von zwei Faktoren zur Absicherung der Authentisierungsmittel notwendig, die die alleinige Kontrolle des Nutzers über seine Authentisierungsmittel sicherstellen. Dabei müssen die beiden Faktoren unterschiedlichen Kategorien angehören._ 
+Referenz: 3.4 Rückruf/Sperrung, 3.2.1 Identitätsprüfung
 
-**Bewertung** : 
+Anforderung: Ein Rückruf von Authentisierungsmitteln ist auch dann notwendig, wenn die authentisierten Identitätsattribute nicht mehr gültig sind (z. B. Namensänderung) oder der Inhaber nicht mehr zum Besitz berechtigt ist.
 
-**Begründung** : 
+Sowohl für externe als auch interne Attribute muss festgelegt sein, inwiefern deren Gültigkeit erlischt, wenn sich die zugrunde liegende nachgewiesene Identität der Entität ändert.
 
-## 3.25 Generische Anforderung G25: Widerstandsfähigkeit des Authentisierungsmittels 
+Bewertung:
 
-**Referenz** : 3.3.1 Authentisierungsmittel 
+Begründung:
 
-**Anforderung** : _Die Authentisierungsmittel müssen so gestaltet werden, dass der berechtigte Inhaber sie gegen Missbrauch durch Dritte mit Angriffspotential gemäß Abschnitt 3.1 schützen kann._ 
+# 3.12 Generische Anforderung G12: Absicherung von Kommunikationsbeziehungen
 
-_Für Vertrauensniveau hoch müssen die Authentisierungsmittel gegen Duplizierung und Manipulation durch Angreifer mit hohem Angriffspotential (siehe Abschnitt 3.1) geschützt sein_ 
+Referenz: 3.6 Absicherung von Kommunikationsbeziehungen
 
-**Bewertung** : 
+Anforderung: Diverse Anforderungen aus Abschnitt 3.6 aus [TR-03107-1] „Absicherung von Kommunikationsbeziehungen“.
 
-**Begründung** : 
+Für das Vertrauensniveau normal ist eine Absicherung der Kommunikation zwischen den beteiligten Stellen auf Transportebene ausreichend.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Für die Vertrauensniveaus substantiell und hoch ist eine Ende-zu-Ende-Beziehung zwischen den beteiligten Stellen notwendig.
 
-16 
+Bewertung:
 
-Prüfobjektspezifische Module  4 
+Begründung:
 
-## 4 Prüfobjektspezifische Module 
+# 3.13 Generische Anforderung G13: Kryptographie
 
-Dieses Kapitel beinhaltet diejenigen spezifischen Anforderungen aus [TR-03107-1], welche für das Prüfobjekt relevant sind. 
+Referenz: 3.7 Kryptographie
 
-## 4.1 Anforderungskatalog zu Stellen 
+Anforderung: Für verschiedene Mechanismen werden konkrete kryptographische Anforderungen in den verschiedenen Teilen der [TR-03116] festgelegt, die jeweils in den Beschreibungen der Mechanismen referenziert werden. Sofern die [TR-03116] für einen Mechanismus keine Vorgaben enthält, so sind die Anforderungen aus [TR-02102] einzuhalten.
 
-## 4.1.1 Spezifische Anforderung S1: Stellen 
+Bewertung:
 
-## **Referenz** : 3.5 Vertrauenswürdigkeit von Stellen 
+Begründung:
 
-**Anforderung** : _Bei den meisten Mechanismen übernehmen – neben dem Inhaber der Authentisierungsmittel und der vertrauenden Entität – weitere Stellen für die Sicherheit des Mechanismus relevante Aufgaben, zum Beispiel Enrolment, Identitätsprüfung und Ausgabe der Authentisierungsmittel (Abschnitt 3.2), Sicherung von Kommunikationsbeziehungen (Abschnitt 3.6) oder Speicherung von Daten. Auch Identitätsprovider sind Stellen in diesem Sinne._ 
+<!-- page: 12 -->
 
-_Sämtliche Stellen müssen_ 
+## 3.14 Generische Anforderung G14: Speicherung privater Schlüssel
 
-- _Behörden oder juristische Personen sein und rechtlich befugt sein, die jeweilige Aufgabe wahrzunehmen;_ 
+Referenz: 3.7.1 Schlüsselspeicherung
 
-- _für ihre jeweiligen wahrgenommen Aufgaben ein Regelwerk aufstellen und dieses einhalten;_ 
+Anforderung: Private kryptographische Schlüssel aller Entitäten eines Authentisierungssystems (einschließlich des Inhabers von Authentisierungsmitteln) müssen sicher, das heißt vertraulich, gespeichert werden. Dies setzt voraus, dass der private Schlüssel gegen Kopieren geschützt ist und die Verwendung des Schlüssels durch Unberechtigte verhindert wird.
 
-- _organisatorisch und technisch in der Lage sein, die Aufgaben auf Basis des Regelwerks wahrzunehmen;_ 
+Bewertung:
 
-- _genügend Ressourcen für die Erfüllung der Aufgaben und ggf. die Übernahme der sich aus den Aufgaben ergebende Haftung haben; und_ 
+Begründung:
 
-_ein Informationssicherheitsmanagementsystem auf Basis etablierter Standards (z. B. IT-Grundschutz [BSI100-2] oder [ISO27001]) nutzen._ 
+## 3.15 Generische Anforderung G15: Speicherung öffentlicher Schlüssel
 
-**Bewertung** : 
+Referenz: 3.7.1 Schlüsselspeicherung
 
-**Begründung** : 
+Anforderung: [...] müssen öffentliche Schlüssel, die für die Authentifizierung genutzt werden, sicher, also gegen Manipulation geschützt, gespeichert werden.
 
-## 4.2 Anforderungskatalog zum Authentisierungsmittel Besitz 
+Bewertung:
 
-## 4.2.1 Spezifische Anforderung B1: Ausgabe des Tokens 
+Begründung:
 
-## **Referenz** : 3.2.2 Ausgabe der Authentisierungsmittel 
+## 3.16 Generische Anforderung G16: Agilität
 
-**Anforderung** : _Die Ausgabe eines auf Besitz basierenden Sicherungsmittels muss so erfolgen, dass der berechtigte Inhaber nach Erhalt erkennen kann, ob das Sicherungsmittel unberechtigt benutzt wurde [...]_ 
+Referenz: 3.7.2 Agilität
 
-**Bewertung** : 
+Anforderung: Die kryptographischen Verfahren müssen so gestaltet sein, dass sie neuen kryptographischen Erkenntnissen angepasst werden können.
 
-**Begründung** : 
+Bewertung:
 
-## 4.2.2 Spezifische Anforderung B2: Anforderungen an den Token 
+Begründung:
 
-## **Referenz** : 3.3.1 Authentisierungsmittel 
+## 3.17 Generische Anforderung G17: Nutzerumgebung
 
-**Anforderung** : _Anforderungen aus Tabelle 3 in [TR-03107-1]: Eigenschaften von Authentisierungsfaktoren_ 
+Referenz: 3.8 Anforderungen an die Nutzerumgebung
 
-**Bewertung** : 
+Anforderung: Es muss sichergestellt werden, dass die Mechanismen mit entsprechend den Empfehlungen [des BSI für Bürger zur Absicherung des lokalen Endgeräts] konfigurierten Rechnern verwendbar sind, Mechanismen dürfen keine Anforderungen stellen, die den Empfehlungen des BSI [für Bürger zur Absicherung des lokalen Endgeräts] widersprechen.
 
-## **Begründung** : 
+Bewertung:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Begründung:
 
-17 
+## 3.18 Generische Anforderung G18: Eindeutige Inhaberidentifizierung
 
-4 Prüfobjektspezifische Module 
+Referenz: 4 Authentisierungsverfahren
 
-## 4.2.3 Spezifische Anforderung B3: Besondere Anforderungen für das Vertrauensniveau „hoch“ 
+Anforderung: Authentisierungsverfahren müssen den Inhaber der Authentisierungsmittel gegenüber der Gegenstelle eindeutig identifizieren (üblicherweise durch die Registrierung einer eindeutigen Kennung des Authentisierungsmittels bei der Gegenstelle).
 
-**Referenz** : 3.3.1.1 Besitz 
+Bewertung:
 
-**Anforderung** : _Für das Vertrauensniveau hoch muss der Token auch gegen Veränderung (Manipulation) durch Angreifer mit hohem Angriffspotential geschützt sein. Darüber hinaus muss der Inhaber sicherstellen können, dass der Besitztoken nur für eine intendierte Authentisierung aktiviert wird._ 
+Begründung:
 
-**Bewertung** : 
+<!-- page: 13 -->
 
-## **Begründung** : 
+## 3.19 Generische Anforderung G19: Geheimhaltung der Nutzerkennung
 
-## 4.3 Anforderungskatalog zum Authentisierungsmittel Wissen 
+Referenz: 4 Authentisierungsverfahren
 
-## 4.3.1 Spezifische Anforderung W1: Ausgabe des Wissens 
+Anforderung: Das Authentisierungsverfahren muss einerseits diese Kennung der Gegenstelle gegenüber entsprechend der Anforderungen des jeweiligen Vertrauensniveaus nachweisen, Dritten darf die Kennung aus Datenschutzgründen aber nicht bekannt werden.
 
-**Referenz** : 3.2.2 Ausgabe der Authentisierungsmittel 
+Bewertung:
 
-**Anforderung** : _Die Ausgabe von wissensbasierten Sicherungsmitteln muss so erfolgen, dass der Inhaber unberechtigte Kenntnisnahme erkennen kann (Unversehrtheit des „PIN-Briefes“)_ 
+Begründung:
 
-**Bewertung** : 
+## 3.20 Generische Anforderung G20: Dienstbindung an den Sitzungskontext
 
-**Begründung** : 
+Referenz: 6.2.3 Bindung der Identifizierung an den Sitzungskontext
 
-## 4.3.2 Spezifische Anforderung W2: Anforderungen an das Wissen 
+Anforderung: Als Bestandteil des Aufbaus eines Sitzungskontextes muss sichergestellt werden, dass die Identifizierungen des Dienstes an diese Sitzung gebunden werden. Dies umfasst, dass die Identität eindeutig einer bestimmten Session und nicht lediglich einem bestimmten Kommunikationsendpunkt zugeordnet werden muss und auch nur dort gültig sein darf. Für die Vertrauensniveaus substantiell/hoch muss diese Bindung über geeignete technische/kryptographische Mechanismen erfolgen, etwa kryptographisch sichere Session-Identifier/-Cookies.
 
-**Referenz** : 3.3.1 Authentisierungsmittel 
+Bewertung:
 
-**Anforderung** : _Anforderungen aus Tabelle 3 in [TR-03107-1]: Eigenschaften von Authentisierungsfaktoren_ 
+Begründung:
 
-**Bewertung** : 
+## 3.21 Generische Anforderung G21: Nutzerbindung an den Sitzungskontext
 
-**Begründung** : 
+Referenz: 5.2.3 Bindung der Identifizierung an den Sitzungskontext
 
-## 4.3.3 Spezifische Anforderung W3: Passwortgebrauch 
+Anforderung: Die übertragene Identität muss an den Sitzungskontext gebunden werden. Dies bedeutet unter anderem, dass die Identität einer Person eindeutig einer bestimmten Session und nicht lediglich einem bestimmten Kommunikationsendpunkt zugeordnet werden muss und auch nur dort gültig sein darf. Für die Vertrauensniveaus substantiell/hoch muss diese Bindung über geeignete technische/kryptographische Mechanismen erfolgen.
 
-**Referenz** : 3.3.1.2 Wissen 
+Bewertung:
 
-**Anforderung** : _Bei Nutzung von Wissen als alleinigem Sicherungsfaktor sind die Anforderungen aus Maßnahme M 2.11 „Regelung des Passwortgebrauchs“ der IT-Grundschutz-Kataloge des BSI (siehe [BSI-GS]) einzuhalten._ 
+Begründung:
 
-**Bewertung** : 
+## 3.22 Generische Anforderung G22: Übermittlung der Identitätsattribute
 
-**Begründung** : 
+Referenz: 5.2.4 Vertraulichkeit der Identitätsattribute
 
-## 4.3.4 Spezifische Anforderung W4: Passwortentropie 
+Anforderung: Es muss sichergestellt sein, dass Identitätsattribute erst nach erfolgter Freigabe durch die Person übermittelt werden.
 
-**Referenz** : 3.3.1.2 Wissen 
+Bewertung:
 
-**Anforderung** : _Bei Verwendung eines Fehlbedienungszählers, der maximal drei Versuche, eine PIN zu raten zulässt, sollte eine PIN mindestens 4 (Vertrauensniveau normal), 5 (Vertrauensniveau substantiell) bzw. 6 (Vertrauensniveau hoch) dezimale Stellen haben (vgl. [AIS 20/31])._ 
+Begründung:
 
-**Bewertung** : 
+## 3.23 Generische Anforderung G23: Identifizierung des Dienstes
 
-**Begründung** : 
+Referenz: 5.2.2 Identifizierung des Dienstanbieters, 5.2.4 Vertraulichkeit der Identitätsattribute
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 14 -->
 
-18 
+Anforderung: Eine vorhergehende Identifizierung des Dienstes (und damit verbunden der Aufbau einer sicheren Verbindung) ist Voraussetzung für die nachfolgenden Kriterien und muss daher mindestens mit dem angestrebten Vertrauensniveau der Identifizierung einer Person erfolgen;
 
-Prüfobjektspezifische Module  4 
+Die Vertraulichkeit der Identitätsattribute einer Person setzt eine Identifizierung des empfangenden Dienstanbieters auf gleichem Vertrauensniveau wie die Identifizierung der Person voraus.
 
-## 4.4 Anforderungskatalog zum Authentisierungsmittel Biometrie 
+Bewertung:
 
-## 4.4.1 Spezifische Anforderung Bio1: Anforderungen an die Biometrie 
+Begründung:
 
-**Referenz** : 3.3.1 Authentisierungsmittel 
+## 3.24 Generische Anforderung G24: Multi-Faktor
 
-**Anforderung** : _Anforderungen aus Tabelle 3 in [TR-03107-1]: Eigenschaften von Authentisierungsfaktoren_ 
+Referenz: 3.3.1.4 Zwei-Faktor-Authentifizierung
 
-**Bewertung** : 
+Anforderung: Zur Erreichung des Vertrauensniveaus substantiell ist grundsätzlich die Nutzung von zwei Faktoren zur Absicherung der Authentisierungsmittel notwendig, die die alleinige Kontrolle des Nutzers über seine Authentisierungsmittel sicherstellen. Dabei müssen die beiden Faktoren unterschiedlichen Kategorien angehören.
 
-**Begründung** : 
+Bewertung:
 
-## 4.4.2 Spezifische Anforderung Bio2: Sicherheit Biometrie 
+Begründung:
 
-**Referenz** : 3.3.1.3 Biometrie 
+## 3.25 Generische Anforderung G25: Widerstandsfähigkeit des Authentisierungsmittels
 
-**Anforderung** : _Die Erfolgswahrscheinlichkeit für eine Überwindung der biometrischen Erkennung, ausgedrückt durch False Acceptance Rate, darf nicht wesentlich schlechter als die entsprechenden Vorgaben für den Sicherungsfaktor Wissen sein._ 
+Referenz: 3.3.1 Authentisierungsmittel
 
-**Bewertung** : 
+Anforderung: Die Authentisierungsmittel müssen so gestaltet werden, dass der berechtigte Inhaber sie gegen Missbrauch durch Dritte mit Angriffspotential gemäß Abschnitt 3.1 schützen kann.
 
-**Begründung** : 
+Für Vertrauensniveau hoch müssen die Authentisierungsmittel gegen Duplizierung und Manipulation durch Angreifer mit hohem Angriffspotential (siehe Abschnitt 3.1) geschützt sein
 
-## 4.5 Anforderungskatalog zu Multi-Faktor Authentisierung 
+Bewertung:
 
-## 4.5.1 Spezifische Anforderung MF1: Verknüpfung Sicherungsfaktoren 
+Begründung:
 
-**Referenz** : 3.3.1.2 Wissen 
+<!-- page: 15 -->
 
-**Anforderung** : _Bei Nutzung von Wissen in Kombination mit Besitz müssen beide Sicherungsfaktoren miteinander verknüpft sein, zum Beispiel die Benutzung einer PIN zur Freischaltung einer Chipkarte._ 
+# 4 Prüfobjektspezifische Module
 
-**Bewertung** : 
+Dieses Kapitel beinhaltet diejenigen spezifischen Anforderungen aus [TR-03107-1], welche für das Prüfobjekt relevant sind.
 
-**Begründung** : 
+## 4.1 Anforderungskatalog zu Stellen
 
-## 4.5.2 Spezifische Anforderung MF2: Fehlschlagen eines Faktors 
+### 4.1.1 Spezifische Anforderung S1: Stellen
 
-**Referenz** : 3.3.1.4 Zwei-Faktor-Authentisierung 
+Referenz: 3.5 Vertrauenswürdigkeit von Stellen
 
-**Anforderung** : _[…] darf ein Angreifer das Fehlschlagen eines Authentisierungsversuchs nicht einem einzelnen Authentisierungsfaktor zuordnen können._ 
+Anforderung: Bei den meisten Mechanismen übernehmen – neben dem Inhaber der Authentisierungsmittel und der vertrauenden Entität – weitere Stellen für die Sicherheit des Mechanismus relevante Aufgaben, zum Beispiel Enrolment, Identitätsprüfung und Ausgabe der Authentisierungsmittel (Abschnitt 3.2), Sicherung von Kommunikationsbeziehungen (Abschnitt 3.6) oder Speicherung von Daten. Auch Identitätsprovider sind Stellen in diesem Sinne.
 
-**Bewertung** : 
+Sämtliche Stellen müssen
 
-**Begründung** : 
+- Behörden oder juristische Personen sein und rechtlich befugt sein, die jeweilige Aufgabe wahrzunehmen;
 
-## 4.5.3 Spezifische Anforderung MF3: Resistenz beider Faktoren 
+- für ihre jeweiligen wahrgenommen Aufgaben ein Regelwerk aufstellen und dieses einhalten;
 
-**Referenz** : 3.3.1.4 Zwei-Faktor-Authentisierung 
+- organisatorisch und technisch in der Lage sein, die Aufgaben auf Basis des Regelwerks wahrzunehmen;
 
-**Anforderung** : _[…] dürfen nicht beide Faktoren gemeinsam durch einen einzelnen Angriff auf die Nutzerumgebung angreifbar sein._ 
+- genügend Ressourcen für die Erfüllung der Aufgaben und ggf. die Übernahme der sich aus den Aufgaben ergebende Haftung haben; und
 
-**Bewertung** : 
+ein Informationssicherheitsmanagementsystem auf Basis etablierter Standards (z. B. IT-Grundschutz [BSI100-2] oder [ISO27001]) nutzen.
 
-## **Begründung** : 
+Bewertung:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Begründung:
 
-19 
+## 4.2 Anforderungskatalog zum Authentisierungsmittel Besitz
 
-4 Prüfobjektspezifische Module 
+### 4.2.1 Spezifische Anforderung B1: Ausgabe des Tokens
 
-## 4.5.4 Spezifische Anforderung MF4: Ausgabe über getrennte Übermittlungswege 
+Referenz: 3.2.2 Ausgabe der Authentisierungsmittel
 
-**Referenz** : 3.2.2 Ausgabe der Authentisierungsmittel 
+Anforderung: Die Ausgabe eines auf Besitz basierenden Sicherungsmittels muss so erfolgen, dass der berechtigte Inhaber nach Erhalt erkennen kann, ob das Sicherungsmittel unberechtigt benutzt wurde [...]
 
-**Anforderung** : _Die Ausgabe für die Vertrauensniveaus substantiell/hoch muss so erfolgen, dass die beiden Sicherungsfaktoren [...] auf verschiedenen Übermittlungswegen ausgegeben werden. Diese Anforderung kann auch dadurch erfüllt werden, in dem die beiden Faktoren zeitlich getrennt auf gleichem Wege übermittelt werden, sofern sichergestellt ist, dass der erste Faktor den Inhaber erreicht hat, bevor der zweite übermittelt wird._ 
+Bewertung:
 
-**Bewertung** : 
+Begründung:
 
-**Begründung** : 
+### 4.2.2 Spezifische Anforderung B2: Anforderungen an den Token
 
-## 4.6 Anforderungskatalog zum Authentisierungsmittel eID 
+Referenz: 3.3.1 Authentisierungsmittel
 
-## 4.6.1 Spezifische Anforderung eID1: eID-Funktion 
+Anforderung: Anforderungen aus Tabelle 3 in [TR-03107-1]: Eigenschaften von Authentisierungsfaktoren
 
-**Referenz** : 4.1 Elektronischer Identitätsnachweis 
+Bewertung:
 
-**Anforderung** : _Der elektronische Identitätsnachweis [...] ist für die Authentisierung auf hohem Vertrauensniveau geeignet. Dies gilt auch bei Einsatz des Pseudonyms (dienste- und kartenspezifische Kennung)._ 
+Begründung:
 
-**Bewertung** : 
+<!-- page: 16 -->
 
-**Begründung** : 
+## 4.2.3 Spezifische Anforderung B3: Besondere Anforderungen für das Vertrauensniveau „hoch“
 
-## 4.7 Anforderungskatalog zum Authentisierungsmittel Softwaretoken 
+Referenz: 3.3.1.1 Besitz
 
-## 4.7.1 Spezifische Anforderung SW1: Schlüsselspeicherung 
+Anforderung: Für das Vertrauensniveau hoch muss der Token auch gegen Veränderung (Manipulation) durch Angreifer mit hohem Angriffspotential geschützt sein. Darüber hinaus muss der Inhaber sicherstellen können, dass der Besitztoken nur für eine intendierte Authentisierung aktiviert wird.
 
-**Referenz** : 4.2 Kryptographische Token 
+Bewertung:
 
-**Anforderung** : _Es gelten die Anforderungen aus Abschnitt 3.7 [„Kryptographie“]. Die privaten kryptographischen Schlüssel dürfen nicht außerhalb des Tokens vorliegen (kein Key-Backup oder Key-Escrow)._ 
+Begründung:
 
-**Bewertung** : 
+## 4.3 Anforderungskatalog zum Authentisierungsmittel Wissen
 
-**Begründung** : 
+## 4.3.1 Spezifische Anforderung W1: Ausgabe des Wissens
 
-## 4.7.2 Spezifische Anforderung SW2: Erzeugung und Löschung der Schlüssel 
+Referenz: 3.2.2 Ausgabe der Authentisierungsmittel
 
-**Referenz** : 4.2 Kryptographische Token 
+Anforderung: Die Ausgabe von wissensbasierten Sicherungsmitteln muss so erfolgen, dass der Inhaber unberechtigte Kenntnisnahme erkennen kann (Unversehrtheit des „PIN-Briefes“)
 
-**Anforderung** : _Sofern Schlüssel außerhalb des Tokens erzeugt werden, so muss dies in einer sicheren Umgebung erfolgen und die außerhalb des Tokens vorliegenden privaten Schlüssel vor Auslieferung des Tokens gelöscht werden._ 
+Bewertung:
 
-**Bewertung** : 
+Begründung:
 
-**Begründung** : 
+## 4.3.2 Spezifische Anforderung W2: Anforderungen an das Wissen
 
-## 4.8 Anforderungskatalog zum Authentisierungsmittel OTP 
+Referenz: 3.3.1 Authentisierungsmittel
 
-## 4.8.1 Spezifische Anforderung OTP1: TANs 
+Anforderung: Anforderungen aus Tabelle 3 in [TR-03107-1]: Eigenschaften von Authentisierungsfaktoren
 
-**Referenz** : 4.3 One Time Passwords 
+Bewertung:
 
-**Anforderung** : _Diverse Anforderungen aus Abschnitt 4.3 von [TR-03107-1]_ 
+Begründung:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 4.3.3 Spezifische Anforderung W3: Passwortgebrauch
 
-20 
+Referenz: 3.3.1.2 Wissen
 
-Prüfobjektspezifische Module  4 
+Anforderung: Bei Nutzung von Wissen als alleinigem Sicherungsfaktor sind die Anforderungen aus Maßnahme M 2.11 „Regelung des Passwortgebrauchs“ der IT-Grundschutz-Kataloge des BSI (siehe [BSI-GS]) einzuhalten.
 
-_Das Vertrauensniveau hoch kann grundsätzlich nur mit TAN-Verfahren erreicht werden, bei denen wesentliche Vorgangsdaten in die Erzeugung der TAN eingehen und dem Nutzer unabhängig von der primären Verbindung zwischen Bürger und vertrauenden Entität angezeigt werden._ 
+Bewertung:
 
-**Bewertung** : 
+Begründung:
 
-**Begründung** : 
+## 4.3.4 Spezifische Anforderung W4: Passwortentropie
 
-## 4.8.2 Spezifische Anforderung OTP2: TAN-Generatoren 
+Referenz: 3.3.1.2 Wissen
 
-## **Referenz** : 4.3.4 TAN-Generatoren 
+Anforderung: Bei Verwendung eines Fehlbedienungszählers, der maximal drei Versuche, eine PIN zu raten zu-lässt, sollte eine PIN mindestens 4 (Vertrauensniveau normal), 5 (Vertrauensniveau substantiell) bzw. 6 (Vertrauensniveau hoch) dezimale Stellen haben (vgl. [AIS 20/31]).
 
-**Anforderung** : _Der TAN-Generator muss individuell sein, d. h. Generatoren unterschiedlicher Inhaber sind nicht gegeneinander austauschbar;_ 
+Bewertung:
 
-_Der Generator (Faktor Besitz, z. B. eine Chipkarte) ist zur Erzeugung der TAN durch eine PIN oder Ähnliches (Faktor Wissen) geschützt._ 
+Begründung:
 
-**Bewertung** : 
+<!-- page: 17 -->
 
-**Begründung** : 
+# 4.4 Anforderungskatalog zum Authentisierungsmittel Biometrie
 
-## 4.9 Anforderungskatalog zum Authentisierungsmittel smsTAN 
+## 4.4.1 Spezifische Anforderung Bio1: Anforderungen an die Biometrie
 
-## 4.9.1 Spezifische Anforderung sms1: Registrierung der SIM 
+Referenz: 3.3.1 Authentisierungsmittel
 
-## **Referenz** : 4.3.2 smsTAN 
+Anforderung: Anforderungen aus Tabelle 3 in [TR-03107-1]: Eigenschaften von Authentisierungsfaktoren
 
-**Anforderung** : _Die Registrierung der SIM-Karte (bzw. genauer der Telefonnummer) auf das Konto des Bürgers bei der Behörde erfolgt in Verbindung mit einer Identifizierung des Bürgers mindestens auf Vertrauensniveau substantiell [...]._ 
+Bewertung:
 
-**Bewertung** : 
+Begründung:
 
-**Begründung** : 
+## 4.4.2 Spezifische Anforderung Bio2: Sicherheit Biometrie
 
-## 4.9.2 Spezifische Anforderung sms2: Displaysperre 
+Referenz: 3.3.1.3 Biometrie
 
-## **Referenz** : 4.3.2 smsTAN 
+Anforderung: Die Erfolgswahrscheinlichkeit für eine Überwindung der biometrischen Erkennung, ausgedrückt durch False Acceptance Rate, darf nicht wesentlich schlechter als die entsprechenden Vorgaben für den Sicherungsfaktor Wissen sein.
 
-**Anforderung** : _Das smsTAN-Verfahren bildet eine Zwei-Faktor-Authentisierung über die Telefonnummer (Faktor Besitz) und den Zugangscode (PIN, Geste – Faktor Wissen) des Mobiltelefons. Daher darf das Verfahren nur mit Mobiltelefonen benutzt werden, die einen eingeschalteten und wirksamen Mechanismus zur Zugangssperre haben. Alternativ kann die smsTAN in Verbindung mit einem anderen wissensbasierten Faktor eingesetzt werden, wobei Abschnitt 3.3.1.4 zu beachten ist._ 
+Bewertung:
 
-**Bewertung** : 
+Begründung:
 
-**Begründung** : 
+# 4.5 Anforderungskatalog zu Multi-Faktor Authentisierung
 
-## 4.9.3 Spezifische Anforderung sms3: Getrennter Kanal 
+## 4.5.1 Spezifische Anforderung MF1: Verknüpfung Sicherungsfaktoren
 
-## **Referenz** : 4.3.2 smsTAN 
+Referenz: 3.3.1.2 Wissen
 
-**Anforderung** : _Die primäre Verbindung zwischen Bürger und Behörde (d.h. die eigentliche Transaktion) erfolgt nicht über das Mobiltelefon, sondern über ein separates Endgerät und ein anderes Netzwerk._ 
+Anforderung: Bei Nutzung von Wissen in Kombination mit Besitz müssen beide Sicherungsfaktoren miteinander verknüpft sein, zum Beispiel die Benutzung einer PIN zur Freischaltung einer Chipkarte.
 
-## **Bewertung** : 
+Bewertung:
 
-## **Begründung** : 
+Begründung:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 4.5.2 Spezifische Anforderung MF2: Fehlschlagen eines Faktors
 
-21 
+Referenz: 3.3.1.4 Zwei-Faktor-Authentisierung
 
-4 Prüfobjektspezifische Module 
+Anforderung: [...] darf ein Angreifer das Fehlschlagen eines Authentisierungsversuchs nicht einem einzelnen Authentisierungsfaktor zuordnen können.
 
-## 4.10 Anforderungskatalog zur Reaktivierung 
+Bewertung:
 
-## 4.10.1 Spezifische Anforderung R1: Identifizierung 
+Begründung:
 
-**Referenz** : 3.4.2 Reaktivierung 
+## 4.5.3 Spezifische Anforderung MF3: Resistenz beider Faktoren
 
-**Anforderung** : _Für eine Rücknahme einer Sperrung – sofern vom System unterstützt – muss eine Identifizierung des Inhabers eines Authentisierungsmittels mindestens auf dem Vertrauensniveau des Authentisierungssystems erfolgen._ 
+Referenz: 3.3.1.4 Zwei-Faktor-Authentisierung
 
-**Bewertung** : 
+Anforderung: [...] dürfen nicht beide Faktoren gemeinsam durch einen einzelnen Angriff auf die Nutzerumgebung angreifbar sein.
 
-**Begründung** : 
+Bewertung:
 
-## 4.10.2 Spezifische Anforderung R2: Kompromittierung 
+Begründung:
 
-**Referenz** : 3.4.2 Reaktivierung 
+<!-- page: 18 -->
 
-**Anforderung** : _Es muss sichergestellt sein, dass die Sicherheit der Authentisierungsmittel nicht kompromittiert wurde._ 
+# 4.5.4 Spezifische Anforderung MF4: Ausgabe über getrennte Übermittlungswege
 
-**Bewertung** : 
+Referenz: 3.2.2 Ausgabe der Authentisierungsmittel
 
-**Begründung** : 
+Anforderung: Die Ausgabe für die Vertrauensniveaus substantiell/hoch muss so erfolgen, dass die beiden Sicherungsfaktoren [...] auf verschiedenen Übermittlungswegen ausgegeben werden. Diese Anforderung kann auch dadurch erfüllt werden, in dem die beiden Faktoren zeitlich getrennt auf gleichem Wege übermittelt werden, sofern sichergestellt ist, dass der erste Faktor den Inhaber erreicht hat, bevor der zweite übermittelt wird.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Bewertung:
 
-22 
+Begründung:
 
-Ergebnis der Prüfung 5 
+# 4.6 Anforderungskatalog zum Authentisierungsmittel eID
 
-## 5 Ergebnis der Prüfung 
+## 4.6.1 Spezifische Anforderung eID1: eID-Funktion
 
-Dieses Kapitel beinhaltet das Ergebnis der Prüfung sowie etwaige Anmerkungen und Auflagen, welche bei der Bewertung zu beachten sind. Die Bewertung ist anhand einer Zusammenfassung aller Teilbewertungen vorzunehmen. 
+Referenz: 4.1 Elektronischer Identitätsnachweis
 
-## 5.1 Vertrauensniveau des Prüfobjekts 
+Anforderung: Der elektronische Identitätsnachweis [...] ist für die Authentisierung auf hohem Vertrauensniveau geeignet. Dies gilt auch bei Einsatz des Pseudonyms (dienste- und kartenspezifische Kennung).
 
-Das Prüfobjekt hat folgendes Vertrauensniveau erreicht: _____________________ 
+Bewertung:
 
-## 5.2 Begründung 
+Begründung:
 
-Das Vertrauensniveau wird wie folgt begründet: _____________________________________________________ 
+# 4.7 Anforderungskatalog zum Authentisierungsmittel Softwaretoken
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 4.7.1 Spezifische Anforderung SW1: Schlüsselspeicherung
 
-23 
+Referenz: 4.2 Kryptographische Token
 
-6 Informationen zu den Prüfern 
+Anforderung: Es gelten die Anforderungen aus Abschnitt 3.7 [„Kryptographie“]. Die privaten kryptographischen Schlüssel dürfen nicht außerhalb des Tokens vorliegen (kein Key-Backup oder Key-Escrow).
 
-## 6 Informationen zu den Prüfern 
+Bewertung:
 
-Die Prüfung wurde durch die im Folgenden benannten Prüfer durchgeführt. Diese bestätigen durch ihre Unterschrift die Richtigkeit der im Dokument festgehaltenen Angaben. 
+Begründung:
 
-## **1. Prüfer** 
+## 4.7.2 Spezifische Anforderung SW2: Erzeugung und Löschung der Schlüssel
 
-_Name_ : 
+Referenz: 4.2 Kryptographische Token
 
-_Vorname_ : _Anschrift_ : 
+Anforderung: Sofern Schlüssel außerhalb des Tokens erzeugt werden, so muss dies in einer sicheren Umgebung erfolgen und die außerhalb des Tokens vorliegenden privaten Schlüssel vor Auslieferung des Tokens gelöscht werden.
 
-_Unterschrift_ : ____________________________ 
+Bewertung:
 
-## **2. Prüfer** 
+Begründung:
 
-_Name_ : 
+# 4.8 Anforderungskatalog zum Authentisierungsmittel OTP
 
-_Vorname_ : _Anschrift_ : 
+## 4.8.1 Spezifische Anforderung OTP1: TANs
 
-_Unterschrift_ : ____________________________ 
+Referenz: 4.3 One Time Passwords
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Anforderung: Diverse Anforderungen aus Abschnitt 4.3 von [TR-03107-1]
 
-24 
+<!-- page: 19 -->
 
-Anhang 7 
+Das Vertrauensniveau hoch kann grundsätzlich nur mit TAN-Verfahren erreicht werden, bei denen wesentliche Vorgangsdaten in die Erzeugung der TAN eingehen und dem Nutzer unabhängig von der primären Verbindung zwischen Bürger und vertrauenden Entität angezeigt werden.
 
-## 7 Anhang 
+Bewertung:
 
-## 7.1 Fragebogen zur allgemeinen Beschreibung des Authentisierungsverfahrens 
+Begründung:
 
-Dieser Prüfbericht bezieht sich auf eine konkrete Ausprägung des analysierten Authentisierungsverfahrens (nachfolgend Prüfobjekt). Dies bedeutet, dass das Ergebnis einen eindeutigen Bezug zu einem bestimmten Authentisierungsverfahren in einer bestimmten Konfiguration mitsamt dem zugehörigen E-GovernmentOnlinedienst hat. Insbesondere sind die Ergebnisse nicht notwendigerweise auf anderen Ausprägungen des Verfahrens, z. B. andere Versionsnummern oder Konfigurationen, übertragbar. 
+## 4.8.2 Spezifische Anforderung OTP2: TAN-Generatoren
 
-In diesem Fragebogen soll Ihr Authentisierungsverfahren eindeutig identifiziert werden. Die korrekte und ausführliche Beantwortung der Fragen ist essentiell, um weitere Nachfragen zu vermeiden. Um die Prüfung schnellstmöglich durchführen zu können, sollten Sie einen konkreten Ansprechpartner benennen, der für eine korrekte und zeitnahe Beantwortung der Fragen während der Prüfung zur Verfügung steht. 
+Referenz: 4.3.4 TAN-Generatoren
 
-## 7.1.1 Allgemeine Angaben 
+Anforderung: Der TAN-Generator muss individuell sein, d. h. Generatoren unterschiedlicher Inhaber sind nicht gegeneinander austauschbar;
 
-Zur Prüfung wird folgendes Authentisierungsverfahren angemeldet: 
+Der Generator (Faktor Besitz, z. B. eine Chipkarte) ist zur Erzeugung der TAN durch eine PIN oder Ähnliches (Faktor Wissen) geschützt.
 
-- Angaben zum Verfahrensbetreiber 
+Bewertung:
 
-__________________________________________________________________________________________________________ 
+Begründung:
 
-- Kontaktdaten des technischen Ansprechpartners 
+# 4.9 Anforderungskatalog zum Authentisierungsmittel smsTAN
 
-__________________________________________________________________________________________________________ 
+## 4.9.1 Spezifische Anforderung sms1: Registrierung der SIM
 
-- Name und Versionsnummer des Prüfobjekts (falls zutreffend) 
+Referenz: 4.3.2 smsTAN
 
-__________________________________________________________________________________________________________ 
+Anforderung: Die Registrierung der SIM-Karte (bzw. genauer der Telefonnummer) auf das Konto des Bürgers bei der Behörde erfolgt in Verbindung mit einer Identifizierung des Bürgers mindestens auf Vertrauensniveau substantiell [...].
 
-- Falls das Prüfobjekt aus mehreren Komponenten besteht, listen Sie bitte alle verwendeten Module hier auf 
+Bewertung:
 
-__________________________________________________________________________________________________________ 
+Begründung:
 
-__________________________________________________________________________________________________________ 
+## 4.9.2 Spezifische Anforderung sms2: Displaysperre
 
-__________________________________________________________________________________________________________ 
+Referenz: 4.3.2 smsTAN
 
-__________________________________________________________________________________________________________ 
+Anforderung: Das smsTAN-Verfahren bildet eine Zwei-Faktor-Authentisierung über die Telefonnummer (Faktor Besitz) und den Zugangscode (PIN, Geste – Faktor Wissen) des Mobiltelefons. Daher darf das Verfahren nur mit Mobiltelefonen benutzt werden, die einen eingeschalteten und wirksamen Mechanismus zur Zugangssperre haben. Alternativ kann die smsTAN in Verbindung mit einem anderen wissensbasierten Faktor eingesetzt werden, wobei Abschnitt 3.3.1.4 zu beachten ist.
 
-__________________________________________________________________________________________________________ 
+Bewertung:
 
-## 7.1.2 Zertifizierungen 
+Begründung:
 
-Falls das Prüfobjekt oder von diesem verwendete Bestandteile bereits zertifiziert wurden (Pentests, ISO, etc.), tragen Sie diese bitte im Folgendem ein. Fügen Sie Ihrer Antwort bitte die entsprechenden Nachweise bei. 
+## 4.9.3 Spezifische Anforderung sms3: Getrennter Kanal
 
-- Das Produkt besitzt folgende Zertifizierungen 
+Referenz: 4.3.2 smsTAN
 
-__________________________________________________________________________________________________________ 
+Anforderung: Die primäre Verbindung zwischen Bürger und Behörde (d.h. die eigentliche Transaktion) erfolgt nicht über das Mobiltelefon, sondern über ein separates Endgerät und ein anderes Netzwerk.
 
-__________________________________________________________________________________________________________ 
+Bewertung:
 
-__________________________________________________________________________________________________________ 
+Begründung:
 
-__________________________________________________________________________________________________________ 
+<!-- page: 20 -->
 
-__________________________________________________________________________________________________________ 
+# 4.10 Anforderungskatalog zur Reaktivierung
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 4.10.1 Spezifische Anforderung R1: Identifizierung
 
-25 
+Referenz: 3.4.2 Reaktivierung
 
-7 Anhang 
+Anforderung: Für eine Rücknahme einer Sperrung – sofern vom System unterstützt – muss eine Identifizierung des Inhabers eines Authentisierungsmittels mindestens auf dem Vertrauensniveau des Authentisierungssystems erfolgen.
 
-## 7.1.3 URLs bzw. Online-Verfügbarkeit 
+Bewertung:
 
-Die Prüfung bezieht sich auf ein Prüfobjekt, welches den Nutzern Zugriff auf Dienste im E-Government-Bereich anbietet und besitzt dementsprechend Onlineschnittstellen, die bei der Prüfung zu berücksichtigen sind. Bitte geben Sie sämtliche verwendeten URLs hier an. Falls es bei der Authentisierung zur Kommunikation mit externen Serverbetreibern kommt, geben sie bitte jeweils auch den jeweiligen Kommunikationspartner an. Beispiel: _https://egov.meindienst.de (Adresse für Nutzer), https://oauth.dienstleister.de (Adresse des Authentisierungsfaktors x)_ 
+Begründung:
 
-- Das Produkt steht unter folgenden URLs zur Verfügung 
+## 4.10.2 Spezifische Anforderung R2: Kompromittierung
 
-__________________________________________________________________________________________________________ 
+Referenz: 3.4.2 Reaktivierung
 
-__________________________________________________________________________________________________________ 
+Anforderung: Es muss sichergestellt sein, dass die Sicherheit der Authentisierungsmittel nicht kompromittiert wurde.
 
-__________________________________________________________________________________________________________ 
+Bewertung:
 
-__________________________________________________________________________________________________________ 
+Begründung:
 
-__________________________________________________________________________________________________________ 
+<!-- page: 21 -->
 
-## 7.1.4 Allgemeine Beschreibung des Prüfobjekts 
+# 5 Ergebnis der Prüfung
 
-Bitte liefern Sie eine Übersicht über das Prüfobjekt und seine Komponenten. Hierbei ist, neben einer textuellen Beschreibung, auch ein Ablaufdiagramm der drei Funktionen Enrolment, Authentisierung und Revozierung wichtig. Welche Mechanismen gemäß [TR-03107-1] werden dabei genutzt? Welche Authentisierungsfaktoren kommen in Ihrem Authentisierungsverfahren zum Einsatz? 
+Dieses Kapitel beinhaltet das Ergebnis der Prüfung sowie etwaige Anmerkungen und Auflagen, welche bei der Bewertung zu beachten sind. Die Bewertung ist anhand einer Zusammenfassung aller Teilbewertungen vorzunehmen.
 
-## 7.1.5 Angestrebtes Vertrauensniveau 
+## 5.1 Vertrauensniveau des Prüfobjekts
 
-Bitte legen Sie fest, für welches Vertrauensniveau Sie eine Prüfung Ihres Verfahrens anvisieren. Ohne Angaben kann das höchstmögliche Vertrauensniveau in der Prüfung ermittelt werden. Dies kann allerdings erheblichen zeitlichen und organisatorischen Zusatzaufwand verursachen. 
+Das Prüfobjekt hat folgendes Vertrauensniveau erreicht: ____
 
-_normal_ [  ] 
+## 5.2 Begründung
 
-## _substantiell_ [  ] 
+Das Vertrauensniveau wird wie folgt begründet: ____
 
-_hoch_ [  ] 
+<!-- page: 22 -->
 
-## 7.1.6 Auflistung der eingesetzten Protokolle 
+# 6 Informationen zu den Prüfern
 
-Bei einem Authentisierungsverfahren kommen meistens mehrere Protokolle zum Einsatz (z. B. TLS, SAML, Kerberos etc.). Um einen Überblick über die relevanten Protokolle zu geben, listen Sie bitte diese auf. Bitte ergänzen Sie nach Möglichkeit entsprechende Zusatzinformationen (z. B. SAML mit WebSSO-Profil). 
+Die Prüfung wurde durch die im Folgenden benannten Prüfer durchgeführt. Diese bestätigen durch ihre Unterschrift die Richtigkeit der im Dokument festgehaltenen Angaben.
 
-- Das Produkt verwendet folgende Protokolle 
+## 1. Prüfer
 
-__________________________________________________________________________________________________________ 
+Name:
 
-__________________________________________________________________________________________________________ 
+Vorname:
 
-__________________________________________________________________________________________________________ 
+Anschrift:
 
-__________________________________________________________________________________________________________ 
+Unterschrift: ____
 
-__________________________________________________________________________________________________________ 
+## 2. Prüfer
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Name:
 
-26 
+Vorname:
 
-Anhang 7 
+Anschrift:
 
-## 7.1.7 Festlegung des Authentisierungsmittels 
+Unterschrift: ____
 
-Falls Ihr Authentisierungsverfahren mehrere Authentisierungsmittel unterstützt (z. B. Benutzername/Passwort, Softwaretoken und Hardwaretoken), muss hier eine Festlegung getroffen werden, welches Mittel als Grundlage für die Bewertung gelten soll. Eine Feststellung des Sicherheitsniveaus bezieht sich dann genau auf dieses bestimmte Authentisierungsmittel. Sollten mehrere Authentisierungsmittel bewertet werden, so müssen separate Vertrauensniveaubewertungen durchgeführt werden. 
+<!-- page: 23 -->
 
-- Die Vertrauensniveaubewertung bezieht sich auf folgendes Authentisierungsmittel 
+# 7 Anhang
 
-__________________________________________________________________________________________________________ 
+## 7.1 Fragebogen zur allgemeinen Beschreibung des Authentisierungsverfahrens
 
-## 7.1.8 Nutzung von externen Stellen 
+Dieser Prüfbericht bezieht sich auf eine konkrete Ausprägung des analysierten Authentisierungsverfahrens (nachfolgend Prüfobjekt). Dies bedeutet, dass das Ergebnis einen eindeutigen Bezug zu einem bestimmten Authentisierungsverfahren in einer bestimmten Konfiguration mitsamt dem zugehörigen E-Government-Onlinedienst hat. Insbesondere sind die Ergebnisse nicht notwendigerweise auf anderen Ausprägungen des Verfahrens, z. B. andere Versionsnummern oder Konfigurationen, übertragbar.
 
-Die [TR-03107-1] berücksichtigt neben dem Inhaber des Authentisierungsmittels und der vertrauenden Entität auch weitere externe Stellen, die z. B. für Enrolment, Identitätsprüfung, Ausgabe der Authentisierungsmittel, Sicherung von Kommunikationsbeziehungen oder Speicherung von Daten zuständig sein können. Diese Stellen müssen vom Hersteller identifiziert und benannt werden. Im weiteren Verlauf der Vertrauensniveaufeststellung werden hierzu gesonderte Fragen gestellt. 
+In diesem Fragebogen soll Ihr Authentisierungsverfahren eindeutig identifiziert werden. Die korrekte und ausführliche Beantwortung der Fragen ist essentiell, um weitere Nachfragen zu vermeiden. Um die Prüfung schnellstmöglich durchführen zu können, sollten Sie einen konkreten Ansprechpartner benennen, der für eine korrekte und zeitnahe Beantwortung der Fragen während der Prüfung zur Verfügung steht.
 
-Bitte benennen Sie daher hier alle Stellen, die im Sinne der [TR-03107-1] relevant sind. 
+### 7.1.1 Allgemeine Angaben
 
-## 7.1.9 Reaktivierung 
+Zur Prüfung wird folgendes Authentisierungsverfahren angemeldet:
 
-Die [TR-03107-1] stellt besondere Anforderungen an die Rücknahme einer Sperrung. Sollte eine Rücknahme möglich sein, werden auch entsprechende Fragen für die Bewertung gestellt. Geben Sie bitte an, ob eine Reaktivierung in Ihrem Produkt vorgesehen ist. 
+• Angaben zum Verfahrensbetreiber
 
-Reaktivierung ist vorgesehen [  ] 
+• Kontaktdaten des technischen Ansprechpartners
 
-Reaktivierung ist nicht vorgesehen [  ] 
+• Name und Versionsnummer des Prüfobjekts (falls zutreffend)
 
-## 7.2 Prüfobjektbezogener Fragenkatalog 
+- Falls das Prüfobjekt aus mehreren Komponenten besteht, listen Sie bitte alle verwendeten Module hier auf
 
-Die Bewertung wird anhand der folgenden Fragen vorgenommen. 
+### 7.1.2 Zertifizierungen
 
-## 7.2.1 Generische Fragen 
+Falls das Prüfobjekt oder von diesem verwendete Bestandteile bereits zertifiziert wurden (Pentests, ISO, etc.), tragen Sie diese bitte im Folgendem ein. Fügen Sie Ihrer Antwort bitte die entsprechenden Nachweise bei.
 
-|7.2.1|Generische Fragen|
-|---|---|
-|**ID**|**Frage**|
-|G1<br>3.1|Liegt für die Identitätsprüfung eine Bewertung gemäß [TR-03147] vor? Wie lautet ggf. das Ender-<br>gebnis dieser Bewertung?|
-|||
-|G2<br>3.2|Mit welchen Verfahren wird sichergestellt, dass verwendete Authentisierungsmittel nur an die da-<br>für berechtigten Nutzer ausgegeben werden?<br>Falls keine Ausgabe des Authentisierungsmittels seitens des Prüfings erfolgt, sondern stattdessen<br>ein beim Benutzer bereits vorhandenes Authentisierungsmittel verwendet wird, wie erfolgt die Bin-<br>dung des Authentisierungsmittels an den Nutzer?|
-|||
-|G3<br>3.3|_Nur relevant, falls das Vertrauensniveau hoch angestrebt wird_<br>Ist eine explizite Aktivierung eines oder mehrerer der Authentisierungsmittel erforderlich? Falls ja,<br>wie ist diese Aktivierung jeweils ausgestaltet?|
+• Das Produkt besitzt folgende Zertifizierungen
 
+<!-- page: 24 -->
 
+## 7.1.3 URLs bzw. Online-Verfügbarkeit
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Die Prüfung bezieht sich auf ein Prüfobjekt, welches den Nutzern Zugriff auf Dienste im E-Government-Bereich anbietet und besitzt dementsprechend Onlineschnittstellen, die bei der Prüfung zu berücksichtigen sind. Bitte geben Sie sämtliche verwendeten URLs hier an. Falls es bei der Authentisierung zur Kommunikation mit externen Serverbetreibern kommt, geben sie bitte jeweils auch den jeweiligen Kommunikationspartner an. Beispiel: https://egov.meindienst.de (Adresse für Nutzer), https://oauth.dienstleister.de (Adresse des Authentisierungsfaktors x)
 
-27 
+• Das Produkt steht unter folgenden URLs zur Verfügung
 
-7 Anhang 
+## 7.1.4 Allgemeine Beschreibung des Prüfobjekts
 
-|||
-|---|---|
-|G4<br>3.4|Wie werden dem Authentisierungsmittelinhaber Geschäftsbedingungen sowie notwendige Verhal-<br>tensregeln zum Umgang mit den Authentisierungsmitteln übermittelt?|
-|||
-|G5<br>3.5|Wie werden alle betroffenen Stellen und Authentisierungsmittelinhaber über Änderungen im Um-<br>gang mit den Authentisierungsmitteln oder notwendigen Verhaltensregeln informiert? Bitte be-<br>nennen Sie dabei insbesondere, ob die Benachrichtigung aktiv erfolgt, oder die Stellen sich selbst<br>regelmäßig informieren müssen.|
-|||
-|G6<br>3.6|Gegen welches Angriffspotential (_enhanced-basic_,_moderate_oder_high_gemäß [CC] / [CEM]) ist das<br>eingesetzte Authentisierungsprotokoll geschützt? Wurden für kryptographische Verfahren entspre-<br>chende Sicherheitsbeweise durchgeführt?|
-|||
-||Wenn keine Nachweise zum Schutzniveau vorliegen, muss eine Beschreibung des Authentisie-<br>rungsprotokolls zur Verfügung gestellt werden. Diese soll ausreichend detailliert sein, damit der<br>Prüfer eine Einschätzung selbstständig vornehmen kann. Z. B. können hierfür weitere Dokumente<br>angegeben werden, die das Authentisierungsprotokoll technisch beschreiben. Sollten zudem noch<br>Sicherheitsbeweise existieren, so sollen diese ebenfalls angegeben werden.|
-|||
-|G7<br>3.7|Welche der eingesetzten Mechanismen / Protokolle verwenden Forward Secrecy? Legen Sie ggf. dar,<br>ob Forward Secrecy garantiert oder nur optional ist.|
-|||
-|G8<br>3.8|_Nur relevant, falls Vertrauensniveau substantiell oder hoch angestrebt wird_<br>Wie kann das von Ihnen eingesetzte Authentisierungsprotokoll nachweisen, dass sich die Authenti-<br>sierungsmittel im Augenblick der Authentisierung unter Kontrolle des Nutzers befnden? Wird die-<br>ser Nachweis für jede Authentisierung neu erzeugt?|
-|||
-|G9<br>3.9|Wie kann ein Nutzer sein Authentisierungsmittel bei Bedarf (z. B. im Falle der Kompromittierung<br>oder Verlust) sperren? Bitte machen Sie eine genaue Angabe zu allen vorgesehenen Sperrmöglich-<br>keiten. Ist für die Sperrung das Authentisierungsmittel erforderlich (z. B. für das Anmelden am Self-<br>Service)?|
-|||
-||Wie viel Zeit wird für eine effektive Sperrung eines Authentisierungsmittels nach der Sperrmel-<br>dung durch den Nutzer maximal benötigt? Nach [TR-03107-1], „_eine Sperrung ist effektiv zu dem_<br>_Zeitpunkt, an dem die Sperrinformation für vertrauende Entitäten zur Verfügung steht._“|
-|||
-||Bitte wählen Sie, zu welchen Zeiten die Sperrung durch den Nutzer möglich ist:<br>•<br>[  ] während der üblichen Geschäftszeiten (bitte Zeiten angeben)<br>•<br>[  ] jederzeit<br>•<br>[  ] jederzeit und allgemein bekannt (z. B. unmittelbar auf der Online-Präsenz des Dienstes er-<br>sichtlich)|
-|||
+Bitte liefern Sie eine Übersicht über das Prüfobjekt und seine Komponenten. Hierbei ist, neben einer textuellen Beschreibung, auch ein Ablaufdiagramm der drei Funktionen Enrolment, Authentisierung und Revo- zierung wichtig. Welche Mechanismen gemäß [TR-03107-1] werden dabei genutzt? Welche Authentisierungsfaktoren kommen in Ihrem Authentisierungsverfahren zum Einsatz?
 
+## 7.1.5 Angestrebtes Vertrauensniveau
 
+Bitte legen Sie fest, für welches Vertrauensniveau Sie eine Prüfung Ihres Verfahrens anvisieren. Ohne Angaben kann das höchstmögliche Vertrauensniveau in der Prüfung ermittelt werden. Dies kann allerdings erheblichen zeitlichen und organisatorischen Zusatzaufwand verursachen.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+normal [ ]
 
-28 
+substantiell [ ]
 
-Anhang 7 
+hoch [ ]
 
-|G10<br>3.10|Wie werden die Möglichkeiten zur Übermittlung der Sperrmeldung den Nutzern von Authentisie-<br>rungsmitteln bekannt gemacht? Mit Hilfe von welchen öffentlichen Kommunikationswegen wer-<br>den die Sperrmöglichkeiten bekannt gemacht?|
-|---|---|
-|||
-|G11<br>3.11|Wie erlangt der Vertrauensdienst Kenntnis davon, dass der Nutzer nicht mehr zum Besitz des Au-<br>thentisierungsmittels berechtigt ist oder sich seine relevanten / authentisierten Identitätsattribute<br>ändern?|
-|||
-||Welche Identitätsattribute werden zu einer Identität erfasst? Bitte geben Sie eine Liste mit allen<br>durch den Dienst erfassten Identitätsattributen und markieren Sie dabei, welche davon den mini-<br>malen konstanten Datensatz für eine Identität darstellen.|
-|||
-||Was passiert, wenn sich mindestens eines der Identitätsattribute ändert, das zum minimalen kon-<br>stanten Datensatz gehört?|
-|||
-|G12<br>3.12|Wie ist die Kommunikation zwischen den beteiligten Stellen gesichert? Bitte die Protokolle benen-<br>nen, z. B. TLS mit oder ohne Client-Authentisierung|
-|||
-|G13<br>3.13|Erläutern Sie die kryptographischen Mechanismen, Algorithmen, Schlüssellängen, Cipher Suites<br>etc., die Sie einsetzen. Listen Sie diese nach Schnittstellen (URL angeben) bzw. Kommunikationsbe-<br>ziehungen und auf allen Ebenen (Transport/Inhalt) eingesetzten kryptografschen Mechanismen<br>gegliedert auf. Sofern die Verfahren gemäß Technischen Richtlinien des BSI formuliert sind, geben<br>Sie diese zusätzlich an und schlüsseln Sie die Algorithmen in vergleichbarer Weise auf.|
-|||
-|G14<br>3.14|Wie werden die privaten kryptographischen Schlüssel aller Entitäten gespeichert? Benennen Sie<br>hierbei insbesondere auch die relevanten Zertifzierungen der verwendeten Komponenten.|
-|||
-||Wie wird sichergestellt, dass Auslesen, Kopieren oder unberechtigtes Nutzen von privaten Schlüs-<br>seln nicht möglich ist?|
-|||
-||Werden einzelne, zur Aufewahrung privater Schlüssel genutzte Komponenten in geschützten Um-<br>gebungen (entsprechend [ISO27001]) betrieben? Falls ja, geben Sie bitte an, welche Komponenten<br>dies sind und in welcher Umgebung sich diese jeweils befnden.|
-|||
-|G15<br>3.15|Wie werden die öffentlichen Schlüssel, die für die Authentifzierung genutzt werden, gegen Mani-<br>pulation geschützt? Benennen Sie hierbei insbesondere auch die relevanten Zertifzierungen der<br>zur Aufewahrung genutzten Komponenten.|
-|||
+## 7.1.6 Auflistung der eingesetzten Protokolle
 
+Bei einem Authentisierungsverfahren kommen meistens mehrere Protokolle zum Einsatz (z. B. TLS, SAML, Kerberos etc.). Um einen Überblick über die relevanten Protokolle zu geben, listen Sie bitte diese auf. Bitte ergänzen Sie nach Möglichkeit entsprechende Zusatzinformationen (z. B. SAML mit WebSSO-Profil).
 
+• Das Produkt verwendet folgende Protokolle
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 25 -->
 
-29 
+## 7.1.7 Festlegung des Authentisierungsmittels
 
-7 Anhang 
+Falls Ihr Authentisierungsverfahren mehrere Authentisierungsmittel unterstützt (z. B. Benutzername/Passwort, Softwaretoken und Hardwaretoken), muss hier eine Festlegung getroffen werden, welches Mittel als Grundlage für die Bewertung gelten soll. Eine Feststellung des Sicherheitsniveaus bezieht sich dann genau auf dieses bestimmte Authentisierungsmittel. Sollten mehrere Authentisierungsmittel bewertet werden, so müssen separate Vertrauensniveaubewertungen durchgeführt werden.
 
-||Werden einzelne, zur Aufewahrung öffentlicher Schlüssel genutzte Komponenten in geschützten<br>Umgebungen (entsprechend [ISO27001]) betrieben? Falls ja, geben Sie bitte an welche Komponen-<br>ten dies sind und in welcher Umgebung sich diese jeweils befnden.|
-|---|---|
-|||
-|G16<br>3.16|Bitte beschreiben Sie in wie fern Ihr Authentisierungsverfahren modularisiert und konfgurierbar<br>ist, sodass die kryptographischen Verfahren neuen kryptographischen Erkenntnissen angepasst<br>werden können (z. B. Austausch von Schlüsseln, Austausch kryptographischer Primitiven und die<br>Erhöhung von Schlüssellängen)? Bitte listen Sie auf, welche Parameter genau angepasst werden<br>können (TLS Version, Cipher Suites, Elliptische Kurven, Hashalgorithmen, Schlüssellängen, xmlenc,<br>xmldsig etc.). Sollten Sie externe Kryptografebibliotheken einsetzen, listen Sie diese hier bitte auf.|
-|||
-|G17<br>3.17|Gibt es spezielle Anforderungen an die Client-Systeme der Nutzer, welche Technischen Richtlinien<br>oder Empfehlungen des BSI widersprechen (insbesondere den unterhttps://www.bsi-fuer-<br>buerger.de/BSIFB/DE/Empfehlungen/empfehlungen_node.htmlbereitgestellten Empfehlungen)?<br>Bitte benennen Sie sämtliche notwendige Abweichungen. Benennen Sie bitte weiterhin, welche<br>Empfehlungen des BSI dabei berücksichtigt wurden (z. B. aktive Firewall, aktueller Virusscanner,<br>letzte Sicherheitsupdates etc.)|
-|||
-|G18<br>3.18|Wird der Inhaber des Authentisierungsmittels gegenüber dem Diensteanbieter eindeutig identif-<br>ziert? Falls ja, wie ist die Eindeutigkeit sichergestellt?|
-|||
-|G19<br>3.19|Falls bei Ihrem Verfahren eine eindeutige Kennung verwendet wird, wie wird diese geschützt, so-<br>dass diese gegenüber Dritten nicht zugänglich ist?|
-|||
-|G20<br>3.20|Wie wird sichergestellt, dass die Identifzierungen des Dienstes eindeutig einer bestimmten Session<br>zugeordnet werden und auch nur dort gültig sind? Über welche organisatorische/technische/kryp-<br>tographische Mechanismen fndet die Bindung statt? Beschreiben Sie diese (inklusive Algorithmen,<br>Schlüssellängen etc.).|
-|||
-|G21<br>3.21|Wie fndet die Bindung der übertragenen Identität bzw. eines vorangegangenen Identifzierungs-<br>prozesses an den Sitzungskontext statt? Wird die Identität einer Person eindeutig einer bestimmten<br>Session zugeordnet? Wie wird sichergestellt, dass sie auch nur dort gültig ist? Über welche techni-<br>sche/kryptographische Mechanismen fndet die Bindung statt? Beschreiben Sie diese (inklusive Al-<br>gorithmen, Schlüssellängen etc.).|
-|||
-|G22<br>3.22|_Nur relevant, falls datenschutzrechtlich relevante ID-Attribute übertragen werden._<br>Wie wird sichergestellt, dass Identitätsattribute erst nach erfolgter Freigabe durch den Nutzer über-<br>mittelt werden?|
+• Die Vertrauensniveaubewertung bezieht sich auf folgendes Authentisierungsmittel
 
+## 7.1.8 Nutzung von externen Stellen
 
+Die [TR-03107-1] berücksichtigt neben dem Inhaber des Authentisierungsmittels und der vertrauenden Entität auch weitere externe Stellen, die z. B. für Enrolment, Identitätsprüfung, Ausgabe der Authentisierungsmittel, Sicherung von Kommunikationsbeziehungen oder Speicherung von Daten zuständig sein können. Diese Stellen müssen vom Hersteller identifiziert und benannt werden. Im weiteren Verlauf der Vertrauensniveaufeststellung werden hierzu gesonderte Fragen gestellt.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Bitte benennen Sie daher hier alle Stellen, die im Sinne der [TR-03107-1] relevant sind.
 
-30 
+## 7.1.9 Reaktivierung
 
-Anhang 7 
+Die [TR-03107-1] stellt besondere Anforderungen an die Rücknahme einer Sperrung. Sollte eine Rücknahme möglich sein, werden auch entsprechende Fragen für die Bewertung gestellt. Geben Sie bitte an, ob eine Reaktivierung in Ihrem Produkt vorgesehen ist.
 
-|||
-|---|---|
-|||
-|||
-|G23<br>3.23|Wie erfolgt eine Identifzierung des Dienstes gegenüber dem Nutzer bevor sich dieser authentisiert?|
-|||
-|G25<br>3.25|Gegen welches Angriffspotential (_enhanced-basic_,_moderate_oder_high_gemäß [CC] / [CEM]) sind die<br>eingesetzten Authentisierungsmittel geschützt? Bitte für jedes zum Einsatz kommende Authenti-<br>sierungsmittel benennen und begründen.|
-|||
+Reaktivierung ist vorgesehen [ ]
 
+Reaktivierung ist nicht vorgesehen [ ]
 
+## 7.2 Prüfobjektbezogener Fragenkatalog
 
-## Tabelle 2: Generische Fragen 
+Die Bewertung wird anhand der folgenden Fragen vorgenommen.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 7.2.1 Generische Fragen
 
-31 
+<table><tr><td>ID</td><td>Frage</td></tr><tr><td>G1</td><td>Liegt für die Identitätsprüfung eine Bewertung gemäß [TR-03147] vor? Wie lautet ggf. das Endergebnis dieser Bewertung?</td></tr><tr><td>3.1</td><td></td></tr><tr><td>G2</td><td>Mit welchen Verfahren wird sichergestellt, dass verwendete Authentisierungsmittel nur an die dafür berechtigten Nutzer ausgegeben werden?</td></tr><tr><td>3.2</td><td>Falls keine Ausgabe des Authentisierungsmittels seitens des Prüflings erfolgt, sondern stattdessen ein beim Benutzer bereits vorhandenes Authentisierungsmittel verwendet wird, wie erfolgt die Bindung des Authentisierungsmittels an den Nutzer?</td></tr><tr><td>G3</td><td>Nur relevant, falls das Vertrauensniveau hoch angestrebt wird</td></tr><tr><td>3.3</td><td>Ist eine explizite Aktivierung eines oder mehrerer der Authentisierungsmittel erforderlich? Falls ja, wie ist diese Aktivierung jeweils ausgestaltet?</td></tr></table>
 
-7 Anhang 
+<!-- page: 26 -->
 
-## 7.2.2 Fragen zu Stellen 
+<table><tr><td></td><td></td></tr><tr><td>G4</td><td>Wie werden dem Authentisierungsmittelinhaber Geschäftsbedingungen sowie notwendige Verhaltensregeln zum Umgang mit den Authentisierungsmitteln übermittelt?</td></tr><tr><td>3.4</td><td></td></tr><tr><td>G5</td><td>Wie werden alle betroffenen Stellen und Authentisierungsmittelinhaber über Änderungen im Umgang mit den Authentisierungsmitteln oder notwendigen Verhaltensregeln informiert? Bitte benennen Sie dabei insbesondere, ob die Benachrichtigung aktiv erfolgt, oder die Stellen sich selbst regelmäßig informieren müssen.</td></tr><tr><td>3.5</td><td></td></tr><tr><td>G6</td><td>Gegen welches Angriffspotential (enhanced-basic, moderate oder high gemäß [CC] / [CEM]) ist das eingesetzte Authentisierungsprotokoll geschützt? Wurden für kryptographische Verfahren entsprechende Sicherheitsbeweise durchgeführt?</td></tr><tr><td>3.6</td><td></td></tr><tr><td></td><td>Wenn keine Nachweise zum Schutzniveau vorliegen, muss eine Beschreibung des Authentisierungsprotokolls zur Verfügung gestellt werden. Diese soll ausreichend detailliert sein, damit der Prüfer eine Einschätzung selbstständig vornehmen kann. Z. B. können hierfür weitere Dokumente angegeben werden, die das Authentisierungsprotokoll technisch beschreiben. Sollten zudem noch Sicherheitsbeweise existieren, so sollen diese ebenfalls angegeben werden.</td></tr><tr><td>G7</td><td>Welche der eingesetzten Mechanismen / Protokolle verwenden Forward Secrecy? Legen Sie ggf. dar, ob Forward Secrecy garantiert oder nur optional ist.</td></tr><tr><td>3.7</td><td></td></tr><tr><td>G8</td><td>Nur relevant, falls Vertrauensniveau substantiell oder hoch angestrebt wird</td></tr><tr><td>3.8</td><td>Wie kann das von Ihnen eingesetzte Authentisierungsprotokoll nachweisen, dass sich die Authentisierungsmittel im Augenblick der Authentisierung unter Kontrolle des Nutzers befinden? Wird dieser Nachweis für jede Authentisierung neu erzeugt?</td></tr><tr><td></td><td></td></tr><tr><td>G9</td><td>Wie kann ein Nutzer sein Authentisierungsmittel bei Bedarf (z. B. im Falle der Kompromittierung oder Verlust) sperren? Bitte machen Sie eine genaue Angabe zu allen vorgesehenen Sperrmöglichkeiten. Ist für die Sperrung das Authentisierungsmittel erforderlich (z. B. für das Anmelden am Self-Service)?</td></tr><tr><td></td><td></td></tr><tr><td></td><td>Wie viel Zeit wird für eine effektive Sperrung eines Authentisierungsmittels nach der Sperrmeldung durch den Nutzer maximal benötigt? Nach [TR-03107-1], „eine Sperrung ist effektiv zu dem Zeitpunkt, an dem die Sperrinformation für vertrauende Entitäten zur Verfügung steht.“</td></tr><tr><td></td><td></td></tr><tr><td></td><td>Bitte wählen Sie, zu welchen Zeiten die Sperrung durch den Nutzer möglich ist:• [ ] während der üblichen Geschäftszeiten (bitte Zeiten angeben)• [ ] jederzeit• [ ] jederzeit und allgemein bekannt (z. B. unmittelbar auf der Online-Präsenz des Dienstes ersichtlich)</td></tr></table>
 
-|7.2.2|Fragen zu Stellen|Fragen zu Stellen|
-|---|---|---|
-|**ID**|**Frage**||
-|S1<br>4.1.1|Bitte benennen Sie alle weiteren Stellen, die mit folgenden Aufgaben in Ihrem Authentisierungs-<br>verfahren betraut sind:<br>•<br>Enrolment<br>•<br>Identitätsprüfung<br>•<br>Ausgabe der Authentisierungsmittel<br>•<br>Sicherung von Kommunikationsbeziehungen<br>•<br>Speicherung von Daten<br>•<br>Andere relevanten Stellen<br>Bitte beachten Sie, dass für die Beantwortung dieser Frage nur externe Stellen relevant sind, also<br>solche, die nicht dem Vertrauensdienstanbieter selbst angehören.||
-||**ID**|**Stelle**|
-||1||
+<!-- page: 27 -->
 
+<table><tr><td>G10</td><td>Wie werden die Möglichkeiten zur Übermittlung der Sperrmeldung den Nutzern von Authentisierungsmitteln bekannt gemacht? Mit Hilfe von welchen öffentlichen Kommunikationswegen werden die Sperrmöglichkeiten bekannt gemacht?</td></tr><tr><td>3.10</td><td></td></tr><tr><td>G11</td><td>Wie erlangt der Vertrauensdienst Kenntnis davon, dass der Nutzer nicht mehr zum Besitz des Authentisierungsmittels berechtigt ist oder sich seine relevanten / authentisierten Identitätsattribute ändern?</td></tr><tr><td>3.11</td><td></td></tr><tr><td></td><td>Welche Identitätsattribute werden zu einer Identität erfasst? Bitte geben Sie eine Liste mit allen durch den Dienst erfassten Identitätsattribute und markieren Sie dabei, welche davon den minimalen konstanten Datensatz für eine Identität darstellen.</td></tr><tr><td></td><td>Was passiert, wenn sich mindestens eines der Identitätsattribute ändert, das zum minimalen konstanten Datensatz gehört?</td></tr><tr><td>G12</td><td>Wie ist die Kommunikation zwischen den beteiligten Stellen gesichert? Bitte die Protokolle benennen, z. B. TLS mit oder ohne Client-Authentisierung</td></tr><tr><td>3.12</td><td></td></tr><tr><td>G13</td><td>Erläutern Sie die kryptographischen Mechanismen, Algorithmen, Schlüssellängen, Cipher Suites etc., die Sie einsetzen. Listen Sie diese nach Schnittstellen (URL angeben) bzw. Kommunikationsbeziehungen und auf allen Ebenen (Transport/Inhalt) eingesetzten kryptografischen Mechanismen gegliedert auf. Sofern die Verfahren gemäß Technischen Richtlinien des BSI formuliert sind, geben Sie diese zusätzlich an und schlüsseln Sie die Algorithmen in vergleichbarer Weise auf.</td></tr><tr><td></td><td></td></tr><tr><td>G14</td><td>Wie werden die privaten kryptographischen Schlüssel aller Entitäten gespeichert? Benennen Sie hierbei insbesondere auch die relevanten Zertifizierungen der verwendeten Komponenten.</td></tr><tr><td>3.14</td><td></td></tr><tr><td></td><td>Wie wird sichergestellt, dass Auslesen, Kopieren oder unberechtigtes Nutzen von privaten Schlüsseln nicht möglich ist?</td></tr><tr><td></td><td></td></tr><tr><td></td><td>Werden einzelne, zur Aufbewahrung privater Schlüssel genutzte Komponenten in geschützten Umgebungen (entsprechend [ISO27001]) betrieben? Falls ja, geben Sie bitte an, welche Komponenten dies sind und in welcher Umgebung sich diese jeweils befinden.</td></tr><tr><td></td><td></td></tr><tr><td>G15</td><td>Wie werden die öffentlichen Schlüssel, die für die Authentifizierung genutzt werden, gegen Manipulation geschützt? Benennen Sie hierbei insbesondere auch die relevanten Zertifizierungen der zur Aufbewahrung genutzten Komponenten.</td></tr><tr><td>3.15</td><td></td></tr></table>
 
+<!-- page: 28 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td></td><td>Werden einzelne, zur Aufbewahrung öffentlicher Schlüssel genutzte Komponenten in geschützten Umgebungen (entsprechend [ISO27001]) betrieben? Falls ja, geben Sie bitte an welche Komponenten dies sind und in welcher Umgebung sich diese jeweils befinden.</td></tr><tr><td></td><td></td></tr><tr><td>G16</td><td>Bitte beschreiben Sie in wie fern Ihr Authentisierungsverfahren modularisiert und konfigurierbar ist, sodass die kryptographischen Verfahren neuen kryptographischen Erkenntnissen angepasst werden können (z. B. Austausch von Schlüsseln, Austausch kryptographischer Primitiven und die Erhöhung von Schlüssellängen)? Bitte listen Sie auf, welche Parameter genau angepasst werden können (TLS Version, Cipher Suites, Elliptische Kurven, Hashalgorithmen, Schlüssellängen, xmlenc, xmldsig etc.). Sollten Sie externe Kryptografiebibliotheken einsetzen, listen Sie diese hier bitte auf.</td></tr><tr><td>G17</td><td>Gibt es spezielle Anforderungen an die Client-Systeme der Nutzer, welche Technischen Richtlinien oder Empfehlungen des BSI widersprechen (insbesondere den unter https://www.bsi-fuer-buerger.de/BSIFB/DE/Empfehlungen/empfehlungen_node.html bereitgestellten Empfehlungen)? Bitte benennen Sie sämtliche notwendige Abweichungen. Benennen Sie bitte weiterhin, welche Empfehlungen des BSI dabei berücksichtigt wurden (z. B. aktive Firewall, aktueller Virusscanner, letzte Sicherheitsupdates etc.)</td></tr><tr><td></td><td></td></tr><tr><td>G18</td><td>Wird der Inhaber des Authentisierungsmittels gegenüber dem Diensteanbieter eindeutig identifiziert? Falls ja, wie ist die Eindeutigkeit sichergestellt?</td></tr><tr><td>3.18</td><td></td></tr><tr><td></td><td></td></tr><tr><td>G19</td><td>Falls bei Ihrem Verfahren eine eindeutige Kennung verwendet wird, wie wird diese geschützt, so-dass diese gegenüber Dritten nicht zugänglich ist?</td></tr><tr><td>3.19</td><td></td></tr><tr><td>G20</td><td>Wie wird sichergestellt, dass die Identifizierungen des Dienstes eindeutig einer bestimmten Session zugeordnet werden und auch nur dort gültig sind? Über welche organisatorische/technische/kryptographische Mechanismen findet die Bindung statt? Beschreiben Sie diese (inklusive Algorithmen, Schlüssellängen etc.).</td></tr><tr><td></td><td></td></tr><tr><td>G21</td><td>Wie findet die Bindung der übertragenen Identität bzw. eines vorangegangenen Identifizierungs-prozesses an den Sitzungskontext statt? Wird die Identität einer Person eindeutig einer bestimmten Session zugeordnet? Wie wird sichergestellt, dass sie auch nur dort gültig ist? Über welche techni-sche/kryptographische Mechanismen findet die Bindung statt? Beschreiben Sie diese (inklusive Al-gorithmen, Schlüssellängen etc.).</td></tr><tr><td></td><td></td></tr><tr><td>G22</td><td>Nur relevant, falls datenschutzrechtlich relevante ID-Attribute übertragen werden.</td></tr><tr><td>3.22</td><td>Wie wird sichergestellt, dass Identitätsattribute erst nach erfolgter Freigabe durch den Nutzer über-mittelt werden?</td></tr></table>
 
-32 
+<!-- page: 29 -->
 
-Anhang 7 
+<table><tr><td></td><td></td></tr><tr><td rowspan="2"></td><td></td></tr><tr><td></td></tr><tr><td>G23</td><td>Wie erfolgt eine Identifizierung des Dienstes gegenüber dem Nutzer bevor sich dieser authentisiert?</td></tr><tr><td>3.23</td><td></td></tr><tr><td>G25</td><td>Gegen welches Angriffspotential (enhanced-basic, moderate oder high gemäß [CC] / [CEM]) sind die eingesetzten Authentisierungsmittel geschützt? Bitte für jedes zum Einsatz kommende Authentisierungsmittel benennen und begründen.</td></tr><tr><td>3.25</td><td></td></tr></table>
 
-Bitte für jede der genannten Stellen, für welche die jeweilige Aussage zutrifft, die ihr zugeordnete ID eintragen: 
+Tabelle 2: Generische Fragen
 
-- Die Stelle ist eine Behörde oder juristische Person 
+<!-- page: 30 -->
 
-______________________________________________________________________________________________ 
+# 7.2.2 Fragen zu Stellen
 
-- Die Stelle ist rechtlich befugt, ihre Aufgabe wahrzunehmen 
+<table><tr><td>ID</td><td>Frage</td></tr><tr><td>S1</td><td>Bitte benennen Sie alle weiteren Stellen, die mit folgenden Aufgaben in Ihrem Authentisierungsverfahren betraut sind:</td></tr><tr><td>4.1.1</td><td>EnrolmentIdentitätsprüfungAusgabe der AuthentisierungsmittelSicherung von KommunikationsbeziehungenSpeicherung von DatenAndere relevanten StellenBitte beachten Sie, dass für die Beantwortung dieser Frage nur externe Stellen relevant sind, also solche, die nicht dem Vertrauensdienstanbieter selbst angehören.</td></tr><tr><td>ID</td><td>Stelle</td></tr><tr><td>1</td><td></td></tr></table>
 
-______________________________________________________________________________________________ 
+<!-- page: 31 -->
 
-- Die Stelle stellt für ihre Aufgabe ein Regelwerk auf und hält dieses ein. Bitte benennen Sie das Dokument und die aktuell gültige Versionsnummer. Besteht seitens der Stelle die Möglichkeit, dem Prüfer Einsicht in das Dokument zu gewähren (ggf. in gekürzter Form)? 
+Bitte für jede der genannten Stellen, für welche die jeweilige Aussage zutrifft, die ihr zugeordnete ID eintragen:
 
-______________________________________________________________________________________________ 
+• Die Stelle ist eine Behörde oder juristische Person
 
-- Die Stelle ist organisatorisch und technisch in der Lage, ihre Aufgaben auf Basis des Regelwerks wahrzunehmen 
+• Die Stelle ist rechtlich befugt, ihre Aufgabe wahrzunehmen
 
-______________________________________________________________________________________________ 
+- Die Stelle stellt für ihre Aufgabe ein Regelwerk auf und hält dieses ein. Bitte benennen Sie das Dokument und die aktuell gültige Versionsnummer. Besteht seitens der Stelle die Möglichkeit, dem Prüfer Einsicht in das Dokument zu gewähren (ggf. in gekürzter Form)?
 
-- Sämtliche anwendbare Technischen Richtlinien des BSI und relevante Standards werden durch die Stelle eingehalten. Dies betrifft insbesondere die Einhaltung der Vorgaben von [TR-02102] / [TR-03116] sowie die anwendbaren Module des IT-Grundschutzes 
+• Die Stelle ist organisatorisch und technisch in der Lage, ihre Aufgaben auf Basis des Regelwerks wahrzunehmen
 
-______________________________________________________________________________________________ 
+- Sämtliche anwendbare Technischen Richtlinien des BSI und relevante Standards werden durch die Stelle eingehalten. Dies betrifft insbesondere die Einhaltung der Vorgaben von [TR-02102] / [TR-03116] sowie die anwendbaren Module des IT-Grundschutzes
 
-- Die Stelle hat genügend Ressourcen für die Erfüllung ihrer Aufgaben und ggf. für die Übernahme der sich aus den Aufgaben ergebender Haftung 
+• Die Stelle hat genügend Ressourcen für die Erfüllung ihrer Aufgaben und ggf. für die Übernahme der sich aus den Aufgaben ergebender Haftung
 
-______________________________________________________________________________________________ 
+• Die Stelle greift zur Erfüllung Ihrer Aufgaben auf externe Dritte zurück. Sind diese Dritten dem eigentlichen Dienst bekannt und erreichen sie mindestens das gleiche Vertrauensniveau?
 
-- Die Stelle greift zur Erfüllung Ihrer Aufgaben auf externe Dritte zurück. Sind diese Dritten dem eigentlichen Dienst bekannt und erreichen sie mindestens das gleiche Vertrauensniveau? 
+- Die Stelle ist gemäß IT-Grundschutz [BSI100-2] oder [ISO27001] zertifiziert. Die Zertifizierung erstreckt sich über sämtliche für die Tätigkeit in Ihrem Authentisierungsverfahren relevanten Systeme und Komponenten
 
-______________________________________________________________________________________________ 
+- Falls die Stelle nicht selbst eine Behörde ist: ist sie behördlich für die wahrgenommene Aufgabe nach geltenden Gesetzen / Prozessen anerkannt? Durch welche Behörde?
 
-- Die Stelle ist gemäß IT-Grundschutz [BSI100-2] oder [ISO27001] zertifiziert. Die Zertifizierung erstreckt sich über sämtliche für die Tätigkeit in Ihrem Authentisierungsverfahren relevanten Systeme und Komponenten 
+Tabelle 3: Fragen zu Stellen
 
-______________________________________________________________________________________________ 
+<!-- page: 32 -->
 
-- Falls die Stelle nicht selbst eine Behörde ist: ist sie behördlich für die wahrgenommene Aufgabe nach geltenden Gesetzen / Prozessen anerkannt? Durch welche Behörde? 
+# 7.2.3 Fragen zum Authentisierungsmittel Besitz
 
-______________________________________________________________________________________________ 
+<table><tr><td>ID</td><td>Frage</td></tr><tr><td>B1</td><td>Wie kann der berechtigte Inhaber nach Erhalt erkennen, ob das Sicherungsmittel unberechtigt benutzt wurde?</td></tr><tr><td>4.2.1</td><td></td></tr><tr><td>B2</td><td>Nicht relevant für Softwaretoken</td></tr><tr><td rowspan="9">4.2.2</td><td>Wie wird die Einmaligkeit und Nicht-Kopierbarkeit des Besitzes sichergestellt?</td></tr><tr><td>Wie wird der Inhaber darauf hingewiesen, dass er den Besitz nicht weitergeben darf?</td></tr><tr><td>Nicht relevant für Softwaretoken</td></tr><tr><td>Wie wird verifiziert, ob der Besitz unter physischer Kontrolle des Inhabers ist?</td></tr><tr><td>Wie wird der Inhaber darauf hingewiesen, dass der Besitz nur zur Authentisierung genutzt werden darf?</td></tr><tr><td>Wie wird ein Verlust des Besitzes erkannt?</td></tr><tr><td>Ist eine Missbrauchserkennung realisiert? Falls ja: wie?</td></tr><tr><td>Ist eine Sperrung über ein eindeutiges Merkmal des Besitzes möglich? Falls ja: wie?</td></tr><tr><td>Ist die Ausstellung eines neuen Besitztokens als Ersatz für ein gesperrtes Authentisierungsmittel möglich?</td></tr><tr><td>B3</td><td>Nur relevant, falls das Vertrauensniveau hoch angestrebt wird</td></tr><tr><td rowspan="2">4.2.3</td><td>Wie kann der Inhaber des Authentisierungsmittels sicherstellen, dass der Besitztoken nur für eine intendierte Authentisierung aktiviert wird?</td></tr><tr><td></td></tr></table>
 
-Tabelle 3: Fragen zu Stellen 
+Tabelle 4: Fragen zum Authentisierungsmittel Besitz
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# 7.2.4 Fragen zum Authentisierungsmittel Wissen
 
-33 
+<table><tr><td>ID</td><td>Frage</td></tr><tr><td>W1</td><td>Wie kann der berechtigte Inhaber nach Erhalt erkennen, ob das Sicherungsmittel unberechtigt von einem Dritten eingesehen wurde?</td></tr><tr><td>4.3.1</td><td></td></tr></table>
 
-7 Anhang 
+<!-- page: 33 -->
 
-## 7.2.3 Fragen zum Authentisierungsmittel Besitz 
+<table><tr><td rowspan="3"></td><td>Wie werden diese Erkennungsmerkmale für eine unberechtigte Kenntnisnahme an den Inhaber kommuniziert?</td></tr><tr><td></td></tr><tr><td>Wie wird der Inhaber über die auf seiner Seite notwendigen Schritte hingewiesen, falls eine unberechtigte Kenntnisnahme des Wissens festgestellt wird?</td></tr><tr><td rowspan="11">W2 4.3.2</td><td>Wie wird sichergestellt, dass das Wissen nur dem Inhaber und ggf. der verifizierenden Entität bekannt ist?</td></tr><tr><td></td></tr><tr><td>Wird das Wissen zu irgendeinem Zeitpunkt ungesichert übertragen oder gespeichert?</td></tr><tr><td>Können die Mitarbeiter oder Dienstleister des Verfahrensbetreibers einen Zugriff auf ungesichertes Wissen erhalten?</td></tr><tr><td></td></tr><tr><td>Wie wird der Inhaber darauf hingewiesen, dass das Wissen nicht weitergegeben werden darf?</td></tr><tr><td></td></tr><tr><td>Wie wird der Inhaber darauf hingewiesen, dass das Wissen nur zur Authentisierung genutzt werden darf?</td></tr><tr><td></td></tr><tr><td>Wie wird der Inhaber darauf hingewiesen, dass der gleiche Wissens-Token nicht noch für andere Dienste verwendet werden darf?</td></tr><tr><td></td></tr><tr><td>Wird der Inhaber darauf hingewiesen, dass er den Wissens-Token nicht aufschreiben oder in der Cloud speichern soll? Gibt es besondere Ausnahmen, die erlauben, das Wissen aufzuschreiben?</td></tr><tr><td></td></tr><tr><td></td><td>Ist eine Missbrauchserkennung realisiert? Falls ja, wie?</td></tr><tr><td></td><td></td></tr><tr><td></td><td>Ist Sperren des zugehörigen Accounts (bei entfernter Verifikation durch Server) bzw. Besitzes (bei lokaler Verifikation durch Besitztoken) bei Missbrauchsverdacht möglich?</td></tr><tr><td></td><td></td></tr><tr><td></td><td>Ist Setzen eines neuen Passworts / einer neuen PIN als Ersatz für gesperrtes Passwort / PIN möglich?</td></tr><tr><td></td><td></td></tr><tr><td>W3</td><td>Diese Anforderung gilt nur für Passwort-basierte Sicherungsfaktoren.</td></tr><tr><td>4.3.3</td><td>Nur bei Nutzung von Wissen als alleinigem Sicherungsfaktor: Wie sind die Anforderungen aus Maßnahme M 2.11 „Regelung des Passwortgebrauchs“ der IT-Grundschutz-Kataloge des BSI (siehe [BSI-GS]) auf Diensteseite umgesetzt? Wie werden die durch den Nutzer beeinflussbaren Regelungen forciert?</td></tr></table>
 
-|7.2.3|Fragen zum Authentisierungsmittel Besitz|
-|---|---|
-|**ID**|**Frage**|
-|B1<br>4.2.1|Wie kann der berechtigte Inhaber nach Erhalt erkennen, ob das Sicherungsmittel unberechtigt be-<br>nutzt wurde?|
-|||
-|B2<br>4.2.2|_Nicht relevant für Softwaretoken_<br>Wie wird die Einmaligkeit und Nicht-Kopierbarkeit des Besitzes sichergestellt?|
-|||
-||Wie wird der Inhaber darauf hingewiesen, dass er den Besitz nicht weitergeben darf?|
-|||
-||_Nicht relevant für Softwaretoken_<br>Wie wird verifziert, ob der Besitz unter physischer Kontrolle des Inhabers ist?|
-|||
-||Wie wird der Inhaber darauf hingewiesen, dass der Besitz nur zur Authentisierung genutzt werden<br>darf?|
-|||
-||Wie wird ein Verlust des Besitzes erkannt?|
-|||
-||Ist eine Missbrauchserkennung realisiert? Falls ja: wie?|
-|||
-||Ist eine Sperrung über ein eindeutiges Merkmal des Besitzes möglich? Falls ja: wie?|
-|||
-||Ist die Ausstellung eines neuen Besitztokens als Ersatz für ein gesperrtes Authentisierungsmittel<br>möglich?|
-|||
-|B3<br>4.2.3|_Nur relevant, falls das Vertrauensniveau hoch angestrebt wird_<br>Wie kann der Inhaber des Authentisierungsmittels sicherstellen, dass der Besitztoken nur für eine<br>intendierte Authentisierung aktiviert wird?|
-|||
+<!-- page: 34 -->
 
+<table><tr><td>W4</td><td>Ist ein Fehlbedienungszähler implementiert? Wie viele Versuche lässt er zu? Wie viele Stellen hat das Passwort/die PIN mindestens? Welcher Zeichensatz ist erlaubt?</td></tr><tr><td>4.3.4</td><td></td></tr><tr><td></td><td>Wenn kein Fehlbedienungszähler vorhanden ist, welcher andere wirksamer Schutz ist gegen Brute-Force Angriffe implementiert?</td></tr><tr><td></td><td></td></tr></table>
 
+Tabelle 5: Fragen zum Authentisierungsmittel Wissen
 
-Tabelle 4: Fragen zum Authentisierungsmittel Besitz 
+7.2.5 Fragen zum Authentisierungsmittel Biometrie
 
-## 7.2.4 Fragen zum Authentisierungsmittel Wissen 
+<table><tr><td>ID</td><td>Frage</td></tr><tr><td>Bio1</td><td>Wird Lebenderkennung bei Authentisierung durchgeführt? Falls ja, wie?</td></tr><tr><td rowspan="5">4.4.1</td><td></td></tr><tr><td>Wird das biometrische Merkmal ausschließlich für die Authentisierung verwendet?</td></tr><tr><td></td></tr><tr><td>Ist eine Missbrauchserkennung realisiert? Falls ja, wie?</td></tr><tr><td></td></tr><tr><td rowspan="3"></td><td>Ist Sperren des zugehörigen Accounts (bei entfernter Verifikation durch Server) bzw. Besitzes (bei lokaler Verifikation durch Besitztoken) möglich?</td></tr><tr><td></td></tr><tr><td>Wie ist eine Registrierung und Nutzung eines anderen biometrischen Merkmals als Ersatz für ein gesperrtes Merkmal realisiert?</td></tr><tr><td></td><td></td></tr><tr><td>Bio2</td><td>Bitte benennen Sie die ermittelte False Acceptance Rate. Wie wurden diese ermittelt?</td></tr><tr><td>4.4.2</td><td></td></tr></table>
 
-|7.2.4|Fragen zum Authentisierungsmittel Wissen|
-|---|---|
-|**ID**|**Frage**|
-|W1<br>4.3.1|Wie kann der berechtigte Inhaber nach Erhalt erkennen, ob das Sicherungsmittel unberechtigt von<br>einem Dritten eingesehen wurde?|
-|||
+Tabelle 6: Fragen zum Authentisierungsmittel Biometrie
 
+# 7.2.6 Fragen zur Multi-Faktor Authentisierung
 
+Nur relevant, falls die Vertrauensniveaus substantiell oder hoch angestrebt werden.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>ID</td><td>Frage</td></tr><tr><td>MF1</td><td>Nur relevant, falls Wissen in Kombination mit Besitz verwendet wird. Sonst ist die Frage nicht anwendbar.</td></tr><tr><td>4.5.1</td><td>Wie sind die Sicherungsfaktoren miteinander verknüpft?</td></tr><tr><td>MF2</td><td>Wie wird sichergestellt, dass das Fehlschlagen eines Authentisierungsversuchs nicht einem einzelnen Authentisierungsfaktor zugeordnet werden kann?</td></tr><tr><td>4.5.2</td><td></td></tr><tr><td>MF3</td><td>Wie wird verhindert, dass bei einem einzelnen Angriff auf die Nutzerumgebung das gesamte Verfahren kompromittiert werden kann? Bitte berücksichtigen Sie bei Ihrer Antwort sowohl die Aufbe-</td></tr></table>
 
-34 
+<!-- page: 35 -->
 
-Anhang 7 
+<table><tr><td>4.5.3</td><td>wahrung der Faktoren, als auch deren Einsatz während des Authentisierungsvorgangs.</td></tr><tr><td>MF4</td><td>Auf welchen Übermittlungswegen werden dem Nutzer die Authentisierungsmittel bereitgestellt?</td></tr><tr><td>4.5.4</td><td>Bitte für jedes Authentisierungsmittel einzeln benennen.</td></tr></table>
 
-||Wie werden diese Erkennungsmerkmale für eine unberechtigte Kenntnisnahme an den Inhaber<br>kommuniziert?|
-|---|---|
-|||
-||Wie wird der Inhaber über die auf seiner Seite notwendigen Schritte hingewiesen, falls eine unbe-<br>rechtigte Kenntnisnahme des Wissens festgestellt wird?|
-|||
-|W2<br>4.3.2|Wie wird sichergestellt, dass das Wissen nur dem Inhaber und ggf. der verifzierenden Entität be-<br>kannt ist?|
-|||
-||Wird das Wissen zu irgendeinem Zeitpunkt ungesichert übertragen oder gespeichert?|
-|||
-||Können die Mitarbeiter oder Dienstleister des Verfahrensbetreibers einen Zugriff auf ungesichertes<br>Wissen erhalten?|
-|||
-||Wie wird der Inhaber darauf hingewiesen, dass das Wissen nicht weitergegeben werden darf?|
-|||
-||Wie wird der Inhaber darauf hingewiesen, dass das Wissen nur zur Authentisierung genutzt werden<br>darf?|
-|||
-||Wie wird der Inhaber darauf hingewiesen, dass der gleiche Wissens-Token nicht noch für andere<br>Dienste verwendet werden darf?|
-|||
-||Wird der Inhaber darauf hingewiesen, dass er den Wissens-Token nicht aufschreiben oder in der<br>Cloud speichern soll? Gibt es besondere Ausnahmen, die erlauben, das Wissen aufzuschreiben?|
-|||
-||Ist eine Missbrauchserkennung realisiert? Falls ja, wie?|
-|||
-||Ist Sperren des zugehörigen Accounts (bei entfernter Verifkation durch Server) bzw. Besitzes (bei<br>lokaler Verifkation durch Besitztoken) bei Missbrauchsverdacht möglich?|
-|||
-||Ist Setzen eines neuen Passworts / einer neuen PIN als Ersatz für gesperrtes Passwort / PIN mög-<br>lich?|
-|||
-|W3<br>4.3.3|_Diese Anforderung gilt nur für Passwort-basierte Sicherungsfaktoren._<br>Nur bei Nutzung von Wissen als alleinigem Sicherungsfaktor: Wie sind die Anforderungen aus<br>Maßnahme M 2.11 „Regelung des Passwortgebrauchs“ der IT-Grundschutz-Kataloge des BSI (siehe<br>[BSI-GS]) auf Diensteseite umgesetzt? Wie werden die durch den Nutzer beeinfussbaren Regelun-<br>gen forciert?|
-|||
+Tabelle 7: Fragen zur Multi-Faktor Authentisierung
 
+# 7.2.7 Fragen zum Authentisierungsmittel eID
 
+<table><tr><td>ID</td><td>Frage</td></tr><tr><td>eID1</td><td>Auf welche Art und Weise wird die eID-Funktion in Ihrem Prüfobjekt genutzt? Ist die Verwendung der eID-Funktion für jeden einzelnen Authentisierungsvorgang vorgesehen?</td></tr><tr><td>4.6.1</td><td></td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 8: Fragen zum Authentisierungsmittel eID
 
-35 
+# 7.2.8 Fragen zum Authentisierungsmittel Softwaretoken
 
-7 Anhang 
+<table><tr><td>ID</td><td>Frage</td></tr><tr><td>SW1</td><td>Liegen die privaten kryptographischen Schlüssel auch außerhalb des Tokens vor (beispielsweise für Key-Backup oder Key-Escrow)?</td></tr><tr><td>4.7.1</td><td></td></tr><tr><td></td><td>Wird der Nutzer darauf hingewiesen, dass er diese auch bei gegebenen technischen Möglichkeiten nicht extrahieren darf?</td></tr><tr><td></td><td>Welche Schlüsselableitungsfunktion wurde implementiert, um Brute-Force Angriffe abzuwehren? Welchen Rechenaufwand und Speicherplatz erfordert diese?</td></tr><tr><td></td><td>Wie werden die Benutzer verpflichtet, keine leicht zu erratenden Passwörter („Trivialpasswörter“) zu wählen? Bietet das System Hilfestellungen wie starke Passwörter gewählt werden können?</td></tr><tr><td></td><td>Wenn der Token auf dem Computersystem gespeichert wird, wie ist er vor Kopieren oder Export geschützt (z. B. Windows Zertifikatsspeicher, macOS Schlüsselbund)?</td></tr><tr><td></td><td>Werden bestimmte Anforderungen an die Nutzergruppen gestellt, die den Zugriff auf das Computersystem regeln?</td></tr><tr><td></td><td></td></tr></table>
 
-|W4<br>4.3.4|Ist ein Fehlbedienungszähler implementiert? Wie viele Versuche lässt er zu? Wie viele Stellen hat<br>das Passwort/die PIN mindestens? Welcher Zeichensatz ist erlaubt?|
-|---|---|
-|||
-||Wenn kein Fehlbedienungszähler vorhanden ist, welcher andere wirksamer Schutz ist gegen Brute-<br>Force Angriffe implementiert?|
-|||
+<!-- page: 36 -->
 
+<table><tr><td>ID</td><td>Frage</td></tr><tr><td>SW2</td><td>In welcher Umgebung wird das Schlüsselmaterial erzeugt? Sollte die Erzeugung außerhalb des Tokens erfolgen, wann werden die vorliegenden privaten Schlüssel gelöscht?</td></tr><tr><td>4.7.2</td><td></td></tr></table>
 
+Tabelle 9: Fragen zum Authentisierungsmittel Softwaretoken
 
-Tabelle 5: Fragen zum Authentisierungsmittel Wissen 
+7.2.9 Fragen zum Authentisierungsmittel OTP
 
-## 7.2.5 Fragen zum Authentisierungsmittel Biometrie 
+<table><tr><td>ID</td><td>Frage</td></tr><tr><td>OTP1</td><td>Wie werden die TANs generiert? Bitte beschreiben Sie insbesondere, wie und welche Vorgangsdaten in die Erzeugung der TAN eingehen. Wie werden diese dem Inhaber angezeigt?</td></tr><tr><td>4.8.1</td><td></td></tr><tr><td>OTP2</td><td>Nur relevant, falls die Vertrauensniveaus substantiell oder hoch angestrebt werden</td></tr><tr><td>4.8.2</td><td>Nicht anwendbar, falls keine TAN-Generatoren zum Einsatz kommen.</td></tr><tr><td></td><td>Falls TAN-Generatoren eingesetzt werden (z. B. ChipTAN): Sind diese individuell? D.h. wie lässt sich sicherstellen, dass die Generatoren unterschiedlicher Inhaber nicht gegeneinander austauschbar sind? Wie ist die Erzeugung der TAN geschützt (bspw. durch eine PIN)?</td></tr><tr><td></td><td></td></tr></table>
 
-|**ID**|**Frage**|
-|---|---|
-|Bio1<br>4.4.1|Wird Lebenderkennung bei Authentisierung durchgeführt? Falls ja, wie?|
-|||
-||Wird das biometrische Merkmal ausschließlich für die Authentisierung verwendet?|
-|||
-||Ist eine Missbrauchserkennung realisiert? Falls ja, wie?|
-|||
-||Ist Sperren des zugehörigen Accounts (bei entfernter Verifkation durch Server) bzw. Besitzes (bei<br>lokaler Verifkation durch Besitztoken) möglich?|
-|||
-||Wie ist eine Registrierung und Nutzung eines anderen biometrischen Merkmals als Ersatz für ein<br>gesperrtes Merkmal realisiert?|
-|||
-|Bio2<br>4.4.2|Bitte benennen Sie die ermittelte False Acceptance Rate. Wie wurden diese ermittelt?|
-|||
+Tabelle 10: Fragen zum Authentisierungsmittel OTP
 
+7.2.10 Fragen zum Authentisierungsmittel smsTAN
 
+<table><tr><td>ID</td><td>Frage</td></tr><tr><td>sms2</td><td>Nur relevant, falls das Vertrauensniveau substantiell angestrebt wird</td></tr><tr><td>4.9.2</td><td>Wie wird dem Benutzer mitgeteilt, dass das Prüfobjekt nur mit Mobiltelefonen benutzt werden darf, die einen eingeschalteten und wirksamen Mechanismus zur Zugangssperre haben? Wird ein weiterer Faktor Wissen zusätzlich eingesetzt?</td></tr><tr><td>sms3</td><td>Nur relevant, falls das Vertrauensniveau substantiell angestrebt wird</td></tr><tr><td>4.9.3</td><td>Wie wird sichergestellt, dass die primäre Verbindung zwischen Bürger und Behörde (d.h. die eigentliche Transaktion) nicht über das Mobiltelefon erfolgt, sondern über ein separates Endgerät und ein anderes Netzwerk? Wie wird dem Nutzer diese Notwendigkeit signalisiert?</td></tr><tr><td></td><td></td></tr></table>
 
-Tabelle 6: Fragen zum Authentisierungsmittel Biometrie 
+Tabelle 11: Fragen zum Authentisierungsmittel smsTAN
 
-## 7.2.6 Fragen zur Multi-Faktor Authentisierung 
+<!-- page: 37 -->
 
-_Nur relevant, falls die Vertrauensniveaus substantiell oder hoch angestrebt werden._ 
+# 7.2.11 Fragen zur Reaktivierung
 
-|**ID**|**Frage**|
-|---|---|
-|MF1<br>4.5.1|_Nur relevant, falls Wissen in Kombination mit Besitz verwendet wird. Sonst ist die Frage nicht anwend-_<br>_bar._<br>Wie sind die Sicherungsfaktoren miteinander verknüpft?|
-|||
-|MF2<br>4.5.2|Wie wird sichergestellt, dass das Fehlschlagen eines Authentisierungsversuchs nicht einem einzel-<br>nen Authentisierungsfaktor zugeordnet werden kann?|
-|||
-|MF3|Wie wird verhindert, dass bei einem einzelnen Angriff auf die Nutzerumgebung das gesamte Ver-<br>fahren kompromittiert werden kann? Bitte berücksichtigen Sie bei Ihrer Antwort sowohl die Aufe-|
+<table><tr><td>ID</td><td>Frage</td></tr><tr><td>R1</td><td>Wie findet die Identifizierung des Inhabers eines Authentisierungsmittels für eine Rücknahme einer Sperrung statt?</td></tr><tr><td>4.10.1</td><td></td></tr><tr><td>R2</td><td>Wie wird sichergestellt, dass die Sicherheit der Authentisierungsmittel vor oder während einer Sperrung nicht kompromittiert wurde?</td></tr><tr><td>4.10.2</td><td></td></tr></table>
 
+Tabelle 12: Fragen zur Reaktivierung
 
+<!-- page: 38 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Literaturverzeichnis
 
-36 
-
-Anhang 7 
-
-|4.5.3|wahrung der Faktoren, als auch deren Einsatz während des Authentisierungsvorgangs.|
-|---|---|
-|||
-|MF4<br>4.5.4|Auf welchen Übermittlungswegen werden dem Nutzer die Authentisierungsmittel bereitgestellt?<br>Bitte für jedes Authentisierungsmittel einzeln benennen.|
-|||
-
-
-
-Tabelle 7: Fragen zur Multi-Faktor Authentisierung 
-
-## 7.2.7 Fragen zum Authentisierungsmittel eID 
-
-|7.2.7|Fragen zum Authentisierungsmittel eID|
-|---|---|
-|**ID**|**Frage**|
-|eID1<br>4.6.1|Auf welche Art und Weise wird die eID-Funktion in Ihrem Prüfobjekt genutzt? Ist die Verwendung<br>der eID-Funktion für jeden einzelnen Authentisierungsvorgang vorgesehen?|
-|||
-
-
-
-Tabelle 8: Fragen zum Authentisierungsmittel eID 
-
-## 7.2.8 Fragen zum Authentisierungsmittel Softwaretoken 
-
-|7.2.8|Fragen zum Authentisierungsmittel Softwaretoken|
-|---|---|
-|**ID**|**Frage**|
-|SW1<br>4.7.1|Liegen die privaten kryptographischen Schlüssel auch außerhalb des Tokens vor (beispielsweise für<br>Key-Backup oder Key-Escrow)?|
-|||
-||Wird der Nutzer darauf hingewiesen, dass er diese auch bei gegebenen technischen Möglichkeiten<br>nicht extrahieren darf?|
-|||
-||Welche Schlüsselableitungsfunktion wurde implementiert, um Brute-Force Angriffe abzuwehren?<br>Welchen Rechenaufwand und Speicherplatz erfordert diese?|
-|||
-||Wie werden die Benutzer verpfichtet, keine leicht zu erratenden Passwörter („Trivialpasswörter“) zu<br>wählen? Bietet das System Hilfestellungen wie starke Passwörter gewählt werden können?|
-|||
-||Wenn der Token auf dem Computersystem gespeichert wird, wie ist er vor Kopieren oder Export ge-<br>schützt (z. B. Windows Zertifkatsspeicher, macOS Schlüsselbund)?|
-|||
-||Werden bestimmte Anforderungen an die Nutzergruppen gestellt, die den Zugriff auf das Compu-<br>tersystem regeln?|
-|||
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-37 
-
-7 Anhang 
-
-|**ID**|**Frage**|
-|---|---|
-|SW2<br>4.7.2|In welcher Umgebung wird das Schlüsselmaterial erzeugt? Sollte die Erzeugung außerhalb des To-<br>kens erfolgen, wann werden die vorliegenden privaten Schlüssel gelöscht?|
-|||
-
-
-
-## Tabelle 9: Fragen zum Authentisierungsmittel Softwaretoken 
-
-## 7.2.9 Fragen zum Authentisierungsmittel OTP 
-
-|7.2.9|Fragen zum Authentisierungsmittel OTP|
-|---|---|
-|**ID**|**Frage**|
-|OTP1<br>4.8.1|Wie werden die TANs generiert? Bitte beschreiben Sie insbesondere, wie und welche Vorgangsdaten<br>in die Erzeugung der TAN eingehen. Wie werden diese dem Inhaber angezeigt?|
-|||
-|OTP2<br>4.8.2|_Nur relevant, falls die Vertrauensniveaus substantiell oder hoch angestrebt werden_<br>_Nicht anwendbar, falls keine TAN-Generatoren zum Einsatz kommen._<br>Falls TAN-Generatoren eingesetzt werden (z. B. ChipTAN): Sind diese individuell? D.h. wie lässt sich<br>sicherstellen, dass die Generatoren unterschiedlicher Inhaber nicht gegeneinander austauschbar<br>sind? Wie ist die Erzeugung der TAN geschützt (bspw. durch eine PIN)?|
-|||
-
-
-
-## Tabelle 10: Fragen zum Authentisierungsmittel OTP 
-
-## 7.2.10 Fragen zum Authentisierungsmittel smsTAN 
-
-|**ID**|**Frage**|
-|---|---|
-|sms2<br>4.9.2|_Nur relevant, falls das Vertrauensniveau substantiell angestrebt wird_<br>Wie wird dem Benutzer mitgeteilt, dass das Prüfobjekt nur mit Mobiltelefonen benutzt werden darf,<br>die einen eingeschalteten und wirksamen Mechanismus zur Zugangssperre haben? Wird ein weite-<br>rer Faktor Wissen zusätzlich eingesetzt?|
-|||
-|sms3<br>4.9.3|_Nur relevant, falls das Vertrauensniveau substantiell angestrebt wird_<br>Wie wird sichergestellt, dass die primäre Verbindung zwischen Bürger und Behörde (d.h. die eigent-<br>liche Transaktion) nicht über das Mobiltelefon erfolgt, sondern über ein separates Endgerät und ein<br>anderes Netzwerk? Wie wird dem Nutzer diese Notwendigkeit signalisiert?|
-|||
-
-
-
-Tabelle 11: Fragen zum Authentisierungsmittel smsTAN 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-38 
-
-Anhang 7 
-
-## 7.2.11 Fragen zur Reaktivierung 
-
-|**ID**|**Frage**|
-|---|---|
-|R1<br>4.10.1|Wie fndet die Identifzierung des Inhabers eines Authentisierungsmittels für eine Rücknahme ei-<br>ner Sperrung statt?|
-|||
-|R2<br>4.10.2|Wie wird sichergestellt, dass die Sicherheit der Authentisierungsmittel vor oder während einer<br>Sperrung nicht kompromittiert wurde?|
-|||
-
-
-
-Tabelle 12: Fragen zur Reaktivierung 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-39 
-
-Literaturverzeichnis 
-
-## Literaturverzeichnis 
-
-- [AIS 20/31] BSI: AIS 20/31 -- A proposal for: Functionality classes for random number generators [Bew/TR-03107] BSI: Bewertung von Authentisierungslösungen gemäß TR-03107: Anwendungs- und Vorgehensbeschreibung Version 0.6 
-
-- [BSI-GS] BSI: IT-Grundschutz-Kataloge, https://www.bsi.bund.de/DE/Themen/ITGrundschutz/ ITGrundschutzKataloge/itgrundschutzkataloge_node.html 
-
-- [BSI100-2] BSI: BSI-Standard 100-2: IT-Grundschutz-Vorgehensweise [CC] CCRA: Common Criteria for Information Technology Security Evaluation 3.1 [CEM] CCMB: Common Methodologyfor Information TechnologySecurity Evaluation [ISO27001] ISO/IEC: ISO/IEC 27001: Information technology -- Security techniques -- Information security management systems -- Requirements 
-
-- [TR-02102] BSI: Technische Richtlinie TR-02102, Kryptographische Verfahren: Empfehlungen und Schlüssellängen 
-
-- [TR-03107-1] BSI: Technische Richtlinie TR-03107, Elektronische Identitäten und Vertrauensdienste im E-Government 
-
-- [TR-03107-1] BSI: Technische Richtlinie TR-03107-1, Elektronische Identitäten und Vertrauensdienste im E-Government 
-
-- [TR-03116] BSI: Technische Richtlinie TR-03116, Kryptographische Vorgaben für Projekte der Bundesregierung 
-
-- [TR-03147] BSI: Technische Richtlinie TR-03147, Vertrauensniveaubewertung von Verfahren zur Identitätsprüfung natürlicher Personen 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-40 
-
+<table><tr><td>[AIS 20/31]</td><td>BSI: AIS 20/31 -- A proposal for: Functionality classes for random number generators</td></tr><tr><td>[Bew/TR-03107]</td><td>BSI: Bewertung von Authentisierungslösungen gemäß TR-03107: Anwendungs- und Vorgehensbeschreibung Version 0.6</td></tr><tr><td>[BSI-GS]</td><td>BSI: IT-Grundschutz-Kataloge, https://www.bsi.bund.de/DE/Themen/ITGrundschutz/ITGrundschutzKataloge/itgrundschutzkataloge_node.html</td></tr><tr><td>[BSI100-2]</td><td>BSI: BSI-Standard 100-2: IT-Grundschutz-Vorgehensweise</td></tr><tr><td>[CC]</td><td>CCRA: Common Criteria for Information Technology Security Evaluation 3.1</td></tr><tr><td>[CEM]</td><td>CCMB: Common Methodology for Information Technology Security Evaluation</td></tr><tr><td>[ISO27001]</td><td>ISO/IEC: ISO/IEC 27001: Information technology -- Security techniques -- Information security management systems -- Requirements</td></tr><tr><td>[TR-02102]</td><td>BSI: Technische Richtlinie TR-02102, Kryptographische Verfahren: Empfehlungen und Schlüssellängen</td></tr><tr><td>[TR-03107-1]</td><td>BSI: Technische Richtlinie TR-03107, Elektronische Identitäten und Vertrauensdienste im E-Government</td></tr><tr><td>[TR-03107-1]</td><td>BSI: Technische Richtlinie TR-03107-1, Elektronische Identitäten und Vertrauensdienste im E-Government</td></tr><tr><td>[TR-03116]</td><td>BSI: Technische Richtlinie TR-03116, Kryptographische Vorgaben für Projekte der Bundesregierung</td></tr><tr><td>[TR-03147]</td><td>BSI: Technische Richtlinie TR-03147, Vertrauensniveaubewertung von Verfahren zur Identitätsprüfung natürlicher Personen</td></tr></table>

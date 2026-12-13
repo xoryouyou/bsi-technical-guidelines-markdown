@@ -1,233 +1,203 @@
-## BSI TR-03153-1 Anhang A 
+---
+source: "tr/TR-03153-1-Anhang-A_Version1-1-1.pdf"
+doc: "TR-03153-1-Anhang-A_Version1-1-1"
+pages: 9
+sha256: "e6f688d63c6318bb2940675b21bb7ce064c6094d469ab8dbc22dfd5c4a8f5373"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 1
+converted: 2026-12-06
+---
 
-## Technische Richtlinie BSI TR-03153 Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme 
+## Inhaltsverzeichnis
 
-Teil 1: Anforderungen an die Technische Sicherheitseinrichtung Anhang A - Zertifizierungsanforderungen 
+- [1.1 Schlüsselworte](#1-1-schl-sselworte)
+- [2.1 Übergangsfrist zur Verwendung der TR-03153 in Version 1.0.1](#2-1-bergangsfrist-zur-verwendung-der-tr-03153-in-version-1-0-1)
+- [2.1.5 Beschränkung der Laufzeit der Zertifikate](#2-1-5-beschr-nkung-der-laufzeit-der-zertifikate)
+- [3.1 Zu erbringende Konzepte](#3-1-zu-erbringende-konzepte)
+- [4 Zertifizierung der PKI](#4-zertifizierung-der-pki)
+- [4.1 Verwendbarkeitszeitraum der Übergangs-PKI](#4-1-verwendbarkeitszeitraum-der-bergangs-pki)
 
-Version 1.1.1 2023-12-19 
+<!-- page: 0 -->
 
-## Änderungshistorie 
+BSI TR-03153-1 Anhang A
 
-|Version|Datum|Beschreibung|
-|---|---|---|
-|1.1.0|2023-05-30|Initiale Version|
-|1.1.1|2023-12-19|Anpassung der Fristen, klarstellende Definitionen|
+# Technische Richtlinie BSI TR-03153 Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme
 
+Teil 1: Anforderungen an die Technische Sicherheitseinrichtung Anhang A - Zertifizierungsanforderungen
 
+Version 1.1.1
 
-Tabelle 1: Änderungshistorie 
+2023-12-19
 
-Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 53133 Bonn 
+![Figure](images/image_000000_cb4448f532e65011.png)
 
-E-Mail:  registrierkassen@bsi.bund.de 
+<!-- page: 1 -->
 
-Internet: https://www.bsi.bund.de 
+Änderungshistorie
 
-© Bundesamt für Sicherheit in der Informationstechnik 2023 
+<table><tr><td>Version</td><td>Datum</td><td>Beschreibung</td></tr><tr><td>1.1.0</td><td>2023-05-30</td><td>Initiale Version</td></tr><tr><td>1.1.1</td><td>2023-12-19</td><td>Anpassung der Fristen, klarstellende Definitionen</td></tr></table>
 
-Inhalt 
+Tabelle 1: Änderungshistorie
 
-## Inhalt 
+Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63
+53133 Bonn
 
-|Inhalt|Inhalt||
-|---|---|---|
-|**1**<br>**EINLEITUNG ....................................................................................................................................**||**4**|
-|**1.1**|**SCHLÜSSELWORTE**|**4**|
-|**2**<br>**KONFORMITÄTSZERTIFIZIERUNG DER TSE .......................................................................................**||**5**|
-|**2.1**|**ÜBERGANGSFRIST ZURVERWENDUNG DERTR-03153 INVERSION1.0.1**|**5**|
-|2.1.1|<br>LETZTMÖGLICHE INITIALEZERTIFIZIERUNG|5|
-|2.1.2|<br>LETZTMÖGLICHEREZERTIFIZIERUNG MIT FUNKTIONALENÄNDERUNGEN|5|
-|2.1.3|<br>REZERTIFIZIERUNGEN SICHERHEITSRELEVANTER UND FORMELLERNATUR|5|
-|2.1.4|<br>MAINTENANCE|5|
-|2.1.5|<br>BESCHRÄNKUNG DERLAUFZEIT DERZERTIFIKATE|6|
-|**3**<br>**SICHERHEITSZERTIFIZIERUNGEN DER TSE .........................................................................................**||**7**|
-|**3.1**|**ZU ERBRINGENDEKONZEPTE**|**7**|
-|**4**<br>**ZERTIFIZIERUNG DER PKI .................................................................................................................**||**8**|
-|**4.1**|**VERWENDBARKEITSZEITRAUM DERÜBERGANGS-PKI**|**8**|
-|**LITERATURVERZEICHNIS .........................................................................................................................**||**9**|
+E-Mail: registrierkassen@bsi.bund.de
 
+Internet: https://www.bsi.bund.de
 
+© Bundesamt für Sicherheit in der Informationstechnik 2023
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 2 -->
 
-3 
+# Inhalt
 
-1 Einleitung 
+1 EINLEITUNG......4
 
-## 1 Einleitung 
+1.1 SCHLÜSSELWORTE 4
 
-Dieses Dokument ist ein Anhang der Technischen Richtlinie [BSI TR-03153-1] und  konkretisiert deren Zertifizierungsanforderungen an Technische Sicherheitseinrichtungen. 
+2 KONFORMITÄTSZERTIFIZIERUNG DER TSE 5
 
-## 1.1 Schlüsselworte 
+2.1 ÜBERGANGSFRIST ZUR VERWENDUNG DER TR-03153 IN VERSION 1.0.1 5
 
-Anforderungen als Ausdruck normativer Festlegungen werden durch die in Großbuchstaben geschriebenen deutschen Schlüsselworte MUSS/MÜSSEN, DARF/DÜRFEN NICHT/KEINE, VERPFLICHTEND, SOLLTE/SOLLTEN, EMPFOHLEN, SOLLTE/SOLLTEN NICHT/KEINE, KANN/KÖNNEN/DARF/DÜRFEN, und OPTIONAL gekennzeichnet. 
+2.1.1 LETZTMÖGLICHE INITIALE ZERTIFIZIERUNG 5
 
-Die verwendeten Schlüsselworte sind auf Basis der folgenden Übersetzungstabelle gemäß [RFC 2119] zu interpretieren: 
+2.1.2 LETZTMÖGLICHE REZERTIFIZIERUNG MIT FUNKTIONALEN ÄNDERUNGEN 5
 
-|Deutsch|Englisch|
-|---|---|
-|MUSS / MÜSSEN|MUST|
-|DARF/DÜRFEN NICHT/KEINE|MUST NOT|
-|VERPFLICHTEND|REQUIRED|
-|SOLLTE / SOLLTEN|SHOULD|
-|SOLLTE/SOLLTEN NICHT/KEINE|SHOULD NOT|
-|EMPFOHLEN|RECOMMENDED|
-|KANN / KÖNNEN / DARF / DÜRFEN|MAY|
-|OPTIONAL|OPTIONAL|
+2.1.3 REZERTIFIZIERUNGEN SICHERHEITSRELEVANTER UND FORMELLER NATUR 5
 
+2.1.4 MAINTENANCE 5
 
+2.1.5 BESCHRÄNKUNG DER LAUFZEIT DER ZERTIFIKATE 6
 
-Tabelle 2 Schlüsselworte 
+3 SICHERHEITSZERTIFIZIERUNGEN DER TSE....7
 
-Bundesamt für Sicherheit in der Informationstechnik 
+3.1 ZU ERBRINGENDE KONZEPTE 7
 
-4 
+4 ZERTIFIZIERUNG DER PKI....8
 
-2 Konformitätszertifizierung der TSE 
+4.1 VERWENDBARKEITSZEITRAUM DER ÜBERGANGS-PKI 8
 
-## 2 Konformitätszertifizierung der TSE 
+LITERATURVERZEICHNIS....9
 
-## 2.1 Übergangsfrist zur Verwendung der TR-03153 in Version 1.0.1 
+<!-- page: 3 -->
 
-## 2.1.1 Letztmögliche initiale Zertifizierung 
+# 1 Einleitung
 
-Technische Sicherheitseinrichtung KÖNNEN grundsätzlich noch initial nach der Richtlinie [BSI TR-03153] in der Version 1.0.1, inklusive zugehöriger Ergänzungen, zertifiziert werden, wenn folgende Bedingungen erfüllt sind: 
+Dieses Dokument ist ein Anhang der Technischen Richtlinie [BSI TR-03153-1] und konkretisiert deren Zertifizierungsanforderungen an Technische Sicherheitseinrichtungen.
 
-- Der Antrag auf Zertifizierung MUSS vor dem 30.04.2024 erfolgreich durch das BSI angenommen worden sein. 
+## 1.1 Schlüsselworte
 
-- Der Zeitpunkt des Abschlusses der Zertifizierung DARF NICHT nach dem 30.04.2025 liegen.[1] 
+Anforderungen als Ausdruck normativer Festlegungen werden durch die in Großbuchstaben geschriebenen deutschen Schlüsselworte MUSS/MÜSSEN, DARF/DÜRFEN NICHT/KEINE, VERPFLICHTEND, SOLLTE/SOLLTEN, EMPFOHLEN, SOLLTE/SOLLTEN NICHT/KEINE, KANN/KÖNNEN/DARF/DÜRFEN, und OPTIONAL gekennzeichnet.
 
-## 2.1.2 Letztmögliche Rezertifizierung mit funktionalen Änderungen 
+Die verwendeten Schlüsselworte sind auf Basis der folgenden Übersetzungstabelle gemäß [RFC 2119] zu interpretieren:
 
-Technische Sicherheitseinrichtung mit funktionalen Änderungen gegenüber dem vorausgehenden Zertifizierungsverfahren KÖNNEN grundsätzlich noch nach der Richtlinie [BSI TR-03153] in der Version 1.0.1, inklusive zugehöriger Ergänzungen, rezertifiziert werden, wenn folgende Bedingungen erfüllt sind: 
+<table><tr><td>Deutsch</td><td>Englisch</td></tr><tr><td>MUSS / MÜSSEN</td><td>MUST</td></tr><tr><td>DARF/DÜRFEN NICHT/KEINE</td><td>MUST NOT</td></tr><tr><td>VERPFLICHTEND</td><td>REQUIRED</td></tr><tr><td>SOLLTE / SOLLTEN</td><td>SHOULD</td></tr><tr><td>SOLLTE/SOLLTEN NICHT/KEINE</td><td>SHOULD NOT</td></tr><tr><td>EMPFOHLEN</td><td>RECOMMENDED</td></tr><tr><td>KANN / KÖNNEN / DARF / DÜRFEN</td><td>MAY</td></tr><tr><td>OPTIONAL</td><td>OPTIONAL</td></tr></table>
 
-- Der Zeitpunkt des Abschlusses der Zertifizierung DARF NICHT nach dem 30.04.2025 liegen.[ 2] 
+Tabelle 2 Schlüsselworte
 
-## 2.1.3 Rezertifizierungen sicherheitsrelevanter und formeller Natur 
+<!-- page: 4 -->
 
-Technische Sicherheitseinrichtung mit reinen sicherheitsrelevanten und/oder formellen Änderungen gegenüber dem vorausgehenden Zertifizierungsverfahren KÖNNEN auch nach dem  30.04.2025 noch nach der Richtlinie [BSI TR-03153] in der Version 1.0.1, inklusive zugehöriger Ergänzungen, rezertifiziert werden, wenn folgende Bedingung erfüllt ist: 
+# 2 Konformitätszertifizierung der TSE
 
-- Im Vergleich zum vorherigen Zertifizierungsstand DÜRFEN KEINE Veränderungen durchgeführt worden sein, die nicht reine sicherheitsrelevante Verbesserungen oder rein formelle Änderungen darstellen. 
+## 2.1 Übergangsfrist zur Verwendung der TR-03153 in Version 1.0.1
 
-Sicherheitsrelevante Änderungen sind Änderungen, die rein dazu dienen, einen nicht tragbaren und zertifizierungsschädlichen bzw. zertifizierungsrelevanten Sicherheitsmangel zu beheben. 
+### 2.1.1 Letztmögliche initiale Zertifizierung
 
-Formelle Änderungen sind alle Änderungen, die Eigenschaften und Funktionalitäten der TSE im Gesamten und Einzelnen nicht abändern. Ein Beispiel wäre die Korrektur eines Tippfehlers. 
+Technische Sicherheitseinrichtung KÖNNEN grundsätzlich noch initial nach der Richtlinie [BSI TR-03153] in der Version 1.0.1, inklusive zugehöriger Ergänzungen, zertifiziert werden, wenn folgende Bedingungen erfüllt sind:
 
-Im Zweifelsfall sollte sich der Hersteller frühzeitig an das BSI zu wenden, um gemeinschaftlich zu erörtern, ob es sich bei den angestrebten Änderungen um solche sicherheitsrelevanter oder formeller Natur handelt. 
+- Der Antrag auf Zertifizierung MUSS vor dem 30.04.2024 erfolgreich durch das BSI angenommen worden sein.
 
-## 2.1.4 Maintenance 
+- Der Zeitpunkt des Abschlusses der Zertifizierung DARF NICHT nach dem 30.04.2025 liegen.$ ^{1} $
 
-Alle zeitlichen Limitierungen gelten analog zu den vorgenannten Einschränkungen der Rezertifizierungsvorgaben. 
+### 2.1.2 Letztmögliche Rezertifizierung mit funktionalen Änderungen
 
-1 In begründeten Ausnahmefällen kann das BSI Ausnahmen von dieser zeitlichen Frist erlauben 2 In begründeten Ausnahmefällen kann das BSI Ausnahmen von dieser zeitlichen Frist erlauben 
+Technische Sicherheitseinrichtung mit funktionalen Änderungen gegenüber dem vorausgehenden Zertifizierungsverfahren KÖNNEN grundsätzlich noch nach der Richtlinie [BSI TR-03153] in der Version 1.0.1, inklusive zugehöriger Ergänzungen, rezertifiziert werden, wenn folgende Bedingungen erfüllt sind:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- Der Zeitpunkt des Abschlusses der Zertifizierung DARF NICHT nach dem 30.04.2025 liegen.$ ^{2} $
 
-5 
+### 2.1.3 Rezertifizierungen sicherheitsrelevanter und formeller Natur
 
-2 Konformitätszertifizierung der TSE 
+Technische Sicherheitseinrichtung mit reinen sicherheitsrelevanten und/oder formellen Änderungen gegenüber dem vorausgehenden Zertifizierungsverfahren KÖNNEN auch nach dem 30.04.2025 noch nach der Richtlinie [BSI TR-03153] in der Version 1.0.1, inklusive zugehöriger Ergänzungen, rezertifiziert werden, wenn folgende Bedingung erfüllt ist:
 
-## 2.1.5 Beschränkung der Laufzeit der Zertifikate 
+- Im Vergleich zum vorherigen Zertifizierungsstand DÜRFEN KEINE Veränderungen durchgeführt worden sein, die nicht reine sicherheitsrelevante Verbesserungen oder rein formelle Änderungen darstellen.
 
-Ab dem  30.04.2025 sind keine Laufzeitverlängerungen durch Rezertifizierungs-Verfahren für nach der Technischen Richtlinie [BSI TR-03153] in der Version 1.0.1 zertifizierte Technische Sicherheitseinrichtungen mehr möglich. 
+Sicherheitsrelevante Änderungen sind Änderungen, die rein dazu dienen, einen nicht tragbaren und zertifizierungsschädlichen bzw. zertifizierungsrelevanten Sicherheitsmangel zu beheben.
 
-Mit jedem Rezertifizierungs-Verfahren nach der Richtlinie [BSI TR-03153] in der Version 1.0.1 wird das Gültigkeitsende des Zertifikats der Rezertifizierung höchstens auf das Laufzeitende des vorhergehenden Zertifikats terminiert. 
+Formelle Änderungen sind alle Änderungen, die Eigenschaften und Funktionalitäten der TSE im Gesamten und Einzelnen nicht abändern. Ein Beispiel wäre die Korrektur eines Tippfehlers.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Im Zweifelsfall sollte sich der Hersteller frühzeitig an das BSI zu wenden, um gemeinschaftlich zu erörtern, ob es sich bei den angestrebten Änderungen um solche sicherheitsrelevanter oder formeller Natur handelt.
 
-6 
+### 2.1.4 Maintenance
 
-3 Sicherheitszertifizierungen der TSE 
+Alle zeitlichen Limitierungen gelten analog zu den vorgenannten Einschränkungen der Rezertifizierungsvorgaben.
 
-## 3 Sicherheitszertifizierungen der TSE 
+$ ^{1} $  In begründeten Ausnahmefällen kann das BSI Ausnahmen von dieser zeitlichen Frist erlauben
 
-Die folgenden Anforderungen gelten für Technische Sicherheitseinrichtungen die nach der Technischen Richtlinie [BSI TR-03153-1] zertifiziert werden sollen. 
+$ ^{2} $  In begründeten Ausnahmefällen kann das BSI Ausnahmen von dieser zeitlichen Frist erlauben
 
-Das Sicherheitsmodul der Technischen Sicherheitseinrichtung MUSS nach den folgend genannten Common Criteria (CC) Schutzprofilen evaluiert und zertifiziert sein. 
+<!-- page: 5 -->
 
-- Die Sicherheitsmodulanwendung, welche von der Technischen Sicherheitseinrichtung genutzt wird, MUSS nach dem Schutzprofil [BSI-CC-PP-0105-V2] durch eine anerkannte Common-CriteriaZertifizierungsstelle gemäß SOGIS-MRA / CCRA[3] zertifiziert sein. 
+## 2.1.5 Beschränkung der Laufzeit der Zertifikate
 
-- Der Krypto-Kern (CSP), welcher von der Technischen Sicherheitseinrichtung genutzt wird, muss nach dem Schutzprofil [BSI-CC-PP-0104] in der Konfiguration nach dem Schutzprofil [BSI-CC-PP-0107] (Time Stamp Service and Audit) oder dem Schutzprofil [BSI-CC-PP-0108] (Time Stamp Service, Audit and Clustering) durch eine anerkannte Common-Criteria-Zertifizierungsstelle gemäß SOGIS-MRA zertifiziert sein. 
+Ab dem 30.04.2025 sind keine Laufzeitverlängerungen durch Rezertifizierungs-Verfahren für nach der Technischen Richtlinie [BSI TR-03153] in der Version 1.0.1 zertifizierte Technische Sicherheitseinrichtungen mehr möglich.
 
-Wird der Krypto-Kern (CSP-Einheit) in einem zentralen Rechenzentrum betrieben und kann der Betreiber des Rechenzentrums durch eine ISO/IEC 27001-Zertifizierung physikalisches und organisatorisches Sicherheitsniveau für das Rechenzentrum nachweisen, dann DARF das Sicherheitsmodul der Technischen Sicherheitseinrichtung abweichend von obigen Vorgaben nach den folgenden Common Criteria Schutzprofilen evaluiert und zertifiziert sein: 
+Mit jedem Rezertifizierungs-Verfahren nach der Richtlinie [BSI TR-03153] in der Version 1.0.1 wird das Gültigkeitssende des Zertifikats der Rezertifizierung höchstens auf das Laufzeitende des vorhergehenden Zertifikats terminiert.
 
-- Der Krypto-Kern (CSP), welcher in diesem Fall von der Technischen Sicherheitseinrichtung genutzt wird, MUSS nach dem Schutzprofil [BSI-CC-PP-0111] (CSP Light) in der Konfiguration nach dem Schutzprofil [BSI-CC-PP-0113] (Time Stamp Service, Audit and Clustering) zertifiziert sein. 
+<!-- page: 6 -->
 
-- In diesem Fall MUSS die Sicherheitsmodulanwendung (SMAERS) nach dem Schutzprofil [BSI-CC-PP0105-V2] zertifiziert sein. 
+# 3 Sicherheitszertifizierungen der TSE
 
-Die Plattform, auf der ein CSPL betrieben wird, MUSS über eines der folgenden Zertifikate verfügen: 
+Die folgenden Anforderungen gelten für Technische Sicherheitseinrichtungen die nach der Technischen Richtlinie [BSI TR-03153-1] zertifiziert werden sollen.
 
-- Ein Zertifikat nach ISO/IEC 19790 Level 3, oder alternativ, 
+Das Sicherheitsmodul der Technischen Sicherheitseinrichtung MUSS nach den folgend genannten Common Criteria (CC) Schutzprofilen evaluiert und zertifiziert sein.
 
-- für den Fall, dass sich der CSP-L gemäß der Definition nach dem Schutzprofil [CEN EN 419221-5] als lokale Client-Applikation innerhalb der Hardware-Appliance des CEN 419221-5-TOE befindet, ein Zertifikat nach dem Schutzprofil [CEN EN 419221-5] oder 
+- Die Sicherheitsmodulanwendung, welche von der Technischen Sicherheitseinrichtung genutzt wird, MUSS nach dem Schutzprofil [BSI-CC-PP-0105-V2] durch eine anerkannte Common-Criteria-Zertifizierungsstelle gemäß SOGIS-MRA / CCRA $ ^{3} $ zertifiziert sein.
 
-- ein vergleichbares Zertifikat in Abstimmung mit dem BSI. 
+- Der Krypto-Kern (CSP), welcher von der Technischen Sicherheitseinrichtung genutzt wird, muss nach dem Schutzprofil [BSI-CC-PP-0104] in der Konfiguration nach dem Schutzprofil [BSI-CC-PP-0107] (Time Stamp Service and Audit) oder dem Schutzprofil [BSI-CC-PP-0108] (Time Stamp Service, Audit and Clustering) durch eine anerkannte Common-Criteria-Zertifizierungsstelle gemäß SOGIS-MRA zertifiziert sein.
 
-## 3.1 Zu erbringende Konzepte 
+Wird der Krypto-Kern (CSP-Einheit) in einem zentralen Rechenzentrum betrieben und kann der Betreiber des Rechenzentrums durch eine ISO/IEC 27001-Zertifizierung physikalisches und organisatorisches Sicherheitsniveau für das Rechenzentrum nachweisen, dann DARF das Sicherheitsmodul der Technischen Sicherheitseinrichtung abweichend von obigen Vorgaben nach den folgenden Common Criteria Schutzprofilen evaluiert und zertifiziert sein:
 
-Die Eignung der folgend aufgeführten Konzepte der Schutzprofile MUSS nach dem Supporting Document [BSI-CC-SUP-SMA] durch die jeweilige Common Criteria-Prüfstelle, oder übergangsweise/ersatzweise durch das BSI, bestätigt worden sein: 
+- Der Krypto-Kern (CSP), welcher in diesem Fall von der Technischen Sicherheitseinrichtung genutzt wird, MUSS nach dem Schutzprofil [BSI-CC-PP-0111] (CSP Light) in der Konfiguration nach dem Schutzprofil [BSI-CC-PP-0113] (Time Stamp Service, Audit and Clustering) zertifiziert sein.
 
-- Provisionierungskonzept 
+- In diesem Fall MUSS die Sicherheitsmodulanwendung (SMAERS) nach dem Schutzprofil [BSI-CC-PP-0105-V2] zertifiziert sein.
 
-- Umgebungsschutzkonzept 
+Die Plattform, auf der ein CSPL betrieben wird, MUSS über eines der folgenden Zertifikate verfügen:
 
-- Updatekonzept 
+- Ein Zertifikat nach ISO/IEC 19790 Level 3, oder alternativ,
 
-- CSP-Konfigurationskonzept 
+- für den Fall, dass sich der CSP-L gemäß der Definition nach dem Schutzprofil [CEN EN 419221-5] als lokale Client-Applikation innerhalb der Hardware-Appliance des CEN 419221-5-TOE befindet, ein Zertifikat nach dem Schutzprofil [CEN EN 419221-5] oder
 
-- 3 zukünftig [CSA] 
+- ein vergleichbares Zertifikat in Abstimmung mit dem BSI.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 3.1 Zu erbringende Konzepte
 
-7 
+Die Eignung der folgend aufgeführten Konzepte der Schutzprofile MUSS nach dem Supporting Document [BSI-CC-SUP-SMA] durch die jeweilige Common Criteria-Prüfstelle, oder übergangsweise/ersatzweise durch das BSI, bestätigt worden sein:
 
-4 Zertifizierung der PKI 
+• Provisionierungskonzept
 
-## 4 Zertifizierung der PKI 
+• Umgebungsschutzkonzept
 
-## 4.1 Verwendbarkeitszeitraum der Übergangs-PKI 
+- Updatekonzept
 
-Entsprechend der Technischen Richtlinie [BSI TR-03153-1] KÖNNEN, unter den in der Richtlinie genannten Voraussetzungen, für einen begrenzten Zeitraum Zertifikate über öffentliche Schlüssel der Technischen Sicherheitseinrichtungen durch eine Übergangs-PKI ausgestellt werden. 
+• CSP-Konfigurationskonzept
 
-Das Ende des Übergangszeitraums wird auf den Ablauf des Jahres 2025 festgelegt. 
+$ ^{3} $  zukünftig [CSA]
 
-Ab diesem Zeitpunkt DÜRFEN durch eine Übergangs-PKI KEINE neuen Zertifikate über öffentliche Schlüssel von Technischen Sicherheitseinrichtungen ausgestellt werden. 
+<!-- page: 7 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 4 Zertifizierung der PKI
 
-8 
+## 4.1 Verwendbarkeitszeitraum der Übergangs-PKI
 
-4 Zertifizierung der PKI 
+Entsprechend der Technischen Richtlinie [BSI TR-03153-1] KÖNNEN, unter den in der Richtlinie genannten Voraussetzungen, für einen begrenzten Zeitraum Zertifikate über öffentliche Schlüssel der Technischen Sicherheitseinrichtungen durch eine Übergangs-PKI ausgestellt werden.
 
-## Literaturverzeichnis 
+Das Ende des Übergangszeitraums wird auf den Ablauf des Jahres 2025 festgelegt.
 
-BSI-CC-PP-0104 BSI: BSI-CC-PP-0104-2019 Protection Profile Cryptographic Service Provider (CSP) 
+Ab diesem Zeitpunkt DÜRFEN durch eine Übergangs-PKI KEINE neuen Zertifikate über öffentliche Schlüssel von Technischen Sicherheitseinrichtungen ausgestellt werden.
 
-- BSI-CC-PP-0105-V2 BSI: BSI-CC-PP-0105-V2-2020 Protection Profile Security Module Application for Electronic Record-keeping Systems V2 (SMAERS) 
+<!-- page: 8 -->
 
-- BSI-CC-PP-0107 BSI: BSI-CC-PP-0107-2019 Protection Profile Configuration Cryptographic Service Provider – Time Stamp Service and Audit 
+# Literaturverzeichnis
 
-- BSI-CC-PP-0108 BSI: BSI-CC-PP-0108-2019 Protection Profile Configuration Cryptographic Service Provider – Time Stamp Service, Audit and Clustering 
-
-- BSI-CC-PP-0111 BSI: BSI-CC-PP-0111-2019 Protection Profile Cryptographic Service Provider Light (CSPL) 
-
-- BSI-CC-PP-0113 BSI: BSI-CC-PP-0113-2020 Protection Profile Time Stamp Service, Audit and Clustering 
-
-- BSI-CC-SUP-SMA BSI: Supporting Document for Common Criteria Protection Profile SMAERS, Version 1.0 
-
-- BSI TR-03145-1 BSI: Technical Guideline TR-03145 Secure CA Operation - Part 1: Generic requirements for Trust Centers instantiating as Certification Authority (CA) in a Public-Key Infrastructure (PKI) with security level 'high' 
-
-- BSI TR-03153 BSI: Technische Richtlinie TR-03153 Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme, Version 1.0.1, 20. Dezember 2018 
-
-- BSI TR-03153-1 BSI: Technische Richtlinie BSI TR-03153 Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme - Teil 1: Anforderungen an die Technische Sicherheitseinrichtung 
-
-- CEN EN 419221-5 CEN: Protection Profiles for TSP Cryptographic Modules - Part 5: Cryptographic Module for Trust Services, 2018 
-
-- CSA Verordnung (EU) 2019/881 des Europäischen Parlaments und des Rates vom 17. April 2019 über die ENISA (Agentur der Europäischen Union für Cybersicherheit) und über die Zertifizierung der Cybersicherheit von Informations- und Kommunikationstechnik und zur Aufhebung der Verordnung (EU) Nr. 526/2013 (Rechtsakt zur Cybersicherheit) 
-
-- RFC 2119 Bradner, S.: Key words for use in RFCs to indicate requirement levels 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-9 
-
+<table><tr><td>BSI-CC-PP-0104</td><td>BSI: BSI-CC-PP-0104-2019 Protection Profile Cryptographic Service Provider (CSP)</td></tr><tr><td>BSI-CC-PP-0105-V2</td><td>BSI: BSI-CC-PP-0105-V2-2020 Protection Profile Security Module Application for Electronic Record-keeping Systems V2 (SMAERS)</td></tr><tr><td>BSI-CC-PP-0107</td><td>BSI: BSI-CC-PP-0107-2019 Protection Profile Configuration Cryptographic Service Provider – Time Stamp Service and Audit</td></tr><tr><td>BSI-CC-PP-0108</td><td>BSI: BSI-CC-PP-0108-2019 Protection Profile Configuration Cryptographic Service Provider – Time Stamp Service, Audit and Clustering</td></tr><tr><td>BSI-CC-PP-0111</td><td>BSI: BSI-CC-PP-0111-2019 Protection Profile Cryptographic Service Provider Light (CSPL)</td></tr><tr><td>BSI-CC-PP-0113</td><td>BSI: BSI-CC-PP-0113-2020 Protection Profile Time Stamp Service, Audit and Clustering</td></tr><tr><td>BSI-CC-SUP-SMA</td><td>BSI: Supporting Document for Common Criteria Protection Profile SMAERS, Version 1.0</td></tr><tr><td>BSI TR-03145-1</td><td>BSI: Technical Guideline TR-03145 Secure CA Operation - Part 1: Generic requirements for Trust Centers instantiating as Certification Authority (CA) in a Public-Key Infrastructure (PKI) with security level &#x27;high&#x27;</td></tr><tr><td>BSI TR-03153</td><td>BSI: Technische Richtlinie TR-03153 Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme, Version 1.0.1, 20. Dezember 2018</td></tr><tr><td>BSI TR-03153-1</td><td>BSI: Technische Richtlinie BSI TR-03153 Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme - Teil 1: Anforderungen an die Technische Sicherheitseinrichtung</td></tr><tr><td>CEN EN 419221-5</td><td>CEN: Protection Profiles for TSP Cryptographic Modules - Part 5: Cryptographic Module for Trust Services, 2018</td></tr><tr><td>CSA</td><td>Verordnung (EU) 2019/881 des Europäischen Parlaments und des Rates vom 17. April 2019 über die ENISA (Agentur der Europäischen Union für Cybersicherheit) und über die Zertifizierung der Cybersicherheit von Informations- und Kommunikationstechnik und zur Aufhebung der Verordnung (EU) Nr. 526/2013 (Rechtsakt zur Cybersicherheit)</td></tr><tr><td>RFC 2119</td><td>Bradner, S.: Key words for use in RFCs to indicate requirement levels</td></tr></table>

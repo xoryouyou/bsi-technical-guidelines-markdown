@@ -1,6390 +1,4161 @@
-BSI Technical Guideline TR-03121-3 
+---
+source: "tr/TR-03121-3_2_Biometrics_GID_521_OR.pdf"
+doc: "TR-03121-3_2_Biometrics_GID_521_OR"
+pages: 152
+sha256: "db48afb0e78bff2f0f47cf05c5d72fec321788feb4dec3ae07bf0eef6dd4fc22"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 65
+converted: 2026-12-06
+---
+
+## Inhaltsverzeichnis
+
+- [2.1 Application Profile German Electronic Passport](#2-1-application-profile-german-electronic-passport)
+- [2.1.1.2.1 Scan-of-Photograph Process](#2-1-1-2-1-scan-of-photograph-process)
+- [2.1.1.2.2 Live Enrolment Process](#2-1-1-2-2-live-enrolment-process)
+- [2.1.1.2.3 BSI TR-03146 Digital-Transmission Process](#2-1-1-2-3-bsi-tr-03146-digital-transmission-process)
+- [2.1.1.3 Fingerprint Acquisition Process](#2-1-1-3-fingerprint-acquisition-process)
+- [2.1.1.3.2 Unsupervised Self-Service Live Enrolment Process](#2-1-1-3-2-unsupervised-self-service-live-enrolment-process)
+- [2.2.1 Mandatory Process](#2-2-1-mandatory-process)
+- [2.2.1.2.1 Scan-of-Photograph Process](#2-2-1-2-1-scan-of-photograph-process)
+- [2.2.1.2.2 Live Enrolment Process](#2-2-1-2-2-live-enrolment-process)
+- [2.2.1.2.3 BSI TR-03146 Digital-Transmission Process](#2-2-1-2-3-bsi-tr-03146-digital-transmission-process)
+- [2.2.1.3 Fingerprint Acquisition Process](#2-2-1-3-fingerprint-acquisition-process)
+- [2.2.1.3.2 Unsupervised Self-Service Live Enrolment Process](#2-2-1-3-2-unsupervised-self-service-live-enrolment-process)
+- [2.3.1 Mandatory Process](#2-3-1-mandatory-process)
+- [2.3.1.2.1 Scan-of-Photograph Process](#2-3-1-2-1-scan-of-photograph-process)
+- [2.3.1.2.2 Live Enrolment Process](#2-3-1-2-2-live-enrolment-process)
+- [2.3.1.2.3 BSI TR-03146 Digital-Transmission Process](#2-3-1-2-3-bsi-tr-03146-digital-transmission-process)
+- [2.3.1.3 Fingerprint Acquisition Process](#2-3-1-3-fingerprint-acquisition-process)
+- [2.3.1.3.2 Unsupervised Self-Service Live Enrolment Process](#2-3-1-3-2-unsupervised-self-service-live-enrolment-process)
+- [2.3.4 Mandatory Partial Application Processes](#2-3-4-mandatory-partial-application-processes)
+- [3 Partial Application Processes](#3-partial-application-processes)
+- [3.1 PAP ACQ-FI-SV-1: Supervised Facial Image Acquisition by Scanned Image](#3-1-pap-acq-fi-sv-1-supervised-facial-image-acquisition-by-scanned-image)
+- [3.2 PAP ACQ-FP2P-SV-2: Supervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment](#3-2-pap-acq-fp2p-sv-2-supervised-acquisition-of-two-plain-fingerprints-on-single-finger-hardware-for-enrolment)
+- [3.2.1 PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised](#3-2-1-pap-task-acq-fpp-sv-2-capture-plain-fingerprint-supervised)
+- [3.3 PAP ACQ-FP2P-SV-1: Supervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment](#3-3-pap-acq-fp2p-sv-1-supervised-acquisition-of-two-plain-fingerprints-on-multi-finger-hardware-for-enrolment)
+- [3.3.1 PAP Task ACQ-FPS-SV-1: Capture Slap Supervised](#3-3-1-pap-task-acq-fps-sv-1-capture-slap-supervised)
+- [3.3.1.1 PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised](#3-3-1-1-pap-task-acq-fpp-sv-2-capture-plain-fingerprint-supervised)
+- [3.4 PAP ACQ-FP2P-USV-2: Unsupervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment](#3-4-pap-acq-fp2p-usv-2-unsupervised-acquisition-of-two-plain-fingerprints-on-single-finger-hardware-for-enrolment)
+- [3.4.1 PAP Task ACQ-FPP-USV-1: Capture Plain Fingerprint Unsupervised](#3-4-1-pap-task-acq-fpp-usv-1-capture-plain-fingerprint-unsupervised)
+- [3.5 PAP ACQ-FP2P-USV-1: Unsupervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment](#3-5-pap-acq-fp2p-usv-1-unsupervised-acquisition-of-two-plain-fingerprints-on-multi-finger-hardware-for-enrolment)
+- [3.5.1 PAP Task ACQ-FPS-USV-1: Capture Slap Unsupervised](#3-5-1-pap-task-acq-fps-usv-1-capture-slap-unsupervised)
+- [4.1 FM Category Acquisition Hardware](#4-1-fm-category-acquisition-hardware)
+- [4.1.4.1 Requirements](#4-1-4-1-requirements)
+- [4.1.5.1 Requirements](#4-1-5-1-requirements)
+- [4.1.5.1.2 Resolution and Geometrical Accuracy](#4-1-5-1-2-resolution-and-geometrical-accuracy)
+- [4.1.5.1.5 Grey Scale Range of Fingerprint Images](#4-1-5-1-5-grey-scale-range-of-fingerprint-images)
+- [4.2.1 FM AS-FI-FBS](#4-2-1-fm-as-fi-fbs)
+- [4.2.2 FM AS-FI-DC](#4-2-2-fm-as-fi-dc)
+- [4.2.3 FM AS-FP-SF](#4-2-3-fm-as-fp-sf)
+- [4.2.3.2 Recommendations](#4-2-3-2-recommendations)
+- [4.2.4 FM AS-FP-MF](#4-2-4-fm-as-fp-mf)
+- [4.3.1 FM BIP-FI-FBS](#4-3-1-fm-bip-fi-fbs)
+- [4.3.2 FM BIP-FI-GID](#4-3-2-fm-bip-fi-gid)
+- [4.3.3 FM BIP-FP-APP](#4-3-3-fm-bip-fp-app)
+- [4.4.1 FM QA-FI-PG](#4-4-1-fm-qa-fi-pg)
+- [4.4.2 FM QA-FI-PT](#4-4-2-fm-qa-fi-pt)
+- [4.4.3 FM QA-FI-GENERIC](#4-4-3-fm-qa-fi-generic)
+- [4.4.4 FM QA-FI-GID](#4-4-4-fm-qa-fi-gid)
+- [4.4.5.1.3 Identification of the Best Capture out of Multiple Captures](#4-4-5-1-3-identification-of-the-best-capture-out-of-multiple-captures)
+- [4.4.5.1.4 Thresholds for Plain Fingerprints for Enrolment Purposes](#4-4-5-1-4-thresholds-for-plain-fingerprints-for-enrolment-purposes)
+- [4.4.5.1.5 Thresholds for Plain Control Fingerprints and Fingerprints used for Identification Searches](#4-4-5-1-5-thresholds-for-plain-control-fingerprints-and-fingerprints-used-for-identification-searches)
+- [4.5.1 FM PAD-FP-APP](#4-5-1-fm-pad-fp-app)
+- [4.5.1.1.2 Integration Requirements](#4-5-1-1-2-integration-requirements)
+- [4.5.1.1.3 Maintenance Requirements](#4-5-1-1-3-maintenance-requirements)
+- [4.5.2.1 Requirements](#4-5-2-1-requirements)
+- [4.5.2.1.3 Maintenance Requirements](#4-5-2-1-3-maintenance-requirements)
+- [4.5.2.2 Transition Rules](#4-5-2-2-transition-rules)
+- [4.6.1 FM COM-FI-JP2](#4-6-1-fm-com-fi-jp2)
+- [4.6.2 FM COM-FI-JPG](#4-6-2-fm-com-fi-jpg)
+- [4.6.3.1 Requirements](#4-6-3-1-requirements)
+- [4.7.1 FM O-ALL-USV](#4-7-1-fm-o-all-usv)
+- [4.7.3.1 Requirements](#4-7-3-1-requirements)
+- [4.7.4.1 Requirements](#4-7-4-1-requirements)
+- [4.7.4.2 Recommendations](#4-7-4-2-recommendations)
+- [4.7.5.1 Requirements](#4-7-5-1-requirements)
+- [4.8.1 FM UI-FI-OP](#4-8-1-fm-ui-fi-op)
+- [4.8.2.1 Requirements](#4-8-2-1-requirements)
+- [4.8.3.1 Requirements](#4-8-3-1-requirements)
+- [4.8.3.2 Recommendations](#4-8-3-2-recommendations)
+- [4.8.4.1 Requirements](#4-8-4-1-requirements)
+- [4.8.4.2 Recommendations](#4-8-4-2-recommendations)
+- [4.9.1 FM REF-FP-CHIP](#4-9-1-fm-ref-fp-chip)
+- [4.9.2 FM REF-FI-GID](#4-9-2-fm-ref-fi-gid)
+- [4.9.3 FM REF-FI-CHIP](#4-9-3-fm-ref-fi-chip)
+- [4.10.1.1 Requirements](#4-10-1-1-requirements)
+- [4.11 FM Category Logging](#4-11-fm-category-logging)
+- [4.11.2 FM LOG-ALL-GID](#4-11-2-fm-log-all-gid)
+- [4.11.3 FM LOG-FP-GENERIC](#4-11-3-fm-log-fp-generic)
+- [4.11.4 FM LOG-FP-GID](#4-11-4-fm-log-fp-gid)
+- [4.11.4.1.3 Export of Data from the Central Statistics](#4-11-4-1-3-export-of-data-from-the-central-statistics)
+- [4.11.4.1.4 Omission of Person-Related Data](#4-11-4-1-4-omission-of-person-related-data)
+- [4.11.4.1.5 Storage Duration and Deletion of Data from the Central Statistics](#4-11-4-1-5-storage-duration-and-deletion-of-data-from-the-central-statistics)
+- [4.11.5.1 Requirements](#4-11-5-1-requirements)
+- [4.11.6 FM LOG-FI-GID](#4-11-6-fm-log-fi-gid)
+- [4.11.6.1.3 Export of Data from the Central Statistics](#4-11-6-1-3-export-of-data-from-the-central-statistics)
+- [4.11.6.1.4 Omission of Person-Related Data](#4-11-6-1-4-omission-of-person-related-data)
+- [4.11.6.1.5 Storage Duration and Deletion of Data from the Central Statistics](#4-11-6-1-5-storage-duration-and-deletion-of-data-from-the-central-statistics)
+- [4.12.1 FM COD-ALL-GID](#4-12-1-fm-cod-all-gid)
+- [4.12.2 FM COD-FP-GID](#4-12-2-fm-cod-fp-gid)
+- [4.12.3.1 Requirements](#4-12-3-1-requirements)
+- [4.12.4.1 Requirements on Chip Facial Images](#4-12-4-1-requirements-on-chip-facial-images)
+- [4.12.4.2 Requirements on Facial Images for Local Reference Storage](#4-12-4-2-requirements-on-facial-images-for-local-reference-storage)
+- [4.12.4.3 Requirements on XML Encoding](#4-12-4-3-requirements-on-xml-encoding)
+- [4.13 FM Category Evaluation](#4-13-fm-category-evaluation)
+- [4.13.1.5 Definitions of Terms](#4-13-1-5-definitions-of-terms)
+- [4.13.1.6 Trimmed Values](#4-13-1-6-trimmed-values)
+- [4.13.1.7 Plots, Graphics and Table in General](#4-13-1-7-plots-graphics-and-table-in-general)
+- [4.13.1.8 Plots and Graphics in General](#4-13-1-8-plots-and-graphics-in-general)
+- [4.13.1.9 Plots and Graphic Types](#4-13-1-9-plots-and-graphic-types)
+- [4.13.1.14.1 Lookup Tables Heat Map](#4-13-1-14-1-lookup-tables-heat-map)
+- [4.13.1.14.3 Lookup Table Stacked Bar Plot](#4-13-1-14-3-lookup-table-stacked-bar-plot)
+- [4.13.1.14.5 Top and Bottom Tables](#4-13-1-14-5-top-and-bottom-tables)
+- [4.13.1.14.6 Component Usage Table](#4-13-1-14-6-component-usage-table)
+- [4.13.1.14.7 Threshold Configuration Table](#4-13-1-14-7-threshold-configuration-table)
+- [4.13.1.14.8 Lookup Table for Line Plots](#4-13-1-14-8-lookup-table-for-line-plots)
+- [4.13.2.1 Requirements](#4-13-2-1-requirements)
+- [4.13.2.2 Number of Acquisition Processes](#4-13-2-2-number-of-acquisition-processes)
+- [4.13.2.3 Identification Process Duration](#4-13-2-3-identification-process-duration)
+- [4.13.4.1 Requirements](#4-13-4-1-requirements)
+- [4.13.4.2 Facial Image Capture Components](#4-13-4-2-facial-image-capture-components)
+- [4.13.5 FM EVA-FI-CENTRAL](#4-13-5-fm-eva-fi-central)
+- [4.13.6.1 Requirements](#4-13-6-1-requirements)
+- [4.13.7.1 Requirements](#4-13-7-1-requirements)
+- [4.13.7.4 Number of Finger Captures by Time](#4-13-7-4-number-of-finger-captures-by-time)
+- [4.13.7.7 Rejection Reasons of Finger Capture Attempts by Finger](#4-13-7-7-rejection-reasons-of-finger-capture-attempts-by-finger)
+- [4.13.8.1 Requirements](#4-13-8-1-requirements)
+- [4.13.8.2 NFIQ 2.0 Fingerprint Image Quality](#4-13-8-2-nfiq-2-0-fingerprint-image-quality)
+- [4.13.9.1 Requirements](#4-13-9-1-requirements)
+- [4.13.9.2 Fingerprint Capture Allowed](#4-13-9-2-fingerprint-capture-allowed)
+- [4.13.9.4 Fingerprint Exclude Option vs. Fingerprint Capture Allowed](#4-13-9-4-fingerprint-exclude-option-vs-fingerprint-capture-allowed)
 
-## Biometrics for Public Sector Applications 
+<!-- page: 0 -->
 
-Part 3: Application Profiles, Function Modules and Processes 
+BSI Technical Guideline TR-03121-3
 
-Volume 2: Enrolment Scenarios for Identity Documents 
+# Biometrics for Public Sector Applications
 
-Version 5.2.1 
+Part 3: Application Profiles, Function Modules and Processes
 
-Federal Office for Information Security PO Box 20 03 63 53133 Bonn E-Mail: TRBiometrics@bsi.bund.de Internet: https://bsi.bund.de © Federal Office for Information Security 2022 
+Volume 2: Enrolment Scenarios for Identity Documents
 
-BSI Technical Guideline TR-03121-3 
+Version 5.2.1
 
-Federal Office for Information Security 
+![Figure](images/image_000000_b777a3b34cc507dd.png)
 
-iii 
+<!-- page: 1 -->
 
-Table of Content 
+Federal Office for Information Security
 
-## Table of Content 
+PO Box 20 03 63
 
-|1|Volume Enrolment Scenarios of Identity Documents ...................................................................... 1|
-|---|---|
-|2|Application Profiles ....................................................................................................................... 2|
-|2.1|Application Profile German Electronic Passport ...................................................................... 2|
-|2.2|Application Profile German Identity Card ............................................................................... 8|
-|2.3|Application Profile German Electronic Residence Permit ....................................................... 14|
-|3|Partial Application Processes ........................................................................................................ 21|
-|3.1|PAP ACQ-FI-SV-1: Supervised Facial Image Acquisition by Scanned Image ............................. 21|
-|3.2|PAP ACQ-FP2P-SV-2: Supervised Acquisition of Two Plain Fingerprints on Single-Finger Hard|
-||ware for Enrolment .............................................................................................................. 21|
-|3.3|PAP ACQ-FP2P-SV-1: Supervised Acquisition of Two Plain Fingerprints on Multi-Finger Hard|
-||ware for Enrolment .............................................................................................................. 23|
-|3.4|PAP ACQ-FP2P-USV-2: Unsupervised Acquisition of Two Plain Fingerprints on Single-Finger|
-||Hardware for Enrolment ...................................................................................................... 26|
-|3.5|PAP ACQ-FP2P-USV-1: Unsupervised Acquisition of Two Plain Fingerprints on Multi-Finger|
-||Hardware for Enrolment ...................................................................................................... 28|
-|4|Function Modules ........................................................................................................................ 31|
-|4.1|FM Category Acquisition Hardware ....................................................................................... 31|
-|4.2|FM Category Acquisition Software ........................................................................................ 35|
-|4.3|FM Category Biometric Image Processing .............................................................................. 36|
-|4.4|FM Category Quality Assessment .......................................................................................... 37|
-|4.5|FM Category Presentation Attack Detection .......................................................................... 44|
-|4.6|FM Category Compression .................................................................................................... 47|
-|4.7|FM Category Operation ........................................................................................................ 48|
-|4.8|FM Category User Interface .................................................................................................. 49|
-|4.9|FM Category Reference Storage ............................................................................................. 52|
-|4.10|FM Category Biometric Comparison ..................................................................................... 52|
-|4.11|FM Category Logging ............................................................................................................ 53|
-|4.12|FM Category Coding ............................................................................................................. 60|
-|4.13|FM Category Evaluation ....................................................................................................... 64|
-||List of Abbreviations .................................................................................................................. 143|
-||Bibliography .............................................................................................................................. 144|
+53133 Bonn
 
+E-Mail: TRBiometrics@bsi.bund.de
 
+Internet: https://bsi.bund.de
 
-Federal Office for Information Security 
+© Federal Office for Information Security 2022
 
-iv 
+<!-- page: 3 -->
 
-List of figures 
+# Table of Content
 
-## List of figures 
+1 Volume Enrolment Scenarios of Identity Documents .... 1
 
-2.1. Overview Process Biometric Application German ePass .................................................................. 2 2.2. Facial Image Acquisition Process by Scan of Photograph ................................................................. 3 2.3. Facial Image Acquisition Process by an Unsupervised Self-Service System ........................................ 4 2.4. Facial Image Acquisition Process in Studio Set-up by Official ........................................................... 4 2.5. Facial Image Acquisition Process by Digital Transmission of the Photograph .................................... 5 2.6. Fingerprint Acquisition by Supervised Live Enrolment .................................................................... 6 2.7. Fingerprint Acquisition Process by Unsupervised Self-Service Live Enrolment .................................. 6 2.8. Overview Process Biometric Application German Identity Card ....................................................... 8 2.9. Facial Image Acquisition Process by Scan of Photograph ................................................................. 9 2.10.Facial Image Acquisition Process by an Unsupervised Self-Service System ...................................... 10 2.11.Facial Image Acquisition Process in Studio Set-up by Official ......................................................... 10 2.12.Facial Image Acquisition Process by Digital Transmission of the Photograph .................................. 11 2.13.Fingerprint Acquisition by Supervised Live Enrolment .................................................................. 12 2.14.Fingerprint Acquisition Process by Unsupervised Self-Service Live Enrolment ................................ 12 2.15.Overview Process Biometric Application German Electronic Residence Permit ............................... 14 2.16.Facial Image Acquisition Process by Scan of Photograph ............................................................... 15 2.17.Facial Image Acquisition Process by an Unsupervised Self-Service System ...................................... 16 2.18.Facial Image Acquisition Process in Studio Set-up by Official ......................................................... 16 2.19.Facial Image Acquisition Process by Digital Transmission of the Photograph .................................. 17 2.20.Fingerprint Acquisition by Supervised Live Enrolment .................................................................. 18 2.21.Fingerprint Acquisition Process by Unsupervised Self-Service Live Enrolment ................................ 18 3.1. Partial Application Process "Supervised Facial Image Acquisition by Scanned Image" ...................... 21 3.2. Partial Application Process "Supervised Acquisition of Two Plain Fingerprints on Single-Finger Hard ware for Enrolment" .................................................................................................................... 22 3.3. Partial Application Process Task "Capture Plain Fingerprint Supervised" ......................................... 23 3.4. Partial Application Process "Supervised Acquisition of Two Plain Fingerprints on Multi-Finger Hard ware for Enrolment" .................................................................................................................... 24 3.5. Partial Application Process Task "Capture Slap Supervised" ............................................................ 25 3.6. Partial Application Process Task "Capture Plain Fingerprint Supervised" ......................................... 26 3.7. Partial Application Process "Unsupervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment" ............................................................................................................. 27 3.8. Partial Application Process Task "Capture Plain Fingerprint Unsupervised" ..................................... 28 
+2 Application Profiles 2
 
-Federal Office for Information Security 
+2.1 Application Profile German Electronic Passport 2
 
-v 
+2.2 Application Profile German Identity Card 8
 
-List of figures 
+2.3 Application Profile German Electronic Residence Permit 14
 
-3.9. Partial Application Process "Unsupervised Acquisition of Two Plain Fingerprints on Multi-Finger Hard ware for Enrolment" .................................................................................................................... 29 3.10.Partial Application Process Task "Capture Slap Unsupervised" ........................................................ 30 4.1. Example Heat Map ....................................................................................................................... 68 4.2. Example Box Plot ......................................................................................................................... 69 4.3. Example Scatter Plot .................................................................................................................... 70 4.4. Example Line Plot ........................................................................................................................ 71 4.5. Example Histogram Plot ............................................................................................................... 72 4.6. Example Histogram with Empirical Cumulative Distribution Function ........................................... 73 4.7. Example Bar Plot ......................................................................................................................... 74 4.8. Example Horizontal Stacked Bar Plot ............................................................................................ 75 4.9. Example Vertical Stacked Bar Plot ................................................................................................ 75 4.10.Example Grouped Bar Plot ........................................................................................................... 76 4.11.Example Table with Alternation Background Colour ..................................................................... 76 4.12.Example Line Plot Number of Acquisition Processes ..................................................................... 85 4.13.Example Histogram Finger Identification Process Duration ........................................................... 87 4.14.Example Stacked Bar Plot Global Identification Process Result ....................................................... 90 4.15.Example Histogram Finger Identification Candidate’s Achieved FMR ............................................. 91 4.16.Example Histogram Number of Applications ................................................................................ 92 4.17.Example Stacked Bar Plot Global Single Verification Process Result ................................................ 93 4.18.Example Histogram Single Verification Achieved FMR .................................................................. 94 4.19.Example Histogram Single Verification Process Duration .............................................................. 96 4.20.Heat Map Facial Image Acquisitions by Software ........................................................................... 98 4.21.Heat Map Facial Image Acquisitions by Hardware ......................................................................... 99 4.22.Example Stacked Bar Plot Total Facial Image Quality ................................................................... 100 4.23.Example Stacked Bar Plot Acceptability of Facial Images by Quality Metrics .................................. 101 4.24.Example Stacked Bar Plot Total Central Facial Image Quality ....................................................... 103 4.25.Example Stacked Bar Plot Central Acceptability of Facial Images by Quality Metrics ...................... 104 4.26.Heat Map Finger Acquisitions by Software .................................................................................. 106 4.27.Heat Map Finger Acquisitions by Hardware ................................................................................. 107 4.28.Example Stacked Bar Plot Number of Finger Captures ................................................................. 108 4.29.Example Heat Map Number of Finger Captures by Time .............................................................. 110 
+3 Partial Application Processes 21
 
-Federal Office for Information Security 
+3.1 PAP ACQ-FI-SV-1: Supervised Facial Image Acquisition by Scanned Image 21
 
-vi 
+3.2 PAP ACQ-FP2P-SV-2: Supervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment 21
 
-List of figures 
+3.3 PAP ACQ-FP2P-SV-1: Supervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment 23
 
-4.30.Example Stacked Bar Plot Number of Finger Captures by Finger Plot ............................................ 111 4.31.Example Stacked Bar Rejection Reasons of Finger Capture Attempts ............................................. 112 4.32.Example Stacked Bar Rejection Reasons of Finger Capture Attempts by Finger .............................. 113 4.33.Example Stacked Bar Success Rate of Finger Capture Attempts ..................................................... 114 4.34.Example Stacked Bar Success Rate of Finger Capture Attempts by Finger ...................................... 116 4.35.Example Histogram Number of Finger Capture Attempts per Applicant ........................................ 117 4.36.Example Stacked Bar Plot Relative Finger Quality Assessment Errors ............................................ 118 4.37.Example Histogram NFIQ 2.0 Fingerprint Image Quality .............................................................. 119 4.38.Example Box Plot NFIQ 2.0 Fingerprint Image Quality Finger Comparison ................................... 120 4.39.Example Histogram Finger Capture Duration per Finger .............................................................. 122 4.40.Example Box Plot Finger Capture Duration Comparison .............................................................. 123 4.41.Example Stacked Bar Plot Relative Frequencies of Applicants with a Missing Finger ....................... 124 4.42.Example Stacked Bar Plot Relative Frequencies Missing Finger Reason ......................................... 125 4.43.Example Histogram Number of Missing Fingers .......................................................................... 126 4.44.Example Stacked Bar Plot Relative Frequencies Missing Fingers ................................................... 127 4.45.Example Stacked Bar Finger Acquisitions With Sequence Errors ................................................... 128 4.46.Example Histogram Number of Sequence Errors ......................................................................... 129 4.47.Example Stacked Bar Finger Acquisitions With Segmentation Errors ............................................ 130 4.48.Example Stacked Bar Uniqueness Check Errors per Finger Acquisition .......................................... 131 4.49.Example Stacked Bar Finger Duplicates ....................................................................................... 131 4.50.Example Stacked bar plot finger quality errors ............................................................................ 133 4.51.Example Histogram NFIQ 2.0 Fingerprint Image Quality .............................................................. 134 4.52.Example Box plot NFIQ 2.0 fingerprint image quality comparison by finger .................................. 135 4.53.Example Stacked Bar Plot Fingerprint Capture Allowed ............................................................... 136 4.54.Example Stacked Bar Plot Fingerprint Exclude Option ................................................................. 138 4.55.Example Stacked Bar Finger Acquisitions with Presentation Attack Detection ............................... 140 4.56.Example Histogram Number of Presentation Attack Detection Scores .......................................... 142 
+3.4 PAP ACQ-FP2P-USV-2: Unsupervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment 26
 
-Federal Office for Information Security 
+3.5 PAP ACQ-FP2P-USV-1: Unsupervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment 28
 
-vii 
+4 Function Modules 31
 
-List of figures 
+4.1 FM Category Acquisition Hardware 31
 
-Federal Office for Information Security 
+4.2 FM Category Acquisition Software 35
 
-viii 
+4.3 FM Category Biometric Image Processing 36
 
-1 Volume Enrolment Scenarios of Identity Documents 
+4.4 FM Category Quality Assessment 37
 
-## 1 Volume Enrolment Scenarios of Identity Documents 
+4.5 FM Category Presentation Attack Detection 44
 
-This document defines Application Profiles for the enrolment of biometric data for specific Identity Docu ments, namely the electronic Passport, the German Identity Card and the German Electronic Residence Per mit. 
+4.6 FM Category Compression 47
 
-Note, that with this version only certifications valid until April 30, 2025 will be issued. 
+4.7 FM Category Operation 48
 
-Federal Office for Information Security 
+4.8 FM Category User Interface 49
 
-1 
+4.9 FM Category Reference Storage 52
 
-2 Application Profiles 
+4.10 FM Category Biometric Comparison 52
 
-## 2 Application Profiles 
+4.11 FM Category Logging 53
 
-## 2.1 Application Profile German Electronic Passport 
+4.12 FM Category Coding 60
 
-The following Application Profile describes the biometric application process for a German Electronic Passport (ePass). 
+4.13 FM Category Evaluation 64
 
-The requirements for the application of a German ePass are determined by the [BIB_PassG], which mandates biometric characteristics to be included in the chip of the German Electronic Passport. These requirements are based on the EU regulation 2252/2004, refer to [BIB_EC_2252/2004]. 
+List of Abbreviations 143
 
-By legal requirements, the inclusion of a facial image is mandatory, the inclusion of fingerprints for persons up to the age of six is not allowed but is mandatory for applicants older than six. 
+Bibliography 144
 
-## 2.1.1 Mandatory Process 
+<!-- page: 4 -->
 
-For the application of a German electronic passport a facial image as well as two fingerprints of the applicant have to be captured electronically[1] . This is done in accordance with FM Category Acquisition Hardware, FM Category Acquisition Software and FM Category Biometric Image Processing. 
+# List of figures
 
-The resulting biometric data of the facial image and fingerprints can be reduced in size by lossy compression. However, multiple lossy compressions SHALL NOT be allowed. For facial images software-based quality as surance SHALL be conducted on the processed and compressed image data. For fingerprints, the compression SHALL be performed after the quality assurance process. The facial image and the fingerprint images as well as additional quality information, which is connected to the biometric data, SHALL be coded and then passed to the calling application. 
+2.1. Overview Process Biometric Application German ePass 2
 
-Hereby, the facial image SHALL be passed to the calling application in two different encoding formats: The applying formats that SHALL be used for storing the facial image in the passport and for storing in a local re ference storage ("Passregister", [BIB_PassG], §21), are stated within FM REF-FI-GID, FM REF-FI-CHIP. FM COD-FI-GID contains general details on the XML encodings. The software-based quality assurance SHALL be conducted on basis of the processed and compressed images for storage in the chip of the passport. 
+2.2. Facial Image Acquisition Process by Scan of Photograph 3
 
-## 2.1.1.1 Overview Process 
+2.3. Facial Image Acquisition Process by an Unsupervised Self-Service System 4
 
-Figure 2.1 depicts the biometric overview process of an application for a German ePass. The process depicted is for illustration purpose only. Note, that the following sections will detail this process for fingerprint and facial image acquisition. 
+2.4. Facial Image Acquisition Process in Studio Set-up by Official 4
 
+2.5. Facial Image Acquisition Process by Digital Transmission of the Photograph 5
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0010-12.png)
+2.6. Fingerprint Acquisition by Supervised Live Enrolment 6
 
+2.7. Fingerprint Acquisition Process by Unsupervised Self-Service Live Enrolment 6
 
-**----- Start of picture text -----**<br>
-Acquire<br>Fingerprint<br>Images<br>Start End<br>Acquire Facial<br>Image<br>**----- End of picture text -----**<br>
+2.8. Overview Process Biometric Application German Identity Card 8
 
+2.9. Facial Image Acquisition Process by Scan of Photograph 9
 
-**Figure 2.1.** Overview Process Biometric Application German ePass 
+2.10. Facial Image Acquisition Process by an Unsupervised Self-Service System 10
 
-> 1 Furthermore a signature is captured, but this is not part of the description within TR Biometrics. 
+2.11. Facial Image Acquisition Process in Studio Set-up by Official 10
 
-Federal Office for Information Security 
+2.12. Facial Image Acquisition Process by Digital Transmission of the Photograph 11
 
-2 
+2.13. Fingerprint Acquisition by Supervised Live Enrolment 12
 
-2 Application Profiles 
+2.14. Fingerprint Acquisition Process by Unsupervised Self-Service Live Enrolment 12
 
-## 2.1.1.2 Facial Image Acquisition Process 
+2.15. Overview Process Biometric Application German Electronic Residence Permit 14
 
-The facial image acquisition application system SHALL implement one ore more of the processes defined by the following subsections: 
+2.16. Facial Image Acquisition Process by Scan of Photograph 15
 
-1. scan-of-photograph process 
+2.17. Facial Image Acquisition Process by an Unsupervised Self-Service System 16
 
-2. live-enrolment process 
+2.18. Facial Image Acquisition Process in Studio Set-up by Official 16
 
-3. BSI [BIB_TR-03146] digital-transmission process 
+2.19. Facial Image Acquisition Process by Digital Transmission of the Photograph 17
 
-In any case, a quality assurance module (software) SHALL be used in the facial image acquisition process. In case a facial image is deemed non-compliant by the quality assurance module, the official SHALL make a final decision regarding exceptions (based on legal rules) for further processing. 
+2.20. Fingerprint Acquisition by Supervised Live Enrolment 18
 
-The final facial image SHALL be transferred to the calling application twice in different formats, refer to FM Category Biometric Image Processing, one image to be stored within the passport chip, and the other facial image to be stored within the local reference storage ("Passregister", refer to [BIB_PassG] §21). The software-ba sed quality assurance SHALL be conducted on basis of the processed and compressed images for storage in the chip of the passport. 
+2.21. Fingerprint Acquisition Process by Unsupervised Self-Service Live Enrolment 18
 
-## 2.1.1.2.1 Scan-of-Photograph Process 
+3.1. Partial Application Process "Supervised Facial Image Acquisition by Scanned Image" 21
 
-The facial image MAY be acquired by scanning a photograph which the applicant hands over to the official. 
+3.2. Partial Application Process "Supervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment" 22
 
-The photograph SHALL be compliant with the requirements for biometric images [BIB_ISO_FACE]. The offi cial manually verifies whether the photograph depicts the applicant. After the official visually inspected the facial image with the help of a photo guideline and, if needed, with the help of a photo template the facial image SHALL be scanned, refer to FM QA-FI-PT and FM QA-FI-PG. Afterwards, the facial image SHALL be processed by the quality assurance module (software). 
+3.3. Partial Application Process Task "Capture Plain Fingerprint Supervised" 23
 
-Figure 2.2 depicts the facial image acquisition process by scanning a photograph which the applicant hands over to the official. The process is defined in detail by PAP ACQ-FI-SV-1: Supervised Facial Image Acquisition by Scanned Image. 
+3.4. Partial Application Process "Supervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment" 24
 
+3.5. Partial Application Process Task "Capture Slap Supervised" 25
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0011-12.png)
+3.6. Partial Application Process Task "Capture Plain Fingerprint Supervised" 26
 
+3.7. Partial Application Process "Unsupervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment" 27
 
-**----- Start of picture text -----**<br>
-Acquire Facial<br>Image<br>Start End<br>**----- End of picture text -----**<br>
+3.8. Partial Application Process Task "Capture Plain Fingerprint Unsupervised" 28
 
+<!-- page: 5 -->
 
-PAP Supervised Facial Image Acquisition by Scanned Image 
+3.9. Partial Application Process "Unsupervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment" 29
 
-**Figure 2.2.** Facial Image Acquisition Process by Scan of Photograph 
+3.10. Partial Application Process Task "Capture Slap Unsupervised" 30
 
-## 2.1.1.2.2 Live Enrolment Process 
+4.1. Example Heat Map 68
 
-The facial image MAY be acquired live at a self-service system (SSS) or in a studio set-up by the official. 
+4.2. Example Box Plot 69
 
-## **Self-Service System** 
+4.3. Example Scatter Plot 70
 
-Figure 2.3 depicts the overall facial image self-service acquisition process at the SSS and the counter. 
+4.4. Example Line Plot 71
 
-The facial image is acquired at the SSS. The official at the counter retrieves the acquired facial image. 
+4.5. Example Histogram Plot 72
 
-The official SHALL verify the acquired facial image is of the applicant at the counter. The software based qua lity metrics SHALL be displayed to the official. The official SHALL decide to accept or reject the facial image, i.e. he MAY follow the quality software decision or MAY overrule a negative software Quality Assessment (QA) or MAY reject the facial image despite a positive software QA . 
+4.6. Example Histogram with Empirical Cumulative Distribution Function 73
 
-Section 4.5.2 only applies for SSS but not until May 2025. 
+4.7. Example Bar Plot 74
 
-Federal Office for Information Security 
+4.8. Example Horizontal Stacked Bar Plot 75
 
-3 
+4.9. Example Vertical Stacked Bar Plot 75
 
-2 Application Profiles 
+4.10. Example Grouped Bar Plot 76
 
+4.11. Example Table with Alternation Background Colour 76
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0012-01.png)
+4.12. Example Line Plot Number of Acquisition Processes 85
 
+4.13. Example Histogram Finger Identification Process Duration 87
 
-**----- Start of picture text -----**<br>
-FM PAD-FI-APP1<br>(not until May 2025)<br>Acquire Facial<br>Image<br>Start<br>facial image<br>acquistion data<br>Reject Image<br>End<br>no no<br>acquired facial applicant by identity of imageVerifiy yes Assurance Results to DisplayQuality Offical Acquired Facial Assessment of Operator Image yes Release Image<br>Facial image  Accept image?<br>depicts applicant?<br>Self-Service System<br>Counter<br>**----- End of picture text -----**<br>
+4.14. Example Stacked Bar Plot Global Identification Process Result 90
 
+4.15. Example Histogram Finger Identification Candidate's Achieved FMR 91
 
-**Figure 2.3.** Facial Image Acquisition Process by an Unsupervised Self-Service System 
+4.16. Example Histogram Number of Applications 92
 
-## **Studio Set-Up** 
+4.17. Example Stacked Bar Plot Global Single Verification Process Result 93
 
-Figure 2.4 depicts the overall facial image acquisition process in a studio set-up by an official, refer to FM AH-FI-DC for the studio set-up requirements. 
+4.18. Example Histogram Single Verification Achieved FMR 94
 
-The facial image is acquired by the official with a digital camera. The software based quality metrics SHALL be determined and be displayed to the official. The official SHALL decide to accept or reject the facial image, i.e. the quality software decision MAY be followed or MAY be overruled in case of a negative software QA. In addition, the official MAY reject the facial image despite a positive software QA. 
+4.19. Example Histogram Single Verification Process Duration 96
 
+4.20. Heat Map Facial Image Acquisitions by Software 98
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0012-06.png)
+4.21. Heat Map Facial Image Acquisitions by Hardware 99
 
+4.22. Example Stacked Bar Plot Total Facial Image Quality 100
 
-**----- Start of picture text -----**<br>
-FM AH-FI-DC<br>FM AS-FI-DC<br>Capture Facial<br>Image With<br>Camera<br>FM QA-FI-GID<br>Accept image?<br>Assess Display Operator<br>Quality of  Assurance Quality  Assessment of  yes Release Image<br>Captured Facial Results to  Acquired Facial<br>Start Image Offical Image End<br>no<br>Studio Set-Up<br>Offical<br>Counter<br>**----- End of picture text -----**<br>
+4.23. Example Stacked Bar Plot Acceptability of Facial Images by Quality Metrics 101
 
+4.24. Example Stacked Bar Plot Total Central Facial Image Quality 103
 
-**Figure 2.4.** Facial Image Acquisition Process in Studio Set-up by Official 
+4.25. Example Stacked Bar Plot Central Acceptability of Facial Images by Quality Metrics 104
 
-## 2.1.1.2.3 BSI TR-03146 Digital-Transmission Process 
+4.26. Heat Map Finger Acquisitions by Software 106
 
-The facial image MAY be transmitted to the counter by a photographer. 
+4.27. Heat Map Finger Acquisitions by Hardware 107
 
-Federal Office for Information Security 
+4.28. Example Stacked Bar Plot Number of Finger Captures 108
 
-4 
+4.29. Example Heat Map Number of Finger Captures by Time 110
 
-2 Application Profiles 
+<!-- page: 6 -->
 
-Figure 2.5 depicts the facial image acquisition process whereby the facial image acquisition is conducted detached from the counter office and is electronically transferred to the official counter. 
+4.30. Example Stacked Bar Plot Number of Finger Captures by Finger Plot 111
 
-The image SHALL be acquired and compressed according to FM Category Acquisition Hardware, FM Cate gory Acquisition Software, FM Category Biometric Image Processing and FM Category Compression befo re transferring. The electronic transmission of the image SHALL comply to [BIB_TR-03146]. In order to gua rantee the connection between the facial image and the respective applicant, a manual verification SHALL be conducted by the official. In the successful case, the facial image SHALL be checked by the quality software. Finally, the operator SHALL have the option to give a veto in order to overrule the QA software decision. 
+4.31. Example Stacked Bar Rejection Reasons of Finger Capture Attempts .... 112
 
+4.32. Example Stacked Bar Rejection Reasons of Finger Capture Attempts by Finger 113
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0013-03.png)
+4.33. Example Stacked Bar Success Rate of Finger Capture Attempts 114
 
+4.34. Example Stacked Bar Success Rate of Finger Capture Attempts by Finger 116
 
-**----- Start of picture text -----**<br>
-Photographer<br>Reject Image<br>Facial Image<br>no no<br>Start acquired facial applicant by  identity ofimageVerifiy Verified? yes retrieved facial Quality of Assessimage Results to OfficalDisplay Quality Assurance  Acquired Facial Assessment of Operator Image Accept image? yes Release Image End<br>FM QA-FI-GID<br>Counter<br>**----- End of picture text -----**<br>
+4.35. Example Histogram Number of Finger Capture Attempts per Applicant 117
 
+4.36. Example Stacked Bar Plot Relative Finger Quality Assessment Errors 118
 
-**Figure 2.5.** Facial Image Acquisition Process by Digital Transmission of the Photograph 
+4.37. Example Histogram NFIQ 2.0 Fingerprint Image Quality .... 119
 
-## 2.1.1.3 Fingerprint Acquisition Process 
+4.38. Example Box Plot NFIQ 2.0 Fingerprint Image Quality Finger Comparison .... 120
 
-The fingerprint acquisition application system SHALL implement one or more of the following live-enrol ment processes defined in the following subsections: 
+4.39. Example Histogram Finger Capture Duration per Finger 122
 
-1. supervised live-enrolment process 
+4.40. Example Box Plot Finger Capture Duration Comparison 123
 
-2. unsupervised self-service live-enrolment process 
+4.41. Example Stacked Bar Plot Relative Frequencies of Applicants with a Missing Finger .... 124
 
-## 2.1.1.3.1 Supervised Live Enrolment Process 
+4.42. Example Stacked Bar Plot Relative Frequencies Missing Finger Reason 125
 
-The fingerprint images MAY be acquired by a supervised acquisition process at the counter of the official. 
+4.43. Example Histogram Number of Missing Fingers 126
 
-Figure 2.6 depicts the fingerprint acquisition process by a supervised acquisition at the counter of the offi cial. Depending on the type of fingerprint scanner at the counter, the detailed process is defined either detai led by PAP ACQ-FP2P-SV-2: Supervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment or PAP ACQ-FP2P-SV-1: Supervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment. 
+4.44. Example Stacked Bar Plot Relative Frequencies Missing Fingers 127
 
-Federal Office for Information Security 
+4.45. Example Stacked Bar Finger Acquisitions With Sequence Errors 128
 
-5 
+4.46. Example Histogram Number of Sequence Errors 129
 
-2 Application Profiles 
+4.47. Example Stacked Bar Finger Acquisitions With Segmentation Errors 130
 
+4.48. Example Stacked Bar Uniqueness Check Errors per Finger Acquisition .... 131
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0014-01.png)
+4.49. Example Stacked Bar Finger Duplicates 131
 
+4.50. Example Stacked bar plot finger quality errors 133
 
-**----- Start of picture text -----**<br>
-FM FP-PAD-APP<br>Acquire<br>Fingerprint<br>Images<br>Start End<br>**----- End of picture text -----**<br>
+4.51. Example Histogram NFIQ 2.0 Fingerprint Image Quality .... 134
 
+4.52. Example Box plot NFIQ 2.0 fingerprint image quality comparison by finger .... 135
 
-PAP Supervised Acquisition of Two Plain Fingers on Single-Finger Hardware for Enrolment OR PAP Supervised Acquisition of Two Plain Fingers on Multi-Finger Hardware for Enrolment 
+4.53. Example Stacked Bar Plot Fingerprint Capture Allowed 136
 
-**Figure 2.6.** Fingerprint Acquisition by Supervised Live Enrolment 
+4.54. Example Stacked Bar Plot Fingerprint Exclude Option 138
 
-## 2.1.1.3.2 Unsupervised Self-Service Live Enrolment Process 
+4.55. Example Stacked Bar Finger Acquisitions with Presentation Attack Detection .... 140
 
-The fingerprint images MAY be acquired by a unsupervised acquisition process at a SSS. 
+4.56. Example Histogram Number of Presentation Attack Detection Scores 142
 
-Figure 2.7 depicts the overall fingerprint acquisition process at the SSS and the counter. 
+<!-- page: 8 -->
 
-The fingerprint is acquired at the SSS. The official at the counter retrieves the acquired fingerprints. 
+# 1 Volume Enrolment Scenarios of Identity Documents
 
-The applicant’s fingerprints which have been acquired at the SSS SHALL additionally be acquired at the offi cial’s desk for verification according to FM Category Biometric Comparison. A verification comparison with the previously enrolled fingerprints at the SSS SHALL be conducted. Thereby, it is ensured that the legitimated applicant’s fingerprints have been captured at the live enrolment self-service station. In case the verification fails, the fingerprint enrolment SHALL be repeated at the official’s desk. 
+This document defines Application Profiles for the enrolment of biometric data for specific Identity Documents, namely the electronic Passport, the German Identity Card and the German Electronic Residence Permit.
 
+Note, that with this version only certifications valid until April 30, 2025 will be issued.
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0014-09.png)
+<!-- page: 9 -->
 
+# 2 Application Profiles
 
-**----- Start of picture text -----**<br>
-PAP Unsupervised Acquisition of Two Finger Plain on Single-Finger Hardware for Enrolment OR<br>PAP Unsupervised Acquisition of Two Plain Fingers on Multi-Finger Hardware for Enrolment<br>Acquire<br>Fingerprint<br>Image<br>Start<br>FM FP-PAD-APP<br>fingerprint<br>acquistion data<br>no fingerprints and Discard  fingerprints and Discard<br>reacquire at  reacquire at<br>counter counter<br>yes Offical decides to<br>retry verification?<br>no no<br>Conduct Control Verfication results to OfficalDisplay PAD  Verification  yes Assurance Results of SSS to OfficalDisplay Quality  Fingerprint ImageAssessment of Acquired Operator  Accept  yes Release Image Default End<br>successful AND  fingerprints?<br>The finger  attack detected?no presentation<br>acquired at the<br>SSS SHALL be verified. FM CMP-FP-VER, FM FP-PAD-APP From SSS aquisition and aquisition for control verification<br>Self-Service System<br>Counter<br>**----- End of picture text -----**<br>
+## 2.1 Application Profile German Electronic Passport
 
+The following Application Profile describes the biometric application process for a German Electronic Passport (ePass).
 
-**Figure 2.7.** Fingerprint Acquisition Process by Unsupervised Self-Service Live Enrolment 
+The requirements for the application of a German ePass are determined by the [BIB_PassG], which mandates biometric characteristics to be included in the chip of the German Electronic Passport. These requirements are based on the EU regulation 2252/2004, refer to [BIB_EC_2252/2004].
 
-Federal Office for Information Security 
+By legal requirements, the inclusion of a facial image is mandatory, the inclusion of fingerprints for persons up to the age of six is not allowed but is mandatory for applicants older than six.
 
-6 
+### 2.1.1 Mandatory Process
 
-2 Application Profiles 
+For the application of a German electronic passport a facial image as well as two fingerprints of the applicant have to be captured electronically $ ^{1} $ . This is done in accordance with ▶FM Category Acquisition Hardware, ▶FM Category Acquisition Software and ▶FM Category Biometric Image Processing.
 
-## 2.1.2 Relevant Standards and Conditions 
+The resulting biometric data of the facial image and fingerprints can be reduced in size by lossy compression. However, multiple lossy compressions SHALL NOT be allowed. For facial images software-based quality assurance SHALL be conducted on the processed and compressed image data. For fingerprints, the compression SHALL be performed after the quality assurance process. The facial image and the fingerprint images as well as additional quality information, which is connected to the biometric data, SHALL be coded and then passed to the calling application.
 
-In addition to the legal requirements (see above), further basic directives and standards SHALL be applicable: 
+Hereby, the facial image SHALL be passed to the calling application in two different encoding formats: The applying formats that SHALL be used for storing the facial image in the passport and for storing in a local reference storage ("Passregister", [BIB_PassG], §21), are stated within ▶FM REF-FI-GID, ▶FM REF-FI-CHIP. ▶FM COD-FI-GID contains general details on the XML encodings. The software-based quality assurance SHALL be conducted on basis of the processed and compressed images for storage in the chip of the passport.
 
-- [BIB_ICAO_9303] 
+#### 2.1.1.1 Overview Process
 
-- [BIB_ISO_FINGER] 
+▶Figure 2.1 depicts the biometric overview process of an application for a German ePass. The process depicted is for illustration purpose only. Note, that the following sections will detail this process for fingerprint and facial image acquisition.
 
-- [BIB_ISO_FACE] 
+![Figure](images/image_000001_166cfee8ff4e8b80.png)
 
-## 2.1.3 Mandatory Function Modules 
+1 Furthermore a signature is captured, but this is not part of the description within TR Biometrics.
 
-All Function Modules which SHALL be applied for the Application Profile are presented in Table 2.1 where by slash-separated entries denote alternative Function Modules and comma-separated entries denote requi rements for all specified Function Modules. 
+<!-- page: 10 -->
 
-|**Module Category**|**Required Function Modules**|
-|---|---|
-|Acquisition Hardware|FM AH-FI-FBS (for scan-of-photograph process) /<br>FM AH-FI-DC (for live-enrol<br>ment process using digital cameras) /<br>FM AH-FI-ICS,<br>FM AH-FI-SSS2 (for live-en<br>rolment process using self-service systems)<br>FM AH-FP-OPT (for Fingerprint Acqui<br>sition)|
-|Acquisition Software|FM AS-FI-FBS/<br>FM AS-FI-DC ,<br>FM AS-FP-SF/<br>FM AS-FP-MF|
-|Biometric Image Processing|FM BIP-FI-FBS/<br>FM BIP-FI-GID ,<br>FM BIP-FP-APP|
-|Quality Assessment|FM QA-FI-PG,<br>FM QA-FI-PT,<br>FM QA-FI-GENERIC,<br>FM QA-FI-GID ,<br>FM QA-<br>FP-APP|
-|Presentation Attack Detection|FM PAD-FP-APP,<br>FM PAD-FI-APP1 (only applies for SSS but not until May 2025)|
-|Compression|FM COM-FI-JP2,<br>FM COM-FI-JPG ,<br>FM COM-FP-WSQR|
-|Operation|FM O-ALL-USV ,<br>FM O-FI-ALL ,<br>FM O-FI-DC,<br>FM O-FI-FBS ,<br>FM O-FP-ALL|
-|User Interface|FM UI-FI-OP,<br>FM UI-FI-BSJ ,<br>FM UI-FP-OP,<br>FM UI-FP-BSJ|
-|Reference Storage|FM REF-FP-CHIP ,<br>FM REF-FI-GID,<br>FM REF-FI-CHIP|
-|Biometric Comparison|FM CMP-FP-VER (for control verifications if using a self-service system for finger<br>print acquisition)|
-|Logging|FM LOG-ALL-GENERIC,<br>FM LOG-ALL-GID ,<br>FM LOG-FI-GENERIC,<br>FM LOG-<br>FI-GID ,<br>FM LOG-FP-GENERIC,<br>FM LOG-FP-GID|
-|Coding|FM COD-ALL-GID,<br>FM COD-FI-GID,<br>FM COD-FP-GID|
-|Evaluation|FM EVA-ALL-GID ,<br>FM EVA-FI-GID ,<br>FM EVA-FP-GID|
+# 2.1.1.2 Facial Image Acquisition Process
 
+The facial image acquisition application system SHALL implement one ore more of the processes defined by the following subsections:
 
+1. scan-of-photograph process
 
-**Table 2.1** Required Function Modules Application Profile German Electronic Passport 
+2. live-enrolment process
 
-## 2.1.4 Mandatory Partial Application Processes 
+3. BSI [BIB_TR-03146] digital-transmission process
 
-All Partial Application Processes which SHALL be applied for the Application Profile are presented in Ta ble 2.2 whereby slash-separated entries denote alternative Partial Application Processes and comma-separa ted entries denote requirements for all specified Partial Application Processes. 
+In any case, a quality assurance module (software) SHALL be used in the facial image acquisition process. In case a facial image is deemed non-compliant by the quality assurance module, the official SHALL make a final decision regarding exceptions (based on legal rules) for further processing.
 
-|**No.**|**Required Partial Application Process**|
-|---|---|
-|12|PAP ACQ-FI-SV-1: Supervised Facial Image Acquisition by Scanned Image|
-|2|PAP ACQ-FP2P-SV-2: Supervised Acquisition of Two Plain Fingerprints on Single-Finger Hard<br>ware for Enrolment/<br>PAP ACQ-FP2P-SV-1: Supervised Acquisition of Two Plain Fingerprints on<br>Multi-Finger Hardware for Enrolment|
+The final facial image SHALL be transferred to the calling application twice in different formats, refer to ▶ FM Category Biometric Image Processing, one image to be stored within the passport chip, and the other facial image to be stored within the local reference storage ("Passregister", refer to [BIB_PassG] §21). The software-based quality assurance SHALL be conducted on basis of the processed and compressed images for storage in the chip of the passport.
 
+## 2.1.1.2.1 Scan-of-Photograph Process
 
+The facial image MAY be acquired by scanning a photograph which the applicant hands over to the official.
 
-- 2 Note, as alternative the defined processes of the application profile are allowed. However, for these no dedicated Partial Application Processes exist. 
+The photograph SHALL be compliant with the requirements for biometric images [BIB_ISO_FACE]. The official manually verifies whether the photograph depicts the applicant. After the official visually inspected the facial image with the help of a photo guideline and, if needed, with the help of a photo template the facial image SHALL be scanned, refer to ▶FM QA-FI-PT and ▶FM QA-FI-PG. Afterwards, the facial image SHALL be processed by the quality assurance module (software).
 
-Federal Office for Information Security 
+▶ Figure 2.2 depicts the facial image acquisition process by scanning a photograph which the applicant hands over to the official. The process is defined in detail by ▶ PAP ACQ-FI-SV-1: Supervised Facial Image Acquisition by Scanned Image.
 
-7 
+![Figure](images/image_000002_d6b2bfeaa508e73e.png)
 
-2 Application Profiles 
+## 2.1.1.2.2 Live Enrolment Process
 
-|**No.**|**Required Partial Application Process**|
-|---|---|
-|3|PAP ACQ-FP2P-USV-2: Unsupervised Acquisition of Two Plain Fingerprints on Single-Finger<br>Hardware for Enrolment/<br>PAP ACQ-FP2P-USV-1: Unsupervised Acquisition of Two Plain Finger<br>prints on Multi-Finger Hardware for Enrolment (if a SSS is deployed)|
+The facial image MAY be acquired live at a self-service system (SSS) or in a studio set-up by the official.
 
+# Self-Service System
 
+▶ Figure 2.3 depicts the overall facial image self-service acquisition process at the SSS and the counter.
 
-**Table 2.2** Required Partial Application Processes Application Profile German Electronic Passport 
+The facial image is acquired at the SSS. The official at the counter retrieves the acquired facial image.
 
-## 2.2 Application Profile German Identity Card 
+The official SHALL verify the acquired facial image is of the applicant at the counter. The software based quality metrics SHALL be displayed to the official. The official SHALL decide to accept or reject the facial image, i.e. he MAY follow the quality software decision or MAY overrule a negative software Quality Assessment (QA) or MAY reject the facial image despite a positive software QA.
 
-The following Application Profile describes the biometric application process for a German Identity Card. 
+▶ Section 4.5.2 only applies for SSS but not until May 2025.
 
-The requirements for the application of an electronic German Identity Card are determined by the [BIB_PAuswG], which mandates biometric characteristics to be included in the chip of the German Identity Card. By legal requirements, the inclusion of a facial image is mandatory, the inclusion of fingerprints for persons up to the age of six is not allowed. The inclusion of fingerprints for applicants older than six years is mandatory since 02.08.2021. 
+<!-- page: 11 -->
 
-## 2.2.1 Mandatory Process 
+![Figure](images/image_000003_f021f2788f4c7020.png)
 
-For the application of a German Identity Card a facial image as well as two fingerprints (optional) of the appli cant have to be captured electronically[3] . This is done in accordance with FM Category Acquisition Hardware, FM Category Acquisition Software and FM Category Biometric Image Processing. 
+# Studio Set-Up
 
-The resulting biometric data of the facial image and fingerprints can be reduced in size by lossy compression. However, multiple lossy compressions SHALL NOT be allowed. For facial images software-based quality as surance SHALL be conducted on the processed and compressed image data. For fingerprints, the compression SHALL be performed after the quality assurance process. The facial image and the fingerprint images as well as additional quality information, which is connected to the biometric data, SHALL be coded and then passed to the calling application. 
+▶ Figure 2.4 depicts the overall facial image acquisition process in a studio set-up by an official, refer to ▶ FM AH-FI-DC for the studio set-up requirements.
 
-Hereby, the facial image SHALL be passed to the calling application in two different encoding formats: The first format SHALL be used for storing the facial image in the passport, the second format SHALL be used for storing in a local reference storage ("Personalausweisregister", [BIB_PAuswG], §23), refer to FM COM-FIJPG, FM COM-FI-JP2 and FM COD-FI-GID for details on the encodings etc. The software-based quality assurance SHALL be conducted on basis of the processed and compressed images for storage on the chip of the identity card. 
+The facial image is acquired by the official with a digital camera. The software based quality metrics SHALL be determined and be displayed to the official. The official SHALL decide to accept or reject the facial image, i.e. the quality software decision MAY be followed or MAY be overruled in case of a negative software QA. In addition, the official MAY reject the facial image despite a positive software QA.
 
-## 2.2.1.1 Overview Process 
+![Figure 2.3. Facial Image Acquisition Process by an Unsupervised Self-Service System](images/image_000004_43e7e1beacbd5aba.png)
 
-Figure 2.8 depicts the biometric overview process of an application for a German Identity Card. The process depicted is for illustration purpose only. Note, that the following section will detail this process for fingerprint and facial image acquisition. 
+*Figure 2.3. Facial Image Acquisition Process by an Unsupervised Self-Service System*
 
+## 2.1.1.2.3 BSI TR-03146 Digital-Transmission Process
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0016-12.png)
+The facial image MAY be transmitted to the counter by a photographer.
 
+<!-- page: 12 -->
 
-**----- Start of picture text -----**<br>
-Fingerprint<br>acquisition  no<br>allowed and<br>application<br>consents finger<br>acquisition OR<br>aquisition is<br>mandatory? yes Acquire<br>Fingerprint<br>Images<br>Start End<br>Acquire Facial<br>Image<br>**----- End of picture text -----**<br>
+▶Figure 2.5 depicts the facial image acquisition process whereby the facial image acquisition is conducted detached from the counter office and is electronically transferred to the official counter.
 
+The image SHALL be acquired and compressed according to ▶FM Category Acquisition Hardware, ▶FM Category Acquisition Software, ▶FM Category Biometric Image Processing and ▶FM Category Compression before transferring. The electronic transmission of the image SHALL comply to [BIB_TR-03146]. In order to guarantee the connection between the facial image and the respective applicant, a manual verification SHALL be conducted by the official. In the successful case, the facial image SHALL be checked by the quality software. Finally, the operator SHALL have the option to give a veto in order to overrule the QA software decision.
 
-**Figure 2.8.** Overview Process Biometric Application German Identity Card 
+![Figure](images/image_000005_8080b8d18c39add7.png)
 
-- 3 Furthermore a signature is captured, too, but this is not part of the description within TR Biometrics. 
+## 2.1.1.3 Fingerprint Acquisition Process
 
-Federal Office for Information Security 
+The fingerprint acquisition application system SHALL implement one or more of the following live-enrolment processes defined in the following subsections:
 
-8 
+1. supervised live-enrolment process
 
-2 Application Profiles 
+2. unsupervised self-service live-enrolment process
 
-## 2.2.1.2 Facial Image Acquisition Process 
+### 2.1.1.3.1 Supervised Live Enrolment Process
 
-The facial image acquisition application system SHALL implement one ore more of the processes defined by the following subsections: 
+The fingerprint images MAY be acquired by a supervised acquisition process at the counter of the official.
 
-1. scan-of-photograph process 
+▶Figure 2.6 depicts the fingerprint acquisition process by a supervised acquisition at the counter of the official. Depending on the type of fingerprint scanner at the counter, the detailed process is defined either detailed by ▶PAP ACQ-FP2P-SV-2: Supervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment or ▶PAP ACQ-FP2P-SV-1: Supervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment.
 
-2. live-enrolment process 
+<!-- page: 13 -->
 
-3. BSI [BIB_TR-03146] digital-transmission process 
+![Figure](images/image_000006_4af597c0446ccc66.png)
 
-In any case, a quality assurance module (software) SHALL be used in the facial image acquisition process. In case a facial image is deemed non-compliant by the quality assurance module, the official SHALL make a final decision regarding exceptions (based on legal rules) for further processing. 
+## 2.1.1.3.2 Unsupervised Self-Service Live Enrolment Process
 
-The final facial image SHALL be transferred to the calling application twice in different formats, one image to be stored within the passport chip, and the other facial image to be stored within the local reference storage ("Passregister", refer to [BIB_PAuswG] §23). The software-based quality assurance SHALL be conducted on basis of the processed and compressed images for storage on the chip of the identity card. 
+The fingerprint images MAY be acquired by a unsupervised acquisition process at a SSS.
 
-## 2.2.1.2.1 Scan-of-Photograph Process 
+▶ Figure 2.7 depicts the overall fingerprint acquisition process at the SSS and the counter.
 
-The facial image MAY be acquired by scanning a photograph which the applicant hands over to the official. 
+The fingerprint is acquired at the SSS. The official at the counter retrieves the acquired fingerprints.
 
-The photograph SHALL be compliant with the requirements for biometric images [BIB_ISO_FACE]. The offi cial manually verifies whether the photograph depicts the applicant. After the official visually inspected the facial image with the help of a photo guideline and, if needed, with the help of a photo template the facial image SHALL be scanned, refer to FM QA-FI-PT and FM QA-FI-PG. Afterwards, the facial image SHALL be processed by the quality assurance module (software). 
+The applicant's fingerprints which have been acquired at the SSS SHALL additionally be acquired at the official's desk for verification according to ▶ FM Category Biometric Comparison. A verification comparison with the previously enrolled fingerprints at the SSS SHALL be conducted. Thereby, it is ensured that the legitimated applicant's fingerprints have been captured at the live enrolment self-service station. In case the verification fails, the fingerprint enrolment SHALL be repeated at the official's desk.
 
-Figure 2.9 depicts the facial image acquisition process by scanning a photograph which the applicant hands over to the official. The process is defined in detail by PAP ACQ-FI-SV-1: Supervised Facial Image Acquisition by Scanned Image. 
+![Figure 2.6. Fingerprint Acquisition by Supervised Live Enrolment](images/image_000007_090f13efe90caf41.png)
 
+*Figure 2.6. Fingerprint Acquisition by Supervised Live Enrolment*
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0017-12.png)
+<!-- page: 14 -->
 
+# 2.1.2 Relevant Standards and Conditions
 
-**----- Start of picture text -----**<br>
-Acquire Facial<br>Image<br>Start End<br>**----- End of picture text -----**<br>
+In addition to the legal requirements (see above), further basic directives and standards SHALL be applicable:
 
+• [BIB_ICAO_9303]
 
-PAP Supervised Facial Image Acquisition by Scanned Image 
+• [BIB_ISO_FINGER]
 
-**Figure 2.9.** Facial Image Acquisition Process by Scan of Photograph 
+• [BIB_ISO_FACE]
 
-## 2.2.1.2.2 Live Enrolment Process 
+# 2.1.3 Mandatory Function Modules
 
-The facial image MAY be acquired live at a SSS or in a studio set-up by the official. 
+All Function Modules which SHALL be applied for the Application Profile are presented in ▶Table 2.1 whereby slash-separated entries denote alternative Function Modules and comma-separated entries denote requirements for all specified Function Modules.
 
-## **Self-Service System** 
+<table><tr><td>Module Category</td><td>Required Function Modules</td></tr><tr><td>Acquisition Hardware</td><td>▶FM AH-FI-FBS (for scan-of-photograph process) / ▶FM AH-FI-DC (for live-enrol-ment process using digital cameras) / ▶FM AH-FI-ICS, ▶FM AH-FI-SSS2 (for live-en-rolment process using self-service systems) ▶FM AH-FP-OPT (for Fingerprint Acqui-sition)</td></tr><tr><td>Acquisition Software</td><td>▶FM AS-FI-FBS/ ▶FM AS-FI-DC, ▶FM AS-FP-SF/ ▶FM AS-FP-MF</td></tr><tr><td>Biometric Image Processing</td><td>▶FM BIP-FI-FBS/ ▶FM BIP-FI-GID, ▶FM BIP-FP-APP</td></tr><tr><td>Quality Assessment</td><td>▶FM QA-FI-PG, ▶FM QA-FI-PT, ▶FM QA-FI-GENERIC, ▶FM QA-FI-GID, ▶FM QA-FP-APP</td></tr><tr><td>Presentation Attack Detection</td><td>▶FM PAD-FP-APP, ▶FM PAD-FI-APP1 (only applies for SSS but not until May 2025)</td></tr><tr><td>Compression</td><td>▶FM COM-FI-JP2, ▶FM COM-FI-JPG, ▶FM COM-FP-WSQR</td></tr><tr><td>Operation</td><td>▶FM O-ALL-USV, ▶FM O-FI-ALL, ▶FM O-FI-DC, ▶FM O-FI-FBS, ▶FM O-FP-ALL</td></tr><tr><td>User Interface</td><td>▶FM UI-FI-OP, ▶FM UI-FI-BSJ, ▶FM UI-FP-OP, ▶FM UI-FP-BSJ</td></tr><tr><td>Reference Storage</td><td>▶FM REF-FP-CHIP, ▶FM REF-FI-GID, ▶FM REF-FI-CHIP</td></tr><tr><td>Biometric Comparison</td><td>▶FM CMP-FP-VER (for control verifications if using a self-service system for fingerprint acquisition)</td></tr><tr><td>Logging</td><td>▶FM LOG-ALL-GENERIC, ▶FM LOG-ALL-GID, ▶FM LOG-FI-GENERIC, ▶FM LOG-FI-GID, ▶FM LOG-FP-GENERIC, ▶FM LOG-FP-GID</td></tr><tr><td>Coding</td><td>▶FM COD-ALL-GID, ▶FM COD-FI-GID, ▶FM COD-FP-GID</td></tr><tr><td>Evaluation</td><td>▶FM EVA-ALL-GID, ▶FM EVA-FI-GID, ▶FM EVA-FP-GID</td></tr></table>
 
-Figure 2.10 depicts the overall facial image self-service acquisition process at the SSS and the counter. 
+Table 2.1 Required Function Modules Application Profile German Electronic Passport
 
-The facial image is acquired at the SSS. The official at the counter retrieves the acquired facial image. 
+# 2.1.4 Mandatory Partial Application Processes
 
-The official SHALL verify the acquired facial image is of the applicant at the counter. The software based qua lity metrics SHALL be displayed to the official. The official SHALL decide to accept or reject the facial image, i.e. he MAY follow the quality software decision or MAY overrule a negative software QA or MAY reject the facial image despite a positive software QA. 
+All Partial Application Processes which SHALL be applied for the Application Profile are presented in ▶Table 2.2 whereby slash-separated entries denote alternative Partial Application Processes and comma-separated entries denote requirements for all specified Partial Application Processes.
 
-Section 4.5.2 only applies for SSS but not until May 2025. 
+<table><tr><td>No.</td><td>Required Partial Application Process</td></tr><tr><td>1\( ^{2} \)</td><td>▶PAP ACQ-FI-SV-1: Supervised Facial Image Acquisition by Scanned Image</td></tr><tr><td>2</td><td>▶PAP ACQ-FP2P-SV-2: Supervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment/ ▶PAP ACQ-FP2P-SV-1: Supervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment</td></tr></table>
 
-Federal Office for Information Security 
+2 Note, as alternative the defined processes of the application profile are allowed. However, for these no dedicated Partial Application Processes exist.
 
-9 
+<!-- page: 15 -->
 
-2 Application Profiles 
+<table><tr><td>No.</td><td>Required Partial Application Process</td></tr><tr><td>3</td><td>▶ PAP ACQ-FP2P-USV-2: Unsupervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment/ ▶ PAP ACQ-FP2P-USV-1: Unsupervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment (if a SSS is deployed)</td></tr></table>
 
+Table 2.2 Required Partial Application Processes Application Profile German Electronic Passport
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0018-01.png)
+# 2.2 Application Profile German Identity Card
 
+The following Application Profile describes the biometric application process for a German Identity Card.
 
-**----- Start of picture text -----**<br>
-FM PAD-FI-APP1<br>(not until May 2025)<br>Acquire Facial<br>Image<br>Start<br>facial image<br>acquistion data<br>Reject Image<br>End<br>no no<br>acquired facial applicant by identity of imageVerifiy yes Assurance Results to DisplayQuality Offical Acquired Facial Assessment of Operator Image yes Release Image<br>Facial image  Accept image?<br>depicts applicant?<br>Self-Service System<br>Counter<br>**----- End of picture text -----**<br>
+The requirements for the application of an electronic German Identity Card are determined by the [BIB_PAuswG], which mandates biometric characteristics to be included in the chip of the German Identity Card. By legal requirements, the inclusion of a facial image is mandatory, the inclusion of fingerprints for persons up to the age of six is not allowed. The inclusion of fingerprints for applicants older than six years is mandatory since 02.08.2021.
 
+## 2.2.1 Mandatory Process
 
-**Figure 2.10.** Facial Image Acquisition Process by an Unsupervised Self-Service System 
+For the application of a German Identity Card a facial image as well as two fingerprints (optional) of the applicant have to be captured electronically $ ^{3} $ . This is done in accordance with ▶FM Category Acquisition Hardware, ▶FM Category Acquisition Software and ▶FM Category Biometric Image Processing.
 
-## **Studio Set-Up** 
+The resulting biometric data of the facial image and fingerprints can be reduced in size by lossy compression. However, multiple lossy compressions SHALL NOT be allowed. For facial images software-based quality assurance SHALL be conducted on the processed and compressed image data. For fingerprints, the compression SHALL be performed after the quality assurance process. The facial image and the fingerprint images as well as additional quality information, which is connected to the biometric data, SHALL be coded and then passed to the calling application.
 
-Figure 2.11 depicts the overall facial image acquisition process in a studio set-up by an official, refer to FM AH-FI-DC for the studio set-up requirements. 
+Hereby, the facial image SHALL be passed to the calling application in two different encoding formats: The first format SHALL be used for storing the facial image in the passport, the second format SHALL be used for storing in a local reference storage ("Personalausweisregister", [BIB_PAuswG], §23), refer to ▶FM COM-FI-JPG, ▶FM COM-FI-JP2 and ▶FM COD-FI-GID for details on the encodings etc. The software-based quality assurance SHALL be conducted on basis of the processed and compressed images for storage on the chip of the identity card.
 
-The facial image is acquired by the official with a digital camera. The software based quality metrics SHALL be determined and be displayed to the official. The official SHALL decide to accept or reject the facial image, i.e. the quality software decision MAY be followed or MAY be overruled in case of a negative software QA. In addition, the official MAY reject the facial image despite a positive software QA. 
+### 2.2.1.1 Overview Process
 
+▶ Figure 2.8 depicts the biometric overview process of an application for a German Identity Card. The process depicted is for illustration purpose only. Note, that the following section will detail this process for fingerprint and facial image acquisition.
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0018-06.png)
+![Figure](images/image_000008_e9baf387ed613474.png)
 
+3 Furthermore a signature is captured, too, but this is not part of the description within TR Biometrics.
 
-**----- Start of picture text -----**<br>
-FM AH-FI-DC<br>FM AS-FI-DC<br>Capture Facial<br>Image With<br>Camera<br>FM QA-FI-GID<br>Accept image?<br>Assess Display Operator<br>Quality of  Assurance Quality  Assessment of  yes Release Image<br>Captured Facial Results to  Acquired Facial<br>Start Image Offical Image End<br>no<br>Studio Set-Up<br>Offical<br>Counter<br>**----- End of picture text -----**<br>
+<!-- page: 16 -->
 
+# 2.2.1.2 Facial Image Acquisition Process
 
-**Figure 2.11.** Facial Image Acquisition Process in Studio Set-up by Official 
+The facial image acquisition application system SHALL implement one ore more of the processes defined by the following subsections:
 
-## 2.2.1.2.3 BSI TR-03146 Digital-Transmission Process 
+1. scan-of-photograph process
 
-The facial image MAY be transmitted to the counter by a photographer. 
+2. live-enrolment process
 
-Federal Office for Information Security 
+3. BSI [BIB_TR-03146] digital-transmission process
 
-10 
+In any case, a quality assurance module (software) SHALL be used in the facial image acquisition process. In case a facial image is deemed non-compliant by the quality assurance module, the official SHALL make a final decision regarding exceptions (based on legal rules) for further processing.
 
-2 Application Profiles 
+The final facial image SHALL be transferred to the calling application twice in different formats, one image to be stored within the passport chip, and the other facial image to be stored within the local reference storage ("Passregister", refer to [BIB_PAuswG] §23). The software-based quality assurance SHALL be conducted on basis of the processed and compressed images for storage on the chip of the identity card.
 
-Figure 2.12 depicts the facial image acquisition process whereby the facial image acquisition is conducted detached from the counter office and is electronically transferred to the official counter. 
+## 2.2.1.2.1 Scan-of-Photograph Process
 
-The image SHALL be acquired and compressed according to FM Category Acquisition Hardware, FM Cate gory Acquisition Software, FM Category Biometric Image Processing and FM Category Compression befo re transferring. The electronic transmission of the image SHALL comply to [BIB_TR-03146]. In order to gua rantee the connection between the facial image and the respective applicant, a manual verification SHALL be conducted by the official. In the successful case, the facial image SHALL be checked by the quality software. Finally, the operator SHALL have the option to give a veto in order to overrule the QA software decision. 
+The facial image MAY be acquired by scanning a photograph which the applicant hands over to the official.
 
+The photograph SHALL be compliant with the requirements for biometric images [BIB_ISO_FACE]. The official manually verifies whether the photograph depicts the applicant. After the official visually inspected the facial image with the help of a photo guideline and, if needed, with the help of a photo template the facial image SHALL be scanned, refer to ▶FM QA-FI-PT and ▶FM QA-FI-PG. Afterwards, the facial image SHALL be processed by the quality assurance module (software).
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0019-03.png)
+▶ Figure 2.9 depicts the facial image acquisition process by scanning a photograph which the applicant hands over to the official. The process is defined in detail by ▶ PAP ACQ-FI-SV-1: Supervised Facial Image Acquisition by Scanned Image.
 
+![Figure](images/image_000009_bc4e53d7ee3a5d22.png)
 
-**----- Start of picture text -----**<br>
-Photographer<br>Reject Image<br>Facial Image<br>no no<br>Start acquired facial applicant by  identity ofimageVerifiy Verified? yes retrieved facial Quality of Assessimage Results to OfficalDisplay Quality Assurance  Acquired Facial Assessment of Operator Image Accept image? yes Release Image End<br>FM QA-FI-GID<br>Counter<br>**----- End of picture text -----**<br>
+## 2.2.1.2.2 Live Enrolment Process
 
+The facial image MAY be acquired live at a SSS or in a studio set-up by the official.
 
-**Figure 2.12.** Facial Image Acquisition Process by Digital Transmission of the Photograph 
+# Self-Service System
 
-## 2.2.1.3 Fingerprint Acquisition Process 
+▶ Figure 2.10 depicts the overall facial image self-service acquisition process at the SSS and the counter.
 
-The fingerprint acquisition application system SHALL implement one or more of the following live-enrol ment processes defined in the following subsections: 
+The facial image is acquired at the SSS. The official at the counter retrieves the acquired facial image.
 
-1. supervised live-enrolment process 
+The official SHALL verify the acquired facial image is of the applicant at the counter. The software based quality metrics SHALL be displayed to the official. The official SHALL decide to accept or reject the facial image, i.e. he MAY follow the quality software decision or MAY overrule a negative software QA or MAY reject the facial image despite a positive software QA.
 
-2. unsupervised self-service live-enrolment process 
+▶ Section 4.5.2 only applies for SSS but not until May 2025.
 
-## 2.2.1.3.1 Supervised Live Enrolment Process 
+<!-- page: 17 -->
 
-The fingerprint images MAY be acquired by a supervised acquisition process at the counter of the official. 
+![Figure](images/image_000010_f021f2788f4c7020.png)
 
-Figure 2.13 depicts the fingerprint acquisition process by a supervised acquisition at the counter of the offi cial. Depending on the type of fingerprint scanner at the counter, the detailed process is defined either detai led by PAP ACQ-FP2P-SV-2: Supervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment or PAP ACQ-FP2P-SV-1: Supervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment. 
+# Studio Set-Up
 
-Federal Office for Information Security 
+▶ Figure 2.11 depicts the overall facial image acquisition process in a studio set-up by an official, refer to ▶ FM AH-FI-DC for the studio set-up requirements.
 
-11 
+The facial image is acquired by the official with a digital camera. The software based quality metrics SHALL be determined and be displayed to the official. The official SHALL decide to accept or reject the facial image, i.e. the quality software decision MAY be followed or MAY be overruled in case of a negative software QA. In addition, the official MAY reject the facial image despite a positive software QA.
 
-2 Application Profiles 
+![Figure 2.10. Facial Image Acquisition Process by an Unsupervised Self-Service System](images/image_000011_db9ca1350f79c4c4.png)
 
+*Figure 2.10. Facial Image Acquisition Process by an Unsupervised Self-Service System*
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0020-01.png)
+## 2.2.1.2.3 BSI TR-03146 Digital-Transmission Process
 
+The facial image MAY be transmitted to the counter by a photographer.
 
-**----- Start of picture text -----**<br>
-FM FP-PAD-APP<br>Acquire<br>Fingerprint<br>Images<br>Start End<br>**----- End of picture text -----**<br>
+<!-- page: 18 -->
 
+▶Figure 2.12 depicts the facial image acquisition process whereby the facial image acquisition is conducted detached from the counter office and is electronically transferred to the official counter.
 
-PAP Supervised Acquisition of Two Plain Fingers on Single-Finger Hardware for Enrolment OR PAP Supervised Acquisition of Two Plain Fingers on Multi-Finger Hardware for Enrolment 
+The image SHALL be acquired and compressed according to ▶FM Category Acquisition Hardware, ▶FM Category Acquisition Software, ▶FM Category Biometric Image Processing and ▶FM Category Compression before transferring. The electronic transmission of the image SHALL comply to [BIB_TR-03146]. In order to guarantee the connection between the facial image and the respective applicant, a manual verification SHALL be conducted by the official. In the successful case, the facial image SHALL be checked by the quality software. Finally, the operator SHALL have the option to give a veto in order to overrule the QA software decision.
 
-**Figure 2.13.** Fingerprint Acquisition by Supervised Live Enrolment 
+![Figure](images/image_000012_8080b8d18c39add7.png)
 
-## 2.2.1.3.2 Unsupervised Self-Service Live Enrolment Process 
+## 2.2.1.3 Fingerprint Acquisition Process
 
-The fingerprint images MAY be acquired by a unsupervised acquisition process at a SSS. 
+The fingerprint acquisition application system SHALL implement one or more of the following live-enrolment processes defined in the following subsections:
 
-Figure 2.14 depicts the overall fingerprint acquisition process at the SSS and the counter. 
+1. supervised live-enrolment process
 
-The fingerprint is acquired at the SSS. The official at the counter retrieves the acquired fingerprints. 
+2. unsupervised self-service live-enrolment process
 
-The applicant’s fingerprints which have been acquired at the SSS SHALL additionally be acquired at the offi cial’s desk for verification according to FM Category Biometric Comparison. A verification comparison with the previously enrolled fingerprints at the SSS SHALL be conducted. Thereby, it is ensured that the legitimated applicant’s fingerprints have been captured at the live enrolment self-service station. In case the verification fails, the fingerprint enrolment SHALL be repeated at the official’s desk. 
+### 2.2.1.3.1 Supervised Live Enrolment Process
 
+The fingerprint images MAY be acquired by a supervised acquisition process at the counter of the official.
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0020-09.png)
+▶Figure 2.13 depicts the fingerprint acquisition process by a supervised acquisition at the counter of the official. Depending on the type of fingerprint scanner at the counter, the detailed process is defined either detailed by ▶PAP ACQ-FP2P-SV-2: Supervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment or ▶PAP ACQ-FP2P-SV-1: Supervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment.
 
+<!-- page: 19 -->
 
-**----- Start of picture text -----**<br>
-PAP Unsupervised Acquisition of Two Finger Plain on Single-Finger Hardware for Enrolment OR<br>PAP Unsupervised Acquisition of Two Plain Fingers on Multi-Finger Hardware for Enrolment<br>Acquire<br>Fingerprint<br>Image<br>Start<br>FM FP-PAD-APP<br>fingerprint<br>acquistion data<br>no fingerprints and Discard  fingerprints and Discard<br>reacquire at  reacquire at<br>counter counter<br>yes Offical decides to<br>retry verification?<br>no no<br>Conduct Control Verfication results to OfficalDisplay PAD  Verification  yes Assurance Results of SSS to OfficalDisplay Quality  Fingerprint ImageAssessment of Acquired Operator  Accept  yes Release Image Default End<br>successful AND  fingerprints?<br>The finger  attack detected?no presentation<br>acquired at the<br>SSS SHALL be verified. FM CMP-FP-VER, FM FP-PAD-APP From SSS aquisition and aquisition for control verification<br>Self-Service System<br>Counter<br>**----- End of picture text -----**<br>
+![Figure](images/image_000013_4af597c0446ccc66.png)
 
+## 2.2.1.3.2 Unsupervised Self-Service Live Enrolment Process
 
-**Figure 2.14.** Fingerprint Acquisition Process by Unsupervised Self-Service Live Enrolment 
+The fingerprint images MAY be acquired by a unsupervised acquisition process at a SSS.
 
-Federal Office for Information Security 
+▶ Figure 2.14 depicts the overall fingerprint acquisition process at the SSS and the counter.
 
-12 
+The fingerprint is acquired at the SSS. The official at the counter retrieves the acquired fingerprints.
 
-2 Application Profiles 
+The applicant's fingerprints which have been acquired at the SSS SHALL additionally be acquired at the official's desk for verification according to ▶ FM Category Biometric Comparison. A verification comparison with the previously enrolled fingerprints at the SSS SHALL be conducted. Thereby, it is ensured that the legitimated applicant's fingerprints have been captured at the live enrolment self-service station. In case the verification fails, the fingerprint enrolment SHALL be repeated at the official's desk.
 
-## 2.2.2 Relevant Standards and Conditions 
+![Figure 2.13. Fingerprint Acquisition by Supervised Live Enrolment](images/image_000014_6881c5523646f109.png)
 
-In addition to the legal requirements (see above), further basic directives and standards SHALL be applicable: 
+*Figure 2.13. Fingerprint Acquisition by Supervised Live Enrolment*
 
-- [BIB_ICAO_9303] 
+<!-- page: 20 -->
 
-- [BIB_ISO_FINGER] 
+# 2.2.2 Relevant Standards and Conditions
 
-- [BIB_ISO_FACE] 
+In addition to the legal requirements (see above), further basic directives and standards SHALL be applicable:
 
-## 2.2.3 Mandatory Function Modules 
+• [BIB_ICAO_9303]
 
-All Function Modules which SHALL be applied for the Application Profile are presented in Table 2.3 where by slash-separated entries denote alternative Function Modules and comma-separated entries denote requi rements for all specified Function Modules. 
+• [BIB_ISO_FINGER]
 
-|**Module Category**|**Required Function Modules**|
-|---|---|
-|Acquisition Hardware|FM AH-FI-FBS (for scan-of-photograph process) /<br>FM AH-FI-DC (for live-enrol<br>ment process using digital cameras) /<br>FM AH-FI-ICS,<br>FM AH-FI-SSS2 (for live-en<br>rolment process using self-service systems)<br>FM AH-FP-OPT (for Fingerprint Acqui<br>sition)|
-|Acquisition Software|FM AS-FI-FBS/<br>FM AS-FI-DC,<br>FM AS-FP-SF/<br>FM AS-FP-MF|
-|Biometric Image Processing|FM BIP-FI-FBS/<br>FM BIP-FI-GID,<br>FM BIP-FP-APP|
-|Quality Assessment|FM QA-FI-PG,<br>FM QA-FI-PT,<br>FM QA-FI-GENERIC,<br>FM QA-FI-GID,<br>FM QA-<br>FP-APP|
-|Presentation Attack Detection|FM PAD-FP-APP,<br>FM PAD-FI-APP1 (only applies for SSS but not until May 2025)|
-|Compression|FM COM-FI-JP2,<br>FM COM-FI-JPG,<br>FM COM-FP-WSQR|
-|Operation|FM O-ALL-USV,<br>FM O-FI-ALL,<br>FM O-FI-DC,<br>FM O-FI-FBS,<br>FM O-FP-ALL|
-|User Interface|FM UI-FI-OP,<br>FM UI-FI-BSJ,<br>FM UI-FP-OP,<br>FM UI-FP-BSJ|
-|Reference Storage|FM REF-FP-CHIP,<br>FM REF-FI-GID,<br>FM REF-FI-CHIP|
-|Biometric Comparison|FM CMP-FP-VER (for control verifications if using a self-service system for finger<br>print acquisition)|
-|Logging|FM LOG-ALL-GENERIC,<br>FM LOG-ALL-GID,<br>FM LOG-FI-GENERIC,<br>FM LOG-<br>FI-GID,<br>FM LOG-FP-GENERIC,<br>FM LOG-FP-GID|
-|Coding|FM COD-ALL-GID,<br>FM COD-FI-GID,<br>FM COD-FP-GID|
-|Evaluation|FM EVA-ALL-GID,<br>FM EVA-FI-GID,<br>FM EVA-FP-GID|
+• [BIB_ISO_FACE]
 
+# 2.2.3 Mandatory Function Modules
 
+All Function Modules which SHALL be applied for the Application Profile are presented in ▶Table 2.3 whereby slash-separated entries denote alternative Function Modules and comma-separated entries denote requirements for all specified Function Modules.
 
-**Table 2.3** Required Function Modules Application Profile German Identity Card 
+<table><tr><td>Module Category</td><td>Required Function Modules</td></tr><tr><td>Acquisition Hardware</td><td>▶FM AH-FI-FBS (for scan-of-photograph process) / ▶FM AH-FI-DC (for live-enrol-ment process using digital cameras) / ▶FM AH-FI-ICS, ▶FM AH-FI-SSS2 (for live-en-rolment process using self-service systems) ▶FM AH-FP-OPT (for Fingerprint Acqui-sition)</td></tr><tr><td>Acquisition Software</td><td>▶FM AS-FI-FBS/▶FM AS-FI-DC, ▶FM AS-FP-SF/▶FM AS-FP-MF</td></tr><tr><td>Biometric Image Processing</td><td>▶FM BIP-FI-BS/▶FM BIP-FI-GID, ▶FM BIP-FP-APP</td></tr><tr><td>Quality Assessment</td><td>▶FM QA-FI-PG, ▶FM QA-FI-PT, ▶FM QA-FI-GENERIC, ▶FM QA-FI-GID, ▶FM QA-FP-APP</td></tr><tr><td>Presentation Attack Detection</td><td>▶FM PAD-FP-APP, ▶FM PAD-FI-APP1 (only applies for SSS but not until May 2025)</td></tr><tr><td>Compression</td><td>▶FM COM-FI-JP2, ▶FM COM-FI-JPG, ▶FM COM-FP-WSQR</td></tr><tr><td>Operation</td><td>▶FM O-ALL-USV, ▶FM O-FI-ALL, ▶FM O-FI-DC, ▶FM O-FI-FBS, ▶FM O-FP-ALL</td></tr><tr><td>User Interface</td><td>▶FM UI-FI-OP, ▶FM UI-FI-BSJ, ▶FM UI-FP-OP, ▶FM UI-FP-BSJ</td></tr><tr><td>Reference Storage</td><td>▶FM REF-FP-CHIP, ▶FM REF-FI-GID, ▶FM REF-FI-CHIP</td></tr><tr><td>Biometric Comparison</td><td>▶FM CMP-FP-VER (for control verifications if using a self-service system for fingerprint acquisition)</td></tr><tr><td>Logging</td><td>▶FM LOG-ALL-GENERIC, ▶FM LOG-ALL-GID, ▶FM LOG-FI-GENERIC, ▶FM LOG-FI-GID, ▶FM LOG-FP-GENERIC, ▶FM LOG-FP-GID</td></tr><tr><td>Coding</td><td>▶FM COD-ALL-GID, ▶FM COD-FI-GID, ▶FM COD-FP-GID</td></tr><tr><td>Evaluation</td><td>▶FM EVA-ALL-GID, ▶FM EVA-FI-GID, ▶FM EVA-FP-GID</td></tr></table>
 
-## 2.2.4 Mandatory Partial Application Processes 
+Table 2.3 Required Function Modules Application Profile German Identity Card
 
-All Partial Application Processes which SHALL be applied for the Application Profile are presented in Ta ble 2.4 whereby slash-separated entries denote alternative Partial Application Processes and comma-separa ted entries denote requirements for all specified Partial Application Processes. 
+# 2.2.4 Mandatory Partial Application Processes
 
-|**No.**|**Required Partial Application Process**|
-|---|---|
-|14|PAP ACQ-FI-SV-1: Supervised Facial Image Acquisition by Scanned Image|
-|2|PAP ACQ-FP2P-SV-2: Supervised Acquisition of Two Plain Fingerprints on Single-Finger Hard<br>ware for Enrolment/<br>PAP ACQ-FP2P-SV-1: Supervised Acquisition of Two Plain Fingerprints on<br>Multi-Finger Hardware for Enrolment|
+All Partial Application Processes which SHALL be applied for the Application Profile are presented in ▶Table 2.4 whereby slash-separated entries denote alternative Partial Application Processes and comma-separated entries denote requirements for all specified Partial Application Processes.
 
+<table><tr><td>No.</td><td>Required Partial Application Process</td></tr><tr><td>1\( ^{4} \)</td><td>▶PAP ACQ-FI-SV-1: Supervised Facial Image Acquisition by Scanned Image</td></tr><tr><td>2</td><td>▶PAP ACQ-FP2P-SV-2: Supervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment/ ▶PAP ACQ-FP2P-SV-1: Supervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment</td></tr></table>
 
+4 Note, as alternative the defined processes of the application profile are allowed. However, for these no dedicated Partial Application Processes exist.
 
-- 4 Note, as alternative the defined processes of the application profile are allowed. However, for these no dedicated Partial Application Processes exist. 
+<!-- page: 21 -->
 
-Federal Office for Information Security 
+<table><tr><td>No.</td><td>Required Partial Application Process</td></tr><tr><td>3</td><td>▶PAP ACQ-FP2P-USV-2: Unsupervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment/ ▶PAP ACQ-FP2P-USV-1: Unsupervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment (if a SSS is deployed)</td></tr></table>
 
-13 
+Table 2.4 Required Partial Application Processes Application Profile German Identity Card
 
-2 Application Profiles 
+# 2.3 Application Profile German Electronic Residence Permit
 
-|**No.**|**Required Partial Application Process**|
-|---|---|
-|3|PAP ACQ-FP2P-USV-2: Unsupervised Acquisition of Two Plain Fingerprints on Single-Finger<br>Hardware for Enrolment/<br>PAP ACQ-FP2P-USV-1: Unsupervised Acquisition of Two Plain Fin<br>gerprints on Multi-Finger Hardware for Enrolment (if a SSS is deployed)|
+The following Application Profile describes the application for a German Electronic Residence Permit.
 
+The requirements for the application of a German Electronic Residence Permit are determined by the [BIB_AufenthG], which mandates biometric characteristics to be included in the chip of the German Electronic Residence Permit. These requirements are based on [BIB_EC_1030_2002].
 
+By legal requirements, the inclusion of a facial image is mandatory, the inclusion of fingerprints for persons up to the age of six is not allowed but is mandatory for applicants older than six.
 
-**Table 2.4** Required Partial Application Processes Application Profile German Identity Card 
+## 2.3.1 Mandatory Process
 
-## 2.3 Application Profile German Electronic Residence Permit 
+For the application of a German Electronic Residence Permit a facial image as well as two fingerprints of the applicant have to be captured electronically $ ^{5} $ . This is done in accordance with ▶FM Category Acquisition Hardware, ▶FM Category Acquisition Software and ▶FM Category Biometric Image Processing.
 
-The following Application Profile describes the application for a German Electronic Residence Permit. 
+The resulting biometric data of the facial image and fingerprints can be reduced in size by lossy compression. However, multiple lossy compressions SHALL NOT be allowed. For facial images software-based quality assurance SHALL be conducted on the processed and compressed image data. For fingerprints, the compression SHALL be performed after the quality assurance process. The facial image and the fingerprint images as well as additional quality information, which is connected to the biometric data, SHALL be coded and then passed to the calling application.
 
-The requirements for the application of a German Electronic Residence Permit are determined by the [BIB_AufenthG], which mandates biometric characteristics to be included in the chip of the German Electro nic Residence Permit. These requirements are based on [BIB_EC_1030_2002]. 
+### 2.3.1.1 Overview Process
 
-By legal requirements, the inclusion of a facial image is mandatory, the inclusion of fingerprints for persons up to the age of six is not allowed but is mandatory for applicants older than six. 
+▶ Figure 2.15 depicts the biometric overview process of an application for a German Residence Permit. The process depicted is for illustration purpose only. Note, that the following section will detail this process for fingerprint and facial image acquisition.
 
-## 2.3.1 Mandatory Process 
+![Figure](images/image_000015_eb2584e1c5d19d2d.png)
 
-For the application of a German Electronic Residence Permit a facial image as well as two fingerprints of the applicant have to be captured electronically[5] . This is done in accordance with FM Category Acquisition Hardware, FM Category Acquisition Software and FM Category Biometric Image Processing. 
+### 2.3.1.2 Facial Image Acquisition Process
 
-The resulting biometric data of the facial image and fingerprints can be reduced in size by lossy compression. However, multiple lossy compressions SHALL NOT be allowed. For facial images software-based quality as surance SHALL be conducted on the processed and compressed image data. For fingerprints, the compression SHALL be performed after the quality assurance process. The facial image and the fingerprint images as well as additional quality information, which is connected to the biometric data, SHALL be coded and then passed to the calling application. 
+The facial image acquisition application system SHALL implement one ore more of the processes defined by the following subsections:
 
-## 2.3.1.1 Overview Process 
+#### 1. scan-of-photograph process
 
-Figure 2.15 depicts the biometric overview process of an application for a German Residence Permit. The process depicted is for illustration purpose only. Note, that the following section will detail this process for fingerprint and facial image acquisition. 
+5 Furthermore a signature is captured, too, but this is not part of the description within TR Biometrics.
 
+<!-- page: 22 -->
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0022-12.png)
+# 2. live-enrolment process
 
+# 3. BSI [BIB_TR-03146] digital-transmission process
 
-**----- Start of picture text -----**<br>
-Acquire<br>Fingerprint<br>Images<br>Start End<br>Acquire Facial<br>Image<br>**----- End of picture text -----**<br>
+In any case, a quality assurance module (software) in the facial image acquisition process SHALL be used. In case a facial image is deemed non-compliant by the quality assurance module, the official SHALL make a final decision regarding exceptions (based on legal rules) for further processing.
 
+## 2.3.1.2.1 Scan-of-Photograph Process
 
-**Figure 2.15.** Overview Process Biometric Application German Electronic Residence Permit 
+The facial image MAY be acquired by scanning a photograph which the applicant hands over to the official.
 
-## 2.3.1.2 Facial Image Acquisition Process 
+The photograph SHALL be compliant with the requirements for biometric images [BIB_ISO_FACE]. The official manually verifies whether the photograph depicts the applicant. After the official visually inspected the facial image with the help of a photo guideline and, if needed, with the help of a photo template the facial image SHALL be scanned, refer to ▶FM QA-FI-PT and ▶FM QA-FI-PG. Afterwards, the facial image SHALL be processed by the quality assurance module (software).
 
-The facial image acquisition application system SHALL implement one ore more of the processes defined by the following subsections: 
+▶ Figure 2.16 depicts the facial image acquisition process by scanning a photograph which the applicant hands over to the official. The process is defined in detail by ▶ PAP ACQ-FI-SV-1: Supervised Facial Image Acquisition by Scanned Image.
 
-1. scan-of-photograph process 
+![Figure](images/image_000016_11cf25768b233941.png)
 
-- 5 Furthermore a signature is captured, too, but this is not part of the description within TR Biometrics. 
+## 2.3.1.2.2 Live Enrolment Process
 
-Federal Office for Information Security 
+The facial image MAY be acquired live at a SSS or in a studio set-up by the official.
 
-14 
+# Self-Service System
 
-2 Application Profiles 
+▶ Figure 2.17 depicts the overall facial image self-service acquisition process at the SSS and the counter.
 
-2. live-enrolment process 
+The facial image is acquired at the SSS. The official at the counter retrieves the acquired facial image.
 
-3. BSI [BIB_TR-03146] digital-transmission process 
+At the counter, the official SHALL verify the acquired facial image is of the applicant at the counter. The software based quality metrics SHALL be displayed to the official. The official SHALL decide to accept or reject the facial image, i.e. he MAY follow the quality software decision or MAY overrule a negative software QA or MAY reject the facial image despite a positive software QA.
 
-In any case, a quality assurance module (software) in the facial image acquisition process SHALL be used. In case a facial image is deemed non-compliant by the quality assurance module, the official SHALL make a final decision regarding exceptions (based on legal rules) for further processing. 
+▶ Section 4.5.2 only applies for SSS but not until May 2025.
 
-## 2.3.1.2.1 Scan-of-Photograph Process 
+<!-- page: 23 -->
 
-The facial image MAY be acquired by scanning a photograph which the applicant hands over to the official. 
+![Figure](images/image_000017_6038434c27521ada.png)
 
-The photograph SHALL be compliant with the requirements for biometric images [BIB_ISO_FACE]. The offi cial manually verifies whether the photograph depicts the applicant. After the official visually inspected the facial image with the help of a photo guideline and, if needed, with the help of a photo template the facial image SHALL be scanned, refer to FM QA-FI-PT and FM QA-FI-PG. Afterwards, the facial image SHALL be processed by the quality assurance module (software). 
+# Studio Set-Up
 
-Figure 2.16 depicts the facial image acquisition process by scanning a photograph which the applicant hands over to the official. The process is defined in detail by PAP ACQ-FI-SV-1: Supervised Facial Image Acquisition by Scanned Image. 
+▶ Figure 2.18 depicts the overall facial image acquisition process in a studio set-up by an official, refer to ▶ FM AH-FI-DC for the studio set-up requirements.
 
+The facial image is acquired by the official with a digital camera. The software based quality metrics SHALL be determined and be displayed to the official. The official SHALL decide to accept or reject the facial image, i.e. the quality software decision MAY be followed or MAY be overruled in case of a negative software QA. In addition, the official MAY reject the facial image despite a positive software QA.
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0023-08.png)
+![Figure 2.17. Facial Image Acquisition Process by an Unsupervised Self-Service System](images/image_000018_db9ca1350f79c4c4.png)
 
+*Figure 2.17. Facial Image Acquisition Process by an Unsupervised Self-Service System*
 
-**----- Start of picture text -----**<br>
-Acquire Facial<br>Image<br>Start End<br>**----- End of picture text -----**<br>
+## 2.3.1.2.3 BSI TR-03146 Digital-Transmission Process
 
+The facial image MAY be transmitted to the counter by a photographer.
 
-PAP Supervised Facial Image Acquisition by Scanned Image 
+<!-- page: 24 -->
 
-**Figure 2.16.** Facial Image Acquisition Process by Scan of Photograph 
+▶Figure 2.19 depicts the facial image acquisition process whereby the facial image acquisition is conducted detached from the counter office and is electronically transferred to the official counter.
 
-## 2.3.1.2.2 Live Enrolment Process 
+The image SHALL be acquired and compressed according to ▶FM Category Acquisition Hardware, ▶FM Category Acquisition Software, ▶FM Category Biometric Image Processing and ▶FM Category Compression before transferring. The electronic transmission of the image SHALL comply to [BIB_TR-03146]. In order to guarantee the connection between the facial image and the respective applicant, a manual verification SHALL be conducted by the official. In the successful case, the facial image SHALL be checked by the quality software. Finally, the operator SHALL have the option to give a veto in order to overrule the QA software decision.
 
-The facial image MAY be acquired live at a SSS or in a studio set-up by the official. 
+![Figure](images/image_000019_6aaf81239254a4c3.png)
 
-## **Self-Service System** 
+## 2.3.1.3 Fingerprint Acquisition Process
 
-Figure 2.17 depicts the overall facial image self-service acquisition process at the SSS and the counter. 
+The fingerprint acquisition application system SHALL implement one or more of the following live-enrolment processes defined in the following subsections:
 
-The facial image is acquired at the SSS. The official at the counter retrieves the acquired facial image. 
+1. supervised live-enrolment process
 
-At the counter, the official SHALL verify the acquired facial image is of the applicant at the counter. The soft ware based quality metrics SHALL be displayed to the official. The official SHALL decide to accept or reject the facial image, i.e. he MAY follow the quality software decision or MAY overrule a negative software QA or MAY reject the facial image despite a positive software QA. 
+2. unsupervised self-service live-enrolment process
 
-Section 4.5.2 only applies for SSS but not until May 2025. 
+### 2.3.1.3.1 Supervised Live Enrolment Process
 
-Federal Office for Information Security 
+The fingerprint images MAY be acquired by a supervised acquisition process at the counter of the official.
 
-15 
+▶Figure 2.20 depicts the fingerprint acquisition process by a supervised acquisition at the counter of the official. Depending on the type of fingerprint scanner at the counter, the detailed process is defined either detailed by ▶PAP ACQ-FP2P-SV-2: Supervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment or ▶PAP ACQ-FP2P-SV-1: Supervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment.
 
-2 Application Profiles 
+<!-- page: 25 -->
 
+![Figure](images/image_000020_4af597c0446ccc66.png)
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0024-01.png)
+## 2.3.1.3.2 Unsupervised Self-Service Live Enrolment Process
 
+The fingerprint images MAY be acquired by a unsupervised acquisition process at a SSS.
 
-**----- Start of picture text -----**<br>
-FM PAD-FI-APP1<br>(not until May 2025)<br>Acquire Facial<br>Image<br>Start<br>facial image<br>acquistion data<br>Reject Image<br>End<br>no no<br>acquired facial applicant by identity of imageVerifiy yes Assurance Results to DisplayQuality Offical Acquired Facial Assessment of Operator Image yes Release Image<br>Facial image  Accept image?<br>depicts applicant?<br>Self-Service System<br>Counter<br>**----- End of picture text -----**<br>
+▶ Figure 2.21 depicts the overall fingerprint acquisition process at the SSS and the counter.
 
+The fingerprint is acquired at the SSS. The official at the counter retrieves the acquired fingerprints.
 
-**Figure 2.17.** Facial Image Acquisition Process by an Unsupervised Self-Service System 
+The applicant's fingerprints which have been acquired at the SSS SHALL additionally be acquired at the official's desk for verification according to ▶ FM Category Biometric Comparison. A verification comparison with the previously enrolled fingerprints at the SSS SHALL be conducted. Thereby, it is ensured that the legitimated applicant's fingerprints have been captured at the live enrolment self-service station. In case the verification fails, the fingerprint enrolment SHALL be repeated at the official's desk.
 
-## **Studio Set-Up** 
+![Figure 2.20. Fingerprint Acquisition by Supervised Live Enrolment](images/image_000021_8b5854ae31182130.png)
 
-Figure 2.18 depicts the overall facial image acquisition process in a studio set-up by an official, refer to FM AH-FI-DC for the studio set-up requirements. 
+*Figure 2.20. Fingerprint Acquisition by Supervised Live Enrolment*
 
-The facial image is acquired by the official with a digital camera. The software based quality metrics SHALL be determined and be displayed to the official. The official SHALL decide to accept or reject the facial image, i.e. the quality software decision MAY be followed or MAY be overruled in case of a negative software QA. In addition, the official MAY reject the facial image despite a positive software QA. 
+<!-- page: 26 -->
 
+# 2.3.2 Relevant Standards and Conditions
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0024-06.png)
+In addition to the legal requirements (see above), further basic directives and standards SHALL be applicable:
 
+• [BIB_ICAO_9303]
 
-**----- Start of picture text -----**<br>
-FM AH-FI-DC<br>FM AS-FI-DC<br>Capture Facial<br>Image With<br>Camera<br>FM QA-FI-GID<br>Accept image?<br>Assess Display Operator<br>Quality of  Assurance Quality  Assessment of  yes Release Image<br>Captured Facial Results to  Acquired Facial<br>Start Image Offical Image End<br>no<br>Studio Set-Up<br>Offical<br>Counter<br>**----- End of picture text -----**<br>
+• [BIB_ISO_FINGER]
 
+• [BIB_ISO_FACE]
 
-**Figure 2.18.** Facial Image Acquisition Process in Studio Set-up by Official 
+# 2.3.3 Mandatory Function Modules
 
-## 2.3.1.2.3 BSI TR-03146 Digital-Transmission Process 
+All Function Modules which SHALL be applied for the Application Profile are presented in ▶Table 2.5 whereby slash-separated entries denote alternative Function Modules and comma-separated entries denote requirements for all specified Function Modules.
 
-The facial image MAY be transmitted to the counter by a photographer. 
+<table><tr><td>Module Category</td><td>Required Function Modules</td></tr><tr><td>Acquisition Hardware</td><td>▶FM AH-FI-FBS (for scan-of-photograph process) / ▶FM AH-FI-DC (for live-enrol-ment process using digital cameras) / ▶FM AH-FI-ICS, ▶FM AH-FI-SSS2 (for live-en-rolment process using self-service systems) ▶FM AH-FP-OPT (for Fingerprint Acqui-sition)</td></tr><tr><td>Acquisition Software</td><td>▶FM AS-FI-FBS/▶FM AS-FI-DC, ▶FM AS-FP-SF/▶FM AS-FP-MF</td></tr><tr><td>Biometric Image Processing</td><td>▶FM BIP-FI-BS/▶FM BIP-FI-GID, ▶FM BIP-FP-APP</td></tr><tr><td>Quality Assessment</td><td>▶FM QA-FI-PG, ▶FM QA-FI-PT, ▶FM QA-FI-GENERIC, ▶FM QA-FI-GID, ▶FM QA-FP-APP</td></tr><tr><td>Presentation Attack Detection</td><td>▶FM PAD-FP-APP, ▶FM PAD-FI-APP1 (only applies for SSS but not until May 2025)</td></tr><tr><td>Compression</td><td>▶FM COM-FI-JPG, ▶FM COM-FP-WSQR</td></tr><tr><td>Operation</td><td>▶FM O-ALL-USV, ▶FM O-FI-ALL, ▶FM O-FI-DC, ▶FM O-FI-FBS, ▶FM O-FP-ALL</td></tr><tr><td>User Interface</td><td>▶FM UI-FI-OP, ▶FM UI-FI-BSJ, ▶FM UI-FP-OP, ▶FM UI-FP-BSJ</td></tr><tr><td>Reference Storage</td><td>▶FM REF-FP-CHIP, ▶FM REF-FI-CHIP</td></tr><tr><td>Biometric Comparison</td><td>▶FM CMP-FP-VER (for control verifications if using a self-service system for fingerprint acquisition)</td></tr><tr><td>Logging</td><td>▶FM LOG-ALL-GENERIC, ▶FM LOG-ALL-GID, ▶FM LOG-FI-GENERIC, ▶FM LOG-FI-GID, ▶FM LOG-FP-GENERIC, ▶FM LOG-FP-GID</td></tr><tr><td>Coding</td><td>▶FM COD-ALL-GID, ▶FM COD-FI-GID, ▶FM COD-FP-GID</td></tr><tr><td>Evaluation</td><td>▶FM EVA-ALL-GID, ▶FM EVA-FI-GID, ▶FM EVA-FP-GID</td></tr></table>
 
-Federal Office for Information Security 
+Table 2.5 Required Function Modules Application Profile German Electronic Residence Permit
 
-16 
+## 2.3.4 Mandatory Partial Application Processes
 
-2 Application Profiles 
+All Partial Application Processes which SHALL be applied for the Application Profile are presented in ▶Table 2.6 whereby slash-separated entries denote alternative Partial Application Processes and comma-separated entries denote requirements for all specified Partial Application Processes.
 
-Figure 2.19 depicts the facial image acquisition process whereby the facial image acquisition is conducted detached from the counter office and is electronically transferred to the official counter. 
+<table><tr><td>No.</td><td>Required Partial Application Process</td></tr><tr><td>16</td><td>▶PAP ACQ-FI-SV-1: Supervised Facial Image Acquisition by Scanned Image</td></tr><tr><td>2</td><td>▶PAP ACQ-FP2P-SV-2: Supervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment/ ▶PAP ACQ-FP2P-SV-1: Supervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment</td></tr></table>
 
-The image SHALL be acquired and compressed according to FM Category Acquisition Hardware, FM Cate gory Acquisition Software, FM Category Biometric Image Processing and FM Category Compression befo re transferring. The electronic transmission of the image SHALL comply to [BIB_TR-03146]. In order to gua rantee the connection between the facial image and the respective applicant, a manual verification SHALL be conducted by the official. In the successful case, the facial image SHALL be checked by the quality software. Finally, the operator SHALL have the option to give a veto in order to overrule the QA software decision. 
+6 Note, as alternative the defined processes of the application profile are allowed. However, for these no dedicated Partial Application Processes exist.
 
+<!-- page: 27 -->
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0025-03.png)
+<table><tr><td>No.</td><td>Required Partial Application Process</td></tr><tr><td>3</td><td>▶PAP ACQ-FP2P-USV-2: Unsupervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment/ ▶PAP ACQ-FP2P-USV-1: Unsupervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment (if a SSS is deployed)</td></tr></table>
 
+Table 2.6 Required Partial Application Processes Application Profile German Electronic Residence Permit
 
-**----- Start of picture text -----**<br>
-Photographer<br>Reject Image<br>Facial Image<br>no no<br>Start acquired facial applicant by  identity ofimageVerifiy Verified? yes retrieved facial Quality of Assessimage Results to OfficalDisplay Quality Assurance  Acquired Facial Assessment of Operator Image Accept image? yes Release Image End<br>FM QA-FI-GID<br>Counter<br>**----- End of picture text -----**<br>
+<!-- page: 28 -->
 
+## 3 Partial Application Processes
 
-**Figure 2.19.** Facial Image Acquisition Process by Digital Transmission of the Photograph 
+The Partial Application Process (PAP) specified by the following sections provide process specifications of basic biometric processes, e.g. the acquisition, identification or verification of biometrics or the evaluation processes for verification and identification. The processes are referenced by the relevant Application Profiles and are part of the overall processes specified by the relevant Application Profiles.
 
-## 2.3.1.3 Fingerprint Acquisition Process 
+A PAP MAY also be a task. A task is a process which functions as a generic reusable building block which is used by another PAP and is not referenced by an Application Profile directly.
 
-The fingerprint acquisition application system SHALL implement one or more of the following live-enrol ment processes defined in the following subsections: 
+The specific Function Modules that SHALL be implemented in the processes of this chapter are specified by the relevant Application Profiles.
 
-1. supervised live-enrolment process 
+## 3.1 PAP ACQ-FI-SV-1: Supervised Facial Image Acquisition by Scanned Image
 
-2. unsupervised self-service live-enrolment process 
+The facial image acquisition process described by this section applies to supervised acquisition situations where the facial image is acquired by an operator scanning a printed image, refer to ▶Figure 3.1.
 
-## 2.3.1.3.1 Supervised Live Enrolment Process 
+A photo taken and printed by a photographer is provided by the biometric subject. At first, a visual check SHALL be performed by the operator, refer to ▶Section 4.7 and ▶Section 4.4. The operator SHALL manually verify whether the photo depicts the biometric subject. Depending on the result of the visual inspection, the photo is rejected or accepted for further processing. In the successful case, the image SHALL be digitised with a scanner by the operator, refer to ▶Section 4.1, ▶Section 4.2 and ▶Section 4.3, and be compressed, refer to ▶Section 4.6. Afterwards, the scanned image SHALL be subject to quality assessment, refer to ▶Section 4.4. Finally, the operator SHALL have the option, to give a veto in order to overrule the QA software decision.
 
-The fingerprint images MAY be acquired by a supervised acquisition process at the counter of the official. 
+![Figure](images/image_000022_2ea9ca0091131fc6.png)
 
-Figure 2.20 depicts the fingerprint acquisition process by a supervised acquisition at the counter of the offi cial. Depending on the type of fingerprint scanner at the counter, the detailed process is defined either detai led by PAP ACQ-FP2P-SV-2: Supervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment or PAP ACQ-FP2P-SV-1: Supervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment. 
+In addition to the check by QA software, the operator MAY verify the geometric features of the image using a photo template (one for adults and one for children), refer to ▶Section 4.4. If the operator gives a veto (veto equals yes) a negative software decision of the quality assessment SHALL be overruled and the facial image SHALL be released. The operator SHALL in addition have the option to reject an image despite a positive software QA decision.
 
-Federal Office for Information Security 
+The process SHALL be supervised by an operator.
 
-17 
+## 3.2 PAP ACQ-FP2P-SV-2: Supervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment
 
-2 Application Profiles 
+▶ Figure 3.2 depicts the acquisition process for two finger enrolment on single finger hardware. Note, that the ▶ PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised is used here.
 
+The process SHALL be supervised by an operator.
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0026-01.png)
+<!-- page: 29 -->
 
+![Figure](images/image_000023_913394c28fd1231a.png)
 
-**----- Start of picture text -----**<br>
-FM FP-PAD-APP<br>Acquire<br>Fingerprint<br>Images<br>Start End<br>**----- End of picture text -----**<br>
+## 3.2.1 PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised
 
+▶ Figure 3.3 depicts the basic supervised capture sequence for a plain fingerprint capture. A plain fingerprint capture can be part of more complex acquisition processes, e.g. a ten finger acquisition by the 4-1-4-1 capture sequence. The plain fingerprint capture is described in detail subsequently. The quality assessment is conducted according to the requirements of the applicable ▶FM Category Quality Assessment.
 
-PAP Supervised Acquisition of Two Plain Fingers on Single-Finger Hardware for Enrolment OR PAP Supervised Acquisition of Two Plain Fingers on Multi-Finger Hardware for Enrolment 
+1. The counter variable for the number of attempts for capturing the current slap SHALL be initialized as i = 0.
 
-**Figure 2.20.** Fingerprint Acquisition by Supervised Live Enrolment 
+2. The fingerprint image SHALL be retrieved from hardware.
 
-## 2.3.1.3.2 Unsupervised Self-Service Live Enrolment Process 
+3. The fingerprint SHALL be assessed and the captured fingerprint and parameter data (e.g. quality values) SHALL be temporarily stored.
 
-The fingerprint images MAY be acquired by a unsupervised acquisition process at a SSS. 
+4. In case the quality requirements for the fingerprint is not met, the capture SHALL be repeated up to two times (i.e. the acquisition of a finger consists of a maximum of three capture attempts). The counter SHALL be set to  $ i = i + 1 $ .
 
-Figure 2.21 depicts the overall fingerprint acquisition process at the SSS and the counter. 
+5. A sequence check SHALL be conducted for the captured fingerprint image to detect the capture of wrong fingers, e.g. due to interchanged hands or multiple acquisition of the same hand or finger. Note: It is RE-COMMENDED to conduct the sequence check as early as possible after a fingerprint image is available.
 
-The fingerprint is acquired at the SSS. The official at the counter retrieves the acquired fingerprints. 
+<!-- page: 30 -->
 
-The applicant’s fingerprints which have been acquired at the SSS SHALL additionally be acquired at the offi cial’s desk for verification according to FM Category Biometric Comparison. A verification comparison with the previously enrolled fingerprints at the SSS SHALL be conducted. Thereby, it is ensured that the legitimated applicant’s fingerprints have been captured at the live enrolment self-service station. In case the verification fails, the fingerprint enrolment SHALL be repeated at the official’s desk. 
+a. In case the comparison of the current fingerprint with any previously captured fingerprint is successful, the sequence check SHALL report an error.
 
+b. In case the comparison of the current fingerprint with any previously captured fingerprint is not successful, the sequence check SHALL NOT report an error.
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0026-09.png)
+If the quality check of the third capture attempt fails (counter i is set to 3), the best of the captured fingerprint images SHALL be identified according to the corresponding QA Function Module and temporarily stored along with the corresponding information.
 
+The process SHALL be supervised by an operator.
 
-**----- Start of picture text -----**<br>
-PAP Unsupervised Acquisition of Two Finger Plain on Single-Finger Hardware for Enrolment OR<br>PAP Unsupervised Acquisition of Two Plain Fingers on Multi-Finger Hardware for Enrolment<br>Acquire<br>Fingerprint<br>Image<br>Start<br>FM FP-PAD-APP<br>fingerprint<br>acquistion data<br>no fingerprints and Discard  fingerprints and Discard<br>reacquire at  reacquire at<br>counter counter<br>yes Offical decides to<br>retry verification?<br>no no<br>Conduct Control Verfication results to OfficalDisplay PAD  Verification  yes Assurance Results of SSS to OfficalDisplay Quality  Fingerprint ImageAssessment of Acquired Operator  Accept  yes Release Image Default End<br>successful AND  fingerprints?<br>The finger  attack detected?no presentation<br>acquired at the<br>SSS SHALL be verified. FM CMP-FP-VER, FM FP-PAD-APP From SSS aquisition and aquisition for control verification<br>Self-Service System<br>Counter<br>**----- End of picture text -----**<br>
+At the end of the process the operator decides on one of the three options:
 
+1. Use the acquired fingerprint.
 
-**Figure 2.21.** Fingerprint Acquisition Process by Unsupervised Self-Service Live Enrolment 
+2. Recapture the current fingerprint. The counter SHALL be reset to i = 1.
 
-Federal Office for Information Security 
+3. Restart the total fingerprint acquisition workflow.
 
-18 
+![Figure](images/image_000024_f55c40b25817f08f.png)
 
-2 Application Profiles 
+## 3.3 PAP ACQ-FP2P-SV-1: Supervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment
 
-## 2.3.2 Relevant Standards and Conditions 
+▶ Figure 3.4 depicts the acquisition process for two finger enrolment on multi finger hardware. Note, that the ▶ PAP Task ACQ-FPS-SV-1: Capture Slap Supervised is used here.
 
-In addition to the legal requirements (see above), further basic directives and standards SHALL be applicable: 
+The process SHALL be supervised by an operator.
 
-- [BIB_ICAO_9303] 
+<!-- page: 31 -->
 
-- [BIB_ISO_FINGER] 
+![Figure](images/image_000025_2cce25b89c6fef06.png)
 
-- [BIB_ISO_FACE] 
+## 3.3.1 PAP Task ACQ-FPS-SV-1: Capture Slap Supervised
 
-## 2.3.3 Mandatory Function Modules 
+▶Figure 3.5 depicts the basic process for a plain supervised slap capture. A plain slap capture can be part of more complex acquisition processes, e.g. a ten finger acquisition by the 4-1-4-1 capture sequence. The plain slap capture is subsequently described in detail. The quality assessment is conducted according to the requirements of the applicable ▶FM Category Quality Assessment. Note, that the ▶PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised is used here.
 
-All Function Modules which SHALL be applied for the Application Profile are presented in Table 2.5 where by slash-separated entries denote alternative Function Modules and comma-separated entries denote requi rements for all specified Function Modules. 
+If the biometric subject is physically not capable to place all fingers of the slap on the capture hardware at the same time to achieve a good quality image, the operator can decide to capture each finger of the slap in single finger capture mode. This SHALL be possible during the entire process. Hereby, single finger capture mode refers to the ▶PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised as described below.
 
-|**Module Category**|**Required Function Modules**|
-|---|---|
-|Acquisition Hardware|FM AH-FI-FBS (for scan-of-photograph process) /<br>FM AH-FI-DC (for live-enrol<br>ment process using digital cameras) /<br>FM AH-FI-ICS,<br>FM AH-FI-SSS2 (for live-en<br>rolment process using self-service systems)<br>FM AH-FP-OPT (for Fingerprint Acqui<br>sition)|
-|Acquisition Software|FM AS-FI-FBS/<br>FM AS-FI-DC,<br>FM AS-FP-SF/<br>FM AS-FP-MF|
-|Biometric Image Processing|FM BIP-FI-FBS/<br>FM BIP-FI-GID,<br>FM BIP-FP-APP|
-|Quality Assessment|FM QA-FI-PG,<br>FM QA-FI-PT,<br>FM QA-FI-GENERIC,<br>FM QA-FI-GID,<br>FM QA-<br>FP-APP|
-|Presentation Attack Detection|FM PAD-FP-APP,<br>FM PAD-FI-APP1 (only applies for SSS but not until May 2025)|
-|Compression|FM COM-FI-JPG,<br>FM COM-FP-WSQR|
-|Operation|FM O-ALL-USV,<br>FM O-FI-ALL,<br>FM O-FI-DC,<br>FM O-FI-FBS,<br>FM O-FP-ALL|
-|User Interface|FM UI-FI-OP,<br>FM UI-FI-BSJ,<br>FM UI-FP-OP,<br>FM UI-FP-BSJ|
-|Reference Storage|FM REF-FP-CHIP,<br>FM REF-FI-CHIP|
-|Biometric Comparison|FM CMP-FP-VER (for control verifications if using a self-service system for finger<br>print acquisition)|
-|Logging|FM LOG-ALL-GENERIC,<br>FM LOG-ALL-GID,<br>FM LOG-FI-GENERIC,<br>FM LOG-<br>FI-GID,<br>FM LOG-FP-GENERIC,<br>FM LOG-FP-GID|
-|Coding|FM COD-ALL-GID,<br>FM COD-FI-GID,<br>FM COD-FP-GID|
-|Evaluation|FM EVA-ALL-GID,<br>FM EVA-FI-GID,<br>FM EVA-FP-GID|
+1. The counter variable for the number of attempts for capturing the current slap SHALL be initialized as i = 1.
 
+2. The slap image SHALL be retrieved from hardware. While the image is retrieved from hardware, presentation attack detection (PAD) SHALL be performed.
 
+3. The fingerprints SHALL be segmented and each SHALL be assessed.
 
-**Table 2.5** Required Function Modules Application Profile German Electronic Residence Permit 
+a. In case the quality of the fingerprints meets the quality requirements defined in the corresponding QA Function Module, the captured slap and the set of segmented fingerprints and parameter data (e.g. quality values) SHALL be temporarily stored.
 
-## 2.3.4 Mandatory Partial Application Processes 
+b. In case the quality requirements for one or more fingerprints of the slap are not met, the capture SHALL be repeated up to two times (i.e. the acquisition of a single slap consists of a maximum of three capture attempts). The counter SHALL be set to  $ i = i + 1 $ .
 
-All Partial Application Processes which SHALL be applied for the Application Profile are presented in Ta ble 2.6 whereby slash-separated entries denote alternative Partial Application Processes and comma-separa ted entries denote requirements for all specified Partial Application Processes. 
+4. A sequence check SHALL be conducted for the captured slap image to detect the capture of wrong fingers, e.g. due to interchanged hands or multiple acquisition of the same hand or finger. Note, that it is RECOMMENDED to conduct the sequence check as early as possible after a fingerprint image is available.
 
-|**No.**|**Required Partial Application Process**|
-|---|---|
-|16|PAP ACQ-FI-SV-1: Supervised Facial Image Acquisition by Scanned Image|
-|2|PAP ACQ-FP2P-SV-2: Supervised Acquisition of Two Plain Fingerprints on Single-Finger Hard<br>ware for Enrolment/<br>PAP ACQ-FP2P-SV-1: Supervised Acquisition of Two Plain Fingerprints on<br>Multi-Finger Hardware for Enrolment|
+<!-- page: 32 -->
 
+a. In case the comparison of any fingerprint of the current slap with any previously accepted fingerprint of a previous slap is successful, the sequence check SHALL show a warning.
 
+b. In case the comparisons of all fingerprints of the current slap with all fingerprints of previous slaps are not successful, the sequence check SHALL NOT show a warning.
 
-> 6 Note, as alternative the defined processes of the application profile are allowed. However, for these no dedicated Partial Application Processes exist. 
+5. Generally, a slap classifier SHALL be used for the captured slap image to detect the capture of the wrong slap. It SHALL be configurable to switch the classifier off or in evaluation mode (logging of the result without showing the result/error to the operator). Note, that the slap classifier is only required for 4 finger slaps. Other acquisitions currently do not require the corresponding FM.
 
-Federal Office for Information Security 
+a. If the result of the classification concludes that the acquired slap mismatches the expected slap, an error SHALL be thrown.
 
-19 
+b. If the result of the classification concludes that the acquired slap matches the expected slap, no error SHALL be thrown.
 
-2 Application Profiles 
+If the quality check of the third capture attempt fails (counter i is set to 3), the best of the captured slaps SHALL be identified according to the corresponding QA Function Module and temporarily stored along with the corresponding information.
 
-|**No.**|**Required Partial Application Process**|
-|---|---|
-|3|PAP ACQ-FP2P-USV-2: Unsupervised Acquisition of Two Plain Fingerprints on Single-Finger<br>Hardware for Enrolment/<br>PAP ACQ-FP2P-USV-1: Unsupervised Acquisition of Two Plain Fin<br>gerprints on Multi-Finger Hardware for Enrolment (if a SSS is deployed)|
+The process SHALL be supervised by an operator.
 
+At the end of the process the operator decides on one of the three options:
 
+1. Use the acquired slap.
 
-**Table 2.6** Required Partial Application Processes Application Profile German Electronic Residence Permit 
+2. Recapture the current slap. The counter SHALL be reset to i = 1.
 
-Federal Office for Information Security 
+3. Restart the total slap acquisition workflow.
 
-20 
+At any point of the process the operator MAY decide to acquire any finger of the slap individually.
 
-3 Partial Application Processes 
+![Figure](images/image_000026_eb0d864e5a56bc32.png)
 
-## 3 Partial Application Processes 
+## 3.3.1.1 PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised
 
-The Partial Application Process (PAP) specified by the following sections provide process specifications of basic biometric processes, e.g. the acquisition, identification or verification of biometrics or the evaluation processes for verification and identification. The processes are referenced by the relevant Application Profiles and are part of the overall processes specified by the relevant Application Profiles. 
+▶Figure 3.3 depicts the basic supervised capture sequence for a plain fingerprint capture. A plain fingerprint capture can be part of more complex acquisition processes, e.g. a ten finger acquisition by the 4-1-4-1 capture sequence. The plain fingerprint capture is described in detail subsequently. The quality assessment is conducted according to the requirements of the applicable ▶FM Category Quality Assessment.
 
-A PAP MAY also be a task. A task is a process which functions as a generic reusable building block which is used by another PAP and is not referenced by an Application Profile directly. 
+1. The counter variable for the number of attempts for capturing the current slap SHALL be initialized as i = 0.
 
-The specific Function Modules that SHALL be implemented in the processes of this chapter are specified by the relevant Application Profiles. 
+2. The fingerprint image SHALL be retrieved from hardware.
 
-## 3.1 PAP ACQ-FI-SV-1: Supervised Facial Image Acquisition by Scanned Image 
+3. The fingerprint SHALL be assessed and the captured fingerprint and parameter data (e.g. quality values) SHALL be temporarily stored.
 
-The facial image acquisition process described by this section applies to supervised acquisition situations whe re the facial image is acquired by an operator scanning a printed image, refer to Figure 3.1. 
+<!-- page: 33 -->
 
-A photo taken and printed by a photographer is provided by the biometric subject. At first, a visual check SHALL be performed by the operator, refer to Section 4.7 and Section 4.4. The operator SHALL manually verify whether the photo depicts the biometric subject. Depending on the result of the visual inspection, the photo is rejected or accepted for further processing. In the successful case, the image SHALL be digitised with a scanner by the operator, refer to Section 4.1, Section 4.2 and Section 4.3, and be compressed, refer to 
+4. In case the quality requirements for the fingerprint is not met, the capture SHALL be repeated up to two times (i.e. the acquisition of a finger consists of a maximum of three capture attempts). The counter SHALL be set to  $ i = i + 1 $ .
 
-Section 4.6. Afterwards, the scanned image SHALL be subject to quality assessment, refer to Section 4.4. Finally, the operator SHALL have the option, to give a veto in order to overrule the QA software decision. 
+5. A sequence check SHALL be conducted for the captured fingerprint image to detect the capture of wrong fingers, e.g. due to interchanged hands or multiple acquisition of the same hand or finger. Note: It is RE-COMMENDED to conduct the sequence check as early as possible after a fingerprint image is available.
 
+a. In case the comparison of the current fingerprint with any previously captured fingerprint is successful, the sequence check SHALL report an error.
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0029-09.png)
+b. In case the comparison of the current fingerprint with any previously captured fingerprint is not successful, the sequence check SHALL NOT report an error.
 
+If the quality check of the third capture attempt fails (counter i is set to 3), the best of the captured fingerprint images SHALL be identified according to the corresponding QA Function Module and temporarily stored along with the corresponding information.
 
-**----- Start of picture text -----**<br>
-Visual inspection  Biometric subject<br>result positive? is depicted on theprovided photo? Operator accepts<br>image?<br>Yes Yes Assess quality  Operator  Yes<br>Visual inspection Scan Image of image decision Release Image<br>Start End<br>No No<br>No<br>FM QA-FI-PG  FM QA-FI-GENERIC, FM QA-FI-PT,<br>FM QA-FI-PT FM QA-FI-GID FM QA-FI-PG<br>Reject Image<br>**----- End of picture text -----**<br>
+The process SHALL be supervised by an operator.
 
+At the end of the process the operator decides on one of the three options:
 
-**Figure 3.1.** Partial Application Process "Supervised Facial Image Acquisition by Scanned Image" 
+1. Use the acquired fingerprint.
 
-In addition to the check by QA software, the operator MAY verify the geometric features of the image using a photo template (one for adults and one for children), refer to Section 4.4. If the operator gives a veto (veto equals yes) a negative software decision of the quality assessment SHALL be overruled and the facial image SHALL be released. The operator SHALL in addition have the option to reject an image despite a positive software QA decision. 
+2. Recapture the current fingerprint. The counter SHALL be reset to i = 1.
 
-The process SHALL be supervised by an operator. 
+3. Restart the total fingerprint acquisition workflow.
 
-## 3.2 PAP ACQ-FP2P-SV-2: Supervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment 
+![Figure](images/image_000027_2829c2e020fc9d4e.png)
 
-Figure 3.2 depicts the acquisition process for two finger enrolment on single finger hardware. Note, that the PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised is used here. 
+## 3.4 PAP ACQ-FP2P-USV-2: Unsupervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment
 
-The process SHALL be supervised by an operator. 
+▶Figure 3.7 depicts the unsupervised acquisition process for two finger enrolment on single finger hardware. Note, that the ▶PAP Task ACQ-FPP-USV-1: Capture Plain Fingerprint Unsupervised as defined below is used here.
 
-Federal Office for Information Security 
+Note, in case the acquisition system is equipped with two single-fingerprint scanners, the simultaneous acquisition of two fingers with equal finger type from different hands (e.g. both index fingers) SHALL be allowed.
 
-21 
+Note, in case a supervised acquisition at a supervised downstream system is possible, the implementation of the unsupervised process MAY only include the flow of sufficient quality acquisitions and abort in case sufficient quality is not yield. In this situation, the acquisition SHALL be conducted at the downstream supervised system.
 
-3 Partial Application Processes 
+<!-- page: 34 -->
 
+![Figure](images/image_000028_d479a99b2b0d436e.png)
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0030-01.png)
+## 3.4.1 PAP Task ACQ-FPP-USV-1: Capture Plain Fingerprint Unsupervised
 
+Figure 3.8 depicts the basic process for a plain unsupervised fingerprint capture. A plain fingerprint capture can be part of more complex acquisition processes, e.g. a ten finger acquisition. The plain unsupervised fingerprint capture is subsequently described in detail. The QA is conducted according to the requirements of the applicable ▶ Section 4.4.
 
-**----- Start of picture text -----**<br>
-PAP Task<br>Capture Plain<br>Finger<br>Note: The selection of missing fingers MAY  PAP Task  Supervised<br>also be performed for both hands here. In this<br>Capture Plain<br>case, the task "Select missing fingers of left<br>hand" SHALL be omited. It is NOT REQUIRED to support both variants. Finger Supervised PAD Warning to Display Official Capture Plain Finger (outcome finger of pervious capture)<br>At least one right<br>hand finger<br>available? yes<br>Select  yes Capture Plain  no<br>missing fingers  Finger (right<br>of right hand hand finger) The counter i<br>Start PAD Warning  SHALL be inialized<br>no present for right  with 3.<br>hand finger?<br>Note: If the captured finger did not yield to sufficient quality,<br>at least one aditional finger of the same hand in order of<br>priority SHOULD be captured. If none of the captured fingers<br>yield to sufficient quality, the finger with the highest quality<br>score SHALL be accepted. The finger to capture SHOULD be<br>Display<br>Capture Plain Finger (outcome finger  selected by the following ordered priority: index, thumb, middle<br>PAD Warning to<br>of pervious capture) Offical finger, ring finger.<br>At least one left<br>yes hand finger available?<br>Note: The finger acquired in  no Capture Plain  yes Select<br>Finger (left hand  missing fingers<br>this step SHALL be different from the already accepted  PAD Warning  finger) of left hand<br>finger. The finger to capture present for left  no<br>SHOULD be selected by  PAP Task  hand finger?<br>the following ordered  Capture Plain<br>priority: index, thumb,  Finger<br>middle finger, ring finger.  Supervised<br>If none of the fingers yield<br>to sufficient quality, the  All fingers of one The counter i  PAP Task<br>finger with the highest  hand are missing  SHALL be inialized  Capture Plain<br>quality score is accepted.  and at least two  with 3. Finger<br>If fingers have already been fingers of the  Supervised<br>captured before hand, they  other hand are<br>can be reused in this step  available?<br>to avoid multiple captures<br>of the same finger. no<br>yes End<br>no<br>Capture Plain Finger (additional finger  yes Display  Capture Plain Finger (outcome finger<br>PAD Warning to<br>from existing hand) Offical of pervious capture)<br>PAD Warning<br>present for<br>additional finger?<br>**----- End of picture text -----**<br>
+1. The fingerprint image SHALL be retrieved from hardware.
 
+2. The fingerprint SHALL be assessed.
 
-**Figure 3.2.** Partial Application Process "Supervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment" 
+a. The PAD SHALL be carried out.
 
-## 3.2.1 PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised 
+b. The sequence check SHALL be conducted.
 
-Figure 3.3 depicts the basic supervised capture sequence for a plain fingerprint capture. A plain fingerprint capture can be part of more complex acquisition processes, e.g. a ten finger acquisition by the 4-1-4-1 capture sequence. The plain fingerprint capture is described in detail subsequently. The quality assessment is conduc ted according to the requirements of the applicable FM Category Quality Assessment. 
+i. If the sequence check fails for the first time for a finger:
 
-1. The counter variable for the number of attempts for capturing the current slap SHALL be initialized as _i_ = 0. 
+The captured image SHALL be discarded.
 
-2. The fingerprint image SHALL be retrieved from hardware. 
+A warning message that a sequence error was detected SHALL be displayed to the user.
 
-3. The fingerprint SHALL be assessed and the captured fingerprint and parameter data (e.g. quality values) SHALL be temporarily stored. 
+<!-- page: 35 -->
 
-4. In case the quality requirements for the fingerprint is not met, the capture SHALL be repeated up to two times (i.e. the acquisition of a finger consists of a maximum of three capture attempts). The counter SHALL be set to _i_ = _i_ + 1. 
+The capture SHALL be repeated.
 
-5. A sequence check SHALL be conducted for the captured fingerprint image to detect the capture of wrong fingers, e.g. due to interchanged hands or multiple acquisition of the same hand or finger. Note: It is RE COMMENDED to conduct the sequence check as early as possible after a fingerprint image is available. 
+ii. If the sequence check fails for the second time for the same finger, the acquisition process, described in this chapter, SHALL end without an acquired fingerprint.
 
-Federal Office for Information Security 
+iii. If the sequence check yields to no error, the QA SHALL be conducted.
 
-22 
+c. In case the quality of the fingerprint meets the quality requirements defined in the corresponding ▶Section 4.4, the captured fingerprint and parameter data (e.g. quality values) SHALL be temporarily stored.
 
-3 Partial Application Processes 
+d. QA SHALL be conducted within 300 ms.
 
-- a. In case the comparison of the current fingerprint with any previously captured fingerprint is success ful, the sequence check SHALL report an error. 
+e. Slap classification SHALL be performed, if configured and SHALL be conducted within 300 ms. Slap classification MAY be done for evaluation purpose only.
 
-- b. In case the comparison of the current fingerprint with any previously captured fingerprint is not suc cessful, the sequence check SHALL NOT report an error. 
+f. In case the timeout is reached and no fingerprint image of sufficient quality was captured, the best fingerprint image according to the corresponding QA Function Module and corresponding parameter data (e.g. quality values) SHALL be stored.
 
-If the quality check of the third capture attempt fails (counter _i_ is set to 3), the best of the captured fingerprint images SHALL be identified according to the corresponding QA Function Module and temporarily stored along with the corresponding information. 
+g. In case the quality requirements for the fingerprint is not met, the capture SHALL be repeated if the timeout is not reached. The timeout SHALL start with the try of retrieval of the first fingerprint image from hardware and SHALL be configurable.
 
-The process SHALL be supervised by an operator. 
+h. With optimal conditions (bona fide) the overall fingerprint capture process SHALL NOT exceed five seconds.
 
-At the end of the process the operator decides on one of the three options: 
+If a second sequence error occurs, an error message SHALL be returned to the calling process.
 
-1. Use the acquired fingerprint. 
+![Figure](images/image_000029_3f71b0f899a9941e.png)
 
-2. Recapture the current fingerprint. The counter SHALL be reset to _i_ = 1. 
+## 3.5 PAP ACQ-FP2P-USV-1: Unsupervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment
 
-3. Restart the total fingerprint acquisition workflow. 
+▶ Figure 3.9 depicts the unsupervised acquisition process for two finger enrolment on multi finger hardware. Note, that the ▶ PAP Task ACQ-FPS-USV-1: Capture Slap Unsupervised is used here. The sequence is described in detail subsequently:
 
+1. Acquire right index finger, left index finger (as two-finger slap).
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0031-09.png)
+2. In case of insufficient index finger quality, alternative finger(s) SHOULD be acquired for each index finger of insufficient quality. First further fingers from the right hand SHALL be acquired in single-finger mode (if any available), then further fingers from the left hand. Further fingers are considered in the following order: thumb, middle finger, ring finger. The index fingers are not recaptured.
 
+3. In any case, at least one further finger (if available) for each hand SHALL be acquired if the index finger does not fulfil the quality requirements. Note, the fingers to capture SHOULD be selected by the following
 
-**----- Start of picture text -----**<br>
-Discard<br>all previously  Set i = 1<br>acquired images<br>FM FP-QA<br>Case A:The<br>Identifiy best fingerprint Case B: The operator decides to recapture the  operator decides to use the acquired<br>current finger. fingerprint image.<br>Fingerprint is of  FM UI-FP-OP Case B<br>Perform PAD insufficient quality<br>and i = 3<br>Start Initialize variablei = 1 Retrieve  Assess quality of fingerprint insufficient qualityFingerprint is of and i < 3sufficient qualityFingerprint is of Sequence check FP images and Show acquired results of PAD and sequence check Case C Case A Default End<br>fingerprint from<br>hardware Case C: The operator decides to<br>Note: The captured fingerprint SHALL be compared with each already accepted fingerprint of the current acquistion process. restart the total fingerprint acquisition workflow.<br>However, it is RECOMMENDED to conduct the sequence  Restart total<br>Set i = i +1 check as early as possible after a new fingerprint is available. acquisition fingerprint<br>workflow<br>**----- End of picture text -----**<br>
+<!-- page: 36 -->
 
+ordered priority (right, then left hand) thumb, middle finger, ring finger. If a fingerprint did not yield to sufficient quality, additional fingers in order of their priority SHALL be captured until sufficient quality is yield for a fingerprint or the operator stops acquisition of further available fingers (at least one alternative finger SHALL be captured). If none of the captured fingerprints yield to sufficient quality, the fingerprint with the highest quality score is accepted. If two fingerprints yield same quality values, the fingerprint with the higher priority is accepted.
 
-**Figure 3.3.** Partial Application Process Task "Capture Plain Fingerprint Supervised" 
+Note, in case a supervised acquisition at a supervised downstream system is possible, the implementation of the unsupervised process MAY only include the flow of sufficient quality acquisitions and abort in case sufficient quality is not yield. In this situation, the acquisition SHALL be conducted at the downstream supervised system.
 
-## 3.3 PAP ACQ-FP2P-SV-1: Supervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment 
+![Figure](images/image_000030_5157826e1867634b.png)
 
-Figure 3.4 depicts the acquisition process for two finger enrolment on multi finger hardware. Note, that the PAP Task ACQ-FPS-SV-1: Capture Slap Supervised is used here. 
+## 3.5.1 PAP Task ACQ-FPS-USV-1: Capture Slap Unsupervised
 
-The process SHALL be supervised by an operator. 
+▶ Figure 3.10 depicts the basic process for a plain unsupervised slap capture. A plain slap capture can be part of more complex acquisition processes, e.g. a ten finger acquisition by the 4-1-4-1 capture sequence. The plain unsupervised slap capture is subsequently described in detail. The quality assessment is conducted according to the requirements of the applicable ▶ FM Category Quality Assessment.
 
-Federal Office for Information Security 
+In a sequence check, each segmented finger of the current slap SHALL be compared with each already accepted finger of the current acquisition process. Note, this is only required in case more than one slap is captured within the acquisition process.
 
-23 
+1. The slap image SHALL be retrieved from hardware.
 
-3 Partial Application Processes 
+2. The fingerprints SHALL be segmented and each SHALL be assessed.
 
+a. The PAD SHALL be carried out.
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0032-01.png)
+b. The sequence check SHALL be conducted.
 
+<!-- page: 37 -->
 
-**----- Start of picture text -----**<br>
-Execute PAP<br>Supervised<br>Acquisition of Two<br>Plain Fingers on<br>Single-Finger<br>Hardware for  Both index fingers<br>no Enrolment are of sufficient<br>quality?<br>Select yes Capture Slap  yes<br>missing fingers  Supervised<br>of both hands (index fingers)<br>Start Both index fingers no Default End<br>are available?<br>Capture Plain Fingerprint<br>(alternative finger(s))<br>PAP Task<br>Capture Slap<br>Supervised<br>Note: The fingers to capture SHALL be selected by the following<br>ordered priority (right, then left hand) thumb, middle finger, ring<br>finger. If a finger did not yield to sufficient quality, at least one<br>additional finger in order of their priority SHALL be captured until<br>sufficient quality is yield for a finger or the operator stops<br>acquisition of further available fingers. If none of the captured<br>fingers yield to sufficient quality, the finger with the highest quality<br>score is accepted. If two fingers yield same quality values, the<br>finger with the higher priority is accepted.<br>**----- End of picture text -----**<br>
+i. If the sequence check fails, the captured image SHALL be discarded and the capture repeated, but if the sequence check fails for the second time for the same finger, the acquisition process, described in this chapter, SHALL end without an acquired slap.
 
+ii. If the sequence check yields to no error, the quality assessment SHALL be conducted.
 
-**Figure 3.4.** Partial Application Process "Supervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment" 
+c. In case the quality of the fingerprints meet the quality requirements defined in the corresponding ▶Section 4.4, the captured slap and the set of segmented fingerprints and parameter data (e.g. quality values) SHALL be temporarily stored.
 
-## 3.3.1 PAP Task ACQ-FPS-SV-1: Capture Slap Supervised 
+d. In case the timeout is reached and no slap image of sufficient quality was captured, the best slap image according to the corresponding QA Function Module SHALL be stored with the set of segmented fingerprints and parameter data (e.g. quality values).
 
-Figure 3.5 depicts the basic process for a plain supervised slap capture. A plain slap capture can be part of more complex acquisition processes, e.g. a ten finger acquisition by the 4-1-4-1 capture sequence. The plain slap capture is subsequently described in detail. The quality assessment is conducted according to the requi rements of the applicable FM Category Quality Assessment. Note, that the PAP Task ACQ-FPP-SV-2: Cap ture Plain Fingerprint Supervised is used here. 
+e. In case the quality requirements for one or more fingerprints of the slap are not met, the capture SHALL be repeated if the timeout is not reached. The timeout SHALL start with the try of retrieval of the first slap image from hardware and SHALL be configurable.
 
-If the biometric subject is physically not capable to place all fingers of the slap on the capture hardware at the same time to achieve a good quality image, the operator can decide to capture each finger of the slap in single finger capture mode. This SHALL be possible during the entire process. Hereby, single finger capture mode refers to the PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised as described below. 
+f. With optimal conditions (bona fide) the overall finger slap capture process SHALL NOT exceed ten seconds.
 
-1. The counter variable for the number of attempts for capturing the current slap SHALL be initialized as _i_ = 1. 
+g. Generally, a slap classifier SHALL be used for the captured slap image to detect the capture of the wrong slap. It SHALL be configurable to switch the classifier off or in evaluation mode (logging of the result without showing the result/error to the operator). Note, that the slap classifier is only required for 4 finger slaps. Other acquisitions currently do not require the corresponding FM.
 
-2. The slap image SHALL be retrieved from hardware. While the image is retrieved from hardware, presen tation attack detection (PAD) SHALL be performed. 
+i. If the result of the classification concludes that the acquired slap mismatches the expected slap, an error SHALL be thrown.
 
-3. The fingerprints SHALL be segmented and each SHALL be assessed. 
+ii. If the result of the classification concludes that the acquired slap matches the expected slap, no error SHALL be thrown.
 
-   - a. In case the quality of the fingerprints meets the quality requirements defined in the corresponding QA Function Module, the captured slap and the set of segmented fingerprints and parameter data (e.g. quality values) SHALL be temporarily stored. 
+![Figure](images/image_000031_71c500e0f588be2d.png)
 
-   - b. In case the quality requirements for one or more fingerprints of the slap are not met, the capture SHALL be repeated up to two times (i.e. the acquisition of a single slap consists of a maximum of three capture attempts). The counter SHALL be set to _i_ = _i_ + 1. 
+<!-- page: 38 -->
 
-4. A sequence check SHALL be conducted for the captured slap image to detect the capture of wrong fingers, e.g. due to interchanged hands or multiple acquisition of the same hand or finger. Note, that it is RECOM MENDED to conduct the sequence check as early as possible after a fingerprint image is available. 
+# 4 Function Modules
 
-Federal Office for Information Security 
+This chapter lists all the Function Modules (FMs) for the defined Application Profiles.
 
-24 
+## 4.1 FM Category Acquisition Hardware
 
-3 Partial Application Processes 
+Devices that are used for digitising physical, representable biometric characteristics are called Acquisition Hardware (AH). Scanners for capturing photographs, digital cameras to capture images of the face, fingerprint sensors, or signature tablets can be named as examples.
 
-   - a. In case the comparison of any fingerprint of the current slap with any previously accepted fingerprint of a previous slap is successful, the sequence check SHALL show a warning. 
+### 4.1.1 FM AH-FI-FBS
 
-   - b. In case the comparisons of all fingerprints of the current slap with all fingerprints of previous slaps are not successful, the sequence check SHALL NOT show a warning. 
+This function block describes the requirements and interfaces in particular for flat bed scanners that are used to scan photos for enrolment purposes.
 
-5. Generally, a slap classifier SHALL be used for the captured slap image to detect the capture of the wrong slap. It SHALL be configurable to switch the classifier off or in evaluation mode (logging of the result wi thout showing the result/error to the operator). Note, that the slap classifier is only required for 4 finger slaps. Other acquisitions currently do not require the corresponding FM. 
+#### 4.1.1.1 Requirements
 
-   - a. If the result of the classification concludes that the acquired slap mismatches the expected slap, an error SHALL be thrown. 
+- The minimum physical resolution of the scanner SHALL be 300 ppi.
 
-   - b. If the result of the classification concludes that the acquired slap matches the expected slap, no error SHALL be thrown. 
+- Adequate image quality to meet the requirements of {BIB_ISO_FACE} SHALL be provided.
 
-If the quality check of the third capture attempt fails (counter _i_ is set to 3), the best of the captured slaps SHALL be identified according to the corresponding QA Function Module and temporarily stored along with the corresponding information. 
+### 4.1.2 FM AH-FI-DC
 
-The process SHALL be supervised by an operator. 
+This Function Module describes the requirements for digital cameras and physical setup that are used to obtain facial biometrics.
 
-At the end of the process the operator decides on one of the three options: 
+#### 4.1.2.1 Requirements
 
-1. Use the acquired slap. 
+- The minimum physical resolution of the camera SHALL allow a cropping of an image to 1600x1200 pixels without any up-scaling.
 
-2. Recapture the current slap. The counter SHALL be reset to _i_ = 1. 
+- Adequate image quality to meet the requirements of {BIB_ISO_FACE} SHALL be provided.
 
-3. Restart the total slap acquisition workflow. 
+- The physical and environmental conditions for capturing facial photos, such as the positioning of the camera, proper lighting of the face and a uniform background as described in {BIB_ISO_FACE} SHALL be complied with.
 
-At any point of the process the operator MAY decide to acquire any finger of the slap individually. 
+### 4.1.3 FM AH-FI-ICS
 
+This Function Module describes the requirements for integrated camera systems that are used to obtain digitised facial images.
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0033-13.png)
+#### 4.1.3.1 Requirements
 
+- The camera SHALL be able to capture a frontal image of the person if the person is looking straight to the camera.
 
-**----- Start of picture text -----**<br>
-Discard<br>all Previously  Set i = 1<br>Acquired Images<br>FM AS-FP-SLP<br>FM QA-FP Case B: The operator<br>decides to recapture the<br>Here, no  Classify Slap current slap.<br>Start Initialize variablei = 1 Perform PAD Assess Quality of Slap quality ANDinsufficientSlap is of i < 3 No Slap is of sufficientquality Yes sufficient qualityimplies i=3 Sequence Check Yes No FM UI-FP-OPFP images and seq. check and Show acquired results of PAD,  Case B Case A: The operator decidesto use the acquired slapCase A Default End<br>In case difficulties occur in  from hardwareRetrieve slap  Yes No Best SlapIdentifiy 4 Finger Slap? slap class. Case C<br>the process (e.g. biometric  of Captured Slaps<br>subject is not capable to placefingers of slap on scanner) switch to single finger acquisition mode. Set i = i + 1 FM QA-FP Case C: The operator decides to restart the total slap acquisition workflow. Restart total slap acquisition workflow<br>PAP Task Capture Plain Finger<br>Acquire each Supervised<br>finger(s) of slap in<br>single finger<br>acquisition mode<br>**----- End of picture text -----**<br>
+- The camera system SHALL use diffuse lighting which SHALL adapt to the environmental light conditions for a uniform illumination of the biometric subject's face to ensure the capture of a well-exposed facial image; mirroring effects of glasses SHALL be avoided.
 
+- The system SHALL allow high quality acquisitions independently from the environmental light situation that can usually be found in the environment in question.
 
-**Figure 3.5.** Partial Application Process Task "Capture Slap Supervised" 
+- The camera system SHALL guarantee the sharpness of the captured image within the designated capture area.
 
-## 3.3.1.1 PAP Task ACQ-FPP-SV-2: Capture Plain Fingerprint Supervised 
+- The camera system SHALL minimise the distortion of the captured face within the whole capture area.
 
-Figure 3.3 depicts the basic supervised capture sequence for a plain fingerprint capture. A plain fingerprint capture can be part of more complex acquisition processes, e.g. a ten finger acquisition by the 4-1-4-1 capture sequence. The plain fingerprint capture is described in detail subsequently. The quality assessment is conduc ted according to the requirements of the applicable FM Category Quality Assessment. 
+- The minimum physical resolution of the captured facial image SHALL be at least 1200 x 1600 pixels without any up-scaling. Note, this requirement is not MANDATORY for scenarios where only a facial verification is performed.
 
-1. The counter variable for the number of attempts for capturing the current slap SHALL be initialized as _i_ = 0. 
+- The camera system SHALL be able to capture images in colour (24 bit RGB). Note, this requirement is not MANDATORY for scenarios where only a facial verification is performed.
 
-2. The fingerprint image SHALL be retrieved from hardware. 
+<!-- page: 39 -->
 
-3. The fingerprint SHALL be assessed and the captured fingerprint and parameter data (e.g. quality values) SHALL be temporarily stored. 
+# 4.1.3.2 Recommendations
 
-Federal Office for Information Security 
+The camera system MAY provide a feedback screen for displaying the camera live acquisition image (digital mirror). If the biometric subject is looking straight to the feedback screen the viewing direction of the person SHALL be frontal. The feedback SHALL include guidance to help the biometric subject for correct positioning in front of the camera.
 
-25 
+# 4.1.4 FM AH-FI-SSS2
 
-3 Partial Application Processes 
+This Function Module describes the requirements for self-service systems scenarios where a digitised facial image is obtained. Note, the distance between camera system and biometric subject is defined as the horizontal distance between the forehead of the biometric subject to the active camera system's optic.
 
-4. In case the quality requirements for the fingerprint is not met, the capture SHALL be repeated up to two times (i.e. the acquisition of a finger consists of a maximum of three capture attempts). The counter SHALL be set to _i_ = _i_ + 1. 
+## 4.1.4.1 Requirements
 
-5. A sequence check SHALL be conducted for the captured fingerprint image to detect the capture of wrong fingers, e.g. due to interchanged hands or multiple acquisition of the same hand or finger. Note: It is RE COMMENDED to conduct the sequence check as early as possible after a fingerprint image is available. 
+- The system MAY measure the distance between the biometric subject and the camera system.
 
-   - a. In case the comparison of the current fingerprint with any previously captured fingerprint is success ful, the sequence check SHALL report an error. 
+- The camera system SHALL NOT require the biometric subject to rotate its standing position while interacting with the graphical user interface in order to look straight to the camera system.
 
-   - b. In case the comparison of the current fingerprint with any previously captured fingerprint is not suc cessful, the sequence check SHALL NOT report an error. 
+- The camera system SHALL at least allow to acquire facial images compliant to this Technical Guideline of biometric subject which have a body height in range of 140 cm to 200 cm if standing upright in front of the camera system.
 
-If the quality check of the third capture attempt fails (counter _i_ is set to 3), the best of the captured fingerprint images SHALL be identified according to the corresponding QA Function Module and temporarily stored along with the corresponding information. 
+- If the biometric subject is standing at maximum in 130 cm $ ^{1} $ distance to the camera system, the minimum physical resolution of the camera system SHALL allow to crop the full frontal facial image of the biometric subject to 640 x 480 pixels with an allowed deviation of maximum negative 10 %.
 
-The process SHALL be supervised by an operator. 
+- The camera system SHALL at least capture sharp full frontal images with minimized distortion of biometric subjects which
 
-At the end of the process the operator decides on one of the three options: 
+- stand upright 70 cm in front of the camera system to $120 \mathrm{~cm}^{2}$ back of the camera system and
 
-1. Use the acquired fingerprint. 
+- look frontal.
 
-2. Recapture the current fingerprint. The counter SHALL be reset to _i_ = 1. 
+- If the biometric subject is in the capture area of maximum 120 cm distance to the camera system, the camera installation SHALL be able to capture an image according to the definition of "full frontal" (see [BIB_ISO_FACE]) on a hardware level. Especially an image capturing at "Frankfurt Horizon" SHALL be possible for all biometric subjects within the defined range of body height.
 
-3. Restart the total fingerprint acquisition workflow. 
+# 4.1.5 FM AH-FP-OPT
 
+This Function Module describes the requirements for high quality fingerprint scanners (single finger and multi finger).
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0034-11.png)
+## 4.1.5.1 Requirements
 
+- For the acquisition of the fingerprints, optical sensors using the principal of frustrated total reflection or direct contact (the imaging system is the sensor surface, typically separated by a transparent protection layer) according to the certification requirements of [BIB_ISO_FINGER] (especially this means a resolution of 500 ppi or 1000 ppi) SHALL be used exclusively.
 
-**----- Start of picture text -----**<br>
-Discard<br>all previously  Set i = 1<br>acquired images<br>FM FP-QA<br>Case A:The<br>Identifiy best fingerprint Case B: The operator decides to recapture the  operator decides to use the acquired<br>current finger. fingerprint image.<br>Fingerprint is of  FM UI-FP-OP Case B<br>Perform PAD insufficient quality<br>and i = 3<br>Start Initialize variablei = 1 Retrieve  Assess quality of fingerprint insufficient qualityFingerprint is of and i < 3sufficient qualityFingerprint is of Sequence check FP images and Show acquired results of PAD and sequence check Case C Case A Default End<br>fingerprint from<br>hardware Case C: The operator decides to<br>Note: The captured fingerprint SHALL be compared with each already accepted fingerprint of the current acquistion process. restart the total fingerprint acquisition workflow.<br>However, it is RECOMMENDED to conduct the sequence  Restart total<br>Set i = i +1 check as early as possible after a new fingerprint is available. acquisition fingerprint<br>workflow<br>**----- End of picture text -----**<br>
+- For the acquisition of the fingerprints, only devices are permitted which meet the following requirements (in analogy to [BIB_EBTS/F]). Notwithstanding, a capturing area of at minimum 16 mm width and 20 mm height is REQUIRED (deviating from table F 1 in [BIB_EBTS/F]) for single finger scanners.
 
+### 4.1.5.1.1 Grey Scale Linearity
 
-**Figure 3.6.** Partial Application Process Task "Capture Plain Fingerprint Supervised" 
+When measuring a stepped series of uniform target reflectance patches ("step tablet") that substantially covers the scanner's grey range, the average value of each patch SHALL be within 7.65 grey levels of a linear, least
 
-## 3.4 PAP ACQ-FP2P-USV-2: Unsupervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment 
+Note, that the physical construction of the system may not allow the biometric subject to stand at the maximum distance.
 
-Figure 3.7 depicts the unsupervised acquisition process for two finger enrolment on single finger hardware. Note, that the PAP Task ACQ-FPP-USV-1: Capture Plain Fingerprint Unsupervised as defined below is used here. 
+2 Note, that the physical construction of the system may not allow the biometric subject to stand at the maximum distance.
 
-Note, in case the acquisition system is equipped with two single-fingerprint scanners, the simultaneous ac quisition of two fingers with equal finger type from different hands (e.g. both index fingers) SHALL be allowed. 
+<!-- page: 40 -->
 
-Note, in case a supervised acquisition at a supervised downstream system is possible, the implementation of the unsupervised process MAY only include the flow of sufficient quality acquisitions and abort in case suffi cient quality is not yield. In this situation, the acquisition SHALL be conducted at the downstream supervised system. 
+squares regression line fitted between target reflectance patch values (independent variable) and scanner output grey levels of 8 bit resolution (dependent variable).
 
-Federal Office for Information Security 
+## 4.1.5.1.2 Resolution and Geometrical Accuracy
 
-26 
+Resolution: The scanner's final output fingerprint image SHALL have a resolution, in both sensor detector row and column directions, in the range:  $ (R - 0.01R) $  to  $ (R + 0.01R) $ . The magnitude of R is either 500 ppi or 1000 ppi; a scanner MAY be certified at either one or both of these resolution levels. The scanner's true optical resolution SHALL be greater than or equal to R.
 
-3 Partial Application Processes 
+Across-Bar geometric accuracy: When scanning a 1.0 cy/mm, multiple parallel bar target, in both vertical bar and horizontal bar orientations, the absolute value of the difference (D) between the actual distance across parallel target bars (X), and the corresponding distance measured in the image (Y) SHALL NOT exceed the following values for at least 99 % of the tested cases in each print block measurement area and in each of the two directions:
 
+• for 500 ppi scanners:
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0035-01.png)
+$$
+D \leq 0. 0 0 0 7, \text {   for   } 0. 0 0 <   X \leq 0. 0 7 \text {   and   }
+$$
 
+$$
+D \leq 0. 0 1 X, \text {   for   } 0. 0 7 \leq X \leq 1. 5 0
+$$
 
-**----- Start of picture text -----**<br>
-Biometric subject indicates  No or only one right hand finger with<br>that the fingerprint is  unsufficient quality has already been<br>physically temorary OR  FM QA-FP-APP captured AND at least on finger of<br>permanently impossible to  the right hand has not already been<br>capture? tried to be captured?<br>Yes<br>Guide bio-<br>metric subject to  No Capture Fingerprint Unsupervised  Quality  No<br>place right hand  (right hand finger) Assessment<br>finger on scanner<br>Start<br>Yes<br>The finger to capture SHALL be selected by<br>the following ordered priority: index, thumb,  No or only one left hand finger with<br>middle finger, ring finger. In case a finger is  unsufficient quality has already<br>not available or is of unsufficient quality, the  been captured AND at least on<br>next finger of the order list SHALL be chosen. FM QA-FP-APP finger of the left hand has not<br>already been tried to be captured?<br>Yes<br>Guide bio-<br>metric subject to  No Capture Fingerprint Unsupervised Quality  No<br>place left hand  (left hand finger) Assessment<br>finger on scanner<br>Yes<br>Biometric subject indicates that the fingerprint is<br>physically temorary or permanently impossible to<br>capture?<br>Note: The fingerprint acquired in this step SHALL be different from the<br>No already accepted fingerprints. The finger to capture SHALL be selected by the following ordered priority: index, thumb, middle finger, ring finger.<br>If a fingerprint did not yield to sufficient quality, at least on<br>All fingers of one additional finger in order of priority SHALL be captured until sufficient<br>hand are missing  Yes End quality is yield for a fingerprint. This fingerprint SHALL be accepted. If<br>AND at least one  none of the fingerprints yield to sufficient quality, the fingerprint with<br>finger of the  the highest quality score SHALL be accepted. If fingerprints have<br>other hand has  already been captured before hand, they can be reused in this step to<br>not been skipped  Capture Fingerprint Unsupervised  avoid multiple captures of the same fingerprint.<br>due to physically  (additional finger from existing hand)<br>impossibility to<br>capture?<br>**----- End of picture text -----**<br>
+• for 1000 ppi scanners:
 
+$$
+D \leq 0. 0 0 0 5, \text {   for   } 0. 0 0 <   X \leq 0. 0 7 \text {   and   }
+$$
 
-**Figure 3.7.** Partial Application Process "Unsupervised Acquisition of Two Plain Fingerprints on Single-Finger Hardware for Enrolment" 
+$$
+D \leq 0. 0 0 7 1 X, \text {   for   } 0. 0 7 \leq X \leq 1. 5 0
+$$
 
-## 3.4.1 PAP Task ACQ-FPP-USV-1: Capture Plain Fingerprint Unsupervised 
+where  $ D = |Y - X| $ , X = actual target distance, Y = measured image distance (D, X, Y are in inches).
 
-Figure 3.8 depicts the basic process for a plain unsupervised fingerprint capture. A plain fingerprint capture can be part of more complex acquisition processes, e.g. a ten finger acquisition. The plain unsupervised fin gerprint capture is subsequently described in detail. The QA is conducted according to the requirements of the applicable Section 4.4. 
+Along-Bar geometric accuracy: When scanning a 1.0 cy/mm, multiple parallel bar target, in both vertical bar and horizontal bar orientations, the maximum difference in the horizontal or vertical direction, respectively, between the locations of any two points within a 1.5 inch segment of a given bar image, SHALL be less than 0.016 inches for at least 99 % of the tested cases in each print block measurement area and in each of the two orthogonal directions.
 
-1. The fingerprint image SHALL be retrieved from hardware. 
+### 4.1.5.1.3 Contrast Transfer Function
 
-2. The fingerprint SHALL be assessed. 
+The spatial frequency response SHALL be measured using a binary grid target (Ronchi-Grating), denoted as contrast transfer function (CTF) measurement. When measuring the bar CTF, it SHALL meet or exceed the minimum modulation values defined by equation ▶Equation 4.1 or equation ▶Equation 4.2, in both the detector's row and detector's column directions, and over any region of the scanner's field of view. CTF values computed from equations ▶Equation 4.1 and ▶Equation 4.2 for nominal test frequencies are given in the following table. None of the CTF modulation values measured at specification spatial frequencies SHALL exceed 1.05. The output bar target image SHALL NOT exhibit any significant amount of aliasing. It is NOT REQUIRED that the bar target contains the exact frequencies listed in ▶Table 4.1, however, the target does need to cover the listed frequency range and contain bar patterns close to each of the listed frequencies.
 
-   - a. The PAD SHALL be carried out. 
+The following equations are used to obtain the minimum acceptable CTF modulation values when using bar targets that contain frequencies not listed in ▶Table 4.1:
 
-   - b. The sequence check SHALL be conducted. 
+• 500 ppi scanner, for f = 1.0 to 10.0 cy/mm:
 
-      - i. If the sequence check fails for the first time for a finger: 
+$$
+C T F = 3. 0 4 1 0 5 \cdot 1 0 ^ {- 4} \cdot f ^ {2} - 7. 9 9 0 9 5 \cdot 1 0 ^ {- 2} \cdot f + 1. 0 2 7 7 4 \tag {4.1}
+$$
 
-The captured image SHALL be discarded. 
+• 1000 ppi scanner, for f = 1.0 to 20.0 cy/mm:
 
-A warning message that a sequence error was detected SHALL be displayed to the user. 
+$$
+C T F = - 1. 8 5 4 8 7 \cdot 1 0 ^ {- 5} \cdot f ^ {3} + 1. 4 1 6 6 6 \cdot 1 0 ^ {- 3} \cdot f ^ {2} - 5. 7 3 7 0 1 \cdot 1 0 ^ {- 2} \cdot f + 1. 0 1 3 4 1 \tag {4.2}
+$$
 
-Federal Office for Information Security 
+For a given bar target, the specification frequencies include all of the bar frequencies which that target has in the range 1 to 10 cy/mm (500 ppi scanner) or 1 to 20 cy/mm (1000 ppi scanner).
 
-27 
+<table><tr><td>Frequency [cy/mm]</td><td>Minimum Modulation for 500 ppi scanners</td><td>Minimum Modulation for 1000 ppi scanners</td><td>Maximum Modulation</td></tr><tr><td>1.0</td><td>0.948</td><td>0.957</td><td>1.05</td></tr></table>
 
-3 Partial Application Processes 
+<!-- page: 41 -->
 
-The capture SHALL be repeated. 
+<table><tr><td>Frequency (cy/mm)</td><td>Minimum Modulation for 500 ppi scanners</td><td>Minimum Modulation for 1000 ppi scanners</td><td>Maximum Modulation</td></tr><tr><td>2.0</td><td>0.869</td><td>0.904</td><td>1.05</td></tr><tr><td>3.0</td><td>0.791</td><td>0.854</td><td>1.05</td></tr><tr><td>4.0</td><td>0.713</td><td>0.805</td><td>1.05</td></tr><tr><td>5.0</td><td>0.636</td><td>0.760</td><td>1.05</td></tr><tr><td>6.0</td><td>0.559</td><td>0.716</td><td>1.05</td></tr><tr><td>7.0</td><td>0.483</td><td>0.675</td><td>1.05</td></tr><tr><td>8.0</td><td>0.408</td><td>0.636</td><td>1.05</td></tr><tr><td>9.0</td><td>0.333</td><td>0.598</td><td>1.05</td></tr><tr><td>10.0</td><td>0.259</td><td>0.563</td><td>1.05</td></tr><tr><td>12.0</td><td>---</td><td>0.497</td><td>1.05</td></tr><tr><td>14.0</td><td>---</td><td>0.437</td><td>1.05</td></tr><tr><td>16.0</td><td>---</td><td>0.382</td><td>1.05</td></tr><tr><td>18.0</td><td>---</td><td>0.332</td><td>1.05</td></tr><tr><td>20.0</td><td>---</td><td>0.284</td><td>1.05</td></tr></table>
 
-   - ii. If the sequence check fails for the second time for the same finger, the acquisition process, described in this chapter, SHALL end without an acquired fingerprint. 
+Table 4.1 Minimum and Maximum Modulation
 
-   - iii. If the sequence check yields to no error, the QA SHALL be conducted. 
+# 4.1.5.1.4 Signal-to-Noise Ratio and the Grey-Level Uniformity
 
-- c. In case the quality of the fingerprint meets the quality requirements defined in the corresponding Section 4.4, the captured fingerprint and parameter data (e.g. quality values) SHALL be temporarily 
+The white signal-to-noise ratio (SNR) and black SNR SHALL each be greater than or equal to 125.0, in at least 97 % of respective cases, within each measurement area.
 
-- stored. 
+The grey level uniformity is defined for the three following cases:
 
-- d. QA SHALL be conducted within 300 ms. 
+- Adjacent row, column uniformity: At least 99 % of the average grey levels between every two adjacent quarter-inch long rows and 99 % between every two adjacent quarter-inch long columns, within each imaged area, SHALL NOT differ by more than 1.0 grey levels when scanning a uniform low reflectance target, and SHALL NOT differ by more than 2.0 grey levels when scanning a uniform high reflectance target.
 
-- e. Slap classification SHALL be performed, if configured and SHALL be conducted within 300 ms. Slap classification MAY be done for evaluation purpose only. 
+- Pixel to pixel uniformity: For at least 99.9 % of all pixels within every independent 0.25 inch by 0.25 inch area located within each imaged area, individual pixel's grey level SHALL NOT vary from the average by more than 22.0 grey levels, when scanning a uniform high reflectance target, and SHALL NOT vary from the average by more than 8.0 grey levels, when scanning a uniform low reflectance target.
 
-- f. In case the timeout is reached and no fingerprint image of sufficient quality was captured, the best fingerprint image according to the corresponding QA Function Module and corresponding parameter data (e.g. quality values) SHALL be stored. 
+- Small area uniformity: For every two independent 0.25 inch by 0.25 inch areas located within each imaged area, the average grey levels of the two areas SHALL NOT differ by more than 12.0 grey levels when scanning a uniform high reflectance target, and SHALL NOT differ by more than 3.0 grey levels when scanning a uniform low reflectance target.
 
-- g. In case the quality requirements for the fingerprint is not met, the capture SHALL be repeated if the timeout is not reached. The timeout SHALL start with the try of retrieval of the first fingerprint image from hardware and SHALL be configurable. 
+## 4.1.5.1.5 Grey Scale Range of Fingerprint Images
 
-- h. With optimal conditions (bona fide) the overall fingerprintt capture process SHALL NOT exceed five seconds. 
+A fingerprint scanner operating at 500 ppi or 1000 ppi, SHALL perform the following sets of live scans:
 
-If a second sequence error occurs, an error message SHALL be returned to the calling process. 
+- For a standard roll and plain finger live scanner: capture a complete set of fingerprints from each of 10 subjects; i.e. 10 rolls (all 5 fingers from each hand), 2 plain thumb impressions, and 2 plain 4-finger impressions.
 
+- For a palm scanner component of a live scan system: capture left and right palms from each of 10 subjects.
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0036-11.png)
+- For an identification flat live scanner: capture left and right 4-finger plain impressions and dual thumb plain impressions from each of 10 subjects.
 
+Within the histogram of each image all grey values with at least 5 Pixels in this image are counted. The histogram SHALL show no break and no other artefact. At least 80 % of the captured individual fingerprint images SHALL have a grey scale dynamic range of at least 200 grey levels, and at least 99% SHALL have a dynamic range of at least 128 grey levels.
 
-**----- Start of picture text -----**<br>
-guidance to put correct finger on scannerDisplay  warning message that a sequence error was detectedDisplay all Captured DiscaredImages<br>no sequence error FM QA-FP<br>occurred<br>FM PAD-FP beforehand and the fingerprint  Identifiy<br>matches one  Best Fingerprint<br>fingerprint  Fingerprint is of  of Captured<br>acquired  insufficient  Fingerprints<br>Perform PAD beforehand timeout  exceededquality and<br>Fingerprint is of<br>Sequence  else Assess Quality  sufficient quality<br>Check of Fingerprint<br>Start Default End<br>fingerprint fromRetrieve  second sequence error occured The timeout SHALL be configurable. The<br>hardware start of the timeout<br>The sequence check SHALL be executed if at least one  Fingerprint is of insufficient  SHALL be the start of retrieval of the<br>different fingerprint has  quality and  first finger from<br>been acquired beforehand timeout has not  hardware.<br>FM AH-FP, FM exceeded<br>AS-FP<br>**----- End of picture text -----**<br>
+<!-- page: 42 -->
 
+# 4.2 FM Category Acquisition Software
 
-**Figure 3.8.** Partial Application Process Task "Capture Plain Fingerprint Unsupervised" 
+Acquisition Software (AS) contains all functionality regarding image processing except for biometric purposes. Therefore, this Function Module usually contains device driver software for the acquisition hardware or, in general, software that is very close to the physical hardware such as firmware. Furthermore, colour management and image enhancement mechanisms are part of this software layer.
 
-## 3.5 PAP ACQ-FP2P-USV-1: Unsupervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment 
+## 4.2.1 FM AS-FI-FBS
 
-Figure 3.9 depicts the unsupervised acquisition process for two finger enrolment on multi finger hardware. Note, that the PAP Task ACQ-FPS-USV-1: Capture Slap Unsupervised is used here. The sequence is described in detail subsequently: 
+This function block describes the requirements and interfaces of Acquisition Software in particular for flat bed scanners that are used for the provisioning of digitised application form for the application of a German Identity Document.
 
-1. Acquire right index finger, left index finger (as two-finger slap). 
+### 4.2.1.1 Requirements
 
-2. In case of insufficient index finger quality, alternative finger(s) SHOULD be acquired for each index finger of insufficient quality. First further fingers from the right hand SHALL be acquired in single-finger mode (if any available), then further fingers from the left hand. Further fingers are considered in the following order: thumb, middle finger, ring finger. The index fingers are not recaptured. 
+The image data SHALL be provided without any compression in Windows Bitmap Format Version 3.
 
-3. In any case, at least one further finger (if available) for each hand SHALL be acquired if the index finger does not fulfil the quality requirements. Note, the fingers to capture SHOULD be selected by the following 
+### 4.2.1.2 Recommendations
 
-Federal Office for Information Security 
+Acquisition Software that supports calibration procedures for the respective scanner SHOULD be used (in particular colour management).
 
-28 
+## 4.2.2 FM AS-FI-DC
 
-3 Partial Application Processes 
+This function block describes the requirements and interfaces for acquisition software used for digital cameras in order to obtain digitised images.
 
-ordered priority (right, then left hand) thumb, middle finger, ring finger. If a fingerprint did not yield to sufficient quality, additional fingers in order of their priority SHALL be captured until sufficient quality is yield for a fingerprint or the operator stops acquisition of further available fingers (at least one alternative finger SHALL be captured). If none of the captured fingerprints yield to sufficient quality, the fingerprint with the highest quality score is accepted. If two fingerprints yield same quality values, the fingerprint with the higher priority is accepted. 
+### 4.2.2.1 Requirements
 
-Note, in case a supervised acquisition at a supervised downstream system is possible, the implementation of the unsupervised process MAY only include the flow of sufficient quality acquisitions and abort in case suffi cient quality is not yield. In this situation, the acquisition SHALL be conducted at the downstream supervised system. 
+- In regard to the application scenario an adequate resolution of the camera SHALL be chosen to acquire a facial image of at least 1200 x 1600 pixels with an inter eye distance of at least 120 pixels.
 
+- The images SHALL be captured and stored in colour (24 bit RGB). Note, this requirement is not MANDA-TORY for scenarios where only a facial verification is performed.
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0037-03.png)
+- The image data SHOULD be provided without any compression in one of the following image formats: Windows Bitmap Format Version 3, JPEG Lossless, DNG (in combination with JPEG Lossless).
 
+- If the acquisition device does not support a lossless mode, the image MAY alternatively be provided in JPEG mode with the minimal level of compression possible.
 
-**----- Start of picture text -----**<br>
-PAP Task<br>Capture Slap<br>Unsupervised Capture Plain Fingerprint Unsupervised<br>(alternative finger(s))<br>Both index fingers no<br>available?<br>Guide bio-<br>metric subject yes Capture Slap<br>Unsupervised<br>to place both index<br>(index fingers) yes<br>fingers on scanner<br>Start Default End<br>Both index finger<br>no are of sufficient<br>quality? Note: The fingers to capture SHOULD be selected by the following<br>ordered priority (right, then left hand) thumb, middle finger, ring finger. If a<br>fingerprint did not yield to sufficient quality, additional fingerprints in<br>order of their priority SHALL be captured until sufficient quality is yield for<br>i.e. ask for the capture of the fingers but give  a finger or the operator stops acquisition of further available fingers (at<br>the option to skip by naming the option  Execute "PAP  least one alternative finger SHALL be captured). If none of the captured<br>"finger(s) physically temporary or permanently  Unsupervised  fingerprints yield to sufficient quality, the fingerprint with the highest<br>impossible to capture" Two Finger  quality score is accepted. If two fingerprints yield same quality values, the<br>Enrolment on  fingerprint from the finger with the higher priority is accepted.<br>Single Finger<br>Hardware"<br>**----- End of picture text -----**<br>
+- In normal mode of operation, no compression artefacts SHALL be detectable in the image.
 
+### 4.2.2.2 Recommendations
 
-**Figure 3.9.** Partial Application Process "Unsupervised Acquisition of Two Plain Fingerprints on Multi-Finger Hardware for Enrolment" 
+Acquisition software that supports calibration procedures for the respective digital camera SHOULD be used (in particular colour management).
 
-## 3.5.1 PAP Task ACQ-FPS-USV-1: Capture Slap Unsupervised 
+## 4.2.3 FM AS-FP-SF
 
-Figure 3.10 depicts the basic process for a plain unsupervised slap capture. A plain slap capture can be part of more complex acquisition processes, e.g. a ten finger acquisition by the 4-1-4-1 capture sequence. The plain unsupervised slap capture is subsequently described in detail. The quality assessment is conducted according to the requirements of the applicable FM Category Quality Assessment. 
+This Function Module describes the requirements and interfaces for acquisition software for single finger scanners.
 
-In a sequence check, each segmented finger of the current slap SHALL be compared with each already accepted finger of the current acquisition process. Note, this is only required in case more than one slap is captured within the acquisition process. 
+### 4.2.3.1 Requirements
 
-1. The slap image SHALL be retrieved from hardware. 
+- The image provided by acquisition software SHALL meet the criteria of fingerprints as described in [BIB_ISO_FINGER]. The requirements according to the certification requirements of [BIB_ISO_FINGER] are in force.
 
-2. The fingerprints SHALL be segmented and each SHALL be assessed. 
+- For the acquisition process, a pre-qualification of the fingerprints to prefer high quality SHALL be used. The activation of the acquisition SHALL occur automatically and SHALL have a configurable timeout, which starts together with the activation. The capture SHOULD prefer the highest quality image of a sequence, at least the last captured image (after timeout) of a sequence. This functionality MAY be part of the hardware firmware and MAY NOT be available as separate software component.
 
-   - a. The PAD SHALL be carried out. 
+<!-- page: 43 -->
 
-   - b. The sequence check SHALL be conducted. 
+- If the sensor was not able to capture an image (e.g. because no finger was placed on it), it is OPTIONAL to return an image after timeout. In this case, an adequate error code SHALL be returned.
 
-Federal Office for Information Security 
+## 4.2.3.2 Recommendations
 
-29 
+In order to prevent unwanted duplicate acquisitions of the same finger, the software SHOULD start the acquisition process not before the finger from a previous acquisition has been removed from the sensor surface.
 
-3 Partial Application Processes 
+## 4.2.4 FM AS-FP-MF
 
-- i. If the sequence check fails, the captured image SHALL be discarded and the capture repeated, but if the sequence check fails for the second time for the same finger, the acquisition process, described in this chapter, SHALL end without an acquired slap. 
+This Function Module describes the requirements and interfaces for acquisition software for multi finger scanners.
 
-ii. If the sequence check yields to no error, the quality assessment SHALL be conducted. 
+### 4.2.4.1 Requirements
 
-- c. In case the quality of the fingerprints meet the quality requirements defined in the corresponding Section 4.4, the captured slap and the set of segmented fingerprints and parameter data (e.g. quality 
+- The image provided by acquisition software SHALL meet the criteria of fingerprints as described in [BIB_ISO_FINGER]. The requirements according to the certification requirements of [BIB_ISO_FINGER] are mandatory.
 
-- values) SHALL be temporarily stored. 
+- For the acquisition process, a pre-qualification of the fingerprints to prefer high quality SHALL be used. The activation of the acquisition SHALL occur automatically and SHALL have a configurable timeout, which starts together with the activation. The capture SHOULD prefer the highest quality image of a sequence, at least the last captured image (after time-out) of a sequence.
 
-- d. In case the timeout is reached and no slap image of sufficient quality was captured, the best slap image according to the corresponding QA Function Module SHALL be stored with the set of segmented fin gerprints and parameter data (e.g. quality values). 
+- This functionality MAY be part of the hardware firmware and MAY NOT be available as separate software component.
 
-- e. In case the quality requirements for one or more fingerprints of the slap are not met, the capture SHALL be repeated if the timeout is not reached. The timeout SHALL start with the try of retrieval of the first slap image from hardware and SHALL be configurable. 
+- The thresholds of the pre-qualification for performing a capture SHALL be documented by the vendor.
 
-- f. With optimal conditions (bona fide) the overall finger slap capture process SHALL NOT exceed ten seconds. 
+- If the acquisition software allows multiple thresholds for pre-qualification, it SHALL be configurable by the system administrator.
 
-- g. Generally, a slap classifier SHALL be used for the captured slap image to detect the capture of the wrong slap. It SHALL be configurable to switch the classifier off or in evaluation mode (logging of the result without showing the result/error to the operator). Note, that the slap classifier is only required for 4 finger slaps. Other acquisitions currently do not require the corresponding FM. 
+- In case further requirements demand for an export of the uncompressed fingerprint image data BMP SHALL be used as image format.
 
-   - i. If the result of the classification concludes that the acquired slap mismatches the expected slap, an error SHALL be thrown. 
+- If the sensor was not able to capture an image (e.g. because no finger was placed on it), it is OPTIONAL to return an image after timeout. In this case, an adequate error code SHALL be returned.
 
-   - ii. If the result of the classification concludes that the acquired slap matches the expected slap, no error SHALL be thrown. 
+### 4.2.4.2 Recommendations
 
+In order to prevent unwanted duplicate acquisitions of the same fingers or slaps, the software SHOULD start the acquisition process not before the fingers from a previous acquisition have been removed from the sensor surface.
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0038-10.png)
+# 4.3 FM Category Biometric Image Processing
 
+The Function Module Biometric Image Processing (BIP) provides the extraction of all relevant biometric information from the data which is provided by the acquisition hardware or the acquisition software layer. Thus, a proprietary data block is transformed to a digital image of a biometric characteristic. In general, specific image processing for biometric characteristics is addressed here.
 
-**----- Start of picture text -----**<br>
-FM UI-FP-BSJ<br>slap on scannerto put correct guidanceDisplay  all captured Discardimages no sequence error occurred  FM QA-FP-APP<br>beforehand and at<br>least one finger<br>matches one<br>finger of a  Slap is of  Identifiy<br>different slap  insufficient  Best Slap of<br>FM AH-FP-OPT, FM PAD-FP-APP beforehandacquired  timeout  exceededquality and  Captured Slaps<br>FM AH-FP-SSS<br>Slap is of<br>sufficient quality<br>HardwareSlap from Retrieve Perform PAD Sequence Check else Assess Quality of Slap Classify Slap timeout exceeded and correct slap and potentially incorrect slap acquired or<br>Start acquired Default End<br>second sequence  FM AS-FP-SLP<br>The sequence check SHALL be executed if at least one different slap has been acquired beforehand. error occured insufficient potentially (Slap is of quality or  The timeout SHALL be configurable. The start ofthe timeout SHALL be<br>incorrect slap  the start of retrieval of<br>Timeout has not acquired) and exceeded the first slap from hardware.<br>**----- End of picture text -----**<br>
+## 4.3.1 FM BIP-FI-FBS
 
+This function block describes requirements and interfaces for Biometric Image Processing with respect to the output of flat bed scanners to obtain a facial image for enrolment purposes.
 
-**Figure 3.10.** Partial Application Process Task "Capture Slap Unsupervised" 
+### 4.3.1.1 Requirements
 
-Federal Office for Information Security 
+As a result of the image processing of this module, a facial image SHALL be generated that is compliant to the requirements of full frontal images specified in [BIB_ISO_FACE]. As a precondition, the input photograph SHALL fulfil the requirements of [BIB_ISO_FACE] as well and the photograph must be positioned on the application form in a correct manner.
 
-30 
+<!-- page: 44 -->
 
-4 Function Modules 
+Basically, the facial image processing SHALL enclose the cropping to the facial image. In the following, the requirements for the image cropping are specified:
 
-## 4 Function Modules 
+- The size of the facial image SHALL be 3.5 cm x 4.5 cm (width x height) with an image resolution of 300 ppi i.e. 413 pixels width, 531 pixels height and with a tolerance of +/- 10 pixels.
 
-This chapter lists all the Function Modules (FMs) for the defined Application Profiles. 
+- The colour depth SHALL be 24 bit RGB (for colour and black-and-white pictures) or 8 bit grey scale (just for black-and-white-pictures).
 
-## 4.1 FM Category Acquisition Hardware 
+## 4.3.2 FM BIP-FI-GID
 
-Devices that are used for digitising physical, representable biometric characteristics are called Acquisition Hardware (AH). Scanners for capturing photographs, digital cameras to capture images of the face, fingerprint sensors, or signature tablets can be named as examples. 
+This function block describes requirements and interfaces for Biometric Image Processing with respect to the output of digital cameras to obtain a facial image that fulfils the ICAO requirements for travel documents.
 
-## 4.1.1 FM AH-FI-FBS 
+### 4.3.2.1 Requirements
 
-This function block describes the requirements and interfaces in particular for flat bed scanners that are used to scan photos for enrolment purposes. 
+As a result of the image processing of this module, a facial image SHALL be generated that is compliant to the requirements of full frontal images specified in [BIB_ISO_FACE].
 
-## 4.1.1.1 Requirements 
+Basically, the facial image processing SHALL enclose the cropping to the facial image. In the following, the requirements for the image cropping are specified:
 
-- The minimum physical resolution of the scanner SHALL be 300 ppi. 
+- The size of the facial image SHALL be 3.5 cm x 4.5 cm (width x height) with an image resolution of 300 ppi i.e. 413 pixels width, 531 pixels height and with a tolerance of +/- 10 pixels.
 
-- Adequate image quality to meet the requirements of [BIB_ISO_FACE] SHALL be provided. 
+- The colour depth SHALL be 24 bit RGB (for colour and black-and-white pictures) or 8 bit grey scale (just for black-and-white-pictures).
 
-## 4.1.2 FM AH-FI-DC 
+## 4.3.3 FM BIP-FP-APP
 
-This Function Module describes the requirements for digital cameras and physical setup that are used to obtain facial biometrics. 
+This Function Module describes requirements and interfaces for the biometric image processing to provide up to four single finger images for the subsequent reference storage or biometric comparison.
 
-## 4.1.2.1 Requirements 
+### 4.3.3.1 Requirements
 
-- The minimum physical resolution of the camera SHALL allow a cropping of an image to 1600x1200 pixels without any up-scaling. 
+- The resolution of the fingerprint image has to be 500 ppi corresponding to the certification requirements of [BIB_ISO_FINGER] and, therefore, MAY differ from the scan resolution.
 
-- Adequate image quality to meet the requirements of [BIB_ISO_FACE] SHALL be provided. 
+- Depending on the call, as many individual fingerprints as requested SHALL be extracted from the input image and provided as single fingerprints.
 
-- The physical and environmental conditions for capturing facial photos, such as the positioning of the ca mera, proper lighting of the face and a uniform background as described in [BIB_ISO_FACE] SHALL be complied with. 
+Note: Segmentation for single finger scanners is OPTIONAL.
 
-## 4.1.3 FM AH-FI-ICS 
+For this segmentation process, the following requirements SHALL be fulfilled:
 
-This Function Module describes the requirements for integrated camera systems that are used to obtain digi tised facial images. 
+- ability to accept fingerprints which are rotated in the same direction up to 45 degrees
 
-## 4.1.3.1 Requirements 
+- in the same direction rotated fingerprints have to be corrected to be vertical
 
-- The camera SHALL be able to capture a frontal image of the person if the person is looking straight to the camera. 
+• segment the first part over the finger (fingertip)
 
-- The camera system SHALL use diffuse lighting which SHALL adapt to the environmental light conditions for a uniform illumination of the biometric subject's face to ensure the capture of a well-exposed facial image; mirroring effects of glasses SHALL be avoided. 
+• segmentation has to occur on uncompressed data
 
-- The system SHALL allow high quality acquisitions independently from the environmental light situation that can usually be found in the environment in question. 
+- Fingerprint images SHALL NOT be upscaled. If the targeted system or database requires fingerprint images of higher size than captured the fingerprint image SHALL be evenly surrounded with white pixels to reach the desired size.
 
-- The camera system SHALL guarantee the sharpness of the captured image within the designated capture area. 
+# 4.4 FM Category Quality Assessment
 
-- The camera system SHALL minimise the distortion of the captured face within the whole capture area. 
+The Function Module Quality Assessment contains all kinds of mechanisms and procedures to check the quality of the biometric data or to select the best quality data out of multiple instances.
 
-- The minimum physical resolution of the captured facial image SHALL be at least 1200 x 1600 pixels without any up-scaling. Note, this requirement is not MANDATORY for scenarios where only a facial verification is performed. 
+## 4.4.1 FM QA-FI-PG
 
-- The camera system SHALL be able to capture images in colour (24 bit RGB). Note, this requirement is not MANDATORY for scenarios where only a facial verification is performed. 
+This function block describes requirements for a photo guideline that is used for Quality Assessment.
 
-Federal Office for Information Security 
+<!-- page: 45 -->
 
-31 
+# 4.4.1.1 Recommendations
 
-4 Function Modules 
+If the QA is to be performed by a person, visual tools like a photo guideline MAY be used for support.
 
-## 4.1.3.2 Recommendations 
+If the visual check is conducted with the photo guideline, it always SHALL be done even if the checks with the photo template and/or the QA software will be performed afterwards. A recent picture is required according to [BIB_ISO_FACE].
 
-The camera system MAY provide a feedback screen for displaying the camera live acquisition image (digital mirror). If the biometric subject is looking straight to the feedback screen the viewing direction of the person SHALL be frontal. The feedback SHALL include guidance to help the biometric subject for correct positioning in front of the camera. 
+If these basic criteria are not met, the image SHALL be rejected without any further checks by the software or the photo template.
 
-## 4.1.4 FM AH-FI-SSS2 
+In the case of the photo guideline, the following criteria SHALL be described, preferably using sample images for compliant and non compliant images (compare [BIB_ISO_FACE]):
 
-This Function Module describes the requirements for self-service systems scenarios where a digitised facial image is obtained. Note, the distance between camera system and biometric subject is defined as the horizontal distance between the forehead of the biometric subject to the active camera system's optic. 
+- frontal pose
 
-## 4.1.4.1 Requirements 
+- neutral expression
 
-- The system MAY measure the distance between the biometric subject and the camera system. 
+- mouth closed
 
-- The camera system SHALL NOT require the biometric subject to rotate its standing position while interac ting with the graphical user interface in order to look straight to the camera system. 
+- eyes open
 
-- The camera system SHALL at least allow to acquire facial images compliant to this Technical Guideline of biometric subject which have a body height in range of 140 cm to 200 cm if standing upright in front of the camera system. 
+• no occlusion (glasses, hair, eye patch)
 
-- If the biometric subject is standing at maximum in 130 cm[1] distance to the camera system, the minimum physical resolution of the camera system SHALL allow to crop the full frontal facial image of the biometric subject to 640 x 480 pixels with an allowed deviation of maximum negative 10 %. 
+- eyes looking to the camera
 
-- The camera system SHALL at least capture sharp full frontal images with minimized distortion of biometric subjects which 
+• background uniformity (plainness, no textures, colour)
 
-   - stand upright 70 cm in front of the camera system to 120 cm[2] back of the camera system and 
+- no shadows
 
-   - look frontal. 
+- no head coverings
 
-- If the biometric subject is in the capture area of maximum 120 cm distance to the camera system, the camera installation SHALL be able to capture an image according to the definition of "full frontal" (see [BIB_ISO_FACE]) on a hardware level. Especially an image capturing at "Frankfurt Horizon" SHALL be pos sible for all biometric subjects within the defined range of body height. 
+• no further people / objects
 
-## 4.1.5 FM AH-FP-OPT 
+• equally distributed lighting
 
-This Function Module describes the requirements for high quality fingerprint scanners (single finger and mul ti finger). 
+• no shadows over the face
 
-## 4.1.5.1 Requirements 
+• no shadows in the eye sockets
 
-- For the acquisition of the fingerprints, optical sensors using the principal of frustrated total reflection or direct contact (the imaging system is the sensor surface, typically separated by a transparent protection layer) according to the certification requirements of [BIB_ISO_FINGER] (especially this means a resolution of 500 ppi or 1000 ppi) SHALL be used exclusively. 
+• no hot spots on skin
 
-- For the acquisition of the fingerprints, only devices are permitted which meet the following requirements (in analogy to [BIB_EBTS/F]). Notwithstanding, a capturing area of at minimum 16 mm width and 20 mm height is REQUIRED (deviating from table F 1 in [BIB_EBTS/F]) for single finger scanners. 
+• no effects from glasses
 
-## 4.1.5.1.1 Grey Scale Linearity 
+- correct exposure
 
-When measuring a stepped series of uniform target reflectance patches ("step tablet") that substantially covers the scanner's grey range, the average value of each patch SHALL be within 7.65 grey levels of a linear, least 
+- correct contrast
 
-> 1 Note, that the physical construction of the system may not allow the biometric subject to stand at the maximum distance. 
+• focus and depth of field
 
-> 2 Note, that the physical construction of the system may not allow the biometric subject to stand at the maximum distance. 
+• no unnatural colours
 
-Federal Office for Information Security 
+- no red eyes
 
-32 
+## 4.4.2 FM QA-FI-PT
 
-4 Function Modules 
+This function block describes requirements for a photo template that is used for QA.
 
-squares regression line fitted between target reflectance patch values (independent variable) and scanner out put grey levels of 8 bit resolution (dependent variable). 
+### 4.4.2.1 Requirements
 
-## 4.1.5.1.2 Resolution and Geometrical Accuracy 
+The photo template SHALL be used to determine if the geometric requirements of  $ [BIB\_ISO\_FACE] $  are fulfilled (e.g. format, the height of the face and the centred alignment of the face). For this purpose, the photo template SHALL be placed on the image (physically or digitally) and SHALL be checked by the official.
 
-Resolution: The scanner's final output fingerprint image SHALL have a resolution, in both sensor detector row and column directions, in the range: ( _R ¡_ 0 _:_ 01 _R_ ) to ( _R_ + 0 _:_ 01 _R_ ). The magnitude of _R_ is either 500 ppi or 1000 ppi; a scanner MAY be certified at either one or both of these resolution levels. The scanner's true optical resolution SHALL be greater than or equal to _R_ . 
+For the photo template at least the following criteria out of  $ [BIB\_ISO\_FACE] $  SHALL be supported.
 
-Across-Bar geometric accuracy: When scanning a 1.0 cy/mm, multiple parallel bar target, in both vertical bar and horizontal bar orientations, the absolute value of the difference ( _D_ ) between the actual distance across parallel target bars ( _X_ ), and the corresponding distance measured in the image ( _Y_ ) SHALL NOT exceed the following values for at least 99 % of the tested cases in each print block measurement area and in each of the two directions: 
+- image height
 
-- for 500 ppi scanners: 
+- image width
 
-_D ·_ 0 _:_ 0007, for 0 _:_ 00 _< X ·_ 0 _:_ 07 and 
+- head height
 
-   - _D ·_ 0 _:_ 01 _X_ , for 0 _:_ 07 _· X ·_ 1 _:_ 50 
+- eye positions
 
-- for 1000 ppi scanners: 
+<!-- page: 46 -->
 
-   - _D ·_ 0 _:_ 0005, for 0 _:_ 00 _< X ·_ 0 _:_ 07 and 
+- centred horizontally
 
-   - _D ·_ 0 _:_ 0071 _X_ , for 0 _:_ 07 _· X ·_ 1 _:_ 50 
+For images of children under the age of 10, different requirements for the height of the head and the area of the eyes MAY be used. That is why a special photo template for children SHALL exist to check the acceptability of the image.
 
-where _D_ = _jY ¡ Xj_ , _X_ = actual target distance, _Y_ = measured image distance ( _D; X; Y_ are in inches). 
+For the images of infants and babies younger than 6 years, additional tolerances concerning the pose of the head, the facial expression and the line of sight MAY be allowed, compared to those already described by the photo template for children.
 
-Along-Bar geometric accuracy: When scanning a 1.0 cy/mm, multiple parallel bar target, in both vertical bar and horizontal bar orientations, the maximum difference in the horizontal or vertical direction, respectively, between the locations of any two points within a 1.5 inch segment of a given bar image, SHALL be less than 0.016 inches for at least 99 % of the tested cases in each print block measurement area and in each of the two orthogonal directions. 
+## 4.4.3 FM QA-FI-GENERIC
 
-## 4.1.5.1.3 Contrast Transfer Function 
+This Function Module describes requirements and interfaces for software that is used for quality assessment of digital images to ensure compliance with [BIB_ISO_FACE].
 
-The spatial frequency response SHALL be measured using a binary grid target (Ronchi-Grating), denoted as contrast transfer function (CTF) measurement. When measuring the bar CTF, it SHALL meet or exceed the minimum modulation values defined by equation Equation 4.1 or equation Equation 4.2, in both the de tector's row and detector's column directions, and over any region of the scanner's field of view. CTF values computed from equations Equation 4.1 and Equation 4.2 for nominal test frequencies are given in the fol lowing table. None of the CTF modulation values measured at specification spatial frequencies SHALL exceed 1.05. The output bar target image SHALL NOT exhibit any significant amount of aliasing. It is NOT REQUIRED that the bar target contains the exact frequencies listed in Table 4.1, however, the target does need to cover the listed frequency range and contain bar patterns close to each of the listed frequencies. 
+### 4.4.3.1 Requirements
 
-The following equations are used to obtain the minimum acceptable CTF modulation values when using bar targets that contain frequencies not listed in Table 4.1: 
+#### 4.4.3.1.1 General Requirements
 
-- 500 ppi scanner, for f = 1.0 to 10.0 cy/mm: 
+The QA module is used for the software-based automatic check of the conformance of the picture to [BIB_ISO_FACE] after the digitisation. Thereby, the geometric properties of the picture as well as the digital parameters of the image are analysed and rated.
 
+The standard which is relevant for the quality of facial images [BIB_ISO_FACE] hierarchically describes requirements for the facial images. In the following, full frontal images are expected.
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0041-17.png)
+The QA module SHALL analyse and evaluate all of the quality criteria listed in ▶Table 4.2. For the criteria marked with "M", the quality values SHALL be provided while quality values for the criteria marked with "O" MAY be provided in the defined format according to the respective criteria.
 
+A criterion is fulfilled if its calculated value is in the given threshold boundaries.
 
-- 1000 ppi scanner, for f = 1.0 to 20.0 cy/mm: 
+Based on the results of all provided quality criteria the QA module SHALL reject or approve the picture. The total result is true if every single quality criteria is fulfilled.
 
+The QA module SHALL provide an interface for conformance testing where a single image (JPEG or JPEG2000 encoded) can be processed and the calculated values and configuration data are returned. The image type to process depends on the image type requirements of the application profile to implement.
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0041-19.png)
+The QA module SHOULD operate on cropped images retrieved from the image processing according to ▶ FM Category Biometric Image Processing.
 
+<table><tr><td>ID</td><td>Criterion</td><td>ISO-Ref., compare [BIB_ISO_FACE]</td><td>Mandatory / Optional</td><td>Unit/Range</td></tr><tr><td colspan="5">Pose of the head</td></tr><tr><td>1.1</td><td>Yaw, neck axis</td><td>7.2.2</td><td>O</td><td>Degrees</td></tr><tr><td>1.2</td><td>Pitch, ear axis</td><td>7.2.2</td><td>O</td><td>Degrees</td></tr><tr><td>1.3</td><td>Roll, nose axis</td><td>7.2.2</td><td>M</td><td>Degrees</td></tr><tr><td colspan="5">Facial expression</td></tr><tr><td>2.1</td><td>Neutral expression</td><td>7.2.3</td><td>O</td><td>Arbitrary units</td></tr><tr><td>2.2</td><td>Mouth closed</td><td>7.2.3</td><td>M</td><td>Arbitrary units</td></tr><tr><td>2.3</td><td>No raised eyebrows</td><td>7.2.3</td><td>O</td><td>Arbitrary units</td></tr><tr><td colspan="5">Eyes</td></tr><tr><td>3.1</td><td>Eyes open</td><td>7.2.3</td><td>O</td><td>Arbitrary units</td></tr><tr><td>3.2</td><td>No occlusion (glasses, hair, eye patch)</td><td>7.2.11 7.2.12</td><td>O</td><td>Arbitrary units</td></tr><tr><td>3.3</td><td>Eyes looking to the camera</td><td>7.2.3</td><td>O</td><td>Arbitrary units</td></tr></table>
 
-For a given bar target, the specification frequencies include all of the bar frequencies which that target has in the range 1 to 10 cy/mm (500 ppi scanner) or 1 to 20 cy/mm (1000 ppi scanner). 
+<!-- page: 47 -->
 
-|**Frequency [cy/mm]**|**Minimum Modulation for 500 ppi**<br>**scanners**|**Minimum Modulation for**<br>**1000 ppi scanners**|**Maximum Modulation**|
-|---|---|---|---|
-|1.0|0.948|0.957|1.05|
+<table><tr><td>ID</td><td>Criterion</td><td>ISO-Ref., compare [BIB_ISO_FACE]</td><td>Mandatory / Optional</td><td>Unit/Range</td></tr><tr><td colspan="5">Background</td></tr><tr><td>4.1</td><td>Uniformity (plainness, no textures, colour)</td><td>7.2.6 A.2.4.3</td><td>O</td><td>Arbitrary units</td></tr><tr><td>4.2</td><td>No shadows</td><td>7.2.6 A.2.4.2</td><td>O</td><td>Arbitrary units</td></tr><tr><td>4.3</td><td>No further people / objects</td><td>7.2.4 A2.3</td><td>O</td><td>Arbitrary units</td></tr><tr><td colspan="5">Geometry</td></tr><tr><td>5.1</td><td>Image height</td><td>8.3.5 A.3.1.1 A.3.2.1</td><td>M</td><td>In pixel</td></tr><tr><td>5.2</td><td>Image width</td><td>8.3.4 A.3.1.1 A.3.2.1</td><td>M</td><td>In pixel</td></tr><tr><td>5.3</td><td>Ratio: Head width / image width</td><td>8.3.4</td><td>M</td><td>As ratio between 0 and 1</td></tr><tr><td>5.4</td><td>Ratio: Head height / image height</td><td>8.3.5</td><td>M</td><td>As ratio between 0 and 1</td></tr><tr><td>5.5</td><td>Vertical position of the face</td><td>8.3.3</td><td>M</td><td>As ratio between 0 and 1</td></tr><tr><td>5.6</td><td>Horizontally centred face</td><td>8.3.2</td><td>M</td><td>As ratio between 0 and 1</td></tr><tr><td>5.7</td><td>Eye distance</td><td>8.4.1 A3.1.1</td><td>M</td><td>In pixel</td></tr><tr><td colspan="5">Subject lighting</td></tr><tr><td>6.1</td><td>Equally distributed lighting</td><td>7.2.7</td><td>O</td><td>Arbitrary units</td></tr><tr><td>6.2</td><td>No shadows over the face nor in the eye-so-ckets</td><td>7.2.8 7.2.9</td><td>O</td><td>Arbitrary units</td></tr><tr><td>6.3</td><td>No hot spots on skin</td><td>7.2.10</td><td>O</td><td>Arbitrary units</td></tr><tr><td>6.4</td><td>No effects on glasses</td><td>7.2.11</td><td>O</td><td>Arbitrary units</td></tr><tr><td colspan="5">Photographic requirements</td></tr><tr><td>7.1</td><td>Proper exposure</td><td>7.3.2</td><td>M</td><td>Arbitrary units</td></tr><tr><td>7.2</td><td>Focus and depth of field</td><td>7.3.3</td><td>M</td><td>Arbitrary units</td></tr><tr><td>7.3</td><td>No unnatural colours</td><td>7.3.4</td><td>O</td><td>Arbitrary units</td></tr><tr><td>7.4</td><td>No red eyes</td><td>7.3.4</td><td>O</td><td>Arbitrary units</td></tr><tr><td>7.5</td><td>Colour space</td><td>7.4.2.3</td><td>M</td><td>According to [BIB_ISO_FACE] using Decimal notation (e.g. &quot;1&quot; for RGB-24bit, &quot;2&quot; for YUV422 or &quot;3&quot; for 8bit-grey scale)</td></tr><tr><td>7.6</td><td>Grey scale density and colour saturation</td><td>7.4.2.1 7.4.2.2</td><td>M</td><td>Counted numbers of intensity values existing within the image</td></tr></table>
 
+Table 4.2 Mapping of Relevant Quality Criteria
 
+# 4.4.3.1.2 Requirements Identification of the Best Capture
 
-Federal Office for Information Security 
+When multiple captures of facial images and their corresponding set of quality metrics are passed, the best capture of the captures SHALL be identified as described in the following:
 
-33 
+1. If exactly one facial image conforms to more mandatory criteria than all other images, this image is chosen.
 
-4 Function Modules 
+2. If no image is conform to more mandatory criteria than all other images, the last temporal image with the most fulfilled mandatory criteria is chosen among the facial images fulfilling the most criteria. If no
 
-|**Frequency [cy/mm]**|**Minimum Modulation for 500 ppi**<br>**scanners**|**Minimum Modulation for**<br>**1000 ppi scanners**|**Maximum Modulation**|
-|---|---|---|---|
-|2.0|0.869|0.904|1.05|
-|3.0|0.791|0.854|1.05|
-|4.0|0.713|0.805|1.05|
-|5.0|0.636|0.760|1.05|
-|6.0|0.559|0.716|1.05|
-|7.0|0.483|0.675|1.05|
-|8.0|0.408|0.636|1.05|
-|9.0|0.333|0.598|1.05|
-|10.0|0.259|0.563|1.05|
-|12.0|---|0.497|1.05|
-|14.0|---|0.437|1.05|
-|16.0|---|0.382|1.05|
-|18.0|---|0.332|1.05|
-|20.0|---|0.284|1.05|
+<!-- page: 48 -->
 
+temporal information is available, a random selection SHALL be applied among the facial images fulfilling the most criteria
 
+## 4.4.4 FM QA-FI-GID
 
-**Table 4.1** Minimum and Maximum Modulation 
+This Function Module describes requirements and interfaces for software that is used for quality assessment of digital images within the context of enrolment scenarios for identity documents to ensure compliance with [BIB_ISO_FACE].
 
-## 4.1.5.1.4 Signal-to-Noise Ratio and the Grey–Level Uniformity 
+### 4.4.4.1 Requirements
 
-The white signal-to-noise ratio (SNR) and black SNR SHALL each be greater than or equal to 125.0, in at least 97 % of respective cases, within each measurement area. 
+The threshold requirements of ▶Table 4.3 SHALL be in place within the context of enrolment scenarios for identity documents. These thresholds relate to the generic quality criteria of ▶FM QA-FI-GENERIC.
 
-The grey level uniformity is defined for the three following cases: 
+<table><tr><td>ID</td><td>Criterion</td><td>Minimum</td><td>Maximum</td><td>Unit/Range</td></tr><tr><td colspan="5">Image for passport chip (GID), ratio 45:35</td></tr><tr><td>1.1</td><td>Yaw, neck axis</td><td>-5</td><td>5</td><td>Degrees</td></tr><tr><td>1.2</td><td>Pitch, ear axis</td><td>-5</td><td>5</td><td>Degrees</td></tr><tr><td>1.3</td><td>Roll, nose axis</td><td>-8</td><td>8</td><td>Degrees</td></tr><tr><td>5.1</td><td>Image height</td><td>521</td><td>541</td><td>In pixel</td></tr><tr><td>5.2</td><td>Image width</td><td>403</td><td>423</td><td>In pixel</td></tr><tr><td>5.3</td><td>Ratio: Head width / image width</td><td>0,5</td><td>0,75</td><td>As ratio between 0 and 1</td></tr><tr><td>5.4</td><td>Ratio: Head height / image height</td><td>0,6</td><td>0,9</td><td>As ratio between 0 and 1</td></tr><tr><td>5.5</td><td>Vertical position of the face</td><td>0,3</td><td>0,5</td><td>As ratio between 0 and 1</td></tr><tr><td>5.6</td><td>Horizontally centred face</td><td>0,45</td><td>0,55</td><td>As ratio between 0 and 1</td></tr><tr><td>5.7</td><td>Eye distance</td><td>90</td><td>-</td><td>In pixel</td></tr></table>
 
-- Adjacent row, column uniformity: At least 99 % of the average grey levels between every two adjacent quar ter-inch long rows and 99 % between every two adjacent quarter-inch long columns, within each imaged area, SHALL NOT differ by more than 1.0 grey levels when scanning a uniform low reflectance target, and SHALL NOT differ by more than 2.0 grey levels when scanning a uniform high reflectance target. 
+Table 4.3 Quality Threshold Requirements for Facial Images for Enrolment Scenarios for Identity Documents
 
-- Pixel to pixel uniformity: For at least 99.9 % of all pixels within every independent 0.25 inch by 0.25 inch area located within each imaged area, individual pixel's grey level SHALL NOT vary from the average by more than 22.0 grey levels, when scanning a uniform high reflectance target, and SHALL NOT vary from the average by more than 8.0 grey levels, when scanning a uniform low reflectance target. 
+### 4.4.5 FM QA-FP-APP
 
-- Small area uniformity: For every two independent 0.25 inch by 0.25 inch areas located within each imaged area, the average grey levels of the two areas SHALL NOT differ by more than 12.0 grey levels when scanning a uniform high reflectance target, and SHALL NOT differ by more than 3.0 grey levels when scanning a uniform low reflectance target. 
+This Function Module describes requirements for the quality assessment of plain or rolled fingerprints including quality assessment of single fingerprint, respectively slap and selection of the best quality image out of multiple instances.
 
-## 4.1.5.1.5 Grey Scale Range of Fingerprint Images 
+#### 4.4.5.1 Requirements
 
-A fingerprint scanner operating at 500 ppi or 1000 ppi, SHALL perform the following sets of live scans: 
+##### 4.4.5.1.1 Quality Algorithm
 
-- For a standard roll and plain finger live scanner: capture a complete set of fingerprints from each of 10 sub jects; i.e. 10 rolls (all 5 fingers from each hand), 2 plain thumb impressions, and 2 plain 4-finger impressions. 
+As quality algorithm NFIQ 2.0 [BIB_NFIQ2.0] SHALL be used. As resulting quality value, the output value of NFIQ 2.0 in the integer range of [0,100] SHALL be used. In the case of failure, the returned value 255 indicates that a computation was not successful. In this case, the value SHALL be returned as dedicated error code.
 
-- For a palm scanner component of a live scan system: capture left and right palms from each of 10 subjects. 
+##### 4.4.5.1.2 Quality Evaluation Process for a Slap or Single Fingerprint
 
-- For an identification flat live scanner: capture left and right 4-finger plain impressions and dual thumb plain impressions from each of 10 subjects. 
+In case a single captured fingerprint, respectively slap is passed, the QA SHALL be performed as described in the following. Beforehand, the fingerprints of the passed capture SHALL be segmented (considering missing fingers). Note, that in verification applications, a QA is not conducted. Thus, every slap capture is considered sufficient and no thresholds are specified here. Skipping the QA is expected to accelerate the overall process. OPTIONALLY, a QA can be performed.
 
-Within the histogram of each image all grey values with at least 5 Pixels in this image are counted. The histo gram SHALL show no break and no other artefact. At least 80 % of the captured individual fingerprint images SHALL have a grey scale dynamic range of at least 200 grey levels, and at least 99% SHALL have a dynamic range of at least 128 grey levels. 
+1. For each segmented fingerprint  $ F_{A,j} $  of a passed capture A, a quality value  $ Q_{A,j} $  is calculated with  $ j \in 1, \ldots, 10 $  (up to 4 fingers in one slap) representing the specific finger code according to [BIB_ISO_FIN-GER].
 
-Federal Office for Information Security 
+2. The resulting quality value is compared with the defined threshold  $ TH_{j} $  for this finger. The application specific thresholds as defined in the following section apply.
 
-34 
+<!-- page: 49 -->
 
-4 Function Modules 
+3. In case all of the fingerprint qualities reach the specified threshold (i.e. $\forall j, Q_{A,j} \geq TH_j$), the boolean information $b = 1$ indicates a successful capture.
 
-## 4.2 FM Category Acquisition Software 
+4. In case one or more fingerprints do not reach the threshold (i.e.  $ \exists j, Q_{A,j} < TH_{j} $ ), the boolean information b = 0 indicates insufficient quality of the capture.
 
-Acquisition Software (AS) contains all functionality regarding image processing except for biometric purposes. Therefore, this Function Module usually contains device driver software for the acquisition hardware or, in general, software that is very close to the physical hardware such as firmware. Furthermore, colour manage ment and image enhancement mechanisms are part of this software layer. 
+5. For the segmented fingerprint  $ F_{A,j} $  the corresponding parameter set  $ P_{A,j} $  is compiled and returned.
 
-## 4.2.1 FM AS-FI-FBS 
+6. As a result of the QA process, the following values are returned to the calling process:
 
-This function block describes the requirements and interfaces of Acquisition Software in particular for flat bed scanners that are used for the provisioning of digitised application form for the application of a German Identity Document. 
+a. the boolean information $ b $
 
-## 4.2.1.1 Requirements 
+b. the parameter set  $ P_{A} = Q_{A,j}, \ldots, Q_{A,l} $  with  $ j, l \in 1, \ldots, 10 $  representing the specific finger code
 
-The image data SHALL be provided without any compression in Windows Bitmap Format Version 3. 
+## 4.4.5.1.3 Identification of the Best Capture out of Multiple Captures
 
-## 4.2.1.2 Recommendations 
+When multiple captures  $ A_{i}, i \in 1, \ldots, n $  and their corresponding set of segmented fingerprints  $ F_{A_{i},j} $  with  $ j \in 1, \ldots, 10 $  representing the specific finger code according to [BIB_ISO_FINGER] are passed, the best of the captures SHALL be identified as described in the following section:
 
-Acquisition Software that supports calibration procedures for the respective scanner SHOULD be used (in particular colour management). 
+1. For each segmented fingerprint  $ F_{A_{i},j} $  of a passed capture  $ A_{i} $ , the quality value  $ Q_{A_{i},j} $  is calculated with representing the specific finger code according to [BIB_ISO_FINGER].
 
-## 4.2.2 FM AS-FI-DC 
+2. The captures are ranked according to the quality values of the fingerprints according to the following (lexicographical) order. The highest ranked capture is considered as the capture yielding the best quality.
 
-This function block describes the requirements and interfaces for acquisition software used for digital cameras in order to obtain digitised images. 
+a. for left/right four-finger slaps, the order is as follows:
 
-## 4.2.2.1 Requirements 
+i. index finger (highest priority)
 
-- In regard to the application scenario an adequate resolution of the camera SHALL be chosen to acquire a facial image of at least 1200 x 1600 pixels with an inter eye distance of at least 120 pixels. 
+ii. middle finger
 
-- The images SHALL be captured and stored in colour (24 bit RGB). Note, this requirement is not MANDA TORY for scenarios where only a facial verification is performed. 
+iii. ring finger
 
-- The image data SHOULD be provided without any compression in one of the following image formats: Windows Bitmap Format Version 3, JPEG Lossless, DNG (in combination with JPEG Lossless). 
+iv. little finger (lowest priority)
 
-- If the acquisition device does not support a lossless mode, the image MAY alternatively be provided in JPEG mode with the minimal level of compression possible. 
+Example 1: Two Slaps of a right hand. Middle finger, ring finger and little finger of the first slap have a better quality than the middle finger, ring finger and little finger of the second slap, but the quality of the index finger is better in the second slap. Consequently, the second slap SHALL be taken.
 
-- In normal mode of operation, no compression artefacts SHALL be detectable in the image. 
+Example 2: Three Slaps of a left hand. The quality of the index finger and the middle finger is the same in all three slaps, but the quality of the ring finger is better in the first slap. So the first slap SHALL be taken, no matter how high or low the quality of the little finger is in any slap.
 
-## 4.2.2.2 Recommendations 
+b. for thumb slaps, the order is as follows:
 
-Acquisition software that supports calibration procedures for the respective digital camera SHOULD be used (in particular colour management). 
+i. right thumb (highest priority)
 
-## 4.2.3 FM AS-FP-SF 
+ii. left thumb (lowest priority)
 
-This Function Module describes the requirements and interfaces for acquisition software for single finger scanners. 
+c. for index finger slaps:
 
-## 4.2.3.1 Requirements 
+i. In contrast to the other two slap types, the best capture of index finger slaps is a set of the best captures of each index finger as indicated by the following two options.
 
-- The image provided by acquisition software SHALL meet the criteria of fingerprints as described in [BIB_ISO_FINGER]. The requirements according to the certification requirements of [BIB_ISO_FINGER] are in force. 
+If each index finger yields sufficient quality in at least one of the already conducted captures, the index fingers of sufficient quality are accepted and the total index finger slap capture is considered as of sufficient quality.
 
-- For the acquisition process, a pre-qualification of the fingerprints to prefer high quality SHALL be used. The activation of the acquisition SHALL occur automatically and SHALL have a configurable timeout, which starts together with the activation. The capture SHOULD prefer the highest quality image of a sequence, at least the last captured image (after timeout) of a sequence. This functionality MAY be part of the hardware firmware and MAY NOT be available as separate software component. 
+If not both index fingers yield at least once sufficient quality in a capture, the best image for each index finger is returned as the best capture and the slap captured is considered as of insufficient quality.
 
-Federal Office for Information Security 
+ii. If for a single slap both index fingers yield to sufficient quality, those two index fingers SHALL be selected even if an index finger of another slap yield to better quality.
 
-35 
+d. for rolled single finger captures:
 
-4 Function Modules 
+<!-- page: 50 -->
 
-- If the sensor was not able to capture an image (e.g. because no finger was placed on it), it is OPTIONAL to return an image after timeout. In this case, an adequate error code SHALL be returned. 
+i. Of the set of captured images obtained in the process beforehand, which are not annotated by a hardware reported issue, the capture with the highest quality value is considered as the best image.
 
-## 4.2.3.2 Recommendations 
+ii. If the set of captured images obtained in the process beforehand on does only contain images which are annotated by hardware reported issues, the capture with the highest quality value of the entire set is considered as the best image.
 
-In order to prevent unwanted duplicate acquisitions of the same finger, the software SHOULD start the ac quisition process not before the finger from a previous acquisition has been removed from the sensor surface. 
+iii. In case several captures yield to the same highest quality value, the last (temporal) of highest quality captures is considered as the best image.
 
-## 4.2.4 FM AS-FP-MF 
+3. As a result of the QA process, the following values are returned:
 
-This Function Module describes the requirements and interfaces for acquisition software for multi finger scanners. 
+a. the identifier i representing the capture yielding the best quality
 
-## 4.2.4.1 Requirements 
+b. the parameter set  $ P_{A} = Q_{A_{i,j}}, Q_{A_{i,l}} $  with  $ j, l \in 1, \ldots, 10 $ .
 
-- The image provided by acquisition software SHALL meet the criteria of fingerprints as described in [BIB_ISO_FINGER]. The requirements according to the certification requirements of [BIB_ISO_FINGER] are mandatory. 
+## 4.4.5.1.4 Thresholds for Plain Fingerprints for Enrolment Purposes
 
-- For the acquisition process, a pre-qualification of the fingerprints to prefer high quality SHALL be used. The activation of the acquisition SHALL occur automatically and SHALL have a configurable timeout, which starts together with the activation. The capture SHOULD prefer the highest quality image of a sequence, at least the last captured image (after time-out) of a sequence. 
+The following thresholds as indicated in ▶Table 4.4 apply when fingerprints are captured plain for enrolment purposes. Note, the thresholds in ▶Table 4.4 do not apply to plain captured fingerprint in enrolment scenarios where the plain fingerprints are captured for control purpose of rolled fingerprints. In that case, thresholds as indicated in ▶Table 4.5 apply for the plain fingerprints.
 
-- This functionality MAY be part of the hardware firmware and MAY NOT be available as separate software component. 
+<table><tr><td>Finger Position</td><td>Finger Code</td><td>NFIQ 2.0 Threshold</td></tr><tr><td>Right thumb</td><td>1</td><td>30</td></tr><tr><td>Right index finger</td><td>2</td><td>30</td></tr><tr><td>Right middle finger</td><td>3</td><td>20</td></tr><tr><td>Right ring finger</td><td>4</td><td>10</td></tr><tr><td>Right little finger</td><td>5</td><td>10</td></tr><tr><td>Left thumb</td><td>6</td><td>30</td></tr><tr><td>Left index finger</td><td>7</td><td>30</td></tr><tr><td>Left middle finger</td><td>8</td><td>20</td></tr><tr><td>Left ring finger</td><td>9</td><td>10</td></tr><tr><td>Left little finger</td><td>10</td><td>10</td></tr></table>
 
-- The thresholds of the pre-qualification for performing a capture SHALL be documented by the vendor. 
+Table 4.4 Thresholds for Plain Fingerprints for Enrolment Purposes
 
-- If the acquisition software allows multiple thresholds for pre-qualification, it SHALL be configurable by the system administrator. 
+## 4.4.5.1.5 Thresholds for Plain Control Fingerprints and Fingerprints used for Identification Searches
 
-- In case further requirements demand for an export of the uncompressed fingerprint image data BMP SHALL be used as image format. 
+The following thresholds as indicated in ▶Table 4.5 apply when fingerprints are captured plain for the purpose of control slaps (used for comparison with rolled prints) or for use in identification searches. Note, the thresholds in ▶Table 4.5 do apply to plain captured fingerprint in enrolment scenarios where the plain fingerprints are captured for control purpose of rolled fingerprints.
 
-- If the sensor was not able to capture an image (e.g. because no finger was placed on it), it is OPTIONAL to return an image after timeout. In this case, an adequate error code SHALL be returned. 
+<table><tr><td>Finger Position</td><td>Finger Code</td><td>NFIQ 2.0 Threshold</td></tr><tr><td>Right thumb</td><td>1</td><td>20</td></tr><tr><td>Right index finger</td><td>2</td><td>20</td></tr><tr><td>Right middle finger</td><td>3</td><td>20</td></tr><tr><td>Right ring finger</td><td>4</td><td>10</td></tr><tr><td>Right little finger</td><td>5</td><td>10</td></tr><tr><td>Left thumb</td><td>6</td><td>20</td></tr><tr><td>Left index finger</td><td>7</td><td>20</td></tr><tr><td>Left middle finger</td><td>8</td><td>20</td></tr></table>
 
-## 4.2.4.2 Recommendations 
+<!-- page: 51 -->
 
-In order to prevent unwanted duplicate acquisitions of the same fingers or slaps, the software SHOULD start the acquisition process not before the fingers from a previous acquisition have been removed from the sensor surface. 
+<table><tr><td>Finger Position</td><td>Finger Code</td><td>NFIQ 2.0 Threshold</td></tr><tr><td>Left ring finger</td><td>9</td><td>10</td></tr><tr><td>Left little finger</td><td>10</td><td>10</td></tr></table>
 
-## 4.3 FM Category Biometric Image Processing 
+Table 4.5 Thresholds for Plain Control /Identification Fingerprints
 
-The Function Module Biometric Image Processing (BIP) provides the extraction of all relevant biometric in formation from the data which is provided by the acquisition hardware or the acquisition software layer. Thus, a proprietary data block is transformed to a digital image of a biometric characteristic. In general, specific image processing for biometric characteristics is addressed here. 
+# 4.4.5.1.6 Thresholds for Rolled Fingerprints
 
-## 4.3.1 FM BIP-FI-FBS 
+The following thresholds as indicated in ▶Table 4.6 apply when fingerprints are captured rolled for enrolment purposes.
 
-This function block describes requirements and interfaces for Biometric Image Processing with respect to the output of flat bed scanners to obtain a facial image for enrolment purposes. 
+<table><tr><td>Finger Position</td><td>Finger Code</td><td>NFIQ 2.0 Threshold</td></tr><tr><td>Right thumb</td><td>1</td><td>20</td></tr><tr><td>Right index finger</td><td>2</td><td>15</td></tr><tr><td>Right middle finger</td><td>3</td><td>15</td></tr><tr><td>Right ring finger</td><td>4</td><td>10</td></tr><tr><td>Right little finger</td><td>5</td><td>5</td></tr><tr><td>Left thumb</td><td>6</td><td>20</td></tr><tr><td>Left index finger</td><td>7</td><td>15</td></tr><tr><td>Left middle finger</td><td>8</td><td>15</td></tr><tr><td>Left ring finger</td><td>9</td><td>10</td></tr><tr><td>Left little finger</td><td>10</td><td>5</td></tr></table>
 
-## 4.3.1.1 Requirements 
+Table 4.6 Thresholds for Rolled Fingerprints
 
-As a result of the image processing of this module, a facial image SHALL be generated that is compliant to the requirements of full frontal images specified in [BIB_ISO_FACE]. As a precondition, the input photograph SHALL fulfil the requirements of [BIB_ISO_FACE] as well and the photograph must be positioned on the ap plication form in a correct manner. 
+# 4.5 FM Category Presentation Attack Detection
 
-Federal Office for Information Security 
+The objective of the Function Module presentation attack detection is to avoid presentations with the goal to subvert an enrolment, verification of identification process.
 
-36 
+## 4.5.1 FM PAD-FP-APP
 
-4 Function Modules 
+This Function Module describes requirements for PAD in the context of the acquisition of biometric characteristics of fingerprints. This Function Module is especially relevant for use cases where no direct observation of the acquisition process by an operator is possible (e.g. in SSS scenarios).
 
-Basically, the facial image processing SHALL enclose the cropping to the facial image. In the following, the requirements for the image cropping are specified: 
+### 4.5.1.1 Requirements
 
-- The size of the facial image SHALL be 3.5 cm x 4.5 cm (width x height) with an image resolution of 300 ppi i.e. 413 pixels width, 531 pixels height and with a tolerance of +/- 10 pixels. 
+#### 4.5.1.1.1 General Requirements
 
-- The colour depth SHALL be 24 bit RGB (for colour and black-and-white pictures) or 8 bit grey scale (just for black-and-white-pictures). 
+The capture system SHALL contain a PAD subsystem according to [BIB_ISO_PAD_1] detecting spoofing attempts using artefacts by which an attacker is trying to establish a different biometric characteristic as probe in the verification or identification process.
 
-## 4.3.2 FM BIP-FI-GID 
+The PAD subsystem MAY consist of hardware and software (e.g. the used fingerprint scanner MAY have additional sensors designed for this purpose).
 
-This function block describes requirements and interfaces for Biometric Image Processing with respect to the output of digital cameras to obtain a facial image that fulfils the ICAO requirements for travel documents. 
+According to the used fingerprint scanner, PAD subsystem SHALL be able to detect artefact classes listed in the following:
 
-## 4.3.2.1 Requirements 
+- Fingertips, created in different thicknesses
 
-As a result of the image processing of this module, a facial image SHALL be generated that is compliant to the requirements of full frontal images specified in [BIB_ISO_FACE]. 
+- Single fingers (massive)
 
-Basically, the facial image processing SHALL enclose the cropping to the facial image. In the following, the requirements for the image cropping are specified: 
+- Complete hands (massive)
 
-- The size of the facial image SHALL be 3.5 cm x 4.5 cm (width x height) with an image resolution of 300 ppi i.e. 413 pixels width, 531 pixels height and with a tolerance of +/- 10 pixels. 
+• Artefacts with two to four fingers (massive)
 
-- The colour depth SHALL be 24 bit RGB (for colour and black-and-white pictures) or 8 bit grey scale (just for black-and-white-pictures). 
+The PAD subsystem SHALL be able to detect all typical artefact material types listed in the following:
 
-## 4.3.3 FM BIP-FP-APP 
+<!-- page: 52 -->
 
-This Function Module describes requirements and interfaces for the biometric image processing to provide up to four single finger images for the subsequent reference storage or biometric comparison. 
+- Artefacts created from different kinds of silicon, in different colouring
 
-## 4.3.3.1 Requirements 
+- Artefacts created from different kinds of latex, in different colouring
 
-- The resolution of the fingerprint image has to be 500 ppi corresponding to the certification requirements of [BIB_ISO_FINGER] and, therefore, MAY differ from the scan resolution. 
+- Artefacts created from different kinds of gelatine, in different colouring
 
-- Depending on the call, as many individual fingerprints as requested SHALL be extracted from the input image and provided as single fingerprints. 
+- Artefacts created from different kinds of wood glue, in different colouring
 
-Note: Segmentation for single finger scanners is OPTIONAL. 
+- Artefacts created from different kinds of window painting, in different colouring
 
-For this segmentation process, the following requirements SHALL be fulfilled: 
+Also, the detection subsystem SHALL be adequate to the usage setting in correspondence with the security requirements in question. The performance MAY be described by a risk analysis for every considered attack type. The current version of [BIB_ISO_PAD_3] SHALL be taken into account.
 
-   - ability to accept fingerprints which are rotated in the same direction up to 45 degrees 
+The PAD SHALL be conducted both in supervised acquisition scenarios, e.g. in a counter scenario, and in unsupervised acquisition scenarios, e.g. in SSS scenarios. Thereby, the PAD SHALL be conducted for all acquisition purposes, e.g. enrolment, identification and verification.
 
-   - in the same direction rotated fingerprints have to be corrected to be vertical 
+## 4.5.1.1.2 Integration Requirements
 
-   - segment the first part over the finger (fingertip) 
+The PAD subsystem SHALL be independent of the regular capture subsystem.
 
-   - segmentation has to occur on uncompressed data 
+It SHALL signal its detection results in the form of a PAD for each finger individually. An overall result to the calling application SHALL also be applied additionally.
 
-- Fingerprint images SHALL NOT be upscaled. If the targeted system or database requires fingerprint images of higher size than captured the fingerprint image SHALL be evenly surrounded with white pixels to reach the desired size. 
+The score SHALL be a normalized double in the range  $ [0,\ldots,1] $  using at least ten uniformly distributed interim values, where 1 indicates bona fide and 0 presentation attack. A binary score SHALL NOT be used (e.g. True or False, 1 or 0). It SHALL additionally provide detailed information about the scores of the PAD.
 
-## 4.4 FM Category Quality Assessment 
+OPTIONAL, if the Function Module is used within a comparison scenario, it is allowed to only signal the detection result in conjunction with a match (comparison decision stating that the biometric probe and the biometric reference are from the same source) to the operator.
 
-The Function Module Quality Assessment contains all kinds of mechanisms and procedures to check the qua lity of the biometric data or to select the best quality data out of multiple instances. 
+The PAD result SHALL correspond to the respective finger capture attempt.
 
-## 4.4.1 FM QA-FI-PG 
+Note that an image of the fingerprint or slap in question SHALL be taken independently of a possible PAD alarm.
 
-This function block describes requirements for a photo guideline that is used for Quality Assessment. 
+## 4.5.1.1.3 Maintenance Requirements
 
-Federal Office for Information Security 
+As new technologies and new attack mechanisms are developed over time, the PAD subsystem SHALL be updated and checked whenever necessary, so it stays capable against old and new attacks and attack types.
 
-37 
+### 4.5.1.1.4 Certification Requirements
 
-4 Function Modules 
+To ensure comparable performance of presentation attack detection subsystems, the system SHALL be certified under the Common Criteria Agreement according to one of following Protection Profiles:
 
-## 4.4.1.1 Recommendations 
+• BSI-CC-PP-0063-2010: Fingerprint Spoof Detection Protection Profile (FSDPP)
 
-If the QA is to be performed by a person, visual tools like a photo guideline MAY be used for support. 
+- BSI-CC-PP-0062-2010: Fingerprint Spoof Detection Protection Profile based on Organisational Security Policies (FSDPP_OSP)
 
-If the visual check is conducted with the photo guideline, it always SHALL be done even if the checks with the photo template and/or the QA software will be performed afterwards. A recent picture is required according to [BIB_ISO_FACE] . 
+### 4.5.1.1.5 Transitional Rules
 
-If these basic criteria are not met, the image SHALL be rejected without any further checks by the software or the photo template. 
+The following transition rules are defined for the requirements of this Function Module.
 
-In the case of the photo guideline, the following criteria SHALL be described, preferably using sample images for compliant and non compliant images (compare [BIB_ISO_FACE] ): 
+- The requirements of this Function Module only apply to devices and software put into operation after November 1, 2020.
 
-- frontal pose 
+• However, this transition rule ends by November 1, 2024: By November 1, 2024, all devices and software SHALL apply to the requirements of this Function Module.
 
-- neutral expression 
+- From November 1, 2020 to November 1, 2024, only software updates are allowed for non-certified PAD devices for which the PAD requirement holds.
 
-- mouth closed 
+<!-- page: 53 -->
 
-- eyes open 
+# 4.5.2 FM PAD-FI-APP1
 
-- no occlusion (glasses, hair, eye patch) 
+This Function Module describes requirements for PAD in the context of the acquisition of facial biometrics. This Function Module is especially relevant for use cases where no direct observation of the acquisition process by an operator is possible (e.g. in self-service scenarios).
 
-- eyes looking to the camera 
+## 4.5.2.1 Requirements
 
-- background uniformity (plainness, no textures, colour) 
+### 4.5.2.1.1 General Requirements
 
-- no shadows 
+The capture subsystem SHALL contain a PAD subsystem detecting spoofing attempts using artefacts by which an attacker is trying to establish a different biometric characteristic as probe in the verification or identification process.
 
-- no head coverings 
+The PAD subsystem MAY consist of hardware and software (e.g. the used camera system MAY have additional sensors designed for this purpose).
 
-- no further people / objects 
+The PAD subsystem SHALL be able to detect different artefact classes listed in the following:
 
-- equally distributed lighting 
+- Complete artefacts (covering the whole or nearly the whole face of the attacker), either built from one piece or from multiple pieces.
 
-- no shadows over the face 
+- Partial artefacts (covering only parts of the attacker's face, such as artefacts covering the chin only), either built from one piece or from multiple pieces.
 
-- no shadows in the eye sockets 
+The PAD subsystem SHALL be able to detect all well-known artefact material types listed in the following:
 
-- no hot spots on skin 
+- Photographs printed on paper with different thicknesses and structures of paper and different structures of printing (colouring, etc.).
 
-- no effects from glasses 
+- Photographs displayed on electronic devices (e.g. phones, tablets, laptops, etc.) where different methods of displaying might be used.
 
-- correct exposure 
+- Videos displayed on electronic devices, especially showing motion of the biometric subject.
 
-- correct contrast 
+- Photographs printed on fabrics with different thicknesses and structures of the fabrics and different methods of printing (flock print, silk screening, etc.).
 
-- focus and depth of field 
+- 3D masks in big (size of a face) and small (smaller than a normal face) sizes and different thicknesses based on,
 
-- no unnatural colours 
+- Paper
 
-- no red eyes 
+- Casted silicon
 
-## 4.4.2 FM QA-FI-PT 
+- 3D-printer
 
-This function block describes requirements for a photo template that is used for QA. 
+- Latex
 
-## 4.4.2.1 Requirements 
+On top of the listed attack classes and materials, additional attack classes MAY be detected by the PAD subsystem:
 
-The photo template SHALL be used to determine if the geometric requirements of [BIB_ISO_FACE] are ful filled (e.g. format, the height of the face and the centred alignment of the face). For this purpose, the photo template SHALL be placed on the image (physically or digitally) and SHALL be checked by the official. 
+- Makeup (normal or professional)
 
-For the photo template at least the following criteria out of [BIB_ISO_FACE] SHALL be supported. 
+• Additional artefacts beyond the imitation of faces, such as glasses etc.
 
-- image height 
+Also, the detection subsystem SHALL be adequate to the usage setting in correspondence with the security requirements in question. The performance MAY be described by a risk analysis for every considered attack type. The current version of [BIB_ISO_PAD_3] SHALL be taken into account.
 
-- image width 
+#### 4.5.2.1.2 Integration Requirements
 
-- head height 
+The PAD subsystem SHALL be independent of the regular capture subsystem, i.e. it SHALL NOT inhibit capturing image data in case of a suspected attack. It SHALL signal its detection results in the form of a PAD score to the calling application. The score SHALL be a normalized double in the range  $ [0,\ldots,1] $  using at least ten uniformly distributed interim values, where 1 indicates bona fide and 0 presentation attack. A binary score SHALL NOT be used (e.g. True or False, 1 or 0). It SHALL additionally provide detailed information about the results of the PAD.
 
-- eye positions 
+<!-- page: 54 -->
 
-Federal Office for Information Security 
+If the Function Module is used within a comparison scenario, it MAY only signal the detection result in conjunction with a match (comparison decision stating that the biometric probe and the biometric reference are from the same source). In any case, the omission of the detection result SHALL be signalled.
 
-38 
+The PAD result SHALL correspond to the chosen facial image.
 
-4 Function Modules 
+## 4.5.2.1.3 Maintenance Requirements
 
-## **•** centred horizontally 
+As new technologies and new attack mechanisms are developed over time, the PAD subsystem SHALL be regularly updated and reevaluated.
 
-For images of children under the age of 10, different requirements for the height of the head and the area of the eyes MAY be used. That is why a special photo template for children SHALL exist to check the acceptability of the image. 
+## 4.5.2.2 Transition Rules
 
-For the images of infants and babies younger than 6 years, additional tolerances concerning the pose of the head, the facial expression and the line of sight MAY be allowed, compared to those already described by the photo template for children. 
+The requirements of this module do not apply until May 2025.
 
-## 4.4.3 FM QA-FI-GENERIC 
+# 4.6 FM Category Compression
 
-This Function Module describes requirements and interfaces for software that is used for quality assessment of digital images to ensure compliance with [BIB_ISO_FACE]. 
+The objective of the Function Module Compression (COM) is to keep the biometric data within a feasible size without losing too much quality for a biometric verification or identification.
 
-## 4.4.3.1 Requirements 
+## 4.6.1 FM COM-FI-JP2
 
-## 4.4.3.1.1 General Requirements 
+This function block describes requirements and interfaces for the compression of photos using the JPEG 2000 format for reference storage usable for enrolment, verification, and identification purposes.
 
-The QA module is used for the software-based automatic check of the conformance of the picture to [BIB_ISO_FACE] after the digitisation. Thereby, the geometric properties of the picture as well as the digital parameters of the image are analysed and rated. 
+### 4.6.1.1 Requirements
 
-The standard which is relevant for the quality of facial images [BIB_ISO_FACE] hierarchically describes requi rements for the facial images. In the following, full frontal images are expected. 
+The compression method for facial images SHALL be JPEG 2000 (compare [BIB_ISO_15444]). The compression SHALL result in a constant file size of 15 kB $ ^{3} $ with a tolerance of $ \pm 5\% $. A well-known implementation of JPEG 2000 SHALL be used.
 
-The QA module SHALL analyse and evaluate all of the quality criteria listed in Table 4.2. For the criteria marked with "M", the quality values SHALL be provided while quality values for the criteria marked with "O" MAY be provided in the defined format according to the respective criteria. 
+Within the Compression Module multiple lossy compressions SHALL NOT be allowed.
 
-A criterion is fulfilled if its calculated value is in the given threshold boundaries. 
+For conformance testing the compression module SHALL provide an interface that accepts predefined test data instead of performing the regular process.
 
-Based on the results of all provided quality criteria the QA module SHALL reject or approve the picture. The total result is true if every single quality criteria is fulfilled. 
+## 4.6.2 FM COM-FI-JPG
 
-The QA module SHALL provide an interface for conformance testing where a single image (JPEG or JPEG2000 encoded) can be processed and the calculated values and configuration data are returned. The image type to process depends on the image type requirements of the application profile to implement. 
+This function block describes requirements and interfaces for the compression of photos using the JPEG format for reference storage.
 
-The QA module SHOULD operate on cropped images retrieved from the image processing according to FM Category Biometric Image Processing. 
+### 4.6.2.1 Requirements
 
-|**ID**|**Criterion**|**ISO-Ref., compare**<br>[BIB_ISO_FACE]|**Mandatory / Optional**|**Unit/Range**|
-|---|---|---|---|---|
-|Pose of the head|||||
-|1.1|Yaw, neck axis|7.2.2|O|Degrees|
-|1.2|Pitch, ear axis|7.2.2|O|Degrees|
-|1.3|Roll, nose axis|7.2.2|M|Degrees|
-|Facial|expression||||
-|2.1|Neutral expression|7.2.3|O|Arbitrary units|
-|2.2|Mouth closed|7.2.3|M|Arbitrary units|
-|2.3|No raised eyebrows|7.2.3|O|Arbitrary units|
-|Eyes|||||
-|3.1|Eyes open|7.2.3|O|Arbitrary units|
-|3.2|No occlusion (glasses,<br>hair, eye patch)|7.2.11 7.2.12|O|Arbitrary units|
-|3.3|Eyes looking to the ca<br>mera|7.2.3|O|Arbitrary units|
+The compression method for facial images SHALL be JPEG (compare [BIB_ISO_10918-1]). The compression algorithm SHALL be parametrized in such a way that the application specific requirements as listed in ▶Table 4.7 are met by the resulting compressed image. Within the Compression Module multiple lossy compressions SHALL NOT be allowed.
 
+<table><tr><td>Minimum File Size</td><td>Recommended Compression Ratio</td></tr><tr><td colspan="2">Small size image (531x413 pixel)</td></tr><tr><td>25 KiB</td><td>20:1</td></tr><tr><td colspan="2">Medium size image (800x600 pixel)</td></tr><tr><td>35 KiB</td><td>20:1</td></tr><tr><td colspan="2">Standard size image (1600x1200 pixel)</td></tr><tr><td>100 KiB</td><td>20:1</td></tr></table>
 
+Table 4.7 Requirements to Compression Using JPEG Format
 
-Federal Office for Information Security 
+For conformance the implementation encapsulating the compression has to provide an interface that accepts predefined test data instead of performing the regular process.
 
-39 
+3 1 kB equals 1024 bytes
 
-4 Function Modules 
+<!-- page: 55 -->
 
-|**ID**|**Criterion**|**ISO-Ref., compare**<br>[BIB_ISO_FACE]|**Mandatory / Optional**|**Unit/Range**|
-|---|---|---|---|---|
-|Background|||||
-|4.1|Uniformity (plainness,<br>no textures, colour)|7.2.6 A.2.4.3|O|Arbitrary units|
-|4.2|No shadows|7.2.6 A.2.4.2|O|Arbitrary units|
-|4.3|No further people / ob<br>jects|7.2.4 A2.3|O|Arbitrary units|
-|Geometry|||||
-|5.1|Image height|8.3.5 A.3.1.1 A.3.2.1|M|In pixel|
-|5.2|Image width|8.3.4 A.3.1.1 A.3.2.1|M|In pixel|
-|5.3|Ratio: Head width /<br>image width|8.3.4|M|As ratio between 0 and 1|
-|5.4|Ratio: Head height /<br>image height|8.3.5|M|As ratio between 0 and 1|
-|5.5|Vertical position of the<br>face|8.3.3|M|As ratio between 0 and 1|
-|5.6|Horizontally centred<br>face|8.3.2|M|As ratio between 0 and 1|
-|5.7|Eye distance|8.4.1 A3.1.1|M|In pixel|
-|Subject lighting|||||
-|6.1|Equally distributed<br>lighting|7.2.7|O|Arbitrary units|
-|6.2|No shadows over the<br>face nor in the eye-so<br>ckets|7.2.8 7.2.9|O|Arbitrary units|
-|6.3|No hot spots on skin|7.2.10|O|Arbitrary units|
-|6.4|No effects on glasses|7.2.11|O|Arbitrary units|
-|Photographic requirements|||||
-|7.1|Proper exposure|7.3.2|M|Arbitrary units|
-|7.2|Focus and depth of field|7.3.3|M|Arbitrary units|
-|7.3|No unnatural colours|7.3.4|O|Arbitrary units|
-|7.4|No red eyes|7.3.4|O|Arbitrary units|
-|7.5|Colour space|7.4.2.3|M|According to [BIB_ISO_FACE]<br>using Decimal notation (e.g.<br>"1" for RGB-24bit, "2" for<br>YUV422 or "3" for 8bit-grey<br>scale)|
-|7.6|Grey scale density and<br>colour saturation|7.4.2.1 7.4.2.2|M|Counted numbers of intensi<br>ty values existing within the<br>image|
+# 4.6.3 FM COM-FP-WSQR
 
+This Function Module describes requirements and interfaces for the compression of fingerprint images by Wavelet Scalar Quantisation (WSQ) method for reference storage on electronic chips.
 
+## 4.6.3.1 Requirements
 
-**Table 4.2** Mapping of Relevant Quality Criteria 
+WSQ SHALL be used as compression method for fingerprint images. A bit rate of 0.75 SHALL be used as compression parameter. This is equivalent to a compression factor of approximately  $ 1:15^{4} $  (according to [BIB_ISO_FINGER]). The implementation of the used WSQ algorithm SHALL be certified by the FBI and SHALL be referenced by the respective certificate number (coded in the WSQ header). The certified WSQ implementation SHALL be version 3.1 and SHALL base on NBIS Version 5.0. Within the Function Module Compression multiple lossy compressions SHALL NOT be allowed.
 
-## 4.4.3.1.2 Requirements Identification of the Best Capture 
+The resulting image file of a fingerprint SHALL NOT exceed the maximum size of 18 kB.
 
-When multiple captures of facial images and their corresponding set of quality metrics are passed, the best capture of the captures SHALL be identified as described in the following: 
+If the resulting image file compressed with the above-named bit rate is larger than the defined maximum size, for this particular case a stronger compression SHALL be used. Therefore, an iterative process SHALL be applied, which results in an image file smaller or equal to the maximum size, yet differs at least 1 kB from the maximum size. Therefore the result is between or equal 17 and 18 kB.
 
-1. If exactly one facial image conforms to more mandatory criteria than all other images, this image is chosen. 
+# 4.7 FM Category Operation
 
-2. If no image is conform to more mandatory criteria than all other images, the last temporal image with the most fulfilled mandatory criteria is chosen among the facial images fulfilling the most criteria. If no 
+Within the Function Module Operation (O), the working process is specified for the respective operator. All steps that have to be executed are described sequentially and in more detail. This also includes descriptions of how to proceed in error cases.
 
-Federal Office for Information Security 
+## 4.7.1 FM O-ALL-USV
 
-40 
+This Function Module describes requirements to be observed by the operator who handles the unsupervised acquisition process of biometric characteristics.
 
-4 Function Modules 
+### 4.7.1.1 Requirements
 
-temporal information is available, a random selection SHALL be applied among the facial images fulfilling the most criteria 
+#### 4.7.1.1.1 Organisational Requirements
 
-## 4.4.4 FM QA-FI-GID 
+The operator SHALL check that the acquired digital image belongs to the biometric subject.
 
-This Function Module describes requirements and interfaces for software that is used for quality assessment of digital images within the context of enrolment scenarios for identity documents to ensure compliance with [BIB_ISO_FACE]. 
+#### 4.7.1.2 Recommendations
 
-## 4.4.4.1 Requirements 
+##### 4.7.1.2.1 Organisational Recommendations
 
-The threshold requirements of Table 4.3 SHALL be in place within the context of enrolment scenarios for identity documents. These thresholds relate to the generic quality criteria of FM QA-FI-GENERIC. 
+The operator SHOULD assure that only one person was in near distance of the biometric capture devices. The operator MAY be assisted in this requirement, e.g. by corresponding sensors. This is typically used in conjunction with additional video surveillance.
 
-|**ID**|**Criterion**|**Minimum**|**Maximum**|**Unit/Range**|
-|---|---|---|---|---|
-|Image for passport chip (GID), ratio 45:35|||||
-|1.1|Yaw, neck axis|-5|5|Degrees|
-|1.2|Pitch, ear axis|-5|5|Degrees|
-|1.3|Roll, nose axis|-8|8|Degrees|
-|5.1|Image height|521|541|In pixel|
-|5.2|Image width|403|423|In pixel|
-|5.3|Ratio: Head width / image width|0,5|0,75|As ratio between 0 and 1|
-|5.4|Ratio: Head height / image height|0,6|0,9|As ratio between 0 and 1|
-|5.5|Vertical position of the face|0,3|0,5|As ratio between 0 and 1|
-|5.6|Horizontally centred face|0,45|0,55|As ratio between 0 and 1|
-|5.7|Eye distance|90|-|In pixel|
+### 4.7.2 FM O-FI-ALL
 
+This Function Module describes requirements to be observed by the operator who handles the facial image acquisition process. This includes the full working process.
 
+#### 4.7.2.1 Requirements
 
-**Table 4.3** Quality Threshold Requirements for Facial Images for Enrolment Scenarios for Identity Documents 
+- If the software based QA rejects the image, the operator SHALL have the option to give a veto in order to release the image despite a negative software decision and vice versa.
 
-## 4.4.5 FM QA-FP-APP 
+- The operator SHALL be responsible for an adequate cleanliness of all capture hardware components.
 
-This Function Module describes requirements for the quality assessment of plain or rolled fingerprints inclu ding quality assessment of single fingerprint, respectively slap and selection of the best quality image out of multiple instances. 
+#### 4.7.2.2 Recommendations
 
-## 4.4.5.1 Requirements 
+OPTIONALLY, the operator can use the photo guideline.
 
-## 4.4.5.1.1 Quality Algorithm 
+4 For estimation of compression factor it is allowed to crop to the minimum size containing the fingerprint defined if a sensor is used with a larger capturing area than this minimum.
 
-As quality algorithm NFIQ 2.0 [BIB_NFIQ2.0] SHALL be used. As resulting quality value, the output value of NFIQ 2.0 in the integer range of [0,100] SHALL be used. In the case of failure, the returned value 255 indicates that a computation was not successful. In this case, the value SHALL be returned as dedicated error code. 
+<!-- page: 56 -->
 
-## 4.4.5.1.2 Quality Evaluation Process for a Slap or Single Fingerprint 
+# 4.7.3 FM O-FI-DC
 
-In case a single captured fingerprint, respectively slap is passed, the QA SHALL be performed as described in the following. Beforehand, the fingerprints of the passed capture SHALL be segmented (considering missing fingers). Note, that in verification applications, a QA is not conducted. Thus, every slap capture is considered sufficient and no thresholds are specified here. Skipping the QA is expected to accelerate the overall process. OPTIONALLY, a QA can be performed. 
+This Function Module describes requirements to be observed by the operator who handles the facial image acquisition process with a digital camera.
 
-1. For each segmented fingerprint _FA;j_ of a passed capture _A_ , a quality value _QA;j_ is calculated with _j 2_ 1 _; :::;_ 10 (up to 4 fingers in one slap) representing the specific finger code according to [BIB_ISO_FIN GER]. 
+## 4.7.3.1 Requirements
 
-2. The resulting quality value is compared with the defined threshold _THj_ for this finger. The application specific thresholds as defined in the following section apply. 
+- The operator SHALL ensure that different environmental lighting conditions caused by direct or indirect sunlight and different seasons of the year SHALL NOT influence the proper and uniform lighting of the captured facial image.
 
-Federal Office for Information Security 
+- Direct and cross irradiation of lighting SHALL be avoided by the operator.
 
-41 
+# 4.7.4 FM O-FI-FBS
 
-4 Function Modules 
+This Function Module describes requirements to be observed by the operator who handles the facial image acquisition process with a flat bet scanner.
 
-3. In case all of the fingerprint qualities reach the specified threshold (i.e. _8j; QA;j ¸ THj_ ), the boolean infor mation _b_ = 1 indicates a successful capture. 
+## 4.7.4.1 Requirements
 
-4. In case one or more fingerprints do not reach the threshold (i.e. _9j; QA;j < THj_ ), the boolean information _b_ = 0 indicates insufficient quality of the capture. 
+- The operator SHALL be responsible for a clean scanning surface so that adequate image results can be obtained in the following.
 
-5. For the segmented fingerprint _FA;j_ the corresponding parameter set _PA;j_ is compiled and returned. 
+- The operator SHALL consider the photo guideline.
 
-6. As a result of the QA process, the following values are returned to the calling process: 
+- The person on the photo SHALL be doubtlessly identified by the operator.
 
-   - a. the boolean information _b_ 
+## 4.7.4.2 Recommendations
 
-   - b. the parameter set _PA_ = _QA;j; :::; QA;l_ with _j; l 2_ 1 _; :::;_ 10 representing the specific finger code 
+OPTIONALLY, the operator can use the photo template.
 
-## 4.4.5.1.3 Identification of the Best Capture out of Multiple Captures 
+# 4.7.5 FM O-FP-ALL
 
-When multiple captures _Ai; i 2_ 1 _; :::; n_ and their corresponding set of segmented fingerprints _FAi;j_ with _j 2_ 1 _; :::;_ 10 representing the specific finger code according to [BIB_ISO_FINGER] are passed, the best of the captures SHALL be identified as described in the following section: 
+This Function Module describes requirements to be observed by the operator who handles the acquisition process of fingerprint images.
 
-1. For each segmented fingerprint _FAi;j_ of a passed capture _Ai_ , the quality value _QAi;j_ is calculated with re presenting the specific finger code according to [BIB_ISO_FINGER]. 
+## 4.7.5.1 Requirements
 
-2. The captures are ranked according to the quality values of the fingerprints according to the following (lexicographical) order. The highest ranked capture is considered as the capture yielding the best quality. 
+### 4.7.5.1.1 Operation of Devices
 
-   - a. for left/right four-finger slaps, the order is as follows: 
+- The operator SHALL be responsible for an adequate cleanliness of all capture hardware components. Fingerprint scanners SHALL be cleaned regularly to provide good probe images.
 
-      - i. index finger (highest priority) 
+- The fingerprint scanner SHALL be regularly calibrated (e.g. once a day), if the used fingerprint scanner technology requires such a calibration. The operator SHALL ensure that the sensor platen is clean before calibration to reduce the risk of ghost images.
 
-      - ii. middle finger 
+### 4.7.5.1.2 Environmental Requirements
 
-      - iii. ring finger 
+- The operator SHALL ensure that different environmental lighting conditions caused by direct or indirect sunlight and different seasons of the year SHALL NOT influence the scanner capture process.
 
-iv. little finger (lowest priority) 
+- Direct and cross irradiation of lighting on the sensor platen SHALL be avoided completely.
 
-Example 1: Two Slaps of a right hand. Middle finger, ring finger and little finger of the first slap have a better quality than the middle finger, ring finger and little finger of the second slap, but the quality of the index finger is better in the second slap. Consequently, the second slap SHALL be taken. 
+# 4.8 FM Category User Interface
 
-Example 2: Three Slaps of a left hand. The quality of the index finger and the middle finger is the same in all three slaps, but the quality of the ring finger is better in the first slap. So the first slap SHALL be taken, no matter how high or low the quality of the little finger is in any slap. 
+It is the task of the User Interface (UI) to display and visualise the respective information that is obtained from the underlying Function Modules.
 
-- b. for thumb slaps, the order is as follows: 
+## 4.8.1 FM UI-FI-OP
 
-   - i. right thumb (highest priority) 
+This Function Module describes requirements for the user interface of the software displaying the result of the quality assessment and verification of facial images to the operator.
 
-   - ii. left thumb (lowest priority) 
+<!-- page: 57 -->
 
-- c. for index finger slaps: 
+# 4.8.1.1 Requirements
 
-   - i. In contrast to the other two slap types, the best capture of index finger slaps is a set of the best captures of each index finger as indicated by the following two options. 
+The following SHALL be shown to the operator for the enrolment:
 
-If each index finger yields sufficient quality in at least one of the already conducted captures, the index fingers of sufficient quality are accepted and the total index finger slap capture is considered as of sufficient quality. 
+• displaying of the current evaluated picture
 
-If not both index fingers yield at least once sufficient quality in a capture, the best image for each index finger is returned as the best capture and the slap captured is considered as of insufficient quality. 
+- displaying of all criteria evaluated with the current value and threshold as well as their relation: OK/NOK for every criterion
 
-   - ii. If for a single slap both index fingers yield to sufficient quality, those two index fingers SHALL be selected even if an index finger of another slap yield to better quality. 
+- displaying of the summarised result OK/NOK for the current picture
 
-- d. for rolled single finger captures: 
+• provision of the veto power for the operator
 
-Federal Office for Information Security 
+• enforcement of OK for obvious reasons (e.g. disability)
 
-42 
+• enforcement of OK without obvious reasons
 
-4 Function Modules 
+• enforcement of NOK to overrule software based quality assessment
 
-      - i. Of the set of captured images obtained in the process beforehand, which are not annotated by a hardware reported issue, the capture with the highest quality value is considered as the best image. 
+The following SHALL be shown to operator for the verification:
 
-      - ii. If the set of captured images obtained in the process beforehand on does only contain images which are annotated by hardware reported issues, the capture with the highest quality value of the entire set is considered as the best image. 
+- Visual feedback of the verification process SHALL be provided for the operator. At least both images (live and reference) and the (boolean) result of the verification SHALL be displayed to the operator.
 
-      - iii. In case several captures yield to the same highest quality value, the last (temporal) of highest quality captures is considered as the best image. 
+- If the verification fails, then the operator SHALL get access to at least one complete and coherent set of biometric samples and verification results corresponding to a single verification attempt. For instance, in case of verification of a live-captured facial image against a facial image from chip (Data Group 2) and Central Identity Register (CIR), such a complete set would consist of the live-captured facial image, the facial image extracted from chip, the facial image stored in the CIR, and both corresponding verification results of the live-captured facial image against the facial image from chip and the CIR image.
 
-3. As a result of the QA process, the following values are returned: 
+# 4.8.2 FM UI-FI-BSJ
 
-   - a. the identifier _i_ representing the capture yielding the best quality 
+This Function Module describes requirements for the user interface of facial image acquisition shown to the biometric subject.
 
-   - b. the parameter set _PA_ = _QAi;j; QAi;l_ with _j; l 2_ 1 _; :::_ 10. 
+## 4.8.2.1 Requirements
 
-## 4.4.5.1.4 Thresholds for Plain Fingerprints for Enrolment Purposes 
+In case the acquisition system is required by another $ ^{5} $ Function Module to have a feedback screen for the facial acquisition, the following requirements SHALL be fulfilled:
 
-The following thresholds as indicated in Table 4.4 apply when fingerprints are captured plain for enrolment purposes. Note, the thresholds in Table 4.4 do not apply to plain captured fingerprint in enrolment scenarios where the plain fingerprints are captured for control purpose of rolled fingerprints. In that case, thresholds as indicated in Table 4.5 apply for the plain fingerprints. 
+- The acquisition system SHALL show a digital or physical mirror image to the biometric subject to guide it for the correct positioning in front of the camera.
 
-|**Finger Position**|**Finger Code**|**NFIQ 2.0 Threshold**|
-|---|---|---|
-|Right thumb|1|30|
-|Right index finger|2|30|
-|Right middle finger|3|20|
-|Right ring finger|4|10|
-|Right little finger|5|10|
-|Left thumb|6|30|
-|Left index finger|7|30|
-|Left middle finger|8|20|
-|Left ring finger|9|10|
-|Left little finger|10|10|
+- The acquisition system SHALL show user guidance information to help the biometric subject with the correct positioning in front of the camera when one of the following conditions is met:
 
+- The biometric subject is too close to or too far away from the camera.
 
+- The biometric subject is too far left or right to the camera.
 
-**Table 4.4** Thresholds for Plain Fingerprints for Enrolment Purposes 
+- The biometric subject is too high or low and the camera is not able to compensate this with a vertical adjustment.
 
-## 4.4.5.1.5 Thresholds for Plain Control Fingerprints and Fingerprints used for Identification Searches 
+- The biometric subject is in too much movement.
 
-The following thresholds as indicated in Table 4.5 apply when fingerprints are captured plain for the purpose of control slaps (used for comparison with rolled prints) or for use in identification searches. Note, the thres holds in Table 4.5 do apply to plain captured fingerprint in enrolment scenarios where the plain fingerprints are captured for control purpose of rolled fingerprints. 
+- The biometric subject is not facing frontally to the camera.
 
-|**Finger Position**|**Finger Code**|**NFIQ 2.0 Threshold**|
-|---|---|---|
-|Right thumb|1|20|
-|Right index finger|2|20|
-|Right middle finger|3|20|
-|Right ring finger|4|10|
-|Right little finger|5|10|
-|Left thumb|6|20|
-|Left index finger|7|20|
-|Left middle finger|8|20|
+- The eyes of the biometric subject are closed.
 
+- The mouth of the biometric subject is opened.
 
+- Multiple faces were detected in front of the camera.
 
-Federal Office for Information Security 
+5 If no Function Module of the Application Profile to implement requires a feedback screen, there is no need to implement the requirements within this section.
 
-43 
+<!-- page: 58 -->
 
-4 Function Modules 
+# 4.8.2.2 Recommendations
 
-|**Finger Position**|**Finger Code**|**NFIQ 2.0 Threshold**|
-|---|---|---|
-|Left ring finger|9|10|
-|Left little finger|10|10|
+- An indicator showing the capture status SHOULD be displayed to the biometric subject.
 
+- Graphics (e.g. buttons or pictograms) SHOULD use a uniform colour palette without utilizing clashing colours.
 
+# 4.8.3 FM UI-FP-OP
 
-**Table 4.5** Thresholds for Plain Control /Identification Fingerprints 
+This Function Module describes requirements for the user interface of the software displaying the live feedback and results of the fingerprint acquisition, QA and control verification of fingerprint images to the operator.
 
-## 4.4.5.1.6 Thresholds for Rolled Fingerprints 
+## 4.8.3.1 Requirements
 
-The following thresholds as indicated in Table 4.6 apply when fingerprints are captured rolled for enrolment purposes. 
+- The user interface SHALL signal which fingerprints are expected for the current slap or fingerprint acquisition such that the operator can guide the biometric subject to place the correct fingers on the fingerprint scanner.
 
-|**Finger Position**|**Finger Code**|**NFIQ 2.0 Threshold**|
-|---|---|---|
-|Right thumb|1|20|
-|Right index finger|2|15|
-|Right middle finger|3|15|
-|Right ring finger|4|10|
-|Right little finger|5|5|
-|Left thumb|6|20|
-|Left index finger|7|15|
-|Left middle finger|8|15|
-|Left ring finger|9|10|
-|Left little finger|10|5|
+- Visual feedback of the fingerprint acquisition at least displaying of the final images SHALL be provided to the operator.
 
+- If a control verification or sequence check error occurs, the fingers involved in the unexpected successful comparisons SHALL be displayed to the operator and in case of a slap image only the affected finger(s) SHALL be marked in the displayed image. In case a control verification was attempted and no successful comparison occurred during the control verification, a warning SHALL be displayed to the operator that the control verification was not successful.
 
+- The segmented single fingerprints SHALL be visualised to the operator to identify potential failures in segmentation. This can be realised by displaying the result containing up to ten segmented single fingerprints. In case the amount of captured fingerprints mismatches with the amount of expected fingers a warning SHALL be displayed to the operator.
 
-**Table 4.6** Thresholds for Rolled Fingerprints 
+- If a slap acquisition is in place and a slap classifier is in use (and activated not only for evaluation purpose), a warning SHALL be displayed to the operator when the classification result mismatches with the expected slap of the current acquisition.
 
-## 4.5 FM Category Presentation Attack Detection 
+- If PAD was performed and a presentation attack was detected, a warning SHALL be displayed to the operator and displayed for each finger individually. An overall result SHALL also be displayed additionally.
 
-The objective of the Function Module presentation attack detection is to avoid presentations with the goal to subvert an enrolment, verification of identification process. 
+- The indication of the quality level SHALL be displayed to the operator.
 
-## 4.5.1 FM PAD-FP-APP 
+- The provision of the veto power for the operator SHALL be shown to the operator for the enrolment:
 
-This Function Module describes requirements for PAD in the context of the acquisition of biometric charac teristics of fingerprints. This Function Module is especially relevant for use cases where no direct observation of the acquisition process by an operator is possible (e.g. in SSS scenarios). 
+• enforcement of OK for obvious reasons (e.g. disability)
 
-## 4.5.1.1 Requirements 
+• enforcement of OK without obvious reasons
 
-## 4.5.1.1.1 General Requirements 
+• enforcement of NOK to overrule software based quality assessment
 
-The capture system SHALL contain a PAD subsystem according to [BIB_ISO_PAD_1] detecting spoofing at tempts using artefacts by which an attacker is trying to establish a different biometric characteristic as probe in the verification or identification process. 
+## 4.8.3.2 Recommendations
 
-The PAD subsystem MAY consist of hardware and software (e.g. the used fingerprint scanner MAY have addi tional sensors designed for this purpose). 
+A live view from the fingerprint scanner SHOULD be displayed to the operator during the fingerprint acquisition. This also includes live information, e.g. about the correct positioning of fingers on the fingerprint scanner or about the current quality level, that supports the operator guiding the biometric subject.
 
-According to the used fingerprint scanner, PAD subsystem SHALL be able to detect artefact classes listed in the following: 
+The user interface SHOULD show a graphical representation of the fingerprints that are expected for the current slap or fingerprint acquisition.
 
-- Fingertips, created in different thicknesses 
+# 4.8.4 FM UI-FP-BSJ
 
-- Single fingers (massive) 
+This Function Module describes requirements for the user interface of the biometric subject for fingerprint acquisitions.
 
-- Complete hands (massive) 
+## 4.8.4.1 Requirements
 
-- Artefacts with two to four fingers (massive) 
+The following requirements SHALL be met for the user interface:
 
-The PAD subsystem SHALL be able to detect all typical artefact material types listed in the following: 
+<!-- page: 59 -->
 
-Federal Office for Information Security 
+- An indicator showing the capture status and an indication when the capture process has finished SHALL be displayed to the biometric subject. The capture status SHALL include: Where to place the fingers, an indication of the scanning process and the feedback in case of mispositioning of fingers.
 
-44 
+- A visualization which fingerprint or hand to place on the sensor SHALL be given.
 
-4 Function Modules 
+If PAD was conducted: Neither the PAD result nor PAD score SHALL be displayed to the person whose fingerprints are acquired. In a supervised acquisition scenario the process operator MAY be responsible for screen positioning, so that the PAD result or the PAD score is not displayed to the person whose fingerprints are acquired.
 
-- Artefacts created from different kinds of silicon, in different colouring 
+## 4.8.4.2 Recommendations
 
-- Artefacts created from different kinds of latex, in different colouring 
+The following recommendations SHOULD be met for the user interface:
 
-- Artefacts created from different kinds of gelatine, in different colouring 
+- Graphics (e.g. buttons or pictograms) SHOULD use a uniform colour palette without utilizing clashing colours.
 
-- Artefacts created from different kinds of wood glue, in different colouring 
+- The acquisition process SHOULD be displayed as real time feedback to the biometric subject (e.g. with the help of a feedback monitor).
 
-- Artefacts created from different kinds of window painting, in different colouring 
+# 4.9 FM Category Reference Storage
 
-Also, the detection subsystem SHALL be adequate to the usage setting in correspondence with the security requirements in question. The performance MAY be described by a risk analysis for every considered attack type. The current version of [BIB_ISO_PAD_3] SHALL be taken into account. 
+The objective of the Function Module Reference Storage (REF) is to store biometric data in a way that it can be used for reference purposes later on.
 
-The PAD SHALL be conducted both in supervised acquisition scenarios, e.g. in a counter scenario, and in un supervised acquisition scenarios, e.g. in SSS scenarios. Thereby, the PAD SHALL be conducted for all acquisi tion purposes, e.g. enrolment, identification and verification. 
+## 4.9.1 FM REF-FP-CHIP
 
-## 4.5.1.1.2 Integration Requirements 
+This function block describes requirements how fingerprint images are stored as reference data in context of electronic chips.
 
-The PAD subsystem SHALL be independent of the regular capture subsystem. 
+### 4.9.1.1 Requirements
 
-It SHALL signal its detection results in the form of a PAD for each finger individually. An overall result to the calling application SHALL also be applied additionally. 
+According to the ICAO document Doc 9303 the data is put on the chip.
 
-The score SHALL be a normalized `double` in the range [0,...,1] using at least ten uniformly distributed interim values, where 1 indicates bona fide and 0 presentation attack. A binary score SHALL NOT be used (e.g. True or False, 1 or 0). It SHALL additionally provide detailed information about the scores of the PAD. 
+## 4.9.2 FM REF-FI-GID
 
-OPTIONAL, if the Function Module is used within a comparison scenario, it is allowed to only signal the de tection result in conjunction with a match (comparison decision stating that the biometric probe and the bio metric reference are from the same source) to the operator. 
+This function block describes requirements how facial images are stored as reference data in context of German identity documents.
 
-The PAD result SHALL correspond to the respective finger capture attempt. 
+### 4.9.2.1 Requirements on Facial Images for Local Reference Storages
 
-Note that an image of the fingerprint or slap in question SHALL be taken independently of a possible PAD alarm. 
+According to §21 [BIB_PassG] and §23 [BIB_PAuswG] the data SHALL be stored within the local reference storage. The image data SHALL be stored according to »FM COM-FI-JPG.
 
-## 4.5.1.1.3 Maintenance Requirements 
+## 4.9.3 FM REF-FI-CHIP
 
-As new technologies and new attack mechanisms are developed over time, the PAD subsystem SHALL be updated and checked whenever necessary, so it stays capable agianst old and new attacks and attack types. 
+This function block describes requirements how facial images are stored as reference data in context of electronic chips.
 
-## 4.5.1.1.4 Certification Requirements 
+### 4.9.3.1 Requirements on Chip Facial Images
 
-To ensure comparable performance of presentation attack detection subsystems, the system SHALL be certi fied under the Common Criteria Agreement according to one of following Protection Profiles: 
+According to the [BIB_ICAO_9303] and the »FM COM-FI-JP2 the data SHALL be put on the chip.
 
-- BSI-CC-PP-0063-2010: Fingerprint Spoof Detection Protection Profile (FSDPP) 
+# 4.10 FM Category Biometric Comparison
 
-- BSI-CC-PP-0062-2010: Fingerprint Spoof Detection Protection Profile based on Organisational Security Policies (FSDPP_OSP) 
+The Function Module Biometric Comparison (CMP) encloses the mechanisms and algorithms to verify or identify an identity based on a 1:1 or 1:n biometric comparison between reference data and a current biometric probe (usually a live presented image) regardless of where the reference is stored (e.g. passport, identity card, Automated Biometric Identification System (ABIS), database, ...).
 
-## 4.5.1.1.5 Transitional Rules 
+It is RECOMMENDED that the verifications conducted during sequence checks comply with this FM.
 
-The following transition rules are defined for the requirements of this Function Module. 
+<!-- page: 60 -->
 
-- The requirements of this Function Module only apply to devices and software put into operation after No vember 1, 2020. 
+# 4.10.1 FM CMP-FP-VER
 
-- However, this transition rule ends by November 1, 2024: By November 1, 2024, all devices and software SHALL apply to the requirements of this Function Module. 
+This Function Module contains requirements for the verification of an identity in relation to stored reference fingerprint images.
 
-- From November 1, 2020 to November 1, 2024, only software updates are allowed for non-certified PAD devices for which the PAD requirement holds. 
+## 4.10.1.1 Requirements
 
-Federal Office for Information Security 
+### 4.10.1.1.1 Requirements on the Algorithm Performance
 
-45 
+The following requirements SHALL be met for a fingerprint verification algorithm:
 
-4 Function Modules 
+- The fingerprint verification algorithm has to be configured at a security level (threshold) guaranteeing a false-match-rate (FMR) of 0.1% (1:1000) in conjunction with a false-non-match-rate (FNMR) less than 2%.
 
-## 4.5.2 FM PAD-FI-APP1 
+- The threshold SHALL be configurable to allow for stricter settings when necessary.
 
-This Function Module describes requirements for PAD in the context of the acquisition of facial biometrics. This Function Module is especially relevant for use cases where no direct observation of the acquisition pro cess by an operator is possible (e.g. in self-service scenarios). 
+- Furthermore, the overall system has to be calibrated for the security level set within this specific scenario of verification. The vendor of the verification algorithm has to provide calibration data based on the actual verification performance.
 
-## 4.5.2.1 Requirements 
+- The output of the algorithm SHALL be a comparison score$^{6}$ and the result of the verification (the achieved FMR and an indication whether the threshold has been reached) depending on the chosen security level (threshold) of the algorithm.
 
-## 4.5.2.1.1 General Requirements 
+To ensure the validity of proclaimed values, a vendor SHALL provide test results that support the designated claim. The following requirements apply to those test results:
 
-The capture subsystem SHALL contain a PAD subsystem detecting spoofing attempts using artefacts by which an attacker is trying to establish a different biometric characteristic as probe in the verification or identifica tion process. 
+- The vendor SHALL provide a Detection Error Trade-Off (DET) curve of the algorithm performance.
 
-The PAD subsystem MAY consist of hardware and software (e.g. the used camera system MAY have additional sensors designed for this purpose). 
+- Such performance SHALL be on the basis of images of comparable characteristic (e.g. images in size and resolution and pose variation of a typical ePassport deployment).
 
-The PAD subsystem SHALL be able to detect different artefact classes listed in the following: 
+#### 4.10.1.1.2 Requirements on the System Performance
 
-- Complete artefacts (covering the whole or nearly the whole face of the attacker), either built from one piece or from multiple pieces. 
+The following requirements SHALL be met for the system performance (including failure to enrol (FTE)) and failure to acquire (FTA) rates):
 
-- Partial artefacts (covering only parts of the attacker's face, such as artefacts covering the chin only), either built from one piece or from multiple pieces. 
+The false reject rate (FRR) SHALL be less than 4 % at a false accept rate (FAR) of 0.1 %.
 
-The PAD subsystem SHALL be able to detect all well-known artefact material types listed in the following: 
+## 4.11 FM Category Logging
 
-- Photographs printed on paper with different thicknesses and structures of paper and different structures of printing (colouring, etc.). 
+The Function Module Logging (LOG) contains logging requirements. The requirements of this chapter and the requirements of the schema of information to log apply both.
 
-- Photographs displayed on electronic devices (e.g. phones, tablets, laptops, etc.) where different methods of displaying might be used. 
+### 4.11.1 FM LOG-ALL-GENERIC
 
-- Videos displayed on electronic devices, especially showing motion of the biometric subject. 
+The Function Module Logging contains requirements as to which data has to be logged for a specific application.
 
-- Photographs printed on fabrics with different thicknesses and structures of the fabrics and different me thods of printing (flock print, silk screening, etc.). 
+#### 4.11.1.1 Requirements
 
-- 3D masks in big (size of a face) and small (smaller than a normal face) sizes and different thicknesses based on, 
+- A transaction SHALL cover all information concerning one single biometric subject. Created IDs (except the transaction UUID) only need to be unique locally within one transaction, as usually only one transaction is stored per XML-file. However, for scenarios where multiple transactions are collected within one XML-file, the created IDs SHALL be unique globally.
 
-   - Paper 
+- During the biometric process all available data SHALL be gathered / created by the application.
 
-   - Casted silicon 
+- generic process information:
 
-   - 3D-printer 
+6 Typically a vendor-specific uncalibrated raw score
 
-   - Latex 
+<!-- page: 61 -->
 
-On top of the listed attack classes and materials, additional attack classes MAY be detected by the PAD sub system: 
+- name of the implemented application profile (e.g. BCL_ManualBorderControl) if suitable (for scheme version 4v7)
 
-- Makeup (normal or professional) 
+- a globally unique Transaction ID conforming to [BIB_RFC4122] Version 1 UUID specification
 
-- Additional artefacts beyond the imitation of faces, such as glasses etc. 
+- global start time of the transaction (timestamp of the beginning of the biometric process as defined by the application profile$ ^{7} $)
 
-Also, the detection subsystem SHALL be adequate to the usage setting in correspondence with the security requirements in question. The performance MAY be described by a risk analysis for every considered attack type. The current version of [BIB_ISO_PAD_3] SHALL be taken into account. 
+- global end time of the transaction (timestamp of the end of the biometric process as defined by the application profile)
 
-## 4.5.2.1.2 Integration Requirements 
+- fully qualified host name (or if not available any other locally unique identifier serving as host name) of the station
 
-The PAD subsystem SHALL be independent of the regular capture subsystem, i.e. it SHALL NOT inhibit cap turing image data in case of a suspected attack. It SHALL signal its detection results in the form of a PAD score to the calling application. The score SHALL be a normalized `double` in the range [0,...,1] using at least ten uniformly distributed interim values, where 1 indicates bona fide and 0 presentation attack. A binary score SHALL NOT be used (e.g. True or False, 1 or 0). It SHALL additionally provide detailed information about the results of the PAD. 
+• type of station (e.g. stationary/mobile)
 
-Federal Office for Information Security 
+- location of station (The exact semantic of this value is profile-dependent. See the specific profile for a refined definition.)
 
-46 
+- the software used in this transaction (biometric component), at least with the following identifiers
 
-4 Function Modules 
+- vendor name
 
-If the Function Module is used within a comparison scenario, it MAY only signal the detection result in con junction with a match (comparison decision stating that the biometric probe and the biometric reference are from the same source). In any case, the omission of the detection result SHALL be signalled. 
+- software name
 
-The PAD result SHALL correspond to the chosen facial image. 
+- version number (Using a version numbering scheme which allows for proper lexicographic ordering is highly recommended)
 
-## 4.5.2.1.3 Maintenance Requirements 
+• optional configuration information
 
-As new technologies and new attack mechanisms are developed over time, the PAD subsystem SHALL be regularly updated and reevaluated. 
+- error code (optional) detailing any abnormal termination of the process
 
-## 4.5.2.2 Transition Rules 
+- a transaction reference if this transaction is dependent or derived from another transaction (reference to ▶Transaction ID)
 
-The requirements of this module do not apply until May 2025. 
+• information about any identification processes performed during this transaction:
 
-## 4.6 FM Category Compression 
+- start time of the identification process (i.e. beginning of capturing biometric data)
 
-The objective of the Function Module Compression (COM) is to keep the biometric data within a feasible size without losing too much quality for a biometric verification or identification. 
+- submit time of the identification process (i.e. when the captured data is submitted to the backend system for identification)
 
-## 4.6.1 FM COM-FI-JP2 
+- end time of the identification process (i.e. when the results from the backend system are available or the process terminated with a timeout)
 
-This function block describes requirements and interfaces for the compression of photos using the JPEG 2000 format for reference storage usable for enrolment, verification, and identification purposes. 
+• a list of modalities used for identification
 
-## 4.6.1.1 Requirements 
+• the result of the identification
 
-The compression method for facial images SHALL be JPEG 2000 (compare [BIB_ISO_15444]). The compression SHALL result in a constant file size of 15 kB[3] with a tolerance of +/- 5%. A well-known implementation of JPEG 2000 SHALL be used. 
+• the count of candidates available
 
-Within the Compression Module multiple lossy compressions SHALL NOT be allowed. 
+• for each candidate:
 
-For conformance testing the compression module SHALL provide an interface that accepts predefined test data instead of performing the regular process. 
+• the rank of the candidate
 
-## 4.6.2 FM COM-FI-JPG 
+• score and threshold information
 
-This function block describes requirements and interfaces for the compression of photos using the JPEG for mat for reference storage. 
+- an error code in case of abnormal termination of the identification process
 
-## 4.6.2.1 Requirements 
+• information about any enrolment processes performed during this transaction:
 
-The compression method for facial images SHALL be JPEG (compare [BIB_ISO_10918-1]). The compression algorithm SHALL be parametrized in such a way that the application specific requirements as listed in Ta ble 4.7 are met by the resulting compressed image. Within the Compression Module multiple lossy compres sions SHALL NOT be allowed. 
+7 For example this may be the moment in time when the operator has started the process by clicking on "start acquisition".
 
-|**Minimum File Size**|**Recommended Compression Ratio**|
-|---|---|
-|Small size image (531x413 pixel)||
-|25 KiB|20:1|
-|Medium size image (800x600 pixel)||
-|35 KiB|20:1|
-|Standard size image (1600x1200 pixel)||
-|100 KiB|20:1|
+<!-- page: 62 -->
 
+- start time of the enrolment process (i.e. beginning of capturing biometric data)
 
+- optional submit time of the enrolment process (i.e. when the captured data is submitted to the backend for identification). This element SHALL be present in cases where the central system replies directly with enrolment status information.
 
-**Table 4.7** Requirements to Compression Using JPEG Format 
+• end time of the enrolment process (e.g. when the process terminated with a timeout)
 
-For conformance the implementation encapsulating the compression has to provide an interface that accepts predefined test data instead of performing the regular process. 
+• a list of modalities used for enrolment
 
-> 3 1 kB equals 1024 bytes 
+- the enrolment status (i.e. whether the subject was enrolled successfully)
 
-Federal Office for Information Security 
+- an error code in case of abnormal termination of the enrolment process
 
-47 
+• information about any control verifications performed during enrolment
 
-4 Function Modules 
+• information about any verification processes performed during this transaction
 
-## 4.6.3 FM COM-FP-WSQR 
+- start time of the verification process (i.e. beginning of capturing biometric data)
 
-This Function Module describes requirements and interfaces for the compression of fingerprint images by Wavelet Scalar Quantisation (WSQ) method for reference storage on electronic chips. 
+• end time of the verification process
 
-## 4.6.3.1 Requirements 
+• information about the references used for this verification processes (image type, position codes)
 
-WSQ SHALL be used as compression method for fingerprint images. A bit rate of 0.75 SHALL be used as compression parameter. This is equivalent to a compression factor of approximately 1:15[4] (according to [BIB_ISO_FINGER]). The implementation of the used WSQ algorithm SHALL be certified by the FBI and SHALL be referenced by the respective certificate number (coded in the WSQ header). The certified WSQ im plementation SHALL be version 3.1 and SHALL base on NBIS Version 5.0. Within the Function Module Com pression multiple lossy compressions SHALL NOT be allowed. 
+• the verification result
 
-The resulting image file of a fingerprint SHALL NOT exceed the maximum size of 18 kB. 
+• for each verification:
 
-If the resulting image file compressed with the above-named bit rate is larger than the defined maximum size, for this particular case a stronger compression SHALL be used. Therefore, an iterative process SHALL be applied, which results in an image file smaller or equal to the maximum size, yet differs at least 1 kB from the maximum size. Therefore the result is between or equal 17 and 18 kB. 
+• the verification result
 
-## 4.7 FM Category Operation 
+- for each comparison: the result of the comparison, the duration of the comparison process, detailed scoring and threshold information and an error code in case of abnormal termination of the comparison process
 
-Within the Function Module Operation (O), the working process is specified for the respective operator. All steps that have to be executed are described sequentially and in more detail. This also includes descriptions of how to proceed in error cases. 
+- an error code in case of abnormal termination of the verification process
 
-## 4.7.1 FM O-ALL-USV 
+• information about the records collected in this transaction:
 
-This Function Module describes requirements to be observed by the operator who handles the unsupervised acquisition process of biometric characteristics. 
+- unique ID of record
 
-## 4.7.1.1 Requirements 
+- size of record
 
-## 4.7.1.1.1 Organisational Requirements 
+• type of record (encoding format)
 
-The operator SHALL check that the acquired digital image belongs to the biometric subject. 
+• purpose of the record (enrolment, identification, verification)
 
-## 4.7.1.2 Recommendations 
+The vendor SHALL provide a detailed list of error codes used with complete semantic descriptions.
 
-## 4.7.1.2.1 Organisational Recommendations 
+## 4.11.2 FM LOG-ALL-GID
 
-The operator SHOULD assure that only one person was in near distance of the biometric capture devices. The operator MAY be assisted in this requirement, e.g. by corresponding sensors. This is typically used in conjunc tion with additional video surveillance. 
+This Function Module block describes additional requirements and interfaces for the logging of process information for the application of German Identity Documents.
 
-## 4.7.2 FM O-FI-ALL 
+### 4.11.2.1 Requirements
 
-This Function Module describes requirements to be observed by the operator who handles the facial image acquisition process. This includes the full working process. 
+The following additional data SHALL be gathered during the biometric process:
 
-## 4.7.2.1 Requirements 
+• Information whether fingerprint are legally allowed to be captured (i.e. person not under age)
 
-- If the software based QA rejects the image, the operator SHALL have the option to give a veto in order to release the image despite a negative software decision and vice versa. 
+• Information about the applicant's choice of not including fingerprints in the document
 
-- The operator SHALL be responsible for an adequate cleanliness of all capture hardware components. 
+The location shall be logged by the “Behördenkennziffer” (BHKZ).
 
-## 4.7.2.2 Recommendations 
+## 4.11.3 FM LOG-FP-GENERIC
 
-OPTIONALLY, the operator can use the photo guideline. 
+This Function Module describes requirements and interfaces for the logging of information regarding fingerprint images for all profiles.
 
-- 4 For estimation of compression factor it is allowed to crop to the minimum size containing the fingerprint defined if a sensor is used with a larger capturing area than this minimum. 
+### 4.11.3.1 Requirements
 
-Federal Office for Information Security 
+Within a transaction for each set of fingerprints used for enrolment / verification / identification, all available data items SHALL be collected
 
-48 
+<!-- page: 63 -->
 
-4 Function Modules 
+- name of the implemented application profile (e.g. BCL_ManualBorderControl) if suitable (for scheme version 4v7)
 
-## 4.7.3 FM O-FI-DC 
+- the purpose of the acquisition (enrolment, identification, verification)
 
-This Function Module describes requirements to be observed by the operator who handles the facial image acquisition process with a digital camera. 
+- the overall result for the acquisition process (for scheme version 4v7)
 
-## 4.7.3.1 Requirements 
+- start time of the fingerprint acquisition process
 
-- The operator SHALL ensure that different environmental lighting conditions caused by direct or indirect sunlight and different seasons of the year SHALL NOT influence the proper and uniform lighting of the captured facial image. 
+• end time of the fingerprint acquisition process
 
-- Direct and cross irradiation of lighting SHALL be avoided by the operator. 
+- the time out if configured (for scheme version 4v7)
 
-## 4.7.4 FM O-FI-FBS 
+- software components used in this fingerprint acquisition process
 
-This Function Module describes requirements to be observed by the operator who handles the facial image acquisition process with a flat bet scanner. 
+- hardware components used in this fingerprint acquisition process
 
-## 4.7.4.1 Requirements 
+- the finger capture mode (plain, rolled, contactless)
 
-- The operator SHALL be responsible for a clean scanning surface so that adequate image results can be ob tained in the following. 
+• information about missing fingers (in relation to the requirement of the profile)
 
-- The operator SHALL consider the photo guideline. 
+• information for each capture process for a dedicated fingerprint of the slap, detailing:
 
-- The person on the photo SHALL be doubtlessly identified by the operator. 
+- fingerprint or slap code
 
-## 4.7.4.2 Recommendations 
+- duration of the capture
 
-OPTIONALLY, the operator can use the photo template. 
+• information whether this capture satisfies the quality requirements of the profile
 
-## 4.7.5 FM O-FP-ALL 
+• count of single capture attempts performed for this fingerprint of the slap
 
-This Function Module describes requirements to be observed by the operator who handles the acquisition process of fingerprint images. 
+- the capture number of the selected fingerprint or slap in case of multiple acquisitions
 
-## 4.7.5.1 Requirements 
+- results from the control verification process for each finger (when comparing a rolled image against a finger extracted from a control slap)
 
-## 4.7.5.1.1 Operation of Devices 
+• reference to the selected probe
 
-- The operator SHALL be responsible for an adequate cleanliness of all capture hardware components. Fin gerprint scanners SHALL be cleaned regularly to provide good probe images. 
+• for each capture attempt, detailing:
 
-- The fingerprint scanner SHALL be regularly calibrated (e.g. once a day), if the used fingerprint scanner tech nology requires such a calibration. The operator SHALL ensure that the sensor platen is clean before cali bration to reduce the risk of ghost images. 
+- whether this was an acceptable capture attempt (from the application software perspective, independent of the quality assessment)
 
-## 4.7.5.1.2 Environmental Requirements 
+• the duration of the capture attempt
 
-- The operator SHALL ensure that different environmental lighting conditions caused by direct or indirect sunlight and different seasons of the year SHALL NOT influence the scanner capture process. 
+- in case of an unacceptable capture attempt: the reason for rejecting this capture attempt and an error code detailing the reason for rejection (SHOULD be present when acceptableCapture is false, it SHALL be present when the rejection reason is "other")
 
-- Direct and cross irradiation of lighting on the sensor platen SHALL be avoided completely. 
+- For the best capture attempt, detailed quality information about the result SHALL be logged. For all other capture attempts detailed quality information, if calculated during the process, SHOULD be logged:
 
-## 4.8 FM Category User Interface 
+• information about the quality assessment software
 
-It is the task of the User Interface (UI) to display and visualise the respective information that is obtained from the underlying Function Modules. 
+• duration of quality assessment
 
-## 4.8.1 FM UI-FI-OP 
+• detailed quality values in the range 0-100
 
-This Function Module describes requirements for the user interface of the software displaying the result of the quality assessment and verification of facial images to the operator. 
+- fingerprint or slap code
 
-Federal Office for Information Security 
+- any error code in case of abnormal termination of the quality assessment
 
-49 
+• for the acquisition of slaps: finger classifier information, detailing:
 
-4 Function Modules 
+• information about the slap classifier algorithm
 
-## 4.8.1.1 Requirements 
+• information whether the classifier has been used in evaluation mode
 
-The following SHALL be shown to the operator for the enrolment: 
+- classification result
 
-- displaying of the current evaluated picture 
+• information about the configured threshold of the algorithm
 
-- displaying of all criteria evaluated with the current value and threshold as well as their relation: OK/NOK for every criterion 
+• uniqueness check information, detailing:
 
-- displaying of the summarised result OK/NOK for the current picture 
+<!-- page: 64 -->
 
-- provision of the veto power for the operator 
+• information about the uniqueness check algorithm
 
-   - enforcement of OK for obvious reasons (e.g. disability) 
+• the configured security level (only required, if known)
 
-   - enforcement of OK without obvious reasons 
+• information about potential duplicates including finger codes and detailed scoring information
 
-   - enforcement of NOK to overrule software based quality assessment 
+- any error code in case of abnormal termination of the uniqueness check
 
-The following SHALL be shown to operator for the verification: 
+• information about PAD data during the capture:
 
-- Visual feedback of the verification process SHALL be provided for the operator. At least both images (live and reference) and the (boolean) result of the verification SHALL be displayed to the operator. 
+• information about the PAD subsystem
 
-- If the verification fails, then the operator SHALL get access to at least one complete and coherent set of bio metric samples and verification results corresponding to a single verification attempt. For instance, in case of verification of a live-captured facial image against a facial image from chip (Data Group 2) and Central Identity Register (CIR), such a complete set would consist of the live-captured facial image, the facial image extracted from chip, the facial image stored in the CIR, and both corresponding verification results of the live-captured facial image against the facial image from chip and the CIR image. 
+• the overall PAD assessment result
 
-## 4.8.2 FM UI-FI-BSJ 
+- for each probe:
 
-This Function Module describes requirements for the user interface of facial image acquisition shown to the biometric subject. 
+- the PAD result
 
-## 4.8.2.1 Requirements 
+- detailed PAD quality values accompanied by identifiers, upper and lower value bounds and upper and lower threshold bounds
 
-In case the acquisition system is required by another[5] Function Module to have a feedback screen for the facial acquisition, the following requirements SHALL be fulfilled: 
+- an error code in case of abnormal termination of the fingerprint acquisition process
 
-- The acquisition system SHALL show a digital or physical mirror image to the biometric subject to guide it for the correct positioning in front of the camera. 
+• information about the user interface:
 
-- The acquisition system SHALL show user guidance information to help the biometric subject with the cor rect positioning in front of the camera when one of the following conditions is met: 
+- an indication of a displayed PAD alert if PAD was performed during the acquisition process, the PAD result was at least once detected and displayed to the operator during the acquisition process
 
-   - The biometric subject is too close to or too far away from the camera. 
+- an indication that a live feedback screen was available to the biometric subject if alive feedback screen was available to the biometric subject
 
-   - The biometric subject is too far left or right to the camera. 
+the vendor SHALL provide a detailed list of error codes used with complete semantic descriptions
 
-   - The biometric subject is too high or low and the camera is not able to compensate this with a vertical adjustment. 
+## 4.11.4 FM LOG-FP-GID
 
-   - The biometric subject is in too much movement. 
+This function block describes the requirements for the logging of fingerprint quality information data used within application for German Identity Documents.
 
-   - The biometric subject is not facing frontally to the camera. 
+### 4.11.4.1 Requirements
 
-   - The eyes of the biometric subject are closed. 
+#### 4.11.4.1.1 Central Reference Algorithms
 
-   - The mouth of the biometric subject is opened. 
+For the assessment of the fingerprint quality information data, the document producer SHALL apply a central reference quality algorithm to all incoming fingerprints. Alternative or additional reference algorithms (comparators or quality algorithms) MAY be defined by the technical responsible authority.
 
-   - Multiple faces were detected in front of the camera. 
+The output of the quality algorithm shall be encoded in XML according to the „fp-gid-eval“ record structure, according to » FM COD-ALL-GID.
 
-- 5 If no Function Module of the Application Profile to implement requires a feedback screen, there is no need to implement the requirements within this section. 
+#### 4.11.4.1.2 Collection of Data for the Central Statistics
 
-Federal Office for Information Security 
+The document producer is responsible for the data collection for the central statistics.
 
-50 
+The following data SHALL be collected from each application:
 
-4 Function Modules 
+• authority identification number
 
-## 4.8.2.2 Recommendations 
+- all quality information from the application according to »FM Category Logging, in particular
 
-- An indicator showing the capture status SHOULD be displayed to the biometric subject. 
+• information about the quality assessment software
 
-- Graphics (e.g. buttons or pictograms) SHOULD use a uniform colour palette without utilizing clashing co lours. 
+• duration of quality assessment
 
-## 4.8.3 FM UI-FP-OP 
+• detailed quality values in the range 0-100
 
-This Function Module describes requirements for the user interface of the software displaying the live feed back and results of the fingerprint acquisition, QA and control verification of fingerprint images to the ope rator. 
+- fingerprint or slap code
 
-## 4.8.3.1 Requirements 
+- any error code in case of abnormal termination of the quality assessment
 
-- The user interface SHALL signal which fingerprints are expected for the current slap or fingerprint acqui sition such that the operator can guide the biometric subject to place the correct fingers on the fingerprint scanner. 
+Additionally, the data of the reference algorithms, as described above, SHALL be stored in the central statistics.
 
-- Visual feedback of the fingerprint acquisition at least displaying of the final images SHALL be provided to the operator. 
+<!-- page: 65 -->
 
-- If a control verification or sequence check error occurs, the fingers involved in the unexpected successful comparisons SHALL be displayed to the operator and in case of a slap image only the affected finger(s) SHALL be marked in the displayed image. In case a control verification was attempted and no successful comparison occurred during the control verification, a warning SHALL be displayed to the operator that the control verification was not successful. 
+The storage scheme SHALL be devised by the given types of the corresponding XML encoding, it shall be able to reproduce the complete content of the originally received „fp-gid-eval“.
 
-- The segmented single fingerprints SHALL be visualised to the operator to identify potential failures in seg mentation. This can be realised by displaying the result containing up to ten segmented single fingerprints. In case the amount of captured fingerprints mismatches with the amount of expected fingers a warning SHALL be displayed to the operator. 
+## 4.11.4.1.3 Export of Data from the Central Statistics
 
-- If a slap acquisition is in place and a slap classifier is in use (and activated not only for evaluation purpose), a warning SHALL be displayed to the operator when the classification result mismatches with the expected slap of the current acquisition. 
+As an export format, the given „fp-gid-eval“ record structure, according to ▶FM Category Coding, sorted by authority identification number, SHALL be used.
 
-- If PAD was performed and a presentation attack was detected, a warning SHALL be displayed to the operator and displayed for each finger individually. An overall result SHALL also be displayed additionally. 
+## 4.11.4.1.4 Omission of Person-Related Data
 
-- The indication of the quality level SHALL be displayed to the operator. 
+No person-related data SHALL be saved for QA statistics.
 
-- The provision of the veto power for the operator SHALL be shown to the operator for the enrolment: 
+## 4.11.4.1.5 Storage Duration and Deletion of Data from the Central Statistics
 
-   - enforcement of OK for obvious reasons (e.g. disability) 
+The data of the central statistics SHALL be stored for a duration of 36 months. Data of the central statistics, which are older than 36 months, SHALL be deleted monthly.
 
-   - enforcement of OK without obvious reasons 
+# 4.11.5 FM LOG-FI-GENERIC
 
-   - enforcement of NOK to overrule software based quality assessment 
+This Function Module describes requirements and interfaces for the logging of information regarding facial images for all profiles.
 
-## 4.8.3.2 Recommendations 
+## 4.11.5.1 Requirements
 
-A live view from the fingerprint scanner SHOULD be displayed to the operator during the fingerprint acquisi tion. This also includes live information, e.g. about the correct positioning of fingers on the fingerprint scan ner or about the current quality level, that supports the operator guiding the biometric subject. 
+Within a transaction for each facial image used for enrolment / verification / identification, all available data items SHALL be collected
 
-The user interface SHOULD show a graphical representation of the fingerprints that are expected for the cur rent slap or fingerprint acquisition. 
+- name of the implemented application profile (e.g. BCL_ManualBorderControl) if suitable (for scheme version 4v7)
 
-## 4.8.4 FM UI-FP-BSJ 
+• the overall result for the acquisition process (for scheme version 4v7)
 
-This Function Module describes requirements for the user interface of the biometric subject for fingerprint acquisitions. 
+• the purpose of the acquisition (enrolment, identification, verification)
 
-## 4.8.4.1 Requirements 
+• start time of the facial acquisition process
 
-The following requirements SHALL be met for the user interface: 
+• end time of the facial acquisition process
 
-Federal Office for Information Security 
+• the time out if configured (for scheme version 4v7)
 
-51 
+- software used in this facial acquisition process
 
-4 Function Modules 
+• hardware used in this facial acquisition process
 
-- An indicator showing the capture status and an indication when the capture process has finished SHALL be displayed to the biometric subject. The capture status SHALL include: Where to place the fingers, an indication of the scanning process and the feedback in case of mispositioning of fingers. 
+• the source of the facial image under consideration
 
-- A visualization which fingerprint or hand to place on the sensor SHALL be given. 
+• the count of face captures performed
 
-If PAD was conducted: Neither the PAD result nor PAD score SHALL be displayed to the person whose finger prints are acquired. In a supervised acquisition scenario the process operator MAY be responsible for screen positioning, so that the PAD result or the PAD score is not displayed to the person whose fingerprints are acquired. 
+• for each face capture:
 
-## 4.8.4.2 Recommendations 
+- if a veto was put by the operator: the type of veto (OK/NOK)
 
-The following recommendations SHOULD be met for the user interface: 
+• the operation mode (if information is available)
 
-- Graphics (e.g. buttons or pictograms) SHOULD use a uniform colour palette without utilizing clashing co lours. 
+- the vertical position of the camera (if information is available, for scheme version 4v7)
 
-- The acquisition process SHOULD be displayed as real time feedback to the biometric subject (e.g. with the help of a feedback monitor). 
+- the illumination level (if information is available, for scheme version 4v7)
 
-## 4.9 FM Category Reference Storage 
+- the focus distance (if information is available, for scheme version 4v7)
 
-The objective of the Function Module Reference Storage (REF) is to store biometric data in a way that it can be used for reference purposes later on. 
+• for the selected capture, detailed quality information about the result, detailing:
 
-## 4.9.1 FM REF-FP-CHIP 
+• information about the quality assessment software
 
-This function block describes requirements how fingerprint images are stored as reference data in context of electronic chips. 
+• duration of quality assessment
 
-## 4.9.1.1 Requirements 
+• detailed quality values accompanied by:
 
-According to the ICAO document Doc 9303 the data is put on the chip. 
+<!-- page: 66 -->
 
-## 4.9.2 FM REF-FI-GID 
+- identifiers
 
-This function block describes requirements how facial images are stored as reference data in context of Ger man identity documents. 
+• upper and lower value bounds, if available
 
-## 4.9.2.1 Requirements on Facial Images for Local Reference Storages 
+• upper and lower threshold bounds, if available
 
-According to §21 [BIB_PassG] and §23 [BIB_PAuswG] the data SHALL be stored within the local reference storage. The image data SHALL be stored according to FM COM-FI-JPG. 
+- any error code in case of abnormal termination of the quality assessment
 
-## 4.9.3 FM REF-FI-CHIP 
+• information about PAD data during the capture:
 
-This function block describes requirements how facial images are stored as reference data in context of elec tronic chips. 
+• information about the PAD subsystem
 
-## 4.9.3.1 Requirements on Chip Facial Images 
+• the overall PAD assessment result
 
-According to the [BIB_ICAO_9303] and the FM COM-FI-JP2 the data SHALL be put on the chip. 
+- for each probe:
 
-## 4.10 FM Category Biometric Comparison 
+- the PAD result
 
-The Function Module Biometric Comparison (CMP) encloses the mechanisms and algorithms to verify or identify an identity based on a 1:1 or 1: _n_ biometric comparison between reference data and a current biometric probe (usually a live presented image) regardless of where the reference is stored (e.g. passport, identity card, Automated Biometric Identification System (ABIS), database, ...). 
+- detailed PAD quality values accompanied by identifiers, upper and lower value bounds and upper and lower threshold bounds
 
-It is RECOMMENDED that the verifications conducted during sequence checks comply with this FM. 
+• information about the user interface:
 
-Federal Office for Information Security 
+- an indication of a displayed PAD alert if PAD was performed during the acquisition process, the PAD result was at least once detected and displayed to the operator during the acquisition process
 
-52 
+- an indication that a live feedback screen was available to the biometric subject if a live feedback screen was available to the biometric subject
 
-4 Function Modules 
+- an error code in case of abnormal termination of the facial acquisition process
 
-## 4.10.1 FM CMP-FP-VER 
+the vendor SHALL provide a detailed list of error codes used with complete semantic descriptions
 
-This Function Module contains requirements for the verification of an identity in relation to stored reference fingerprint images. 
+## 4.11.6 FM LOG-FI-GID
 
-## 4.10.1.1 Requirements 
+This function block describes the best practice for the logging of photo quality information data used during application for German Identity Documents.
 
-## 4.10.1.1.1 Requirements on the Algorithm Performance 
+### 4.11.6.1 Requirements
 
-The following requirements SHALL be met for a fingerprint verification algorithm: 
+#### 4.11.6.1.1 Central Reference Algorithms
 
-- The fingerprint verification algorithm has to be configured at a security level (threshold) guaranteeing a false-match-rate (FMR) of 0.1 % (1:1000) in conjunction with a false-non-match-rate (FNMR) less than 2 %. 
+For the assessment of the photo quality information data, the document producer SHALL apply a central reference quality algorithm to all incoming facial images. Alternative or additional reference algorithms (comparators or quality algorithms) MAY be defined by the technical responsible authority.
 
-- The threshold SHALL be configurable to allow for stricter settings when necessary. 
+The output of the quality algorithm SHALL be encoded in XML according to the „ph-gid-eval“ record structure, according to »FM COD-ALL-GID.
 
-- Furthermore, the overall system has to be calibrated for the security level set within this specific scenario of verification. The vendor of the verification algorithm has to provide calibration data based on the actual verification performance. 
+#### 4.11.6.1.2 Collection of Data for the Central Statistics
 
-- The output of the algorithm SHALL be a comparison score[6] and the result of the verification (the achieved FMR and an indication whether the threshold has been reached) depending on the chosen security level (threshold) of the algorithm. 
+The document producer is responsible for the data collection for the central statistics.
 
-To ensure the validity of proclaimed values, a vendor SHALL provide test results that support the designated claim. The following requirements apply to those test results: 
+The following SHALL be collected from each application.
 
-- The vendor SHALL provide a Detection Error Trade-Off (DET) curve of the algorithm performance. 
+• authority identification number
 
-- Such performance SHALL be on the basis of images of comparable characteristic (e.g. images in size and resolution and pose variation of a typical ePassport deployment). 
+- all quality information from the application, in particular
 
-## 4.10.1.1.2 Requirements on the System Performance 
+• information about the quality assessment software
 
-The following requirements SHALL be met for the system performance (including failure to enrol (FTE)) and failure to aquire (FTA) rates): 
+• duration of quality assessment
 
-The false reject rate (FRR) SHALL be less than 4 % at a false accept rate (FAR) of 0.1 %. 
+• detailed quality values accompanied by
 
-## 4.11 FM Category Logging 
+- identifiers
 
-The Function Module Logging (LOG) contains logging requirements. The requirements of this chapter and the requirements of the schema of information to log apply both. 
+• upper and lower value bounds
 
-## 4.11.1 FM LOG-ALL-GENERIC 
+• upper and lower threshold bounds
 
-The Function Module Logging contains requirements as to which data has to be logged for a specific appli cation. 
+- any error code in case of abnormal termination of the quality assessment
 
-## 4.11.1.1 Requirements 
+<!-- page: 67 -->
 
-- A transaction SHALL cover all information concerning one single biometric subject. Created IDs (except the transaction UUID) only need to be unique locally within one transaction, as usually only one transaction is stored per XML-file. However, for scenarios where multiple transactions are collected within one XMLfile, the created IDs SHALL be unique globally. 
+Additionally, the data of the reference algorithms, as described above, SHALL be stored in the central statistics.
 
-- During the biometric process all available data SHALL be gathered / created by the application. 
+The output of the quality algorithm SHALL be encoded in XML according to the „ph-gid-eval“ record structure, according to ▶FM COD-ALL-GID.
 
-- generic process information: 
+## 4.11.6.1.3 Export of Data from the Central Statistics
 
-> 6 Typically a vendor-specific uncalibrated raw score 
+As an export format, the given „ph-gid-eval“ record structure according to ▶FM COD-ALL-GID, sorted by authority identification number, SHALL be used.
 
-Federal Office for Information Security 
+## 4.11.6.1.4 Omission of Person-Related Data
 
-53 
+No person-related data SHALL be saved for QA statistics.
 
-4 Function Modules 
+## 4.11.6.1.5 Storage Duration and Deletion of Data from the Central Statistics
 
-   - name of the implemented application profile (e.g. BCL_ManualBorderControl) if suitable (for scheme version 4v7) 
+The data of the central statistics SHALL be stored for a duration of 36 months. Data of the central statistics, which are older than 36 months, SHALL be deleted monthly.
 
-   - a globally unique Transaction ID conforming to [BIB_RFC4122] Version 1 UUID specification 
+# 4.12 FM Category Coding
 
-   - global start time of the transaction (timestamp of the beginning of the biometric process as defined by the application profile[7] ) 
+This Function Module Coding (COD) contains the procedures to encode quality data as well as biometric data in defined formats. Interoperability is provided by means of standard compliant coding.
 
-   - global end time of the transaction (timestamp of the end of the biometric process as defined by the ap plication profile) 
+## 4.12.1 FM COD-ALL-GID
 
-   - fully qualified host name (or if not available any other locally unique identifier serving as host name) of the station 
+This function block describes requirements and interfaces for the overall coding of biometric data used within the context of the German Identity Documents.
 
-   - type of station (e.g. stationary/mobile) 
+### 4.12.1.1 Requirements
 
-   - location of station (The exact semantic of this value is profile-dependent. See the specific profile for a refined definition.) 
+- The logging data as defined by the ▶Section 4.11 SHALL be encoded as XML according to the schema definition as gid-app element. The XML encoding is defined by the XML schema definition in the file "gid4v6.xsd" and referenced schema files. Note that the corresponding XML schemata are always published together with the Technical Guideline (TR) and can be obtained from the same location.
 
-   - the software used in this transaction (biometric component), at least with the following identifiers 
+- Optional attributes and elements of the schema SHALL be considered as far as possible (e.g. error codes only need to be logged, in case an error occurred; an acquisition element is only required, in case an acquisition process has at least been started).
 
-      - vendor name 
+- All log data SHALL be encoded as far as it is available throughout the acquisition process (e.g. fingerprint quality data is encoded if and only if fingerprint capture was performed).
 
-      - software name 
+- The biometric data containers SHALL be embedded in the XML log (Record element).
 
-      - version number (Using a version numbering scheme which allows for proper lexicographic ordering is highly recommended) 
+## 4.12.2 FM COD-FP-GID
 
-      - optional configuration information 
+This function block describes requirements and interfaces for the coding of fingerprint images used for application of German Identity Documents.
 
-   - error code (optional) detailing any abnormal termination of the process 
+### 4.12.2.1 Requirements
 
-   - a transaction reference if this transaction is dependent or derived from another transaction (reference to Transaction ID) 
+The biometric data (zero, one or two fingers) SHALL be coded as a Biometric Information Template (BIT) according to [BIB_ISO_19785-3]. The BIT SHALL contain at least the fields header version, Biometric Data Block (BDB) Format Owner, BDB Format Type, BDB Biometric Type, and BDB Biometric Subtype in the header and BDB data according to [BIB_ISO_FINGER]. The field for finger image quality information defined in [ISO_FINGER] SHALL be occupied with the result of the quality evaluation algorithm (of the selected fingerprint). The BIT SHALL be encoded Base64 and stored in the output XML data.
 
-- information about any identification processes performed during this transaction: 
+Note, it SHALL be the task of the document producer to combine the BIT into the data group 3 according to [BIB_ICAO_9303].
 
-   - start time of the identification process (i.e. beginning of capturing biometric data) 
+<!-- page: 68 -->
 
-   - submit time of the identification process (i.e. when the captured data is submitted to the backend system for identification) 
+# 4.12.2.2 Working Example
 
-   - end time of the identification process (i.e. when the results from the backend system are available or the process terminated with a timeout) 
+This working example (▶Table 4.8) gives an overview how a WSQ image (containing the finger image) MAY be extracted by the application from the BIT. The BIT is composed of the Biometric Header Template (BHT) and the BDB containing the general record header, the finger image header record, and the finger image data. In the example "??" is representing a placeholder for a byte and «WSQ» is representing a placeholder for the actual fingerprint image).
 
-   - a list of modalities used for identification 
+<table><tr><td>Tag</td><td>Length</td><td colspan="5">Value</td></tr><tr><td>7F60</td><td>var.</td><td colspan="5">BIT</td></tr><tr><td></td><td></td><td>Tag</td><td>Length</td><td colspan="3">Value</td></tr><tr><td></td><td></td><td>A1</td><td>var.</td><td colspan="3">Biometric Header Template</td></tr><tr><td></td><td></td><td></td><td></td><td>Tag</td><td>Length</td><td>Value</td></tr><tr><td></td><td></td><td></td><td></td><td>80</td><td>02</td><td>0101CBEFF_patron_header_version</td></tr><tr><td></td><td></td><td></td><td></td><td>81</td><td>01</td><td>08CBEFF_BDB_biometric_type</td></tr><tr><td></td><td></td><td></td><td></td><td>82</td><td>01</td><td>??CBEFF_BDB_biometric_subtype</td></tr><tr><td></td><td></td><td></td><td></td><td>87</td><td>02</td><td>0101CBEFF_BDB_format_owner (ISO/IEC JTC 1 SC 37-Biometrics)</td></tr><tr><td></td><td></td><td></td><td></td><td>88</td><td>02</td><td>0007CBEFF_BDB_format_type (ISO/IEC JTC 1 SC 37-Biometrics)</td></tr><tr><td></td><td></td><td></td><td>Tag</td><td>Length</td><td colspan="2">Value</td></tr><tr><td></td><td></td><td></td><td>5F2E</td><td>var.</td><td colspan="2">CBEFF BDB</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td colspan="2">General Record Header</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td colspan="2">46495200Format Identifier (Finger Image Record (FIR))</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td colspan="2">30313000Version Number (&quot;010&quot;)</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td colspan="2">32+ 1 * (14 bytes + Data length)Record Length (6 bytes)</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td colspan="2">???Capture device ID (2 bytes, Vendor specified)</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td colspan="2">001F (Level 31) or 0029 (Level 41)Image Acquisition Level</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td colspan="2">01Number of fingers</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td colspan="2">01Scale units</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td colspan="2">01F4Scan resolution (horizontal) (500ppi)</td></tr></table>
 
-   - the result of the identification 
+<!-- page: 69 -->
 
-   - the count of candidates available 
+<table><tr><td>Tag</td><td>Length</td><td colspan="5">Value</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>01F4Scan resolution (vertical) (500ppi)</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>01F4Image resolution (horizontal)</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>01F4Image resolution (vertical)</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>08Pixel depth</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>02Image compression algorithm (WSQ)</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>0000Reserved</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>Finger Image Header Record</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>???????Length of finger data block</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>07Finger position (e.g. left index finger)</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>01Count of views</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>01View number</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>??Finger image quality</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>00Impression type</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>???Horizontal line length</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>???Vertical line length</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>00Reserved</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>Finger Image Data</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
 
-   - for each candidate: 
+Table 4.8 Example for a Data Element containing a WSQ Image
 
-      - the rank of the candidate 
+As an example the following BIT in hexadecimal representation is presumed (representing a placeholder with variable length, ?? representing a placeholder for a byte, and WSQ representing a placeholder for the actual fingerprint image):
 
-      - score and threshold information 
+7F 60 $S A1 $S 80 02 01 01 81 01 08 82 01 ?? 87 02 01 01 88 02 00 07 5F 2E 46 49 52 00 30 31 30 00 ?? ?? ?? ?? ?? ?? ?? ?? ?? 00 1F 01 01 01 F4 01 F4 01 F4 01 F4 08 02 00 00 ?? ?? ?? ?? 07 01 01 ?? 00 ?? ?? ?? ?? ?? 00 WSQ
 
-   - an error code in case of abnormal termination of the identification process 
+<!-- page: 70 -->
 
-- information about any enrolment processes performed during this transaction: 
+# 4.12.2.2.1 Requirements on XML Encoding
 
-> 7 For example this may be the moment in time when the operator has started the process by clicking on "start acquisition". 
+The following section specifies requirements for data coding for the purpose of sending the fingerprint images to the document producer.
 
-Federal Office for Information Security 
+- The XML-element FingerAcquisition SHALL occur at least once for applicants older than 6 years applying for:
 
-54 
+- Residence Permit.
 
-4 Function Modules 
+- Passport.
 
-   - start time of the enrolment process (i.e. beginning of capturing biometric data) 
+• Identity Card (from 2. August 2021).
 
-   - optional submit time of the enrolment process (i.e. when the captured data is submitted to the backend for identification). This element SHALL be present in cases where the central system replies directly with enrolment status information. 
+- The XML-element FingerAcquisition SHALL NOT occur for applicants younger than 6 years.
 
-   - end time of the enrolment process (e.g. when the process terminated with a timeout) 
+- The XML-element FingerAcquisition/Records MAY be missing e.g. if fingers are physically impossible to acquire.
 
-   - a list of modalities used for enrolment 
+- The XML-element FingerAcquisition/Records SHALL occur at maximum once in one of the FingerAcquisition XML-elements.
 
-   - the enrolment status (i.e. whether the subject was enrolled successfully) 
+- The XML-element FingerAcquisition/Records/XMLRecord SHALL NOT be used.
 
-   - an error code in case of abnormal termination of the enrolment process 
+- The XML-element FingerAcquisition/Records/Record SHALL occur at least once and at maximum two times.
 
-   - information about any control verifications performed during enrolment 
+- The XML-attribute FingerAcquisition/Records/Record/@type SHALL be icao-cbeff-bit-bdb-19794-4
 
-- information about any verification processes performed during this transaction 
+- The XML-element FingerAcquisition/Records/Record/Data SHALL occur exactly once per record.
 
-   - start time of the verification process (i.e. beginning of capturing biometric data) 
+# 4.12.3 FM COD-FI-GENERIC
 
-   - end time of the verification process 
+This function block describes requirements for the coding used during the acquisition process of facial images.
 
-   - information about the references used for this verification processes (image type, position codes) 
+## 4.12.3.1 Requirements
 
-   - the verification result 
+All results of the acquisition process SHALL be encoded in XML as FaceAcquisition.
 
-   - for each verification: 
+The XML encoding is defined by the XML schema definition in biotypes4v7.xsd for volumes BCL and IMA or biotypes4v6.xsd.
 
-      - the verification result 
+# 4.12.4 FM COD-FI-GID
 
-      - for each comparison: the result of the comparison, the duration of the comparison process, detailed scoring and threshold information and an error code in case of abnormal termination of the compa rison process 
+This function block describes requirements and interfaces for the coding of facial images used for application of German Identity Documents.
 
-      - an error code in case of abnormal termination of the verification process 
+## 4.12.4.1 Requirements on Chip Facial Images
 
-- information about the records collected in this transaction: 
+The biometric data (face) SHALL be coded as a BIT according to [BIB_ISO_19785-3]. The BIT SHALL contain at least the fields header version, BDB Format Owner, BDB Format Type, BDB Biometric Type, and BDB Biometric Subtype in the header and BDB data according to [BIB_ISO_FACE] containing a Full Frontal JPEG 2000 image, refer to ▶FM Category Compression. The BIT SHALL be encoded Base64 and stored in the output XML data.
 
-   - unique ID of record 
+## 4.12.4.2 Requirements on Facial Images for Local Reference Storage
 
-   - size of record 
+The biometric data (facial image) SHALL be encoded as JPG image, refer to ▶FM Category Compression.
 
-   - type of record (encoding format) 
+## 4.12.4.3 Requirements on XML Encoding
 
-   - purpose of the record (enrolment, identification, verification) 
+The following section specifies requirements for data coding for the purpose of sending the facial image to the document producer.
 
-The vendor SHALL provide a detailed list of error codes used with complete semantic descriptions. 
+- The XML-element FaceAcquisition SHALL occurs once.
 
-## 4.11.2 FM LOG-ALL-GID 
+- The XML-element FaceAcquisition/Records SHALL occur once.
 
-This Function Module block describes additional requirements and interfaces for the logging of process in formation for the application of German Identity Documents. 
+- The XML-element FaceAcquisition/Records/XMLRecord SHALL NOT be used.
 
-## 4.11.2.1 Requirements 
+<!-- page: 71 -->
 
-The following additional data SHALL be gathered during the biometric process: 
+- The XML-element FaceAcquisition/Records/Record SHALL occur once.
 
-- Information whether fingerprint are legally allowed to be captured (i.e. person not under age) 
+- The XML-element FaceAcquisition/Records/Record/@type SHALL be icao-cbeff-bit-bdb-19794-5.
 
-- Information about the applicant’s choice of not including fingerprints in the document 
+- The XML-element FaceAcquisition/Records/Record/Data SHALL occur once.
 
-The location shall be logged by the “Behördenkennziffer” (BHKZ). 
+## 4.13 FM Category Evaluation
 
-## 4.11.3 FM LOG-FP-GENERIC 
+This Function Module Evaluation contains methods and interfaces which are used in the scope of evaluation based on the specified log data of this Technical Guideline.
 
-This Function Module describes requirements and interfaces for the logging of information regarding finger print images for all profiles. 
+### 4.13.1 FM EVA-ALL-GENERIC
 
-## 4.11.3.1 Requirements 
+This Function Module defines general requirements for evaluations realized by plots, graphics and tables.
 
-Within a transaction for each set of fingerprints used for enrolment / verification / identification, all available data items SHALL be collected 
+#### 4.13.1.1 Requirements
 
-Federal Office for Information Security 
+The general requirements for plots, graphics, tables etc. defined in this module SHALL apply for all evaluations if not overruled by evaluation specific requirements.
 
-55 
+#### 4.13.1.2 Representation of Component Information
 
-4 Function Modules 
+If an evaluation specification requires to use information of an XML-element of type type.component, e.g. for a software or hardware, a string concatenation of its child elements Vendor, Name, Version and FirmwareVersion SHALL be used to represent the XML-element of type type.component. If a child element is empty, this child element SHALL be excluded from the string representation.
 
-- name of the implemented application profile (e.g. BCL_ManualBorderControl) if suitable (for scheme ver sion 4v7) 
+If the child element ConfigurationInformation is used for the application, the configuration information SHALL be added to the string representation if reasonable for the specific evaluation e.g. if the configuration parameter may influence the aspects addressed by the specific evaluation.
 
-- the purpose of the acquisition (enrolment, identification, verification) 
+The elements of the string representation SHALL be separated by “,”.
 
-- the overall result for the acquisition process (for scheme version 4v7) 
+#### 4.13.1.3 Number and Date Formatting
 
-- start time of the fingerprint acquisition process 
+The following applies for all numbers in plots, graphics and tables:
 
-- end time of the fingerprint acquisition process 
+- The “.” or a blank SHALL be used as thousands separator.
 
-- the time out if configured (for scheme version 4v7) 
+- The “,” SHALL be used as decimal separator.
 
-- software components used in this fingerprint acquisition process 
+- Small numerics, i.e. smaller than $10^{-4}$, SHOULD be denoted in scientific notation e.g. $5, 34 \cdot 10^{-7}$.
 
-- hardware components used in this fingerprint acquisition process 
+- Large numerics, i.e. bigger than $10^{6}$, SHOULD be denoted in scientific notation or by reasonable abbreviations e.g. “M” for million.
 
-- the finger capture mode (plain, rolled, contactless) 
+• Decimal fractions SHOULD be rounded to not more than two digits.
 
-- information about missing fingers (in relation to the requirement of the profile) 
+• Relative frequencies SHALL be noted as decimal.
 
-- information for each capture process for a dedicated fingerprint of the slap, detailing: 
+The following applies for all numbers in tables:
 
-   - fingerprint or slap code 
+Leading zeros in the table body's cells SHOULD be omitted for decimal fractions e.g. “.34” instead of “0.34”.
 
-   - duration of the capture 
+The following applies for all dates in plots, graphics and tables:
 
-   - information whether this capture satisfies the quality requirements of the profile 
+- The order of date components SHALL be (year, month, day). Note, that not all components are required.
 
-   - count of single capture attempts performed for this fingerprint of the slap 
+• Day, month and year components SHALL be numeric.
 
-   - the capture number of the selected fingerprint or slap in case of multiple acquisitions 
+- The “.” SHALL be used as separator between numeric components.
 
-   - results from the control verification process for each finger (when comparing a rolled image against a finger extracted from a control slap) 
+- Leading zeros SHALL be used to fill up numeric months and days to two digits.
 
-   - reference to the selected probe 
+- Years SHALL be presented by four digits.
 
-   - for each capture attempt, detailing: 
+#### 4.13.1.4 Use of Colours
 
-      - whether this was an acceptable capture attempt (from the application software perspective, indepen dent of the quality assessment) 
+The following requirements apply for colours used in plots and graphics:
 
-      - the duration of the capture attempt 
+<!-- page: 72 -->
 
-      - in case of an unacceptable capture attempt: the reason for rejecting this capture attempt and an error code detailing the reason for rejection (SHOULD be present when acceptableCapture is false, it SHALL be present when the rejection reason is "other") 
+- The used colours SALL be consistent over all plots and graphics generated. Colours SHALL be consistent over variable types, i.e. the same colour schema SHALL be used for the same variable type in different plots and graphics.
 
-- For the best capture attempt, detailed quality information about the result SHALL be logged. For all other capture attempts detailed quality information, if calculated during the process, SHOULD be logged: 
+- Colours commonly connoted with specific attributes SHALL be used only in coherence to the coloured object's meaning e.g. a plot or graphic object indicating an error fraction SHALL NOT be coloured green.
 
-   - information about the quality assessment software 
+- If no need to use more than one colour in a plot or graphic, e.g. to distinguish different types of plot elements by colour or to emphasis the denotation of an element by colour, the default colour SHOULD be black.
 
-   - duration of quality assessment 
+If more than one colour is used in a plot, a meaningful legend SHALL explain the applied colour schema.
 
-   - detailed quality values in the range 0-100 
+Two RECOMMENDED colour palettes for e.g. line colours or stacked bar plot partitions are given in ▶Table 4.9.
 
-   - fingerprint or slap code 
+<table><tr><td>Palette 1 Hex Colour Codes</td><td>Palette 2 RGB Colour Codes</td></tr><tr><td>#3E647D</td><td>255, 200, 25</td></tr><tr><td>#7B92A8</td><td>242, 133, 2</td></tr><tr><td>#82C0E9</td><td>196, 0, 70</td></tr><tr><td>#2D6D66</td><td>137, 13, 72</td></tr><tr><td>#BFA19C</td><td>0, 184, 242</td></tr><tr><td>#008BBC</td><td>7, 120, 165</td></tr><tr><td>#97B6B0</td><td>0, 79,128</td></tr><tr><td>#D7D29E</td><td>116, 185, 23</td></tr><tr><td>#1A476F</td><td>35, 97, 78</td></tr><tr><td>#90353B</td><td>107, 117, 129</td></tr><tr><td>#9C8847</td><td></td></tr><tr><td>#938DD2</td><td></td></tr><tr><td>#6E8E84</td><td></td></tr><tr><td>#C10534</td><td></td></tr><tr><td>#CAC27E</td><td></td></tr></table>
 
-   - any error code in case of abnormal termination of the quality assessment 
+Table 4.9 Recommended Colour Palettes
 
-- for the acquisition of slaps: finger classifier information, detailing: 
+## 4.13.1.5 Definitions of Terms
 
-   - information about the slap classifier algorithm 
+The term "Geographic Region" SHALL be defined according to [BIB_UN REGIO].
 
-   - information whether the classifier has been used in evaluation mode 
+## 4.13.1.6 Trimmed Values
 
-   - classification result 
+For trimming of values the following applies:
 
-   - information about the configured threshold of the algorithm 
+- Trimming of values SHALL only be allowed for input variables of plots and graphics to e.g. remove outliers.
 
-- uniqueness check information, detailing: 
+- Trimming of values SHALL NOT be allowed for any kind of variables in table presentation, especially in lookup tables.
 
-Federal Office for Information Security 
+- In case plot input variables have been trimmed, the trimming method and parameters as well as the number of excluded observation SHALL be denoted as remark at the resulting plot or graphic.
 
-56 
+- Trimming in context of this document refers to omitting the visualisation of the trimmed data e.g. for a box plot, the median and quartiles of the box SHALL still be calculated based on the total data but not on the trimmed data. However, the trimmed data points SHALL NOT be depicted in the box plot as outliers.
 
-4 Function Modules 
+## 4.13.1.7 Plots, Graphics and Table in General
 
-   - information about the uniqueness check algorithm 
+The following applies for all plots, graphics and tables:
 
-   - the configured security level (only required, if known) 
+- An explanatory description for each plot, graphic and table SHALL be given within a generated report.
 
-   - information about potential duplicates including finger codes and detailed scoring information 
+<!-- page: 73 -->
 
-   - any error code in case of abnormal termination of the uniqueness check 
+• Every plot, graphic or table SHALL have a meaningful caption or heading.
 
-- information about PAD data during the capture: 
+- If finger codes are used, they SHALL be explained at the plot, graphic or table e.g. by a label or footnote.
 
-   - information about the PAD subsystem 
+- The units of axis, cell values and other metrics SHALL be denoted either at each value or annotated as e.g. footnote or label of axis, rows, columns.
 
-   - the overall PAD assessment result 
+## 4.13.1.8 Plots and Graphics in General
 
-   - for each probe: 
+The following applies for all plots and graphics:
 
-      - the PAD result 
+• Every axis of a plot or graphic SHALL have a meaningful labelling.
 
-      - detailed PAD quality values accompanied by identifiers, upper and lower value bounds and upper and lower threshold bounds 
+- If not specifically defined by the plot definition, plot axis and their labels SHALL be scaled and chosen meaningfully.
 
-- an error code in case of abnormal termination of the fingerprint acquisition process 
+- Every plot with multiple colours or other means of coding to distinguish elements SHALL have a meaningful legend explaining the coding.
 
-- information about the user interface: 
+- If an axis range is defined on an interval, e.g. [0,1] or [0,100], the respective axis SHALL be scaled for the full interval e.g. quality scores (0 to 100) or relative frequencies (0 to 1).
 
-   - an indication of a displayed PAD alert if PAD was performed during the acquisition process, the PAD result was at least once detected and displayed to the operator during the acquisition process 
+## 4.13.1.9 Plots and Graphic Types
 
-   - an indication that a live feedback screen was available to the biometric subject if alive feedback screen was available to the biometric subject 
+The following plot and graphic types MAY be used by evaluation modules. The subsequent general plot and graphic requirement applies if not otherwise specified by the specific evaluation.
 
-the vendor SHALL provide a detailed list of error codes used with complete semantic descriptions 
+### 4.13.1.9.1 Pie Charts
 
-## 4.11.4 FM LOG-FP-GID 
+It is RECOMMENDED to use stacked bar plots instead of pie charts.
 
-This function block describes the requirements for the logging of fingerprint quality information data used within application for German Identity Documents. 
+### 4.13.1.9.2 Heat Map
 
-## 4.11.4.1 Requirements 
+A heat map depicts the values of a matrix by colours. Thereby, the following applies:
 
-## 4.11.4.1.1 Central Reference Algorithms 
+The matrix cell values SHALL be mapped to a colour via two steps. Step 1 SHALL map every cell value to a value in the range [0,1]. Step 2 SHALL map every value within the range [0,1] to a heat colour. The exact computation SHALL be conducted in the following way:
 
-For the assessment of the fingerprint quality information data, the document producer SHALL apply a cen tral reference quality algorithm to all incoming fingerprints. Alternative or additional reference algorithms (comparators or quality algorithms) MAY be defined by the technical responsible authority. 
+- Step 0
 
-The output of the quality algorithm shall be encoded in XML according to the „fp-gid-eval“ record structure, according to FM COD-ALL-GID. 
+- If negative cell values are given in the relevant matrix, Step 0 SHALL be executed before the other Steps 1 and 2.
 
-## 4.11.4.1.2 Collection of Data for the Central Statistics 
+- Step 0 SHALL subtract from every cell value the minimum value of the column (case 1), the row (case 2) or of the whole matrix (case 3). In this way all values are mapped to non-negative numbers. Then all the other computations SHALL build on the non-negative cell values.
 
-The document producer is responsible for the data collection for the central statistics. 
+- Step 1
 
-The following data SHALL be collected from each application: 
+- The matrix SHALL depict the values of the cells relatively to a given maximum value. Three types of modalities are possible: The cell values colours can orientate on
 
-- authority identification number 
+• the maximum value in their column (case 1) or
 
-- all quality information from the application according to FM Category Logging, in particular 
+• the maximum value in their row (case 2) or
 
-   - information about the quality assessment software 
+• the maximum value of the entire matrix (case 3).
 
-   - duration of quality assessment 
+- Which of the possible cases SHALL be considered is defined in the specifications of this Technical Guideline for the respective heat map by the "Colour" attribute. It SHALL be visible to the viewer of heat map if the maximum of the columns, the rows or the entire table is considered. This can be done by a legend to the plot or a footnote.
 
-   - detailed quality values in the range 0-100 
+• Every cell value SHALL be divided by ...
 
-   - fingerprint or slap code 
+<!-- page: 74 -->
 
-   - any error code in case of abnormal termination of the quality assessment 
+• the maximal value of the column (case 1)
 
-Additionally, the data of the reference algorithms, as described above, SHALL be stored in the central statistics. 
+• the maximal value of the row (case 2)
 
-Federal Office for Information Security 
+• the maximal value of the hole matrix (case 3)
 
-57 
+- In this way every cell SHALL be mapped to a value in the range [0,1]. Every maximal value SHALL be mapped to the value 1. Please note that this computation SHALL only be used to compute the heat map colour and SHALL NOT be used to label the cells itself (except for the case that it is the same value).
 
-4 Function Modules 
+- Step 2: The values derived in Step 1 SHALL be mapped to a colour following the mapping defined in ▶Table 4.10. Every maximal value of the column (case 1), of the row (case 2) or of the entire matrix (case 3) SHALL be coloured in #FF0000. Note, multiple maxima MAY be possible.
 
-The storage scheme SHALL be devised by the given types of the corresponding XML encoding, it shall be able to reproduce the complete content of the originally received „fp-gid-eval“. 
+<table><tr><td>ID</td><td>Value Interval</td><td>Corresponding Colour of the Heat Map Cell</td></tr><tr><td>1</td><td>[0, 0.05]</td><td>#FFFFFF6</td></tr><tr><td>2</td><td>(0.05, 0.1]</td><td>#FFFFFF3</td></tr><tr><td>3</td><td>(0.1, 0.15]</td><td>#FFFFFF80</td></tr><tr><td>4</td><td>(0.15, 0.2]</td><td>#FFFFFF4D</td></tr><tr><td>5</td><td>(0.2, 0.25]</td><td>#FFFFFF19</td></tr><tr><td>6</td><td>(0.25, 0.3]</td><td>#FFFFFF00</td></tr><tr><td>7</td><td>(0.3, 0.35]</td><td>#FFED00</td></tr><tr><td>8</td><td>(0.35, 0.4]</td><td>#FFDB00</td></tr><tr><td>9</td><td>(0.4, 0.45]</td><td>#FFC800</td></tr><tr><td>10</td><td>(0.45, 0.5]</td><td>#FFB600</td></tr><tr><td>11</td><td>(0.5, 0.55]</td><td>#FFA400</td></tr><tr><td>12</td><td>(0.55, 0.6]</td><td>#FF9200</td></tr><tr><td>13</td><td>(0.6, 0.65]</td><td>#FF8000</td></tr><tr><td>14</td><td>(0.65, 0.7]</td><td>#FF6D00</td></tr><tr><td>15</td><td>(0.7, 0.75]</td><td>#FF5B00</td></tr><tr><td>16</td><td>(0.75, 0.8]</td><td>#FF4900</td></tr><tr><td>17</td><td>(0.8, 0.85]</td><td>#FF3700</td></tr><tr><td>18</td><td>(0.85, 0.9]</td><td>#FF2400</td></tr><tr><td>19</td><td>(0.9, 0.95]</td><td>#FF1200</td></tr><tr><td>20</td><td>(0.95, 1]</td><td>#FF0000</td></tr></table>
 
-## 4.11.4.1.3 Export of Data from the Central Statistics 
+Table 4.10 Heat Map Colours
 
-As an export format, the given „fp-gid-eval“ record structure, according to FM Category Coding, sorted by authority identification number, SHALL be used. 
+An exemplary heat map is depicted in ▶Figure 4.1. In this example the colours of the cells are derived relatively to the maximum value of the matrix (case 3) which occurs in the fourth row and the fourth column of the matrix.
 
-## 4.11.4.1.4 Omission of Person-Related Data 
+<!-- page: 75 -->
 
-No person-related data SHALL be saved for QA statistics. 
+<table><tr><td rowspan="2">Var2</td><td colspan="8">Var1</td></tr><tr><td>val1</td><td>val2</td><td>val3</td><td>val4</td><td>val5</td><td>val6</td><td>val7</td><td></td></tr><tr><td>val1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>val2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>val3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>val4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>val5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>val6</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>val7</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
 
-## 4.11.4.1.5 Storage Duration and Deletion of Data from the Central Statistics 
+Figure 4.1. Example Heat Map
 
-The data of the central statistics SHALL be stored for a duration of 36 months. Data of the central statistics, which are older than 36 months, SHALL be deleted monthly. 
+# 4.13.1.9.3 Box Plot
 
-## 4.11.5 FM LOG-FI-GENERIC 
+A box plot depicts distributions by central distribution metrics. Thereby, the following applies:
 
-This Function Module describes requirements and interfaces for the logging of information regarding facial images for all profiles. 
+- The lower whisker SHALL be at maximum within a 1.5 inter quartile range from the lowest quartile and the higher whisker shall be within a 1.5 inter quartile range from the highest quartile.
 
-## 4.11.5.1 Requirements 
+- Outliers SHOULD be depicted as black filled dots with 33% transparency.
 
-Within a transaction for each facial image used for enrolment / verification / identification, all available data items SHALL be collected 
+An exemplary box plot is depicted in ▶Figure 4.2.
 
-- name of the implemented application profile (e.g. BCL_ManualBorderControl) if suitable (for scheme ver sion 4v7) 
+<!-- page: 76 -->
 
-- the overall result for the acquisition process (for scheme version 4v7) 
+![Figure](images/image_000032_acb37ddc35fe6895.png)
 
-- the purpose of the acquisition (enrolment, identification, verification) 
+# 4.13.1.9.4 Scatter Plot
 
-- start time of the facial acquisition process 
+A scatter plot depicts two dimensional data points on an X- and Y-axis. Thereby, the following applies: Data points SHALL be depicted as filled dots with 33% transparency.
 
-- end time of the facial acquisition process 
+An exemplary scatter plot is depicted in ▶Figure 4.3.
 
-- the time out if configured (for scheme version 4v7) 
+<!-- page: 77 -->
 
-- software used in this facial acquisition process 
+# 4.13.1.9.5 Line Plot
 
-- hardware used in this facial acquisition process 
+A line plot depicts two dimensional data points on an X- and Y-axis. Thereby, the following applies:
 
-- the source of the facial image under consideration 
+• Data points SHALL be connected by straight lines.
 
-- the count of face captures performed 
+• Data points SHALL be visible i.e. not only the line shall be depicted.
 
-- for each face capture: 
+An exemplary line plot is depicted in ▶Figure 4.4.
 
-   - if a veto was put by the operator: the type of veto (OK/NOK) 
+<!-- page: 78 -->
 
-   - the operation mode (if information is available) 
+![Figure](images/image_000033_6ac8590657b2fec3.png)
 
-   - the vertical position of the camera (if information is available, for scheme version 4v7) 
+# 4.13.1.9.6 Histogram
 
-   - the illumination level (if information is available, for scheme version 4v7) 
+A histogram is composed of vertical columns plotted on a graph for which the following applies:
 
-   - the focus distance (if information is available, for scheme version 4v7) 
+- Histograms SHALL be based on continuous variables.
 
-- for the selected capture, detailed quality information about the result, detailing: 
+- It is RECOMMENDED that there is no space between adjacent columns.
 
-   - information about the quality assessment software 
+- The X-axis labels SHALL be single values or a range of value descriptions, i.e. bin names.
 
-   - duration of quality assessment 
+- The height of each individual column SHALL indicate the size of the group defined by the column bin.
 
-   - detailed quality values accompanied by: 
+- The Y-axis SHALL be located at the left hand side of the histogram.
 
-Federal Office for Information Security 
+- The median of the input variable SHALL be indicated by a red solid vertical line.
 
-58 
+- The mean of the input variable SHALL be indicated by a red dashed vertical line.
 
-4 Function Modules 
+- If the number of bins is not defined by the evaluation, the number of bins SHOULD be calculated by Scott's formula, refer to ▶Equation 4.3, or Sturges' formula, refer to ▶Equation 4.4. Whereby k denotes the number of bins, σ the standard deviation of the input data and n the number of data points.
 
-      - identifiers 
+- If the data is of type integer the number of bins $ k $ SHALL NOT be greater than the range of the data plus one e.g. the minimum data point is -5 and the maximum data point is 64, the number of bins SHALL NOT be greater than 70.
 
-      - upper and lower value bounds, if available 
+$$
+\frac {3 , 4 9 * \sigma}{\sqrt [ 3 ]{n}} \tag {4.3}
+$$
 
-      - upper and lower threshold bounds, if available 
+$$
+k = 1 + \log_ {2} * n \tag {4.4}
+$$
 
-   - any error code in case of abnormal termination of the quality assessment 
+An exemplary histogram is depicted in ▶Figure 4.5.
 
-- information about PAD data during the capture: 
+<!-- page: 79 -->
 
-   - information about the PAD subsystem 
+# 4.13.1.9.7 Histogram with Empirical Cumulative Distribution Function
 
-   - the overall PAD assessment result 
+A histogram with empirical cumulative distribution function is a histogram with an empirical Cumulative Distribution Function (CDF) added to the base histogram plot. All requirements for histograms apply. In addition, the following applies:
 
-   - for each probe: 
+• The CDF SHALL be plotted as step function.
 
-      - the PAD result 
+- No additional X-axis for the CDF SHALL be added to the base histogram.
 
-      - detailed PAD quality values accompanied by identifiers, upper and lower value bounds and upper and lower threshold bounds 
+- An additional Y-axis for the CDF SHALL be added to the base histogram on the right hand side, the histogram Y-axis SHALL be on the left hand side.
 
-- information about the user interface: 
+• The CDF Y-axis SHALL be scaled from 0 to 1 by 0.1 steps.
 
-   - an indication of a displayed PAD alert if PAD was performed during the acquisition process, the PAD result was at least once detected and displayed to the operator during the acquisition process 
+It is RECOMMENDED to colour the CDF and its Y-axis in red.
 
-   - an indication that a live feedback screen was available to the biometric subject if a live feedback screen was available to the biometric subject 
+An exemplary histogram with empirical CDF is depicted in ▶Figure 4.6.
 
-- an error code in case of abnormal termination of the facial acquisition process 
+<!-- page: 80 -->
 
-the vendor SHALL provide a detailed list of error codes used with complete semantic descriptions 
+# 4.13.1.10 Bar Plot
 
-## 4.11.6 FM LOG-FI-GID 
+A bar plot is composed of vertical or horizontal bars plotted on a graph for which the following applies:
 
-This function block describes the best practice for the logging of photo quality information data used during application for German Identity Documents. 
+• The bars SHALL be labelled.
 
-## 4.11.6.1 Requirements 
+• A bar label SHALL represent a categorical variable.
 
-## 4.11.6.1.1 Central Reference Algorithms 
+- The height of a bar SHALL indicate the size of the group defined by the bar label.
 
-For the assessment of the photo quality information data, the document producer SHALL apply a central re ference quality algorithm to all incoming facial images. Alternative or additional reference algorithms (com parators or quality algorithms) MAY be defined by the technical responsible authority. 
+An exemplary bar plot is depicted in ▶Figure 4.7.
 
-The output of the quality algorithm SHALL be encoded in XML according to the „ph-gid-eval“ record struc ture, according to FM COD-ALL-GID. 
+<!-- page: 81 -->
 
-## 4.11.6.1.2 Collection of Data for the Central Statistics 
+![Figure](images/image_000034_024b9a77b320426e.png)
 
-The document producer is responsible for the data collection for the central statistics. 
+# 4.13.1.11 Stacked Bar Plot
 
-The following SHALL be collected from each application. 
+A stacked bar plot is a bar plot whose columns are partitioned by the relative frequencies of a variable. The following applies for stacked bar plots:
 
-- authority identification number 
+- Partitions SHALL be separated by different colours.
 
-- all quality information from the application, in particular 
+- If multiple bars are present, the order of partitions SHALL be consistent across all bars.
 
-   - information about the quality assessment software 
+It is RECOMMENDED to add an axis for both, relative frequencies and absolute frequencies.
 
-   - duration of quality assessment 
+An example horizontal stacked bar plot is depicted in ▶Figure 4.8, an example vertical stacked bar plot is depicted in ▶Figure 4.9.
 
-   - detailed quality values accompanied by 
+<!-- page: 82 -->
 
-   - identifiers 
+![Figure](images/image_000035_3f4bcf24676f690c.png)
 
-   - upper and lower value bounds 
+![Figure 4.8. Example Horizontal Stacked Bar Plot](images/image_000036_baa37fe370aef04a.png)
 
-   - upper and lower threshold bounds 
+*Figure 4.8. Example Horizontal Stacked Bar Plot*
 
-   - any error code in case of abnormal termination of the quality assessment 
+# 4.13.1.12 Grouped Bar Plot
 
-Federal Office for Information Security 
+A grouped bar plot displays two variables on the X-axis by grouping the bars for the instances of one variable for every instance of the other variable. It is comparable to a stacked bar plot, where the sub-bars are not stacked but grouped next to each other. The following applies for grouped bar plots:
 
-59 
+- Bars within a group SHALL be separated by different colours.
 
-4 Function Modules 
+- If multiple bar-groups are present, the order of partitions SHALL be consistent across all groups.
 
-Additionally, the data of the reference algorithms, as described above, SHALL be stored in the central statistics. 
+<!-- page: 83 -->
 
-The output of the quality algorithm SHALL be encoded in XML according to the „ph-gid-eval“ record struc ture, according to FM COD-ALL-GID. 
+An example for a grouped bar plot is displayed in ▶Figure 4.10.
 
-## 4.11.6.1.3 Export of Data from the Central Statistics 
+# 4.13.1.13 Table Types
 
-As an export format, the given „ph-gid-eval“ record structure according to FM COD-ALL-GID, sorted by authority identification number, SHALL be used. 
+For all table types defined subsequently, the following applies:
 
-## 4.11.6.1.4 Omission of Person-Related Data 
+- Input data for table representation SHALL never be trimmed by any means.
 
-No person-related data SHALL be saved for QA statistics. 
+- Rows SHALL be visually separated, e.g. by alternating background colour.
 
-## 4.11.6.1.5 Storage Duration and Deletion of Data from the Central Statistics 
+An example table is depicted by ▶Figure 4.11.
 
-The data of the central statistics SHALL be stored for a duration of 36 months. Data of the central statistics, which are older than 36 months, SHALL be deleted monthly. 
+![Figure](images/image_000037_66116ff47f636ce1.png)
 
-## 4.12 FM Category Coding 
+<!-- page: 84 -->
 
-This Function Module Coding (COD) contains the procedures to encode quality data as well as biometric data in defined formats. Interoperability is provided by means of standard compliant coding. 
+# 4.13.1.14 Lookup Tables
 
-## 4.12.1 FM COD-ALL-GID 
+A lookup table is designated to convey the exact values of a plot or graphic to the viewer. The following applies:
 
-This function block describes requirements and interfaces for the overall coding of biometric data used within the context of the German Identity Documents. 
+- Only the aggregated or processed absolute or relative data which is the direct input for a plot or graphic SHALL be present in the lookup table if not specified otherwise.
 
-## 4.12.1.1 Requirements 
+- A plot or graphic SHALL be reproducible, in terms of required data, only by using its corresponding lookup table.
 
-- The logging data as defined by the Section 4.11 SHALL be encoded as XML according to the schema defini tion as `gid-app` element. The XML encoding is defined by the XML schema definition in the file "gid4v6.xsd" and referenced schema files. Note that the corresponding XML schemata are always published together with the Technical Guideline (TR) and can be obtained from the same location. 
+## 4.13.1.14.1 Lookup Tables Heat Map
 
-- Optional attributes and elements of the schema SHALL be considered as far as possible (e.g. error codes only need to be logged, in case an error occurred; an acquisition element is only required, in case an acquisition process has at least been started). 
+For lookup tables for heat maps the following applies:
 
-- All log data SHALL be encoded as far as it is available throughout the acquisition process (e.g. fingerprint quality data is encoded if and only if fingerprint capture was performed). 
+- It is RECOMMENDED to separate relative and absolute frequencies in separated lookup tables.
 
-- The biometric data containers SHALL be embedded in the XML log ( `Record` element). 
+- Row and column sums, means and medians SHALL be present for the absolute frequency table.
 
-## 4.12.2 FM COD-FP-GID 
+- Total sum, mean and median SHALL be present for the absolute frequency table.
 
-This function block describes requirements and interfaces for the coding of fingerprint images used for app lication of German Identity Documents. 
+The lookup table for absolute frequencies is defined by the table definition in ▶Table 4.11.
 
-## 4.12.2.1 Requirements 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Heat map absolute frequencies lookup table</td></tr><tr><td>Purpose</td><td>Presenting absolute frequencies and distribution summaries of the input data for a given heat map broken down by the heat map&#x27;s dimensions.</td></tr><tr><td>Row Labelling</td><td>The row dimension of the heat map.</td></tr><tr><td>Column Labelling</td><td>The column dimension of the heat map.</td></tr><tr><td>Cell</td><td>The absolute frequency of the heat map&#x27;s figure of interest.</td></tr><tr><td>Miscellaneous</td><td>The column and row sum, median and mean shall be present in the lookup table.</td></tr></table>
 
-The biometric data (zero, one or two fingers) SHALL be coded as a Biometric Information Template (BIT) ac cording to [BIB_ISO_19785-3]. The BIT SHALL contain at least the fields header version, Biometric Data Block (BDB) Format Owner, BDB Format Type, BDB Biometric Type, and BDB Biometric Subtype in the header and BDB data according to [BIB_ISO_FINGER]. The field for finger image quality information defined in [ISO_FIN GER] SHALL be occupied with the result of the quality evaluation algorithm (of the selected fingerprint). The BIT SHALL be encoded Base64 and stored in the output XML data. 
+Table 4.11 Heat Map Absolute Frequency Lookup Table Definition
 
-Note, it SHALL be the task of the document producer to combine the BIT into the data group 3 according to [BIB_ICAO_9303]. 
+An exemplary heat map lookup table for absolute frequencies is depicted in ▶Table 4.12.
 
-Federal Office for Information Security 
+<table><tr><td rowspan="2" colspan="2"></td><td colspan="6">Var1</td></tr><tr><td>Val1.1</td><td>Val1.2</td><td>Val1.3</td><td>Row Sum</td><td>Row Mean</td><td>Row Median</td></tr><tr><td rowspan="7"></td><td>Val2.1</td><td>Count 4</td><td>Count 5</td><td>Count 6</td><td>Sum Val2.2</td><td>Mean Val2.2</td><td>Median Val2.2</td></tr><tr><td>Val2.2</td><td>Count 7</td><td>Count 8</td><td>Count 9</td><td>Sum Val2.3</td><td>Mean Val2.3</td><td>Median Val2.3</td></tr><tr><td>Val2.3</td><td>Count 10</td><td>Count 11</td><td>Count 12</td><td>Sum Val2.4</td><td>Mean Val2.4</td><td>Median Val2.4</td></tr><tr><td>Val2.4</td><td>Count 1</td><td>Count 2</td><td>Count 3</td><td>Sum Val2.1</td><td>Mean Val2.1</td><td>Median Val2.1</td></tr><tr><td>Column Sum</td><td>Sum Val1.1</td><td>Sum Val1.2</td><td>Sum Val1.3</td><td>Total Sum</td><td></td><td></td></tr><tr><td>Column Mean</td><td>Mean Val1.1</td><td>Mean Val1.2</td><td>Mean Val1.3</td><td></td><td>Total Mean</td><td></td></tr><tr><td>Column Medi-an</td><td>Median Val1.1</td><td>Median Val1.2</td><td>Median Val1.3</td><td></td><td></td><td>Total Median</td></tr></table>
 
-60 
+Table 4.12 Example Heat Map Lookup Table Absolute Frequencies
 
-4 Function Modules 
+The lookup table for relative frequencies is defined by the table definition in ▶Table 4.13.
 
-## 4.12.2.2 Working Example 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Heat map absolute frequencies lookup table</td></tr><tr><td>Purpose</td><td>Presenting relative frequencies and distribution summaries of the input data for a given heat map broken down by the heat map&#x27;s dimensions.</td></tr><tr><td>Row Labelling</td><td>The row dimension of the heat map.</td></tr><tr><td>Column Labelling</td><td>The column dimension of the heat map.</td></tr></table>
 
-This working example ( Table 4.8) gives an overview how a WSQ image (containing the finger image) MAY be extracted by the application from the BIT. The BIT is composed of the Biometric Header Template (BHT) and the BDB containing the general record header, the finger image header record, and the finger image data. In the example "??" is representing a placeholder for a byte and `<WSQ>` is representing a placeholder for the actual fingerprint image). 
+<!-- page: 85 -->
 
-|**Tag**|**Length**|**Value**|||||
-|---|---|---|---|---|---|---|
-|7F60|var.|BIT|||||
-|||**Tag**|**Length**|**Value**|||
-|||A1|var.|**Biometric Header Template**|||
-|||||**Tag**|**Length**|**Value**|
-|||||80|02|0101<br>CBEFF_patron_header_version|
-|||||81|01|08<br>CBEFF_BDB_biometric_type|
-|||||82|01|??<br>CBEFF_BDB_biometric_subtype|
-|||||87|02|0101<br>CBEFF_BDB_format_owner (ISO/IEC JTC 1 SC<br>37-Biometrics)|
-|||||88|02|0007<br>CBEFF_BDB_format_type (ISO/IEC JTC 1 SC 37-<br>Biometrics)|
-||||**Tag**|**Length**|**Value**||
-||||5F2E|var.|**CBEFF BDB**||
-||||||**General Record Header**||
-||||||46495200<br>Format Identifier (Finger Image Record (FIR))||
-||||||30313000<br>Version Number (“010”)||
-||||||32+ 1 * (14 bytes + Data length)<br>Record Length (6 bytes)||
-||||||?? ??<br>Capture device ID (2 bytes, Vendor specified)||
-||||||001F (Level 31) or 0029 (Level 41)<br>Image Acquisition Level||
-||||||01<br>Number of fingers||
-||||||01<br>Scale units||
-||||||01F4<br>Scan resolution (horizontal) (500ppi)||
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Cell</td><td>The relative frequency of the heat map&#x27;s figure of interest.</td></tr></table>
 
+Table 4.13 Heat Map Absolute Frequency Lookup Table Definition
 
+An exemplary heat map lookup table for relative frequency is depicted in ▶Table 4.14.
 
-Federal Office for Information Security 
+<table><tr><td></td><td colspan="4">Var1</td></tr><tr><td></td><td></td><td>Val1.1</td><td>Val1.2</td><td>Val1.3</td></tr><tr><td rowspan="2">Var2</td><td>Val2.1</td><td>Share 4</td><td>Share 5</td><td>Share 6</td></tr><tr><td>Val2.2</td><td>Share 1</td><td>Share 2</td><td>Share 3</td></tr></table>
 
-61 
+Table 4.14 Example Heat Map Lookup Table for Relative Frequencies
 
-4 Function Modules 
+# 4.13.1.14.2 Lookup Table Histogram
 
-|**Tag**|**Length**|**Value**|||||
-|---|---|---|---|---|---|---|
-||||||01F4<br>Scan resolution (vertical) (500ppi)||
-||||||01F4<br>Image resolution (horizontal)||
-||||||01F4<br>Image resolution (vertical)||
-||||||08<br>Pixel depth||
-||||||02<br>Image compression algorithm (WSQ)||
-||||||0000<br>Reserved||
-||||||**Finger Image Header Record**||
-||||||?? ?? ?? ??<br>Length of finger data block||
-||||||07<br>Finger position (e.g. left index finger)||
-||||||01<br>Count of views||
-||||||01<br>View number||
-||||||??<br>Finger image quality||
-||||||00<br>Impression type||
-||||||?? ??<br>Horizontal line length||
-||||||?? ??<br>Vertical line|length|
-||||||00<br>Reserved||
-||||||**Finger Image Data**||
-||||||`<WSQ>`||
+For lookup tables for histograms the following applies:
 
+- For every bin, its name, value and cumulative probability SHALL be present in the lookup table.
 
+- Mean and median SHALL be listed in the lookup table.
 
-**Table 4.8** Example for a Data Element containing a WSQ Image 
+- The sum of the input variable SHALL be listed at the end of the lookup table.
 
-As an example the following BIT in hexadecimal representation is presumed ( representing a placeholder with variable length, ?? representing a placeholder for a byte, and WSQ representing a placeholder for the actual fingerprint image): 
+The lookup table for histograms is defined by the table definition in ▶Table 4.15.
 
-```
-7F 60 $$ A1 $$ 80 02 01 01 81 01 08 82 01 ?? 87 02 01 01 88 02 00 07 5F 2E 46 49 52 00 30 31 30
- 00 ?? ?? ?? ?? ?? ?? ?? ?? 00 1F 01 01 01 F4 01 F4 01 F4 01 F4 08 02 00 00 ?? ?? ?? ?? 07 01
- 01 ?? 00 ?? ?? ?? ?? 00 WSQ
-```
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Histogram lookup table</td></tr><tr><td>Purpose</td><td>Presenting relative frequencies and distribution summaries of the input data for a given histogram as well as cumulative probabilities.</td></tr><tr><td>Row Labelling</td><td>The bin variable of the histogram. Median and Mean shall be present.</td></tr><tr><td>Column Labelling</td><td>a column representing the absolute frequencies of the binacolumn representing the relative frequencies of the binacolumn representing the empirical cumulative probability of the bin</td></tr><tr><td>Cell</td><td>The relative, absolute frequencies or cumulative probability of the histogram&#x27;s figure of interest.</td></tr><tr><td>Miscellaneous</td><td>The absolute sum of the histogram&#x27;s figure of interest shall be present in the lookup table.</td></tr></table>
 
-Federal Office for Information Security 
+Table 4.15 Histogram Lookup Table Definition
 
-62 
+An exemplary histogram lookup table is depicted in ▶Table 4.16.
 
-4 Function Modules 
+<table><tr><td>Bin</td><td>Absolute Bin Value</td><td>Relative Bin Value</td><td>Empirical Cumulative Probability</td></tr><tr><td>Bin name 1</td><td>Bin value 1</td><td>Relative Bin value 1</td><td>Cumulative probability 1</td></tr><tr><td>Bin name 2</td><td>Bin value 2</td><td>Relative Bin value 2</td><td>Cumulative probability 2</td></tr><tr><td>...</td><td>...</td><td>...</td><td>...</td></tr><tr><td>Bin name n</td><td>Bin value n</td><td>Relative Bin value n</td><td>Cumulative probability n</td></tr><tr><td>Bin name n-1</td><td>Bin value n-1</td><td>Relative Bin value n-1</td><td>Cumulative probability n-1</td></tr><tr><td>Median</td><td>Median value</td><td></td><td></td></tr><tr><td>Mean</td><td>Mean value</td><td></td><td></td></tr><tr><td>Sum</td><td>Sum value</td><td>1</td><td></td></tr></table>
 
-## 4.12.2.2.1 Requirements on XML Encoding 
+Table 4.16 Example Histogram Lookup Table
 
-The following section specifies requirements for data coding for the purpose of sending the fingerprint images to the document producer. 
+## 4.13.1.14.3 Lookup Table Stacked Bar Plot
 
-- The XML-element `FingerAcquisition` SHALL occur at least once for applicants older than 6 years applying for: 
+For lookup tables for stacked bar plots the following applies:
 
-   - Resindence Permit. 
+<!-- page: 86 -->
 
-   - Passport. 
+- For every bar, its absolute and relative frequencies SHALL be present.
 
-   - Identity Card (from 2. August 2021). 
+- It is RECOMMENDED to separate absolute and relative frequencies in separate lookup tables.
 
-- The XML-element `FingerAcquisition` SHALL NOT occur for applicants younger than 6 years. 
+- The sum of the values of the intra and inter bar variables SHALL be present in the absolute count lookup table.
 
-- The XML-element `FingerAcquisition/Records` MAY be missing e.g. if fingers are physically impossible to acquire. 
+- The total sum of counts SHALL be present in the absolute count lookup table.
 
-- The XML-element `FingerAcquisition/Records` SHALL occur at maximum once in one of the `FingerAcquiss tion` XML-elements. 
+Note, a stacked bar plot MAY have only a single stacked bar. In this case, no inter bar variable exists and row and sum columns SHALL be omitted.
 
-- The XML-element `FingerAcquisition/Records/XMLRecord` SHALL NOT be used. 
+The lookup table for absolute frequency stacked bar plot lookup table is defined by the table definition in ▶Table 4.17.
 
-- The XML-element `FingerAcquisition/Records/Record` SHALL occur at least once and at maximum two times. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Absolute frequency stacked bar plot lookup table</td></tr><tr><td>Purpose</td><td>Presenting absolute frequencies and sums of the input data for a given stacked bar plot.</td></tr><tr><td>Row Labelling</td><td>The stacked bar plot&#x27;s intra bar variable.A column sum row.</td></tr><tr><td>Column Labelling</td><td>The stacked bar plot&#x27;s inter bar variable.A row sum column.</td></tr><tr><td>Cell</td><td>The absolute frequencies of figure of interest for the stacked bar plot&#x27;s partitions.</td></tr><tr><td>Miscellaneous</td><td>The absolute sum of the stacked bar plot&#x27;s figure of interest shall be present in the lookup table.</td></tr></table>
 
-- The XML-attribute `FingerAcquisition/Records/Record/@type` SHALL be _icao-cbeff-bit-bdb-19794-4_ 
+Table 4.17 Absolute Frequency Stacked Bar Plot Lookup Table Definition
 
-- The XML-element `FingerAcquisition/Records/Record/Data` SHALL occur exactly once per record. 
+An exemplary absolute frequency stacked bar plot lookup table is depicted in ▶Table 4.18.
 
-## 4.12.3 FM COD-FI-GENERIC 
+<table><tr><td></td><td></td><td colspan="4">Inter Bar Variable</td><td></td></tr><tr><td></td><td></td><td>Val1.1</td><td>Val1.2</td><td>Val1.3</td><td>Val1.4</td><td></td></tr><tr><td rowspan="5">Inter Bar Variable</td><td>Val2.1</td><td>Count</td><td>Count</td><td>Count</td><td>Count</td><td>Sum Val2.1</td></tr><tr><td>Val2.2</td><td>Count</td><td>Count</td><td>Count</td><td>Count</td><td>Sum Val2.2</td></tr><tr><td>Val2.3</td><td>Count</td><td>Count</td><td>Count</td><td>Count</td><td>Sum Val2.3</td></tr><tr><td>Val2.4</td><td>Count</td><td>Count</td><td>Count</td><td>Count</td><td>Sum Val2.4</td></tr><tr><td>Val2.5</td><td>Count</td><td>Count</td><td>Count</td><td>Count</td><td>Sum Val2.1</td></tr><tr><td></td><td>Sum</td><td>Sum Val1.1</td><td>Sum Val1.2</td><td>Sum Val1.3</td><td>Sum Val1.4</td><td>Total Sum</td></tr></table>
 
-This function block describes requirements for the coding used during the acquisition process of facial images. 
+Table 4.18 Example Absolute Frequency Stacked Bar Plot Lookup Table
 
-## 4.12.3.1 Requirements 
+The lookup table for relative frequency stacked bar plot lookup table is defined by the table definition in ▶Table 4.19.
 
-All results of the acquisition process SHALL be encoded in XML as `FaceAcquisition` . 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Relative frequency stacked bar plot lookup table</td></tr><tr><td>Purpose</td><td>Presenting relative frequencies of the input data for a given stacked bar plot.</td></tr><tr><td>Row Labelling</td><td>The stacked bar plot&#x27;s intra bar variable.</td></tr><tr><td>Column Labelling</td><td>The stacked bar plot&#x27;s inter bar variable.</td></tr><tr><td>Cell</td><td>The relative frequencies of figure of interest for the stacked bar plot&#x27;s partitions.</td></tr></table>
 
-The XML encoding is defined by the XML schema definition in `biotypes4v7.xsd` for volumes BCL and IMA or `biotypes4v6.xsd` . 
+Table 4.19 Relative Frequency Stacked Bar Plot Lookup Table Definition
 
-## 4.12.4 FM COD-FI-GID 
+An exemplary relative frequency stacked bar plot lookup table is depicted in ▶Table 4.20.
 
-This function block describes requirements and interfaces for the coding of facial images used for application of German Identity Documents. 
+<!-- page: 87 -->
 
-## 4.12.4.1 Requirements on Chip Facial Images 
+<table><tr><td colspan="2"></td><td colspan="4">Inter Bar Variable</td></tr><tr><td></td><td></td><td>Val1.1</td><td>Val1.2</td><td>Val1.3</td><td></td></tr><tr><td rowspan="2">Intra Bar Variable</td><td>Val2.1</td><td>Share 1</td><td>Share 2</td><td>Share 3</td><td></td></tr><tr><td>Val2.2</td><td>Share 4</td><td>Share 5</td><td>Share 6</td><td></td></tr></table>
 
-The biometric data (face) SHALL be coded as a BIT according to [BIB_ISO_19785-3]. The BIT SHALL contain at least the fields header version, BDB Format Owner, BDB Format Type, BDB Biometric Type, and BDB Bio metric Subtype in the header and BDB data according to [BIB_ISO_FACE] containing a Full Frontal JPEG 2000 image, refer to FM Category Compression. The BIT SHALL be encoded Base64 and stored in the output XML data. 
+Table 4.20 Example Relative Frequency Stacked Bar Plot Lookup Table
 
-## 4.12.4.2 Requirements on Facial Images for Local Reference Storage 
+# 4.13.1.14.4 Lookup Table for Box Plots
 
-The biometric data (facial image) SHALL be encoded as JPG image, refer to FM Category Compression. 
+For lookup tables for box plots the following applies: For every box, its minimum, first and third quartile, median, mean and maximum SHALL be present.
 
-## 4.12.4.3 Requirements on XML Encoding 
+The lookup table for box plots is defined by the table definition in ▶Table 4.21.
 
-The following section specifies requirements for data coding for the purpose of sending the facial image to the document producer. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Box plots lookup table</td></tr><tr><td>Purpose</td><td>Presenting the distribution metrics for each box of the box plot.</td></tr><tr><td>Row Labelling</td><td>The box group variable.</td></tr><tr><td>Column Labelling</td><td>The distribution metrics.</td></tr><tr><td>Cell</td><td>The value of the distribution metric for the relevant box group.</td></tr></table>
 
-- The XML-element `FaceAcquisition` SHALL occurs once. 
+Table 4.21 Box Plot Lookup Table Definition
 
-- The XML-element `FaceAcquisition/Records` SHALL occur once. 
+An exemplary box plot lookup table is depicted in ▶Table 4.22.
 
-- The XML-element `FaceAcquisition/Records/XMLRecord` SHALL NOT be used. 
+<table><tr><td></td><td></td><td colspan="6">Distribution Metric</td></tr><tr><td></td><td></td><td>Min.</td><td>1. Qu.</td><td>Median</td><td>Mean</td><td>3. Qu.</td><td>Max</td></tr><tr><td rowspan="2">Box Descriptor Variable</td><td>Box1 name</td><td>val</td><td>val</td><td>val</td><td>val</td><td>val</td><td>val</td></tr><tr><td>Box2 name</td><td>val</td><td>val</td><td>val</td><td>val</td><td>val</td><td>val</td></tr></table>
 
-Federal Office for Information Security 
+Table 4.22 Example Box Plot Lookup Table
 
-63 
+## 4.13.1.14.5 Top and Bottom Tables
 
-4 Function Modules 
+A top or bottom table is a table, ordered by a set of value columns. The following applies:
 
-- The XML-element `FaceAcquisition/Records/Record` SHALL occur once. 
+- “Value columns” SHALL be columns of the table which shall be considered and which are decisive for the ordering of the rows.
 
-- The XML-element `FaceAcquisition/Records/Record/@type` SHALL be _icao-cbeff-bit-bdb-19794-5_ . 
+- A fixed number of rows SHALL be present. If the number of rows to display is not defined by the evaluation, the default number SHALL be 20 rows.
 
-- The XML-element `FaceAcquisition/Records/Record/Data` SHALL occur once. 
+- In case of a top table, the table SHALL be ordered descending regarding the considered set of value columns and the row with the highest order SHALL be the first row of the table. In case of a bottom table, the table SHALL be ordered ascending by the set of value columns and the row with the lowest order SHALL be the first row of the table.
 
-## 4.13 FM Category Evaluation 
+- The ordering SHALL be conducted in the order of the value columns defined in the respective evaluation. In case of ties, the next value column of the set SHALL be evaluated.
 
-This Function Module Evaluation contains methods and interfaces which are used in the scope of evaluation based on the specified log data of this Technical Guideline. 
+- If ties can not be resolved, the rank for same ranked rows SHALL be equal. The rank SHALL continue in the original order for following rows.
 
-## 4.13.1 FM EVA-ALL-GENERIC 
+- In case relative frequencies are in the set of value columns, a goodness indicator SHALL be present to estimate the meaningfulness of the relative frequency i.e. the denominator of the relative frequency SHALL be the goodness estimator.
 
-This Function Module defines general requirements for evaluations realized by plots, graphics and tables. 
+- A rank column SHALL be present giving the rank of the record according to the ordering by the value columns.
 
-## 4.13.1.1 Requirements 
+<!-- page: 88 -->
 
-The general requirements for plots, graphics, tables etc. defined in this module SHALL apply for all evaluations if not overruled by evaluation specific requirements. 
+- The value columns SHALL be highlighted in the table header and a remark SHALL denote which columns are used for the ordering.
 
-## 4.13.1.2 Representation of Component Information 
+- The ordering SHALL be unambiguous so that it is clear in which ordering the different rows appear in the table. This MAY be realised by ordering the rows by a name column. If the rows differ only by the name the rank SHALL be equal for all of those rows.
 
-If an evaluation specification requires to use information of an XML-element of type `type.component` , e.g. for a software or hardware, a string concatenation of its child elements `Vendor` , `Name` , `Version` and `FirmwareVersion` SHALL be used to represent the XML-element of type `type.component` . If a child element is empty, this child element SHALL be excluded from the string representation. 
+The top and bottom table is defined by the table definition in ▶Table 4.23.
 
-If the child element `ConfigurationInformation` is used for the application, the configuration information SHALL be added to the string representation if reasonable for the specific evaluation e.g. if the configuration parameter may influence the aspects addressed by the specific evaluation. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Top and bottom table</td></tr><tr><td>Purpose</td><td>Presenting records with lowest and highest rank according to a set of variables.</td></tr><tr><td>Row Labelling</td><td>The records.</td></tr><tr><td>Column Labelling</td><td>The records variables.</td></tr><tr><td>Cell</td><td>The value of the record variable for the given record.</td></tr></table>
 
-The elements of the string representation SHALL be separated by “,”. 
+Table 4.23 Top and Bottom Table Definition
 
-## 4.13.1.3 Number and Date Formatting 
+An exemplary top table is depicted in ▶ Table 4.24.
 
-The following applies for all numbers in plots, graphics and tables: 
+<table><tr><td>Rank</td><td>Goodness Estimator</td><td>Value Column 1</td><td>Value Column 2</td><td>Value Column 3</td><td>Column 4</td><td>Column 5</td><td>Column 6</td></tr><tr><td>1</td><td>891</td><td>val</td><td>val</td><td>val</td><td>val</td><td>val</td><td>val</td></tr><tr><td>2</td><td>753</td><td>val</td><td>val</td><td>val</td><td>val</td><td>val</td><td>val</td></tr></table>
 
-- The “.” or a blank SHALL be used as thousands separator. 
+Table 4.24 Example Top Table
 
-- The “,” SHALL be used as decimal separator. 
+An exemplary bottom table is depicted in ▶Table 4.25.
 
-- Small numerics, i.e. smaller than 10 _[¡]_[4] , SHOULD be denoted in scientific notation e.g. 5 _;_ 34 _¢_ 10 _[¡]_[7] . 
+<table><tr><td>Rank</td><td>Goodness Estimator</td><td>Value Column 1</td><td>Value Column 2</td><td>Value Column 3</td><td>Column 4</td><td>Column 5</td><td>Column 6</td></tr><tr><td>82</td><td>4</td><td>val</td><td>val</td><td>val</td><td>val</td><td>val</td><td>val</td></tr><tr><td>81</td><td>27</td><td>val</td><td>val</td><td>val</td><td>val</td><td>val</td><td>val</td></tr></table>
 
-- Large numerics, i.e. bigger than 10[6] , SHOULD be denoted in scientific notation or by reasonable abbrevia tions e.g. “M” for million. 
+Table 4.25 Example Bottom Table
 
-- Decimal fractions SHOULD be rounded to not more than two digits. 
+## 4.13.1.14.6 Component Usage Table
 
-- Relative frequencies SHALL be noted as decimal. 
+A component usage table presents the type and usage period of components of interest. Components can be hardware or software components. The following applies:
 
-The following applies for all numbers in tables: 
+- The first and last day of operation in the reporting period SHALL be present.
 
-Leading zeros in the table body’s cells SHOULD be omitted for decimal fractions e.g. “.34” instead of “0.34”. 
+- Component descriptors SHALL be present i.e. the triple vendor, name and version of the component.
 
-The following applies for all dates in plots, graphics and tables: 
+- The number of occurrences and number of locations using the component in the reporting period SHALL be present.
 
-- The order of date components SHALL be (year, month, day). Note, that not all components are required. 
+The component usage table is defined by the table definition in ▶Table 4.26.
 
-- Day, month and year components SHALL be numeric. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Component usage table</td></tr><tr><td>Purpose</td><td>Allowing to investigate the type and number of used components in the reporting period as well as investigating the first and last day of operation of the components in the report period.</td></tr><tr><td>Row Labelling</td><td>The components</td></tr></table>
 
-- The “.” SHALL be used as separator between numeric components. 
+<!-- page: 89 -->
 
-- Leading zeros SHALL be used to fill up numeric months and days to two digits. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Columns</td><td>A consecutive numbering column, starting with 1Vendor, name, version and firmware version of the componentFirst day of operation in the reporting periodLast day of operation in the reporting periodNumber of occurrencesNumber of distinct locations with at last one occurrence of the component</td></tr><tr><td>Data Source</td><td>The component usage table always refers to XML nodes of type type . componentAn available location or host data field shall be used to calculate the number of distinct locations or hosts which used the component at least once in the reporting period.An XML node StartTime must be used for period filtering and calculation of first and last day of operation</td></tr><tr><td>Miscellaneous</td><td>The table shall be ordered by the number of occurrences.</td></tr></table>
 
-- Years SHALL be presented by four digits. 
+Table 4.26 Component Usage Table Definition
 
-## 4.13.1.4 Use of Colours 
+An exemplary component usage table is depicted in ▶Table 4.27.
 
-The following requirements apply for colours used in plots and graphics: 
+<table><tr><td></td><td>Vendor</td><td>Name</td><td>Version</td><td>Firmware Version</td><td>First Day of Operation</td><td>Last Day of Operation</td><td>Number of Occurrences</td><td>Number of Locations</td></tr><tr><td>1.</td><td>XYZ</td><td>XYZ2</td><td>1.2</td><td>12 Test</td><td>03.01.1999</td><td>04.01.1999</td><td>744</td><td>32</td></tr><tr><td>2.</td><td>XYZ</td><td>XYZ1</td><td>3.2</td><td>6.4.2</td><td>01.01.1999</td><td>06.01.1999</td><td>345</td><td>12</td></tr></table>
 
-Federal Office for Information Security 
+Table 4.27 Example Component Usabe Table
 
-64 
+## 4.13.1.14.7 Threshold Configuration Table
 
-4 Function Modules 
+A threshold configuration table presents the configured threshold of a component. The following applies:
 
-- The used colours SALL be consistent over all plots and graphics generated. Colours SHALL be consistent over variable types, i.e. the same colour schema SHALL be used for the same variable type in different plots and graphics. 
+- The first and last day of operation in the reporting period SHALL be present.
 
-- Colours commonly connoted with specific attributes SHALL be used only in coherence to the coloured object’s meaning e.g. a plot or graphic object indicating an error fraction SHALL NOT be coloured green. 
+- Component descriptors SHALL be present i.e. the triple vendor, name and version of the component.
 
-- If no need to use more than one colour in a plot or graphic, e.g. to distinguish different types of plot elements by colour or to emphasis the denotation of an element by colour, the default colour SHOULD be black. 
+- The number of occurrences and number of locations using the component in the reporting period SHALL be present.
 
-If more than one colour is used in a plot, a meaningful legend SHALL explain the applied colour schema. 
+The component usage table is defined by the table definition in ▶Table 4.28.
 
-Two RECOMMENDED colour palettes for e.g. line colours or stacked bar plot partitions are given in Table 4.9. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Threshold Configuration table</td></tr><tr><td>Purpose</td><td>Allowing to investigate the configured thresholds in the report period.</td></tr><tr><td>Row Labelling</td><td>configured thresholds</td></tr><tr><td>Columns</td><td>A consecutive numbering column, starting with 1Vendor, name, version and firmware version of the componentThe first day the configuration was logged in the reporting periodThe last day the configuration was logged in the reporting periodThe optional ID to note the ID of the corresponding measurement.Configured lower bound of the possible rangeConfigured upper bound of the possible rangeNumber of occurrencesNumber of distinct locations with at last one occurrence of the component</td></tr></table>
 
-|**Palette 1 Hex Colour Codes**|**Palette 2 RGB Colour Codes**|
-|---|---|
-|#3E647D|255, 200, 25|
-|#7B92A8|242, 133, 2|
-|#82C0E9|196, 0, 70|
-|#2D6D66|137, 13, 72|
-|#BFA19C|0, 184, 242|
-|#008BBC|7, 120, 165|
-|#97B6B0|0, 79,128|
-|#D7D29E|116, 185, 23|
-|#1A476F|35, 97, 78|
-|#90353B|107, 117, 129|
-|#9C8847||
-|#938DD2||
-|#6E8E84||
-|#C10534||
-|#CAC27E||
+<!-- page: 90 -->
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Data Source</td><td>The threshold configuration table refers to XML nodes of type type.configuration.parameters, type.value.with.threshold, type.finger.quality.integer and a XML node of type type.component on the same hierarchy level or the first node of type type.component on a higher level.The column “Lower Bound” refers to XML nodes tminThe column “Upper Bound” refers to XML nodes tmaxAn available location or host data field SHALL be used to calculate the number of distinct locations or hosts which used the component at least once in the reporting period.An XML node StartTime must be used for period filtering and calculation of first and last day of operationNote, that depending on the context a component may have several threshold for different measurements configured e.g. a face image quality component may evaluate a facial image on several different indicators or different thresholds are configured for different fingers. In those cases, an optional ID column SHALL be used to note the ID of the corresponding measurement, finger code etc.Note, if only a threshold is specified and no upper and lower bounds, a single threshold column SHALL replace the lower and upper bound columns.</td></tr><tr><td>Miscellaneous</td><td>The table SHALL be ordered by the number of occurrences.</td></tr></table>
 
+Table 4.28 Threshold Configuration Table Definition
 
-**Table 4.9** Recommended Colour Palettes 
+An exemplary threshold configuration table is depicted in ▶Table 4.29.
 
-## 4.13.1.5 Definitions of Terms 
+<table><tr><td></td><td>Vendor</td><td>Name</td><td>Version</td><td>Firmware Version</td><td>First Day of Configuration</td><td>Last Day of Configuration</td><td>ID</td><td>Lower bound</td><td>Upper bound</td><td>Number of Occurrences</td><td>Number of Locations</td></tr><tr><td>1</td><td>XYZ</td><td>XYZ2</td><td>1.2</td><td>12 Test</td><td>03.01.1999</td><td>04.01.1999</td><td>1.1</td><td>0</td><td>60</td><td>744</td><td>32</td></tr><tr><td>2</td><td>XYZ</td><td>XYZ1</td><td>3.2</td><td>6.4.2</td><td>01.01.1999</td><td>06.01.1999</td><td>1.2</td><td>0.4</td><td>1</td><td>345</td><td>12</td></tr></table>
 
-The term "Geographic Region" SHALL be defined according to [BIB_UN REGIO]. 
+Table 4.29 Example Threshold Configuration Table
 
-## 4.13.1.6 Trimmed Values 
+## 4.13.1.14.8 Lookup Table for Line Plots
 
-For trimming of values the following applies: 
+For lookup tables for line plots the following applies:
 
-- Trimming of values SHALL only be allowed for input variables of plots and graphics to e.g. remove outliers. 
+- For every line, its absolute and relative frequencies SHALL be present. If there is only one line in the plot there SHALL be no relative frequencies.
 
-- Trimming of values SHALL NOT be allowed for any kind of variables in table presentation, especially in lookup tables. 
+- It is RECOMMENDED to separate absolute and relative frequencies in separate lookup tables.
 
-- In case plot input variables have been trimmed, the trimming method and parameters as well as the number of excluded observation SHALL be denoted as remark at the resulting plot or graphic. 
+- The sum of the X-axis and Y-axis variable SHALL be present in the absolute count lookup table.
 
-- Trimming in context of this document refers to omitting the visualisation of the trimmed data e.g. for a box plot, the median and quartiles of the box SHALL still be calculated based on the total data but not on the trimmed data. However, the trimmed data points SHALL NOT be depicted in the box plot as outliers. 
+- The total sum of counts SHALL be present in the absolute count lookup table.
 
-## 4.13.1.7 Plots, Graphics and Table in General 
+The absolute frequency line plot lookup table is defined by the table definition in ▶Table 4.30.
 
-The following applies for all plots, graphics and tables: 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Absolute frequency line plot lookup table</td></tr><tr><td>Purpose</td><td>Presenting absolute frequencies and sums of the input data for a given line plot.</td></tr><tr><td>Row Labelling</td><td>The stacked line plot&#x27;s Y-axis variable.A row called “Sum” which shows all the sums of the values of each column.</td></tr><tr><td>Column Labelling</td><td>The stacked line plot&#x27;s X-axis variable.A column called “Sum” which shows all the sums of the values of each row.</td></tr><tr><td>Cell</td><td>The absolute frequencies of figure of interest for the line plots data points.</td></tr><tr><td>Miscellaneous</td><td>The absolute sum of the line plot&#x27;s figure of interest SHALL be present in the lookup table.</td></tr></table>
 
-- An explanatory description for each plot, graphic and table SHALL be given within a generated report. 
+Table 4.30 Absolute Frequency Line Plot Lookup Table Definition
 
-Federal Office for Information Security 
+<!-- page: 91 -->
 
-65 
+An exemplary absolute frequency line plot lookup table is depicted in ▶Table 4.31.
 
-4 Function Modules 
+<table><tr><td></td><td></td><td colspan="4">X-Axis Variable</td><td></td></tr><tr><td></td><td></td><td>Val1.1</td><td>Val1.2</td><td>Val1.3</td><td>Val1.4</td><td>Sum</td></tr><tr><td rowspan="6">Y-Axis Variable</td><td>Val2.1</td><td>Count</td><td>Count</td><td>Count</td><td>Count</td><td>Sum Val2.1</td></tr><tr><td>Val2.2</td><td>Count</td><td>Count</td><td>Count</td><td>Count</td><td>Sum Val2.2</td></tr><tr><td>Val2.3</td><td>Count</td><td>Count</td><td>Count</td><td>Count</td><td>Sum Val2.3</td></tr><tr><td>Val2.4</td><td>Count</td><td>Count</td><td>Count</td><td>Count</td><td>Sum Val2.4</td></tr><tr><td>Val2.5</td><td>Count</td><td>Count</td><td>Count</td><td>Count</td><td>Sum Val2.1</td></tr><tr><td>Sum</td><td>Sum Val1.1</td><td>Sum Val1.2</td><td>Sum Val1.3</td><td>Sum Val1.4</td><td>Total Sum</td></tr></table>
 
-- Every plot, graphic or table SHALL have a meaningful caption or heading. 
+Table 4.31 Example Absolute Frequency Line Plot Lookup Table
 
-- If finger codes are used, they SHALL be explained at the plot, graphic or table e.g. by a label or footnote. 
+The lookup table for relative frequency line plot lookup table is defined by the table definition in ▶Table 4.32.
 
-- The units of axis, cell values and other metrics SHALL be denoted either at each value or annotated as e.g. footnote or label of axis, rows, columns. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Relative frequency stacked line plot lookup table</td></tr><tr><td>Purpose</td><td>Presenting relative frequencies of the input data for a given line plot.</td></tr><tr><td>Row Labelling</td><td>The line plot&#x27;s X-axis variable.</td></tr><tr><td>Column Labelling</td><td>The line plot&#x27;s Y-axis variable.</td></tr><tr><td>Cell</td><td>The relative frequencies of a figure of interest for the line plot&#x27;s partitions.</td></tr></table>
 
-## 4.13.1.8 Plots and Graphics in General 
+Table 4.32 Relative Frequency Line Plot Lookup Table Definition
 
-The following applies for all plots and graphics: 
+An exemplary relative frequency line plot lookup table is depicted in ▶Table 4.33.
 
-- Every axis of a plot or graphic SHALL have a meaningful labelling. 
+<table><tr><td rowspan="2" colspan="2"></td><td colspan="3">X-Axis Variable</td></tr><tr><td>Val1.1</td><td>Val1.2</td><td>Val1.3</td></tr><tr><td rowspan="2">Y-Axis Variable</td><td>Val2.1</td><td>Share 1</td><td>Share 2</td><td>Share 3</td></tr><tr><td>Val2.2</td><td>Share 4</td><td>Share 5</td><td>Share 6</td></tr></table>
 
-- If not specifically defined by the plot definition, plot axis and their labels SHALL be scaled and chosen meaningfully. 
+Table 4.33 Example Relative Frequency Line Plot Lookup Table
 
-- Every plot with multiple colours or other means of coding to distinguish elements SHALL have a mea ningful legend explaining the coding. 
+# 4.13.2 FM EVA-ALL-PROCESS
 
-- If an axis range is defined on an interval, e.g. [0,1] or [0,100], the respective axis SHALL be scaled for the full interval e.g. quality scores (0 to 100) or relative frequencies (0 to 1). 
+This functional module defines general process evaluations which are not directly related to a biometric modality.
 
-## 4.13.1.9 Plots and Graphic Types 
+## 4.13.2.1 Requirements
 
-The following plot and graphic types MAY be used by evaluation modules. The subsequent general plot and graphic requirement applies if not otherwise specified by the specific evaluation. 
+The evaluations defined by this module SHALL be provided if the application specific EVA-ALL module requires them.
 
-## 4.13.1.9.1 Pie Charts 
+## 4.13.2.2 Number of Acquisition Processes
 
-It is RECOMMENDED to use stacked bar plots instead of pie charts. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>ALL-PROCESS-1</td></tr><tr><td>Name</td><td>Number of acquisition processes</td></tr><tr><td>Purpose</td><td>This evaluation SHALL deliver insights into the number of acquisition processes.</td></tr><tr><td>Plots</td><td>Line Plot (►Table 4.35)</td></tr><tr><td>Tables</td><td>Lookup table for line plot (►Table 4.35)</td></tr></table>
 
-## 4.13.1.9.2 Heat Map 
+Table 4.34 Evaluation Number of Acquisition Processes
 
-A heat map depicts the values of a matrix by colours. Thereby, the following applies: 
+<!-- page: 92 -->
 
-The matrix cell values SHALL be mapped to a colour via two steps. Step 1 SHALL map every cell value to a value in the range [0,1]. Step 2 SHALL map every value within the range [0,1] to a heat colour. The exact computation SHALL be conducted in the following way: 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Line plot of number of acquisition processes</td></tr><tr><td>Purpose</td><td>This line plot depicts the number of acquisition processes by type.</td></tr><tr><td>Type</td><td>Line plot</td></tr><tr><td>X-Axis</td><td>Time, calendar weeks if yearly report, days if monthly report.</td></tr><tr><td>Y-Axis</td><td>Number of processes</td></tr><tr><td>Data Source</td><td>The number of XML nodes FingerAcquisition for Y-axis if relevant for the application profile, if finger acquisition is conducted in the domainThe number of XML nodes FaceAcquisition for Y-axis if relevant for the application profile, if face acquisition is conducted in the domainThe number of XML nodes IrisAcquisition for Y-axis if relevant for the application profile, if iris acquisition is conducted in the domainThe XML node FingerAcquisition/StartTime for period filtering and X-axis, if finger acquisition is not conducted in the domain, face or iris element SHALL be used to extract the start time</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.12</td></tr></table>
 
-- Step 0 
+Table 4.35 Line Plot Number of Acquisition Processes
 
-   - If negative cell values are given in the relevant matrix, Step 0 SHALL be executed before the other Steps 1 and 2. 
+## 4.13.2.3 Identification Process Duration
 
-   - Step 0 SHALL subtract from every cell value the minimum value of the column (case 1), the row (case 2) or of the whole matrix (case 3). In this way all values are mapped to non-negative numbers. Then all the other computations SHALL build on the non-negative cell values. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>ALL-PROCESS-2</td></tr></table>
 
-- Step 1 
+<!-- page: 93 -->
 
-   - The matrix SHALL depict the values of the cells relatively to a given maximum value. Three types of modalities are possible: The cell values colours can orientate on 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Identification process duration</td></tr><tr><td>Purpose</td><td>This evaluation SHALL deliver insights into the duration of identification processes. Thereby, e.g. the detection of identifications with long duration is of interest.</td></tr><tr><td>Facet</td><td>Modalities used for identificationidentification System</td></tr><tr><td>Plots</td><td>Histogram (▶Table 4.37)</td></tr><tr><td>Tables</td><td>Lookup table for histogram (▶Table 4.37)Top and bottom table (▶Table 4.42)</td></tr></table>
 
-      - the maximum value in their column (case 1) or 
+Table 4.36 Evaluation Identification Duration
 
-      - the maximum value in their row (case 2) or 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Histogram identification process duration</td></tr><tr><td>Purpose</td><td>This histogram depicts the distribution of the identification process duration. Thereby, e.g. the detection of outliers is of interest.</td></tr><tr><td>Type</td><td>Histogram with Cumulative Distribution Function</td></tr><tr><td>X-Axis</td><td>Identification duration</td></tr><tr><td>Y-Axis 1</td><td>Frequency of identification processes</td></tr><tr><td>Y-Axis 2</td><td>Axis for empirical cumulative distribution function scaled from 0 to 1.</td></tr><tr><td>Trimming</td><td>The input data of the histograms SHALL be trimmed by the respective 95% percentile.</td></tr><tr><td>Data Source</td><td>distribution of time difference between XML-Nodes/Identification/SubmitTime and Identification/EndTime in XML-nodeXML-node Identification/StartTime for period filteringXML-attribute Identification/@system for facetXML-node Identification/Modalities for facet</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.13</td></tr></table>
 
-      - the maximum value of the entire matrix (case 3). 
+Table 4.37 Histogram Finger Identification Process Duration
 
-   - Which of the possible cases SHALL be considered is defined in the specifications of this Technical Gui deline for the respective heat map by the "Colour" attribute. It SHALL be visible to the viewer of heat map if the maximum of the columns, the rows or the entire table is considered. This can be done by a legend to the plot or a footnote. 
+<!-- page: 94 -->
 
-   - Every cell value SHALL be divided by … 
+![Figure](images/image_000038_a6d6c1fc78fd1103.png)
 
-Federal Office for Information Security 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Top and bottom table locations by identification process duration median</td></tr><tr><td>Purpose</td><td>Presenting locations with lowest and highest rank according to the identification processes duration median</td></tr><tr><td>Row</td><td>The finger acquisition location.</td></tr><tr><td>Columns</td><td>Median of identification process duration of the location (EndTime - SubmitTime)Number of identification process at the location as goodness estimator</td></tr><tr><td>Miscellaneous</td><td>value column for ordering is the median of identification duration medianascending order (the lower, the better)</td></tr><tr><td>Data Source</td><td>An XML-node with location or host information for location column. This data may also be located in sources external to this Technical Guideline.XML-nodes Identification/SubmitTime and Identification/EndTime for the median duration calculationXML-node Identification/StartTime for period filteringAttributable Identification/@system for facetXML-node Identification/Modalities for facet</td></tr></table>
 
-66 
+Table 4.38 Top and Bottom Locations by Finger Identification Process Duration
 
-4 Function Modules 
+<!-- page: 95 -->
 
-      - the maximal value of the column (case 1) 
+# 4.13.2.4 Identification Candidate Count
 
-      - the maximal value of the row (case 2) 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>ALL-PROCESS-3</td></tr><tr><td>Name</td><td>Identification candidate count</td></tr><tr><td>Purpose</td><td>This evaluation shall deliver insights into the number of candidates of an identification processes.</td></tr><tr><td>Facet</td><td>Modalities used for identificationIdentification System</td></tr><tr><td>Plots</td><td>Histogram (▶Table 4.40) per finger</td></tr><tr><td>Tables</td><td>Lookup table for histogram (▶Table 4.40) per fingerTop and bottom table (▶Table 4.41)</td></tr></table>
 
-      - the maximal value of the hole matrix (case 3) 
+Table 4.39 Evaluation Identification Candidate Count
 
-   - In this way every cell SHALL be mapped to a value in the range [0,1]. Every maximal value SHALL be mapped to the value 1. Please note that this computation SHALL only be used to compute the heat map colour and SHALL NOT be used to label the cells itself (except for the case that it is the same value). 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot relative frequencies of global identification candidate count</td></tr><tr><td>Purpose</td><td>This stacked bar plot shall deliver insights into how many candidates are returned on identi-fications.</td></tr><tr><td>Type</td><td>Stacked Bar Plot (horizontal)</td></tr><tr><td>X-Axis</td><td>Relative frequencies of candidate counts.</td></tr><tr><td>Data Source</td><td>distribution XML-Nodes Identification/CandidateCount for X-axis.XML-node Identification/StartTime for period filteringXML-attribute system of XML-node Identification for facetXML-node Identification/Modalities for facet</td></tr></table>
 
-- Step 2: The values derived in Step 1 SHALL be mapped to a colour following the mapping defined in Ta ble 4.10. Every maximal value of the column (case 1), of the row (case 2) or of the entire matrix (case 3) SHALL be coloured in `#FF0000` . Note, multiple maxima MAY be possible. 
+Table 4.40 Stacked Bar Plot Global Identification Candidate Count
 
-|**ID**|**Value Interval**|**Corresponding Colour of the Heat Map Cell**|
-|---|---|---|
-|1|[0, 0.05]|#FFFFE6|
-|2|(0.05, 0.1]|#FFFFB3|
-|3|(0.1, 0.15]|#FFFF80|
-|4|(0.15, 0.2]|#FFFF4D|
-|5|(0.2, 0.25]|#FFFF19|
-|6|(0.25, 0.3]|#FFFF00|
-|7|(0.3, 0.35]|#FFED00|
-|8|(0.35, 0.4]|#FFDB00|
-|9|(0.4, 0.45]|#FFC800|
-|10|(0.45, 0.5]|#FFB600|
-|11|(0.5, 0.55]|#FFA400|
-|12|(0.55, 0.6]|#FF9200|
-|13|(0.6, 0.65]|#FF8000|
-|14|(0.65, 0.7]|#FF6D00|
-|15|(0.7, 0.75]|#FF5B00|
-|16|(0.75, 0.8]|#FF4900|
-|17|(0.8, 0.85]|#FF3700|
-|18|(0.85, 0.9]|#FF2400|
-|19|(0.9, 0.95]|#FF1200|
-|20|(0.95, 1]|#FF0000|
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Top and bottom table locations by average candidate count.</td></tr><tr><td>Purpose</td><td>Presenting locations with lowest and highest rank according to the average identification candidate count.</td></tr><tr><td>Row</td><td>The identification location.</td></tr><tr><td>Columns</td><td>Average candidate count of successful identification processes at the location (Value)Number of successful identification process at the location as goodness estimator</td></tr><tr><td>Miscellaneous</td><td>ascending order (the lower, the better)</td></tr><tr><td>Data Source</td><td>An XML-node with location or host information for location column. This data may also be located in sources external to this Technical Guideline.XML-nodes Identification/Result for filtering only successful identification processesXML-nodes Identification/CandidateCount for calculation of average candidate count per locationXML-node Identification/StartTime for period filteringXML-attribute Identification/@system for facetXML-node Identification/Modalities for facet</td></tr></table>
 
+Table 4.41 Top and Bottom Locations by Average Identification Candidate Count
 
+<!-- page: 96 -->
 
-**Table 4.10** Heat Map Colours 
+# 4.13.2.5 Identification Process Result
 
-An exemplary heat map is depicted in Figure 4.1. In this example the colours of the cells are derived relatively to the maximum value of the matrix (case 3) which occurs in the fourth row and the fourth column of the matrix. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>ALL-PROCESS-4</td></tr><tr><td>Name</td><td>Identification process result</td></tr><tr><td>Purpose</td><td>This evaluation SHALL deliver insights into the result of identification processes. Thereby, e.g. the detection of identifications with high number of hits is of interest.</td></tr><tr><td>Facet</td><td>Modalities used for identificationIdentification System</td></tr><tr><td>Plots</td><td>Stacked Bar Plot (▶Table 4.43)Histogram (▶Table 4.45)</td></tr><tr><td>Tables</td><td>Lookup table for stacked bar plot (▶Table 4.43)Lookup table for histogram (▶Table 4.45)Top and bottom table for Identification Process Result (▶Table 4.44)Threshold Configuration Tableuse XML-node Identification/System for component information if present. If this information is not present or only part of the information is available for the table, omit the corresponding columns.use XML-node Verification Identification/Candidates/Candidate/AchievedFMR or if not existing RawScore for threshold information</td></tr></table>
 
-Federal Office for Information Security 
+Table 4.42 Evaluation Identification Process Result
 
-67 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot global identification result</td></tr><tr><td>Purpose</td><td>This stacked bar plot SHALL deliver insights into how frequently an identification is successfully on a global scope.</td></tr><tr><td>Type</td><td>Stacked Bar Plot (horizontal)</td></tr><tr><td>X-Axis</td><td>Relative frequencies of identification results.</td></tr><tr><td>Data Source</td><td>distribution XML-Nodes Identification/Result for X-axis.XML-node Identification/StartTime for period filteringXML-attribute Identification/@system for facetXML-node Identification/Modalities for facet</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.14</td></tr></table>
 
-4 Function Modules 
+Table 4.43 Stacked Bar Plot Global Identification Process Result
 
+<!-- page: 97 -->
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0076-01.png)
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Top and bottom table locations by successful identification result.</td></tr><tr><td>Purpose</td><td>Presenting locations with lowest and highest rank according to the identification processes result successful</td></tr><tr><td>Row</td><td>The finger acquisition location.</td></tr><tr><td>Columns</td><td>Relative frequencies of successful identification processes at the location (Value)Number of identification process at the location as goodness estimator</td></tr><tr><td>Miscellaneous</td><td>ascending order (the lower, the better)</td></tr><tr><td>Data Source</td><td>An XML-node with location or host information for location column. This data may also be located in sources external to this Technical Guideline.XML-nodes Identification/Result for value columnXML-node Identification/StartTime for period filteringXML-attribute Identification/@system for facetXML-node Identification/Modalities for facet</td></tr></table>
 
+Table 4.44 Top and Bottom Locations by Identification Process Result
 
-**Figure 4.1.** Example Heat Map 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Histogram identification candidate&#x27;s achieved FMR</td></tr><tr><td>Purpose</td><td>This histogram depicts the distribution of the identification candidate&#x27;s achieved FMR. Thereby, e.g. the detection of unusual distribution characteristics is of interest.</td></tr><tr><td>Type</td><td>Histogram with Cumulative Distribution Function</td></tr><tr><td>X-Axis</td><td>Identification candidate&#x27;s achieved FMR</td></tr><tr><td>Y-Axis 1</td><td>Frequency of identifications</td></tr><tr><td>Y-Axis 2</td><td>Axis for empirical cumulative distribution function scaled from 0 to 1.</td></tr><tr><td>Miscellaneous</td><td>If the applied threshold is equal over all candidates, the threshold SHALL be added as vertical line to the histogram.</td></tr></table>
 
-## 4.13.1.9.3 Box Plot 
+<!-- page: 98 -->
 
-A box plot depicts distributions by central distribution metrics. Thereby, the following applies: 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Data Source</td><td>XML-nodes Identification/Candidates/Candidate/AchievedFMRXML-attribute Identification/Candidates/Candidate/AchievedFMR/@thresholdXML-node Identification/StartTime for period filteringXML-attribute Identification/@system for facetXML-node Identification/Modalities for facet</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.15</td></tr></table>
 
-- The lower whisker SHALL be at maximum within a 1.5 inter quartile range from the lowest quartile and the higher whisker shall be within a 1.5 inter quartile range from the highest quartile. 
+Table 4.45 Histogram Finger Identification Candidate's Achieved FMR
 
-- Outliers SHOULD be depicted as black filled dots with 33% transparency. 
+4.13.2.6 Applications by Time
 
-- An exemplary box plot is depicted in Figure 4.2. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>ALL-PROCESS-5</td></tr><tr><td>Name</td><td>Applications by time</td></tr><tr><td>Purpose</td><td>This evaluation shall deliver insights into the number of applications. Thereby, e.g. the detection of time periods with low and high number of applications is of interest and the distribution of application numbers over a given time frame.</td></tr><tr><td>Plots</td><td>Histogram (▶Table 4.47)</td></tr><tr><td>Tables</td><td>Lookup table for histogram (▶Table 4.47)</td></tr></table>
 
-Federal Office for Information Security 
+Table 4.46 Histogram Applications by Time
 
-68 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Number of applications over time</td></tr><tr><td>Purpose</td><td>This histogram depicts the number of applications over a given time period to recognize e.g. periods of low and high number of applications.</td></tr><tr><td>Type</td><td>Histogram with Cumulative Distribution Function</td></tr></table>
 
-4 Function Modules 
+<!-- page: 99 -->
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>X-Axis</td><td>Time, bin size shall be one calendar week for yearly report and one day for monthly report</td></tr><tr><td>Y-Axis 1</td><td>Number of applications</td></tr><tr><td>Y-Axis 2</td><td>Axis for empirical cumulative distribution function scaled from 0 to 1.</td></tr><tr><td>Data Source</td><td>Count of applications with existing TR-03121 logging data in considered time frame/StartTime</td></tr><tr><td>Miscellaneous</td><td>The mean shall not be indicated by a vertical line.</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.16</td></tr></table>
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0077-01.png)
+Table 4.47 Histogram Number of Applications
 
+4.13.2.7 Single Verification Process Result
 
-**Figure 4.2.** Example Box Plot 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>ALL-PROCESS-6</td></tr><tr><td>Name</td><td>Verification process results</td></tr><tr><td>Purpose</td><td>This evaluation shall deliver insights into the result of verification processes. Thereby, e.g. the global relative frequency of failed verifications is of interest.</td></tr><tr><td>Facet</td><td>Modalities used for verificationIdentification System</td></tr><tr><td>Plots</td><td>Stacked Bar Plot (▶Table 4.49)Histogram (▶Table 4.50)</td></tr></table>
 
-## 4.13.1.9.4 Scatter Plot 
+<!-- page: 100 -->
 
-A scatter plot depicts two dimensional data points on an X- and Y-axis. Thereby, the following applies: Data points SHALL be depicted as filled dots with 33% transparency. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Tables</td><td>Lookup table for stacked bar plot (▶Table 4.49)Lookup table for histogram (▶Table 4.50)Top and bottom table for (▶Table 4.48)Threshold Configuration Tableuse XML-node Verification Verification/Software for component informationuse XML-node Verification/SingleVerification/Comparison/AchievedFMR or if not existing RawScore for threshold information</td></tr></table>
 
-An exemplary scatter plot is depicted in Figure 4.3. 
+Table 4.48 Evaluation Single Verification Process Result
 
-Federal Office for Information Security 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot global verification result</td></tr><tr><td>Purpose</td><td>This stacked bar plot shall deliver insights into how frequently a verification is successfully on a global scope.</td></tr><tr><td>Type</td><td>Stacked Bar Plot (horizontal)</td></tr><tr><td>X-Axis</td><td>Relative frequencies of verification results.</td></tr><tr><td>Data Source</td><td>distribution XML attribute Verification/@result for X-axis.XML-node Verification/StartTime for period filteringXML-attribute Verification/@system for facetXML-node Verification/Modalities for facet</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.17</td></tr></table>
 
-69 
+Table 4.49 Stacked Bar Plot Global Single Verification Process Result
 
-4 Function Modules 
+![Figure](images/image_000039_30c0bb66c75522f5.png)
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Histogram verification achieved FMR</td></tr><tr><td>Purpose</td><td>This histogram depicts the distribution of the verification&#x27;s achieved FMR. Thereby, e.g. the detection of unusual distribution characteristics is of interest.</td></tr><tr><td>Type</td><td>Histogram with Cumulative Distribution Function</td></tr><tr><td>X-Axis</td><td>Verification achieved FMR</td></tr></table>
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0078-01.png)
+<!-- page: 101 -->
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Y-Axis 1</td><td>Frequency of verifications</td></tr><tr><td>Y-Axis 2</td><td>Axis for empirical cumulative distribution function scaled from 0 to 1.</td></tr><tr><td>Data Source</td><td>XML-nodes Verification/SingleVerification/Comparison/AchievedFMRXML-attribute Verification/SingleVerification/Comparison/AchievedFMR/@thresholdXML-node Verification/StartTime for period filteringXML-attribute Verification/@systemfor facetXML-node Verification/Modalities for facet</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.18</td></tr></table>
 
-**Figure 4.3.** Example Scatter Plot 
+Table 4.50 Histogram Single Verification Achieved FMR
 
-## 4.13.1.9.5 Line Plot 
+4.13.2.8 Single Verification Process Duration
 
-A line plot depicts two dimensional data points on an X- and Y-axis. Thereby, the following applies: 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>ALL-PROCESS-7</td></tr><tr><td>Name</td><td>Verification process duration</td></tr><tr><td>Purpose</td><td>This evaluation SHALL deliver insights into the duration of verification processes. Thereby, e.g. the detection of verification with long duration is of interest.</td></tr><tr><td>Facet</td><td>Modalities used for verificationVerification System</td></tr></table>
 
-- Data points SHALL be connected by straight lines. 
+<!-- page: 102 -->
 
-- Data points SHALL be visible i.e. not only the line shall be depicted. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Plots</td><td>Histogram (▶Table 4.52) per verification system and modalities used</td></tr><tr><td>Tables</td><td>• Lookup table for histogram (▶Table 4.52) per verification system and modalities used• Top and bottom table (▶Table 4.53) per verification system and modalities used.</td></tr></table>
 
-An exemplary line plot is depicted in Figure 4.4. 
+Table 4.51 Evaluation Single Verification Process Duration
 
-Federal Office for Information Security 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Histogram verification process duration</td></tr><tr><td>Purpose</td><td>This histogram depicts the distribution of the verification process duration. Thereby, e.g. the detection of outliers is of interest.</td></tr><tr><td>Type</td><td>Histogram with Cumulative Distribution Function</td></tr><tr><td>X-Axis</td><td>Verification duration</td></tr><tr><td>Y-Axis 1</td><td>Frequency of verification processes</td></tr><tr><td>Y-Axis 2</td><td>Axis for empirical cumulative distribution function scaled from 0 to 1.</td></tr><tr><td>Trimming</td><td>The input data of the histograms SHALL be trimmed by the respective 95% percentile.</td></tr><tr><td>Data Source</td><td>• distribution of time difference between XML-Nodes/Verification/StartTime and Verification/EndTime in XML-node• XML-node Verification/StartTime for period filtering• XML-attribute Verification/@system for facet• XML-node Verification/Modalities for facet</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.19</td></tr></table>
 
-70 
+Table 4.52 Histogram Single Verification Process Duration
 
-4 Function Modules 
+<!-- page: 103 -->
 
+Attribute
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0079-01.png)
+<table><tr><td>Name</td><td>Top and bottom table locations by verification process duration median</td></tr><tr><td>Purpose</td><td>Presenting locations with lowest and highest rank according to the verification processes duration median</td></tr><tr><td>Row</td><td>The finger acquisition location.</td></tr><tr><td>Columns</td><td>Median of verification process duration of the location (EndTime - StartTime)Number of verification process at the location as goodness estimator</td></tr><tr><td>Miscellaneous</td><td>value column for ordering is the median of verification duration medianascending order (the lower, the better)</td></tr><tr><td>Data Source</td><td>An XML-node with location or host information for location column. This data may also be located in sources external to this Technical Guideline.XML-nodes Verification/StartTime and Verification/EndTime for the median duration calculationXML-node Verification/StartTime for period filteringXML-attribute Verification/@system for facetXML-node Verification/Modalities for facet</td></tr></table>
 
+Table 4.53 Top and Bottom Locations by Single Verification Process Duration
 
-**Figure 4.4.** Example Line Plot 
+# 4.13.3 FM EVA-ALL-GID
 
-## 4.13.1.9.6 Histogram 
+This functional module defines general evaluations for the German Identity Documents application profiles.
 
-A histogram is composed of vertical columns plotted on a graph for which the following applies: 
+<!-- page: 104 -->
 
-- Histograms SHALL be based on continuous variables. 
+# 4.13.3.1 Requirements
 
-- It is RECOMMENDED that there is no space between adjacent columns. 
+The evaluations specified by this module SHALL be provided for the German Identity Documents application profiles. In addition all evaluation defined by ▶Table 4.54 SHALL be provided. The requirements by EVA-ALL-GENERIC SHALL apply.
 
-- The X-axis labels SHALL be single values or a range of value descriptions, i.e. bin names. 
+<table><tr><td>ID</td><td>Remark</td></tr><tr><td>ALL-PROCESS-1</td><td>none</td></tr><tr><td>ALL-PROCESS-5</td><td>none</td></tr><tr><td>ALL-PROCESS-6</td><td>For control verification in self -service scenarios.</td></tr><tr><td>ALL-PROCESS-7</td><td>For control verification in self -service scenarios.</td></tr></table>
 
-- The height of each individual column SHALL indicate the size of the group defined by the column bin. 
+Table 4.54 Required Evaluations EVA-ALL-GID
 
-- The Y-axis SHALL be located at the left hand side of the histogram. 
+# 4.13.4 FM EVA-FI-GENERIC
 
-- The median of the input variable SHALL be indicated by a red solid vertical line. 
+This functional module defines requirements for the evaluation of facial image acquisitions.
 
-- The mean of the input variable SHALL be indicated by a red dashed vertical line. 
+## 4.13.4.1 Requirements
 
-- If the number of bins is not defined by the evaluation, the number of bins SHOULD be calculated by Scott's formula, refer to Equation 4.3, or Sturges' formula, refer to Equation 4.4. Whereby _k_ denotes the number of bins, _¾_ the standard deviation of the input data and n the number of data points. 
+The evaluations defined by this module SHALL be provided if the application specific EVA-FI module requires them.
 
-- If the data is of type integer the number of bins _k_ SHALL NOT be greater than the range of the data plus one e.g. the minimum data point is -5 and the maximum data point is 64, the number of bins SHALL NOT be greater than 70. 
+## 4.13.4.2 Facial Image Capture Components
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FI-GENERIC-1</td></tr><tr><td>Name</td><td>Software version of facial image capture</td></tr><tr><td>Purpose</td><td>This evaluation SHALL give insights in the used software for capturing facial images during the report period.</td></tr><tr><td>Plots</td><td>Heat Map facial image acquisition software usage (Table 2)Heat Map facial image hardware usage (Table 3)</td></tr><tr><td>Tables</td><td>Lookup table for heat maps (▶Table 4.56 and ▶Table 4.57)Component Usage Tables forsoftware of facial image acquisition FaceAcquisition/Softwarehardware of facial image acquisition FaceAcquisition/Hardware</td></tr></table>
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0079-14.png)
+Table 4.55 Evaluation Facial Image Capture Component
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Heat map of the number of facial image acquisitions by software version</td></tr><tr><td>Purpose</td><td>This heat map depicts the distributions of the number of facial image acquisitions by software version over a given period to recognize e.g. new software versions and their introduction phase.</td></tr><tr><td>Type</td><td>Heat Map</td></tr><tr><td>Row Labelling</td><td>The facial image acquisition software version</td></tr><tr><td>Column Labelling</td><td>Time, calendar week if yearly report, day if monthly report</td></tr><tr><td>Cells</td><td>The frequency of facial image acquisitions with the given software version</td></tr><tr><td>Data Source</td><td>The number of XML nodes FaceAcquisition for the cell countsThe XML nodes FaceAcquisition/Software for the row dimensionXML node FaceAcquisition/StartTime for period filtering and the column dimension</td></tr><tr><td>Colours</td><td>Maximum: “column wise” (case 1)</td></tr></table>
 
+<!-- page: 105 -->
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0079-15.png)
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.20</td></tr></table>
 
+Table 4.56 Heat Map Facial Image Acquisitions by Software
 
+![Heat map of the number of facial image acquisitions by software version](images/image_000040_479b9ab0acc501c8.png)
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0079-16.png)
+*Heat map of the number of facial image acquisitions by software version*
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Heat map of the number of facial image acquisitions by hardware version</td></tr><tr><td>Purpose</td><td>This heat map depicts the distributions of the number of facial image acquisitions by hardware version over a given period to recognize e.g. detect new hardware versions and their introduction phase.</td></tr><tr><td>Type</td><td>Heat Map</td></tr><tr><td>Row Labelling</td><td>The facial image acquisition hardware version</td></tr><tr><td>Column Labelling</td><td>Time, calendar week if yearly report, day if monthly report</td></tr><tr><td>Cells</td><td>The count of facial image acquisitions with the relevant hardware version</td></tr><tr><td>Data Source</td><td>The number of XML nodes FaceAcquisition for the cell countsThe XML nodes FaceAcquisition/Hardware for the row dimensionXML node FaceAcquisition/StartTime for period filtering and the column dimension</td></tr><tr><td>Colours</td><td>Maximum: “column wise” (case 1)</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.21</td></tr></table>
 
-An exemplary histogram is depicted in Figure 4.5. 
+Table 4.57 Heat Map Facial Image Acquisitions by Hardware
 
-Federal Office for Information Security 
+<!-- page: 106 -->
 
-71 
+![Heat map of the number of facial image acquisitions by hardware version](images/image_000041_6d09458a30fe84b4.png)
 
-4 Function Modules 
+*Heat map of the number of facial image acquisitions by hardware version*
 
+# 4.13.4.3 Facial Image Acceptability
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0080-01.png)
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FI-GENERIC-2</td></tr><tr><td>Name</td><td>Facial image acceptability</td></tr><tr><td>Purpose</td><td>This evaluation SHALL give insights in the acceptability of facial images. Thereby it can be measured if the percentage of acceptable images is reasonable.</td></tr><tr><td>Plots</td><td>Stacked Bar Plot (▶Table 4.59)Stacked Bar Plot (▶Table 4.60)</td></tr><tr><td>Tables</td><td>Lookup table for stacked bar plot (▶Table 4.59)Lookup table for stacked bar plot (▶Table 4.60)Top and bottom table (▶Table 4.61)Threshold Configuration TableFaceAcquisition/FaceQuality/Software for component informationFaceAcquisition/FaceQuality/qa for threshold information.</td></tr></table>
 
+Table 4.58 Evaluation Facial Image Acceptability
 
-**Figure 4.5.** Example Histogram Plot 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot of the total acceptability of facial images in the reporting period</td></tr></table>
 
-## 4.13.1.9.7 Histogram with Empirical Cumulative Distribution Function 
+<!-- page: 107 -->
 
-A histogram with empirical cumulative distribution function is a histogram with an empirical Cumulative Distribution Function (CDF) added to the base histogram plot. All requirements for histograms apply. In ad dition, the following applies: 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Purpose</td><td>This stacked bar plot SHALL give insights in the total acceptability of the facial images. Thereby, it SHALL e.g. be measured if the total quality of the images is reasonable.</td></tr><tr><td>Type</td><td>Stacked Bar Plot (horizontal)</td></tr><tr><td>X-Axis</td><td>Relative percentage of acceptable and unacceptable facial images.</td></tr><tr><td>Miscellaneous</td><td>An image is acceptable if it fulfils all quality criteria defined by the function module ▶FM QA-FI-GENERIC.If any quality criteria is not fulfilled, the facial image&#x27;s total acceptability SHALL be nominated as unacceptable.</td></tr><tr><td>Data Source</td><td>XML-attribute bio:FaceQuality/@total for the X-axis calculationXML node FaceAcquisition/StartTime for period filtering</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.22</td></tr></table>
 
-- The CDF SHALL be plotted as step function. 
+Table 4.59 Stacked Bar Plot Total Facial Image Quality
 
-- No additional X-axis for the CDF SHALL be added to the base histogram. 
+![Stacked bar plot of the total acceptability of facial images in the reporting period](images/image_000042_de4683a2edf0c00e.png)
 
-- An additional Y-axis for the CDF SHALL be added to the base histogram on the right hand side, the histo gram Y-axis SHALL be on the left hand side. 
+*Stacked bar plot of the total acceptability of facial images in the reporting period*
 
-- The CDF Y-axis SHALL be scaled from 0 to 1 by 0.1 steps. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot acceptability of facial images by quality criteria.</td></tr><tr><td>Purpose</td><td>This plot SHALL give insights in the distribution of results for different facial image quality criteria. This information can give insight in which aspects have to be addressed for future technology improvements.</td></tr><tr><td>Y-Axis</td><td>Relative percentage of facial images which are acceptable and unacceptable for each quality criteria.</td></tr><tr><td>X-Axis</td><td>The facial image quality criteria (▶FM QA-FI-GENERIC)</td></tr><tr><td>Data Sources</td><td>XML-attribute FaceAcquisition/FaceQuality/qa/@result, FaceAcquisition/FaceQuality/qa/@tmin, FaceAcquisition/FaceQuality/qa/@tmax for the Y-axisXML-attribute FaceAcquisition/FaceQuality/qa/@idfor the X-axisXML node FaceAcquisition/StartTime for period filtering</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.23</td></tr></table>
 
-It is RECOMMENDED to colour the CDF and its Y-axis in red. 
+Table 4.60 Stacked Bar Plot Acceptability of Facial Images by Quality Metrics
 
-An exemplary histogram with empirical CDF is depicted in Figure 4.6. 
+<!-- page: 108 -->
 
-Federal Office for Information Security 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Top and bottom table locations by total acceptability of facial images</td></tr><tr><td>Purpose</td><td>Presenting locations with lowest and highest rank according to total facial image quality</td></tr><tr><td>Row Labelling</td><td>The facial image acquisition location.</td></tr><tr><td>Columns</td><td>Relative frequencies of results of facial image total acceptabilityNumber of facial image acquisitions at the location as goodness estimator</td></tr><tr><td>Miscellaneous</td><td>ascending order (the lower, the better)An image is acceptable if it fulfils all quality criteria defined by » FM QA-FI-GENERIC.If any quality criteria is not fulfilled, the image&#x27;s total acceptability is unacceptable.</td></tr><tr><td>Data Source</td><td>XML-attributes FaceAcquisition/FaceQuality/qa/@result, FaceAcquisition/FaceQuality/qa/@tmin, FaceAcquisition/FaceQuality/qa/@tmaxXML-attribute FaceAcquisition/FaceQuality/qa/@id to determine whether criteria is mandatoryXML node FaceAcquisition/StartTime for period filteringAn XML-node with location or host information for location column. This data may also be located in sources external to this Technical Guideline.</td></tr></table>
 
-72 
+Table 4.61 Top and Bottom Locations by Total Acceptability of Facial Images
 
-4 Function Modules 
+## 4.13.5 FM EVA-FI-CENTRAL
 
+This functional module defines requirements for the evaluation of facial image acquisitions on central systems different from acquisition clients based on the XML-element “ph-gid-eval”.
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0081-01.png)
+<!-- page: 109 -->
 
+# 4.13.5.1 Requirements
 
-**Figure 4.6.** Example Histogram with Empirical Cumulative Distribution Function 
+The evaluations defined by this module SHALL be provided if the application specific EVA-FI module requires them. For each quality algorithm deployed at the central side, the evaluations defined by this module SHALL be made provided.
 
-## 4.13.1.10 Bar Plot 
+# 4.13.5.2 Facial Image Central Acceptability
 
-A bar plot is composed of vertical or horizontal bars plotted on a graph for which the following applies: 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FI-CENTRAL-1</td></tr><tr><td>Name</td><td>Facial image acceptability</td></tr><tr><td>Purpose</td><td>This evaluation SHALL give insights in the acceptability of facial images. Thereby it can be measured if the percentage of acceptable images is reasonable.</td></tr><tr><td>Plots</td><td>Stacked Bar Plot (▶Table 4.63)Stacked Bar Plot (▶Table 4.64)</td></tr><tr><td>Tables</td><td>Lookup table for stacked bar plot (▶Table 4.63)Lookup table for stacked bar plot (▶Table 4.64)Threshold Configuration TableFaceQualityAssurance/FaceQuality/Software for component informationFaceQualityAssurance/FaceQuality/qa for threshold information.</td></tr></table>
 
-- The bars SHALL be labelled. 
+Table 4.62 Evaluation Facial Image Central Acceptability
 
-- A bar label SHALL represent a categorical variable. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot of the total acceptability of facial images in the reporting period</td></tr><tr><td>Purpose</td><td>This stacked bar plot SHALL give insights in the total acceptability of the facial images. Thereby, it SHALL e.g. be measured if the total quality of the images is reasonable.</td></tr><tr><td>Type</td><td>Stacked Bar Plot (horizontal)</td></tr><tr><td>X-Axis</td><td>Relative percentage of acceptable and unacceptable facial images.</td></tr><tr><td>Miscellaneous</td><td>An image is acceptable if it fulfils all mandatory quality criteria defined by the function module »FM QA-FI-GENERIC.If any mandatory quality criteria is not fulfilled, the facial image&#x27;s total acceptability SHALL be nominated as unacceptable.</td></tr><tr><td>Data Source</td><td>XML-attributes FaceQualityAssurance/FaceQuality/qa/@result, FaceQualityAssurance/FaceQuality/qa/@tmin, FaceQualityAssurance/FaceQuality/qa/@tmax for the X-axis calculationXML node StartTime for period filtering</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.24</td></tr></table>
 
-- The height of a bar SHALL indicate the size of the group defined by the bar label. 
+Table 4.63 Stacked Bar Plot Total Central Facial Image Quality
 
-- An exemplary bar plot is depicted in Figure 4.7. 
+<!-- page: 110 -->
 
-Federal Office for Information Security 
+![Stacked bar plot of the total acceptability of facial images in the reporting period](images/image_000043_e0ec0e54c5affc0e.png)
 
-73 
+*Stacked bar plot of the total acceptability of facial images in the reporting period*
 
-4 Function Modules 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot acceptability of facial images by quality criteria.</td></tr><tr><td>Purpose</td><td>This plot SHALL give insights in the distribution of results for different facial image quality criteria. This information can give insight in which aspects have to be addressed for future technology improvements.</td></tr><tr><td>Y-Axis</td><td>Relative frequencies of results of quality criteria.</td></tr><tr><td>X-Axis</td><td>The facial image quality criteria (▶FM QA-FI-GENERIC)</td></tr><tr><td>Data Sources</td><td>XML-attribute FaceQualityAssurance/FaceQuality/qa/@result, FaceQualityAssurance/FaceQuality/qa/@tmin, FaceQualityAssurance/FaceQuality/qa/@tmax for the Y-axisXML-attribute FaceAcquisition/FaceQuality/qa/@idfor the X-axisXML node StartTime for period filtering</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.25</td></tr></table>
 
+Table 4.64 Stacked Bar Plot Central Acceptability of Facial Images by Quality Metrics
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0082-01.png)
+<!-- page: 111 -->
 
+# 4.13.6 FM EVA-FI-GID
 
-**Figure 4.7.** Example Bar Plot 
+This functional module defines facial image evaluations for the German Identity Documents application profiles.
 
-## 4.13.1.11 Stacked Bar Plot 
+## 4.13.6.1 Requirements
 
-A stacked bar plot is a bar plot whose columns are partitioned by the relative frequencies of a variable. The following applies for stacked bar plots: 
+The evaluations specified by this module SHALL be provided. In addition all evaluation defined by ▶Table 4.65 SHALL be provided.
 
-- Partitions SHALL be separated by different colours. 
+<table><tr><td>ID</td><td>Remark</td></tr><tr><td>FI-CENTRAL-*</td><td>none</td></tr><tr><td>FI-GENERIC-*</td><td>none</td></tr></table>
 
-- If multiple bars are present, the order of partitions SHALL be consistent across all bars. 
+Table 4.65 Required Evaluations EVA-FI-GID
 
-It is RECOMMENDED to add an axis for both, relative frequencies and absolute frequencies. 
+# 4.13.7 FM EVA-FP-GENERIC
 
-An example horizontal stacked bar plot is depicted in Figure 4.8, an example vertical stacked bar plot is depicted in Figure 4.9. 
+This functional module defines requirements for the evaluation of fingerprint acquisitions.
 
-Federal Office for Information Security 
+## 4.13.7.1 Requirements
 
-74 
+The evaluations defined by this module SHALL be provided if the application specific EVA-FP module requires them. The evaluations related to Finger Capture Attempts SHALL be provided if finger capture attempts occur in the relevant application profile.
 
-4 Function Modules 
+<!-- page: 112 -->
 
+# 4.13.7.2 Finger Capture Components
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0083-01.png)
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FP-GENERIC-1</td></tr><tr><td>Name</td><td>Software and hardware version of finger capture</td></tr><tr><td>Purpose</td><td>This evaluation SHALL give insights in the used software and hardware for capturing fingers during the report period.</td></tr><tr><td>Plots</td><td>Heat Map finger acquisition software usage (▶Table 4.67)Heat Map finger hardware usage (▶Table 4.68)</td></tr><tr><td>Tables</td><td>Lookup table for heat maps ▶Table 4.67 and ▶Table 4.68)Component Usage Tables forsoftware of finger acquisition XML node FingerAcquisition/Software/hardware of finger acquisition XML node FingerAcquisition/Hardware/</td></tr></table>
 
+Table 4.66 Evaluation Finger Capture Component
 
-**Figure 4.8.** Example Horizontal Stacked Bar Plot 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Heat map of the number of finger acquisitions by software version</td></tr><tr><td>Purpose</td><td>This heat map depicts the distributions of the number of finger acquisitions by software version and time to recognize e.g. new software versions and their introduction phase.</td></tr><tr><td>Type</td><td>Heat Map</td></tr><tr><td>Row Labelling</td><td>The finger acquisition software version</td></tr><tr><td>Column Labelling</td><td>Time, calendar week if yearly report, day if monthly report</td></tr><tr><td>Cells</td><td>The frequency of finger acquisitions with the given software version</td></tr><tr><td>Data Source</td><td>The number of XML nodes FingerAcquisition for the cell countsThe XML nodes FingerAcquisition/Software for the row dimensionXML node FingerAcquisition/StartTime/ for period filtering and the column dimension</td></tr><tr><td>Colours</td><td>Maximum: “column wise” (case 1)</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.26</td></tr></table>
 
+Table 4.67 Heat Map Finger Acquisitions by Software
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0083-03.png)
+<!-- page: 113 -->
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Heat map of the number of finger acquisitions by hardware version</td></tr><tr><td>Purpose</td><td>This heat map depicts the distributions of the number of finger acquisitions by hardware version over a given period to recognize e.g. detect new hardware versions and their introduction phase.</td></tr><tr><td>Type</td><td>Heat Map</td></tr><tr><td>Row Labelling</td><td>The finger acquisition hardware version</td></tr><tr><td>Column Labelling</td><td>Time, calendar week if yearly report, day if monthly report</td></tr><tr><td>Cells</td><td>The count of finger acquisitions with the relevant hardware version</td></tr><tr><td>Data Source</td><td>The number of XML nodes FingerAcquisition for the cell countsThe XML nodes FingerAcquisition/Hardware/Version for the row dimensionXML node FingerAcquisition/StartTime for period filtering and the column dimension</td></tr><tr><td>Colours</td><td>Maximum: “column wise” (case 1)</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.27</td></tr></table>
 
-**Figure 4.9.** Example Vertical Stacked Bar Plot 
+Table 4.68 Heat Map Finger Acquisitions by Hardware
 
-## 4.13.1.12 Grouped Bar Plot 
+<!-- page: 114 -->
 
-A grouped bar plot displays two variables on the X-axis by grouping the bars for the instances of one variable for every instance of the other variable. It is comparable to a stacked bar plot, where the sub-bars are not stacked but grouped next to each other. The following applies for grouped bar plots: 
+![Heat map of the number of finger acquisitions by hardware version](images/image_000044_d845a8242df1a799.png)
 
-- Bars within a group SHALL be separated by different colours. 
+*Heat map of the number of finger acquisitions by hardware version*
 
-- If multiple bar-groups are present, the order of partitions SHALL be consistent across all groups. 
+# 4.13.7.3 Number of Finger Captures
 
-Federal Office for Information Security 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FP-GENERIC-2</td></tr><tr><td>Name</td><td>Number of finger captures</td></tr><tr><td>Purpose</td><td>This evaluation SHALL give insights in the number of captures needed to digitise a finger. Thereby, e.g. the detection of digitization problems is of interest.</td></tr><tr><td>Plots</td><td>Stacked Bar Plot (▶Table 4.70)</td></tr><tr><td>Tables</td><td>• Lookup table for stacked bar plot (▶Table 4.70)• Top and bottom table (▶Table 4.71)</td></tr><tr><td>Facet</td><td>Finger capture mode</td></tr></table>
 
-75 
+Table 4.69 Evaluation Number of Finger Captures
 
-4 Function Modules 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot for the number of necessary captures for finger digitalization</td></tr><tr><td>Purpose</td><td>This stacked bar plot depicts the number of finger captures needed to digitise a finger for a given period to recognize e.g. global high number of necessary attempts to capture a finger.</td></tr><tr><td>Type</td><td>Stacked Bar Plot (horizontal)</td></tr><tr><td>X-Axis</td><td>Relative frequencies of the observed counts of finger captures needed to digitise a finger.</td></tr><tr><td>Miscellaneous</td><td>At maximum a count of nine SHALL be depicted. All exceeding counts SHALL be summarised in a single category (only for plot, not for lookup table).</td></tr></table>
 
-An example for a grouped bar plot is displayed in Figure 4.10. 
+<!-- page: 115 -->
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Data Source</td><td>XML-attribute FingerAcquisition/FingerCapture/@count for the X-axisXML node FingerAcquisition/StartTime for period filteringXML node FingerAcquisition/FingerCaptureMode for facet</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.28</td></tr></table>
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0084-02.png)
+Table 4.70 Stacked Bar Plot Number of Finger Captures
 
+![Absolute frequencies of the observed counts of finger captures needed to digitise a finger](images/image_000045_4fcba56ac2afc76e.png)
 
-**Figure 4.10.** Example Grouped Bar Plot 
+*Absolute frequencies of the observed counts of finger captures needed to digitise a finger*
 
-## 4.13.1.13 Table Types 
+Finger capture 1
 
-For all table types defined subsequently, the following applies: 
+Finger capture 2
 
-- Input data for table representation SHALL never be trimmed by any means. 
+Finger capture 3
 
-- Rows SHALL be visually separated, e.g. by alternating background colour. 
+Finger capture 4
 
-An example table is depicted by Figure 4.11. 
+![Legend](images/image_000046_fd91e31cfe58aa34.png)
 
+*Legend*
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0084-09.png)
+Figure 4.28. Example Stacked Bar Plot Number of Finger Captures
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Top and bottom table locations with high number of finger captures</td></tr><tr><td>Purpose</td><td>Presenting locations with lowest and highest rank according to the mean of needed finger capture per finger.</td></tr><tr><td>Row Labelling</td><td>The finger acquisition location.</td></tr><tr><td>Columns</td><td>Mean of number of captures per finger capture (Value)Number of FingerAcquisition/FingerCapture as goodness estimator column</td></tr><tr><td>Miscellaneous</td><td>value column for ordering is the mean of number of captures per finger captureascending order (the lower, the better)</td></tr><tr><td>Data Source</td><td>XML-attribute FingerAcquisition/FingerCapture/@count for meannumber of FingerAcquisition as goodness estimator columnAn XML-node with location or host information for location column. This data may also be located in sources external to this Technical Guideline.XML node FingerAcquisition/StartTime for period filteringXML node FingerAcquisition/FingerCaptureMode for facet</td></tr></table>
 
-**Figure 4.11.** Example Table with Alternation Background Colour 
+Table 4.71 Top and Bottom Locations by Finger Capture Count Mean
 
-Federal Office for Information Security 
+## 4.13.7.4 Number of Finger Captures by Time
 
-76 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FP-GENERIC-3</td></tr><tr><td>Name</td><td>Number of finger captures by time</td></tr></table>
 
-4 Function Modules 
+<!-- page: 116 -->
 
-## 4.13.1.14 Lookup Tables 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Purpose</td><td>This evaluation shall give insights in the number captures needed to digitise a finger over a period. The-reby, e.g. the detection of permanent or temporary shifts over time in the number of needed captures shall be detected.</td></tr><tr><td>Facet</td><td>Finger capture mode</td></tr><tr><td>Plots</td><td>Heat Map (▶Table 4.73)</td></tr><tr><td>Tables</td><td>Absolute and relative lookup tables for heat map (▶Table 4.73)</td></tr></table>
 
-A lookup table is designated to convey the exact values of a plot or graphic to the viewer. The following applies: 
+Table 4.72 Evaluation Number of Finger Captures by Time
 
-- Only the aggregated or processed absolute or relative data which is the direct input for a plot or graphic SHALL be present in the lookup table if not specified otherwise. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Heat map of the number of finger captures by time</td></tr><tr><td>Purpose</td><td>This heat map depicts the distributions of the number of finger captures needed over a given period to recognize e.g. permanent or temporary shifts in the needed number of finger captures over time.</td></tr><tr><td>Type</td><td>Heat map</td></tr><tr><td>Row Labelling</td><td>The observed counts of finger captures needed to digitise a finger.</td></tr><tr><td>Column Labelling</td><td>Time, calendar week if yearly report, day if monthly report</td></tr><tr><td>Data Source</td><td>XML-attribute FingerAcquisition/FingerCapture/@count for the row dimensionXML node FingerAcquisition/StartTime for period filtering and the column dimensionXML node FingerAcquisition/FingerCaptureMode for facet</td></tr><tr><td>Colours</td><td>Maximum: “column wise”(case 1)</td></tr><tr><td>Miscellaneous</td><td>At maximum a count of nine shall be depicted in the row dimension. All exceeding counts shall be summarised in a single category (only for plot, not for lookup table).</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.29</td></tr></table>
 
-- A plot or graphic SHALL be reproducible, in terms of required data, only by using its corresponding lookup table. 
+Table 4.73 Heat Map Number of Finger Captures by Time
 
-## 4.13.1.14.1 Lookup Tables Heat Map 
+<!-- page: 117 -->
 
-For lookup tables for heat maps the following applies: 
+![Number of finger captures by time](images/image_000047_ff4b99e38c305f58.png)
 
-- It is RECOMMENDED to separate relative and absolute frequencies in separated lookup tables. 
+*Number of finger captures by time*
 
-- Row and column sums, means and medians SHALL be present for the absolute frequency table. 
+# 4.13.7.5 Number of Finger Captures by Finger
 
-- Total sum, mean and median SHALL be present for the absolute frequency table. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FP-GENERIC-4</td></tr><tr><td>Name</td><td>Number of finger captures by finger</td></tr><tr><td>Purpose</td><td>This evaluation SHALL give insights in the number of needed finger captures by finger. Thereby, e.g. the detection of fingers with low and high numbers of needed finger captures is of interest.</td></tr><tr><td>Facet</td><td>Finger capture mode</td></tr><tr><td>Plots</td><td>Stacked bar plot (▶Table 4.75)</td></tr><tr><td>Tables</td><td>Absolute and relative lookup table for stacked bar plot (▶Table 4.75)</td></tr></table>
 
-The lookup table for absolute frequencies is defined by the table definition in Table 4.11. 
+Table 4.74 Evaluation Number of Finger Captures by Finger
 
-|**Attribute**|**Value**|
-|---|---|
-|Name|Heat map absolute frequencies lookup table|
-|Purpose|Presenting absolute frequencies and distribution summaries of the input data for a given<br>heat map broken down by the heat map’s dimensions.|
-|Row Labelling|The row dimension of the heat map.|
-|Column Labelling|The column dimension of the heat map.|
-|Cell|The absolute frequency of the heat map’s figure of interest.|
-|Miscellaneous|The column and row sum, median and mean shall be present in the lookup table.|
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot of the number of finger captures by finger</td></tr><tr><td>Purpose</td><td>This stacked bar plot depicts the number of finger captures by finger to e.g. identify fingers with low or high number of finger captures.</td></tr><tr><td>Type</td><td>Stacked Bar Plot (vertical)</td></tr><tr><td>X-Axis</td><td>Finger code</td></tr><tr><td>Y-Axis</td><td>Relative frequency of the number of captures scaled from 0 to 1.</td></tr></table>
 
+<!-- page: 118 -->
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Data Source</td><td>XML-attribute FingerAcquisition/FingerCapture/@count for the Y-axisXML-attribute FingerAcquisition/FingerCapture/@fc for the X-axisXML node FingerAcquisition/StartTime for period filteringXML node FingerAcquisition/FingerCaptureMode for facet</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.30</td></tr></table>
 
-**Table 4.11** Heat Map Absolute Frequency Lookup Table Definition 
+Table 4.75 Stacked Bar Plot Number of Finger Captures by Finger
 
-An exemplary heat map lookup table for absolute frequencies is depicted in Table 4.12. 
+4.13.7.6 Rejection Reasons of Finger Capture Attempts
 
-|||**Var1**||||||
-|---|---|---|---|---|---|---|---|
-|||**Val1.1**|**Val1.2**|**Val1.3**|**Row Sum**|**Row Mean**|**Row Median**|
-||Val2.1|Count 4|Count 5|Count 6|Sum Val2.2|Mean Val2.2|Median Val2.2|
-||Val2.2|Count 7|Count 8|Count 9|Sum Val2.3|Mean Val2.3|Median Val2.3|
-||Val2.3|Count 10|Count 11|Count 12|Sum Val2.4|Mean Val2.4|Median Val2.4|
-||Val2.4|Count 1|Count 2|Count 3|Sum Val2.1|Mean Val2.1|Median Val2.1|
-||Column Sum|Sum Val1.1|Sum Val1.2|Sum Val1.3|Total Sum|||
-||Column Mean|Mean Val1.1|Mean Val1.2|Mean Val1.3||Total Mean||
-||Column Medi<br>an|Median Val1.1|Median Val1.2|Median Val1.3|||Total Median|
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FP-GENERIC-5</td></tr><tr><td>Name</td><td>Rejection reasons of finger capture attempts</td></tr><tr><td>Purpose</td><td>This evaluation shall give insights in the rejection reasons of finger capture attempts needed to digitise a finger. Thereby, e.g. the detection of specific sensor problems is of interest.</td></tr><tr><td>Plots</td><td>Stacked Bar Plot (Table 12)</td></tr><tr><td>Tables</td><td>Lookup table for stacked bar plot (Table 12)</td></tr><tr><td>Facet</td><td>Finger capture mode</td></tr></table>
 
+Table 4.76 Evaluation Rejection Reason of Finger Capture Attempts
 
+<!-- page: 119 -->
 
-**Table 4.12** Example Heat Map Lookup Table Absolute Frequencies 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot for the rejection reasons of finger capture attempts</td></tr><tr><td>Purpose</td><td>This stacked bar plot depicts the rejection reasons of finger capture attempts occurred for a given period to recognize e.g. globally unusual balances of sensor errors.</td></tr><tr><td>Type</td><td>Stacked Bar Plot (horizontal)</td></tr><tr><td>X-Axis</td><td>Relative frequencies of finger capture rejection reasons.</td></tr><tr><td>Miscellaneous</td><td>If the rejection reason is “other”, the error code shall be used as value in addition e.g. “other, Error Code 5”.</td></tr><tr><td>Data Source</td><td>XML-attributes FingerAcquisition/FingerCapture/FingerCaptureAttempt/@ rejectionReason and FingerAcquisition/FingerCapture/FingerCaptureAttempt/@errorCode for the X-axisXML node FingerAcquisition/StartTime for period filteringXML node FingerAcquisition/FingerCaptureMode for facet</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.31</td></tr></table>
 
-The lookup table for relative frequencies is defined by the table definition in Table 4.13. 
+Table 4.77 Stacked Bar Rejection Reasons of Finger Capture Attempts
 
-|**Attribute**|**Value**|
-|---|---|
-|Name|Heat map absolute frequencies lookup table|
-|Purpose|Presenting relative frequencies and distribution summaries of the input data for a given heat<br>map broken down by the heat map’s dimensions.|
-|Row Labelling|The row dimension of the heat map.|
-|Column Labelling|The column dimension of the heat map.|
+![Stacked bar plot for the rejection reasons of finger capture attempts](images/image_000048_0eb6d3865f57b47f.png)
 
+*Stacked bar plot for the rejection reasons of finger capture attempts*
 
+## 4.13.7.7 Rejection Reasons of Finger Capture Attempts by Finger
 
-Federal Office for Information Security 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FP-GENERIC-6</td></tr><tr><td>Name</td><td>Rejection Reasons of finger capture attempts by finger</td></tr><tr><td>Purpose</td><td>This evaluation SHALL give insights in the rejection reasons of finger capture attempts by finger needed to digitise a finger. Thereby, e.g. the detection of fingers with specific sensor problems is of interest.</td></tr><tr><td>Plots</td><td>Stacked Bar Plot (▶Table 4.79)</td></tr><tr><td>Tables</td><td>Lookup table for stacked bar plot (▶Table 4.79)</td></tr><tr><td>Facet</td><td>Finger capture mode</td></tr></table>
 
-77 
+Table 4.78 Evaluation Rejection Reason of Finger Capture Attempts by Finger
 
-4 Function Modules 
+<!-- page: 120 -->
 
-|**Attribute**|**Value**|
-|---|---|
-|Cell|The relative frequency of the heat map’s figure of interest.|
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot for the rejection reasons of finger capture attempts by finger</td></tr><tr><td>Purpose</td><td>This stacked bar plot depicts the rejection reasons of finger capture attempts occurred for a given period to recognize e.g. globally unusual balances of sensor errors.</td></tr><tr><td>Type</td><td>Stacked Bar Plot (vertical)</td></tr><tr><td>X-Axis</td><td>Finger code</td></tr><tr><td>Y-Axis</td><td>Relative frequencies of finger capture rejection reasons. If the rejection reason is “other”, the error code SHALL be used as value in addition e.g. “other, Error Code 5”.</td></tr><tr><td>Miscellaneous</td><td>If the rejection reason is “other”, the error code SHALL be used as value in addition e.g. “other, Error Code 5”.</td></tr><tr><td>Data Source</td><td>XML-attributes FingerAcquisition/FingerCapture/FingerCaptureAttempt/#rejectionReasonand FingerAcquisition/FingerCapture/FingerCaptureAttempt/@errorCode for the X-axisXML node FingerAcquisition/StartTime for period filteringXML-attribute FingerAcquisition/FingerCapture@fc for the X-axisXML node FingerAcquisition/FingerCaptureMode for facet</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.32</td></tr></table>
 
+Table 4.79 Stacked Bar Rejection Reasons of Finger Capture Attempts by Finger
 
+<!-- page: 121 -->
 
-**Table 4.13** Heat Map Absolute Frequency Lookup Table Definition 
+# 4.13.7.8 Success Rate of Finger Capture Attempts
 
-An exemplary heat map lookup table for relative frequency is depicted in Table 4.14. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FP-GENERIC-7</td></tr><tr><td>Name</td><td>Success rate of finger capture attempts</td></tr><tr><td>Purpose</td><td>This evaluation shall give insights in the global success rate of finger capture attempts needed to digitise a finger. Thereby, the detection of global problems is of interest.</td></tr><tr><td>Plots</td><td>Stacked Bar Plot (▶Table 4.81)</td></tr><tr><td>Tables</td><td>• Lookup table for stacked bar plot (▶Table 4.81)• Top and bottom table (▶Table 4.82)</td></tr><tr><td>Facet</td><td>Finger capture mode</td></tr></table>
 
-|||**Var1**|||
-|---|---|---|---|---|
-|||Val1.1|Val1.2|Val1.3|
-|Var2|Val2.1|Share 4|Share 5|Share 6|
-||Val2.2|Share 1|Share 2|Share 3|
+Table 4.80 Evaluation Success Rate of Finger Capture Attempts
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot for the success rate of finger capture attempts</td></tr><tr><td>Purpose</td><td>This stacked bar plot depicts the global success rate of finger capture attempts occurred for a given period to recognize e.g. global high number of failed capture attempts.</td></tr><tr><td>Type</td><td>Stacked Bar Plot (horizontal)</td></tr><tr><td>X-Axis</td><td>Relative frequencies of successful and not successful finger captures.</td></tr><tr><td>Data Source</td><td>XML-attribute FingerAcquisition/FingerCapture/FingerCaptureAttempt/@ acceptable-Capture for the X-axisXML node FingerAcquisition/StartTime for period filteringXML node FingerAcquisition/FingerCaptureMode for facet</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.33</td></tr></table>
 
+Table 4.81 Stacked Bar Success Rate of Finger Capture Attempts
 
-**Table 4.14** Example Heat Map Lookup Table for Relative Frequencies 
+![Stacked bar plot for the success rate of finger capture attempts](images/image_000049_c59d0932b22bf7b8.png)
 
-## 4.13.1.14.2 Lookup Table Histogram 
+*Stacked bar plot for the success rate of finger capture attempts*
 
-For lookup tables for histograms the following applies: 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Top and bottom table locations by success rate of finger capture attempts</td></tr></table>
 
-- For every bin, its name, value and cumulative probability SHALL be present in the lookup table. 
+<!-- page: 122 -->
 
-- Mean and median SHALL be listed in the lookup table. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Purpose</td><td>Presenting locations with lowest and highest rank according to the success rate of finger capture at-tempts.</td></tr><tr><td>Row Labelling</td><td>The finger acquisition location.</td></tr><tr><td>Columns</td><td>Success rate of finger capture attempts of the location (Value)Number of finger capture attempts of the location as goodness estimator</td></tr><tr><td>Miscellaneous</td><td>value column for ordering is the success rate of finger capture attemptsdescending order (the higher, the better)</td></tr><tr><td>Data Source</td><td>An XML-node with location or host information for location column. This data may also be located in sources external to this Technical Guideline.XML-attribute FingerAcquisition/FingerCapture/FingerCaptureAttempt/@ acceptable-Capture for the success ratethe number of XML nodes FingerAcquisition/FingerCapture/FingerCaptureAttempt for the success rate and goodness estimator columnXML node FingerAcquisition/StartTime for period filteringXML node FingerAcquisition/FingerCaptureMode for facet</td></tr></table>
 
-- The sum of the input variable SHALL be listed at the end of the lookup table. 
+Table 4.82 Top and Bottom Locations by Success Rate of Finger Capture Attempts
 
-The lookup table for histograms is defined by the table definition in Table 4.15. 
+# 4.13.7.9 Success Rate of Finger Capture Attempts by Finger
 
-|**Attribute**|**Value**|
-|---|---|
-|Name|Histogram lookup table|
-|Purpose|Presenting relative frequencies and distribution summaries of the input data for a given his<br>togram as well as cumulative probabilities.|
-|Row Labelling|The bin variable of the histogram. Median and Mean shall be present.|
-|Column Labelling|**•**<br>a column representing the absolute frequencies of the bin<br>**•**<br>a column representing the relative frequencies of the bin<br>**•**<br>a column representing the empirical cumulative probability of the bin|
-|Cell|The relative, absolute frequencies or cumulative probability of the histogram’s figure of inte<br>rest.|
-|Miscellaneous|The absolute sum of the histogram’s figure of interest shall be present in the lookup table.|
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FP-GENERIC-8</td></tr><tr><td>Name</td><td>Success rate of finger capture attempts by finger</td></tr><tr><td>Purpose</td><td>This evaluation SHALL give insights in the success rate by finger of finger capture attempts needed to digitise the specific finger. Thereby, the detection of specific fingers with digitisation problems is of interest.</td></tr><tr><td>Plots</td><td>Stacked Bar Plot (▶Table 4.84)</td></tr><tr><td>Tables</td><td>Lookup table for stacked bar plot (▶Table 4.84)</td></tr><tr><td>Facet</td><td>Finger capture mode</td></tr></table>
 
+Table 4.83 Evaluation Success Rate of Finger Capture Attempts by Finger
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot for the success rate of finger capture attempts by finger</td></tr><tr><td>Purpose</td><td>This stacked bar plot depicts the success rate by finger of finger capture attempts occurred for a given period to recognize e.g. fingers with high number of failed capture attempts.</td></tr><tr><td>Type</td><td>Stacked Bar Plot (vertical)</td></tr><tr><td>X-Axis</td><td>Finger code</td></tr><tr><td>Y-Axis</td><td>Relative frequencies of successful and not successful finger captures.</td></tr><tr><td>Data Source</td><td>XML-attribute FingerAcquisition/FingerCapture/FingerCaptureAttempt/@acceptableCapture for the Y-axisXML node FingerAcquisition/StartTime for period filteringXML-attribute FingerAcquisition/FingerCapture/@fc for the X-axisXML node FingerAcquisition/FingerCaptureMode for facet</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.34</td></tr></table>
 
-**Table 4.15** Histogram Lookup Table Definition 
+Table 4.84 Stacked Bar Success Rate of Finger Capture Attempts by Finger
 
-An exemplary histogram lookup table is depicted in Table 4.16. 
+<!-- page: 123 -->
 
-|**Bin**|**Absolute Bin Value**|**Relative Bin Value**|**Empirical Cumulative Probability**|
-|---|---|---|---|
-|Bin name 1|Bin value 1|Relative Bin value 1|Cumulative probability 1|
-|Bin name 2|Bin value 2|Relative Bin value 2|Cumulative probability 2|
-|...|...|...|...|
-|Bin name_n_|Bin value_n_|Relative Bin value_n_|Cumulative probability_n_|
-|Bin name_n-1_|Bin value_n-1_|Relative Bin value_n-1_|Cumulative probability_n-1_|
-|Median|Median value|||
-|Mean|Mean value|||
-|**Sum**|Sum value|1||
+4.13.7.10 Number of Finger Captures per Applicant
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FP-GENERIC-9</td></tr><tr><td>Name</td><td>Number of finger capture per Applicant</td></tr><tr><td>Purpose</td><td>This evaluation SHALL give insights in the number finger captures per applicant. Thereby, e.g. the share of applicants with very high number of captures is of interest.</td></tr><tr><td>Plots</td><td>Histogram (▶Table 4.86)</td></tr><tr><td>Tables</td><td>Lookup table for histogram (▶Table 4.86)</td></tr></table>
 
+Table 4.85 Number of Finger Captures per Applicant
 
-**Table 4.16** Example Histogram Lookup Table 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Histogram number of finger captures per applicant</td></tr><tr><td>Purpose</td><td>This histogram depicts the number of finger captures per applicant for a given time period to recognize e.g. groups of applicants with high number of finger captures.</td></tr><tr><td>Type</td><td>Histogram with Cumulative Distribution Function</td></tr><tr><td>X-Axis</td><td>Number of captures per applicant</td></tr></table>
 
-## 4.13.1.14.3 Lookup Table Stacked Bar Plot 
+<!-- page: 124 -->
 
-For lookup tables for stacked bar plots the following applies: 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Y-Axis 1</td><td>Number of applicants</td></tr><tr><td>Y-Axis 2</td><td>Axis for empirical cumulative distribution function scaled from 0 to 1.</td></tr><tr><td>Data Source</td><td>distribution of the sum of the XML-attributes FingerAcquisition/FingerCapture/@count per applicantXML node FingerAcquisition/StartTime for period filtering</td></tr><tr><td>Miscellaneous</td><td>The mean SHALL NOT be indicated by a vertical line.</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.35</td></tr></table>
 
-Federal Office for Information Security 
+Table 4.86 Histogram Number of Finger Capture Attempts per Applicant
 
-78 
+4.13.7.11 NFIQ 2.0 Fingerprint Image Quality
 
-4 Function Modules 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FP-GENERIC-10</td></tr><tr><td>Name</td><td>NFIQ 2.0 fingerprint image quality</td></tr><tr><td>Purpose</td><td>This evaluation SHALL give insights in the NFIQ 2.0 fingerprint image quality. Thereby, e.g. the detection of fingers with quality below defined thresholds is of interest.</td></tr><tr><td>Plots</td><td>Stacked Bar Plot (▶Table 4.88)Histogram (▶Table 4.89) per fingerBox plot (▶Table 4.90)</td></tr></table>
 
-- For every bar, its absolute and relative frequencies SHALL be present. 
+<!-- page: 125 -->
 
-- It is RECOMMENDED to separate absolute and relative frequencies in separate lookup tables. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Tables</td><td>Lookup table for stacked bar plot (▶Table 4.88)Lookup table for histogram (▶Table 4.89) per fingerLookup table for box plot (▶Table 4.90)Top and bottom table (▶Table 4.91)Threshold Configuration TableFingerAcquisition/FingerQuality/Software for component informationFingerAcquisition/FingerQuality/fp for threshold information.</td></tr></table>
 
-- The sum of the values of the intra and inter bar variables SHALL be present in the absolute count lookup table. 
+Table 4.87 Evaluation NFIQ 2.0 Fingerprint Image Quality
 
-- The total sum of counts SHALL be present in the absolute count lookup table. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot finger quality errors</td></tr><tr><td>Purpose</td><td>This figure depicts a stacked bar plot of the relative frequencies of finger quality assessments with and without errors. Thereby, e.g. the detection of high numbers of fingers which no quality was measured for is of interest.</td></tr><tr><td>Type</td><td>Stacked bar plot (horizontal)</td></tr><tr><td>X-Axis</td><td>Relative frequencies of the finger quality assessments without error and with error (by error code).</td></tr><tr><td>Miscellaneous</td><td>Note, that the bar segment of fingers with error code SHALL be further segmented by the error code values itself. If the rejection reason is “other”, the error code SHALL be used as value in addition e.g. “other, Error Code 5”.</td></tr><tr><td>Data Source</td><td>• counts of XML nodes FingerAcquisition/FingerQuality/ with and without FingerAcquisition/FingerQuality/ErrorCodes• XML-nodes FingerAcquisition/FingerQuality/ErrorCode• XML node FingerAcquisition/StartTime for period filtering</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.36</td></tr></table>
 
-Note, a stacked bar plot MAY have only a single stacked bar. In this case, no inter bar variable exists and row and sum columns SHALL be omitted. 
+Table 4.88 Stacked Bar Plot Relative Finger Quality Assessment Errors
 
-The lookup table for absolute frequency stacked bar plot lookup table is defined by the table definition in Table 4.17. 
+![Stacked bar plot finger quality errors](images/image_000050_2ee01454460989d3.png)
 
-|**Attribute**|**Value**|
-|---|---|
-|Name|Absolute frequency stacked bar plot lookup table|
-|Purpose|Presenting absolute frequencies and sums of the input data for a given stacked bar plot.|
-|Row Labelling|**•**<br>The stacked bar plot’s intra bar variable.<br>**•**<br>A column sum row.|
-|Column Labelling|**•**<br>The stacked bar plot’s inter bar variable.<br>**•**<br>A row sum column.|
-|Cell|The absolute frequencies of figure of interest for the stacked bar plot’s partitions.|
-|Miscellaneous|The absolute sum of the stacked bar plot’s figure of interest shall be present in the lookup<br>table.|
+*Stacked bar plot finger quality errors*
 
+Legend
+Finger quality
+assessments
+with error
+Finger quality
+assessments
+without error
 
+Finger quality assessments without error
 
-**Table 4.17** Absolute Frequency Stacked Bar Plot Lookup Table Definition 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Histogram NFIQ 2.0 fingerprint image quality per finger</td></tr></table>
 
-An exemplary absolute frequency stacked bar plot lookup table is depicted in Table 4.18. 
+<!-- page: 126 -->
 
-|||**Inter Bar Variable**|**Inter Bar Variable**||||
-|---|---|---|---|---|---|---|
-|||**Val1.1**|**Val1.2**|**Val1.3**|**Val1.4**||
-|**Inter Bar Variable**|**Val2.1**|Count|Count|Count|Count|Sum Val2.1|
-||**Val2.2**|Count|Count|Count|Count|Sum Val2.2|
-||**Val2.3**|Count|Count|Count|Count|Sum Val2.3|
-||**Val2.4**|Count|Count|Count|Count|Sum Val2.4|
-||**Val2.5**|Count|Count|Count|Count|Sum Val2.1|
-||**Sum**|Sum Val1.1|Sum Val1.2|Sum Val1.3|Sum Val1.4|Total Sum|
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Purpose</td><td>This histogram depicts the distribution of NFIQ 2.0 fingerprint image quality for a single finger. Thereby, e.g. the share of fingers below the finger&#x27;s threshold is of interest.</td></tr><tr><td>Type</td><td>Histogram with Cumulative Distribution Function</td></tr><tr><td>X-Axis</td><td>NFIQ 2.0 score scaled from 0 to 100</td></tr><tr><td>Y-Axis 1</td><td>Number of fingers</td></tr><tr><td>Y-Axis 2</td><td>Axis for empirical cumulative distribution function scaled from 0 to 1.</td></tr><tr><td>Facet</td><td>Finger Code</td></tr><tr><td>Miscellaneous</td><td>The histogram SHALL only depict the quality distribution for a single finger. No histogram without facet grouping.A vertical line SHALL indicate the threshold for the finger. The line SHALL be annotated with the numeric threshold and the relative number of fingers below the threshold.</td></tr><tr><td>Data Source</td><td>distribution of XML attribute FingerAcquisition/FingerQuality/fp/@resultXML-attribute FingerAcquisition/FingerQuality/fp/@fc for finger filteringXML-attribute FingerAcquisition/FingerQuality/fp/@threshold for threshold of fingerXML node FingerAcquisition/StartTime for period filtering</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.37</td></tr></table>
 
+Table 4.89 Histogram NFIQ 2.0 Fingerprint Image Quality
 
+<!-- page: 127 -->
 
-**Table 4.18** Example Absolute Frequency Stacked Bar Plot Lookup Table 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Box plot NFIQ 2.0 fingerprint image quality comparison by finger</td></tr><tr><td>Purpose</td><td>This figure depicts box plots of the distributions of NFIQ 2.0 fingerprint image quality for multiple fingers. Thereby, e.g. the fingers with unusual distribution characteristics SHALL be identified.</td></tr><tr><td>Type</td><td>Box plot</td></tr><tr><td>X-Axis</td><td>Finger code</td></tr><tr><td>Y-Axis</td><td>NFIQ 2.0 score</td></tr><tr><td>Data Source</td><td>distribution of XML-attribute FingerAcquisition/FingerQuality/fp/@result for Y-axisXML-attribute FingerAcquisition/FingerQuality/fp/@fc for X-axisXML node FingerAcquisition/StartTime for period filtering</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.38</td></tr></table>
 
-The lookup table for relative frequency stacked bar plot lookup table is defined by the table definition in Table 4.19. 
+Table 4.90 Box Plot NFIQ 2.0 Fingerprint Image Quality Finger Comparison
 
-|**Attribute**|**Value**|
-|---|---|
-|Name|Relative frequency stacked bar plot lookup table|
-|Purpose|Presenting relative frequencies of the input data for a given stacked bar plot.|
-|Row Labelling|The stacked bar plot’s intra bar variable.|
-|Column Labelling|The stacked bar plot’s inter bar variable.|
-|Cell|The relative frequencies of figure of interest for the stacked bar plot’s partitions.|
+![Box plot NFIQ 2.0 fingerprint image quality comparison by finger](images/image_000051_6c520dc424670ba5.png)
 
+*Box plot NFIQ 2.0 fingerprint image quality comparison by finger*
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Top and bottom table locations by NFIQ 2.0 result</td></tr><tr><td>Purpose</td><td>Presenting locations with lowest and highest rank according to the NFIQ 2.0 results</td></tr><tr><td>Row Labelling</td><td>The finger acquisition location.</td></tr><tr><td>Columns</td><td>A column for the median of the NFIQ 2.0 results for each finger (value columns)Number of total finger captures at the location as goodness estimator</td></tr></table>
 
-**Table 4.19** Relative Frequency Stacked Bar Plot Lookup Table Definition 
+<!-- page: 128 -->
 
-An exemplary relative frequency stacked bar plot lookup table is depicted in Table 4.20. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Miscellaneous</td><td>The value column for ordering are the median NFIQ 2.0 columns. The order priority is as follows: right index, left index, right thumb, left thumb, right middle, left middle, right ring, left ring, right little, left little. Note that some fingers may not be available in the application.Rank: descending order (the higher, the better)</td></tr><tr><td>Data Source</td><td>An XML-node with location or host information for location column. This data may also be located in sources external to this Technical Guideline.distribution of XML-attribute FingerAcquisition/FingerQuality/fp/@result for medianXML-attribute FingerAcquisition/FingerQuality/fp/@fc for filtering the median columnsXML node FingerAcquisition/StartTime for period filtering</td></tr></table>
 
-Federal Office for Information Security 
+Table 4.91 Top and Bottom Locations by NFIQ 2.0 Result
 
-79 
+# 4.13.7.12 Finger Capture Duration
 
-4 Function Modules 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FP-GENERIC-11</td></tr><tr><td>Name</td><td>Finger capture duration</td></tr><tr><td>Purpose</td><td>This evaluation SHALL give insights in the duration of finger captures. Thereby, e.g. the detection of fingers with long capture duration is of interest.</td></tr><tr><td>Plots</td><td>Histogram (▶Table 4.93) per fingerBox plot (▶Table 4.94)</td></tr><tr><td>Tables</td><td>Lookup table for histogram (▶Table 4.93) per fingerLookup table for box plot (▶Table 4.94)Top and bottom table (▶Table 4.95)</td></tr></table>
 
-|||**Inter Bar Variable**|||
-|---|---|---|---|---|
-|||Val1.1|Val1.2|Val1.3|
-|Intra Bar Variable|Val2.1|Share 1|Share 2|Share 3|
-||Val2.2|Share 4|Share 5|Share 6|
+Table 4.92 Evaluation Finger Capture Duration
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Histogram finger capture duration per finger</td></tr><tr><td>Purpose</td><td>This histogram depicts the distribution of the capture duration for a single finger. Thereby, e.g. the detection of outliers is of interest.</td></tr><tr><td>Type</td><td>Histogram with Cumulative Distribution Function</td></tr><tr><td>X-Axis</td><td>Finger capture duration</td></tr><tr><td>Y-Axis 1</td><td>Number of fingers</td></tr><tr><td>Y-Axis 2</td><td>Axis for empirical cumulative distribution function scaled from 0 to 1.</td></tr><tr><td>Facet</td><td>Finger Code</td></tr><tr><td>Trimming</td><td>The input data of the histograms SHALL be trimmed by the respective 95% percentile.</td></tr><tr><td>Data Source</td><td>distribution of XML-attribute FingerAcquisition/FingerCapture/@durationXML-attribute FingerAcquisition/FingerCapture/@fc for finger filteringXML node FingerAcquisition/StartTime for period filtering</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.39</td></tr></table>
 
+Table 4.93 Histogram Finger Capture Duration per Finger
 
-**Table 4.20** Example Relative Frequency Stacked Bar Plot Lookup Table 
+<!-- page: 129 -->
 
-## 4.13.1.14.4 Lookup Table for Box Plots 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Box Plot Finger capture duration comparison by finger</td></tr><tr><td>Purpose</td><td>This figure depicts box plots of the distributions of finger capture durations for multiple fingers. Thereby, e.g. fingers with unusual capture duration distribution characteristics SHALL be identified.</td></tr><tr><td>Type</td><td>Box plot (vertical)</td></tr><tr><td>X-Axis</td><td>Finger code</td></tr><tr><td>Y-Axis</td><td>Finger capture duration</td></tr><tr><td>Miscellaneous</td><td>The boxes SHALL be ordered by their finger code.</td></tr><tr><td>Trimming</td><td>The input data of the boxes SHALL be trimmed by the respective 95% percentile. The percentile SHALL be calculated for each box separately.</td></tr><tr><td>Data Source</td><td>• distribution of XML-attribute FingerAcquisition/FingerCapture/@duration for Y-axis• XML-attribute FingerAcquisition/FingerCapture/@fc for X-axis• XML node FingerAcquisition/StartTime for period filtering</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.40</td></tr></table>
 
-For lookup tables for box plots the following applies: For every box, its minimum, first and third quartile, median, mean and maximum SHALL be present. 
+Table 4.94 Box Plot Finger Capture Duration Comparison
 
-The lookup table for box plots is defined by the table definition in Table 4.21. 
+<!-- page: 130 -->
 
-|**Attribute**|**Value**|
-|---|---|
-|Name|Box plots lookup table|
-|Purpose|Presenting the distribution metrics for each box of the box plot.|
-|Row Labelling|The box group variable.|
-|Column Labelling|The distribution metrics.|
-|Cell|The value of the distribution metric for the relevant box group.|
+![Box Plot Finger capture duration comparison by finger](images/image_000052_3b3007fad01efc13.png)
 
+*Box Plot Finger capture duration comparison by finger*
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Top and bottom table locations by finger acquisition duration</td></tr><tr><td>Purpose</td><td>Presenting locations with lowest and highest rank according to the finger acquisition duration</td></tr><tr><td>Row Labelling</td><td>The finger acquisition location.</td></tr><tr><td>Columns</td><td>Median of finger acquisition duration at the location. The duration can be calculated by subtracting StartTime from EndTime.Number of finger acquisitions at the location as goodness estimator</td></tr><tr><td>Miscellaneous</td><td>value column for ordering is the median of finger acquisition durationascending order (the lower, the better)</td></tr><tr><td>Data Source</td><td>An XML-node with location or host information for location column. This data may also be located in sources external to this Technical Guideline.XML nodes FingerAcquisition/StartTime and FingerAcquisition/EndTime for the median duration calculationXML node FingerAcquisition/StartTime for period filtering</td></tr></table>
 
-**Table 4.21** Box Plot Lookup Table Definition 
+Table 4.95 Top and Bottom Locations by Finger Acquisition Duration
 
-An exemplary box plot lookup table is depicted in Table 4.22. 
+4.13.7.13 Missing Fingers
 
-|||**Distribution Metric**|**Distribution Metric**|||||
-|---|---|---|---|---|---|---|---|
-|||Min.|1. Qu.|Median|Mean|3. Qu.|Max|
-|Box Descriptor Variable|Box1 name|val|val|val|val|val|val|
-||Box2 name|val|val|val|val|val|val|
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FP-GENERIC-12</td></tr><tr><td>Name</td><td>Missing fingers</td></tr></table>
 
+<!-- page: 131 -->
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Purpose</td><td>This evaluation SHALL give insights in distribution of missing fingers.</td></tr><tr><td>Plots</td><td>Stacked bar plot (▶Table 4.97)Stacked bar plot (▶Table 4.98)Histograms (▶Table 4.99, facet)Stacked bar plots (▶Table 4.100)</td></tr><tr><td>Tables</td><td>Lookup table for stacked bar plot (▶Table 4.97)Lookup table for stacked bar plot (▶Table 4.98)Lookup tables for histogram (▶Table 4.99)Lookup tables for stacked bar plot (▶Table 4.100)Top and bottom table (▶Table 4.101)</td></tr></table>
 
-**Table 4.22** Example Box Plot Lookup Table 
+Table 4.96 Evaluation Missing Fingers
 
-## 4.13.1.14.5 Top and Bottom Tables 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot relative frequencies of applicants with at least one missing finger</td></tr><tr><td>Purpose</td><td>This figure depicts a stacked bar plot of the relative frequencies of applicants with at least one missing finger. Thereby, e.g. globally unusually frequent numbers of applicants with missing fingers SHALL be detected.</td></tr><tr><td>Type</td><td>Stacked bar plot (horizontal)</td></tr><tr><td>X-Axis</td><td>Relative frequencies of applicants with at least on missing finger and no missing finger scaled from 0 to 1.</td></tr><tr><td>Data Source</td><td>Number of processes with at least one and without any XML node FingerAcquisition/FingerMissingXML node FingerAcquisition/StartTime for period filtering</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.41</td></tr></table>
 
-A top or bottom table is a table, ordered by a set of value columns. The following applies: 
+Table 4.97 Stacked Bar Plot Relative Frequencies of Applicants with a Missing Finger
 
-- “Value columns” SHALL be columns of the table which shall be considered and which are decisive for the ordering of the rows. 
+![Figure](images/image_000053_30d17c5e917e7bd4.png)
 
-- A fixed number of rows SHALL be present. If the number of rows to display is not defined by the evaluation, the default number SHALL be 20 rows. 
+<!-- page: 132 -->
 
-- In case of a top table, the table SHALL be ordered descending regarding the considered set of value columns and the row with the highest order SHALL be the first row of the table. In case of a bottom table, the table SHALL be ordered ascending by the set of value columns and the row with the lowest order SHALL be the first row of the table. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot reason for missing fingers</td></tr><tr><td>Purpose</td><td>This figure depicts a stacked bar plot of the relative frequencies of missing fingers by reason for finger missing. Thereby, e.g. the major reason for missing fingers SHALL be identified.</td></tr><tr><td>Type</td><td>Stacked bar plot (horizontal)</td></tr><tr><td>X-Axis</td><td>Relative frequencies of the number of missing fingers by reason for missing scaled from 0 to 1.</td></tr><tr><td>Data Source</td><td>counts of XML nodes FingerAcquisition/FingerMissingXML-attribute FingerAcquisition/FingerMissing/@reason for bar partitioningXML node FingerAcquisition/StartTime for period filtering</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.42</td></tr></table>
 
-- The ordering SHALL be conducted in the order of the value columns defined in the respective evaluation. In case of ties, the next value column of the set SHALL be evaluated. 
+Table 4.98 Stacked Bar Plot Relative Frequencies Missing Finger Reason
 
-- If ties can not be resolved, the rank for same ranked rows SHALL be equal. The rank SHALL continue in the original order for following rows. 
+![Figure](images/image_000054_ac7efc5ee92f4c2c.png)
 
-- In case relative frequencies are in the set of value columns, a goodness indicator SHALL be present to esti mate the meaningfulness of the relative frequency i.e. the denominator of the relative frequency SHALL be the goodness estimator. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Histogram missing fingers</td></tr><tr><td>Purpose</td><td>This histogram depicts the distribution of missing fingers. Thereby, e.g. the detection of unexpected high numbers of missing fingers is of interest.</td></tr><tr><td>Type</td><td>Histogram with Cumulative Distribution Function</td></tr><tr><td>X-Axis</td><td>Number of missing fingers per applicant</td></tr><tr><td>Y-Axis 1</td><td>Number of applicants</td></tr><tr><td>Y-Axis 2</td><td>Axis for empirical cumulative distribution function scaled from 0 to 1.</td></tr><tr><td>Facet</td><td>Reason for missing finger</td></tr><tr><td>Data Source</td><td>distribution of the number of XML nodes FingerAcquisition/FingerMissing per applicantXML node FingerAcquisition/StartTime for period filteringXML-attribute FingerAcquisition/FingerMissing/@reason for facet</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.43</td></tr></table>
 
-- A rank column SHALL be present giving the rank of the record according to the ordering by the value columns. 
+Table 4.99 Histogram Number of Missing Fingers
 
-Federal Office for Information Security 
+<!-- page: 133 -->
 
-80 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot missing finger relative frequencies by finger</td></tr><tr><td>Purpose</td><td>This figure depicts a stacked bar plot of the relative frequencies of missing fingers by finger. Thereby, e.g. fingers which are frequently missing SHALL be identified.</td></tr><tr><td>Type</td><td>Stacked bar plot (horizontal)</td></tr><tr><td>X-Axis</td><td>Finger Code</td></tr><tr><td>Y-Axis</td><td>Relative frequencies of the finger acquisitions with finger missing scaled from 0 to 1.</td></tr><tr><td>Facet</td><td>reason for missing finger</td></tr><tr><td>Data Source</td><td>counts of XML nodes FingerAcquisition/FingerMissing relative to counts of XML nodes FingerAcquisitionXML-attribute FingerAcquisition/FingerMissing/@fc for bar partitioningXML node FingerAcquisition/StartTime for period filteringXML-attribute FingerAcquisition/FingerMissing/@reason for facet</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.44</td></tr></table>
 
-4 Function Modules 
+Table 4.100 Stacked Bar Plot Relative Frequencies Missing Fingers
 
-- The value columns SHALL be highlighted in the table header and a remark SHALL denote which columns are used for the ordering. 
+<!-- page: 134 -->
 
-- The ordering SHALL be unambiguous so that it is clear in which ordering the different rows appear in the table. This MAY be realised by ordering the rows by a name column. If the rows differ only by the name the rank SHALL be equal for all of those rows. 
+![Stacked bar plot missing finger relative frequencies by finger](images/image_000055_f773d24aef54584d.png)
 
-The top and bottom table is defined by the table definition in Table 4.23. 
+*Stacked bar plot missing finger relative frequencies by finger*
 
-|**Attribute**|**Value**|
-|---|---|
-|Name|Top and bottom table|
-|Purpose|Presenting records with lowest and highest rank according to a set of variables.|
-|Row Labelling|The records.|
-|Column Labelling|The records variables.|
-|Cell|The value of the record variable for the given record.|
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Top and bottom table locations by relative frequencies of at least on missing finger per process</td></tr><tr><td>Purpose</td><td>Presenting locations with lowest and highest rank according to the relative frequencies of process with at least one missing finger.</td></tr><tr><td>Row Labelling</td><td>The finger acquisition location.</td></tr><tr><td>Columns</td><td>Relative frequencies of finger acquisition processes with at least on missing finger (Value)Number of finger acquisitions at the location as goodness estimator</td></tr><tr><td>Miscellaneous</td><td>ascending order (the lower, the better)</td></tr><tr><td>Data Source</td><td>Number of processes with and without existing XML nodes FingerAcquisition/FingerMissing. If no XML node exists this process SHALL count for processes without missing fingersXML node FingerAcquisition/StartTime for period filteringAn XML-node with location or host information for location column. This data may also be located in sources external to this Technical Guideline.</td></tr></table>
 
+Table 4.101 Top and Bottom Locations by Relative Frequencies of at least one Missing Finger per Process
 
+# 4.13.7.14 Sequence Errors
 
-**Table 4.23** Top and Bottom Table Definition 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FP-GENERIC-13</td></tr><tr><td>Name</td><td>Sequence Errors</td></tr><tr><td>Purpose</td><td>This evaluation SHALL give insights in the distribution of sequence errors.</td></tr><tr><td>Plots</td><td>Histograms (▶Table 4.104)Stacked Bar Plot (▶Table 4.103)</td></tr><tr><td>Tables</td><td>Lookup table for histograms (▶Table 4.104)Lookup table for stacked bar plot (▶Table 4.103)</td></tr></table>
 
-An exemplary top table is depicted in Table 4.24. 
+Table 4.102 Evaluation Sequence Errors
 
-|**Rank**|**Goodness Esti**<br>**mator**|**Value Co**<br>**lumn 1**|**Value Co**<br>**lumn 2**|**Value Co**<br>**lumn 3**|**Column 4**|**Column 5**|**Column 6**|
-|---|---|---|---|---|---|---|---|
-|1|891|val|val|val|val|val|val|
-|2|753|val|val|val|val|val|val|
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot for proportion of finger acquisition with sequence errors</td></tr></table>
 
+<!-- page: 135 -->
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Purpose</td><td>This stacked bar plot depicts the relative frequencies of finger acquisitions with and without sequence errors to recognize e.g. globally unusual high number of acquisitions with sequence errors.</td></tr><tr><td>Type</td><td>Stacked Bar Plot (horizontal)</td></tr><tr><td>X-Axis</td><td>Relative frequencies of finger acquisitions with and without sequence errors.</td></tr><tr><td>Data Source</td><td>Number of processes with and without existing XML node FingerAcquisition/SequenceErrorXML node FingerAcquisition/StartTime for period filtering</td></tr><tr><td>Example Visualisation</td><td>Figure 4.45</td></tr></table>
 
-**Table 4.24** Example Top Table 
+Table 4.103 Stacked Bar Finger Acquisitions With Sequence Errors
 
-An exemplary bottom table is depicted in Table 4.25. 
+![Stacked bar plot for proportion of finger acquisition with sequence errors](images/image_000056_ac86b93afc4e9e28.png)
 
-|**Rank**|**Goodness Esti**<br>**mator**|**Value Co**<br>**lumn 1**|**Value Co**<br>**lumn 2**|**Value Co**<br>**lumn 3**|**Column 4**|**Column 5**|**Column 6**|
-|---|---|---|---|---|---|---|---|
-|82|4|val|val|val|val|val|val|
-|81|27|val|val|val|val|val|val|
+*Stacked bar plot for proportion of finger acquisition with sequence errors*
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Histogram number of sequence errors</td></tr><tr><td>Purpose</td><td>This histogram depicts the distribution of the number of sequence errors. Thereby, e.g. the detection of unexpected high numbers of sequence errors SHALL be possible.</td></tr><tr><td>Type</td><td>Histogram with Cumulative Distribution Function</td></tr><tr><td>X-Axis</td><td>Number of sequence errors</td></tr><tr><td>Y-Axis 1</td><td>Number of finger acquisitions with sequence errors</td></tr><tr><td>Y-Axis 2</td><td>Axis for empirical cumulative distribution function scaled from 0 to 1.</td></tr><tr><td>Data Source</td><td>XML node FingerAcquisition/StartTime for period filteringdistribution of XML nodes FingerAcquisition/SequenceError</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.46</td></tr></table>
 
+Table 4.104 Histogram Number of Sequence Errors
 
-**Table 4.25** Example Bottom Table 
+<!-- page: 136 -->
 
-## 4.13.1.14.6 Component Usage Table 
+4.13.7.15 Segmentation Errors
 
-A component usage table presents the type and usage period of components of interest. Components can be hardware or software components. The following applies: 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FP-GENERIC-14</td></tr><tr><td>Name</td><td>Segmentation Errors</td></tr><tr><td>Purpose</td><td>This evaluation SHALL give insights in the distribution of segmentation errors.</td></tr><tr><td>Plots</td><td>Stacked Bar Plot (▶Table 4.106)</td></tr><tr><td>Tables</td><td>Lookup table for stacked bar plot (▶Table 4.106)</td></tr></table>
 
-- The first and last day of operation in the reporting period SHALL be present. 
+Table 4.105 Evaluation Segmentation Errors
 
-- Component descriptors SHALL be present i.e. the triple vendor, name and version of the component. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot for proportion of finger acquisition with segmentation errors</td></tr><tr><td>Purpose</td><td>This stacked bar plot depicts the relative frequencies of finger acquisitions with and without segmentation errors to recognize e.g. globally unusual high number of acquisitions with segmentation errors.</td></tr><tr><td>Type</td><td>Stacked Bar Plot (horizontal)</td></tr><tr><td>X-Axis</td><td>Relative frequencies of finger acquisitions with and without segmentation errors.</td></tr><tr><td>Data Source</td><td>Number processes with and without existing XML node FingerAcquisition/SegmentationErrorXML node FingerAcquisition/StartTime for period filtering</td></tr></table>
 
-- The number of occurrences and number of locations using the component in the reporting period SHALL be present. 
+<!-- page: 137 -->
 
-The component usage table is defined by the table definition in Table 4.26. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.47</td></tr></table>
 
-|**Attribute**|**Value**|
-|---|---|
-|Name|Component usage table|
-|Purpose|Allowing to investigate the type and number of used components in the reporting period as well<br>as investigating the first and last day of operation of the components in the report period.|
-|Row Labelling|The components|
+Table 4.106 Stacked Bar Finger Acquisitions With Segmentation Errors
 
+![Stacked bar plot for proportion of finger acquisition with segmentation errors](images/image_000057_12cfa446fc221882.png)
 
+*Stacked bar plot for proportion of finger acquisition with segmentation errors*
 
-Federal Office for Information Security 
+# 4.13.7.16 Uniqueness Checks
 
-81 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FP-GENERIC-15</td></tr><tr><td>Name</td><td>Uniqueness Checks</td></tr><tr><td>Purpose</td><td>This evaluation SHALL give insights in the distribution of uniqueness checks.</td></tr><tr><td>Plots</td><td>Stacked Bar Plot (▶Table 4.108)Stacked Bar Plot (▶Table 4.109)</td></tr><tr><td>Tables</td><td>Lookup table for stacked bar plots (▶Table 4.109, ▶Table 4.108)Top and bottom table (▶Table 4.110)</td></tr></table>
 
-4 Function Modules 
+Table 4.107 Evaluation Uniqueness Checks
 
-- **Attribute Value** Columns **•** A consecutive numbering column, starting with 1 **•** Vendor, name, version and firmware version of the component **•** First day of operation in the reporting period **•** Last day of operation in the reporting period **•** Number of occurrences **•** Number of distinct locations with at last one occurrence of the component 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot for proportion of finger acquisition with uniqueness check errors</td></tr><tr><td>Purpose</td><td>This stacked bar plot depicts the relative frequencies of finger acquisitions with and without uniqueness errors to recognize e.g. globally unusual high number of acquisitions with uniqueness errors.</td></tr><tr><td>Type</td><td>Stacked Bar Plot (horizontal)</td></tr><tr><td>X-Axis</td><td>Relative frequencies of finger acquisitions with and without uniqueness errors.</td></tr><tr><td>Data Source</td><td>Number of processes with and without existing XML node FingerAcquisition/UniquenessCheck. If no XML node exists or if it exists and its XML-attribute result is false, this process SHALL count for processes without uniqueness check errors.XML node FingerAcquisition/StartTime for period filtering</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.48</td></tr></table>
 
-- Data Source **•** The component usage table always refers to XML nodes of type `type.component` **•** An available location or host data field shall be used to calculate the number of distinct locati ons or hosts which used the component at least once in the reporting period. 
+Table 4.108 Stacked Bar Uniqueness Check Errors per Finger Acquisition
 
-- **•** An XML node `StartTime` must be used for period filtering and calculation of first and last day of operation 
+<!-- page: 138 -->
 
-- Miscellaneous The table shall be ordered by the number of occurrences. 
+![Stacked bar plot for proportion of finger acquisition with uniqueness check errors](images/image_000058_dde0197f7bde829a.png)
 
-   - An available location or host data field shall be used to calculate the number of distinct locati ons or hosts which used the component at least once in the reporting period. 
+*Stacked bar plot for proportion of finger acquisition with uniqueness check errors*
 
-**Table 4.26** Component Usage Table Definition 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot of relative frequencies of finger duplicates</td></tr><tr><td>Purpose</td><td>This stacked bar plot depicts the relative frequencies of finger duplicates for each finger code to recognize e.g. duplicates with unusual high number of occurrences.</td></tr><tr><td>Type</td><td>Stacked Bar Plot (horizontal)</td></tr><tr><td>X-Axis</td><td>Relative frequencies of duplicates</td></tr><tr><td>Y-Axis</td><td>Finger Code</td></tr><tr><td>Data Source</td><td>Distribution of XML nodeFingerAcquisition/UniquenessCheck/Duplicates/DuplicateXML node FingerAcquisition/StartTime for period filtering</td></tr><tr><td>Example Visualisation</td><td>Figure 4.49</td></tr></table>
 
-An exemplary component usage table is depicted in Table 4.27. 
+Table 4.109 Stacked Bar Finger Duplicates
 
-||**Vendor**|**Name**|**Version**|**Firmware**<br>**Version**|**First Day of**<br>**Operation**|**Last Day of**<br>**Operation**|**Number of Oc**<br>**currences**|**Number of**<br>**Locations**|
-|---|---|---|---|---|---|---|---|---|
-|**1.**|XYZ|XYZ2|1.2|12 Test|03.01.1999|04.01.1999|744|32|
-|**2.**|XYZ|XYZ1|3.2|6.4.2|01.01.1999|06.01.1999|345|12|
+![Stacked bar plot of relative frequencies of finger duplicates](images/image_000059_f02bd080e56e490e.png)
 
+*Stacked bar plot of relative frequencies of finger duplicates*
 
+<!-- page: 139 -->
 
-**Table 4.27** Example Component Usabe Table 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Top and bottom table locations by number of uniqueness check errors</td></tr><tr><td>Purpose</td><td>Presenting locations with lowest and highest rank according to the number of uniqueness</td></tr><tr><td>Row Labelling</td><td>The finger acquisition location.</td></tr><tr><td>Columns</td><td>Relative frequencies of finger acquisition processes with uniqueness check errors of the location (Value)Number of finger acquisitions at the location as goodness estimator</td></tr><tr><td>Miscellaneous</td><td>value column for ordering is the relative frequencies of finger acquisitions with uniqueness check errorascending order (the lower, the better)</td></tr><tr><td>Data Source</td><td>Number of processes with and without existing XML node FingerAcquisition/UniquessCheck. If no XML node exists or if it exists and its XML-attribute result is false, this process SHALL count for processes without uniqueness check errors.XML node FingerAcquisition/StartTime for period filtering</td></tr></table>
 
-## 4.13.1.14.7 Threshold Configuration Table 
+Table 4.110 Top and Bottom Locations by Number of Uniqueness Check Errors
 
-A threshold configuration table presents the configured threshold of a component. The following applies: 
+# 4.13.8 FM EVA-FP-CENTRAL
 
-- The first and last day of operation in the reporting period SHALL be present. 
+This functional module defines requirements for the evaluation of fingerprint images in central systems different from acquisition clients based on the XML-element “fp-gid-eval”.
 
-- Component descriptors SHALL be present i.e. the triple vendor, name and version of the component. 
+## 4.13.8.1 Requirements
 
-- The number of occurrences and number of locations using the component in the reporting period SHALL be present. 
+The evaluations defined by this module SHALL be provided if the application specific EVA-FP module requires them. For each quality algorithm deployed at the central side, the evaluations defined by this module SHALL be made provided.
 
-The component usage table is defined by the table definition in Table 4.28. 
+## 4.13.8.2 NFIQ 2.0 Fingerprint Image Quality
 
-|**Attribute**|**Value**|
-|---|---|
-|Name|Threshold Configuration table|
-|Purpose|Allowing to investigate the configured thresholds in the report period.|
-|Row Labelling|configured thresholds|
-|Columns|**•**<br>A consecutive numbering column, starting with 1<br>**•**<br>Vendor, name, version and firmware version of the component<br>**•**<br>The first day the configuration was logged in the reporting period<br>**•**<br>The last day the configuration was logged in the reporting period<br>**•**<br>The optional ID to note the ID of the corresponding measurement.<br>**•**<br>Configured lower bound of the possible range<br>**•**<br>Configured upper bound of the possible range<br>**•**<br>Number of occurrences<br>**•**<br>Number of distinct locations with at last one occurrence of the component|
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FP-CENTRAL-1</td></tr><tr><td>Name</td><td>NFIQ 2.0 fingerprint image quality</td></tr><tr><td>Purpose</td><td>This evaluation SHALL give insights in the NFIQ 2.0 fingerprint image quality. Thereby, e.g. the detection of fingers with quality below defined thresholds is of interest.</td></tr><tr><td>Plots</td><td>Stacked bar plot (▶Table 4.112)Histogram (▶Table 4.113) per fingerBox plot (▶Table 4.114)</td></tr><tr><td>Tables</td><td>Lookup table for histogram (▶Table 4.113) per fingerLookup table for box plot (▶Table 4.114)Threshold Configuration TableFingerQualityAssurance/FingerQuality/Software for component informationFingerQualityAssurance/FingerQuality/fp for threshold information.</td></tr></table>
 
+Table 4.111 Evaluation NFIQ 2.0 Fingerprint Image Quality
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot finger quality errors</td></tr><tr><td>Purpose</td><td>This figure depicts a stacked bar plot of the relative frequencies of finger quality assessments with and without errors. Thereby, e.g. the detection of high numbers of fingers which no quality was measured for is of interest.</td></tr></table>
 
-Federal Office for Information Security 
+<!-- page: 140 -->
 
-82 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Type</td><td>Stacked bar plot (horizontal)</td></tr><tr><td>X-Axis</td><td>Relative frequencies of the finger quality assessments without error and with error (by error code).</td></tr><tr><td>Miscellaneous</td><td>Note, that the bar segment of fingers with error code SHALL be further segmented by the error code values itself. If the rejection reason is “other”, the error code SHALL be used as value in addition e.g. “other, Error Code 5”.</td></tr><tr><td>Data Source</td><td>· counts of XML nodes FingerQualityAssurance/FingerQuality/ with and without Finger-QualityAssurance/FingerQuality/ErrorCodes· XML-nodes FingerQualityAssurance/FingerQuality/ErrorCode· XML node StartTime for period filtering</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.50.</td></tr></table>
 
-4 Function Modules 
+Table 4.112 Stacked Bar Plot Relative Finger Quality Assessment Errors
 
-|**Attribute**|**Value**|
-|---|---|
-|Data Source|**•**<br>The threshold configuration table refers to XML nodes of type`type.configuration.parame`<br>`ters`,`type.value.with.threshold`,`type.finger.quality.integer`and a XML node of type<br>`type.component`on the same hierarchy level or the first node of type`type.component`on a hig<br>her level.<br>**•**<br>The column “Lower Bound” refers to XML nodes`tmin`<br>**•**<br>The column “Upper Bound” refers to XML nodes`tmax`<br>**•**<br>An available location or host data field SHALL be used to calculate the number of distinct locati<br>ons or hosts which used the component at least once in the reporting period.<br>**•**<br>An XML node`StartTime`must be used for period filtering and calculation of first and last day of<br>operation<br>**•**<br>Note, that depending on the context a component may have several threshold for different me<br>asurements configured e.g. a face image quality component may evaluate a facial image on se<br>veral different indicators or different thresholds are configured for different fingers. In those ca<br>ses, an optional ID column SHALL be used to note the ID of the corresponding measurement, fin<br>ger code etc.<br>**•**<br>Note, if only a threshold is specified and no upper and lower bounds, a single threshold column<br>SHALL replace the lower and upper bound columns.|
-|Miscellaneous|The table SHALL be ordered by the number of occurrences.|
+![Stacked bar plot finger quality errors](images/image_000060_5885617fdff0d0d8.png)
 
+*Stacked bar plot finger quality errors*
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Histogram NFIQ 2.0 fingerprint image quality per finger</td></tr><tr><td>Purpose</td><td>This histogram depicts the distribution of NFIQ 2.0 fingerprint image quality for a single finger. The-reby, e.g. the share of fingers below the finger&#x27;s threshold is of interest.</td></tr><tr><td>Type</td><td>Histogram with Cumulative Distribution Function</td></tr><tr><td>X-Axis</td><td>NFIQ 2.0 score scaled from 0 to 100</td></tr><tr><td>Y-Axis 1</td><td>Number of fingers</td></tr><tr><td>Y-Axis 2</td><td>Axis for empirical cumulative distribution function scaled from 0 to 1.</td></tr><tr><td>Facet</td><td>Finger Code</td></tr><tr><td>Miscellaneous</td><td>The histogram SHALL only depict the quality distribution for a single finger. No histogram without facet grouping.A vertical line SHALL indicate the threshold for the finger. The line SHALL be annotated with the numeric threshold and the relative number of fingers below the threshold.</td></tr></table>
 
-**Table 4.28** Threshold Configuration Table Definition 
+<!-- page: 141 -->
 
-An exemplary threshold configuration table is depicted in Table 4.29. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Data Source</td><td>distribution of XML attribute FingerQualityAssurance/FingerQuality/fp/@resultXML-attribute FingerQualityAssurance/FingerQuality/fp/@fc for finger filteringXML-attribute FingerQualityAssurance/FingerQuality/fp/@threshold for threshold of fingerXML node StartTime for period filtering</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.51</td></tr></table>
 
-||**Ven**<br>**dor**|**Na**<br>**me**|**Version**|**Firmware**<br>**Version**|**First Day of**<br>**Configurati**<br>**on**|**Last Day of**<br>**Configurati**<br>**on**|**ID**|**Lower**<br>**bound**|**Upper**<br>**bound**|**Number of**<br>**Occurrences**|**Number**<br>**of Locati**<br>**ons**|
-|---|---|---|---|---|---|---|---|---|---|---|---|
-|**1**|XYZ|XYZ2|1.2|12 Test|03.01.1999|04.01.1999|1.1|0|60|744|32|
-|**2**|XYZ|XYZ1|3.2|6.4.2|01.01.1999|06.01.1999|1.2|0.4|1|345|12|
+Table 4.113 Histogram NFIQ 2.0 Fingerprint Image Quality
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Box plot NFIQ 2.0 fingerprint image quality comparison by finger</td></tr><tr><td>Purpose</td><td>This figure depicts box plots of the distributions of NFIQ 2.0 fingerprint image quality for multiple fingers. Thereby, e.g. the fingers with unusual distribution characteristics SHALL be identified.</td></tr><tr><td>Type</td><td>Box plot</td></tr><tr><td>X-Axis</td><td>Finger code</td></tr><tr><td>Y-Axis</td><td>NFIQ 2.0 score</td></tr><tr><td>Data Source</td><td>distribution of XML-attribute FingerQualityAssurance/FingerQuality/fp/@result for Y-axisXML-attribute FingerQualityAssurance/FingerQuality/fp/@fc for X-axisXML node StartTime for period filtering</td></tr></table>
 
+<!-- page: 142 -->
 
-**Table 4.29** Example Threshold Configuration Table 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.52</td></tr></table>
 
-## 4.13.1.14.8 Lookup Table for Line Plots 
+Table 4.114 Box Plot NFIQ 2.0 Fingerprint Image Quality Finger Comparison
 
-For lookup tables for line plots the following applies: 
+![Box plot NFIQ 2.0 fingerprint image quality comparison by finger](images/image_000061_021d7b327cddb643.png)
 
-- For every line, its absolute and relative frequencies SHALL be present. If there is only one line in the plot there SHALL be no relative frequencies. 
+*Box plot NFIQ 2.0 fingerprint image quality comparison by finger*
 
-- It is RECOMMENDED to separate absolute and relative frequencies in separate lookup tables. 
+# 4.13.9 FM EVA-FP-GID
 
-- The sum of the X-axis and Y-axis variable SHALL be present in the absolute count lookup table. 
+This functional module defines fingerprint evaluations for the German Identity Documents application profiles.
 
-- The total sum of counts SHALL be present in the absolute count lookup table. 
+## 4.13.9.1 Requirements
 
-The absolute frequency line plot lookup table is defined by the table definition in Table 4.30. 
+The evaluations specified by this module SHALL be provided. In addition all evaluation defined by ▶Table 4.115 SHALL be provided.
 
-|**Attribute**|**Value**|
-|---|---|
-|Name|Absolute frequency line plot lookup table|
-|Purpose|Presenting absolute frequencies and sums of the input data for a given line plot.|
-|Row Labelling|**•**<br>The stacked line plot’s Y-axis variable.<br>**•**<br>A row called “Sum” which shows all the sums of the values of each column.|
-|Column Labelling|**•**<br>The stacked line plot’s X-axis variable.<br>**•**<br>A column called “Sum” which shows all the sums of the values of each row.|
-|Cell|The absolute frequencies of figure of interest for the line plots data points.|
-|Miscellaneous|The absolute sum of the line plot’s figure of interest SHALL be present in the lookup ta<br>ble.|
+<table><tr><td>ID</td><td>Remark</td></tr><tr><td>FP-PAD-*</td><td>none</td></tr><tr><td>FP-CENTRAL-*</td><td>none</td></tr><tr><td>FP-GENERIC-*</td><td>none</td></tr></table>
 
+Table 4.115 Required Evaluations EVA-FP-GID
 
+## 4.13.9.2 Fingerprint Capture Allowed
 
-**Table 4.30** Absolute Frequency Line Plot Lookup Table Definition 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FP-GID-1</td></tr></table>
 
-Federal Office for Information Security 
+<!-- page: 143 -->
 
-83 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Fingerprint Capture Allowed</td></tr><tr><td>Purpose</td><td>This evaluation SHALL give insights in the distribution of applications regarding allowed fingerprint captures.</td></tr><tr><td>Plots</td><td>Stacked bar plot (▶Table 4.117)</td></tr><tr><td>Tables</td><td>• Absolute and relative lookup table for stacked bar plot (▶Table 4.117)• Top and bottom table (▶Table 4.118)</td></tr></table>
 
-4 Function Modules 
+Table 4.116 Evaluation Fingerprint Capture Allowed
 
-An exemplary absolute frequency line plot lookup table is depicted in Table 4.31. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot share of applications where fingerprint capture is allowed</td></tr><tr><td>Purpose</td><td>This stacked bar plot depicts the share of applications where fingerprint capture is allowed and not allowed.</td></tr><tr><td>Type</td><td>Stacked Bar Plot (horizontal)</td></tr><tr><td>X-Axis</td><td>Relative frequency of values from fingerprint capture allowed logging field.</td></tr><tr><td>Data Source</td><td>XML-nodes FingerprintCaptureAllowed for X-axis sharesXML-node StartTime for period filtering</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.53</td></tr></table>
 
-|||**X-Axis Variable**|||||
-|---|---|---|---|---|---|---|
-|||**Val1.1**|**Val1.2**|**Val1.3**|**Val1.4**|**Sum**|
-|**Y-Axis Variable**|**Val2.1**|Count|Count|Count|Count|Sum Val2.1|
-||**Val2.2**|Count|Count|Count|Count|Sum Val2.2|
-||**Val2.3**|Count|Count|Count|Count|Sum Val2.3|
-||**Val2.4**|Count|Count|Count|Count|Sum Val2.4|
-||**Val2.5**|Count|Count|Count|Count|Sum Val2.1|
-||**Sum**|Sum Val1.1|Sum Val1.2|Sum Val1.3|Sum Val1.4|Total Sum|
+Table 4.117 Stacked Bar Plot Fingerprint Capture Allowed
 
+![Stacked bar plot share of applications where fingerprint capture is allowed](images/image_000062_1bf1070d29a72d1d.png)
 
+*Stacked bar plot share of applications where fingerprint capture is allowed*
 
-**Table 4.31** Example Absolute Frequency Line Plot Lookup Table 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Top and bottom table locations by fingerprint capture allowed</td></tr><tr><td>Purpose</td><td>Presenting locations with lowest and highest rank according to the share of allowed fingerprint captures</td></tr><tr><td>Row</td><td>The finger acquisition location.</td></tr><tr><td>Columns</td><td>Share of applications with TRUE FingerprintCaptureAllowed fieldNumber of log files at the location as goodness estimator</td></tr></table>
 
-The lookup table for relative frequency line plot lookup table is defined by the table definition in Table 4.32. 
+<!-- page: 144 -->
 
-|**Attribute**|**Value**|
-|---|---|
-|Name|Relative frequency stacked line plot lookup table|
-|Purpose|Presenting relative frequencies of the input data for a given line plot.|
-|Row Labelling|The line plot’s X-axis variable.|
-|Column Labelling|The line plot’s Y-axis variable.|
-|Cell|The relative frequencies of a figure of interest for the line plot’s partitions.|
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Miscellaneous</td><td>value column for ordering is the share of applications with TRUE FingerprintCaptureAlloweddescending order (the higher, the better)</td></tr><tr><td>Data Source</td><td>An XML-node with location or host information for location column. This data may also be located in sources external to this Technical Guideline.XML-node FingerprintCaptureAllowedXML-node StartTime for period filtering</td></tr></table>
 
+Table 4.118 Top and Bottom Locations by Fingerprint Capture Allowed
 
+# 4.13.9.3 Fingerprint Exclude Option
 
-**Table 4.32** Relative Frequency Line Plot Lookup Table Definition 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FP-GID-2</td></tr><tr><td>Name</td><td>Fingerprint Exclude Option</td></tr><tr><td>Purpose</td><td>This evaluation SHALL give insights in the distribution of applications regarding the fingerprint exclude option.</td></tr><tr><td>Plots</td><td>Stacked bar plot (▶Table 4.120)</td></tr><tr><td>Tables</td><td>• Absolute and relative lookup table for stacked bar plot (▶Table 4.120)• Top and bottom table (▶Table 4.121)</td></tr></table>
 
-An exemplary relative frequency line plot lookup table is depicted in Table 4.33. 
+Table 4.119 Evaluation Fingerprint Exclude Option
 
-|||**X-Axis Variable**|||
-|---|---|---|---|---|
-|||**Val1.1**|**Val1.2**|**Val1.3**|
-|**Y-Axis Variable**|**Val2.1**|Share 1|Share 2|Share 3|
-||**Val2.2**|Share 4|Share 5|Share 6|
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot share of applications where fingerprint exclude option is TRUE</td></tr><tr><td>Purpose</td><td>This stacked bar plot depicts the share of applications where fingerprint exclude option is TRUE and not allowed.</td></tr><tr><td>Type</td><td>Stacked Bar Plot (horizontal)</td></tr><tr><td>X-Axis</td><td>Relative frequency of values of fingerprint exclude option.</td></tr><tr><td>Data Source</td><td>XML-nodes FingerprintExcludeOption for X-axis sharesXML-node StartTime for period filtering</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.54</td></tr></table>
 
+Table 4.120 Stacked Bar Plot Fingerprint Exclude Option
 
+<!-- page: 145 -->
 
-**Table 4.33** Example Relative Frequency Line Plot Lookup Table 
+![Stacked bar plot share of applications where fingerprint exclude option is TRUE](images/image_000063_b01e9478573d91fd.png)
 
-## 4.13.2 FM EVA-ALL-PROCESS 
+*Stacked bar plot share of applications where fingerprint exclude option is TRUE*
 
-This functional module defines general process evaluations which are not directly related to a biometric mo dality. 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Top and Bottom Locations by Fingerprint Exclude Option</td></tr><tr><td>Purpose</td><td>Presenting locations with lowest and highest rank according to the share of TRUE fingerprint exclude option</td></tr><tr><td>Row</td><td>The finger acquisition location.</td></tr><tr><td>Columns</td><td>Share of applications with TRUE FingerprintExcludeOption fieldNumber of log files the location as goodness estimator</td></tr><tr><td>Miscellaneous</td><td>value column for ordering is the share of applications with TRUE FingerprintExclude- Optionascending order (the lower, the better)</td></tr><tr><td>Data Source</td><td>An XML-node with location or host information for location column. This data may also be located in sources external to this Technical Guideline.XML-node FingerprintExcludeOptionXML-node StartTime for period filtering</td></tr></table>
 
-## 4.13.2.1 Requirements 
+Table 4.121 Top and Bottom Locations by Fingerprint Exclude Option
 
-The evaluations defined by this module SHALL be provided if the application specific EVA-ALL module re quires them. 
+## 4.13.9.4 Fingerprint Exclude Option vs. Fingerprint Capture Allowed
 
-## 4.13.2.2 Number of Acquisition Processes 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FP-GID-3</td></tr><tr><td>Name</td><td>Fingerprint Exclude Option vs. Fingerprint Capture Allowed</td></tr><tr><td>Purpose</td><td>This evaluation SHALL give insights in the combination of Fingerprint Capture Allowed vs. Fingerprint Exclude Option e.g. to detect misconfiguration (allowed FALSE, excluded TRUE)</td></tr><tr><td>Tables</td><td>• Absolute and relative contingency table (▶Table 4.123 and ▶Table 4.124)• Top and bottom table (▶Table 4.125)</td></tr></table>
 
-|**Attribute**|**Value**|
-|---|---|
-|ID|ALL-PROCESS-1|
-|Name|Number of acquisition processes|
-|Purpose|This evaluation SHALL deliver insights into the number of acquisition processes.|
-|Plots|Line Plot (<br>Table 4.35)|
-|Tables|Lookup table for line plot (<br>Table 4.35)|
+Table 4.122 Evaluation Fingerprint Exclude Option vs. Fingerprint Capture Allowed
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Absolute Contingency Table Fingerprint Exclude Option vs. Fingerprint Capture Allowed</td></tr><tr><td>Purpose</td><td>This table provides insights in the absolute frequencies of applications with different value combinations of Fingerprint Exclude Option and Fingerprint Capture Allowed.</td></tr></table>
 
+<!-- page: 146 -->
 
-**Table 4.34** Evaluation Number of Acquisition Processes 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Row Labelling</td><td>Value of Fingerprint Exclude Option</td></tr><tr><td>Column Labelling</td><td>Value of Fingerprint Capture Allowed</td></tr><tr><td>Cell</td><td>The cell SHALL be the absolute frequency of applications with the specific Fingerprint Exclude Option and Fingerprint Capture Allowed combination.</td></tr><tr><td>Data Source</td><td>XML-node FingerprintExcludeOptionXML-node FingerprintCaptureAllowedXML-node StartTime for period filtering</td></tr></table>
 
-Federal Office for Information Security 
+Table 4.123 Absolute Contingency Table Fingerprint Exclude Option vs. Fingerprint Capture Allowed
 
-84 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Relative Contingency Table Fingerprint Exclude Option vs. Fingerprint Capture Allowed</td></tr><tr><td>Purpose</td><td>This table provides insights in the relative frequencies of applications with different value combinations of Fingerprint Exclude Option and Fingerprint Capture Allowed.</td></tr><tr><td>Row Labelling</td><td>Value of Fingerprint Exclude Option</td></tr><tr><td>Column Labelling</td><td>Value of Fingerprint Capture Allowed</td></tr><tr><td>Cell</td><td>The cell SHALL be the relative frequency of applications with the specific Fingerprint Exclude Option and Fingerprint Capture Allowed combination.</td></tr><tr><td>Data Source</td><td>XML-node FingerprintExcludeOptionXML-node FingerprintCaptureAllowedXML-node StartTime for period filtering</td></tr></table>
 
-4 Function Modules 
+Table 4.124 Relative Contingency Table Fingerprint Exclude Option vs. Fingerprint Capture Allowed
 
-|**Attribute**|**Value**|
-|---|---|
-|Name|Line plot of number of acquisition processes|
-|Purpose|This line plot depicts the number of acquisition processes by type.|
-|Type|Line plot|
-|X-Axis|Time, calendar weeks if yearly report, days if monthly report.|
-|Y-Axis|Number of processes|
-|Data Source|**•**<br>The number of XML nodes`FingerAcquisition`for Y-axis if relevant for the application pro<br>file, if finger acquisition is conducted in the domain<br>**•**<br>The number of XML nodes`FaceAcquisition`for Y-axis if relevant for the application profile,<br>if face acquisition is conducted in the domain<br>**•**<br>The number of XML nodes`IrisAcquisition`for Y-axis if relevant for the application profile,<br>if iris acquisition is conducted in the domain<br>**•**<br>The XML node`FingerAcquisition/StartTime`for period filtering and X-axis, if finger ac<br>quisition is not conducted in the domain, face or iris element SHALL be used to extract the<br>start time|
-|Example Visualisation|Figure 4.12|
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Top and bottom table locations by allowed but excluded fingerprints</td></tr><tr><td>Purpose</td><td>Presenting locations with lowest and highest rank according to the share of allowed but excluded fingerprints flags.</td></tr><tr><td>Row</td><td>The finger acquisition location.</td></tr><tr><td>Columns</td><td>Share of applications with TRUE FingerprintExcludeOption field and TRUE FingerprintCaptureAllowed fieldNumber of applications process at the location as goodness estimator</td></tr><tr><td>Miscellaneous</td><td>value column for ordering is the share of applications with TRUE FingerprintExcludeOption field and TRUE FingerprintCaptureAllowed fieldascending order (the lower, the better)</td></tr><tr><td>Data Source</td><td>An XML-node with location or host information for location column. This data may also be located in sources external to this Technical Guideline.XML-node FingerprintExcludeOptionXML-node FingerprintCaptureAllowedXML-node StartTime for period filtering</td></tr></table>
 
+Table 4.125 Top and Bottom Locations by Allowed but Excluded Fingerprints
 
+# 4.13.10 FM EVA-FP-PAD
 
-**Table 4.35** Line Plot Number of Acquisition Processes 
+This functional module defines requirements for the evaluation of presentation attack detection at fingerprint acquisitions.
 
+<!-- page: 147 -->
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0093-03.png)
+# 4.13.10.1 Requirements
 
+The evaluations defined by this module shall be provided if the application specific EVA-FP module requires them.
 
-**Figure 4.12.** Example Line Plot Number of Acquisition Processes 
+# 4.13.10.2 Finger Presentation Attack Detection
 
-## 4.13.2.3 Identification Process Duration 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>ID</td><td>FP-PAD-1</td></tr><tr><td>Name</td><td>Presentation attack detection</td></tr><tr><td>Purpose</td><td>This evaluation shall give insights in the distribution of presentation attack detection results.</td></tr><tr><td>Plots</td><td>Histograms (▶Table 4.130)Stacked bar plot (▶Table 4.127)</td></tr><tr><td>Tables</td><td>Lookup table for histograms (▶Table 4.127)Top and bottom tables (▶Table 4.128, ▶Table 4.129)</td></tr></table>
 
-|**Attribute**|**Value**|
-|---|---|
-|ID|ALL-PROCESS-2|
+Table 4.126 Evaluation Finger Presentation Attack Detection
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Stacked bar plot activation of presentation attack detection</td></tr><tr><td>Purpose</td><td>This stacked bar plot depicts the relative frequencies of finger acquisition processes with and without activated presentation attack detection e.g. to detect misconfigured hosts.</td></tr><tr><td>Type</td><td>Stacked Bar Plot (horizontal)</td></tr><tr><td>X-Axis</td><td>Relative frequencies of finger acquisition processes with and without presentation detection enabled.</td></tr><tr><td>Data Source</td><td>Number of processes with and without existing FingerAcquisition/PADInformationXML node FingerAcquisition/StartTime for period filtering</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.55</td></tr></table>
 
+Table 4.127 Stacked Bar Finger Acquisitions with Presentation Attack Detection
 
-Federal Office for Information Security 
+![Figure](images/image_000064_c84de91907b49757.png)
 
-85 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Top and bottom table locations with low and high presentation attack detection activation quote.</td></tr></table>
 
-4 Function Modules 
+<!-- page: 148 -->
 
-|**Attribute**|**Value**|
-|---|---|
-|Name|Identification process duration|
-|Purpose|This evaluation SHALL deliver insights into the duration of identification processes. Thereby, e.g. the<br>detection of identifications with long duration is of interest.|
-|Facet|**•**<br>Modalities used for identification<br>**•**<br>identification System|
-|Plots|Histogram (<br>Table 4.37)|
-|Tables|**•**<br>Lookup table for histogram (<br>Table 4.37)<br>**•**<br>Top and bottom table (<br>Table 4.42)|
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Purpose</td><td>Presenting locations with high and low activation of presentation attack detection functionality.</td></tr><tr><td>Row Labelling</td><td>The finger acquisition location.</td></tr><tr><td>Columns</td><td>Relative frequency of finger acquisition processes with a FingerAcquisition/PADInformationNumber of finger acquisitions as goodness estimator</td></tr><tr><td>Miscellaneous</td><td>value column for ordering is relative frequency of finger acquisition processes with a Finger-Acquisition/PADInformationascending order (the lower, the better)</td></tr><tr><td>Data Source</td><td>count of XML-node FingerAcquisition/PADInformation/ProbePADInfocount of XML-node FingerAcquisitionAn XML-node with location or host information. This data may also be located in sources external to this Technical Guideline.XML node FingerAcquisition/StartTime for period filtering</td></tr></table>
 
+Table 4.128 Top and Bottom Locations by Activation of Presentation Attack Detection
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Top and bottom table locations with low and high detected presentation attacks.</td></tr><tr><td>Purpose</td><td>Presenting locations with high and low relative numbers of detections of presentation attacks.</td></tr><tr><td>Row Labelling</td><td>The finger acquisition location.</td></tr><tr><td>Columns</td><td>Share of presentation attack detection probes with “detected” presentation attack detection.Number of presentation attack detection probes as goodness estimator</td></tr><tr><td>Miscellaneous</td><td>value column for ordering is the share of “detected” resultsascending order (the lower, the better)</td></tr><tr><td>Data Source</td><td>XML-attribute FingerAcquisition/PADInformation/ProbePADInfo/@total for share of PAD probes with “detected” resultAn XML-node with location or host information. This data may also be located in sources external to this Technical Guideline.XML node FingerAcquisition/StartTime for period filtering</td></tr></table>
 
-**Table 4.36** Evaluation Identification Duration 
+Table 4.129 Top and Bottom Locations by Detected Presentation Attack Detection
 
-|**Attribute**|**Value**|
-|---|---|
-|Name|Histogram identification process duration|
-|Purpose|This histogram depicts the distribution of the identification process duration. Thereby, e.g.<br>the detection of outliers is of interest.|
-|Type|Histogram with Cumulative Distribution Function|
-|X-Axis|Identification duration|
-|Y-Axis 1|Frequency of identification processes|
-|Y-Axis 2|Axis for empirical cumulative distribution function scaled from 0 to 1.|
-|Trimming|The input data of the histograms SHALL be trimmed by the respective 95% percentile.|
-|Data Source|**•**<br>distribution of time difference between XML-Nodes<br>`/Identification/SubmitTime`and`Identification/EndTime`in XML-node<br>**•**<br>XML-node`Identification/StartTime`for period filtering<br>**•**<br>XML-attribute`Identification/@system`for facet<br>**•**<br>XML-node`Identification/Modalities`for facet|
-|Example Visualisation|Figure 4.13|
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Name</td><td>Histogram presentation attack detection scores</td></tr><tr><td>Purpose</td><td>This histogram depicts the distribution of presentation attack detection scores. Thereby, e.g. the detection of unexpected high numbers of low presentation attack detection results shall be possible.</td></tr><tr><td>Type</td><td>Histogram with Cumulative Distribution Function</td></tr><tr><td>X-Axis</td><td>Presentation attack detection score</td></tr><tr><td>Y-Axis 1</td><td>Number of probes</td></tr><tr><td>Y-Axis 2</td><td>Axis for empirical cumulative distribution function scaled from 0 to 1.</td></tr><tr><td>Facet</td><td>Finger CodePAD SubsystemFinger Acquisition Hardware</td></tr></table>
 
+<!-- page: 149 -->
 
+<table><tr><td>Attribute</td><td>Value</td></tr><tr><td>Data Source</td><td>XML node FingerAcquisition/StartTime for period filteringdistribution of XML-attribute FingerAcquisition/PADInformation/ProbePADInfo/pad/@resultXML-attribute FingerAcquisition/FingerCapture/@fc for facetXML node FingerAcquisition/PADInformation/PADSubsystem for facet, child node values concatenatedXML node FingerAcquisition/Hardware for facet, child node values concatenated</td></tr><tr><td>Example Visualisation</td><td>▶Figure 4.56</td></tr></table>
 
-**Table 4.37** Histogram Finger Identification Process Duration 
+Table 4.130 Histogram Number of Presentation Attack Detection Scores
 
-Federal Office for Information Security 
+<!-- page: 150 -->
 
-86 
+List of Abbreviations
 
-4 Function Modules 
+<table><tr><td>Abbreviation</td><td>Description</td></tr><tr><td>ABIS</td><td>Automated Biometric Identification System</td></tr><tr><td>AH</td><td>Acquisition Hardware</td></tr><tr><td>AS</td><td>Acquisition Software</td></tr><tr><td>BDB</td><td>Biometric Data Block</td></tr><tr><td>BHT</td><td>Biometric Header Template</td></tr><tr><td>BIP</td><td>Biometric Image Processing</td></tr><tr><td>BIT</td><td>Biometric Information Template</td></tr><tr><td>CDF</td><td>Cumulative Distribution Function</td></tr><tr><td>CIR</td><td>Central Identity Register</td></tr><tr><td>CMP</td><td>Biometric Comparison</td></tr><tr><td>COD</td><td>Coding</td></tr><tr><td>COM</td><td>Compression</td></tr><tr><td>CTF</td><td>contrast transfer function</td></tr><tr><td>DET</td><td>Detection Error Trade-Off</td></tr><tr><td>ePass</td><td>Electronic Passport</td></tr><tr><td>FAR</td><td>false accept rate</td></tr><tr><td>FIR</td><td>Finger Image Record</td></tr><tr><td>FM</td><td>Function Module</td></tr><tr><td>FMR</td><td>false-match-rate</td></tr><tr><td>FNMR</td><td>false-non-match-rate</td></tr><tr><td>FRR</td><td>false reject rate</td></tr><tr><td>FTA</td><td>failure to acquire</td></tr><tr><td>FTE</td><td>failure to enrol</td></tr><tr><td>LOG</td><td>Logging</td></tr><tr><td>O</td><td>Operation</td></tr><tr><td>PAD</td><td>presentation attack detection</td></tr><tr><td>PAP</td><td>Partial Application Process</td></tr><tr><td>QA</td><td>Quality Assessment</td></tr><tr><td>REF</td><td>Reference Storage</td></tr><tr><td>SNR</td><td>signal-to-noise ratio</td></tr><tr><td>SSS</td><td>self-service system</td></tr><tr><td>TR</td><td>Technical Guideline</td></tr><tr><td>UI</td><td>User Interface</td></tr><tr><td>WSQ</td><td>Wavelet Scalar Quantisation</td></tr></table>
 
+<!-- page: 151 -->
 
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0095-01.png)
+# Bibliography
 
+[BIB_AufenthG] Aufenthaltsgesetz of 25. February 2008 (BGBl. I S. 162), last changed by law from 12. July 2018 (BGBl. I S. 1147).
 
-**Figure 4.13.** Example Histogram Finger Identification Process Duration 
+[BIB_EBTS/F] FBI Electronic Biometric Transmission Specification Version 8, Appendix F, September 2007.
 
-|**Attribute**|**Value**|
-|---|---|
-|Name|Top and bottom table locations by identification process duration median|
-|Purpose|Presenting locations with lowest and highest rank according to the identification processes du<br>ration median|
-|Row|The finger acquisition location.|
-|Columns|**•**<br>Median of identification process duration of the location (`EndTime`-`SubmitTime`)<br>**•**<br>Number of identification process at the location as goodness estimator|
-|Miscellaneous|**•**<br>value column for ordering is the median of identification duration median<br>**•**<br>ascending order (the lower, the better)|
-|Data Source|**•**<br>An XML-node with location or host information for location column. This data may also be<br>located in sources external to this Technical Guideline.<br>**•**<br>XML-nodes`Identification/SubmitTime`and`Identification/EndTime`for the median<br>duration calculation<br>**•**<br>XML-node`Identification/StartTime`for period filtering<br>**•**<br>Attributable`Identification/@system`for facet<br>**•**<br>XML-node`Identification/Modalities`for facet|
+[BIB_EC_1030_2002] Regulation (EC) No 1030/2002 of 13 June 2002 laying down a uniform format for residence permits for third-country nationals.
 
+[BIB_EC_2252/2004] Regulation (EC) No 2252/2004 of the European Parliament and of the Council of 13 December 2004 on standards for security features and biometrics in passports and travel documents issued by Member States.
 
+[BIB_ICAO_9303] ICAO Document 9303, Machine Readable Travel Documents, 7th edition, 2016.
 
-**Table 4.38** Top and Bottom Locations by Finger Identification Process Duration 
+[BIB_ISO_10918-1] ISO/IEC 10918-1:1994 "Information technology – Digital compression and coding of continuous-tone still images: Requirements and guidelines".
 
-Federal Office for Information Security 
+[BIB_ISO_15444] ISO/IEC 15444-1:2004 "Information technology – JPEG 2000 image coding system: Core coding system".
 
-87 
+[BIB_ISO_19785-3] ISO/IEC 19785-3:2007 "Information technology – Common Biometric Exchange Formats Framework – Part 3: Patron format specification".
 
-4 Function Modules 
+[BIB_ISO_FACE] ISO/IEC 19794-5:2005 "Information technology - Biometric data interchange formats – Part 5: Face image data".
 
-## 4.13.2.4 Identification Candidate Count 
+[BIB_ISO_FINGER] ISO/IEC 19794-4:2005 "Information technology - Biometric data interchange formats – Part 4: Finger image data".
 
-|**Attribute**|**Value**|
-|---|---|
-|ID|ALL-PROCESS-3|
-|Name|Identification candidate count|
-|Purpose|This evaluation shall deliver insights into the number of candidates of an identification processes.|
-|Facet|**•**<br>Modalities used for identification<br>**•**<br>Identification System|
-|Plots|Histogram (<br>Table 4.40) per finger|
-|Tables|**•**<br>Lookup table for histogram (<br>Table 4.40) per finger<br>**•**<br>Top and bottom table (<br>Table 4.41)|
+[BIB_ISO_PAD_1] ISO/IEC 30107-1:2016 "Information technology – Biometric presentation attack detection – Part 1: Framework".
 
+[BIB_ISO_PAD_3] ISO/IEC 30107-3:2017 "Information technology – Biometric presentation attack detection – Part 3: Testing and reporting".
 
+[BIB_NFIQ2.0] http://www.nist.gov/itl/iad/ig/development_nfiq_2.cfm, Source code from Apr 28, 2016.
 
-**Table 4.39** Evaluation Identification Candidate Count 
+[BIB_PassG] Paßgesetz of 19. April 1986 (BGBl. I S. 537), last change by Article 2 of law from 7. July 2017 (BGBl. I S. 2310).
 
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot relative frequencies of global identification candidate count|
-|Purpose|This stacked bar plot shall deliver insights into how many candidates are returned on identi<br>fications.|
-|Type|Stacked Bar Plot (horizontal)|
-|X-Axis|Relative frequencies of candidate counts.|
-|Data Source|**•**<br>distribution XML-Nodes`Identification/CandidateCount`for X-axis.<br>**•**<br>XML-node`Identification/StartTime`for period filtering<br>**•**<br>XML-attribute system of XML-node`Identification`for facet<br>**•**<br>XML-node`Identification/Modalities`for facet|
+[BIB_PAuswG] Personalausweisgesetz of 18. Juni 2009 (BGBl. I S. 1346), last changed by Article 4 of law from 18. Juli 2017 (BGBl. I S. 2745).
 
+[BIB_RFC4122] RFC 4122: A Universally Unique IDentifier (UUID) URN Namespace.
 
+[BIB_TR-03146] BSI TR-03146 Elektronische Bildübermittlung zur Beantragung hoheitlicher Dokumente (E-Bild hD), Version 1.0.
 
-**Table 4.40** Stacked Bar Plot Global Identification Candidate Count 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Top and bottom table locations by average candidate count.|
-|Purpose|Presenting locations with lowest and highest rank according to the average identification candi<br>date count.|
-|Row|The identification location.|
-|Columns|**•**<br>Average candidate count of successful identification processes at the location (Value)<br>**•**<br>Number of successful identification process at the location as goodness estimator|
-|Miscellaneous|ascending order (the lower, the better)|
-|Data Source|**•**<br>An XML-node with location or host information for location column. This data may also be<br>located in sources external to this Technical Guideline.<br>**•**<br>XML-nodes`Identification/Result`for filtering only successful identification processes<br>**•**<br>XML-nodes`Identification/CandidateCount`for calculation of average candidate count<br>per location<br>**•**<br>XML-node`Identification/StartTime`for period filtering<br>**•**<br>XML-attribute`Identification/@system`for facet<br>**•**<br>XML-node`Identification/Modalitie`s for facet|
-
-
-
-**Table 4.41** Top and Bottom Locations by Average Identification Candidate Count 
-
-Federal Office for Information Security 
-
-88 
-
-4 Function Modules 
-
-## 4.13.2.5 Identification Process Result 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|ALL-PROCESS-4|
-|Name|Identification process result|
-|Purpose|This evaluation SHALL deliver insights into the result of identification processes. Thereby, e.g. the detec<br>tion of identifications with high number of hits is of interest.|
-|Facet|**•**<br>Modalities used for identification<br>**•**<br>Identification System|
-|Plots|**•**<br>Stacked Bar Plot (<br>Table 4.43)<br>**•**<br>Histogram (<br>Table 4.45)|
-|Tables|**•**<br>Lookup table for stacked bar plot (<br>Table 4.43)<br>**•**<br>Lookup table for histogram (<br>Table 4.45)<br>**•**<br>Top and bottom table for Identification Process Result (<br>Table 4.44)<br>**•**<br>Threshold Configuration Table<br>**•**<br>use XML-node`Identification/System`for component information if present. If this informati<br>on is not present or only part of the information is available for the table, omit the corresponding co<br>lumns.<br>**•**<br>use XML-node Verification`Identification/Candidates/Candidate/AchievedFMR`or if not exis<br>ting`RawScore`for threshold information|
-
-
-
-**Table 4.42** Evaluation Identification Process Result 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot global identification result|
-|Purpose|This stacked bar plot SHALL deliver insights into how frequently an identification is success<br>fully on a global scope.|
-|Type|Stacked Bar Plot (horizontal)|
-|X-Axis|Relative frequencies of identification results.|
-|Data Source|**•**<br>distribution XML-Nodes`Identification/Result`for X-axis.<br>**•**<br>XML-node`Identification/StartTime`for period filtering<br>**•**<br>XML-attribute`Identification/@system`for facet<br>**•**<br>XML-node`Identification/Modalities`for facet|
-|Example Visualisation|Figure 4.14|
-
-
-
-**Table 4.43** Stacked Bar Plot Global Identification Process Result 
-
-Federal Office for Information Security 
-
-89 
-
-4 Function Modules 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0098-01.png)
-
-
-**Figure 4.14.** Example Stacked Bar Plot Global Identification Process Result 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Top and bottom table locations by successful identification result.|
-|Purpose|Presenting locations with lowest and highest rank according to the identification processes re<br>sult successful|
-|Row|The finger acquisition location.|
-|Columns|**•**<br>Relative frequencies of successful identification processes at the location (Value)<br>**•**<br>Number of identification process at the location as goodness estimator|
-|Miscellaneous|ascending order (the lower, the better)|
-|Data Source|**•**<br>An XML-node with location or host information for location column. This data may also be<br>located in sources external to this Technical Guideline.<br>**•**<br>XML-nodes`Identification/Result`for value column<br>**•**<br>XML-node`Identification/StartTime`for period filtering<br>**•**<br>XML-attribute`Identification/@system`for facet<br>**•**<br>XML-node`Identification/Modalities`for facet|
-
-
-
-**Table 4.44** Top and Bottom Locations by Identification Process Result 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Histogram identification candidate’s achieved FMR|
-|Purpose|This histogram depicts the distribution of the identification candidate’s achieved FMR. Thereby, e.g.<br>the detection of unusual distribution characteristics is of interest.|
-|Type|Histogram with Cumulative Distribution Function|
-|X-Axis|Identification candidate’s achieved FMR|
-|Y-Axis 1|Frequency of identifications|
-|Y-Axis 2|Axis for empirical cumulative distribution function scaled from 0 to 1.|
-|Miscellaneous|If the applied threshold is equal over all candidates, the threshold SHALL be added as vertical line to<br>the histogram.|
-
-
-
-Federal Office for Information Security 
-
-90 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Data Source|**•**<br>XML-nodes`Identification/Candidates/Candidate/AchievedFMR`<br>**•**<br>XML-attribute`Identification/Candidates/Candidate/AchievedFMR/@threshold`<br>**•**<br>XML-node`Identification/StartTime`for period filtering<br>**•**<br>XML-attribute`Identification/@system`for facet<br>**•**<br>XML-node`Identification/Modalities`for facet|
-|Example Visualisati<br>on|Figure 4.15|
-
-
-
-**Table 4.45** Histogram Finger Identification Candidate’s Achieved FMR 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0099-03.png)
-
-
-**Figure 4.15.** Example Histogram Finger Identification Candidate’s Achieved FMR 
-
-## 4.13.2.6 Applications by Time 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|ALL-PROCESS-5|
-|Name|Applications by time|
-|Purpose|This evaluation shall deliver insights into the number of applications. Thereby, e.g. the detection of time<br>periods with low and high number of applications is of interest and the distribution of application num<br>bers over a given time frame.|
-|Plots|Histogram (<br>Table 4.47)|
-|Tables|Lookup table for histogram (<br>Table 4.47)|
-
-
-
-**Table 4.46** Histogram Applications by Time 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Number of applications over time|
-|Purpose|This histogram depicts the number of applications over a given time period to recognize<br>e.g. periods of low and high number of applications.|
-|Type|Histogram with Cumulative Distribution Function|
-
-
-
-Federal Office for Information Security 
-
-91 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|X-Axis|Time, bin size shall be one calendar week for yearly report and one day for monthly report|
-|Y-Axis 1|Number of applications|
-|Y-Axis 2|Axis for empirical cumulative distribution function scaled from 0 to 1.|
-|Data Source|**•**<br>Count of applications with existing TR-03121 logging data in considered time frame<br>**•**<br>`/StartTime`|
-|Miscellaneous|The mean shall not be indicated by a vertical line.|
-|Example Visualisation|Figure 4.16|
-
-
-
-**Table 4.47** Histogram Number of Applications 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0100-03.png)
-
-
-**Figure 4.16.** Example Histogram Number of Applications 
-
-## 4.13.2.7 Single Verification Process Result 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|ALL-PROCESS-6|
-|Name|Verification process results|
-|Purpose|This evaluation shall deliver insights into the result of verification processes. Thereby, e.g. the global re<br>lative frequency of failed verifications is of interest.|
-|Facet|**•**<br>Modalities used for verification<br>**•**<br>Identification System|
-|Plots|**•**<br>Stacked Bar Plot (<br>Table 4.49)<br>**•**<br>Histogram (<br>Table 4.50)|
-
-
-
-Federal Office for Information Security 
-
-92 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Tables|**•**<br>Lookup table for stacked bar plot (<br>Table 4.49)<br>**•**<br>Lookup table for histogram (<br>Table 4.50)<br>**•**<br>Top and bottom table for (<br>Table 4.48)<br>**•**<br>Threshold Configuration Table<br>**•**<br>use XML-node Verification`Verification/Software`for component information<br>**•**<br>use XML-node`Verification/SingleVerification/Comparison/AchievedFMR`or if not exis<br>ting`RawScore`for threshold information|
-
-
-
-**Table 4.48** Evaluation Single Verification Process Result 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot global verification result|
-|Purpose|This stacked bar plot shall deliver insights into how frequently a verification is successfully<br>on a global scope.|
-|Type|Stacked Bar Plot (horizontal)|
-|X-Axis|Relative frequencies of verification results.|
-|Data Source|**•**<br>distribution XML attribute`Verification/@result`for X-axis.<br>**•**<br>XML-node`Verification/StartTime`for period filtering<br>**•**<br>XML-attribute`Verification/@system`for facet<br>**•**<br>XML-node`Verification/Modalities`for facet|
-|Example Visualisation|Figure 4.17|
-
-
-
-**Table 4.49** Stacked Bar Plot Global Single Verification Process Result 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0101-05.png)
-
-
-**Figure 4.17.** Example Stacked Bar Plot Global Single Verification Process Result 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Histogram verification achieved FMR|
-|Purpose|This histogram depicts the distribution of the verification’s achieved FMR. Thereby, e.g. the de<br>tection of unusual distribution characteristics is of interest.|
-|Type|Histogram with Cumulative Distribution Function|
-|X-Axis|Verification achieved FMR|
-
-
-
-Federal Office for Information Security 
-
-93 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Y-Axis 1|Frequency of verifications|
-|Y-Axis 2|Axis for empirical cumulative distribution function scaled from 0 to 1.|
-|Data Source|**•**<br>XML-nodes`Verification/SingleVerification/Comparison/AchievedFMR`<br>**•**<br>XML-attribute`Verification/SingleVerification/Comparison/AchievedFMR/@thres`<br>`hold`<br>**•**<br>XML-node`Verification/StartTime`for period filtering<br>**•**<br>XML-attribute`Verification/@system`for facet<br>**•**<br>XML-node`Verification/Modalities`for facet|
-|Example Visualisation|Figure 4.18|
-
-
-
-**Table 4.50** Histogram Single Verification Achieved FMR 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0102-03.png)
-
-
-**Figure 4.18.** Example Histogram Single Verification Achieved FMR 
-
-## 4.13.2.8 Single Verification Process Duration 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|ALL-PROCESS-7|
-|Name|Verification process duration|
-|Purpose|This evaluation SHALL deliver insights into the duration of verification processes. Thereby, e.g. the de<br>tection of verification with long duration is of interest.|
-|Facet|**•**<br>Modalities used for verification<br>**•**<br>Verification System|
-
-
-
-Federal Office for Information Security 
-
-94 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Plots|Histogram (<br>Table 4.52) per verification system and modalities used|
-|Tables|**•**<br>Lookup table for histogram (<br>Table 4.52) per verification system and modalities used<br>**•**<br>Top and bottom table (<br>Table 4.53) per verification system and modalities used.|
-
-
-
-**Table 4.51** Evaluation Single Verification Process Duration 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Histogram verification process duration|
-|Purpose|This histogram depicts the distribution of the verification process duration. Thereby, e.g. the<br>detection of outliers is of interest.|
-|Type|Histogram with Cumulative Distribution Function|
-|X-Axis|Verification duration|
-|Y-Axis 1|Frequency of verification processes|
-|Y-Axis 2|Axis for empirical cumulative distribution function scaled from 0 to 1.|
-|Trimming|The input data of the histograms SHALL be trimmed by the respective 95% percentile.|
-|Data Source|**•**<br>distribution of time difference between XML-Nodes<br>`/Verification/StartTime and Verification/EndTime in XML-node`<br>**•**<br>XML-node`Verification/StartTime`for period filtering<br>**•**<br>XML-attribute`Verification/@system`for facet<br>**•**<br>XML-node`Verification/Modalities`for facet|
-|Example Visualisation|Figure 4.19|
-
-
-
-**Table 4.52** Histogram Single Verification Process Duration 
-
-Federal Office for Information Security 
-
-95 
-
-4 Function Modules 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0104-01.png)
-
-
-**Figure 4.19.** Example Histogram Single Verification Process Duration 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Top and bottom table locations by verification process duration median|
-|Purpose|Presenting locations with lowest and highest rank according to the verification processes durati<br>on median|
-|Row|The finger acquisition location.|
-|Columns|**•**<br>Median of verification process duration of the location (`EndTime`-`StartTime`)<br>**•**<br>Number of verification process at the location as goodness estimator|
-|Miscellaneous|**•**<br>value column for ordering is the median of verification duration median<br>**•**<br>ascending order (the lower, the better)|
-|Data Source|**•**<br>An XML-node with location or host information for location column. This data may also be<br>located in sources external to this Technical Guideline.<br>**•**<br>XML-nodes`Verification/StartTime`and`Verification/EndTime`for the median durati<br>on calculation<br>**•**<br>XML-node`Verification/StartTime`for period filtering<br>**•**<br>XML-attribute`Verification/@system`for facet<br>**•**<br>XML-node`Verification/Modalities`for facet|
-
-
-
-**Table 4.53** Top and Bottom Locations by Single Verification Process Duration 
-
-## 4.13.3 FM EVA-ALL-GID 
-
-This functional module defines general evaluations for the German Identity Documents application profiles. 
-
-Federal Office for Information Security 
-
-96 
-
-4 Function Modules 
-
-## 4.13.3.1 Requirements 
-
-The evaluations specified by this module SHALL be provided for the German Identity Documents application profiles. In addition all evaluation defined by Table 4.54 SHALL be provided. The requirements by EVA-ALLGENERIC SHALL apply. 
-
-|**ID**|**Remark**|
-|---|---|
-|ALL-PROCESS-1|_none_|
-|ALL-PROCESS-5|_none_|
-|ALL-PROCESS-6|For control verification in self -service scenarios.|
-|ALL-PROCESS-7|For control verification in self -service scenarios.|
-
-
-
-**Table 4.54** Required Evaluations EVA-ALL-GID 
-
-## 4.13.4 FM EVA-FI-GENERIC 
-
-This functional module defines requirements for the evaluation of facial image acquisitions. 
-
-## 4.13.4.1 Requirements 
-
-The evaluations defined by this module SHALL be provided if the application specific EVA-FI module requires them. 
-
-## 4.13.4.2 Facial Image Capture Components 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FI-GENERIC-1|
-|Name|Software version of facial image capture|
-|Purpose|This evaluation SHALL give insights in the used software for capturing facial images during the report<br>period.|
-|Plots|**•**<br>Heat Map facial image acquisition software usage (Table 2)<br>**•**<br>Heat Map facial image hardware usage (Table 3)|
-|Tables|**•**<br>Lookup table for heat maps (<br>Table 4.56 and<br>Table 4.57)<br>**•**<br>Component Usage Tables for<br>**•**<br>software of facial image acquisition`FaceAcquisition/Software`<br>**•**<br>hardware of facial image acquisition`FaceAcquisition/Hardware`|
-
-
-
-**Table 4.55** Evaluation Facial Image Capture Component 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Heat map of the number of facial image acquisitions by software version|
-|Purpose|This heat map depicts the distributions of the number of facial image acquisitions by software<br>version over a given period to recognize e.g. new software versions and their introduction pha<br>se.|
-|Type|Heat Map|
-|Row Labelling|The facial image acquisition software version|
-|Column Labelling|Time, calender week if yearly report, day if monthly report|
-|Cells|The frequency of facial image acquisitions with the given software version|
-|Data Source|**•**<br>The number of XML nodes`FaceAcquisition`for the cell counts<br>**•**<br>The XML nodes`FaceAcquisition/Software`for the row dimension<br>**•**<br>XML node`FaceAcquisition/StartTime`for period filtering and the column dimension|
-|Colours|Maximum: “column wise” (case 1)|
-
-
-
-Federal Office for Information Security 
-
-97 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Example Visualisation|Figure 4.20|
-
-
-
-**Table 4.56** Heat Map Facial Image Acquisitions by Software 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0106-03.png)
-
-
-**Figure 4.20.** Heat Map Facial Image Acquisitions by Software 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Heat map of the number of facial image acquisitions by hardware version|
-|Purpose|This heat map depicts the distributions of the number of facial image acquisitions by hardware<br>version over a given period to recognize e.g. detect new hardware versions and their introduc<br>tion phase.|
-|Type|Heat Map|
-|Row Labelling|The facial image acquisition hardware version|
-|Column Labelling|Time, calendar week if yearly report, day if monthly report|
-|Cells|The count of facial image acquisitions with the relevant hardware version|
-|Data Source|**•**<br>The number of XML nodes`FaceAcquisition`for the cell counts<br>**•**<br>The XML nodes`FaceAcquisition/Hardware`for the row dimension<br>**•**<br>XML node`FaceAcquisition/StartTime`for period filtering and the column dimension|
-|Colours|Maximum: “column wise” (case 1)|
-|Example Visualisation|Figure 4.21|
-
-
-
-**Table 4.57** Heat Map Facial Image Acquisitions by Hardware 
-
-Federal Office for Information Security 
-
-98 
-
-4 Function Modules 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0107-01.png)
-
-
-**Figure 4.21.** Heat Map Facial Image Acquisitions by Hardware 
-
-## 4.13.4.3 Facial Image Acceptability 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FI-GENERIC-2|
-|Name|Facial image acceptability|
-|Purpose|This evaluation SHALL give insights in the acceptability of facial images. Thereby it can be measured if<br>the percentage of acceptable images is reasonable.|
-|Plots|**•**<br>Stacked Bar Plot (<br>Table 4.59)<br>**•**<br>Stacked Bar Plot (<br>Table 4.60)|
-|Tables|**•**<br>Lookup table for stacked bar plot (<br>Table 4.59)<br>**•**<br>Lookup table for stacked bar plot (<br>Table 4.60)<br>**•**<br>Top and bottom table (<br>Table 4.61)<br>**•**<br>Threshold Configuration Table<br>**•**<br>`FaceAcquisition/FaceQuality/Software`for component information<br>**•**<br>`FaceAcquisition/FaceQuality/qa`for threshold information.|
-
-
-
-**Table 4.58** Evaluation Facial Image Acceptability 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot of the total acceptability of facial images in the reporting period|
-
-
-
-Federal Office for Information Security 
-
-99 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Purpose|This stacked bar plot SHALL give insights in the total acceptability of the facial images. Thereby, it<br>SHALL e.g. be measured if the total quality of the images is reasonable.|
-|Type|Stacked Bar Plot (horizontal)|
-|X-Axis|Relative percentage of acceptable and unacceptable facial images.|
-|Miscellaneous|**•**<br>An image is acceptable if it fulfils all quality criteria defined by the function module<br>FM QA-<br>FI-GENERIC.<br>**•**<br>If any quality criteria is not fulfilled, the facial image's total acceptability SHALL be nominated<br>as unacceptable.|
-|Data Source|**•**<br>XML-attribute`bio:FaceQuality/@total`for the X-axis calculation<br>**•**<br>XML node`FaceAcquisition/StartTime`for period filtering|
-|Example Visualisation|Figure 4.22|
-
-
-
-**Table 4.59** Stacked Bar Plot Total Facial Image Quality 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0108-03.png)
-
-
-**Figure 4.22.** Example Stacked Bar Plot Total Facial Image Quality 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot acceptability of facial images by quality criteria.|
-|Purpose|This plot SHALL give insights in the distribution of results for different facial image quality crite<br>ria. This information can give insight in which aspects have to be addressed for future technology<br>improvements.|
-|Y-Axis|Relative percentage of facial images which are acceptable and unacceptable for each quality crite<br>ria.|
-|X-Axis|The facial image quality criteria (<br>FM QA-FI-GENERIC)|
-|Data Sources|**•**<br>XML-attribute`FaceAcquisition/FaceQuality/qa/@result`,`FaceAcquisition/FaceQua`<br>`lity/qa/@tmin`,`FaceAcquisition/FaceQuality/qa/@tmax`for the Y-axis<br>**•**<br>XML-attribute`FaceAcquisition/FaceQuality/qa/@id`<br>for the X-axis<br>**•**<br>XML node`FaceAcquisition/StartTime`for period filtering|
-|Example Visualisation|Figure 4.23|
-
-
-
-**Table 4.60** Stacked Bar Plot Acceptability of Facial Images by Quality Metrics 
-
-Federal Office for Information Security 
-
-100 
-
-4 Function Modules 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0109-01.png)
-
-
-**Figure 4.23.** Example Stacked Bar Plot Acceptability of Facial Images by Quality Metrics 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Top and bottom table locations by total acceptability of facial images|
-|Purpose|Presenting locations with lowest and highest rank according to total facial image quality|
-|Row Labelling|The facial image acquisition location.|
-|Columns|**•**<br>Relative frequencies of results of facial image total acceptability<br>**•**<br>Number of facial image acquisitions at the location as goodness estimator|
-|Miscellaneous|**•**<br>ascending order (the lower, the better)<br>**•**<br>An image is acceptable if it fulfils all quality criteria defined by<br>FM QA-FI-GENERIC.<br>**•**<br>If any quality criteria is not fulfilled, the image’s total acceptability is unacceptable.|
-|Data Source|**•**<br>XML-attributes`FaceAcquisition/FaceQuality/qa/@result`,`FaceAcquisition/FaceQua`<br>`lity/qa/@tmin`,`FaceAcquisition/FaceQuality/qa/@tmax`<br>**•**<br>XML-attribute`FaceAcquisition/FaceQuality/qa/@id`to determine whether criteria is man<br>datory<br>**•**<br>XML node`FaceAcquisition/StartTime`for period filtering<br>**•**<br>An XML-node with location or host information for location column. This data may also be lo<br>cated in sources external to this Technical Guideline.|
-
-
-
-**Table 4.61** Top and Bottom Locations by Total Acceptability of Facial Images 
-
-## 4.13.5 FM EVA-FI-CENTRAL 
-
-This functional module defines requirements for the evaluation of facial image acquisitions on central systems different from acquisition clients based on the XML-element “ph-gid-eval”. 
-
-Federal Office for Information Security 
-
-101 
-
-4 Function Modules 
-
-## 4.13.5.1 Requirements 
-
-The evaluations defined by this module SHALL be provided if the application specific EVA-FI module requires them. For each quality algorithm deployed at the central side, the evaluations defined by this module SHALL be made provided. 
-
-## 4.13.5.2 Facial Image Central Acceptability 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FI-CENTRAL-1|
-|Name|Facial image acceptability|
-|Purpose|This evaluation SHALL give insights in the acceptability of facial images. Thereby it can be measured if<br>the percentage of acceptable images is reasonable.|
-|Plots|**•**<br>Stacked Bar Plot (<br>Table 4.63)<br>**•**<br>Stacked Bar Plot (<br>Table 4.64)|
-|Tables|**•**<br>Lookup table for stacked bar plot (<br>Table 4.63)<br>**•**<br>Lookup table for stacked bar plot (<br>Table 4.64)<br>**•**<br>Threshold Configuration Table<br>**•**<br>`FaceQualityAssurance/FaceQuality/Software`for component information<br>**•**<br>`FaceQualityAssurance/FaceQuality/qa`for threshold information.|
-
-
-
-**Table 4.62** Evaluation Facial Image Central Acceptability 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot of the total acceptability of facial images in the reporting period|
-|Purpose|This stacked bar plot SHALL give insights in the total acceptability of the facial images. Thereby, it<br>SHALL e.g. be measured if the total quality of the images is reasonable.|
-|Type|Stacked Bar Plot (horizontal)|
-|X-Axis|Relative percentage of acceptable and unacceptable facial images.|
-|Miscellaneous|**•**<br>An image is acceptable if it fulfils all mandatory quality criteria defined by the function module<br>FM QA-FI-GENERIC.<br>**•**<br>If any mandatory quality criteria is not fulfilled, the facial image’s total acceptability SHALL be<br>nominated as unacceptable.|
-|Data Source|**•**<br>XML-attributes`FaceQualityAssurance/FaceQuality/qa/@result`,`FaceQualityAssuran`<br>`ce/FaceQuality/qa/@tmin`,`FaceQualityAssurance/FaceQuality/qa/@tmax`for the X-axis<br>calculation<br>**•**<br>XML node`StartTime`for period filtering|
-|Example Visualisation|Figure 4.24|
-
-
-
-**Table 4.63** Stacked Bar Plot Total Central Facial Image Quality 
-
-Federal Office for Information Security 
-
-102 
-
-4 Function Modules 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0111-01.png)
-
-
-**Figure 4.24.** Example Stacked Bar Plot Total Central Facial Image Quality 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot acceptability of facial images by quality criteria.|
-|Purpose|This plot SHALL give insights in the distribution of results for different facial image quality criteria.<br>This information can give insight in which aspects have to be addressed for future technology im<br>provements.|
-|Y-Axis|Relative frequencies of results of quality criteria.|
-|X-Axis|The facial image quality criteria (<br>FM QA-FI-GENERIC)|
-|Data Sources|**•**<br>XML-attribute`FaceQualityAssurance/FaceQuality/qa/@result`,`FaceQualityAssuran`<br>`ce/FaceQuality/qa/@tmin`,`FaceQualityAssurance/FaceQuality/qa/@tmax`for the Y-axis<br>**•**<br>XML-attribute`FaceAcquisition/FaceQuality/qa/@id`<br>for the X-axis<br>**•**<br>XML node`StartTime`for period filtering|
-|Example Visualisation|Figure 4.25|
-
-
-
-**Table 4.64** Stacked Bar Plot Central Acceptability of Facial Images by Quality Metrics 
-
-Federal Office for Information Security 
-
-103 
-
-4 Function Modules 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0112-01.png)
-
-
-**Figure 4.25.** Example Stacked Bar Plot Central Acceptability of Facial Images by Quality Metrics 
-
-## 4.13.6 FM EVA-FI-GID 
-
-This functional module defines facial image evaluations for the German Identity Documents application pro files. 
-
-## 4.13.6.1 Requirements 
-
-The evaluations specified by this module SHALL be provided. In addition all evaluation defined by Table 4.65 SHALL be provided. 
-
-|**ID**|**Remark**|
-|---|---|
-|FI-CENTRAL-*|_none_|
-|FI-GENERIC-*|_none_|
-
-
-
-**Table 4.65** Required Evaluations EVA-FI-GID 
-
-## 4.13.7 FM EVA-FP-GENERIC 
-
-This functional module defines requirements for the evaluation of fingerprint acquisitions. 
-
-## 4.13.7.1 Requirements 
-
-The evaluations defined by this module SHALL be provided if the application specific EVA-FP module requires them. The evaluations related to Finger Capture Attempts SHALL be provided if finger capture attempts occur in the relevant application profile. 
-
-Federal Office for Information Security 
-
-104 
-
-4 Function Modules 
-
-## 4.13.7.2 Finger Capture Components 
-
-|**Attribute**|**Value**|**Value**|
-|---|---|---|
-|ID|FP-GENERIC-1||
-|Name|Software and hardware version of finger capture||
-|Purpose|This evaluation SHALL give insights in the used software and hardware for capturing fingers during<br>the report period.||
-|Plots|**•**<br>Heat Map finger acquisition software usage (<br>Table 4.67)<br>**•**<br>Heat Map finger hardware usage (<br>Table 4.68)||
-|Tables|**•**<br>Lookup table for heat maps<br>Table 4.67 and<br>Table 4.68)<br>**•**<br>Component Usage Tables for<br>**•**<br>software of finger acquisition XML node`FingerAcquisition/Software/`<br>**•**<br>hardware of finger acquisition XML node`FingerAcquisition/Hardware/`||
-|**Table 4.66**Evaluation Finger Capture Component|||
-|**Attribute**||**Value**|
-|Name||Heat map of the number of finger acquisitions by software version|
-|Purpose||This heat map depicts the distributions of the number of finger acquisitions by software versi<br>on and time to recognize e.g. new software versions and their introduction phase.|
-|Type||Heat Map|
-|Row Labelling||The finger acquisition software version|
-|Column Labelling||Time, calendar week if yearly report, day if monthly report|
-|Cells||The frequency of finger acquisitions with the given software version|
-|Data Source||**•**<br>The number of XML nodes`FingerAcquisition`for the cell counts<br>**•**<br>The XML nodes`FingerAcquisition/Software`for the row dimension<br>**•**<br>XML node`FingerAcquisition/StartTime/`for period filtering and the column dimensi<br>on|
-|Colours||Maximum: “column wise” (case 1)|
-|Example Visualisation||Figure 4.26|
-
-
-
-**Table 4.67** Heat Map Finger Acquisitions by Software 
-
-Federal Office for Information Security 
-
-105 
-
-4 Function Modules 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0114-01.png)
-
-
-**Figure 4.26.** Heat Map Finger Acquisitions by Software 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Heat map of the number of finger acquisitions by hardware version|
-|Purpose|This heat map depicts the distributions of the number of finger acquisitions by hardware version<br>over a given period to recognize e.g. detect new hardware versions and their introduction phase.|
-|Type|Heat Map|
-|Row Labelling|The finger acquisition hardware version|
-|Column Labelling|Time, calendar week if yearly report, day if monthly report|
-|Cells|The count of finger acquisitions with the relevant hardware version|
-|Data Source|**•**<br>The number of XML nodes`FingerAcquisition`for the cell counts<br>**•**<br>The XML nodes`FingerAcquisition/Hardware/Version`for the row dimension<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering and the column dimension|
-|Colours|Maximum: “column wise” (case 1)|
-|Example Visualisation|Figure 4.27|
-
-
-
-**Table 4.68** Heat Map Finger Acquisitions by Hardware 
-
-Federal Office for Information Security 
-
-106 
-
-4 Function Modules 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0115-01.png)
-
-
-**Figure 4.27.** Heat Map Finger Acquisitions by Hardware 
-
-## 4.13.7.3 Number of Finger Captures 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FP-GENERIC-2|
-|Name|Number of finger captures|
-|Purpose|This evaluation SHALL give insights in the number of captures needed to digitise a finger. Thereby, e.g.<br>the detection of digitization problems is of interest.|
-|Plots|Stacked Bar Plot (<br>Table 4.70)|
-|Tables|**•**<br>Lookup table for stacked bar plot (<br>Table 4.70)<br>**•**<br>Top and bottom table (<br>Table 4.71)|
-|Facet|Finger capture mode|
-
-
-
-**Table 4.69** Evaluation Number of Finger Captures 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot for the number of necessary captures for finger digitalization|
-|Purpose|This stacked bar plot depicts the number of finger captures needed to digitise a finger for a given<br>period to recognize e.g. global high number of necessary attempts to capture a finger.|
-|Type|Stacked Bar Plot (horizontal)|
-|X-Axis|Relative frequencies of the observed counts of finger captures needed to digitise a finger.|
-|Miscellaneous|At maximum a count of nine SHALL be depicted. All exceeding counts SHALL be summarised in a<br>single category (only for plot, not for lookup table).|
-
-
-
-Federal Office for Information Security 
-
-107 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Data Source|**•**<br>XML-attribute`FingerAcquisition/FingerCapture/@count`for the X-axis<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering<br>**•**<br>XML node`FingerAcquisition/FingerCaptureMod`e for facet|
-|Example Visualisation|Figure 4.28|
-
-
-
-**Table 4.70** Stacked Bar Plot Number of Finger Captures 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0116-03.png)
-
-
-**Figure 4.28.** Example Stacked Bar Plot Number of Finger Captures 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Top and bottom table locations with high number of finger captures|
-|Purpose|Presenting locations with lowest and highest rank according to the mean of needed finger capture<br>per finger.|
-|Row Labelling|The finger acquisition location.|
-|Columns|**•**<br>Mean of number of captures per finger capture (Value)<br>**•**<br>Number of FingerAcquisition/FingerCapture as goodness estimator column|
-|Miscellaneous|**•**<br>value column for ordering is the mean of number of captures per finger capture<br>**•**<br>ascending order (the lower, the better)|
-|Data Source|**•**<br>XML-attribute`FingerAcquisition/FingerCapture/@count`for mean<br>**•**<br>number of`FingerAcquisition`as goodness estimator column<br>**•**<br>An XML-node with location or host information for location column. This data may also be lo<br>cated in sources external to this Technical Guideline.<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering<br>**•**<br>XML node`FingerAcquisition/FingerCaptureMode`for facet|
-
-
-
-**Table 4.71** Top and Bottom Locations by Finger Capture Count Mean 
-
-## 4.13.7.4 Number of Finger Captures by Time 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FP-GENERIC-3|
-|Name|Number of finger captures by time|
-
-
-
-Federal Office for Information Security 
-
-108 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Purpose|This evaluation shall give insights in the number captures needed to digitise a finger over a period. The<br>reby, e.g. the detection of permanent or temporary shifts over time in the number of needed captures<br>shall be detected.|
-|Facet|Finger capture mode|
-|Plots|Heat Map (<br>Table 4.73)|
-|Tables|Absolute and relative lookup tables for heat map (<br>Table 4.73)|
-
-
-
-**Table 4.72** Evaluation Number of Finger Captures by Time 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Heat map of the number of finger captures by time|
-|Purpose|This heat map depicts the distributions of the number of finger captures needed over a given pe<br>riod to recognize e.g. permanent or temporary shifts in the needed number of finger captures<br>over time.|
-|Type|Heat map|
-|Row Labelling|The observed counts of finger captures needed to digitise a finger.|
-|Column Labelling|Time, calendar week if yearly report, day if monthly report|
-|Data Source|**•**<br>XML-attribute`FingerAcquisition/FingerCapture/@count`for the row dimension<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering and the column dimension<br>**•**<br>XML node`FingerAcquisition/FingerCaptureMode`for facet|
-|Colours|Maximum: “column wise”(case 1)|
-|Miscellaneous|At maximum a count of nine shall be depicted in the row dimension. All exceeding counts shall<br>be summarised in a single category (only for plot, not for lookup table).|
-|Example Visualisation|Figure 4.29|
-
-
-
-**Table 4.73** Heat Map Number of Finger Captures by Time 
-
-Federal Office for Information Security 
-
-109 
-
-4 Function Modules 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0118-01.png)
-
-
-**Figure 4.29.** Example Heat Map Number of Finger Captures by Time 
-
-## 4.13.7.5 Number of Finger Captures by Finger 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FP-GENERIC-4|
-|Name|Number of finger captures by finger|
-|Purpose|This evaluation SHALL give insights in the number of needed finger captures by finger. Thereby, e.g. the<br>detection of fingers with low and high numbers of needed finger captures is of interest.|
-|Facet|Finger capture mode|
-|Plots|Stacked bar plot (<br>Table 4.75)|
-|Tables|Absolute and relative lookup table for stacked bar plot (<br>Table 4.75)|
-
-
-
-**Table 4.74** Evaluation Number of Finger Captures by Finger 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot of the number of finger captures by finger|
-|Purpose|This stacked bar plot depicts the number of finger captures by finger to e.g. identify fingers with<br>low or high number of finger captures.|
-|Type|Stacked Bar Plot (vertical)|
-|X-Axis|Finger code|
-|Y-Axis|Relative frequency of the number of captures scaled from 0 to 1.|
-
-
-
-Federal Office for Information Security 
-
-110 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Data Source|**•**<br>XML-attribute`FingerAcquisition/FingerCapture/@count`for the Y-axis<br>**•**<br>XML-attribute`FingerAcquisition/FingerCapture/@fc`for the X-axis<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering<br>**•**<br>XML node`FingerAcquisition/FingerCaptureMode`for facet|
-|Example Visualisation|Figure 4.30|
-
-
-
-**Table 4.75** Stacked Bar Plot Number of Finger Captures by Finger 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0119-03.png)
-
-
-**Figure 4.30.** Example Stacked Bar Plot Number of Finger Captures by Finger Plot 
-
-## 4.13.7.6 Rejection Reasons of Finger Capture Attempts 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FP-GENERIC-5|
-|Name|Rejection reasons of finger capture attempts|
-|Purpose|This evaluation shall give insights in the rejection reasons of finger capture attempts needed to digitise a<br>finger. Thereby, e.g. the detection of specific sensor problems is of interest.|
-|Plots|Stacked Bar Plot (Table 12)|
-|Tables|Lookup table for stacked bar plot (Table 12)|
-|Facet|Finger capture mode|
-
-
-
-**Table 4.76** Evaluation Rejection Reason of Finger Capture Attempts 
-
-Federal Office for Information Security 
-
-111 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot for the rejection reasons of finger capture attempts|
-|Purpose|This stacked bar plot depicts the rejection reasons of finger capture attempts occurred for a given period<br>to recognize e.g. globally unusual balances of sensor errors.|
-|Type|Stacked Bar Plot (horizontal)|
-|X-Axis|Relative frequencies of finger capture rejection reasons.|
-|Miscellaneous|If the rejection reason is “other”, the error code shall be used as value in addition e.g. “other, Error Code<br>5”.|
-|Data Source|**•**<br>XML-attributes`FingerAcquisition/FingerCapture/FingerCaptureAttempt/@ rejectionRe`<br>`ason`and<br>`FingerAcquisition/FingerCapture/FingerCaptureAttempt/@errorCode`for the X-axis<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering<br>**•**<br>XML node`FingerAcquisition/FingerCaptureMode`for facet|
-|Example Visuali<br>sation|Figure 4.31|
-
-
-
-**Table 4.77** Stacked Bar Rejection Reasons of Finger Capture Attempts 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0120-03.png)
-
-
-**Figure 4.31.** Example Stacked Bar Rejection Reasons of Finger Capture Attempts 
-
-## 4.13.7.7 Rejection Reasons of Finger Capture Attempts by Finger 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FP-GENERIC-6|
-|Name|Rejection Reasons of finger capture attempts by finger|
-|Purpose|This evaluation SHALL give insights in the rejection reasons of finger capture attempts by finger needed<br>to digitise a finger. Thereby, e.g. the detection of fingers with specific sensor problems is of interest.|
-|Plots|Stacked Bar Plot (<br>Table 4.79)|
-|Tables|Lookup table for stacked bar plot (<br>Table 4.79)|
-|Facet|Finger capture mode|
-
-
-
-**Table 4.78** Evaluation Rejection Reason of Finger Capture Attempts by Finger 
-
-Federal Office for Information Security 
-
-112 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot for the rejection reasons of finger capture attempts by finger|
-|Purpose|This stacked bar plot depicts the rejection reasons of finger capture attempts occurred for a given period<br>to recognize e.g. globally unusual balances of sensor errors.|
-|Type|Stacked Bar Plot (vertical)|
-|X-Axis|Finger code|
-|Y-Axis|Relative frequencies of finger capture rejection reasons. If the rejection reason is “other”, the error code<br>SHALL be used as value in addition e.g. “other, Error Code 5”.|
-|Miscellaneous|If the rejection reason is “other”, the error code SHALL be used as value in addition e.g. “other, Error<br>Code 5”.|
-|Data Source|**•**<br>XML-attributes`FingerAcquisition/FingerCapture/FingerCaptureAttempt/@rejectionRea`<br>`sonand` `FingerAcquisition/FingerCapture/FingerCaptureAttempt/@errorCode`for the X-axis<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering<br>**•**<br>XML-attribute`FingerAcquisition/FingerCapture@fc`for the X-axis<br>**•**<br>XML node`FingerAcquisition/FingerCaptureMode`for facet|
-|Example Visuali<br>sation|Figure 4.32|
-
-
-
-**Table 4.79** Stacked Bar Rejection Reasons of Finger Capture Attempts by Finger 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0121-03.png)
-
-
-**Figure 4.32.** Example Stacked Bar Rejection Reasons of Finger Capture Attempts by Finger 
-
-Federal Office for Information Security 
-
-113 
-
-4 Function Modules 
-
-## 4.13.7.8 Success Rate of Finger Capture Attempts 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FP-GENERIC-7|
-|Name|Success rate of finger capture attempts|
-|Purpose|This evaluation shall give insights in the global success rate of finger capture attempts needed to digitise<br>a finger. Thereby, the detection of global problems is of interest.|
-|Plots|Stacked Bar Plot (<br>Table 4.81)|
-|Tables|**•**<br>Lookup table for stacked bar plot (<br>Table 4.81)<br>**•**<br>Top and bottom table (<br>Table 4.82)|
-|Facet|Finger capture mode|
-
-
-
-**Table 4.80** Evaluation Success Rate of Finger Capture Attempts 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot for the success rate of finger capture attempts|
-|Purpose|This stacked bar plot depicts the global success rate of finger capture attempts occurred for a given peri<br>od to recognize e.g. global high number of failed capture attempts.|
-|Type|Stacked Bar Plot (horizontal)|
-|X-Axis|Relative frequencies of successful and not successful finger captures.|
-|Data Source|**•**<br>XML-attribute`FingerAcquisition/FingerCapture/FingerCaptureAttempt/@ acceptable`<br>`Capture`for the X-axis<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering<br>**•**<br>XML node`FingerAcquisition/FingerCaptureMode`for facet|
-|Example Visuali<br>sation|Figure 4.33|
-
-
-
-**Table 4.81** Stacked Bar Success Rate of Finger Capture Attempts 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0122-06.png)
-
-
-**Figure 4.33.** Example Stacked Bar Success Rate of Finger Capture Attempts 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Top and bottom table locations by success rate of finger capture attempts|
-
-
-
-Federal Office for Information Security 
-
-114 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Purpose|Presenting locations with lowest and highest rank according to the success rate of finger capture at<br>tempts.|
-|Row Labelling|The finger acquisition location.|
-|Columns|**•**<br>Success rate of finger capture attempts of the location (Value)<br>**•**<br>Number of finger capture attempts of the location as goodness estimator|
-|Miscellaneous|**•**<br>value column for ordering is the success rate of finger capture attempts<br>**•**<br>descending order (the higher, the better)|
-|Data Source|**•**<br>An XML-node with location or host information for location column. This data may also be located<br>in sources external to this Technical Guideline.<br>**•**<br>XML-attribute`FingerAcquisition/FingerCapture/FingerCaptureAttempt/@ acceptable`<br>`Capture`for the success rate<br>**•**<br>the number of XML nodes`FingerAcquisition/FingerCapture/FingerCaptureAttempt`for the<br>success rate and goodness estimator column<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering<br>**•**<br>XML node`FingerAcquisition/FingerCaptureMode`for facet|
-
-
-
-**Table 4.82** Top and Bottom Locations by Success Rate of Finger Capture Attempts 
-
-## 4.13.7.9 Success Rate of Finger Capture Attempts by Finger 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FP-GENERIC-8|
-|Name|Success rate of finger capture attempts by finger|
-|Purpose|This evaluation SHALL give insights in the success rate by finger of finger capture attempts needed to<br>digitise the specific finger. Thereby, the detection of specific fingers with digitisation problems is of inte<br>rest.|
-|Plots|Stacked Bar Plot (<br>Table 4.84)|
-|Tables|Lookup table for stacked bar plot (<br>Table 4.84)|
-|Facet|Finger capture mode|
-
-
-
-**Table 4.83** Evaluation Success Rate of Finger Capture Attempts by Finger 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot for the success rate of finger capture attempts by finger|
-|Purpose|This stacked bar plot depicts the success rate by finger of finger capture attempts occurred for a given<br>period to recognize e.g. fingers with high number of failed capture attempts.|
-|Type|Stacked Bar Plot (vertical)|
-|X-Axis|Finger code|
-|Y-Axis|Relative frequencies of successful and not successful finger captures.|
-|Data Source|**•**<br>XML-attribute`FingerAcquisition/FingerCapture/FingerCaptureAttempt/@acceptableCap`<br>`ture`for the Y-axis<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering<br>**•**<br>XML-attribute`FingerAcquisition/FingerCapture/@fc`for the X-axis<br>**•**<br>XML node`FingerAcquisition/FingerCaptureMode`for facet|
-|Example Visuali<br>sation|Figure 4.34|
-
-
-
-**Table 4.84** Stacked Bar Success Rate of Finger Capture Attempts by Finger 
-
-Federal Office for Information Security 
-
-115 
-
-4 Function Modules 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0124-01.png)
-
-
-**Figure 4.34.** Example Stacked Bar Success Rate of Finger Capture Attempts by Finger 
-
-## 4.13.7.10 Number of Finger Captures per Applicant 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FP-GENERIC-9|
-|Name|Number of finger capture per Applicant|
-|Purpose|This evaluation SHALL give insights in the number finger captures per applicant. Thereby, e.g. the sha<br>re of applicants with very high number of captures is of interest.|
-|Plots|Histogram (<br>Table 4.86)|
-|Tables|Lookup table for histogram (<br>Table 4.86)|
-
-
-
-**Table 4.85** Number of Finger Captures per Applicant 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Histogram number of finger captures per applicant|
-|Purpose|This histogram depicts the number of finger captures per applicant for a given time period to re<br>cognize e.g. groups of applicants with high number of finger captures.|
-|Type|Histogram with Cumulative Distribution Function|
-|X-Axis|Number of captures per applicant|
-
-
-
-Federal Office for Information Security 
-
-116 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Y-Axis 1|Number of applicants|
-|Y-Axis 2|Axis for empirical cumulative distribution function scaled from 0 to 1.|
-|Data Source|**•**<br>distribution of the sum of the XML-attributes`FingerAcquisition/FingerCapture/@count`<br>per applicant<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering|
-|Miscellaneous|The mean SHALL NOT be indicated by a vertical line.|
-|Example Visualisation|Figure 4.35|
-
-
-
-**Table 4.86** Histogram Number of Finger Capture Attempts per Applicant 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0125-03.png)
-
-
-**Figure 4.35.** Example Histogram Number of Finger Capture Attempts per Applicant 
-
-## 4.13.7.11 NFIQ 2.0 Fingerprint Image Quality 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FP-GENERIC-10|
-|Name|NFIQ 2.0 fingerprint image quality|
-|Purpose|This evaluation SHALL give insights in the NFIQ 2.0 fingerprint image quality. Thereby, e.g. the detection<br>of fingers with quality below defined thresholds is of interest.|
-|Plots|**•**<br>Stacked Bar Plot (<br>Table 4.88)<br>**•**<br>Histogram (<br>Table 4.89) per finger<br>**•**<br>Box plot (<br>Table 4.90)|
-
-
-
-Federal Office for Information Security 
-
-117 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Tables|**•**<br>Lookup table for stacked bar plot (<br>Table 4.88)<br>**•**<br>Lookup table for histogram (<br>Table 4.89) per finger<br>**•**<br>Lookup table for box plot (<br>Table 4.90)<br>**•**<br>Top and bottom table (<br>Table 4.91)<br>**•**<br>Threshold Configuration Table<br>**•**<br>`FingerAcquisition/FingerQuality/Software`for component information<br>**•**<br>`FingerAcquisition/FingerQuality/fp`for threshold information.|
-
-
-
-**Table 4.87** Evaluation NFIQ 2.0 Fingerprint Image Quality 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot finger quality errors|
-|Purpose|This figure depicts a stacked bar plot of the relative frequencies of finger quality assessments with<br>and without errors. Thereby, e.g. the detection of high numbers of fingers which no quality was<br>measured for is of interest.|
-|Type|Stacked bar plot (horizontal)|
-|X-Axis|Relative frequencies of the finger quality assessments without error and with error (by error code).|
-|Miscellaneous|Note, that the bar segment of fingers with error code SHALL be further segmented by the error<br>code values itself. If the rejection reason is “other”, the error code SHALL be used as value in additi<br>on e.g. “other, Error Code 5”.|
-|Data Source|**•**<br>counts of XML nodes`FingerAcquisition/FingerQuality/`with and without`FingerAcqui`<br>`sition/FingerQuality/ErrorCodes`<br>**•**<br>XML-nodes`FingerAcquisition/FingerQuality/ErrorCode`<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering|
-|Example Visualisation|Figure 4.36|
-
-
-
-**Table 4.88** Stacked Bar Plot Relative Finger Quality Assessment Errors 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0126-05.png)
-
-
-**Figure 4.36.** Example Stacked Bar Plot Relative Finger Quality Assessment Errors 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Histogram NFIQ 2.0 fingerprint image quality per finger|
-
-
-
-Federal Office for Information Security 
-
-118 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Purpose|This histogram depicts the distribution of NFIQ 2.0 fingerprint image quality for a single finger.<br>Thereby, e.g. the share of fingers below the finger’s threshold is of interest.|
-|Type|Histogram with Cumulative Distribution Function|
-|X-Axis|NFIQ 2.0 score scaled from 0 to 100|
-|Y-Axis 1|Number of fingers|
-|Y-Axis 2|Axis for empirical cumulative distribution function scaled from 0 to 1.|
-|Facet|Finger Code|
-|Miscellaneous|**•**<br>The histogram SHALL only depict the quality distribution for a single finger. No histogram wi<br>thout facet grouping.<br>**•**<br>A vertical line SHALL indicate the threshold for the finger. The line SHALL be annotated with<br>the numeric threshold and the relative number of fingers below the threshold.|
-|Data Source|**•**<br>distribution of XML attribute`FingerAcquisition/FingerQuality/fp/@result`<br>**•**<br>XML-attribute`FingerAcquisition/FingerQuality/fp/@fc`for finger filtering<br>**•**<br>XML-attribute<br>`FingerAcquisition/FingerQuality/fp/@threshold`for threshold of finger<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering|
-|Example Visualisation|Figure 4.37|
-
-
-
-**Table 4.89** Histogram NFIQ 2.0 Fingerprint Image Quality 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0127-03.png)
-
-
-**Figure 4.37.** Example Histogram NFIQ 2.0 Fingerprint Image Quality 
-
-Federal Office for Information Security 
-
-119 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Box plot NFIQ 2.0 fingerprint image quality comparison by finger|
-|Purpose|This figure depicts box plots of the distributions of NFIQ 2.0 fingerprint image quality for multiple<br>fingers. Thereby, e.g. the fingers with unusual distribution characteristics SHALL be identified.|
-|Type|Box plot|
-|X-Axis|Finger code|
-|Y-Axis|NFIQ 2.0 score|
-|Data Source|**•**<br>distribution of XML-attribute`FingerAcquisition/FingerQuality/fp/@result`for Y-axis<br>**•**<br>XML-attribute`FingerAcquisition/FingerQuality/fp/@fc`for X-axis<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering|
-|Example Visualisation|Figure 4.38|
-
-
-
-**Table 4.90** Box Plot NFIQ 2.0 Fingerprint Image Quality Finger Comparison 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0128-03.png)
-
-
-**Figure 4.38.** Example Box Plot NFIQ 2.0 Fingerprint Image Quality Finger Comparison 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Top and bottom table locations by NFIQ 2.0 result|
-|Purpose|Presenting locations with lowest and highest rank according to the NFIQ 2.0 results|
-|Row Labelling|The finger acquisition location.|
-|Columns|**•**<br>A column for the median of the NFIQ 2.0 results for each finger (value columns)<br>**•**<br>Number of total finger captures at the location as goodness estimator|
-
-
-
-Federal Office for Information Security 
-
-120 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Miscellaneous|**•**<br>The value column for ordering are the median NFIQ 2.0 columns. The order priority is as follows:<br>right index, left index, right thumb, left thumb, right middle, left middle, right ring, left ring, right<br>little, left little. Note that some fingers may not be available in the application.<br>**•**<br>Rank: descending order (the higher, the better)|
-|Data Source|**•**<br>An XML-node with location or host information for location column. This data may also be loca<br>ted in sources external to this Technical Guideline.<br>**•**<br>distribution of XML-attribute`FingerAcquisition/FingerQuality/fp/@result`for median<br>**•**<br>XML-attribute`FingerAcquisition/FingerQuality/fp/@fc`for filtering the median columns<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering|
-
-
-
-**Table 4.91** Top and Bottom Locations by NFIQ 2.0 Result 
-
-## 4.13.7.12 Finger Capture Duration 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FP-GENERIC-11|
-|Name|Finger capture duration|
-|Purpose|This evaluation SHALL give insights in the duration of finger captures. Thereby, e.g. the detection of<br>fingers with long capture duration is of interest.|
-|Plots|**•**<br>Histogram (<br>Table 4.93) per finger<br>**•**<br>Box plot (<br>Table 4.94)|
-|Tables|**•**<br>Lookup table for histogram (<br>Table 4.93) per finger<br>**•**<br>Lookup table for box plot (<br>Table 4.94)<br>**•**<br>Top and bottom table (<br>Table 4.95)|
-
-
-
-**Table 4.92** Evaluation Finger Capture Duration 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Histogram finger capture duration per finger|
-|Purpose|This histogram depicts the distribution of the capture duration for a single finger. Thereby, e.g.<br>the detection of outliers is of interest.|
-|Type|Histogram with Cumulative Distribution Function|
-|X-Axis|Finger capture duration|
-|Y-Axis 1|Number of fingers|
-|Y-Axis 2|Axis for empirical cumulative distribution function scaled from 0 to 1.|
-|Facet|Finger Code|
-|Trimming|The input data of the histograms SHALL be trimmed by the respective 95% percentile.|
-|Data Source|**•**<br>distribution of XML-attribute`FingerAcquisition/FingerCapture/@duration`<br>**•**<br>XML-attribute`FingerAcquisition/FingerCapture/@fc`for finger filtering<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering|
-|Example Visualisation|Figure 4.39|
-
-
-
-**Table 4.93** Histogram Finger Capture Duration per Finger 
-
-Federal Office for Information Security 
-
-121 
-
-4 Function Modules 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0130-01.png)
-
-
-**Figure 4.39.** Example Histogram Finger Capture Duration per Finger 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Box Plot Finger capture duration comparison by finger|
-|Purpose|This figure depicts box plots of the distributions of finger capture durations for multiple fingers.<br>Thereby, e.g. fingers with unusual capture duration distribution characteristics SHALL be identi<br>fied.|
-|Type|Box plot (vertical)|
-|X-Axis|Finger code|
-|Y-Axis|Finger capture duration|
-|Miscellaneous|The boxes SHALL be ordered by their finger code.|
-|Trimming|The input data of the boxes SHALL be trimmed by the respective 95% percentile. The percentile<br>SHALL be calculated for each box separately.|
-|Data Source|**•**<br>distribution of XML-attribute`FingerAcquisition/FingerCapture/@duration`for Y-axis<br>**•**<br>XML-attribute`FingerAcquisition/FingerCapture/@fc`for X-axis<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering|
-|Example Visualisation|Figure 4.40|
-
-
-
-**Table 4.94** Box Plot Finger Capture Duration Comparison 
-
-Federal Office for Information Security 
-
-122 
-
-4 Function Modules 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0131-01.png)
-
-
-**Figure 4.40.** Example Box Plot Finger Capture Duration Comparison 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Top and bottom table locations by finger acquisition duration|
-|Purpose|Presenting locations with lowest and highest rank according to the finger acquisition duration|
-|Row Labelling|The finger acquisition location.|
-|Columns|**•**<br>Median of finger acquisition duration at the location. The duration can be calculated by sub<br>tracting`StartTime`from`EndTime`.<br>**•**<br>Number of finger acquisitions at the location as goodness estimator|
-|Miscellaneous|**•**<br>value column for ordering is the median of finger acquisition duration<br>**•**<br>ascending order (the lower, the better)|
-|Data Source|**•**<br>An XML-node with location or host information for location column. This data may also be lo<br>cated in sources external to this Technical Guideline.<br>**•**<br>XML nodes`FingerAcquisition/StartTime`and<br>`FingerAcquisition/EndTime`for the median duration calculation<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering|
-
-
-
-**Table 4.95** Top and Bottom Locations by Finger Acquisition Duration 
-
-## 4.13.7.13 Missing Fingers 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FP-GENERIC-12|
-|Name|Missing fingers|
-
-
-
-Federal Office for Information Security 
-
-123 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Purpose|This evaluation SHALL give insights in distribution of missing fingers.|
-|Plots|**•**<br>Stacked bar plot (<br>Table 4.97)<br>**•**<br>Stacked bar plot (<br>Table 4.98)<br>**•**<br>Histograms (<br>Table 4.99, facet)<br>**•**<br>Stacked bar plots (<br>Table 4.100)|
-|Tables|**•**<br>Lookup table for stacked bar plot (<br>Table 4.97)<br>**•**<br>Lookup table for stacked bar plot (<br>Table 4.98)<br>**•**<br>Lookup tables for histogram (<br>Table 4.99)<br>**•**<br>Lookup tables for stacked bar plot (<br>Table 4.100)<br>**•**<br>Top and bottom table (<br>Table 4.101)|
-
-
-
-**Table 4.96** Evaluation Missing Fingers 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot relative frequencies of applicants with at least one missing finger|
-|Purpose|This figure depicts a stacked bar plot of the relative frequencies of applicants with at least one<br>missing finger. Thereby, e.g. globally unusually frequent numbers of applicants with missing fin<br>gers SHALL be detected.|
-|Type|Stacked bar plot (horizontal)|
-|X-Axis|Relative frequencies of applicants with at least on missing finger and no missing finger scaled<br>from 0 to 1.|
-|Data Source|**•**<br>Number of processes with at least one and without any XML node`FingerAcquisition/Fin`<br>`gerMissing`<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering|
-|Example Visualisation|Figure 4.41|
-
-
-
-**Table 4.97** Stacked Bar Plot Relative Frequencies of Applicants with a Missing Finger 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0132-05.png)
-
-
-**Figure 4.41.** Example Stacked Bar Plot Relative Frequencies of Applicants with a Missing Finger 
-
-Federal Office for Information Security 
-
-124 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot reason for missing fingers|
-|Purpose|This figure depicts a stacked bar plot of the relative frequencies of missing fingers by reason for<br>finger missing. Thereby, e.g. the major reason for missing fingers SHALL be identified.|
-|Type|Stacked bar plot (horizontal)|
-|X-Axis|Relative frequencies of the number of missing fingers by reason for missing scaled from 0 to 1.|
-|Data Source|**•**<br>counts of XML nodes`FingerAcquisition/FingerMissing`<br>**•**<br>XML-attribute`FingerAcquisition/FingerMissing/@reason`for bar partitioning<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering|
-|Example Visualisation|Figure 4.42|
-
-
-
-**Table 4.98** Stacked Bar Plot Relative Frequencies Missing Finger Reason 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0133-03.png)
-
-
-**Figure 4.42.** Example Stacked Bar Plot Relative Frequencies Missing Finger Reason 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Histogram missing fingers|
-|Purpose|This histogram depicts the distribution of missing fingers. Thereby, e.g. the detection of unex<br>pected high numbers of missing fingers is of interest.|
-|Type|Histogram with Cumulative Distribution Function|
-|X-Axis|Number of missing fingers per applicant|
-|Y-Axis 1|Number of applicants|
-|Y-Axis 2|Axis for empirical cumulative distribution function scaled from 0 to 1.|
-|Facet|Reason for missing finger|
-|Data Source|**•**<br>distribution of the number of XML nodes`FingerAcquisition/FingerMissing`per appli<br>cant<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering<br>**•**<br>XML-attribute`FingerAcquisition/FingerMissing/@reaso`n for facet|
-|Example Visualisation|Figure 4.43|
-
-
-
-**Table 4.99** Histogram Number of Missing Fingers 
-
-Federal Office for Information Security 
-
-125 
-
-4 Function Modules 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0134-01.png)
-
-
-**Figure 4.43.** Example Histogram Number of Missing Fingers 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot missing finger relative frequencies by finger|
-|Purpose|This figure depicts a stacked bar plot of the relative frequencies of missing fingers by finger. Ther<br>eby, e.g. fingers which are frequently missing SHALL be identified.|
-|Type|Stacked bar plot (horizontal)|
-|X-Axis|Finger Code|
-|Y-Axis|Relative frequencies of the finger acquisitions with finger missing scaled from 0 to 1.|
-|Facet|reason for missing finger|
-|Data Source|**•**<br>counts of XML nodes`FingerAcquisition/FingerMissing`relative to counts of XML nodes<br>`FingerAcquisition`<br>**•**<br>XML-attribute`FingerAcquisition/FingerMissing/@fc`for bar partitioning<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering<br>**•**<br>XML-attribute`FingerAcquisition/FingerMissing/@reason`for facet|
-|Example Visualisation|Figure 4.44|
-
-
-
-**Table 4.100** Stacked Bar Plot Relative Frequencies Missing Fingers 
-
-Federal Office for Information Security 
-
-126 
-
-4 Function Modules 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0135-01.png)
-
-
-**Figure 4.44.** Example Stacked Bar Plot Relative Frequencies Missing Fingers 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Top and bottom table locations by relative frequencies of at least on missing finger per process|
-|Purpose|Presenting locations with lowest and highest rank according to the relative frequencies of process<br>with at least one missing finger.|
-|Row Labelling|The finger acquisition location.|
-|Columns|**•**<br>Relative frequencies of finger acquisition processes with at least on missing finger (Value)<br>**•**<br>Number of finger acquisitions at the location as goodness estimator|
-|Miscellaneous|ascending order (the lower, the better)|
-|Data Source|**•**<br>Number of processes with and without existing XML nodes`FingerAcquisition/FingerMis`<br>`sing`. If no XML node exists this process SHALL count for processes without missing fingers<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering<br>**•**<br>An XML-node with location or host information for location column. This data may also be lo<br>cated in sources external to this Technical Guideline.|
-
-
-
-**Table 4.101** Top and Bottom Locations by Relative Frequencies of at least one Missing Finger per Process 
-
-## 4.13.7.14 Sequence Errors 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FP-GENERIC-13|
-|Name|Sequence Errors|
-|Purpose|This evaluation SHALL give insights in the distribution of sequence errors.|
-|Plots|**•**<br>Histograms (<br>Table 4.104)<br>**•**<br>Stacked Bar Plot (<br>Table 4.103)|
-|Tables|**•**<br>Lookup table for histograms (<br>Table 4.104)<br>**•**<br>Lookup table for stacked bar plot (<br>Table 4.103)|
-
-
-
-**Table 4.102** Evaluation Sequence Errors 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot for proportion of finger acquisition with sequence errors|
-
-
-
-Federal Office for Information Security 
-
-127 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Purpose|This stacked bar plot depicts the relative frequencies of finger acquisitions with and without se<br>quence errors to recognize e.g. globally unusual high number of acquisitions with sequence er<br>rors.|
-|Type|Stacked Bar Plot (horizontal)|
-|X-Axis|Relative frequencies of finger acquisitions with and without sequence errors.|
-|Data Source|**•**<br>Number of processes with and without existing XML node`FingerAcquisition/Sequen`<br>`ceError`<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering|
-|Example Visualisation|Figure 4.45|
-
-
-
-**Table 4.103** Stacked Bar Finger Acquisitions With Sequence Errors 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0136-03.png)
-
-
-**Figure 4.45.** Example Stacked Bar Finger Acquisitions With Sequence Errors 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Histogram number of sequence errors|
-|Purpose|This histogram depicts the distribution of the number of sequence errors. Thereby, e.g. the de<br>tection of unexpected high numbers of sequence errors SHALL be possible.|
-|Type|Histogram with Cumulative Distribution Function|
-|X-Axis|Number of sequence errors|
-|Y-Axis 1|Number of finger acquisitions with sequence errors|
-|Y-Axis 2|Axis for empirical cumulative distribution function scaled from 0 to 1.|
-|Data Source|**•**<br>XML node`FingerAcquisition/StartTime`for period filtering<br>**•**<br>distribution of XML nodes`FingerAcquisition/SequenceError`|
-|Example Visualisation|Figure 4.46|
-
-
-
-**Table 4.104** Histogram Number of Sequence Errors 
-
-Federal Office for Information Security 
-
-128 
-
-4 Function Modules 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0137-01.png)
-
-
-**Figure 4.46.** Example Histogram Number of Sequence Errors 
-
-## 4.13.7.15 Segmentation Errors 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FP-GENERIC-14|
-|Name|Segmentation Errors|
-|Purpose|This evaluation SHALL give insights in the distribution of segmentation errors.|
-|Plots|Stacked Bar Plot (<br>Table 4.106)|
-|Tables|Lookup table for stacked bar plot (<br>Table 4.106)|
-
-
-
-**Table 4.105** Evaluation Segmentation Errors 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot for proportion of finger acquisition with segmentation errors|
-|Purpose|This stacked bar plot depicts the relative frequencies of finger acquisitions with and without seg<br>mentation errors to recognize e.g. globally unusual high number of acquisitions with segmentati<br>on errors.|
-|Type|Stacked Bar Plot (horizontal)|
-|X-Axis|Relative frequencies of finger acquisitions with and without segmentation errors.|
-|Data Source|**•**<br>Number processes with and without existing XML node`FingerAcquisition/Segmentatio`<br>`nError`<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering|
-
-
-
-Federal Office for Information Security 
-
-129 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Example Visualisation|Figure 4.47|
-
-
-
-**Table 4.106** Stacked Bar Finger Acquisitions With Segmentation Errors 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0138-03.png)
-
-
-**Figure 4.47.** Example Stacked Bar Finger Acquisitions With Segmentation Errors 
-
-## 4.13.7.16 Uniqueness Checks 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FP-GENERIC-15|
-|Name|Uniqueness Checks|
-|Purpose|This evaluation SHALL give insights in the distribution of uniqueness checks.|
-|Plots|**•**<br>Stacked Bar Plot (<br>Table 4.108)<br>**•**<br>Stacked Bar Plot (<br>Table 4.109)|
-|Tables|**•**<br>Lookup table for stacked bar plots (<br>Table 4.109,<br>Table 4.108)<br>**•**<br>Top and bottom table (<br>Table 4.110)|
-
-
-
-**Table 4.107** Evaluation Uniqueness Checks 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot for proportion of finger acquisition with uniqueness check errors|
-|Purpose|This stacked bar plot depicts the relative frequencies of finger acquisitions with and without uni<br>queness errors to recognize e.g. globally unusual high number of acquisitions with uniqueness er<br>rors.|
-|Type|Stacked Bar Plot (horizontal)|
-|X-Axis|Relative frequencies of finger acquisitions with and without uniqueness errors.|
-|Data Source|**•**<br>Number of processes with and without existing XML node`FingerAcquisition/Uniquen`<br>`essCheck`. If no XML node exists or if it exists and its XML-attribute result is false, this process<br>SHALL count for processes without uniqueness check errors.<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering|
-|Example Visualisation|Figure 4.48|
-
-
-
-**Table 4.108** Stacked Bar Uniqueness Check Errors per Finger Acquisition 
-
-Federal Office for Information Security 
-
-130 
-
-4 Function Modules 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0139-01.png)
-
-
-**Figure 4.48.** Example Stacked Bar Uniqueness Check Errors per Finger Acquisition 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot of relative frequencies of finger duplicates|
-|Purpose|This stacked bar plot depicts the relative frequencies of finger duplicates for each finger code to re<br>cognize e.g. duplicates with unusual high number of occurrences.|
-|Type|Stacked Bar Plot (horizontal)|
-|X-Axis|Relative frequencies of duplicates|
-|Y-Axis|Finger Code|
-|Data Source|**•**<br>Distribution of XML node<br>`FingerAcquisition/UniquenessCheck/Duplicates/Duplicate`<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering|
-|Example Visualisation|Figure 4.49|
-
-
-
-**Table 4.109** Stacked Bar Finger Duplicates 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0139-05.png)
-
-
-**Figure 4.49.** Example Stacked Bar Finger Duplicates 
-
-Federal Office for Information Security 
-
-131 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Top and bottom table locations by number of uniqueness check errors|
-|Purpose|Presenting locations with lowest and highest rank according to the number of uniqueness|
-|Row Labelling|The finger acquisition location.|
-|Columns|**•**<br>Relative frequencies of finger acquisition processes with uniqueness check errors of the location<br>(Value)<br>**•**<br>Number of finger acquisitions at the location as goodness estimator|
-|Miscellaneous|**•**<br>value column for ordering is the relative frequencies of finger acquisitions with uniqueness<br>check error<br>**•**<br>ascending order (the lower, the better)|
-|Data Source|**•**<br>Number of processes with and without existing XML node`FingerAcquisition/Uni`<br>`qunessCheck`. If no XML node exists or if it exists and its XML-attribute result is false, this pro<br>cess SHALL count for processes without uniqueness check errors.<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering|
-
-
-
-**Table 4.110** Top and Bottom Locations by Number of Uniqueness Check Errors 
-
-## 4.13.8 FM EVA-FP-CENTRAL 
-
-This functional module defines requirements for the evaluation of fingerprint images in central systems dif ferent from acquisition clients based on the XML-element “fp-gid-eval”. 
-
-## 4.13.8.1 Requirements 
-
-The evaluations defined by this module SHALL be provided if the application specific EVA-FP module requires them. For each quality algorithm deployed at the central side, the evaluations defined by this module SHALL be made provided. 
-
-## 4.13.8.2 NFIQ 2.0 Fingerprint Image Quality 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FP-CENTRAL-1|
-|Name|NFIQ 2.0 fingerprint image quality|
-|Purpose|This evaluation SHALL give insights in the NFIQ 2.0 fingerprint image quality. Thereby, e.g. the detection<br>of fingers with quality below defined thresholds is of interest.|
-|Plots|**•**<br>Stacked bar plot (<br>Table 4.112)<br>**•**<br>Histogram (<br>Table 4.113) per finger<br>**•**<br>Box plot (<br>Table 4.114)|
-|Tables|**•**<br>Lookup table for histogram (<br>Table 4.113) per finger<br>**•**<br>Lookup table for box plot (<br>Table 4.114)<br>**•**<br>Threshold Configuration Table<br>**•**<br>`FingerQualityAssurance/FingerQuality/Software`for component information<br>**•**<br>`FingerQualityAssurance/FingerQuality/fp`for threshold information.|
-
-
-
-**Table 4.111** Evaluation NFIQ 2.0 Fingerprint Image Quality 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot finger quality errors|
-|Purpose|This figure depicts a stacked bar plot of the relative frequencies of finger quality assessments with<br>and without errors. Thereby, e.g. the detection of high numbers of fingers which no quality was me<br>asured for is of interest.|
-
-
-
-Federal Office for Information Security 
-
-132 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Type|Stacked bar plot (horizontal)|
-|X-Axis|Relative frequencies of the finger quality assessments without error and with error (by error code).|
-|Miscellaneous|Note, that the bar segment of fingers with error code SHALL be further segmented by the error code<br>values itself. If the rejection reason is “other”, the error code SHALL be used as value in addition e.g.<br>“other, Error Code 5”.|
-|Data Source|**•**<br>counts of XML nodes`FingerQualityAssurance/FingerQuality/`with and without`Finger`<br>`QualityAssurance/FingerQuality/ErrorCodes`<br>**•**<br>XML-nodes`FingerQualityAssurance/FingerQuality/ErrorCode`<br>**•**<br>XML node`StartTime`for period filtering|
-|Example Visualisation|Figure 4.50.|
-
-
-
-**Table 4.112** Stacked Bar Plot Relative Finger Quality Assessment Errors 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0141-03.png)
-
-
-**Figure 4.50.** Example Stacked bar plot finger quality errors 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Histogram NFIQ 2.0 fingerprint image quality per finger|
-|Purpose|This histogram depicts the distribution of NFIQ 2.0 fingerprint image quality for a single finger. The<br>reby, e.g. the share of fingers below the finger’s threshold is of interest.|
-|Type|Histogram with Cumulative Distribution Function|
-|X-Axis|NFIQ 2.0 score scaled from 0 to 100|
-|Y-Axis 1|Number of fingers|
-|Y-Axis 2|Axis for empirical cumulative distribution function scaled from 0 to 1.|
-|Facet|Finger Code|
-|Miscellaneous|**•**<br>The histogram SHALL only depict the quality distribution for a single finger. No histogram wi<br>thout facet grouping.<br>**•**<br>A vertical line SHALL indicate the threshold for the finger. The line SHALL be annotated with the<br>numeric threshold and the relative number of fingers below the threshold.|
-
-
-
-Federal Office for Information Security 
-
-133 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Data Source|**•**<br>distribution of XML attribute`FingerQualityAssurance/FingerQuality/fp/@result`<br>**•**<br>XML-attribute`FingerQualityAssurance/FingerQuality/fp/@fc`for finger filtering<br>**•**<br>XML-attribute`FingerQualityAssurance/FingerQuality/fp/@threshold`for threshold of<br>finger<br>**•**<br>XML node`StartTime`for period filtering|
-|Example Visualisation|Figure 4.51|
-
-
-
-**Table 4.113** Histogram NFIQ 2.0 Fingerprint Image Quality 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0142-03.png)
-
-
-**Figure 4.51.** Example Histogram NFIQ 2.0 Fingerprint Image Quality 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Box plot NFIQ 2.0 fingerprint image quality comparison by finger|
-|Purpose|This figure depicts box plots of the distributions of NFIQ 2.0 fingerprint image quality for multiple<br>fingers. Thereby, e.g. the fingers with unusual distribution characteristics SHALL be identified.|
-|Type|Box plot|
-|X-Axis|Finger code|
-|Y-Axis|NFIQ 2.0 score|
-|Data Source|**•**<br>distribution of XML-attribute`FingerQualityAssurance/FingerQuality/fp/@result`for Y-<br>axis<br>**•**<br>XML-attribute`FingerQualityAssurance/FingerQuality/fp/@fc`for X-axis<br>**•**<br>XML node`StartTime`for period filtering|
-
-
-
-Federal Office for Information Security 
-
-134 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Example Visualisation|Figure 4.52|
-
-
-
-**Table 4.114** Box Plot NFIQ 2.0 Fingerprint Image Quality Finger Comparison 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0143-03.png)
-
-
-**Figure 4.52.** Example Box plot NFIQ 2.0 fingerprint image quality comparison by finger 
-
-## 4.13.9 FM EVA-FP-GID 
-
-This functional module defines fingerprint evaluations for the German Identity Documents application pro files. 
-
-## 4.13.9.1 Requirements 
-
-The evaluations specified by this module SHALL be provided. In addition all evaluation defined by Ta ble 4.115 SHALL be provided. 
-
-|**ID**|**Remark**|
-|---|---|
-|FP-PAD-*|_none_|
-|FP-CENTRAL-*|_none_|
-|FP-GENERIC-*|_none_|
-
-
-
-**Table 4.115** Required Evaluations EVA-FP-GID 
-
-## 4.13.9.2 Fingerprint Capture Allowed 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FP-GID-1|
-
-
-
-Federal Office for Information Security 
-
-135 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Fingerprint Capture Allowed|
-|Purpose|This evaluation SHALL give insights in the distribution of applications regarding allowed fingerprint<br>captures.|
-|Plots|Stacked bar plot (<br>Table 4.117)|
-|Tables|**•**<br>Absolute and relative lookup table for stacked bar plot (<br>Table 4.117)<br>**•**<br>Top and bottom table (<br>Table 4.118)|
-
-
-
-**Table 4.116** Evaluation Fingerprint Capture Allowed 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot share of applications where fingerprint capture is allowed|
-|Purpose|This stacked bar plot depicts the share of applications where fingerprint capture is allowed<br>and not allowed.|
-|Type|Stacked Bar Plot (horizontal)|
-|X-Axis|Relative frequency of values from fingerprint capture allowed logging field.|
-|Data Source|**•**<br>XML-nodes`FingerprintCaptureAllowed`for X-axis shares<br>**•**<br>XML-node`StartTime`for period filtering|
-|Example Visualisation|Figure 4.53|
-
-
-
-**Table 4.117** Stacked Bar Plot Fingerprint Capture Allowed 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0144-05.png)
-
-
-**Figure 4.53.** Example Stacked Bar Plot Fingerprint Capture Allowed 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Top and bottom table locations by fingerprint capture allowed|
-|Purpose|Presenting locations with lowest and highest rank according to the share of allowed fingerprint<br>captures|
-|Row|The finger acquisition location.|
-|Columns|**•**<br>Share of applications with TRUE`FingerprintCaptureAllowed`field<br>**•**<br>Number of log files at the location as goodness estimator|
-
-
-
-Federal Office for Information Security 
-
-136 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Miscellaneous|**•**<br>value column for ordering is the share of applications with TRUE`FingerprintCaptureAl`<br>`lowed`<br>**•**<br>descending order (the higher, the better)|
-|Data Source|**•**<br>An XML-node with location or host information for location column. This data may also be<br>located in sources external to this Technical Guideline.<br>**•**<br>XML-node`FingerprintCaptureAllowed`<br>**•**<br>XML-node`StartTime`for period filtering|
-
-
-
-**Table 4.118** Top and Bottom Locations by Fingerprint Capture Allowed 
-
-## 4.13.9.3 Fingerprint Exclude Option 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FP-GID-2|
-|Name|Fingerprint Exclude Option|
-|Purpose|This evaluation SHALL give insights in the distribution of applications regarding the fingerprint ex<br>clude option.|
-|Plots|Stacked bar plot (<br>Table 4.120)|
-|Tables|**•**<br>Absolute and relative lookup table for stacked bar plot (<br>Table 4.120)<br>**•**<br>Top and bottom table (<br>Table 4.121)|
-
-
-
-**Table 4.119** Evaluation Fingerprint Exclude Option 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot share of applications where fingerprint exclude option is TRUE|
-|Purpose|This stacked bar plot depicts the share of applications where fingerprint exclude option is<br>TRUE and not allowed.|
-|Type|Stacked Bar Plot (horizontal)|
-|X-Axis|Relative frequency of values of fingerprint exclude option.|
-|Data Source|**•**<br>XML-nodes`FingerprintExcludeOption`for X-axis shares<br>**•**<br>XML-node`StartTime`for period filtering|
-|Example Visualisation|Figure 4.54|
-
-
-
-**Table 4.120** Stacked Bar Plot Fingerprint Exclude Option 
-
-Federal Office for Information Security 
-
-137 
-
-4 Function Modules 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0146-01.png)
-
-
-**Figure 4.54.** Example Stacked Bar Plot Fingerprint Exclude Option 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Top and Bottom Locations by Fingerprint Exclude Option|
-|Purpose|Presenting locations with lowest and highest rank according to the share of TRUE fingerprint<br>exclude option|
-|Row|The finger acquisition location.|
-|Columns|**•**<br>Share of applications with TRUE`FingerprintExcludeOption`field<br>**•**<br>Number of log files the location as goodness estimator|
-|Miscellaneous|**•**<br>value column for ordering is the share of applications with TRUE`FingerprintExclude`<br>`Option`<br>**•**<br>ascending order (the lower, the better)|
-|Data Source|**•**<br>An XML-node with location or host information for location column. This data may also be<br>located in sources external to this Technical Guideline.<br>**•**<br>XML-node`FingerprintExcludeOption`<br>**•**<br>XML-node`StartTime`for period filtering|
-
-
-
-**Table 4.121** Top and Bottom Locations by Fingerprint Exclude Option 
-
-## 4.13.9.4 Fingerprint Exclude Option vs. Fingerprint Capture Allowed 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FP-GID-3|
-|Name|Fingerprint Exclude Option vs. Fingerprint Capture Allowed|
-|Purpose|This evaluation SHALL give insights in the combination of Fingerprint Capture Allowed vs. Fingerprint<br>Exclude Option e.g. to detect misconfiguration (allowed FALSE, excluded TRUE)|
-|Tables|**•**<br>Absolute and relative contingency table (<br>Table 4.123 and<br>Table 4.124)<br>**•**<br>Top and bottom table (<br>Table 4.125)|
-
-
-
-**Table 4.122** Evaluation Fingerprint Exclude Option vs. Fingerprint Capture Allowed 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Absolute Contingency Table Fingerprint Exclude Option vs. Fingerprint Capture Allowed|
-|Purpose|This table provides insights in the absolute frequencies of applications with different value combi<br>nations of Fingerprint Exclude Option and Fingerprint Capture Allowed.|
-
-
-
-Federal Office for Information Security 
-
-138 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Row Labelling|Value of Fingerprint Exclude Option|
-|Column Labelling|Value of Fingerprint Capture Allowed|
-|Cell|The cell SHALL be the absolute frequency of applications with the specific Fingerprint Exclude Op<br>tion and Fingerprint Capture Allowed combination.|
-|Data Source|**•**<br>XML-node`FingerprintExcludeOption`<br>**•**<br>XML-node`FingerprintCaptureAllowed`<br>**•**<br>XML-node`StartTime`for period filtering|
-
-
-
-**Table 4.123** Absolute Contingency Table Fingerprint Exclude Option vs. Fingerprint Capture Allowed 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Relative Contingency Table Fingerprint Exclude Option vs. Fingerprint Capture Allowed|
-|Purpose|This table provides insights in the relative frequencies of applications with different value combi<br>nations of Fingerprint Exclude Option and Fingerprint Capture Allowed.|
-|Row Labelling|Value of Fingerprint Exclude Option|
-|Column Labelling|Value of Fingerprint Capture Allowed|
-|Cell|The cell SHALL be the relative frequency of applications with the specific Fingerprint Exclude Op<br>tion and Fingerprint Capture Allowed combination.|
-|Data Source|**•**<br>XML-node`FingerprintExcludeOption`<br>**•**<br>XML-node`FingerprintCaptureAllowed`<br>**•**<br>XML-node`StartTime`for period filtering|
-
-
-
-**Table 4.124** Relative Contingency Table Fingerprint Exclude Option vs. Fingerprint Capture Allowed 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Top and bottom table locations by allowed but excluded fingerprints|
-|Purpose|Presenting locations with lowest and highest rank according to the share of allowed but exclu<br>ded fingerprints flags.|
-|Row|The finger acquisition location.|
-|Columns|**•**<br>Share of applications with TRUE`FingerprintExcludeOption`field and TRUE`Finger`<br>`printCaptureAllowed`field<br>**•**<br>Number of applications process at the location as goodness estimator|
-|Miscellaneous|**•**<br>value column for ordering is the share of applications with TRUE`FingerprintExclude`<br>`Option`field and TRUE`FingerprintCaptureAllowed`field<br>**•**<br>ascending order (the lower, the better)|
-|Data Source|**•**<br>An XML-node with location or host information for location column. This data may also be<br>located in sources external to this Technical Guideline.<br>**•**<br>XML-node`FingerprintExcludeOption`<br>**•**<br>XML-node`FingerprintCaptureAllowed`<br>**•**<br>XML-node`StartTime`for period filtering|
-
-
-
-**Table 4.125** Top and Bottom Locations by Allowed but Excluded Fingerprints 
-
-## 4.13.10 FM EVA-FP-PAD 
-
-This functional module defines requirements for the evaluation of presentation attack detection at fingerprint acquisitions. 
-
-Federal Office for Information Security 
-
-139 
-
-4 Function Modules 
-
-## 4.13.10.1 Requirements 
-
-The evaluations defined by this module shall be provided if the application specific EVA-FP module requires them. 
-
-## 4.13.10.2 Finger Presentation Attack Detection 
-
-|**Attribute**|**Value**|
-|---|---|
-|ID|FP-PAD-1|
-|Name|Presentation attack detection|
-|Purpose|This evaluation shall give insights in the distribution of presentation attack detection results.|
-|Plots|**•**<br>Histograms (<br>Table 4.130)<br>**•**<br>Stacked bar plot (<br>Table 4.127)|
-|Tables|**•**<br>Lookup table for histograms (<br>Table 4.127)<br>**•**<br>Top and bottom tables (<br>Table 4.128,<br>Table 4.129)|
-
-
-
-**Table 4.126** Evaluation Finger Presentation Attack Detection 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Stacked bar plot activation of presentation attack detection|
-|Purpose|This stacked bar plot depicts the relative frequencies of finger acquisition processes with and wi<br>thout activated presentation attack detection e.g. to detect misconfigured hosts.|
-|Type|Stacked Bar Plot (horizontal)|
-|X-Axis|Relative frequencies of finger acquisition processes with and without presentation detection<br>enabled.|
-|Data Source|**•**<br>Number of processes with and without existing`FingerAcquisition/PADInformation`<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering|
-|Example Visualisation|Figure 4.55|
-
-
-
-**Table 4.127** Stacked Bar Finger Acquisitions with Presentation Attack Detection 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0148-08.png)
-
-
-**Figure 4.55.** Example Stacked Bar Finger Acquisitions with Presentation Attack Detection 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Top and bottom table locations with low and high presentation attack detection activation quote.|
-
-
-
-Federal Office for Information Security 
-
-140 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Purpose|Presenting locations with high and low activation of presentation attack detection functionality.|
-|Row Labelling|The finger acquisition location.|
-|Columns|**•**<br>Relative frequency of finger acquisition processes with a`FingerAcquisition/PADInformati`<br>`on`<br>**•**<br>Number of finger acquisitions as goodness estimator|
-|Miscellaneous|**•**<br>value column for ordering is relative frequency of finger acquisition processes with a`Finger`<br>`Acquisition/PADInformation`<br>**•**<br>ascending order (the lower, the better)|
-|Data Source|**•**<br>count of XML-node`FingerAcquistion/PADInformation/ProbePADInfo/`<br>**•**<br>count of XML-node`FingerAcquistion`<br>**•**<br>An XML-node with location or host information. This data may also be located in sources exter<br>nal to this Technical Guideline.<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering|
-
-
-
-**Table 4.128** Top and Bottom Locations by Activation of Presentation Attack Detection 
-
-|**Attribute**|**Value**|
-|---|---|
-|Name|Top and bottom table locations with low and high detected presentation attacks.|
-|Purpose|Presenting locations with high and low relative numbers of detections of presentation attacks.|
-|Row Labelling|The finger acquisition location.|
-|Columns|**•**<br>Share of presentation attack detection probes with “detected” presentation attack detection.<br>**•**<br>Number of presentation attack detection probes as goodness estimator|
-|Miscellaneous|**•**<br>value column for ordering is the share of “detected” results<br>**•**<br>ascending order (the lower, the better)|
-|Data Source|**•**<br>XML-attribute`FingerAcquistion/PADInformation/ProbePADInfo/@total`for share of PAD<br>probes with “detected” result<br>**•**<br>An XML-node with location or host information. This data may also be located in sources exter<br>nal to this Technical Guideline.<br>**•**<br>XML node`FingerAcquisition/StartTime`for period filtering|
-
-
-
-**Table 4.129** Top and Bottom Locations by Detected Presentation Attack Detection 
-
-|**Attribute**<br>|**Value**|
-|---|---|
-|Name<br>|Histogram presentation attack detection scores|
-|Purpose<br> <br>|This histogram depicts the distribution of presentation attack detection scores. Thereby, e.g. the de<br>tection of unexpected high numbers of low presentation attack detection results shall be possible.|
-|Type<br>|Histogram with Cumulative Distribution Function|
-|X-Axis<br>|Presentation attack detection score|
-|Y-Axis 1<br>|Number of probes|
-|Y-Axis 2<br>|Axis for empirical cumulative distribution function scaled from 0 to 1.|
-|Facet<br><br><br>|**•**<br>Finger Code<br>**•**<br>PAD Subsystem<br>**•**<br>Finger Acquisition Hardware|
-
-
-
-Federal Office for Information Security 
-
-141 
-
-4 Function Modules 
-
-|**Attribute**|**Value**|
-|---|---|
-|Data Source|**•**<br>XML node`FingerAcquisition/StartTime`for period filtering<br>**•**<br>distribution of`XML-attribute FingerAcquisition/PADInformation/ProbePADInfo/pad/`<br>`@result`<br>**•**<br>XML-attribute`FingerAcquisition/FingerCapture/@fc`for facet<br>**•**<br>XML node`FingerAcquisition/PADInformation/PADSubsystem`for facet, child node values<br>concatenated<br>**•**<br>XML node`FingerAcquisition/Hardware`for facet, child node values concatenated|
-|Example Visualisati<br>on|Figure 4.56|
-
-
-
-**Table 4.130** Histogram Number of Presentation Attack Detection Scores 
-
-
-![](markdown/tr/TR-03121-3_2_Biometrics_GID_521_OR/TR-03121-3_2_Biometrics_GID_521_OR.pdf-0150-03.png)
-
-
-**Figure 4.56.** Example Histogram Number of Presentation Attack Detection Scores 
-
-Federal Office for Information Security 
-
-142 
-
-List of Abbreviations 
-
-## List of Abbreviations 
-
-|**Abbreviation**|**Description**|
-|---|---|
-|ABIS|Automated Biometric Identification System|
-|AH|Acquisition Hardware|
-|AS|Acquisition Software|
-|BDB|Biometric Data Block|
-|BHT|Biometric Header Template|
-|BIP|Biometric Image Processing|
-|BIT|Biometric Information Template|
-|CDF|Cumulative Distribution Function|
-|CIR|Central Identity Register|
-|CMP|Biometric Comparison|
-|COD|Coding|
-|COM|Compression|
-|CTF|contrast transfer function|
-|DET|Detection Error Trade-Off|
-|ePass|Electronic Passport|
-|FAR|false accept rate|
-|FIR|Finger Image Record|
-|FM|Function Module|
-|FMR|false-match-rate|
-|FNMR|false-non-match-rate|
-|FRR|false reject rate|
-|FTA|failure to aquire|
-|FTE|failure to enrol|
-|LOG|Logging|
-|O|Operation|
-|PAD|presentation attack detection|
-|PAP|Partial Application Process|
-|QA|Quality Assessment|
-|REF|Reference Storage|
-|SNR|signal-to-noise ratio|
-|SSS|self-service system|
-|TR|Technical Guideline|
-|UI|User Interface|
-|WSQ|Wavelet Scalar Quantisation|
-
-
-
-Federal Office for Information Security 
-
-143 
-
-Bibliography 
-
-## Bibliography 
-
-- [BIB_AufenthG] _Aufenthaltsgesetz of 25. Feburary 2008 (BGBl. I S. 162), last changed by law from 12. July 2018 (BGBl. I S. 1147)._ 
-
-- [BIB_EBTS/F] _FBI Electronic Biometric Transmission Specification Version 8, Appendix F, September 2007._ 
-
-- [BIB_EC_1030_2002] _Regulation (EC) No 1030/2002 of 13 June 2002 laying down a uniform format for residence permits for third-country nationals._ 
-
-- [BIB_EC_2252/2004] _Regulation (EC) No 2252/2004 of the European Parliament and of the Council of 13 Decem ber 2004 on standards for security features and biometrics in passports and travel documents issued by Member States._ 
-
-- [BIB_ICAO_9303] _ICAO Document 9303, Machine Readable Travel Documents, 7th edition, 2016._ 
-
-- [BIB_ISO_10918-1] _ISO/IEC 10918-1:1994 "Information technology – Digital compression and coding of conti nuous-tone still images: Requirements and guidelines"._ 
-
-- [BIB_ISO_15444] _ISO/IEC 15444-1:2004 "Information technology – JPEG 2000 image coding system: Core coding system"._ 
-
-- [BIB_ISO_19785-3] _ISO/IEC 19785-3:2007 "Information technology – Common Biometric Exchange Formats Framework – Part 3: Patron format specification"._ 
-
-- [BIB_ISO_FACE] _ISO/IEC 19794-5:2005 "Information technology - Biometric data interchange formats – Part 5: Face image data"._ 
-
-- [BIB_ISO_FINGER] _ISO/IEC 19794-4:2005 "Information technology - Biometric data interchange formats – Part 4: Finger image data"._ 
-
-- [BIB_ISO_PAD_1] _ISO/IEC 30107-1:2016 "Information technology – Biometric presentation attack detection – Part 1: Framework"._ 
-
-- [BIB_ISO_PAD_3] _ISO/IEC 30107-3:2017 "Information technology – Biometric presentation attack detection – Part 3: Testing and reporting"._ 
-
-- [BIB_NFIQ2.0] _http://www.nist.gov/itl/iad/ig/development_nfiq_2.cfm, Source code from Apr 28, 2016._ 
-
-- [BIB_PassG] _Paßgesetz of 19. April 1986 (BGBl. I S. 537), last change by Article 2 of law from 7. July 2017 (BGBl. I S. 2310)._ 
-
-- [BIB_PAuswG] _Personalausweisgesetz of 18. Juni 2009 (BGBl. I S. 1346), last changed by Article 4 of law from 18. Juli 2017 (BGBl. I S. 2745)._ 
-
-- [BIB_RFC4122] _RFC 4122: A Universally Unique IDentifier (UUID) URN Namespace._ 
-
-- [BIB_TR-03146] _BSI TR-03146 Elektronische Bildübermittlung zur Beantragung hoheitlicher Dokumente (E-Bild hD), Version 1.0._ 
-
-- [BIB_UN REGIO] _Standard Country or Area Codes for statistical Use, United Nations Department Of Economic and Social Affairs Statistics Division, 1999._ 
-
-Federal Office for Information Security 
-
-144 
-
+[BIB_UN REGIO] Standard Country or Area Codes for statistical Use, United Nations Department Of Economic and Social Affairs Statistics Division, 1999.

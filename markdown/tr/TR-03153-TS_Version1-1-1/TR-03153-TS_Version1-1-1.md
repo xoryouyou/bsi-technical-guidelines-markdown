@@ -1,4524 +1,2289 @@
-## BSI TR-03153-1-TS 
-
-## Technische Richtlinie BSI TR-03153 Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme 
-
-Teil 1: Anforderungen an die Technische Sicherheitseinrichtung Testspezifikation (TS) 
-
-Version 1.1.1 2024-08-30 
-
-## Änderungshistorie 
-
-|Version|Datum|Beschreibung|
-|---|---|---|
-|1.0.1|5. Februar 2019|Initiale Version|
-|1.1.0|19. Dezember 2023|Spezifikation entsprechend TR-03153-1 Version 1.1.0|
-|1.1.1|30. August 2024|Entfernung der Wahlmöglichkeit des Profils configureLogging im<br>ICS. Barrierefreiheitsverbesserungen.|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 53133 Bonn E-Mail:  registrierkassen@bsi.bund.de Internet: https://www.bsi.bund.de © Bundesamt für Sicherheit in der Informationstechnik 2024 
-
-Inhaltsverzeichnis 
-
-## Inhaltsverzeichnis 
-
-|**1**|**EINLEITUNG .....................................................................................................................................**|**10**|
-|---|---|---|
-|**1.1**|**MOTIVATION UNDZIELE**|**10**|
-|**1.2**|**INHALT UNDABGRENZUNG**|**10**|
-|**2**|**GENERELLE ANFORDERUNGEN AN DIE DURCHFÜHRUNG VON PRÜFUNGEN UND DEN PRÜFBERICHT**||
-||**11**||
-|**3**|**WEITERE ANFORDERUNGEN AN DIE DURCHFÜHRUNG VON PRÜFUNGEN VON TECHNISCHEN**||
-|**SICHERHEITSEINRICHTUNGEN .................................................................................................................**||**12**|
-|**3.1**|**AUFBAU UNDABLAUF DER PRAKTISCHENTESTDURCHFÜHRUNG BEI EINERTSE**|**12**|
-|**3.2**|**BEISPIEL EINERTESTDURCHFÜHRUNG**|**13**|
-|**4**|**PROFILE ...........................................................................................................................................**|**16**|
-|**4.1**|**SPEICHERMEDIUM-PROFILE**|**16**|
-|**4.2**|**SICHERHEITSMODUL-PROFILE**|**16**|
-|**4.3**|**SCHNITTSTELLEN-PROFILE**|**17**|
-|**4.4**|**ALLGEMEINEPROFILE**|**19**|
-|**5**|**IMPLEMENTATION CONFORMANCE STATEMENT .............................................................................**|**21**|
-|**5.1**|**HERSTELLERERKLÄRUNG**|**21**|
-|**5.2**|**VERSICHERUNG ZU GEMACHTENANGABEN**|**32**|
-|**5.3**|**ZUSTIMMUNG ZURVERÖFFENTLICHUNG DERBESCHRÄNKUNGEN**|**32**|
-|**6**|**MODULE ..........................................................................................................................................**|**33**|
-|**6.1**|**MODULSTORAGE– SPEICHERMEDIUM(STO)**|**33**|
-|6.1.1<br>FUNKTIONALEPRÜFUNGEN VONSPEICHERMEDIEN(STO_FUN)||33|
-|6.1.2<br>PRÜFUNGEN DERSPEICHERKAPAZITÄT VONSPEICHERMEDIEN(STO_CAP)||35|
-|6.1.3<br>PRÜFUNGEN DERZUVERLÄSSIGKEIT VONSPEICHERMEDIEN(STO_REL)||35|
-|6.1.4<br>PRÜFUNGEN FÜR FERNVERBUNDENESPEICHERMEDIEN(STO_REM)||35|
-|**6.2**|**MODULSECURITYMODULE– SICHERHEITSMODUL(SM)**|**35**|
-|6.2.1<br>PRÜFUNG ZU DER GENUTZTENARCHITEKTUR DESSICHERHEITSMODULS(SM_ARCH)||35|
-|6.2.2<br>PRÜFUNGEN ZURKONKATENATION UNDSIGNATURERSTELLUNG(SM_CON)||37|
-|6.2.3<br>PRÜFUNGEN ZURZEITFÜHRUNG IMSICHERHEITSMODUL(SM_TME)||39|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-3 
-
-Inhaltsverzeichnis 
-
-|6.2.4<br>PRÜFUNGEN ZUMSIGNATURZÄHLER IMSICHERHEITSMODUL(SM_SIG)<br>42|
-|---|
-|6.2.5<br>PRÜFUNGEN ZURTRANSAKTIONSNUMMER IMSICHERHEITSMODUL(SM_TRA)<br>43|
-|6.2.6<br>PRÜFUNGEN ZURKRYPTOGRAPHIEANWENDUNG IMSICHERHEITSMODUL(SM_KRY)<br>44|
-|6.2.7<br>PRÜFUNGEN DERPUBLIC-KEY-INFRASTRUKTUR VONSICHERHEITSMODULEN(SM_PKI)<br>45|
-|6.2.8<br>PRÜFUNGEN FÜR FERNVERBUNDENESICHERHEITSMODULE(SM_REM)<br>45|
-|6.2.9<br>PRÜFUNGEN FÜR DIESICHERHEITSMODULANWENDUNG(SM_LOG)<br>46|
-|6.2.10 DEAKTIVIERUNG DESSICHERHEITSMODULS(SM_AUD)<br>47|
-|**6.3**<br>**MODULINTEGRATIONINTERFACE– EINBINDUNGSSCHNITTSTELLE**<br>**47**|
-|6.3.1<br>BASISPRÜFUNGEN DEREINBINDUNGSSCHNITTSTELLE(II)<br>47|
-|6.3.1.1 Authentifizierung von Nutzern der Technischen Sicherheitseinrichtung (II_AUT) .......................... 47|
-|6.3.1.2 Abmeldung von Nutzern der Technischen Sicherheitseinrichtung (II_LGO) .................................... 60|
-|6.3.1.3 Entsperren von Nutzern (II_UBP) ..................................................................................................... 61|
-|6.3.1.4 Initialisierung der Technischen Sicherheitseinrichtung (II_INI) ........................................................ 62|
-|6.3.1.5 Setzen von Beschreibungen in der TSE (II_SDE) ............................................................................... 62|
-|6.3.1.6 Abfrage der TSE Beschreibung (II_GDE) ........................................................................................... 62|
-|6.3.1.7 Auslösen eines Selbsttests (II_STE) .................................................................................................. 63|
-|6.3.1.8 Geräte-Update (II_UDD) ................................................................................................................... 64|
-|6.3.1.9 Außerbetriebnahme des Sicherheitsmoduls der Technischen Sicherheitseinrichtung (II_DSE) ...... 65|
-|6.3.1.10 Abfrage zur Gesamtkapazität des Speichermediums (II_GTM) ..................................................... 65|
-|6.3.1.11 Abfrage zur aktuell verwendeten Speicherkapazität (II_GUM) ..................................................... 66|
-|6.3.1.12 Abfrage zur freien Speicherkapazität (II_GFM) .............................................................................. 66|
-|6.3.1.13 Abfrage zum Gesundheitszustand aller Komponenten der TSE (II_GDH) ...................................... 66|
-|6.3.1.14 Abfrage der TSE Version (II_GCV) ................................................................................................... 67|
-|6.3.1.15 Abfrage zum Datum des voraussichtlichen Nutzungsendes (II_GEU) ............................................ 68|
-|6.3.1.16 Aktualisierung der Uhrzeit (II_UDT) ............................................................................................... 68|
-|6.3.1.17 Abfrage der unterstützten Variante zur Aktualisierung der Zeit (II_TSV) ...................................... 69|
-|6.3.1.18 Abfrage der aktuellen eingestellten Zeit (II_GCT) .......................................................................... 70|
-|6.3.1.19 Konfiguration der Protokollierung von Ereignissen (II_CLG) .......................................................... 70|
-|6.3.1.20 Export des TAR-Containers (II_EXP) ............................................................................................... 70|
-|6.3.1.21 Zertifikatsexport (II_EXC) ................................................................................................................ 72|
-|6.3.1.22 Löschen von gespeicherten Daten im Speichermedium (II_DLM) ................................................. 72|
-|6.3.1.23 Export von Seriennummern (II_ESN) .............................................................................................. 73|
-|6.3.1.24 Prüfungen zum aktuellen Stand der Signaturzähler (II_CSC) ......................................................... 73|
-|6.3.1.25 Wiederherstellung durch ein Backup (II_RFB) ............................................................................... 74|
-|6.3.1.26 Lesen der letzten Log-Nachricht (II_GLL) ....................................................................................... 75|
-|6.3.1.27 Registrieren von Aufzeichnungssystemen (II_REC) ........................................................................ 76|
-|6.3.1.28 Deregistrieren von Aufzeichnungssystemen (II_DRC) .................................................................... 77|
-|6.3.1.29 Starten einer Transaktion (II_STA) ................................................................................................. 78|
-|6.3.1.30 Aktualisierung einer Transaktion (II_UPD) ..................................................................................... 79|
-|6.3.1.31 Beenden einer Transaktion (II_FIN) ................................................................................................ 81|
-|6.3.1.32 Export von Transaktions-Log-Nachrichten (II_EXF) ........................................................................ 83|
-|6.3.1.33 Abfrage der unterstützten Varianten für die Aktualisierung von Transaktionen (II_UTV) ............ 95|
-|6.3.1.34 Abfrage der aktuellen Anzahl von Aufzeichnungssystemen der Technischen|
-|Sicherheitseinrichtung (II_CNC) ....................................................................................................................... 95|
-|6.3.1.35 Abfrage der maximalen Anzahl von simultanen Aufzeichnungssystemen der Technischen|
-|Sicherheitseinrichtung (II_MNC) ..................................................................................................................... 97|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-4 
-
-Inhaltsverzeichnis 
-
-|6.3.1.36 Abfrage zu registrierten Aufzeichnungssystemen (II_GRC) ........................................................... 98|6.3.1.36 Abfrage zu registrierten Aufzeichnungssystemen (II_GRC) ........................................................... 98|
-|---|---|
-|6.3.1.37 Abfrage der aktuellen Anzahl von parallel geöffneten Transaktionen (II_CNT) ............................ 99||
-|6.3.1.38 Abfrage der maximalen Anzahl von parallelen Transaktionen (II_MNT) .....................................|100|
-|6.3.1.39 Abfrage zum Stadium einer Transaktion (II_GTS) ........................................................................|100|
-|6.3.1.40 Abfrage der Transaktionsnummern aller nicht beendeten Transaktionen (II_GOT) ...................|101|
-|6.3.1.41 Abfrage zum aktuellen Transaktionszählers (II_CTC) ...................................................................|102|
-|6.3.1.42 Ausgabe der letzten Transaktions-Log-Nachricht (II_GLT) ...........................................................|103|
-|6.3.1.43 Sperren von Log-Nachrichten von Transaktionen (II_LTL) ...........................................................|104|
-|6.3.1.44 Entsperren von Log-Nachrichten von Transaktionen (II_UTL) .....................................................|105|
-|6.3.1.45 Verwendung der Technischen Sicherheitseinrichtung durch mehrere Aufzeichnungssysteme||
-|(II_MCU) 105||
-|6.3.1.46 Allgemeine Fehlermeldungen (II_ERR) .........................................................................................|106|
-|6.3.1.47 Unterstützung von herstellerspezifische Funktionalitäten der Einbindungsschnittstelle (II_ADD)||
-|124||
-|6.3.2<br>PRÜFUNGEN DERSTANDARDSCHNITTSTELLEN GEMÄßBSI TR-03151-2 (SDI)|124|
-|6.3.2.1 Verwendete Varianten der Einbindungsschnittstelle (SDI_IMP) ...................................................|124|
-|6.3.2.2 Funktionsnamen der Standardschnittstelle (SDI_FUN) ..................................................................|124|
-|6.3.2.3 Fehlermeldungen der Standardschnittstelle (SDI_ERR) .................................................................|128|
-|6.3.2.4 Parameter der Standardschnittstelle (SDI_PAR) ............................................................................|128|
-|6.3.3<br>PRÜFUNGEN FÜR HERSTELLERSPEZIFISCHEFUNKTIONALITÄTEN DEREINBINDUNGSSCHNITTSTELLE(ADD)|130|
-|6.3.3.1 Beschreibung der Funktionalitäten (ADD_DOC) ............................................................................|130|
-|6.3.3.2 Unterscheidbarkeit herstellerspezifische Funktionalitäten zur Standardschnittstelle (ADD_DIF)|131|
-|6.3.3.3 Abwandlungen von Standardfunktionen (ADD_ABW) ...................................................................|131|
-|**6.4**<br>**PRÜFUNGEN DEREXPORTDATEN GEMÄßBSI TR-03153-1 (EXP)**|**131**|
-|6.4.1<br>TAR-FORMAT(EXP_TAR)|131|
-|6.4.2<br>DATEI INFO.CSV(EXP_INF)|132|
-|6.4.3<br>LOG-NACHRICHTEN(EXP_LOG)|132|
-|**6.5**<br>**ERGÄNZUNG ZUPRÜFUNGEN ZURHERSTELLERDOKUMENTATION(DOC)**|**138**|
-|**7**<br>**TESTFÄLLE .....................................................................................................................................**|**141**|
-|**7.1**<br>**NOTATION VONTESTFÄLLEN**|**141**|
-|7.1.1<br>VERWENDUNG VONVARIABLEN|142|
-|**7.2**<br>**XML SCHEMA**|**142**|
-|**LITERATURVERZEICHNIS ........................................................................................................................**|**144**|
-|**ANHANG ...............................................................................................................................................**|**145**|
-|**A.1** **XML SCHEMA FÜR DIEXML-TESTFÄLLE DERBSI TR-03153-1-TS**|**145**|
-|**A.2** **XML BEISPIELE**|**147**|
-|**A.3** **DARSTELLUNG VONXML-TESTFÄLLEN IN EINEMWEBBROWSER**|**151**|
-|Bundesamt für Sicherheit in der Informationstechnik|5|
-
-
-
-Inhaltsverzeichnis 
-
-**ABKÜRZUNGSVERZEICHNIS ................................................................................................................... 152** 
-
-## Abbildungsverzeichnis 
-
-Abbildung 1: Testdurchführung für eine TSE mit Einbindungsschnittstelle nach [BSI TR-03153-1] .................. 13 Abbildung 2: Erste Phase in Bezug auf das Testen der Funktion startTransaction ....................................................... 14 Abbildung 3: Zweite Phase in Bezug auf das Testen der Funktion startTransaction .................................................... 15 Abbildung 4: Darstellung eines XML-Testfalls in einem Webbrowser ............................................................................. 151 
-
-## Tabellenverzeichnis 
-
-
-![](markdown/tr/TR-03153-TS_Version1-1-1/TR-03153-TS_Version1-1-1.pdf-0006-05.png)
-
-
-**----- Start of picture text -----**<br>
-|||
-|---|---|
-|Tabelle 1: Profil für das Speichermedium der Technischen Sicherheitseinrichtung ................................................... 16|
-|Tabelle 2: Profile für das Sicherheitsmodul ...................................................................................................................................... 17|
-|Tabelle 3: Profile der Einbindungsschnittstelle gemäß [BSI TR-03153-1] ......................................................................... 18|
-|Tabelle 4: Profil für herstellerspezifische Funktionalitäten der Einbindungsschnittstelle ....................................... 18|
-|Tabelle 5: Profile für optionale Funktionen ..................................................................................................................................... 19|
-|Tabelle 6: Profile zu allgemeinen Eigenschaften einer TSE ...................................................................................................... 20|
-|Tabelle 7: ICS - Profile der Eigenschaften der Technischen Sicherheitseinrichtung ................................................... 24|
-|Tabelle 8: ICS - Profile der verfügbaren Funktionen der Technischen Sicherheitseinrichtung ............................. 26|
-|Tabelle 9: Angaben zu verwendeten Kryptofunktionen für die Absicherungsschritte der TSE ............................. 27|
-|Tabelle 10: Angaben zu verwendeten Kryptofunktionen der PKI ......................................................................................... 27|
-|Tabelle 11: Zusätzliche Angaben zu den Komponenten der Technischen Sicherheitseinrichtung ...................... 28|
-|Tabelle 12: Zusätzliche Angaben zum verwendeten Zeitformat ............................................................................................ 28|
-|Tabelle 13: Zusätzliche Angaben zu der Anzahl von gleichzeitigen Aufzeichnungssystemen der TSE ............... 28|
-|Tabelle 14: Zusätzliche Angaben zu der maximalen Anzahl von parallel geöffneten Transaktionen .................. 28|
-|Tabelle 15: Zusätzliche Angaben zu der maximalen Anzahl von parallel genutzten Technische|
-|Sicherheitseinrichtungen .......................................................................................................................................................................... 29|
-|Tabelle 16: Weitere Angaben zur TSE.................................................................................................................................................. 32|
-|Tabelle 17: Testfälle zur Funktionalität des Speichermediums .............................................................................................. 35|
-|Tabelle 18: Prüfungen der Speicherkapazität von Speichermedien ..................................................................................... 35|
-|Tabelle 19: Prüfungen der Zuverlässigkeit von Speichermedien ........................................................................................... 35|
-|Tabelle 20: Prüfungen für fernverbundene Speichermedien .................................................................................................. 35|
-|Tabelle 21: Prüfung zu der genutzten Architektur des Sicherheitsmoduls ....................................................................... 37|
-|Tabelle 22: Testfälle zur Konkatenation und Signaturerstellung........................................................................................... 39|
-|Tabelle 23: Testfälle zur Zeitführung im Sicherheitsmodul ..................................................................................................... 42|
-|Tabelle 24: Auf Testfälle SM_TME_08_Template, SM_SIG_08_Template anzuwendende Verfeinerungen ....... 42|
-|Tabelle 25: Testfälle für Signaturzähler .............................................................................................................................................. 43|
-|Tabelle 26: Testfälle zur Transaktionsnummer im Sicherheitsmodul ................................................................................ 44|
-|Tabelle 27: Testfälle der Kryptographieanwendung des Sicherheitsmoduls ................................................................... 45|
-|Tabelle 28: Testfälle der Public-Key-Infrastruktur von Sicherheitsmodulen .................................................................. 45|
-|Tabelle 29: Testfälle für fernverbundene Sicherheitsmodule .................................................................................................. 46|
-|Tabelle 30: Testfälle für die Sicherheitsmodulanwendung ....................................................................................................... 46|
-|Tabelle 31: Testfälle zur Deaktivierung des Sicherheitsmoduls ............................................................................................. 47|
-|Tabelle 32: Testfälle für die Einbindungsschnittstelle|Authentifizierung von Nutzern ......................................... 51|
-
-**----- End of picture text -----**<br>
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-6 
-
-Inhaltsverzeichnis 
-
-|Tabelle<br>33:<br>Auf<br>Testfälle<br>II_AUT_01_Template,<br>II_AUT_03_Template,<br>II_AUT_04_Template,|
-|---|
-|II_AUT_05_Template,<br>II_LGO_01_Template,<br>II_LGO_02_Template,<br>II_UBP_01_Template<br>und|
-|II_UBP_02_Template anzuwendende Verfeinerungen ............................................................................................................... 51|
-|Tabelle 34: Auf Testfall II_AUT_06_Template anzuwendende Verfeinerungen ............................................................. 52|
-|Tabelle 35: Auf Testfall II_AUT_07_Template anzuwendende Verfeinerungen ............................................................. 52|
-|Tabelle 36: Auf Testfall II_AUT_08_Template anzuwendende Verfeinerungen ............................................................. 53|
-|Tabelle 37: Auf Testfall II_AUT_09_Template anzuwendende Verfeinerungen ............................................................. 54|
-|Tabelle 38: Auf Testfälle II_AUT_10_Template und II_AUT_12_Template anzuwendende Verfeinerungen ... 56|
-|Tabelle 39: Auf Testfall II_AUT_11_Template anzuwendende Verfeinerungen ............................................................. 56|
-|Tabelle 40: Auf Testfall II_AUT_13_Template anzuwendende Verfeinerungen ............................................................. 56|
-|Tabelle 41: Auf Testfall II_AUT_14_Template anzuwendende Verfeinerungen ............................................................. 58|
-|Tabelle 42: Auf Testfall II_AUT_15_Template anzuwendende Verfeinerungen ............................................................. 58|
-|Tabelle 43: Auf Testfall II_AUT_16_Template anzuwendende Verfeinerungen ............................................................. 59|
-|Tabelle 44: Auf Testfall II_AUT_17_Template anzuwendende Verfeinerungen ............................................................. 59|
-|Tabelle 45: Auf Testfall II_AUT_18_Template anzuwendende Verfeinerungen ............................................................. 60|
-|Tabelle 46: Testfälle für die Einbindungsschnittstelle<br>Abmelden von Nutzern .......................................................... 60|
-|Tabelle 47: Testfälle für die Einbindungsschnittstelle<br>Entsperren der PIN eines autorisierten Nutzers ........ 61|
-|Tabelle 48: Testfälle für die Einbindungsschnittstelle<br>Initialisierung der Technischen Sicherheitseinrichtung|
-|................................................................................................................................................................................................................................ 62|
-|Tabelle 49: Testfälle für die Einbindungsschnittstelle<br>Setzten von Beschreibungen in der TSE ........................ 62|
-|Tabelle 50: Testfälle für die Einbindungsschnittstelle<br>Abfrage der Beschreibung der TSE ................................... 63|
-|Tabelle 51: Testfälle für die Einbindungsschnittstelle<br>Auslösen eines Selbsttests ..................................................... 63|
-|Tabelle 52: Testfälle für die Einbindungsschnittstelle<br>Geräte-Update ............................................................................ 65|
-|Tabelle 53: Testfälle für die Einbindungsschnittstelle<br>Außerbetriebnahme des Sicherheitsmoduls ................ 65|
-|Tabelle 54: Testfälle für die Einbindungsschnittstelle<br>Abfrage der Gesamtkapazität des Speichermediums|
-|................................................................................................................................................................................................................................ 66|
-|Tabelle 55: Testfälle für die Einbindungsschnittstelle<br>Abfrage der aktuell verwendeten Speicherkapazität66|
-|Tabelle 56: Testfälle für die Einbindungsschnittstelle<br>Abfrage der freien Speicherkapazität .............................. 66|
-|Tabelle 57: Testfälle für die Einbindungsschnittstelle<br>Abfrage zum Gesundheitszustand aller Komponenten|
-|der TSE ............................................................................................................................................................................................................... 67|
-|Tabelle 58: Testfälle für die Einbindungsschnittstelle<br>Abfrage der TSE Version ........................................................ 67|
-|Tabelle 59: Testfälle für die Einbindungsschnittstelle<br>Abfrage zum Datum des voraussichtlichen|
-|Nutzungsendes ............................................................................................................................................................................................... 68|
-|Tabelle 60: Testfälle für die Einbindungsschnittstelle - Aktualisierung der Zeit im Sicherheitsmodul .............. 69|
-|Tabelle 61: Testfälle für die Einbindungsschnittstelle<br>Ausgabe der Möglichkeit über die Schnittstelle die Zeit|
-|zu stellen ........................................................................................................................................................................................................... 69|
-|Tabelle 62: Testfälle für die Einbindungsschnittstelle<br>Abfrage der aktuellen eingestellten Zeit ........................ 70|
-|Tabelle 63: Testfälle zu Protokolldateien für die Konfiguration von Ereignissen ......................................................... 70|
-|Tabelle 64: Testfälle für die Einbindungsschnittstelle<br>Export aller Log-Nachrichten, zur Verifikation|
-|benötigten Zertifikate und Zusatzdateien ......................................................................................................................................... 71|
-|Tabelle 65: Testfälle für die Einbindungsschnittstelle - Ausgabe der Zertifikate der Zertifikatskette ................. 72|
-|Tabelle 66: Testfälle für die Einbindungsschnittstelle<br>Löschen der Log-Nachrichten ............................................ 72|
-|Tabelle 67: Testfälle für die Einbindungsschnittstelle<br>Ausgabe der Seriennummern ............................................. 73|
-|Tabelle 68: Testfälle für die Einbindungsschnittstelle<br>Ausgabe des aktuellen Stands des Signaturzählers ... 74|
-|Tabelle 69: Testfälle für die Einbindungsschnittstelle<br>Wiedereinspielung von Backups von Log-Nachrichten|
-|................................................................................................................................................................................................................................ 75|
-|Tabelle 70: Testfälle für die Einbindungsschnittstelle<br>Ausgabe der zuletzt erzeugten Log-Nachricht ............ 75|
-|Tabelle 71: Testfälle für die Einbindungsschnittstelle<br>Registrieren von Aufzeichnungssystemen ................... 76|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-7 
-
-Inhaltsverzeichnis 
-
-|Tabelle 72: Testfälle für die Einbindungsschnittstelle<br>Deregistrierung von Aufzeichnungssystemen ............ 77|
-|---|
-|Tabelle 73: Testfälle für die Einbindungsschnittstelle<br>Starten einer Transaktion ..................................................... 78|
-|Tabelle 74: Testfälle für die Einbindungsschnittstelle<br>Aktualisieren einer Transaktion ........................................ 80|
-|Tabelle 75: Testfälle für die Einbindungsschnittstelle<br>Beenden einer Transaktion .................................................. 83|
-|Tabelle 76: Testfälle für die Einbindungsschnittstelle<br>gefilterter Export von Transaktions-Log-Nachrichten|
-|................................................................................................................................................................................................................................ 94|
-|Tabelle 77: Testfälle für die Einbindungsschnittstelle<br>Ausgabe der möglichen Varianten, wie Updates für|
-|Transaktionen durchgeführt werden können ................................................................................................................................ 95|
-|Tabelle 78: Testfälle für die Einbindungsschnittstelle<br>Ausgabe der Anzahl von Aufzeichnungssystemen, die|
-|aktuell an nicht beendeten Transaktionen beteiligt sind .......................................................................................................... 97|
-|Tabelle 79: Testfälle für die Einbindungsschnittstelle<br>Ausgabe der maximalen Anzahl von|
-|Aufzeichnungssystemen, die gleichzeitig Transaktionen protokollieren können ........................................................ 97|
-|Tabelle 80: Testfälle für die Einbindungsschnittstelle<br>Abfrage zu registrierten Aufzeichnungssystemen .... 98|
-|Tabelle 81: Testfälle für die Einbindungsschnittstelle<br>Ausgabe der Anzahl von offenen Transaktionen.... 100|
-|Tabelle 82: Testfälle für die Einbindungsschnittstelle<br>Ausgabe der maximalen Anzahl von offenen|
-|Transaktionen, die gleichzeitig verwaltet werden können .................................................................................................... 100|
-|Tabelle 83: Testfälle für die Einbindungsschnittstelle<br>Ausgabe des Stadiums in welchem sich eine|
-|Transaktion befindet ................................................................................................................................................................................ 101|
-|Tabelle 84: Testfälle für die Einbindungsschnittstelle<br>Ausgabe der Transaktionsnummern aller nicht|
-|beendeten Transaktionen ...................................................................................................................................................................... 102|
-|Tabelle 85: Testfälle für die Einbindungsschnittstelle<br>Ausgabe des aktuellen Stands des Transaktionszählers|
-|............................................................................................................................................................................................................................. 102|
-|Tabelle 86: Testfälle für die Einbindungsschnittstelle<br>Ausgabe der zuletzt erzeugten Transaktions-Log-|
-|Nachricht ....................................................................................................................................................................................................... 104|
-|Tabelle 87: Testfälle für die Einbindungsschnittstelle<br>Unterbindung der Aufzeichnung von Transaktionen|
-|............................................................................................................................................................................................................................. 104|
-|Tabelle 88: Testfälle zum Entsperren von Log-Nachrichten von Transaktionen ....................................................... 105|
-|Tabelle 89: Testfälle für die Einbindungsschnittstelle<br>Verwendung der Technischen Sicherheitseinrichtung|
-|durch mehrere Aufzeichnungssysteme .......................................................................................................................................... 106|
-|Tabelle 90: Testfälle für Allgemeine Fehlermeldungen von Funktionen ....................................................................... 110|
-|Tabelle 91: Auf Testfall II_ERR_01_Template anzuwendende Verfeinerungen ........................................................... 112|
-|Tabelle 92: Auf Testfälle II_ERR_02_Template und II_ERR_03_Template anzuwendende Verfeinerungen .. 113|
-|Tabelle 93: Auf Testfall II_ERR_04_Template anzuwendende Verfeinerungen ........................................................... 113|
-|Tabelle 94: Auf Testfall II_ERR_05_Template anzuwendende Verfeinerungen ........................................................... 115|
-|Tabelle 95: Auf Testfall II_ERR_06_Template anzuwendende Verfeinerungen ........................................................... 115|
-|Tabelle 96: Auf Testfall II_ERR_07_Template anzuwendende Verfeinerungen ........................................................... 117|
-|Tabelle<br>97:<br>Auf<br>Testfälle<br>II_ERR_08_Template,<br>II_ERR_09_Template,<br>II_ERR_11_Template,|
-|II_ERR_12_Template und II_ERR_13_Template anzuwendende Verfeinerungen ...................................................... 118|
-|Tabelle 98: Auf Testfall II_ERR_10_Template anzuwendende Verfeinerungen ........................................................... 119|
-|Tabelle 99: Auf Testfall II_ERR_14_Template anzuwendende Verfeinerungen ........................................................... 121|
-|Tabelle 100: Auf Testfall II_ERR_15_Template anzuwendende Verfeinerungen ........................................................ 122|
-|Tabelle 101: Auf Testfall II_ERR_16_Template anzuwendende Verfeinerungen ........................................................ 123|
-|Tabelle 102 Auf Testfall II_ERR_17_Template anzuwendende Verfeinerungen .......................................................... 124|
-|Tabelle 103: Testfälle für die Einbindungsschnittstelle<br>Unterstützung von herstellerspezifische|
-|Funktionalitäten der Einbindungsschnittstelle .......................................................................................................................... 124|
-|Tabelle 104: Testfälle zu verwendeten Variante der Einbindungsschnittstelle ............................................................ 124|
-|Tabelle<br>105:<br>Prüfungen<br>der<br>Beschreibung<br>der<br>herstellerspezifische<br>Funktionalitäten<br>der|
-|Einbindungsschnittstelle ....................................................................................................................................................................... 124|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-8 
-
-Inhaltsverzeichnis 
-
-|Tabelle|106: Auf Testfälle SDI_FUN_01_Template und SDI_ERR_01_Template anzuwendende Verfeinerungen|106: Auf Testfälle SDI_FUN_01_Template und SDI_ERR_01_Template anzuwendende Verfeinerungen|
-|---|---|---|
-|.............................................................................................................................................................................................................................||127|
-|Tabelle|107: Prüfungen der Parameter der Standardschnittstelle ......................................................................................|128|
-|Tabelle|108: Prüfungen der Parameter der Standardschnittstelle ......................................................................................|128|
-|Tabelle|109: Auf Testfall SDI_PAR_01_Template anzuwendende Verfeinerungen ....................................................|130|
-|Tabelle|<br>110:<br>Prüfungen<br>der<br>Beschreibung<br>der<br>herstellerspezifische<br>Funktionalitäten|der|
-|Einbindungsschnittstelle .......................................................................................................................................................................||130|
-|Tabelle|<br>111:<br>Prüfungen<br>der<br>Unterscheidbarkeit<br>herstellerspezifische<br>Funktionalitäten|zur|
-|Einbindungsschnittstelle gemäß BSI TR-03151-1......................................................................................................................||131|
-|Tabelle|<br>112:<br>Prüfungen<br>der<br>herstellerspezifische<br>Funktionalitäten<br>die<br>Abwandlungen|von|
-|Standardfunktionen sind .......................................................................................................................................................................||131|
-|Tabelle|113: Prüfungen der Exportschnittstelle gemäß BSI TR-03153-1<br>TAR-Format ........................................|131|
-|Tabelle|114: Prüfungen der Exportschnittstelle gemäß BSI TR-03153-1<br>Initialisierungsdaten .......................|132|
-|Tabelle|115: Prüfungen der Exportschnittstelle gemäß BSI TR-03153-1<br>Log-Nachrichten ...............................|136|
-|Tabelle|116: Auf Testfälle EXP_LOG_01_Template, EXP_LOG_02_Template, EXP_LOG_03_Template,||
-|EXP_LOG_04_Template und  und EXP_LOG_26_Template anzuwendende Verfeinerungen ...............................||138|
-|Tabelle|117: Prüfungen zur Herstellerdokumentation ............................................................................................................|140|
-|Tabelle|118: Definition der Informationen für einen Testfall ..............................................................................................|142|
-|Tabelle|119: Definition der Informationen für einen Testschritt .......................................................................................|143|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
+---
+source: "tr/TR-03153-TS_Version1-1-1.pdf"
+doc: "TR-03153-TS_Version1-1-1"
+pages: 152
+sha256: "ce74cb43afcf328ce5d26222b0ca24a7b5b3000586f13db3db3273a93bdab5ff"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 4
+converted: 2026-12-06
+---
+
+## Inhaltsverzeichnis
+
+- [1 EINLEITUNG....10](#1-einleitung-10)
+- [2 GENERELLE ANFORDERUNGEN AN DIE DURCHFÜHRUNG VON PRÜFUNGEN UND DEN PRÜFBERICHT 11](#2-generelle-anforderungen-an-die-durchf-hrung-von-pr-fungen-und-den-pr-fbericht-11)
+- [3 WEITERE ANFORDERUNGEN AN DIE DURCHFÜHRUNG VON PRÜFUNGEN VON TECHNISCHEN SICHERHEITSEINRICHTUNGEN ....12](#3-weitere-anforderungen-an-die-durchf-hrung-von-pr-fungen-von-technischen-sicherheitseinrichtungen-12)
+- [4 PROFILE....16](#4-profile-16)
+- [5 IMPLEMENTATION CONFORMANCE STATEMENT....21](#5-implementation-conformance-statement-21)
+- [6 MODULE....33](#6-module-33)
+- [6.3 MODUL INTEGRATION INTERFACE – EINBINDUNGSSCHNITTSTELLE 47](#6-3-modul-integration-interface-einbindungsschnittstelle-47)
+- [ABKÜRZUNGSVERZEICHNIS 152](#abk-rzungsverzeichnis-152)
+- [Abbildungsverzeichnis](#abbildungsverzeichnis)
+- [Tabellenverzeichnis](#tabellenverzeichnis)
+- [1 Einleitung](#1-einleitung)
+- [1.1 Motivation und Ziele](#1-1-motivation-und-ziele)
+- [Hinweis:](#hinweis)
+- [1.2 Inhalt und Abgrenzung](#1-2-inhalt-und-abgrenzung)
+- [2 Generelle Anforderungen an die Durchführung von Prüfungen und den Prüfbericht](#2-generelle-anforderungen-an-die-durchf-hrung-von-pr-fungen-und-den-pr-fbericht)
+- [3 Weitere Anforderungen an die Durchführung von Prüfungen von Technischen Sicherheitseinrichtungen](#3-weitere-anforderungen-an-die-durchf-hrung-von-pr-fungen-von-technischen-sicherheitseinrichtungen)
+- [3.1 Aufbau und Ablauf der praktischen Testdurchführung bei einer TSE](#3-1-aufbau-und-ablauf-der-praktischen-testdurchf-hrung-bei-einer-tse)
+- [3.2 Beispiel einer Testdurchführung](#3-2-beispiel-einer-testdurchf-hrung)
+- [4.1 Speichermedium-Profile](#4-1-speichermedium-profile)
+- [4.2 Sicherheitsmodul-Profile](#4-2-sicherheitsmodul-profile)
+- [5.1 Herstellererklärung](#5-1-herstellererkl-rung)
+- [6.1 Modul Storage – Speichermedium (STO)](#6-1-modul-storage-speichermedium-sto)
+- [6.2.1 Prüfung zu der genutzten Architektur des Sicherheitsmoduls (SM_ARCH)](#6-2-1-pr-fung-zu-der-genutzten-architektur-des-sicherheitsmoduls-sm-arch)
+- [6.2.5 Prüfungen zur Transaktionsnummer im Sicherheitsmodul (SM_TRA)](#6-2-5-pr-fungen-zur-transaktionsnummer-im-sicherheitsmodul-sm-tra)
+- [6.2.8 Prüfungen für fernverbundene Sicherheitsmodule (SM_REM)](#6-2-8-pr-fungen-f-r-fernverbundene-sicherheitsmodule-sm-rem)
+- [6.2.10 Deaktivierung des Sicherheitsmoduls (SM_AUD)](#6-2-10-deaktivierung-des-sicherheitsmoduls-sm-aud)
+- [6.3 Modul Integration Interface – Einbindungsschnittstelle](#6-3-modul-integration-interface-einbindungsschnittstelle)
+- [6.3.1 Basisprüfungen der Einbindungsschnittstelle (II)](#6-3-1-basispr-fungen-der-einbindungsschnittstelle-ii)
+- [6.3.1.1 Authentifizierung von Nutzern der Technischen Sicherheitseinrichtung (II_AUT)](#6-3-1-1-authentifizierung-von-nutzern-der-technischen-sicherheitseinrichtung-ii-aut)
+- [6.3.1.4 Initialisierung der Technischen Sicherheitseinrichtung (II_INI)](#6-3-1-4-initialisierung-der-technischen-sicherheitseinrichtung-ii-ini)
+- [6.3.1.5 Setzen von Beschreibungen in der TSE (II_SDE)](#6-3-1-5-setzen-von-beschreibungen-in-der-tse-ii-sde)
+- [6.3.1.6 Abfrage der TSE Beschreibung (II_GDE)](#6-3-1-6-abfrage-der-tse-beschreibung-ii-gde)
+- [6.3.1.18 Abfrage der aktuellen eingestellten Zeit (II_GCT)](#6-3-1-18-abfrage-der-aktuellen-eingestellten-zeit-ii-gct)
+- [6.3.1.19 Konfiguration der Protokollierung von Ereignissen (II_CLG)](#6-3-1-19-konfiguration-der-protokollierung-von-ereignissen-ii-clg)
+- [6.3.1.20 Export des TAR-Containers (II_EXP)](#6-3-1-20-export-des-tar-containers-ii-exp)
+- [6.3.1.23 Export von Seriennummern (II_ESN)](#6-3-1-23-export-von-seriennummern-ii-esn)
+- [6.3.1.24 Prüfungen zum aktuellen Stand der Signaturzähler (II_CSC)](#6-3-1-24-pr-fungen-zum-aktuellen-stand-der-signaturz-hler-ii-csc)
+- [6.3.1.29 Starten einer Transaktion (II_STA)](#6-3-1-29-starten-einer-transaktion-ii-sta)
+- [6.3.1.33 Abfrage der unterstützten Varianten für die Aktualisierung von Transaktionen (II_UTV)](#6-3-1-33-abfrage-der-unterst-tzten-varianten-f-r-die-aktualisierung-von-transaktionen-ii-utv)
+- [6.3.1.34 Abfrage der aktuellen Anzahl von Aufzeichnungssystemen der Technischen Sicherheitseinrichtung (II_CNC)](#6-3-1-34-abfrage-der-aktuellen-anzahl-von-aufzeichnungssystemen-der-technischen-sicherheitseinrichtung-ii-cnc)
+- [6.3.2.1 Verwendete Varianten der Einbindungsschnittstelle (SDI_IMP)](#6-3-2-1-verwendete-varianten-der-einbindungsschnittstelle-sdi-imp)
+- [6.3.2.2 Funktionsnamen der Standardschnittstelle (SDI_FUN)](#6-3-2-2-funktionsnamen-der-standardschnittstelle-sdi-fun)
+- [6.3.3.1 Beschreibung der Funktionalitäten (ADD_DOC)](#6-3-3-1-beschreibung-der-funktionalit-ten-add-doc)
+- [6.4.1 TAR-Format (EXP_TAR)](#6-4-1-tar-format-exp-tar)
+- [7 Testfälle](#7-testf-lle)
+- [7.1 Notation von Testfällen](#7-1-notation-von-testf-llen)
+- [7.1.1 Verwendung von Variablen](#7-1-1-verwendung-von-variablen)
+- [7.2 XML Schema](#7-2-xml-schema)
+- [Literaturverzeichnis](#literaturverzeichnis)
+- [Anhang](#anhang)
+- [A.1 XML Schema für die XML-Testfälle der BSI TR-03153-1-TS](#a-1-xml-schema-f-r-die-xml-testf-lle-der-bsi-tr-03153-1-ts)
+- [A.2 XML Beispiele](#a-2-xml-beispiele)
+- [A.3 Darstellung von XML-Testfällen in einem Webbrowser](#a-3-darstellung-von-xml-testf-llen-in-einem-webbrowser)
 
-9 
+<!-- page: 0 -->
 
-Einleitung 
+BSI TR-03153-1-TS
 
-## 1 Einleitung 
+# Technische Richtlinie BSI TR-03153 Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme
 
-## 1.1 Motivation und Ziele 
+Teil 1: Anforderungen an die Technische Sicherheitseinrichtung
+Testspezifikation (TS)
 
-Die Technische Richtlinie [BSI TR-03153-1] definiert Anforderungen an Technische Sicherheitseinrichtungen für elektronische Aufzeichnungssysteme. 
+Version 1.1.1
 
-Diese Anforderungen müssen von Herstellern einer Technischen Sicherheitseinrichtung in den Produkten umgesetzt werden. Die vorliegende Testspezifikation zur [BSI TR-03153-1] definiert Anforderungen an Konformitätsprüfungen einer Technischen Sicherheitseinrichtung. 
+2024-08-30
 
-Anhand des Prüfungsergebnisses kann eine Aussage getroffen werden, ob das Verhalten und die Funktionalität einer Technischen Sicherheitseinrichtung konform zur [BSI TR-03153-1] sind. 
+![Figure](images/image_000000_fee2ce58a753d7cb.png)
 
-Diese Prüfvorschriften ermöglichen eine einheitliche und konsistente Prüfung unterschiedlicher Implementierungen der Technischen Sicherheitseinrichtung durch verschiedene Prüfstellen mit vergleichbaren Prüfergebnissen. 
+<!-- page: 1 -->
 
-## Hinweis: 
+Änderungshistorie
 
-- - - Es gelten weiterhin alle Anforderungen der Technischen Richtlinie [BSI TR 03153 1], welche von Her stellern erfüllt werden müssen, auch dann, falls es keinen zu der Anforderung gehörenden Testfall gibt . 
+<table><tr><td>Version</td><td>Datum</td><td>Beschreibung</td></tr><tr><td>1.0.1</td><td>5. Februar 2019</td><td>Initiale Version</td></tr><tr><td>1.1.0</td><td>19. Dezember 2023</td><td>Spezifikation entsprechend TR-03153-1 Version 1.1.0</td></tr><tr><td>1.1.1</td><td>30. August 2024</td><td>Entfernung der Wahlmöglichkeit des Profils configureLogging im ICS. Barrierefreiheitsverbesserungen.</td></tr></table>
 
-## 1.2 Inhalt und Abgrenzung 
+Bundesamt für Sicherheit in der Informationstechnik
 
-Das vorliegende Dokument enthält verbindliche Anforderungen an die Prüfung von Technischen Sicherheitseinrichtungen (TSE) für Aufzeichnungssysteme gemäß [BSI TR-03153-1]. 
+Postfach 20 03 63
 
-Anhand einer Konformitätsprüfung soll festgestellt werden, ob die bereitgestellte Funktionalität einer Technischen Sicherheitseinrichtung konform zu den entsprechenden Anforderungen in der Technischen Richtlinie  [BSI TR-03153-1] und deren nachgelagerten Richtlinien und Anforderungen ist. 
+53133 Bonn
 
-Diese Technische Richtlinie definiert in der Hauptsache Anforderungen für die folgenden Prüfungen: 
+E-Mail: registrierkassen@bsi.bund.de
 
-- Prüfung der Funktionalität für die Sicherung von Anwendungsdaten und den vom Sicherheitsmodul erzeugten Protokolldaten. 
+Internet: https://www.bsi.bund.de
 
-- Prüfung der Exportfunktion für abgesicherte Daten. 
+© Bundesamt für Sicherheit in der Informationstechnik 2024
 
-- Prüfung der Einbindungsschnittstelle. 
+<!-- page: 2 -->
 
-- Prüfung der Vollständigkeit der Funktionalität von herstellerspezifischen Einbindungsschnittstellen. 
+# Inhaltsverzeichnis
 
-Bedingt durch weitere verbindliche Anforderungen der [BSI TR-03153-1] sind im Rahmen einer Zertifizierung/Konformitätsprüfung von Technischen Sicherheitseinrichtungen ergänzende formelle Prüfungen notwendig. Die hierzu zu erstellenden Herstellererklärungen werden auf Vollständigkeit und Plausibilität geprüft. 
+## 1 EINLEITUNG....10
 
-Folgenden Prüfaspekte werden von dieser Technischen Richtlinie beispielsweise nicht betrachtet: 
+1.1 MOTIVATION UND ZIELE 10
 
+1.2 INHALT UND ABGRENZUNG 10
 
-![](markdown/tr/TR-03153-TS_Version1-1-1/TR-03153-TS_Version1-1-1.pdf-0010-19.png)
+## 2 GENERELLE ANFORDERUNGEN AN DIE DURCHFÜHRUNG VON PRÜFUNGEN UND DEN PRÜFBERICHT 11
 
+## 3 WEITERE ANFORDERUNGEN AN DIE DURCHFÜHRUNG VON PRÜFUNGEN VON TECHNISCHEN SICHERHEITSEINRICHTUNGEN ....12
 
+3.1 AUFBAU UND ABLAUF DER PRAKTISCHEN TESTDURCHFÜHRUNG BEI EINER TSE 12
 
-![](markdown/tr/TR-03153-TS_Version1-1-1/TR-03153-TS_Version1-1-1.pdf-0010-20.png)
+3.2 BEISPIEL EINER TESTDURCHFÜHRUNG 13
 
+## 4 PROFILE....16
 
-- Prüfung der elektronischen Aufzeichnungssysteme (Registrierkassen, Taxameter, etc.), 
+4.1 SPEICHERMEDIUM-PROFILE 16
 
-- Prüfung der durch die Common Criteria-Zertifizierung abgedeckten Sicherheitseigenschaften der Technischen Sicherheitseinrichtung. 
+4.2 SICHERHEITSMODUL-PROFILE 16
 
-Bundesamt für Sicherheit in der Informationstechnik 
+4.3 SCHNITTSTELLEN-PROFILE 17
 
-10 
+4.4 ALLGEMEINE PROFILE 19
 
-Generelle Anforderungen an die Durchführung von Prüfungen und den Prüfbericht 
+## 5 IMPLEMENTATION CONFORMANCE STATEMENT....21
 
-## 2 Generelle Anforderungen an die Durchführung von Prüfungen und den Prüfbericht 
+5.1 HERSTELLERERKLÄRUNG 21
 
-Anforderungen an die Prüfung und den Prüfbericht werden im Rahmen des Produktzertifizierungsprogramm für Technische Sicherheitseinrichtungen gemäß BSI TR-03153 sowie im Produktzertifizierungssystem festgelegt. Das Produktzertifizierungssystem sowie das zu TR-03153 gehörende Produktzertifizierungsprogramm werden auf der Webseite des BSI unter folgenden Link veröffentlicht: 
+5.2 VERSICHERUNG ZU GEMACHTEN ANGABEN 32
 
-https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Zertifizierung-und-Anerkennung/Zertifizierung-von-Produkten/Zertifizierung-nach-TR/Allgemeine-Informationen/allgemeine-informationen_node.html 
+5.3 ZUSTIMMUNG ZUR VERÖFFENTLICHUNG DER BESCHRÄNKUNGEN 32
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 6 MODULE....33
 
-11 
+### 6.1 MODUL STORAGE – SPEICHERMEDIUM (STO) 33
 
-Weitere Anforderungen an die Durchführung von Prüfungen von Technischen Sicherheitseinrichtungen 
+6.1.1 FUNKTIONALE PRÜFUNGEN VON SPEICHERMEDIEN (STO_FUN) 33
 
-## 3 Weitere Anforderungen an die Durchführung von Prüfungen von Technischen Sicherheitseinrichtungen 
+6.1.2 PRÜFUNGEN DER SPEICHERKAPAZITÄT VON SPEICHERMEDIEN (STO_CAP) 35
 
-Die Einbindungsschnittelle dient zur Anbindung der Technischen Sicherheitseinrichtung an das elektronische Aufzeichnungssystem. Über die Einbindungsschnittstelle wird ein Großteil der Tests der Technischen Sicherheitseinrichtung durchgeführt. Die Validierung der Aufzeichnungen und Funktionalitäten findet größtenteils unter Verwendung von exportierten (abgesicherten) Daten an der Exportschnittstelle statt. 
+6.1.3 PRÜFUNGEN DER ZUVERLÄSSIGKEIT VON SPEICHERMEDIEN (STO_REL) 35
 
-Die Einbindungsschnittstellen müssen den in der Technischen Richtlinie [BSI TR-03151-1] genannten Anforderungen genügen. Genaueres regelt die Technischen Richtlinie [BSI TR-03153-1]. 
+6.1.4 PRÜFUNGEN FÜR FERNVERBUNDENE SPEICHERMEDIEN (STO_REM) 35
 
-Alle Implementierungen der Einbindungsschnittstellen, unabhängig davon ob sie herstellerspezifisch sind oder den Vorgaben der Technischen Richtlinie [BSI TR-03151-2] folgen, müssen vom Hersteller für die Prüfung bereitgestellt und erfolgreich überprüft werden. Genaueres regelt die Technischen Richtlinie [BSI TR03153-1]. 
+### 6.2 MODUL SECURITY MODULE – SICHERHEITSMODUL (SM) 35
 
-Eine manuelle Ablaufsteuerung an den Schnittstellen und eine Parameterveränderung müssen möglich sein. Zusätzlich muss der Hersteller die notwendigen Mittel für das Aufrufen der einzelnen Funktionalitäten der Einbindungsschnittstelle und das Empfangen der zurückgegebenen Werte zur Verfügung stellen. 
+6.2.1 PRÜFUNG ZU DER GENUTZTEN ARCHITEKTUR DES SICHERHEITSMODULS (SM_ARCH) 35
 
-## 3.1 Aufbau und Ablauf der praktischen Testdurchführung bei einer TSE 
+6.2.2 PRÜFUNGEN ZUR KONKATENATION UND SIGNATURERSTELLUNG (SM_CON) 37
 
-Die Abbildung 1 zeigt den allgemeinen Aufbau der Testdurchführung. 
+6.2.3 PRÜFUNGEN ZUR ZEITFÜHRUNG IM SICHERHEITSMODUL (SM_TME) 39
 
-Hierbei repräsentiert die Abbildung 1 den allgemeinen Aufbau für eine Technische Sicherheitseinrichtung, die eine Einbindungsschnittstelle gemäß [BSI TR-03153-1] bereitstellt. 
+<!-- page: 3 -->
 
-Im Rahmen dieser Technischen Richtlinie erfolgen konkreten Angaben zum Aufbau der Testdurchführung. Je nach Implementierung können Komponenten der TSE lokal oder fernverbunden implementiert sein. 
+6.2.4 PRÜFUNGEN ZUM SIGNATURZÄHLER IM SICHERHEITSMODUL (SM_SIG) 42
 
-Der Ablauf der praktischen Testdurchführung erfolgt meistens durch einen Aufruf von Funktionen über die Einbindungsschnittstelle sowie der Auswertung von Rückgabewerten und Ausgaben über die Exportschnittstelle. 
+6.2.5 PRÜFUNGEN ZUR TRANSAKTIONSNUMMER IM SICHERHEITSMODUL (SM_TRA) 43
 
-Die Funktionsaufrufe begründen sich aus den Anforderungen der in diesem Dokument beschriebenen Testfälle. Hierzu notwendige Prüfschritte und weitere Details zu erwarteten Ergebnissen sind in den XML Beschreibungen der Testfälle (s. Kapitel 7.2) zu finden. 
+6.2.6 PRÜFUNGEN ZUR KRYPTOGRAPHIEANWENDUNG IM SICHERHEITSMODUL (SM_KRY) 44
 
-Bundesamt für Sicherheit in der Informationstechnik 
+6.2.7 PRÜFUNGEN DER PUBLIC-KEY-INFRASTRUKTUR VON SICHERHEITSMODULEN (SM_PKI) 45
 
-12 
+6.2.8 PRÜFUNGEN FÜR FERNVERBUNDENE SICHERHEITSMODULE (SM_REM) 45
 
-Weitere Anforderungen an die Durchführung von Prüfungen von Technischen Sicherheitseinrichtungen 
+6.2.9 PRÜFUNGEN FÜR DIE SICHERHEITSMODULANWENDUNG (SM_LOG) 46
 
+6.2.10 DEAKTIVIERUNG DES SICHERHEITSMODULS (SM_AUD) 47
 
-![](markdown/tr/TR-03153-TS_Version1-1-1/TR-03153-TS_Version1-1-1.pdf-0013-01.png)
+## 6.3 MODUL INTEGRATION INTERFACE – EINBINDUNGSSCHNITTSTELLE 47
 
+6.3.1 BASISPRÜFUNGEN DER EINBINDUNGSSCHNITTSTELLE (II) 47
 
-Abbildung 1: Testdurchführung für eine TSE mit Einbindungsschnittstelle nach [BSI TR-03153-1] 
+6.3.1.1 Authentifizierung von Nutzern der Technischen Sicherheitseinrichtung (II_AUT) 47
 
-## 3.2 Beispiel einer Testdurchführung 
+6.3.1.2 Abmeldung von Nutzern der Technischen Sicherheitseinrichtung (II_LGO)...... 60
 
-Im Folgenden wird die allgemeine Ausführung von Konformitätstests für die erforderliche Einbindungsschnittstelle nach [BSI TR-03151-2] anhand eines Tests in Bezug auf die Funktionalität zum Starten einer Transaktion skizziert. Die entsprechende Funktionalität wird hierbei in Form der Funktion startTransaction bereitgestellt. 
+6.3.1.3 Entsperren von Nutzern (II_UBP) 61
 
-Die Abbildung 2 stellt beispielhaft die erste Phase des Tests für die Funktion startTransaction dar. Der Prüfer löst den Aufruf der Funktion startTransaction aus. Hierbei werden der Funktion die Seriennummer des Aufzeichnungssystems, die Daten des Vorgangs und die Art des Vorgangs über die entsprechenden Eingabeparameter der Funktion übergeben. Innerhalb der Technischen Sicherheitseinrichtung erfolgt nun die Absicherung der übergebenen Daten und der entsprechenden Protokolldaten, wobei die abgesicherten Daten im Speichermedium der Technischen Sicherheitseinrichtung gespeichert werden. Anschließend gibt die Funktion startTransaction die folgenden Werte als Rückgabeparameter zurück: 
+6.3.1.4 Initialisierung der Technischen Sicherheitseinrichtung (II_INI).... 62
 
+6.3.1.5 Setzen von Beschreibungen in der TSE (II_SDE) 62
 
-![](markdown/tr/TR-03153-TS_Version1-1-1/TR-03153-TS_Version1-1-1.pdf-0013-06.png)
+6.3.1.6 Abfrage der TSE Beschreibung (II_GDE) 62
 
+6.3.1.7 Auslösen eines Selbsttests (II_STE) 63
 
+6.3.1.8 Geräte-Update (II_UDD) 64
 
-![](markdown/tr/TR-03153-TS_Version1-1-1/TR-03153-TS_Version1-1-1.pdf-0013-07.png)
+6.3.1.9 Außerbetriebnahme des Sicherheitsmoduls der Technischen Sicherheitseinrichtung (II_DSE) ..... 65
 
+6.3.1.10 Abfrage zur Gesamtkapazität des Speichermediums (II_GTM) 65
 
+6.3.1.11 Abfrage zur aktuell verwendeten Speicherkapazität (II_GUM) 66
 
-![](markdown/tr/TR-03153-TS_Version1-1-1/TR-03153-TS_Version1-1-1.pdf-0013-08.png)
+6.3.1.12 Abfrage zur freien Speicherkapazität (II_GFM) 66
 
+6.3.1.13 Abfrage zum Gesundheitszustand aller Komponenten der TSE (II_GDH) 66
 
+6.3.1.14 Abfrage der TSE Version (II_GCV)....67
 
-![](markdown/tr/TR-03153-TS_Version1-1-1/TR-03153-TS_Version1-1-1.pdf-0013-09.png)
+6.3.1.15 Abfrage zum Datum des voraussichtlichen Nutzungsendes (II_GEU) 68
 
+6.3.1.16 Aktualisierung der Uhrzeit (II_UDT) 68
 
+6.3.1.17 Abfrage der unterstützten Variante zur Aktualisierung der Zeit (II_TSV) 69
 
-![](markdown/tr/TR-03153-TS_Version1-1-1/TR-03153-TS_Version1-1-1.pdf-0013-10.png)
+6.3.1.18 Abfrage der aktuellen eingestellten Zeit (II_GCT) 70
 
+6.3.1.19 Konfiguration der Protokollierung von Ereignissen (II_CLG)....70
 
-- Transaktionsnummer, 
+6.3.1.20 Export des TAR-Containers (II_EXP) 70
 
-- Zeitpunkt der Protokollierung, 
+6.3.1.21 Zertifikatsexport (II_EXC)....72
 
-- Seriennummer der Technischen Sicherheitseinrichtung, 
+6.3.1.22 Löschen von gespeicherten Daten im Speichermedium (II_DLM) 72
 
-- Signaturzähler, 
+6.3.1.23 Export von Seriennummern (II_ESN)....73
 
-- Prüfwert (Signatur). 
+6.3.1.24 Prüfungen zum aktuellen Stand der Signaturzähler (II_CSC) 73
 
-Bundesamt für Sicherheit in der Informationstechnik 
+6.3.1.25 Wiederherstellung durch ein Backup (II_RFB) 74
 
-13 
+6.3.1.26 Lesen der letzten Log-Nachricht (II_GLL) 75
 
-Weitere Anforderungen an die Durchführung von Prüfungen von Technischen Sicherheitseinrichtungen 
+6.3.1.27 Registrieren von Aufzeichnungssystemen (II_REC) 76
 
-Anschließend kann der Prüfer die Korrektheit dieser Rückgabeparameter überprüfen. 
+6.3.1.28 Deregistrieren von Aufzeichnungssystemen (II_DRC)....77
 
+6.3.1.29 Starten einer Transaktion (II_STA) 78
 
-![](markdown/tr/TR-03153-TS_Version1-1-1/TR-03153-TS_Version1-1-1.pdf-0014-02.png)
+6.3.1.30 Aktualisierung einer Transaktion (II_UPD) 79
 
+6.3.1.31 Beenden einer Transaktion (II_FIN)....81
 
-Abbildung 2: Erste Phase in Bezug auf das Testen der Funktion startTransaction 
+6.3.1.32 Export von Transaktions-Log-Nachrichten (II_EXF) 83
 
-Die Abbildung 3 zeigt die zweite Phase des Tests, in der überprüft werden soll, ob die entsprechenden abgesicherten Daten im Rahmen der Ausführung der Funktion startTransaction korrekt gespeichert wurden. Hierzu löst der Prüfer den Aufruf der Funktion exportLogMessages der Einbindungsschnittstelle gemäß [BSI TR-03153-1] aus, um die entsprechenden abgesicherten Daten in Form einer Log-Nachricht über die Exportschnittstelle zu exportieren. Eine Ausprägung der Export-Funktion, exportFilteredTransactionLogs, ermöglicht den gezielten Export der Log-Nachrichten für einen bestimmten Vorgang anhand der betreffenden Transaktionsnummer. Die exportierten Daten werden von der Exportschnittstelle in dem vorgegebenen Format exportiert. Anschließend kann eine Prüfung erfolgen, ob 
+6.3.1.33 Abfrage der unterstützten Varianten für die Aktualisierung von Transaktionen (II_UTV) ...... 95
 
-1. eine entsprechende Log-Nachricht exportiert wurde. 
+6.3.1.34 Abfrage der aktuellen Anzahl von Aufzeichnungssystemen der Technischen Sicherheitseinrichtung (II_CNC)....95
 
-2. die folgenden Daten korrekt in der entsprechenden Log-Nachricht abgebildet werden: 
+6.3.1.35 Abfrage der maximalen Anzahl von simultanen Aufzeichnungssystemen der Technischen Sicherheitseinrichtung (II_MNC) 97
 
+<!-- page: 4 -->
 
-![](markdown/tr/TR-03153-TS_Version1-1-1/TR-03153-TS_Version1-1-1.pdf-0014-07.png)
+6.3.1.36 Abfrage zu registrierten Aufzeichnungssystemen (II_GRC) 98
 
+6.3.1.37 Abfrage der aktuellen Anzahl von parallel geöffneten Transaktionen (II_CNT) 99
 
+6.3.1.38 Abfrage der maximalen Anzahl von parallelen Transaktionen (II_MNT) 100
 
-![](markdown/tr/TR-03153-TS_Version1-1-1/TR-03153-TS_Version1-1-1.pdf-0014-08.png)
+6.3.1.39 Abfrage zum Stadium einer Transaktion (II_GTS) 100
 
+6.3.1.40 Abfrage der Transaktionsnummern aller nicht beendeten Transaktionen (II_GOT) 101
 
-- Anwendungsdaten (Seriennummer des Aufzeichnungssystems, die Daten des Vorgangs und der Typ des Vorgangs), die beim Aufruf der Funktion startTransaction in Phase 1 des Tests (siehe Abbildung 2) übergeben wurden. 
+6.3.1.41 Abfrage zum aktuellen Transaktionszählers (II_CTC) 102
 
-- Protokolldaten (Transaktionsnummer, Zeitpunkt der Absicherung, Seriennummer der Technischen Sicherheitseinrichtung, Signaturzähler, Prüfwert), die im Rahmen der Ausführung der Funktion 
+6.3.1.42 Ausgabe der letzten Transaktions-Log-Nachricht (II_GLT) 103
 
-Bundesamt für Sicherheit in der Informationstechnik 
+6.3.1.43 Sperren von Log-Nachrichten von Transaktionen (II_LTL) 104
 
-14 
+6.3.1.44 Entsperren von Log-Nachrichten von Transaktionen (II_UTL) 105
 
-Weitere Anforderungen an die Durchführung von Prüfungen von Technischen Sicherheitseinrichtungen 
+6.3.1.45 Verwendung der Technischen Sicherheitseinrichtung durch mehrere Aufzeichnungssysteme (II_MCU) 105
 
-startTransaction vom Sicherheitsmodul erzeugt und als Rückgabeparameter von startTransaction zurückgegeben wurden (siehe Abbildung 2). 
+6.3.1.46 Allgemeine Fehlermeldungen (II_ERR).... 106
 
+6.3.1.47 Unterstützung von herstellerspezifische Funktionalitäten der Einbindungsschnittstelle (II_ADD) 124
 
-![](markdown/tr/TR-03153-TS_Version1-1-1/TR-03153-TS_Version1-1-1.pdf-0015-02.png)
+6.3.2 PRÜFUNGEN DER STANDARDSCHNITTSTELLEN GEMÄß BSI TR-03151-2 (SDI) 124
 
+6.3.2.1 Verwendete Varianten der Einbindungsschnittstelle (SDI_IMP) 124
 
-Abbildung 3: Zweite Phase in Bezug auf das Testen der Funktion startTransaction 
+6.3.2.2 Funktionsnamen der Standardschnittstelle (SDI_FUN).... 124
 
-Bundesamt für Sicherheit in der Informationstechnik 
+6.3.2.3 Fehlermeldungen der Standardschnittstelle (SDI_ERR) 128
 
-15 
+6.3.2.4 Parameter der Standardschnittstelle (SDI_PAR) 128
 
-Profile 
+6.3.3 PRÜFUNGEN FÜR HERSTELLERSPEZIFISCHE FUNKTIONALITÄTEN DER EINBINDUNGSSCHNITTSTELLE (ADD) 130
 
-## 4 Profile 
+6.3.3.1 Beschreibung der Funktionalitäten (ADD_DOC) 130
 
-Die Technische Sicherheitseinrichtung besteht aus den folgenden Komponenten: 
+6.3.3.2 Unterscheidbarkeit herstellerspezifische Funktionalitäten zur Standardschnittstelle (ADD_DIF) 131
 
+6.3.3.3 Abwandlungen von Standardfunktionen (ADD_ABW) 131
 
-![](markdown/tr/TR-03153-TS_Version1-1-1/TR-03153-TS_Version1-1-1.pdf-0016-03.png)
+6.4 PRÜFUNGEN DER EXPORTDATEN GEMÄB BSI TR-03153-1 (EXP) 131
 
+6.4.1 TAR-FORMAT (EXP_TAR) 131
 
+6.4.2 DATEI INFO.CSV (EXP_INF) 132
 
-![](markdown/tr/TR-03153-TS_Version1-1-1/TR-03153-TS_Version1-1-1.pdf-0016-04.png)
+6.4.3 LOG-NACHRICHTEN (EXP_LOG) 132
 
+6.5 ERGÄNZUNG ZU PRÜFUNGEN ZUR HERSTELLERDOKUMENTATION (DOC) 138
 
+7 TESTFÄLLE 141
 
-![](markdown/tr/TR-03153-TS_Version1-1-1/TR-03153-TS_Version1-1-1.pdf-0016-05.png)
+7.1 NOTATION VON TESTFÄLLEN 141
 
+7.1.1 VERWENDUNG VON VARIABLEN 142
 
+7.2 XML SCHEMA 142
 
-![](markdown/tr/TR-03153-TS_Version1-1-1/TR-03153-TS_Version1-1-1.pdf-0016-06.png)
+LITERATURVERZEICHNIS....144
 
+ANHANG 145
 
-- Speichermedium, 
+A.1 XML SCHEMA FÜR DIE XML-TESTFÄLLE DER BSI TR-03153-1-TS 145
 
-- Sicherheitsmodul, 
+A.2 XML BEISPIELE 147
 
-- Exportschnittstelle, 
+A.3 DARSTELLUNG VON XML-TESTFÄLLEN IN EINEM WEBBROWSER 151
 
-- Einbindungsschnittstelle. 
+<!-- page: 5 -->
 
-Die folgenden Profile dienen zur Auswahl von Testfällen bei unterschiedlichen Ausprägungen der Komponenten der Technischen Sicherheitseinrichtungen. Beispiel: Eine Technische Sicherheitseinrichtung kann über fernverbundene Komponenten des Sicherheitsmoduls verfügen. Somit gilt für diese TSE das Profil SM_REMOTE. Damit sind alle Tests mit dem Profil SM_REMOTE auszuwählen und zu bestehen. 
+## ABKÜRZUNGSVERZEICHNIS 152
 
-Eine Kombination von mehreren Profilen führt zur Auswahl der Schnittmenge der beiden Profile. 
+## Abbildungsverzeichnis
 
-Beispiel: Einem Testfall sind die Profile SM_MULTI und SM_NOAGG zugeordnet. Somit ist der Test nur zu bestehen, wenn es sich um ein Sicherheitsmodul handelt, welches mehrere parallele Transaktionen verwalten kann und keine Aggregierung von Aktualisierungen vornimmt. 
+Abbildung 1: Testdurchführung für eine TSE mit Einbindungsschnittstelle nach [BSI TR-03153-1]......13
 
-## 4.1 Speichermedium-Profile 
+Abbildung 2: Erste Phase in Bezug auf das Testen der Funktion startTransaction ....14
 
-|Profil ID|Beschreibung|
-|---|---|
-|STORAGE_BASIC|Tests und formelle Prüfungen, die von allen Speicher-me-<br>dien von Technischen Sicherheitseinrichtungen er-füllt<br>werden müssen.|
-|STORAGE_REMOTE|Formelle Prüfungen, die sich ausschließlich auf fernver-<br>bundene Speichermedien beziehen.|
+Abbildung 3: Zweite Phase in Bezug auf das Testen der Funktion startTransaction....15
 
+Abbildung 4: Darstellung eines XML-Testfalls in einem Webbrowser....151
 
+## Tabellenverzeichnis
 
-Tabelle 1: Profil für das Speichermedium der Technischen Sicherheitseinrichtung 
+Tabelle 1: Profil für das Speichermedium der Technischen Sicherheitseinrichtung ....16
 
-## 4.2 Sicherheitsmodul-Profile 
+Tabelle 2: Profile für das Sicherheitsmodul....17
 
-|Profil ID|Beschreibung|
-|---|---|
-|SM_BASIC|Tests und formelle Prüfungen, die von allen Sicherheitsmo-<br>dulen von Technischen Sicherheitseinrichtungen erfüllt<br>werden müssen.|
-|SM_NOAGG|Tests für Sicherheitsmodule welche Aktualisierungen (Up-<br>dates) immer direkt signieren und nicht aggregieren.|
-|SM_AGG|Tests für Sicherheitsmodule, welche Aktualisierungen (Up-<br>dates) aggregieren und zusammengefasst absichern (signie-<br>ren) können.|
+Tabelle 3: Profile der Einbindungsschnittstelle gemäß [BSI TR-03153-1]....18
 
+Tabelle 4: Profil für herstellerspezifische Funktionalitäten der Einbindungsschnittstelle ....18
 
+Tabelle 5: Profile für optionale Funktionen....19
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 6: Profile zu allgemeinen Eigenschaften einer TSE....20
 
-16 
+Tabelle 7: ICS - Profile der Eigenschaften der Technischen Sicherheitseinrichtung ....24
 
-Profile 
+Tabelle 8: ICS - Profile der verfügbaren Funktionen der Technischen Sicherheitseinrichtung ....26
 
-|Profil ID|Beschreibung|
-|---|---|
-|SM_INDEF|Tests für TSEn, welche Log-Nachrichten für aggregierte Ak-<br>tualisierungen erzeugen kann, in denen indefinite length<br>encoding verwendet wird.|
-|SM_NO_INDEF|Tests für TSEn, welche keine Log-Nachrichten erzeugen<br>kann, in denen indefinite length encoding verwendet wird.|
-|SM_MULTI|Tests für Sicherheitsmodule, welche mehrere Transaktio-<br>nen parallel verwalten können.1|
-|SM_REMOTE|Tests für fernverbundene Sicherheitsmodule.|
-|SM_REMOTE_COMPONENTS|Tests für Sicherheitsmodule mit fernverbundenen Kompo-<br>nenten.|
-|CSP_ENTITY|Tests für TSEn deren CSP-Einheiten zu einem sicherheits-<br>einrichtungsübergreifenden CSP zusammengefasst wer-<br>den.|
-|CSP_CLUSTER|Tests für TSEn deren Krypto-Kern als Cluster betrieben<br>wird.|
-|CSP_LIGHT|Tests für TSEn die einen CSP-Light als Krypto-Kern ver-<br>wenden.|
-|SMAADMIN_AVAILABLE|Test, wenn ein Administrator an der Sicherheitsmodulan-<br>wendung angemeldet werden kann.|
+Tabelle 9: Angaben zu verwendeten Kryptofunktionen für die Absicherungsschritte der TSE ......27
 
+Tabelle 10: Angaben zu verwendeten Kryptofunktionen der PKI....27
 
+Tabelle 11: Zusätzliche Angaben zu den Komponenten der Technischen Sicherheitseinrichtung ....28
 
-Tabelle 2: Profile für das Sicherheitsmodul 
+Tabelle 12: Zusätzliche Angaben zum verwendeten Zeitformat....28
 
-## 4.3 Schnittstellen-Profile 
+Tabelle 13: Zusätzliche Angaben zu der Anzahl von gleichzeitigen Aufzeichnungssystemen der TSE......28
 
-|Profil ID|Beschreibung|
-|---|---|
-|II|Tests für alle Einbindungsschnittstellen.<br>Die Tests umfassen alle Funktionen und Eigenschaften der<br>Einbindungsschnittstelle gemäß [BSI TR-03153-1] und [BSI<br>TR-03151-1].|
-|SDI|Tests für Implementierungen der Einbindungsschnittstelle<br>nach [BSI TR-03151-2].|
-|AUDIT_MODIFY|Tests, wenn die Einstellungen der Audit-Funktionalität der<br>Sicherheitsmodulanwendung nach der initialen Einstel-<br>lung verändert werden können.|
+Tabelle 14: Zusätzliche Angaben zu der maximalen Anzahl von parallel geöffneten Transaktionen......28
 
+Tabelle 15: Zusätzliche Angaben zu der maximalen Anzahl von parallel genutzten Technische Sicherheitseinrichtungen....29
 
+Tabelle 16: Weitere Angaben zur TSE....32
 
-1 Die maximale Anzahl der parallelen Transaktionen ist auf dem ICS zu nennen. 
+Tabelle 17: Testfälle zur Funktionalität des Speichermediums ....35
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 18: Prüfungen der Speicherkapazität von Speichermedien....35
 
-17 
+Tabelle 19: Prüfungen der Zuverlässigkeit von Speichermedien....35
 
-Profile 
+Tabelle 20: Prüfungen für fernverbundene Speichermedien ....35
 
-|Profil ID|Beschreibung|
-|---|---|
-|MULTI_CLIENT|Tests für Technische Sicherheitseinrichtungen, die eine<br>gleichzeitige Protokollierung von Transaktionen durch<br>mehrere Aufzeichnungssysteme ermöglichen.|
-|NO_MULTI_CLIENT|Tests für Technische Sicherheitseinrichtungen, die nur eine<br>Protokollierung von Transaktionen durch ein Aufzeich-<br>nungssystem ermöglichen.|
-|LIMITED_CLIENTS_TRACKED|Tests, wenn die TSE eine begrenzte Anzahl an Aufzeich-<br>nungssystemen unterstützt und die aktuelle Anzahl der<br>Aufzeichnungssysteme nachgehalten wird.|
-|UNLIMITED_CLIENTS_NOT_TRACKED|Tests, wenn die TSE eine unbegrenzte Anzahl an Aufzeich-<br>nungssystemen unterstützt aber die aktuelle Anzahl der<br>Aufzeichnungssysteme nicht nachgehalten wird.|
+Tabelle 21: Prüfung zu der genutzten Architektur des Sicherheitsmoduls....37
 
+Tabelle 22: Testfälle zur Konkatenation und Signaturerstellung....39
 
+Tabelle 23: Testfälle zur Zeitführung im Sicherheitsmodul....42
 
-Tabelle 3: Profile der Einbindungsschnittstelle gemäß [BSI TR-03153-1] 
+Tabelle 24: Auf Testfälle SM_TME_08_Template, SM_SIG_08_Template anzuwendende Verfeinerungen......42
 
-|Profil ID|Beschreibung|
-|---|---|
-|ADDITIONAL_FUNCTIONALITIES|Tests, wenn die Einbindungsschnittstelle Funktionalitäten<br>bereitstellt, die nicht in der [BSI TR-03153-1] beschrieben<br>sind.|
-|NO_ADDITIONAL_FUNCTIONALITIES|Tests, wenn die Einbindungsschnittstelle keine Funktiona-<br>litäten bereitstellt, die nicht in der [BSI TR-03153-1] be-<br>schrieben sind.|
+Tabelle 25: Testfälle für Signaturzähler....43
 
+Tabelle 26: Testfälle zur Transaktionsnummer im Sicherheitsmodul ....44
 
+Tabelle 27: Testfälle der Kryptographieanwendung des Sicherheitsmoduls ....45
 
-Tabelle 4: Profil für herstellerspezifische Funktionalitäten der Einbindungsschnittstelle 
+Tabelle 28: Testfälle der Public-Key-Infrastruktur von Sicherheitsmodulen....45
 
-|Name der optionalen Funktion|Profil ID wenn die Funktion un-|Profil ID wenn die Funktion|
-|---|---|---|
-||terstützt wird|nicht unterstützt wird|
-||||
-|updateDevice|II_UPDATEDEVICE|II_NO_UPDATEDEVICE|
-|getTotalMemory|II_TOTALMEMORY|II_NO_TOTALMEMORY|
-|getUsedMemory|II_USEDMEMORY|II_NO_USEDMEMORY|
-|getFreeMemory|II_FREEMEMORY|II_NO_FREEMEMORY|
-|getDeviceHealth|II_DEVICEHEALTH|II_NO_DEVICEHEALTH|
-|getComponentVersions|II_GETVERSIONS|II_NO_GETVERSIONS|
-|getEndOfUsageDate|II_ENDOFUSAGEDATE|II_NO_ENDOFUSAGEDATE|
-|updateTime|II_UPDATETIME|II_NO_UPDATETIME|
+Tabelle 29: Testfälle für fernverbundene Sicherheitsmodule....46
 
+Tabelle 30: Testfälle für die Sicherheitsmodulanwendung....46
 
+Tabelle 31: Testfälle zur Deaktivierung des Sicherheitsmoduls ....47
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 32: Testfälle für die Einbindungsschnittstelle – Authentifizierung von Nutzern ....51
 
-18 
+<!-- page: 6 -->
 
-Profile 
+Tabelle 33: Auf Testfälle II_AUT_01_Template, II_AUT_03_Template, II_AUT_04_Template, II_AUT_05_Template, II_LGO_01_Template, II_LGO_02_Template, II_UBP_01_Template und II_UBP_02_Template anzuwendende Verfeinerungen....51
 
-|Name der optionalen Funktion|Profil ID wenn die Funktion un-|Profil ID wenn die Funktion|
-|---|---|---|
-||terstützt wird|nicht unterstützt wird|
-||||
-|getCurrentSeTime|II_CURRENTTIME|II_NO_CURRENTTIME|
-|configureLogging|II_CONFIGLOGGING|II_NO_CONFIGLOGGING|
-|deleteLogMessages|II_DELETELOGS|II_NO_DELETELOGS|
-|restoreLogsFromBackup|II_RESTOREBACKUP|II_NO_RESTOREBACKUP|
-|exportFilteredTransactionLogs|II_EXPORTFILTERED|II_NO_EXPORTFILTERED|
-|getCurrentNumberOfClients|II_CURNOCLIENTS|II_NO_CURNOCLIENTS|
-|getMaxNumberOfClients|II_MAXNOCLIENTS|II_NO_MAXNOCLIENTS|
-|getRegisteredClients|II_REGISTEREDCLIENTS|II_NO_REGISTEREDCLIENTS|
-|getCurrentNumberOfTransac-<br>tions|II_CURNOTRANSACTIONS|II_NO_CURNOTRANSACTIONS|
-|getMaxNumberOfTransactions|II_MAXNOTRANSACTIONS|II_NO_MAXNOTRANSACTIONS|
-|getTransactionState|II_TRANSACTIONSTATE|II_NO_TRANSACTIONSTATE|
-|getOpenTransactions|II_OPENTRANSACTIONS|II_NO_OPENTRANSACTIONS|
-|getLastTransactionLogMessage|II_LASTTRANSLOG|II_NO_LASTTRANSLOG|
-|lockTransactionLogging|II_LOCKTRANSLOGGING|II_NO_LOCKTRANSLOGGING|
-|unlockTransactionLogging|II_UNLOCKTRANSLOGGING|II_NO_UNLOCKTRANSLOGGING|
+Tabelle 34: Auf Testfall II_AUT_06_Template anzuwendende Verfeinerungen ....52
 
+Tabelle 35: Auf Testfall II_AUT_07_Template anzuwendende Verfeinerungen ....52
 
+Tabelle 36: Auf Testfall II_AUT_08_Template anzuwendende Verfeinerungen....53
 
-Tabelle 5: Profile für optionale Funktionen 
+Tabelle 37: Auf Testfall II_AUT_09_Template anzuwendende Verfeinerungen ....54
 
-## 4.4 Allgemeine Profile 
+Tabelle 38: Auf Testfälle II_AUT_10_Template und II_AUT_12_Template anzuwendende Verfeinerungen ...56
 
-|Profil ID|Beschreibung|
-|---|---|
-|TIME_SYNC|Tests für Technische Sicherheitseinrichtungen, die über einen<br>Mechanismus, zum eigenständigen Stellen der Zeit   des Sicher-<br>heitsmoduls (ohne Übergabe eines Zeitwerts), verfügen.|
-|NO_TIME_SYNC|Tests für Technische Sicherheitseinrichtungen, die über keinen<br>Mechanismus, zum eigenständigen Stellen der Zeit des Sicher-<br>heitsmoduls (ohne Übergabe eines Zeitwerts), verfügen.|
-|CENTRAL_TIME|Tests, wenn die Zeit zentral im fernverbundenen Sicherheitsmo-<br>dul eingestellt wird.|
-|NO_CENTRAL_TIME|Tests, wenn die Zeit nicht zentral im fernverbundenen Sicher-<br>heitsmodul eingestellt wird.|
+Tabelle 39: Auf Testfall II_AUT_11_Template anzuwendende Verfeinerungen....56
 
+Tabelle 40: Auf Testfall II_AUT_13_Template anzuwendende Verfeinerungen....56
 
+Tabelle 41: Auf Testfall II_AUT_14_Template anzuwendende Verfeinerungen....58
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 42: Auf Testfall II_AUT_15_Template anzuwendende Verfeinerungen....58
 
-19 
+Tabelle 43: Auf Testfall II_AUT_16_Template anzuwendende Verfeinerungen....59
 
-Profile 
+Tabelle 44: Auf Testfall II_AUT_17_Template anzuwendende Verfeinerungen....59
 
-|Profil ID|Beschreibung|
-|---|---|
-|DESCRIPTION_SET|Tests, wenn bei der Produktion eine Beschreibung eingebracht<br>wurde.|
-|DESCRIPTION_NOT_SET|Tests, wenn bei der Produktion keine Beschreibung eingebracht<br>wurde.|
-|RECERT|Tests, wenn eine neue Version einer bereits zertifizierten TSE ge-<br>prüft wird und die Beibehaltung der bereits verwendeten Signa-<br>turschlüssel geplant ist .|
-|INTERIM_PKI_RULING|Test, wenn die TSE bereits nach Version 1.0.1 der [BSI TR-03153<br>1.0.1] zertifiziert wurde, wobei das PKI-Konzept mit dem BSI ab-<br>gestimmt wurde und eine PKI verwendet wird, die über eine Zer-<br>tifizierung nach Teil 1 der [BSI TR-03145] verfügt.|
-|NO_ INTERIM_PKI_RULING|Test, wenn die TSE nicht bereits nach Version 1.0.1 der [BSI TR-<br>03153 1.0.1] zertifiziert wurde, wobei das PKI-Konzept mit dem<br>BSI abgestimmt wurde und keine PKI verwendet wird, die über<br>eine Zertifizierung nach Teil 1 der [BSI TR-03145] verfügt.|
-|DIRECTORY_SERVICES|Tests, wenn ein Verzeichnisdienst implementiert ist, über den die<br>Zertifikate der TSE abgerufen werden können.|
-|UPDATE_EXTERNAL|Tests, wenn die TSE durch ein externes Programm aktualisiert<br>werden kann.|
-|UPDATE_EXTERNAL_LOGGED|Tests, wenn eine Log-Nachricht für den Start einer Aktualisierung<br>erstellt wird, wenn die Aktualisierung nicht über die Einbindungs-<br>schnittstelle ausgelöst wurde.|
-|UPDATE_EXTERNAL_NOT_LOGGED|Tests, wenn keine Log-Nachricht für den Start einer Aktualisie-<br>rung erstellt wird, wenn die Aktualisierung nicht über die Einbin-<br>dungsschnittstelle ausgelöst wurde.|
-|EXPORTTOOL|Tests, wenn für den Export der abgesicherten Daten, in Form des<br>TAR-Containers, ohne Hilfe des Aufzeichnungssystems, zusätzli-<br>che Hilfstools benötigt werden.|
-|NO_EXPORTTOOL|Tests, wenn für den Export der abgesicherten Daten, in Form des<br>TAR-Containers, ohne Hilfe des Aufzeichnungssystems, keine zu-<br>sätzlichen Hilfstools benötigt werden.|
-|PUK_BLOCKABLE|Tests, wenn als Gegenmaßnahmen gegen Angriffe in Bezug auf<br>das Erraten der PUK dieser zeitweise gesperrt wird.|
+Tabelle 45: Auf Testfall II_AUT_18_Template anzuwendende Verfeinerungen....60
 
+Tabelle 46: Testfälle für die Einbindungsschnittstelle – Abmelden von Nutzern....60
 
+Tabelle 47: Testfälle für die Einbindungsschnittstelle – Entsperren der PIN eines autorisierten Nutzers .....61
 
-Tabelle 6: Profile zu allgemeinen Eigenschaften einer TSE 
+Tabelle 48: Testfälle für die Einbindungsschnittstelle – Initialisierung der Technischen Sicherheitseinrichtung 62
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 49: Testfälle für die Einbindungsschnittstelle – Setzten von Beschreibungen in der TSE ......62
 
-20 
+Tabelle 50: Testfälle für die Einbindungsschnittstelle – Abfrage der Beschreibung der TSE ......63
 
-Implementation Conformance Statement 
+Tabelle 51: Testfälle für die Einbindungsschnittstelle – Auslösen eines Selbsttests....63
 
-## 5 Implementation Conformance Statement 
+Tabelle 52: Testfälle für die Einbindungsschnittstelle – Geräte-Update 65
 
-Ein Implementation Conformance Statement (ICS) enthält die für die Durchführung der Konformitätsprüfung benötigten Informationen zur Technischen Sicherheitseinrichtung. 
+Tabelle 53: Testfälle für die Einbindungsschnittstelle – Außerbetriebnahme des Sicherheitsmoduls......65
 
-In diesem ICS gibt der Antragsteller an, zu welchen Teilen der Testspezifikation der Technischen Richtlinie die betreffende Technische Sicherheitseinrichtung konform sein soll. Darunter fällt auch die Angabe der unterstützen Kryptographie und die Auswahl von den in Kapitel 3 definierten Profilen. 
+Tabelle 54: Testfälle für die Einbindungsschnittstelle – Abfrage der Gesamtkapazität des Speichermediums 66
 
-## 5.1 Herstellererklärung 
+Tabelle 55: Testfälle für die Einbindungsschnittstelle – Abfrage der aktuell verwendeten Speicherkapazität66
 
-In der folgenden Auflistung gibt der Antragsteller für die Zertifizierung an, welche Eigenschaften die zu prüfende Technische Sicherheitseinrichtung hat. 
+Tabelle 56: Testfälle für die Einbindungsschnittstelle – Abfrage der freien Speicherkapazität ......66
 
-||||||
-|---|---|---|---|---|
-|||Gegenstand|Daraus folgende Profile||
-|☑||Die TSE verfügt über ein Speichermedium.||STORAGE_BASIC|
-||☐|Die TSE hat ein fernverbundenes Speichermedium.||STORAGE_REMOTE|
-|☑||Die TSE verfügt über ein Sicherheitsmodul.||SM_BASIC|
-||☐|Die TSE hat ein fernverbundenes Sicherheitsmodul||SM_REMOTE|
-||☐|Die TSE hat ein Sicherheitsmodul mit fernverbundenen Kom-||SM_REMOTE_COMPO-|
-|||ponenten.||NENTS|
-|☐||CSP-Einheiten der TSE werden mit anderen logischen Einhei-||CSP_ENTITY|
-|||ten zu einem sicherheitseinrichtungsübergreifenden CSP zu-|||
-|||sammengefasst.|||
-|☐||Die TSE enthält einen Krypto-Kern der als Cluster betrieben||CSP_CLUSTER|
-|||wird.|||
-|☐||Die TSE verwendet einen CSP-Light als Krypto-Kern.||CSP_LIGHT|
-|☐||Es ist ein Verzeichnisdienst implementiert, über den die Zerti-||DIRECTORY_SERVICES|
-|||fikate der TSE abgerufen werden können.|||
-|☐||Die TSE signiert Aktualisierungen (Updates) direkt und aggre-||SM_NOAGG|
-|||giert diese nicht.|||
-|||UND/ODER|||
-|☐||aggregiert Aktualisierungen (Updates) und sichert diese zu-||SM_AGG|
-|||sammengefasst ab (signiert).|||
+Tabelle 57: Testfälle für die Einbindungsschnittstelle – Abfrage zum Gesundheitszustand aller Komponenten der TSE....67
 
+Tabelle 58: Testfälle für die Einbindungsschnittstelle – Abfrage der TSE Version......67
 
+Tabelle 59: Testfälle für die Einbindungsschnittstelle – Abfrage zum Datum des voraussichtlichen Nutzungsendes....68
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 60: Testfälle für die Einbindungsschnittstelle – Aktualisierung der Zeit im Sicherheitsmodul......69
 
-21 
+Tabelle 61: Testfälle für die Einbindungsschnittstelle – Ausgabe der Möglichkeit über die Schnittstelle die Zeit zu stellen....69
 
-Implementation Conformance Statement 
+Tabelle 62: Testfälle für die Einbindungsschnittstelle – Abfrage der aktuellen eingestellten Zeit ......70
 
-|||||||
-|---|---|---|---|---|---|
-||||Gegenstand|Daraus folgende Profile||
-||☐||Die TSE kann Log-Nachrichten für aggregierte Aktualisierun-||SM_INDEF|
-||||gen erzeugen, in denen indefinite length encoding verwendet|||
-||||wird.|||
-||||ODER|||
-||☐||Die TSE kann keine Log-Nachrichten erzeugen in denen inde-||SM_NO_INDEF|
-||||finite length encoding verwendet wird.|||
-||☐||Die TSE kann mehrere Transaktionen parallel verwalten.||SM_MULTI|
-||☐||Es kann ein Administrator an der Sicherheitsmodulanwen-||SMAADMIN_AVAILABLE|
-||||dung angemeldet werden.|||
-|☑|||Alle Schnittstellen der TSE implementieren alle verpflichten-||II|
-||||den Funktionen und Eigenschaften gemäß [BSI TR-03153-1]|||
-||||und [BSI TR-03151-1]|||
-||||UND|||
-||☑||die TSE implementiert mindestens eine Schnittstelle gemäß||SDI|
-||||[BSI TR-03151-2]|||
-||||UND|||
-|||☐|die Schnittstellen implementieren neben den Funktionen der||NO_ADDITIO-|
-||||Einheitlichen Digitalen Schnittstelle gemäß der [BSI TR-||NAL_FUNCTIONALITIES|
-||||03153-1] keine weitere Funktionen|||
-||||ODER|||
-|||☐|die Schnittstellen implementieren neben den Funktionen der||ADDITIONAL_FUNCTIO-|
-||||Einheitlichen Digitalen Schnittstelle gemäß der [BSI TR-||NALITIES|
-||||03153-1] weitere Funktionen.|||
-||☐||Die TSE verfügt über einen Mechanismus, zum eigenständi-||TIME_SYNC|
-||||gen Stellen der Zeit des Sicherheitsmoduls.|||
-||||ODER|||
-||☐||verfügt über keinen Mechanismus, zum eigenständigen Stel-||NO_TIME_SYNC|
-||||len der Zeit des Sicherheitsmoduls.|||
+Tabelle 63: Testfälle zu Protokolldateien für die Konfiguration von Ereignissen ....70
 
+Tabelle 64: Testfälle für die Einbindungsschnittstelle – Export aller Log-Nachrichten, zur Verifikation benötigten Zertifikate und Zusatzdateien....71
 
+Tabelle 65: Testfälle für die Einbindungsschnittstelle - Ausgabe der Zertifikate der Zertifikatskette ......72
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 66: Testfälle für die Einbindungsschnittstelle – Löschen der Log-Nachrichten ......72
 
-22 
+Tabelle 67: Testfälle für die Einbindungsschnittstelle – Ausgabe der Seriennummern ......73
 
-Implementation Conformance Statement 
+Tabelle 68: Testfälle für die Einbindungsschnittstelle – Ausgabe des aktuellen Stands des Signaturzählers ...74
 
-||||||
-|---|---|---|---|---|
-|||Gegenstand|Daraus folgende Profile||
-|☐||Die TSE kann zu einem Zeitpunkt nur von einem Aufzeich-||NO_MULTI_CLIENT|
-|||nungssystem für die Protokollierung von Transaktionen ver-|||
-|||wendet werden.|||
-|||ODER|||
-|☐||kann von mehreren Aufzeichnungssystemen gleichzeitig für||MULTI_CLIENT|
-|||die Protokollierung von Transaktionen verwendet werden.|||
-||☐|Die TSE unterstützt eine begrenzte Anzahl an Aufzeichnungs-||LIMITED_CLIENTS_TRA-|
-|||systemen||CKED|
-|||ODER|||
-||☐|unterstützt eine unbegrenzte Anzahl an Aufzeichnungssyste-||UNLIMITED_CLI-|
-|||men und die aktuelle Anzahl der Aufzeichnungssysteme wird||ENTS_NOT_TRACKED|
-|||nicht nachgehalten.|||
-|☐||Die TSE verfügt über eine Beschreibung für die TSE die bei der||DESCRIPTION_SET|
-|||Produktion eingebracht wurde|||
-|||ODER|||
-|☐||verfügt nicht über eine Beschreibung für die TSE die bei der||DESCRIPTION_NOT_SET|
-|||Produktion eingebracht wurde|||
-|☐||Die Einstellungen der Audit-Funktionalität der Sicherheits-||AUDIT_MODIFY|
-|||modulanwendung können nach der initialen Einstellung ver-|||
-|||ändert werden.|||
-|☐||Die Zeit wird zentral im fernverbundenen Sicherheitsmodul||CENTRAL_TIME|
-|||eingestellt|||
-|||ODER|||
-|☐||die Zeit wird nicht zentral im fernverbundenen Sicherheits-||NO_ CENTRAL_TIME|
-|||modul eingestellt|||
-|☐||Eine neue Version einer bereits zertifizierten TSE wird geprüft||RECERT|
-|||und die Beibehaltung der bereits verwendeten Signatur-|||
-|||schlüssel ist geplant.|||
+Tabelle 69: Testfälle für die Einbindungsschnittstelle – Wiedereinspielung von Backups von Log-Nachrichten 75
 
+Tabelle 70: Testfälle für die Einbindungsschnittstelle – Ausgabe der zuletzt erzeugten Log-Nachricht......75
 
+Tabelle 71: Testfälle für die Einbindungsschnittstelle – Registrieren von Aufzeichnungssystemen ......76
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 7 -->
 
-23 
+Tabelle 72: Testfälle für die Einbindungsschnittstelle – Deregistrierung von Aufzeichnungssystemen......77
 
-Implementation Conformance Statement 
+Tabelle 73: Testfälle für die Einbindungsschnittstelle – Starten einer Transaktion ....78
 
-||||||
-|---|---|---|---|---|
-|||Gegenstand|Daraus folgende Profile||
-|☐||Die TSE wurde bereits nach [BSI TR-03153 1.0.1] zertifiziert,||INTERIM_PKI_RULING|
-|||wobei das PKI-Konzept mit dem BSI abgestimmt wurde und|||
-|||eine PKI verwendet wurde, die über eine Zertifizierung nach|||
-|||Teil 1 der [BSI TR-03145] verfügt.|||
-|||ODER|||
-|☐||wurde nicht nach [BSI TR-03153 1.0.1] zertifiziert oder ver-||NO_INTERIM_PKI_RU-|
-|||wendet eine PKI die nicht über eine Zertifizierung nach Teil 1||LING|
-|||der [BSI TR-03145] verfügt.|||
-|☐||Die TSE kann über eine andere Schnittstelle als die Einheitli-||UPDATE_EXTERNAL|
-|||che Digitale Schnittstelle gemäß der [BSI TR-03153-1] aktuali-|||
-|||siert werden.|||
-||☐|Bei einer Aktualisierung wird die Log-Nachricht zum Start des||UPDATE_EX-|
-|||Updates erzeugt.||TERNA_LOGGED|
-||☐|Bei einer Aktualisierung wird die Log-Nachricht zum Start des||UPDATE_EX-|
-|||Updates nicht erzeugt.||TERNA_NOT_LOGGED|
-|☐||Für den Export der abgesicherten Daten, in Form des TAR-||EXPORTTOOL|
-|||Containers, ohne Hilfe des Aufzeichnungssystems, werden zu-|||
-|||sätzliche Hilfstools benötigt|||
-|||ODER|||
-|☐||für den Export der abgesicherten Daten, in Form des TAR-||NO_EXPORTTOOL|
-|||Containers, ohne Hilfe des Aufzeichnungssystems, werden|||
-|||keine zusätzlichen Hilfstools benötigt.|||
-|☐||Als Gegenmaßnahmen gegen Angriffe in Bezug auf das Erra-||PUK_BLOCKABLE|
-|||ten der PUK wird dieser zeitweise gesperrt.|||
+Tabelle 74: Testfälle für die Einbindungsschnittstelle – Aktualisieren einer Transaktion ....80
 
+Tabelle 75: Testfälle für die Einbindungsschnittstelle – Beenden einer Transaktion....83
 
+Tabelle 76: Testfälle für die Einbindungsschnittstelle – gefilterter Export von Transaktions-Log-Nachrichten 94
 
-Tabelle 7: ICS - Profile der Eigenschaften der Technischen Sicherheitseinrichtung 
+Tabelle 77: Testfälle für die Einbindungsschnittstelle – Ausgabe der möglichen Varianten, wie Updates für Transaktionen durchgeführt werden können....95
 
-||Gegenstand|Daraus folgende Profile|
-|---|---|---|
-|☐|Die TSE unterstützt die Funktion updateDevice ODER|II_UPDATEDEVICE|
-|☐|unterstützt die Funktion updateDevice nicht.|II_NO_UPDATEDEVICE|
-|☐|Die TSE unterstützt die Funktion getTotalMemory ODER|II_TOTALMEMORY|
+Tabelle 78: Testfälle für die Einbindungsschnittstelle – Ausgabe der Anzahl von Aufzeichnungssystemen, die aktuell an nicht beendeten Transaktionen beteiligt sind....97
 
+Tabelle 79: Testfälle für die Einbindungsschnittstelle – Ausgabe der maximalen Anzahl von Aufzeichnungssystemen, die gleichzeitig Transaktionen protokollieren können....97
 
+Tabelle 80: Testfälle für die Einbindungsschnittstelle – Abfrage zu registrierten Aufzeichnungssystemen ....98
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 81: Testfälle für die Einbindungsschnittstelle – Ausgabe der Anzahl von offenen Transaktionen.... 100
 
-24 
+Tabelle 82: Testfälle für die Einbindungsschnittstelle – Ausgabe der maximalen Anzahl von offenen Transaktionen, die gleichzeitig verwaltet werden können....100
 
-Implementation Conformance Statement 
+Tabelle 83: Testfälle für die Einbindungsschnittstelle – Ausgabe des Stadiums in welchem sich eine Transaktion befindet....101
 
-||Gegenstand|Daraus folgende Profile|
-|---|---|---|
-|☐|unterstützt die Funktion getTotalMemory nicht.|II_NO_TOTALMEMORY|
-|☐|Die TSE unterstützt die Funktion getUsedMemory ODER|II_USEDMEMORY|
-|☐|unterstützt die Funktion getUsedMemory nicht.|II_NO_USEDMEMORY|
-|☐|Die TSE unterstützt die Funktion getFreeMemory ODER|II_FREEMEMORY|
-|☐|unterstützt die Funktion getFreeMemory nicht.|II_NO_FREEMEMORY|
-|☐|Die TSE unterstützt die Funktion getDeviceHealth ODER|II_DEVICEHEALTH|
-|☐|unterstützt die Funktion getDeviceHealth nicht.|II_NO_DEVICEHEALTH|
-|☐|Die TSE unterstützt die Funktion getComponentVersions ODER|II_GETVERSIONS|
-|☐|unterstützt die Funktion getComponentVersions nicht.|II_NO_GETVERSIONS|
-|☐|Die TSE unterstützt die Funktion getEndOfUsageDate ODER|II_ENDOFUSAGEDATE|
-|☐|unterstützt die Funktion getEndOfUsageDate nicht.|II_NO_ENDOFUSAGEDATE|
-|☐|Die TSE unterstützt die Funktion updateTime ODER|II_UPDATETIME|
-|☐|unterstützt die Funktion updateTime nicht.|II_NO_UPDATETIME|
-|☐|Die TSE unterstützt die Funktion getCurrentSeTime ODER|II_CURRENTTIME|
-|☐|unterstützt die Funktion getCurrentSeTime nicht.|II_NO_CURRENTTIME|
-||Die TSE unterstützt die Funktion configureLogging ODER|II_CONFIGLOGGING|
-|☐|unterstützt die Funktion configureLogging nicht.|II_NO_CONFIGLOGGING|
-|☐|Die TSE unterstützt die Funktion deleteLogMessages ODER|II_DELETELOGS|
-|☐|unterstützt die Funktion deleteLogMessages nicht.|II_NO_DELETELOGS|
-|☐|Die TSE unterstützt die Funktion restoreLogsFromBackup ODER|II_RESTOREBACKUP|
-|☐|unterstützt die Funktion restoreLogsFromBackup nicht.|II_NO_RESTOREBACKUP|
-|☐|Die TSE unterstützt die Funktion exportFilteredTransactionLogs<br>ODER|II_EXPORTFILTERED|
-|☐|unterstützt die Funktion exportFilteredTransactionLogs nicht.|II_NO_EXPORTFILTERED|
-|☐|Die TSE unterstützt die Funktion getCurrentNumberOfClients ODER|II_CURNOCLIENTS|
-|☐|unterstützt die Funktion getCurrentNumberOfClients nicht.|II_NO_CURNOCLIENTS|
-|☐|Die TSE unterstützt die Funktion getMaxNumberOfClients ODER|II_MAXNOCLIENTS|
-|☐|unterstützt die Funktion getMaxNumberOfClients nicht.|II_NO_MAXNOCLIENTS|
+Tabelle 84: Testfälle für die Einbindungsschnittstelle – Ausgabe der Transaktionsnummern aller nicht beendeten Transaktionen....102
 
+Tabelle 85: Testfälle für die Einbindungsschnittstelle – Ausgabe des aktuellen Stands des Transaktionszählers 102
 
+Tabelle 86: Testfälle für die Einbindungsschnittstelle – Ausgabe der zuletzt erzeugten Transaktions-Log-Nachricht....104
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 87: Testfälle für die Einbindungsschnittstelle – Unterbindung der Aufzeichnung von Transaktionen 104
 
-25 
+Tabelle 88: Testfälle zum Entsperren von Log-Nachrichten von Transaktionen 105
 
-Implementation Conformance Statement 
+Tabelle 89: Testfälle für die Einbindungsschnittstelle – Verwendung der Technischen Sicherheitseinrichtung durch mehrere Aufzeichnungssysteme .... 106
 
-||Gegenstand|Daraus folgende Profile|
-|---|---|---|
-|☐|Die TSE unterstützt die Funktion getRegisteredClients ODER|II_REGISTEREDCLIENTS|
-|☐|unterstützt die Funktion getRegisteredClients nicht.|II_NO_REGISTEREDCLIENTS|
-|☐|Die TSE unterstützt die Funktion getCurrentNumberOfTransactions<br>ODER|II_CURNOTRANSACTIONS|
-|☐|unterstützt die Funktion getCurrentNumberOfTransactions nicht.|II_NO_CURNOTRANSAC-<br>TIONS|
-|☐|Die TSE unterstützt die Funktion getMaxNumberOfTransactions<br>ODER|II_MAXNOTRANSACTIONS|
-|☐|unterstützt die Funktion getMaxNumberOfTransactions nicht.|II_NO_MAXNOTRANSAC-<br>TIONS|
-|☐|Die TSE unterstützt die Funktion getTransactionState ODER|II_TRANSACTIONSTATE|
-|☐|unterstützt die Funktion getTransactionState nicht.|II_NO_TRANSACTIONSTATE|
-|☐|Die TSE unterstützt die Funktion getOpenTransactions ODER|II_OPENTRANSACTIONS|
-|☐|unterstützt die Funktion getOpenTransactions nicht.|II_NO_OPENTRANSAC-<br>TIONS|
-|☐|Die TSE unterstützt die Funktion getLastTransactionLogMessage<br>ODER|II_LASTTRANSLOG|
-|☐|unterstützt die Funktion getLastTransactionLogMessage nicht.|II_NO_LASTTRANSLOG|
-|☐|Die TSE unterstützt die Funktion lockTransactionLogging ODER|II_LOCKTRANSLOGGING|
-|☐|unterstützt die Funktion lockTransactionLogging nicht.|II_NO_LOCKTRANSLOG-<br>GING|
-|☐|Die TSE unterstützt die Funktion unlockTransactionLogging ODER|II_UNLOCKTRANSLOGGING|
-|☐|unterstützt die Funktion unlockTransactionLogging nicht.|II_NO_UNLOCKTRANSLOG-<br>GING|
+Tabelle 90: Testfälle für Allgemeine Fehlermeldungen von Funktionen 110
 
+Tabelle 91: Auf Testfall II_ERR_01_Template anzuwendende Verfeinerungen.... 112
 
+Tabelle 92: Auf Testfälle II_ERR_02_Template und II_ERR_03_Template anzuwendende Verfeinerungen.. 113
 
-Tabelle 8: ICS - Profile der verfügbaren Funktionen der Technischen Sicherheitseinrichtung 
+Tabelle 93: Auf Testfall II_ERR_04_Template anzuwendende Verfeinerungen.... 113
 
-In Tabelle 9 macht der Antragssteller Angaben zu kryptographischen Algorithmen, die vom Sicherheitsmodul der Technischen Sicherheitseinrichtung bei Absicherungsschritten verwendet werden. 
+Tabelle 94: Auf Testfall II_ERR_05_Template anzuwendende Verfeinerungen.... 115
 
-|Verwendete Kryptofunktionen|Angaben des Antragstellers|
-|---|---|
-|Signaturverfahren||
-|Signaturformat||
-|Hashfunktion||
+Tabelle 95: Auf Testfall II_ERR_06_Template anzuwendende Verfeinerungen.... 115
 
+Tabelle 96: Auf Testfall II_ERR_07_Template anzuwendende Verfeinerungen.... 117
 
+Tabelle 97: Auf Testfälle II_ERR_08_Template, II_ERR_09_Template, II_ERR_11_Template, II_ERR_12_Template und II_ERR_13_Template anzuwendende Verfeinerungen.... 118
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 98: Auf Testfall II_ERR_10_Template anzuwendende Verfeinerungen.... 119
 
-26 
+Tabelle 99: Auf Testfall II_ERR_14_Template anzuwendende Verfeinerungen.... 121
 
-Implementation Conformance Statement 
+Tabelle 100: Auf Testfall II_ERR_15_Template anzuwendende Verfeinerungen 122
 
-|Verwendete Kryptofunktionen|Angaben des Antragstellers|
-|---|---|
-|Länge des Hashwertes||
-|EC-Domain-Parameter||
-|Klasse des Zufallszahlengenerators||
+Tabelle 101: Auf Testfall II_ERR_16_Template anzuwendende Verfeinerungen 123
 
+Tabelle 102 Auf Testfall II_ERR_17_Template anzuwendende Verfeinerungen.... 124
 
+Tabelle 103: Testfälle für die Einbindungsschnittstelle – Unterstützung von herstellerspezifische Funktionalitäten der Einbindungsschnittstelle 124
 
-Tabelle 9: Angaben zu verwendeten Kryptofunktionen für die Absicherungsschritte der TSE 
+Tabelle 104: Testfälle zu verwendeten Variante der Einbindungsschnittstelle.... 124
 
-In Tabelle 10 macht der Antragssteller Angaben zu verwendeten kryptographischen Algorithmen, der eingesetzten Public-Key-Infrastruktur (PKI) zur Erzeugung der Signatur von Zertifikaten 
+Tabelle 105: Prüfungen der Beschreibung der herstellerspezifische Funktionalitäten der Einbindungsschnittstelle 124
 
-|Verwendete Kryptofunktionen|Angaben des Antragstellers|
-|---|---|
-|Signaturverfahren||
-|Signaturformate||
-|Hashfunktionen||
-|Länge der Hashwerte||
-|EC-Domain-Parameter||
+<!-- page: 8 -->
 
+Tabelle 106: Auf Testfälle SDI_FUN_01_Template und SDI_ERR_01_Template anzuwendende Verfeinerungen 127
 
+Tabelle 107: Prüfungen der Parameter der Standardschnittstelle.... 128
 
-Tabelle 10: Angaben zu verwendeten Kryptofunktionen der PKI Zusätzliche Angaben: 
+Tabelle 108: Prüfungen der Parameter der Standardschnittstelle.... 128
 
-|Gegenstand|Angaben des Antragstellers|
-|---|---|
-|Größe des für das Speichern von Log-Nachrichten nutz-<br>baren Speichers||
-|Anzahl der Transaktions-Log-Nachrichten, die erwartet<br>gespeichert werden können.||
-|Methode zur Schätzung der Anzahl der Transaktions-Log-<br>Nachrichten, die erwartet gespeichert werden können.|Details in gesonderter Dokumentation.<br>Namen und Version (und ggf. Kapitel) der Doku-<br>mentation:|
-|Maximale Anzahl an Lösch-/Schreibzyklen des für Trans-<br>aktionen nutzbaren Speichers||
-|Maximale Größe des Transaktionszählers||
-|Maximale Anzahl an Lösch-/Schreibzyklen des Transakti-<br>onszählers||
-|Maximale Größe des Signaturzählers||
+Tabelle 109: Auf Testfall SDI_PAR_01_Template anzuwendende Verfeinerungen.... 130
 
+Tabelle 110: Prüfungen der Beschreibung der herstellerspezifische Funktionalitäten der Einbindungsschnittstelle .... 130
 
+Tabelle 111: Prüfungen der Unterscheidbarkeit herstellerspezifische Funktionalitäten zur Einbindungsschnittstelle gemäß BSI TR-03151-1.... 131
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 112: Prüfungen der herstellerspezifische Funktionalitäten die Abwandlungen von Standardfunktionen sind.... 131
 
-27 
+Tabelle 113: Prüfungen der Exportschnittstelle gemäß BSI TR-03153-1 – TAR-Format.... 131
 
-Implementation Conformance Statement 
+Tabelle 114: Prüfungen der Exportschnittstelle gemäß BSI TR-03153-1 – Initialisierungsdaten...... 132
 
-|Gegenstand|Angaben des Antragstellers|
-|---|---|
-|Maximale Anzahl an Lösch-/Schreibzyklen des Signaturz-<br>ählers||
+Tabelle 115: Prüfungen der Exportschnittstelle gemäß BSI TR-03153-1 – Log-Nachrichten.... 136
 
+Tabelle 116: Auf Testfälle EXP_LOG_01_Template, EXP_LOG_02_Template, EXP_LOG_03_Template, EXP_LOG_04_Template und und EXP_LOG_26_Template anzuwendende Verfeinerungen.... 138
 
+Tabelle 117: Prüfungen zur Herstellerdokumentation.... 140
 
-Tabelle 11: Zusätzliche Angaben zu den Komponenten der Technischen Sicherheitseinrichtung 
+Tabelle 118: Definition der Informationen für einen Testfall.... 142
 
-|Gegenstand|Angaben des Antragstellers|
-|---|---|
-|Welches Zeitformat wird in Lognachrichten verwendet<br>(genau eins)?|☐UTC Time<br>☐Generalized Time<br>☐Unix Time|
-|Welches Zeitformat kann als Input für die Funktion up-<br>dateTime verwendet werden, falls diese implementiert ist<br>und die TSE über keinen Mechanismus zum eigenständi-<br>gen Stellen der Zeit des Sicherheitsmoduls verfügt (min-<br>destens 1)?|☐UTC Time<br>☐Generalized Time<br>☐Unix Time|
-|Welcher ist der frühste von der Zeitführung der TSE ver-<br>arbeitbare Zeitpunkt?||
-|Welcher ist der späteste von der Zeitführung der TSE ver-<br>arbeitbare Zeitpunkt?||
+Tabelle 119: Definition der Informationen für einen Testschritt.... 143
 
+<!-- page: 9 -->
 
+## 1 Einleitung
 
-Tabelle 12: Zusätzliche Angaben zum verwendeten Zeitformat 
+## 1.1 Motivation und Ziele
 
-|Gegenstand|Angaben des Antragstellers|
-|---|---|
-|Maximale Anzahl von Aufzeichnungssystemen, die die<br>TSE gleichzeitig zur Absicherung von Transaktionen nut-<br>zen können.||
+Die Technische Richtlinie [BSI TR-03153-1] definiert Anforderungen an Technische Sicherheitseinrichtungen für elektronische Aufzeichnungssysteme.
 
+Diese Anforderungen müssen von Herstellern einer Technischen Sicherheitseinrichtung in den Produkten umgesetzt werden. Die vorliegende Testspezifikation zur [BSI TR-03153-1] definiert Anforderungen an Konformitätsprüfungen einer Technischen Sicherheitseinrichtung.
 
+Anhand des Prüfungsergebnisses kann eine Aussage getroffen werden, ob das Verhalten und die Funktionalität einer Technischen Sicherheitseinrichtung konform zur [BSI TR-03153-1] sind.
 
-Tabelle 13: Zusätzliche Angaben zu der Anzahl von gleichzeitigen Aufzeichnungssystemen der TSE 
+Diese Prüfvorschriften ermöglichen eine einheitliche und konsistente Prüfung unterschiedlicher Implementierungen der Technischen Sicherheitseinrichtung durch verschiedene Prüfstellen mit vergleichbaren Prüfergebnissen.
 
-|Gegenstand|Angaben des Antragstellers|
-|---|---|
-|Maximale Anzahl der parallel geöffneten Transaktionen,<br>die das Sicherheitsmodul verwalten kann.||
+## Hinweis:
 
+Es gelten weiterhin alle Anforderungen der Technischen Richtlinie [BSI TR-03153-1], welche von Herstellern erfüllt werden müssen, auch dann, falls es keinen zu der Anforderung gehörenden Testfall gibt.
 
+## 1.2 Inhalt und Abgrenzung
 
-Tabelle 14: Zusätzliche Angaben zu der maximalen Anzahl von parallel geöffneten Transaktionen 
+Das vorliegende Dokument enthält verbindliche Anforderungen an die Prüfung von Technischen Sicherheitseinrichtungen (TSE) für Aufzeichnungssysteme gemäß [BSI TR-03153-1].
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Anhand einer Konformitätsprüfung soll festgestellt werden, ob die bereitgestellte Funktionalität einer Technischen Sicherheitseinrichtung konform zu den entsprechenden Anforderungen in der Technischen Richtlinie [BSI TR-03153-1] und deren nachgelagerten Richtlinien und Anforderungen ist.
 
-28 
+Diese Technische Richtlinie definiert in der Hauptsache Anforderungen für die folgenden Prüfungen:
 
-||Implementation Conformance Statemen|
-|---|---|
-|||
-|Gegenstand|Angaben des Antragstellers|
-|Maximale Anzahl der Technische Sicherheitseinrichtun-<br>gen, die mit einem Krypto-Kern verbunden sein können,<br>ohne dass mit Performanceeinbußen gerechnet werden<br>muss.||
+- Prüfung der Funktionalität für die Sicherung von Anwendungsdaten und den vom Sicherheitsmodul erzeugten Protokolldaten.
 
+- Prüfung der Exportfunktion für abgesicherte Daten.
 
+- Prüfung der Einbindungsschnittstelle.
 
-Tabelle 15: Zusätzliche Angaben zu der maximalen Anzahl von parallel genutzten Technische Sicherheitseinrichtungen 
+- Prüfung der Vollständigkeit der Funktionalität von herstellerspezifischen Einbindungsschnittstellen.
 
-In der nachfolgenden Tabelle macht der Antragssteller weitere Angaben zur TSE. Dort wird auch angezeigt, ob detaillierte Angaben in einer gesonderten Dokumentation zu erfolgen haben. 
+Bedingt durch weitere verbindliche Anforderungen der [BSI TR-03153-1] sind im Rahmen einer Zertifizierung/Konformitätsprüfung von Technischen Sicherheitseinrichtungen ergänzende formelle Prüfungen notwendig. Die hierzu zu erstellenden Herstellererklärungen werden auf Vollständigkeit und Plausibilität geprüft.
 
-|Gegenstand|Angaben des Antragstellers|
-|---|---|
-|Benennen Sie Hersteller, Modell, Version und Zertifizie-<br>rungs-ID(s) der gesamten TSE||
-|Benennen Sie Hersteller, Modell und Version des Spei-<br>chermediums||
-|Benennen Sie Hersteller, Modell und Version der Einbin-<br>dungsschnittstelle||
-|Benennen Sie Hersteller, Modell, Version und Zertifizie-<br>rungs-ID(s) des Krypto-Kerns (CSP)||
-|Benennen Sie Hersteller, Modell, Version und Zertifizie-<br>rungs-ID(s) der Sicherheitsmodulanwendung (SMAERS)||
+Folgenden Prüfaspekte werden von dieser Technischen Richtlinie beispielsweise nicht betrachtet:
 
+- Prüfung der elektronischen Aufzeichnungssysteme (Registrierkassen, Taxameter, etc.),
 
+- Prüfung der durch die Common Criteria-Zertifizierung abgedeckten Sicherheitseigenschaften der Technischen Sicherheitseinrichtung.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 10 -->
 
-29 
+## 2 Generelle Anforderungen an die Durchführung von Prüfungen und den Prüfbericht
 
-Implementation Conformance Statement 
+Anforderungen an die Prüfung und den Prüfbericht werden im Rahmen des Produktzertifizierungsprogramm für Technische Sicherheitseinrichtungen gemäß BSI TR-03153 sowie im Produktzertifizierungssystem festgelegt. Das Produktzertifizierungssystem sowie das zu TR-03153 gehörende Produktzertifizierungsprogramm werden auf der Webseite des BSI unter folgenden Link veröffentlicht:
 
-|Gegenstand|Angaben des Antragstellers|
-|---|---|
-|Beschreiben Sie welche Längen für Inputs bei den Funk-<br>tionen authenticateUser, unblockPin, setDescription, up-<br>dateDevice, restoreLogsFromBackup, registerClient, de-<br>registerClient, startTransaction, updateTransaction, fi-<br>nishTransaction, exportFilteredTransactionLogs unter-<br>stützt werden. Listen Sie hier Namen und Version (und<br>ggf. Kapitel) dieser Übersicht.|Details in gesonderter Dokumentation.<br>Namen und Version (und ggf. Kapitel) der Do-<br>kumentation:|
-|Beschreiben Sie, wie der Fehler ErrorParameterSyntax für<br>jede Funktion provoziert werden kann. Sollte der Fehler<br>nicht provoziert werden können, erläutern Sie warum<br>dies nicht möglich ist. Listen Sie hier Namen und Version<br>(und ggf. Kapitel) dieser Beschreibung.|Details in gesonderter Dokumentation.<br>Namen und Version (und ggf. Kapitel) der Do-<br>kumentation:|
-|Reichen Sie eine Übersicht ein welche Funktion welche<br>Fehlermeldungen in welchen Situationen werfen kann.<br>Listen Sie hier Namen und Version (und ggf. Kapitel) die-<br>ser Übersicht.|Details in gesonderter Dokumentation<br>Namen und Version (und ggf. Kapitel) der Do-<br>kumentation:|
-|Verwendet die TSE neben dem Verfahren zur Berechnung<br>von Prüfwerten, weitere kryptographische Verfahren?|☐Ja<br>☐Nein|
-|Bei der Verwendung weiterer kryptographischer Verfah-<br>ren TSE neben der Berechnung von Prüfwerten werden<br>die allgemeinen Empfehlungen der [BSI TR-02102] einge-<br>halten?|☐Ja<br>☐Nein|
-|Können in den exportierten TAR-Containern noch an-<br>dere als von der BSI TR-03153-1 definierte Dateien ent-<br>halten sein?|☐Ja<br>☐Nein|
-|Die TSE unterstützt die folgenden Funktionen:|Details in gesonderter Dokumentation.<br>Namen und Version (und ggf. Kapitel) der Do-<br>kumentation:|
-|Die TSE verfügt über die folgenden Nutzer:|☐unauthenticated<br>☐logger<br>☐admin<br>☐timeadmin|
+https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Zertifizierung-und-Anerkennung/Zertifizierung-von-Produkten/Zertifizierung-nach-TR/Allgemeine-Informationen/allgemeine-informationen_node.html
 
+<!-- page: 11 -->
 
+## 3 Weitere Anforderungen an die Durchführung von Prüfungen von Technischen Sicherheitseinrichtungen
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Die Einbindungsschnittelle dient zur Anbindung der Technischen Sicherheitseinrichtung an das elektronische Aufzeichnungssystem. Über die Einbindungsschnittstelle wird ein Großteil der Tests der Technischen Sicherheitseinrichtung durchgeführt. Die Validierung der Aufzeichnungen und Funktionalitäten findet größtenteils unter Verwendung von exportierten (abgesicherten) Daten an der Exportschnittstelle statt.
 
-30 
+Die Einbindungsschnittstellen müssen den in der Technischen Richtlinie [BSI TR-03151-1] genannten Anforderungen genügen. Genaueres regelt die Technischen Richtlinie [BSI TR-03153-1].
 
-Implementation Conformance Statement 
+Alle Implementierungen der Einbindungsschnittstellen, unabhängig davon ob sie herstellerspezifisch sind oder den Vorgaben der Technischen Richtlinie [BSI TR-03151-2] folgen, müssen vom Hersteller für die Prüfung bereitgestellt und erfolgreich überprüft werden. Genaueres regelt die Technischen Richtlinie [BSI TR-03153-1].
 
-|Gegenstand|Angaben des Antragstellers|
-|---|---|
-|Die TSE verfügt über mindestens einen weiteren Nutzer -<br>wenn ja, welche?:|☐Nein<br>☐Ja<br>Details in gesonderter Dokumentation.<br>Namen und Version (und ggf. Kapitel) der Do-<br>kumentation:|
-|Wie lauten die Passwörter/PINs für die verschiedenen<br>Rollen?|Details in gesonderter Dokumentation.<br>Namen und Version (und ggf. Kapitel) der Do-<br>kumentation:|
-|In welcher Komponente wird der PIN Fehlbedienungs-<br>zähler geführt?||
-|Auf welchen Wert wird der PIN Fehlbedienungszähler ge-<br>setzt, wenn eine Authentifizierung erfolgreich war?||
-|In welcher Komponente werden für die verschiedenen<br>Nutzer PIN und PUK gespeichert?||
-|Welche Gegenmaßnahmen gegen Angriffe in Bezug auf<br>das Erraten der PUK sind implementiert?|Details in gesonderter Dokumentation.<br>Namen und Version (und ggf. Kapitel) der Do-<br>kumentation:|
-|Unter welchen Bedingungen wird eine Transaktion als<br>verwaist angesehen?|Details in gesonderter Dokumentation<br>Namen und Version (und ggf. Kapitel) der Do-<br>kumentation:|
-|Beschreiben Sie, in welchen Fällen die TSE indefinite<br>length encoding und welchen nicht verwendet und wie<br>diese Zustände durch die Prüfstelle provoziert werden<br>können.|Details in gesonderter Dokumentation<br>Namen und Version (und ggf. Kapitel) der Do-<br>kumentation:|
+Eine manuelle Ablaufsteuerung an den Schnittstellen und eine Parameterveränderung müssen möglich sein. Zusätzlich muss der Hersteller die notwendigen Mittel für das Aufrufen der einzelnen Funktionalitäten der Einbindungsschnittstelle und das Empfangen der zurückgegebenen Werte zur Verfügung stellen.
 
+## 3.1 Aufbau und Ablauf der praktischen Testdurchführung bei einer TSE
 
+Die Abbildung 1 zeigt den allgemeinen Aufbau der Testdurchführung.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Hierbei repräsentiert die Abbildung 1 den allgemeinen Aufbau für eine Technische Sicherheitseinrichtung, die eine Einbindungsschnittstelle gemäß [BSI TR-03153-1] bereitstellt.
 
-31 
+Im Rahmen dieser Technischen Richtlinie erfolgen konkreten Angaben zum Aufbau der Testdurchführung. Je nach Implementierung können Komponenten der TSE lokal oder fernverbunden implementiert sein.
 
-Implementation Conformance Statement 
+Der Ablauf der praktischen Testdurchführung erfolgt meistens durch einen Aufruf von Funktionen über die Einbindungsschnittstelle sowie der Auswertung von Rückgabewerten und Ausgaben über die Exportschnittstelle.
 
-|Gegenstand|Angaben des Antragstellers|
-|---|---|
-|restoreLogsFromBackup: Woran werden Logs anderer<br>TSEn erkannt?|Details in gesonderter Dokumentation<br>Namen und Version (und ggf. Kapitel) der Do-<br>kumentation:|
-|Beschreiben Sie, welche Audit Logs von der TSE erzeugt<br>werden. Diese Übersicht muss die genaue Spezifikation<br>(ASN.1-Definition) der Logs enthalten.|Details in gesonderter Dokumentation<br>Namen und Version (und ggf. Kapitel) der Do-<br>kumentation:|
-|Beschreiben Sie, wie sichergestellt wird, dass die TSE nach<br>einer Aktualisierung von einzelnen Komponenten nur in<br>zertifizierter Form verwendet wird.|Details in gesonderter Dokumentation.<br>Namen und Version (und ggf. Kapitel) der Do-<br>kumentation:|
+Die Funktionsaufrufe begründen sich aus den Anforderungen der in diesem Dokument beschriebenen Testfälle. Hierzu notwendige Prüfschritte und weitere Details zu erwarteten Ergebnissen sind in den XML Beschreibungen der Testfälle (s. Kapitel 7.2) zu finden.
 
+<!-- page: 12 -->
 
+![Figure](images/image_000001_daee2316b2395ee7.png)
 
-Tabelle 16: Weitere Angaben zur TSE 
+## 3.2 Beispiel einer Testdurchführung
 
-## 5.2 Versicherung zu gemachten Angaben 
+Im Folgenden wird die allgemeine Ausführung von Konformitätstests für die erforderliche Einbindungsschnittstelle nach [BSI TR-03151-2] anhand eines Tests in Bezug auf die Funktionalität zum Starten einer Transaktion skizziert. Die entsprechende Funktionalität wird hierbei in Form der Funktion startTransaction bereitgestellt.
 
-Der Antragsteller versichert, dass die gemachten Angaben vollständig und wahr sind. 
+Die Abbildung 2 stellt beispielhaft die erste Phase des Tests für die Funktion startTransaction dar. Der Prüfer löst den Aufruf der Funktion startTransaction aus. Hierbei werden der Funktion die Seriennummer des Aufzeichnungssystems, die Daten des Vorgangs und die Art des Vorgangs über die entsprechenden Eingabeparameter der Funktion übergeben. Innerhalb der Technischen Sicherheitseinrichtung erfolgt nun die Absicherung der übergebenen Daten und der entsprechenden Protokolldaten, wobei die abgesicherten Daten im Speichermedium der Technischen Sicherheitseinrichtung gespeichert werden. Anschließend gibt die Funktion startTransaction die folgenden Werte als Rückgabeparameter zurück:
 
-Der Antragsteller versichert zusätzlich, dass die TSE 
+- Transaktionsnummer,
 
-- keine Funktionalität bereitstellt um zukünftige, aktuelle oder abgeschlossene Aufzeichnungen zu manipulieren oder eine ordnungsgemäße Verarbeitung zu verhindern, 
+• Zeitpunkt der Protokollierung,
 
-- und dass das eingereichte Testobjekt funktionell dem finalen Stand einspricht und höchstens ein anderer Formfaktor gewählt wurde. 
+• Seriennummer der Technischen Sicherheitseinrichtung,
 
-Datum / Name / Unterschrift Antragsteller 
+- Signaturzähler,
 
-## 5.3 Zustimmung zur Veröffentlichung der Beschränkungen 
+- Prüfwert (Signatur).
 
-Der Antragsteller stimmt der Veröffentlichung aller Beschränkungen, insbesondere der Angaben im ICS, der Technischen Sicherheitseinrichtung durch das BSI und das Bundesministerium der Finanzen zu. 
+<!-- page: 13 -->
 
-___________________________________ 
+Anschließend kann der Prüfer die Korrektheit dieser Rückgabeparameter überprüfen.
 
-Datum / Name / Unterschrift Antragsteller 
+![Figure](images/image_000002_661d3e392dc0c154.png)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Die Abbildung 3 zeigt die zweite Phase des Tests, in der überprüft werden soll, ob die entsprechenden abgesicherten Daten im Rahmen der Ausführung der Funktion startTransaction korrekt gespeichert wurden. Hierzu löst der Prüfer den Aufruf der Funktion exportLogMessages der Einbindungsschnittstelle gemäß [BSI TR-03153-1] aus, um die entsprechenden abgesicherten Daten in Form einer Log-Nachricht über die Exportschnittstelle zu exportieren. Eine Ausprägung der Export-Funktion, exportFilteredTransactionLogs, ermöglicht den gezielten Export der Log-Nachrichten für einen bestimmten Vorgang anhand der betreffenden Transaktionsnummer. Die exportierten Daten werden von der Exportschnittstelle in dem vorgegebenen Format exportiert. Anschließend kann eine Prüfung erfolgen, ob
 
-32 
+1. eine entsprechende Log-Nachricht exportiert wurde.
 
-Module 
+2. die folgenden Daten korrekt in der entsprechenden Log-Nachricht abgebildet werden:
 
-## 6 Module 
+- Anwendungsdaten (Seriennummer des Aufzeichnungssystems, die Daten des Vorgangs und der Typ des Vorgangs), die beim Aufruf der Funktion startTransaction in Phase 1 des Tests (siehe Abbildung 2) übergeben wurden.
 
-Innerhalb dieser Technischen Richtlinie erfolgt eine Gruppierung von Testfällen durch Module. Hierbei gruppiert ein Modul Testfälle für eine Komponente der Technischen Sicherheitseinrichtung. Die einzelnen Module sind bei Bedarf durch weitere Untermodule strukturiert. 
+- Protokolldaten (Transaktionsnummer, Zeitpunkt der Absicherung, Seriennummer der Technischen Sicherheitseinrichtung, Signaturzähler, Prüfwert), die im Rahmen der Ausführung der Funktion
 
-Diese Technische Richtlinie definiert die folgenden Module: 
+<!-- page: 14 -->
 
-|Modul|Komponente|
-|---|---|
-|Storage|Speichermedium|
-|Security Module|Sicherheitsmodul|
-|Export|Exportschnittstelle|
-|Integration Interface|Einbindungsschnittstelle|
+startTransaction vom Sicherheitsmodul erzeugt und als Rückgabeparameter von startTransaction zurückgegeben wurden (siehe Abbildung 2).
 
+![Figure](images/image_000003_a02679931085275d.png)
 
+<!-- page: 15 -->
 
-Testfälle können Positivtests (PT) oder Negativtests (NT) repräsentieren. 
+# 4 Profile
 
-Herstellererklärungen erfordern eine formale Prüfung (FP) der Plausibilität. 
+Die Technische Sicherheitseinrichtung besteht aus den folgenden Komponenten:
 
-In den folgenden Unterkapiteln erfolgen Kurzbeschreibungen der Testfälle einzelner Module. 
+- Speichermedium,
 
-## 6.1 Modul Storage – Speichermedium (STO) 
+- Sicherheitsmodul,
 
-Das Speichermedium der Technischen Sicherheitseinrichtung kann verschieden ausgeprägt/konfiguriert sein. Es kann sich um ein 
+- Exportschnittstelle,
 
-- lokales Speichermedium oder 
+• Einbindungsschnittstelle.
 
-- fernverbundenes Speichermedium handeln. 
+Die folgenden Profile dienen zur Auswahl von Testfällen bei unterschiedlichen Ausprägungen der Komponenten der Technischen Sicherheitseinrichtungen. Beispiel: Eine Technische Sicherheitseinrichtung kann über fernverbundene Komponenten des Sicherheitsmoduls verfügen. Somit gilt für diese TSE das Profil SM_REMOTE. Damit sind alle Tests mit dem Profil SM_REMOTE auszuwählen und zu bestehen.
 
-Beide Ausprägungen durchlaufen grundlegende Basisprüfungen. Bei einem fernverbundenen Speichermedium wird ergänzend die spezifikationskonforme Verwendung eines abgesicherten Kanals für die Kommunikation geprüft. 
+Eine Kombination von mehreren Profilen führt zur Auswahl der Schnittmenge der beiden Profile.
 
-## 6.1.1 Funktionale Prüfungen von Speichermedien (STO_FUN) 
+Beispiel: Einem Testfall sind die Profile SM_MULTI und SM_NOAGG zugeordnet. Somit ist der Test nur zu bestehen, wenn es sich um ein Sicherheitsmodul handelt, welches mehrere parallele Transaktionen verwalten kann und keine Aggregierung von Aktualisierungen vornimmt.
 
-|ID|Zielsetzung|Profile|**Typ**|
-|---|---|---|---|
-|STO_FUN_01|Prüfung, ob Log-Nachrichten auf dem Speichermedium<br>gespeichert werden. Der Test betrachtet Absicherungs-<br>schritteeiner Transaktionmit den Phasen:<br>•<br>Start der Transaktion<br>•<br>einmalige Aktualisierung einer Transaktion<br>•<br>Beenden der Transaktion|SM_AGG|PT|
-|STO_FUN_02|Prüfung, ob Log-Nachrichten auf dem Speichermedium<br>gespeichert werden. Der Test betrachtet Absicherungs-<br>schritteeiner Transaktionmit den Phasen:<br>•<br>Start der Transaktion<br>•<br>einmalige Aktualisierung einer Transaktion mit<br>Absicherungsschritt<br>•<br>Beenden der Transaktion|SM_NOAGG|PT|
+## 4.1 Speichermedium-Profile
 
+<table><tr><td>Profil ID</td><td>Beschreibung</td></tr><tr><td>STORAGE_BASIC</td><td>Tests und formelle Prüfungen, die von allen Speicher-medien von Technischen Sicherheitseinrichtungen er-füllt werden müssen.</td></tr><tr><td>STORAGE_REMOTE</td><td>Formelle Prüfungen, die sich ausschließlich auf fernverbundene Speichermedien beziehen.</td></tr></table>
 
+Tabelle 1: Profil für das Speichermedium der Technischen Sicherheitseinrichtung
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 4.2 Sicherheitsmodul-Profile
 
-33 
+<table><tr><td>Profil ID</td><td>Beschreibung</td></tr><tr><td>SM_BASIC</td><td>Tests und formelle Prüfungen, die von allen Sicherheitsmodulen von Technischen Sicherheitseinrichtungen erfüllt werden müssen.</td></tr><tr><td>SM_NOAGG</td><td>Tests für Sicherheitsmodule welche Aktualisierungen (Updates) immer direkt signieren und nicht aggregieren.</td></tr><tr><td>SM_AGG</td><td>Tests für Sicherheitsmodule, welche Aktualisierungen (Updates) aggregieren und zusammengefasst absichern (signieren) können.</td></tr></table>
 
-Module 
+<!-- page: 16 -->
 
-|ID|Zielsetzung|Profile|**Typ**|
-|---|---|---|---|
-|STO_FUN_03|Prüfung, ob Log-Nachrichten auf dem Speichermedium<br>gespeichert werden. Der Test betrachtet Absicherungs-<br>schritteeiner Transaktionmit den Phasen:<br>•<br>Start der Transaktion<br>•<br>mehrere Aktualisierungender Transaktion<br>•<br>Beenden der Transaktion|SM_AGG|PT|
-|STO_FUN_04|Prüfung, ob Log-Nachrichten auf dem Speichermedium<br>gespeichert werden. Der Test betrachtet Absicherungs-<br>schritteeiner Transaktionmit den Phasen:<br>•<br>Start der Transaktion<br>•<br>mehrere Aktualisierungen der Transaktion mit<br>Absicherungsschritt<br>•<br>Beenden der Transaktion|SM_NOAGG|PT|
-|STO_FUN_05|Prüfung, ob Log-Nachrichten auf dem Speichermedium<br>gespeichert werden. Der Test betrachtet Absicherungs-<br>schrittefür mehrere parallele Transaktionenmit den<br>zeitlich versetzten Phasen:<br>•<br>Start der Transaktion<br>•<br>mehrere Aktualisierungender Transaktion<br>•<br>Beenden der Transaktion|SM_AGG<br>SM_MULTI|PT|
-|STO_FUN_06|Prüfung, ob Log-Nachrichten auf dem Speichermedium<br>gespeichert werden. Der Test betrachtet Absicherungs-<br>schrittefür mehrere parallele Transaktionenmit den<br>zeitlich versetzten Phasen:<br>•<br>Start der Transaktion<br>•<br>mehrere Aktualisierungen der Transaktion mit<br>Absicherungsschritt<br>•<br>Beenden der Transaktion|SM_NOAGG<br>SM_MULTI|PT|
-|STO_FUN_07|Prüfung, ob Log-Nachrichten auf dem Speichermedium<br>gespeichert werden. Der Test betrachtet einen Absiche-<br>rungsschritt nacheinerAktualisierung der Zeitführung<br>innerhalb des Sicherheitsmoduls.|STORAGE_BASIC|PT|
-|STO_FUN_08|Prüfung, ob Log-Nachrichten auf dem Speichermedium<br>gespeichert werden. Der Test betrachtet Absicherungs-<br>schritte, nachmehrerenAktualisierungen der Zeitfüh-<br>rungim Sicherheitsmodul,während einer Transaktion.|STORAGE_BASIC<br>II_UPDATETIME|PT|
-|STO_FUN_09|Prüfung, ob Log-Nachrichten auf dem Speichermedium<br>gespeichert werden. Der Test betrachtet den Absiche-<br>rungsschritt für dieInitialisierungder Technischen Si-<br>cherheitseinrichtung.|STORAGE_BASIC|PT|
-|STO_FUN_10|Prüfung, ob Log-Nachrichten auf dem Speichermedium<br>gespeichert werden. Der Test betrachtet den Absiche-<br>rungsschritt für dieAußerbetriebnahmedes Sicher-<br>heitsmoduls.|STORAGE_BASIC|PT|
+<table><tr><td>Profil ID</td><td>Beschreibung</td></tr><tr><td>SM_INDEF</td><td>Tests für TSEn, welche Log-Nachrichten für aggregierte Aktualisierungen erzeugen kann, in denen indefinite length encoding verwendet wird.</td></tr><tr><td>SM_NO_INDEF</td><td>Tests für TSEn, welche keine Log-Nachrichten erzeugen kann, in denen indefinite length encoding verwendet wird.</td></tr><tr><td>SM_MULTI</td><td>Tests für Sicherheitsmodule, welche mehrere Transaktionen parallel verwalten können.1</td></tr><tr><td>SM_REMOTE</td><td>Tests für fernverbundene Sicherheitsmodule.</td></tr><tr><td>SM_REMOTE_COMPONENTS</td><td>Tests für Sicherheitsmodule mit fernverbundenen Komponenten.</td></tr><tr><td>CSP_ENTITY</td><td>Tests für TSEn deren CSP-Einheiten zu einem sicherheits-einrichtungsübergreifenden CSP zusammengefasst werden.</td></tr><tr><td>CSP_CLUSTER</td><td>Tests für TSEn deren Krypto-Kern als Cluster betrieben wird.</td></tr><tr><td>CSP_LIGHT</td><td>Tests für TSEn die einen CSP-Light als Krypto-Kern verwenden.</td></tr><tr><td>SMAADMIN_AVAILABLE</td><td>Test, wenn ein Administrator an der Sicherheitsmodulan-wendung angemeldet werden kann.</td></tr></table>
 
+Tabelle 2: Profile für das Sicherheitsmodul
 
+# 4.3 Schnittstellen-Profile
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Profil ID</td><td>Beschreibung</td></tr><tr><td>II</td><td>Tests für alle Einbindungsschnittstellen.Die Tests umfassen alle Funktionen und Eigenschaften der Einbindungsschnittstelle gemäß [BSI TR-03153-1] und [BSI TR-03151-1].</td></tr><tr><td>SDI</td><td>Tests für Implementierungen der Einbindungsschnittstelle nach [BSI TR-03151-2].</td></tr><tr><td>AUDIT_MODIFY</td><td>Tests, wenn die Einstellungen der Audit-Funktionalität der Sicherheitsmodulanwendung nach der initialen Einstellung verändert werden können.</td></tr></table>
 
-34 
+$ ^{1} $  Die maximale Anzahl der parallelen Transaktionen ist auf dem ICS zu nennen.
 
-Module 
+<!-- page: 17 -->
 
-|ID|Zielsetzung|Profile|**Typ**|
-|---|---|---|---|
-|STO_FUN_11|Prüfung, ob Log-Nachrichten auf dem Speichermedium<br>gespeichert werden. Der Test betrachtet den Absiche-<br>rungsschritt fürAudit-Daten, die vom Sicherheitsmodul<br>erzeugt wurden.|<br> <br>STORAGE_BASIC|PT|
+<table><tr><td>Profil ID</td><td>Beschreibung</td></tr><tr><td>MULTI_CLIENT</td><td>Tests für Technische Sicherheitseinrichtungen, die eine gleichzeitige Protokollierung von Transaktionen durch mehrere Aufzeichnungssysteme ermöglichen.</td></tr><tr><td>NO_MULTI_CLIENT</td><td>Tests für Technische Sicherheitseinrichtungen, die nur eine Protokollierung von Transaktionen durch ein Aufzeichnungssystem ermöglichen.</td></tr><tr><td>LIMITED_CLIENTS_TRACKED</td><td>Tests, wenn die TSE eine begrenzte Anzahl an Aufzeichnungssystemen unterstützt und die aktuelle Anzahl der Aufzeichnungssysteme nachgehalten wird.</td></tr><tr><td>UNLIMITED_CLIENTS_NOT_TRACKED</td><td>Tests, wenn die TSE eine unbegrenzte Anzahl an Aufzeichnungssystemen unterstützt aber die aktuelle Anzahl der Aufzeichnungssysteme nicht nachgehalten wird.</td></tr></table>
 
+Tabelle 3: Profile der Einbindungsschnittstelle gemäß [BSI TR-03153-1]
 
+<table><tr><td>Profil ID</td><td>Beschreibung</td></tr><tr><td>ADDITIONAL_FUNCTIONALITIES</td><td>Tests, wenn die Einbindungsschnittstelle Funktionalitäten bereitstellt, die nicht in der [BSI TR-03153-1] beschrieben sind.</td></tr><tr><td>NO_ADDITIONAL_FUNCTIONALITIES</td><td>Tests, wenn die Einbindungsschnittstelle keine Funktionalitäten bereitstellt, die nicht in der [BSI TR-03153-1] beschrieben sind.</td></tr></table>
 
-Tabelle 17: Testfälle zur Funktionalität des Speichermediums 
+Tabelle 4: Profil für herstellerspezifische Funktionalitäten der Einbindungsschnittstelle
 
-## 6.1.2 Prüfungen der Speicherkapazität von Speichermedien (STO_CAP) 
+<table><tr><td>Name der optionalen Funktion</td><td>Profil ID wenn die Funktion unterstützt wird</td><td>Profil ID wenn die Funktion nicht unterstützt wird</td></tr><tr><td>updateDevice</td><td>II_UPDATEDEVICE</td><td>II_NO_UPDATEDEVICE</td></tr><tr><td>getTotalMemory</td><td>II_TOTALMEMORY</td><td>II_NO_TOTALMEMORY</td></tr><tr><td>getUsedMemory</td><td>II_USEDMEMORY</td><td>II_NO_USEDMEMORY</td></tr><tr><td>getFreeMemory</td><td>II_FREEMEMORY</td><td>II_NO_FREEMEMORY</td></tr><tr><td>getDeviceHealth</td><td>II_DEVICHEALTH</td><td>II_NO_DEVICHEALTH</td></tr><tr><td>getComponentVersions</td><td>II_GETVERSIONS</td><td>II_NO_GETVERSIONS</td></tr><tr><td>getEndOfUsageDate</td><td>II_ENDOFUSAGEDATE</td><td>II_NO_ENDOFUSAGEDATE</td></tr><tr><td>updateTime</td><td>II_UPDATETIME</td><td>II_NO_UPDATETIME</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|STO_CAP_01|Prüfen der Speicherkapazität des Speichermediums. Die<br>Prüfung erfolgt auf Grundlage von Herstellerdokumen-<br>ten.|STORAGE_BASIC|FP|
+<!-- page: 18 -->
 
+<table><tr><td>Name der optionalen Funktion</td><td>Profil ID wenn die Funktion unterstützt wird</td><td>Profil ID wenn die Funktion nicht unterstützt wird</td></tr><tr><td>getCurrentSeTime</td><td>II_CURRENTTIME</td><td>II_NO_CURRENTTIME</td></tr><tr><td>configureLogging</td><td>II_CONFIGLOGGING</td><td>II_NO_CONFIGLOGGING</td></tr><tr><td>deleteLogMessages</td><td>II_DELETELOGS</td><td>II_NO_DELETELOGS</td></tr><tr><td>restoreLogsFromBackup</td><td>II_RESTOREBACKUP</td><td>II_NO_RESTOREBACKUP</td></tr><tr><td>exportFilteredTransactionLogs</td><td>II_EXPORTFILTERED</td><td>II_NO_EXPORTFILTERED</td></tr><tr><td>getCurrentNumberOfClients</td><td>II_CURNOCLIENTS</td><td>II_NO_CURNOCLIENTS</td></tr><tr><td>getMaxNumberOfClients</td><td>II_MAXNOCLIENTS</td><td>II_NO_MAXNOCLIENTS</td></tr><tr><td>getRegisteredClients</td><td>II_REGISTEREDCLIENTS</td><td>II_NO_REGISTEREDCLIENTS</td></tr><tr><td>getCurrentNumberOfTransactions</td><td>II_CURNOTRANSACTIONS</td><td>II_NO_CURNOTRANSACTIONS</td></tr><tr><td>getMaxNumberOfTransactions</td><td>II_MAXNOTRANSACTIONS</td><td>II_NO_MAXNOTRANSACTIONS</td></tr><tr><td>getTransactionState</td><td>II_TRANSACTIONSTATE</td><td>II_NO_TRANSACTIONSTATE</td></tr><tr><td>getOpenTransactions</td><td>II_OPENTRANSACTIONS</td><td>II_NO_OPENTRANSACTIONS</td></tr><tr><td>getLastTransactionLogMessage</td><td>II_LASTTRANSLOG</td><td>II_NO_LASTTRANSLOG</td></tr><tr><td>lockTransactionLogging</td><td>II_LOCKTRANSLOGGING</td><td>II_NO_LOCKTRANSLOGGING</td></tr><tr><td>unlockTransactionLogging</td><td>II_UNLOCKTRANSLOGGING</td><td>II_NO_UNLOCKTRANSLOGGING</td></tr></table>
 
+Tabelle 5: Profile für optionale Funktionen
 
-Tabelle 18: Prüfungen der Speicherkapazität von Speichermedien 
+# 4.4 Allgemeine Profile
 
-6.1.3 Prüfungen der Zuverlässigkeit von Speichermedien (STO_REL) 
+<table><tr><td>Profil ID</td><td>Beschreibung</td></tr><tr><td>TIME_SYNC</td><td>Tests für Technische Sicherheitseinrichtungen, die über einen Mechanismus, zum eigenständigen Stellen der Zeit des Sicherheitsmoduls (ohne Übergabe eines Zeitwerts), verfügen.</td></tr><tr><td>NO_TIME_SYNC</td><td>Tests für Technische Sicherheitseinrichtungen, die über keinen Mechanismus, zum eigenständigen Stellen der Zeit des Sicherheitsmoduls (ohne Übergabe eines Zeitwerts), verfügen.</td></tr><tr><td>CENTRAL_TIME</td><td>Tests, wenn die Zeit zentral im fernverbundenen Sicherheitsmodul eingestellt wird.</td></tr><tr><td>NO_CENTRAL_TIME</td><td>Tests, wenn die Zeit nicht zentral im fernverbundenen Sicherheitsmodul eingestellt wird.</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|STO_REL_01|Prüfen der Zuverlässigkeit des Speichermediums. Die Prüfung<br>erfolgt auf Grundlage von Herstellerdokumenten.|<br>STORAGE_BASIC|FP|
+<!-- page: 19 -->
 
+<table><tr><td>Profil ID</td><td>Beschreibung</td></tr><tr><td>DESCRIPTION_SET</td><td>Tests, wenn bei der Produktion eine Beschreibung eingebracht wurde.</td></tr><tr><td>DESCRIPTION_NOT_SET</td><td>Tests, wenn bei der Produktion keine Beschreibung eingebracht wurde.</td></tr><tr><td>RECERT</td><td>Tests, wenn eine neue Version einer bereits zertifizierten TSE geprüft wird und die Beibehaltung der bereits verwendeten Signaturschlüssel geplant ist.</td></tr><tr><td>INTERIM_PKI_RULING</td><td>Test, wenn die TSE bereits nach Version 1.0.1 der [BSI TR-031531.0.1] zertifiziert wurde, wobei das PKI-Konzept mit dem BSI abgestimmt wurde und eine PKI verwendet wird, die über eine Zertifizierung nach Teil 1 der [BSI TR-03145] verfügt.</td></tr><tr><td>NO_INTERIM_PKI_RULING</td><td>Test, wenn die TSE nicht bereits nach Version 1.0.1 der [BSI TR-031531.0.1] zertifiziert wurde, wobei das PKI-Konzept mit dem BSI abgestimmt wurde und keine PKI verwendet wird, die über eine Zertifizierung nach Teil 1 der [BSI TR-03145] verfügt.</td></tr><tr><td>DIRECTORY_SERVICES</td><td>Tests, wenn ein Verzeichnisdienst implementiert ist, über den die Zertifikate der TSE abgerufen werden können.</td></tr><tr><td>UPDATE_EXTERNAL</td><td>Tests, wenn die TSE durch ein externes Programm aktualisiert werden kann.</td></tr><tr><td>UPDATE_EXTERNAL_LOGGED</td><td>Tests, wenn eine Log-Nachricht für den Start einer Aktualisierung erstellt wird, wenn die Aktualisierung nicht über die Einbindungsschnittstelle ausgelöst wurde.</td></tr><tr><td>UPDATE_EXTERNAL_NOT_LOGGED</td><td>Tests, wenn keine Log-Nachricht für den Start einer Aktualisierung erstellt wird, wenn die Aktualisierung nicht über die Einbindungsschnittstelle ausgelöst wurde. .</td></tr><tr><td>EXPORTTOOL</td><td>Tests, wenn für den Export der abgesicherten Daten, in Form des TAR-Containers, ohne Hilfe des Aufzeichnungssystems, zusätzliche Hilfstools benötigt werden.</td></tr><tr><td>NO_EXPORTTOOL</td><td>Tests, wenn für den Export der abgesicherten Daten, in Form des TAR-Containers, ohne Hilfe des AufzeichnungSSystems, keine zusätzlichen Hilfstools benötigt werden.</td></tr><tr><td>PUK_BLOCKABLE</td><td>Tests, wenn als Gegenmaßnahmen gegen Angriffe in Bezug auf das Erraten der PUK dieser zeitweise gesperrt wird.</td></tr></table>
 
+Tabelle 6: Profile zu allgemeinen Eigenschaften einer TSE
 
-Tabelle 19: Prüfungen der Zuverlässigkeit von Speichermedien 
+<!-- page: 20 -->
 
-## 6.1.4 Prüfungen für fernverbundene Speichermedien (STO_REM) 
+# 5 Implementation Conformance Statement
 
-Bei der Verwendung eines fernverbundenen Speichermediums sind zusätzlich nachfolgend aufgelistete Prüfungen erforderlich.: 
+Ein Implementation Conformance Statement (ICS) enthält die für die Durchführung der Konformitätsprüfung benötigten Informationen zur Technischen Sicherheitseinrichtung.
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|STO_REM_01|Prüfung, ob die Kommunikation zwischen der Einbindungs-<br>schnittstelle und dem fernverbundenen Speichermedium über<br>einen abgesicherten Kanal (Secure Channel) stattfindet. Die<br>Prüfung erfolgt auf Grundlage einer Herstellerdokumentation.|STORAGE_REMOTE|FP|
-|||||
+In diesem ICS gibt der Antragsteller an, zu welchen Teilen der Testspezifikation der Technischen Richtlinie die betreffende Technische Sicherheitseinrichtung konform sein soll. Darunter fällt auch die Angabe der unterstützen Kryptographie und die Auswahl von den in Kapitel 3 definierten Profilen.
 
+## 5.1 Herstellererklärung
 
+In der folgenden Auflistung gibt der Antragsteller für die Zertifizierung an, welche Eigenschaften die zu prüfende Technische Sicherheitseinrichtung hat.
 
-Tabelle 20: Prüfungen für fernverbundene Speichermedien 
+<table><tr><td></td><td>Gegenstand</td><td>Daraus folgende Profile</td></tr><tr><td>☑</td><td>Die TSE verfügt über ein Speichermedium.☐ Die TSE hat ein fernverbundenes Speichermedium.</td><td>STORAGE_BASICSTORAGE_REMOTE</td></tr><tr><td>☑</td><td>Die TSE verfügt über ein Sicherheitsmodul.☐ Die TSE hat ein fernverbundenes Sicherheitsmodul</td><td>SM_BASICSM_REMOTE</td></tr><tr><td>☐</td><td>Die TSE hat ein Sicherheitsmodul mit fernverbundenen Komponenten.</td><td>SM_REMOTE_COMPONENTS</td></tr><tr><td>☐</td><td>CSP-Einheiten der TSE werden mit anderen logischen Einheiten zu einem sicherheitseinrichtungsübergreifenden CSP zusammengefasst.</td><td>CSP_ENTITY</td></tr><tr><td>☐</td><td>Die TSE enthält einen Krypto-Kern der als Cluster betrieben wird.</td><td>CSP_CLUSTER</td></tr><tr><td>☐</td><td>Die TSE verwendet einen CSP-Light als Krypto-Kern.</td><td>CSP_LIGHT</td></tr><tr><td>☐</td><td>Es ist ein Verzeichnisdienst implementiert, über den die Zertifikate der TSE abgerufen werden können.</td><td>DIRECTORY_SERVICES</td></tr><tr><td>☐</td><td>Die TSE signiert Aktualisierungen (Updates) direkt und aggregiert diese nicht.UND/ODER</td><td>SM_NOAGG</td></tr><tr><td>☐</td><td>aggregiert Aktualisierungen (Updates) und sichert diese zusammengefasst ab (signiert).</td><td>SM_AGG</td></tr></table>
 
-## 6.2 Modul Security Module – Sicherheitsmodul (SM) 
+<!-- page: 21 -->
 
-Dieses Modul enthält Prüfungen des Sicherheitsmoduls der Technischen Sicherheitseinrichtung. 
+<table><tr><td></td><td>Gegenstand</td><td>Daraus folgende Profile</td></tr><tr><td>☐</td><td>Die TSE kann Log-Nachrichten für aggregierte Aktualisierungen erzeugen, in denen indefinite length encoding verwendet wird.</td><td>SM_INDEF</td></tr><tr><td></td><td>ODER</td><td></td></tr><tr><td>☐</td><td>Die TSE kann keine Log-Nachrichten erzeugen in denen indefinite length encoding verwendet wird.</td><td>SM_NO_INDEF</td></tr><tr><td>☐</td><td>Die TSE kann mehrere Transaktionen parallel verwalten.</td><td>SM_MULTI</td></tr><tr><td>☐</td><td>Es kann ein Administrator an der Sicherheitsmodulanwendung angemeldet werden.</td><td>SMAADMIN_AVAILABLE</td></tr><tr><td>☑</td><td>Alle Schnittstellen der TSE implementieren alle verpflichtenden Funktionen und Eigenschaften gemäß [BSI TR-03153-1] und [BSI TR-03151-1]</td><td>II</td></tr><tr><td></td><td>UND</td><td></td></tr><tr><td>☑</td><td>die TSE implementiert mindestens eine Schnittstelle gemäß [BSI TR-03151-2]</td><td>SDI</td></tr><tr><td></td><td>UND</td><td></td></tr><tr><td></td><td>☐ die Schnittstellen implementieren neben den Funktionen der Einheitlichen Digitalen Schnittstelle gemäß der [BSI TR-03153-1] keine weitere Funktionen</td><td>NO_ADDITIONAL_FUNCTIONALITIES</td></tr><tr><td></td><td>ODER</td><td></td></tr><tr><td></td><td>☐ die Schnittstellen implementieren neben den Funktionen der Einheitlichen Digitalen Schnittstelle gemäß der [BSi TR-03153-1] weitere Funktionen.</td><td>ADDITIONAL_FUNCTIONALITIES</td></tr><tr><td>☐</td><td>Die TSE verfügt über einen Mechanismus, zum eigenständigen Stellen der Zeit des Sicherheitsmoduls.</td><td>TIME_SYNC</td></tr><tr><td></td><td>ODER</td><td></td></tr><tr><td>☐</td><td>verfügt über keinen Mechanismus, zum eigenständigen Stellen der Zeit des Sicherheitsmoduls.</td><td>NO_TIME_SYNC</td></tr></table>
 
-## 6.2.1 Prüfung zu der genutzten Architektur des Sicherheitsmoduls (SM_ARCH) 
+<!-- page: 22 -->
 
-Die folgenden zusätzlichen Prüfungen MÜSSEN von der Prüfstelle durchgeführt werden: 
+<table><tr><td></td><td>Gegenstand</td><td>Daraus folgende Profile</td></tr><tr><td>☐</td><td>Die TSE kann zu einem Zeitpunkt nur von einem Aufzeichnungssystem für die Protokollierung von Transaktionen verwendet werden.</td><td>NO_MULTI_CLIENT</td></tr><tr><td></td><td>ODER</td><td></td></tr><tr><td>☐</td><td>kann von mehreren Aufzeichnungssystemen gleichzeitig für die Protokollierung von Transaktionen verwendet werden.</td><td>MULTI_CLIENT</td></tr><tr><td></td><td>☐ Die TSE unterstützt eine begrenzte Anzahl an Aufzeichnungssystemen</td><td>LIMITED_CLIENTS_TRA-CKED</td></tr><tr><td></td><td>ODER</td><td></td></tr><tr><td>☐</td><td>unterstützt eine unbegrenzte Anzahl an Aufzeichnungssystemen und die aktuelle Anzahl der Aufzeichnungssysteme wird nicht nachgehalten.</td><td>UNLIMITED_CLI-ENTS_NOT_TRACKED</td></tr><tr><td>☐</td><td>Die TSE verfügt über eine Beschreibung für die TSE die bei der Produktion eingebracht wurde</td><td>DESCRIPTION_SET</td></tr><tr><td></td><td>ODER</td><td></td></tr><tr><td>☐</td><td>verfügt nicht über eine Beschreibung für die TSE die bei der Produktion eingebracht wurde</td><td>DESCRIPTION_NOT_SET</td></tr><tr><td>☐</td><td>Die Einstellungen der Audit-Funktionalität der Sicherheits-modulanwendung können nach der initialen Einstellung ver-ändert werden.</td><td>AUDIT_MODIFY</td></tr><tr><td>☐</td><td>Die Zeit wird zentral im fernverbundenen Sicherheitsmodul eingestellt</td><td>CENTRAL_TIME</td></tr><tr><td></td><td>ODER</td><td></td></tr><tr><td>☐</td><td>die Zeit wird nicht zentral im fernverbundenen Sicherheits-modul eingestellt</td><td>NO_CENTRAL_TIME</td></tr><tr><td>☐</td><td>Eine neue Version einer bereits zertifizierten TSE wird geprüft und die Beibehaltung der bereits verwendeten Signatur-schlüssel ist geplant.</td><td>RECERT</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 23 -->
 
-35 
+<table><tr><td></td><td>Gegenstand</td><td>Daraus folgende Profile</td></tr><tr><td>☐</td><td>Die TSE wurde bereits nach [BSI TR-03153 1.0.1] zertifiziert, wobei das PKI-Konzept mit dem BSI abgestimmt wurde und eine PKI verwendet wurde, die über eine Zertifizierung nach Teil 1 der [BSI TR-03145] verfügt.</td><td>INTERIM_PKI_RULING</td></tr><tr><td>☐</td><td>ODER</td><td></td></tr><tr><td>☐</td><td>wurde nicht nach [BSI TR-03153 1.0.1] zertifiziert oder verwendet eine PKI die nicht über eine Zertifizierung nach Teil 1 der [BSI TR-03145] verfügt.</td><td>NO_INTERIM_PKI_RU-LING</td></tr><tr><td>☐</td><td>Die TSE kann über eine andere Schnittstelle als die Einheitliche Digitale Schnittstelle gemäß der [BSI TR-03153-1] aktualisiert werden.</td><td>UPDATE_EXTERNAL</td></tr><tr><td>☐</td><td>Bei einer Aktualisierung wird die Log-Nachricht zum Start des Updates erzeugt.</td><td>UPDATE_EXTERNA_LOGGED</td></tr><tr><td>☐</td><td>Bei einer Aktualisierung wird die Log-Nachricht zum Start des Updates nicht erzeugt.</td><td>UPDATE_EXTERNA_NOT_LOGGED</td></tr><tr><td>☐</td><td>Für den Export der abgesicherten Daten, in Form des TAR-Containers, ohne Hilfe des Aufzeichnungssystems, werden zusätzliche Hilfstools benötigt</td><td>EXPORTTOOL</td></tr><tr><td></td><td>ODER</td><td></td></tr><tr><td>☐</td><td>für den Export der abgesicherten Daten, in Form des TAR-Containers, ohne Hilfe des Aufzeichnungssystems, werden keine zusätzlichen Hilfstools benötigt.</td><td>NO_EXPORTTOOL</td></tr><tr><td>☐</td><td>Als Gegenmaßnahmen gegen Angriffe in Bezug auf das Erraten der PUK wird dieser zeitweise gesperrt.</td><td>PUK_BLOCKABLE</td></tr></table>
 
-Module 
+Tabelle 7: ICS - Profile der Eigenschaften der Technischen Sicherheitseinrichtung
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SM_ARCH_01|Prüfung, ob die Technische Sicherheitseinrichtung ge-<br>nau einen eindeutigen Signaturschlüssel besitzt, welcher<br>im Sicherheitsmodul gespeichert ist.|SM_BASIC|PT|
-|SM_ARCH_02|Prüfung, ob jede Technische Sicherheitseinrichtung ge-<br>nau ein Sicherheitsmodul enthält.|SM_BASIC|FP|
-|SM_ARCH_03|Prüfung, ob das Sicherheitsmodul jeder Technischen Si-<br>cherheitseinrichtung aus genau einer Sicherheitsmodu-<br>lanwendung und genau einem Krypto-Kern besteht.|SM_BASIC|FP|
-|SM_ARCH_04|Prüfung, ob die Sicherheitsmodulanwendung des Si-<br>cherheitsmoduls einer Technischen Sicherheitseinrich-<br>tung aus genau einerSMAERS-Einheitbesteht, welche<br>über genau einen eindeutigenTransaktionszählerver-<br>fügt.|SM_BASIC|FP|
-|SM_ARCH_05|Prüfung, ob der Krypto-Kern des Sicherheitsmoduls ei-<br>ner Technischen Sicherheitseinrichtung aus genau einer<br>CSP-Einheitbesteht, welche über genau einenSigna-<br>tur-Schlüssel(inkl. zugehörigem Signaturzähler) ver-<br>fügt.|SM_BASIC|FP|
-|SM_ARCH_06|Prüfung, ob die SMAERS-Einheit einer Technischen Si-<br>cherheitseinrichtung immer eineindeutig der CSP-Ein-<br>heit der jeweiligen Technischen Sicherheitseinrichtung<br>zugeordnet ist und umgekehrt. Insbesondere ist jedem<br>Signaturschlüssel einer CSP-Einheit eines CSPs genau<br>ein Transaktionszähler einer SMAERS-Einheit eines<br>SMAERS zugeordnet und umgekehrt.|SM_BASIC|FP|
-|SM_ARCH_07|Prüfung, ob jedes Aufzeichnungssystem genau einem<br>Signaturschlüssel genau einer CSP-Einheit und genau ei-<br>nem Transaktionszähler genau einer SMAERS-Einheit<br>zugeordnet wird.|SM_BASIC|FP|
-|SM_ARCH_08|Prüfung, ob ein Aufzeichnungssystem immer nur genau<br>einer TSE zugeordnet wird, wenn die CSP-Einheit der<br>TSE mit anderen logischen Einheiten zu einem sicher-<br>heitseinrichtungsübergreifenden CSP zusammengefasst<br>wird.|CSP_ENTITY|PT|
-|SM_ARCH_09|Prüfung, ob zeitnah aufgezeichnet wird, wenn die maxi-<br>male Anzahl an Technische Sicherheitseinrichtungen<br>mit dem (sicherheitseinrichtungsübergreifenden) CSP<br>verbunden ist und jede dieser TSE mit der maximalen<br>Anzahl an Aufzeichnungssystemen und Transaktionen<br>parallel angesprochen wird.|SM_BASIC|PT|
+<table><tr><td></td><td>Gegenstand</td><td>Daraus folgende Profile</td></tr><tr><td>☐</td><td>Die TSE unterstützt die Funktion updateDevice ODER</td><td>II_UPDATEDEVICE</td></tr><tr><td>☐</td><td>unterstützt die Funktion updateDevice nicht.</td><td>II_NO_UPDATEDEVICE</td></tr><tr><td>☐</td><td>Die TSE unterstützt die Funktion getTotalMemory ODER</td><td>II_TOTALMEMORY</td></tr></table>
 
+<!-- page: 24 -->
 
+<table><tr><td></td><td>Gegenstand</td><td>Daraus folgende Profile</td></tr><tr><td>□</td><td>unterstützt die Funktion getTotalMemory nicht.</td><td>II_NO_TOTALMEMORY</td></tr><tr><td>□</td><td>Die TSE unterstützt die Funktion getUsedMemory ODER</td><td>II_USEDMEMORY</td></tr><tr><td>□</td><td>unterstützt die Funktion getUsedMemory nicht.</td><td>II_NO_USEDMEMORY</td></tr><tr><td>□</td><td>Die TSE unterstützt die Funktion getFreeMemory ODER</td><td>II_FREEMEMORY</td></tr><tr><td>□</td><td>unterstützt die Funktion getFreeMemory nicht.</td><td>II_NO_FREEMEMORY</td></tr><tr><td>□</td><td>Die TSE unterstützt die Funktion getDeviceHealth ODER</td><td>II_DEVICEHEALTH</td></tr><tr><td>□</td><td>unterstützt die Funktion getDeviceHealth nicht.</td><td>II_NO_DEVICEHEALTH</td></tr><tr><td>□</td><td>Die TSE unterstützt die Funktion getComponentVersions ODER</td><td>II_GETVERSIONS</td></tr><tr><td>□</td><td>unterstützt die Funktion getComponentVersions nicht.</td><td>II_NO_GETVERSIONS</td></tr><tr><td>□</td><td>Die TSE unterstützt die Funktion getEndOfUsageDate ODER</td><td>II_ENDOFUSAGEDATE</td></tr><tr><td>□</td><td>unterstützt die Funktion getEndOfUsageDate nicht.</td><td>II_NO_ENDOFUSAGEDATE</td></tr><tr><td>□</td><td>Die TSE unterstützt die Funktion updateTime ODER</td><td>II_UPDATETIME</td></tr><tr><td>□</td><td>unterstützt die Funktion updateTime nicht.</td><td>II_NO_UPDATETIME</td></tr><tr><td>□</td><td>Die TSE unterstützt die Funktion getCurrentSeTime ODER</td><td>II_CURRENTTIME</td></tr><tr><td>□</td><td>unterstützt die Funktion getCurrentSeTime nicht.</td><td>II_NO_CURRENTTIME</td></tr><tr><td></td><td>Die TSE unterstützt die Funktion configureLogging ODER</td><td>II_CONFIGLOGGING</td></tr><tr><td>□</td><td>unterstützt die Funktion configureLogging nicht.</td><td>II_NO_CONFIGLOGGING</td></tr><tr><td>□</td><td>Die TSE unterstützt die Funktion deleteLogMessages ODER</td><td>II_DELETELOGS</td></tr><tr><td>□</td><td>unterstützt die Funktion deleteLogMessages nicht.</td><td>II_NO_DELETELOGS</td></tr><tr><td>□</td><td>Die TSE unterstützt die Funktion restoreLogsFromBackup ODER</td><td>II_RESTOREBACKUP</td></tr><tr><td>□</td><td>unterstützt die Funktion restoreLogsFromBackup nicht.</td><td>II_NO_RESTOREBACKUP</td></tr><tr><td>□</td><td>Die TSE unterstützt die Funktion exportFilteredTransactionLogs ODER</td><td>II_EXPORTFILTERED</td></tr><tr><td>□</td><td>unterstützt die Funktion exportFilteredTransactionLogs nicht.</td><td>II_NO_EXPORTFILTERED</td></tr><tr><td>□</td><td>Die TSE unterstützt die Funktion getCurrentNumberOfClients ODER</td><td>II_CURNOCLIENTS</td></tr><tr><td>□</td><td>unterstützt die Funktion getCurrentNumberOfClients nicht.</td><td>II_NO_CURNOCLIENTS</td></tr><tr><td>□</td><td>Die TSE unterstützt die Funktion getMaxNumberOfClients ODER</td><td>II_MAXNOCLIENTS</td></tr><tr><td>□</td><td>unterstützt die Funktion getMaxNumberOfClients nicht.</td><td>II_NO_MAXNOCLIENTS</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 25 -->
 
-36 
+<table><tr><td></td><td>Gegenstand</td><td>Daraus folgende Profile</td></tr><tr><td>☐</td><td>Die TSE unterstützt die Funktion getRegisteredClients ODER</td><td>II_REGISTEREDCLIENTS</td></tr><tr><td>☐</td><td>unterstützt die Funktion getRegisteredClients nicht.</td><td>II_NO_REGISTEREDCLIENTS</td></tr><tr><td>☐</td><td>Die TSE unterstützt die Funktion getCurrentNumberOfTransactions ODER</td><td>II_CURNOTRANSACTIONS</td></tr><tr><td>☐</td><td>unterstützt die Funktion getCurrentNumberOfTransactions nicht.</td><td>II_NO_CURNOTRANSAC-TIONS</td></tr><tr><td>☐</td><td>Die TSE unterstützt die Funktion getMaxNumberOfTransactions ODER</td><td>II_MAXNOTRANSACTIONS</td></tr><tr><td>☐</td><td>unterstützt die Funktion getMaxNumberOfTransactions nicht.</td><td>II_NO_MAXNOTRANSAC-TIONS</td></tr><tr><td>☐</td><td>Die TSE unterstützt die Funktion getTransactionState ODER</td><td>II_TRANSACTIONSTATE</td></tr><tr><td>☐</td><td>unterstützt die Funktion getTransactionState nicht.</td><td>II_NO_TRANSACTIONSTATE</td></tr><tr><td>☐</td><td>Die TSE unterstützt die Funktion getOpenTransactions ODER</td><td>II_OPENTRANSACTIONS</td></tr><tr><td>☐</td><td>unterstützt die Funktion getOpenTransactions nicht.</td><td>II_NO_OPENTRANSAC-TIONS</td></tr><tr><td>☐</td><td>Die TSE unterstützt die Funktion getLastTransactionLogMessage ODER</td><td>II_LASTTRANSLOG</td></tr><tr><td>☐</td><td>unterstützt die Funktion getLastTransactionLogMessage nicht.</td><td>II_NO_LASTTRANSLOG</td></tr><tr><td>☐</td><td>Die TSE unterstützt die Funktion lockTransactionLogging ODER</td><td>II_LOCKTRANSLOGGING</td></tr><tr><td>☐</td><td>unterstützt die Funktion lockTransactionLogging nicht.</td><td>II_NO_LOCKTRANSLOGGING</td></tr><tr><td>☐</td><td>Die TSE unterstützt die Funktion unlockTransactionLogging ODER</td><td>II_UNLOCKTRANSLOGGING</td></tr><tr><td>☐</td><td>unterstützt die Funktion unlockTransactionLogging nicht.</td><td>II_NO_UNLOCKTRANSLOGGING</td></tr></table>
 
-Module 
+Tabelle 8: ICS - Profile der verfügbaren Funktionen der Technischen Sicherheitseinrichtung
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SM_ARCH_10|Prüfung, ob bei Verwendung eines CSP-Light im gesi-<br>cherten Rechenzentrum ein CSP-Light-Cluster verwen-<br>det wird.|CSP_LIGHT|FP|
-|SM_ARCH_11|Prüfung, ob zu jeder Zeit genau eine CSP-Einheit im<br>Cluster als Master den Signaturschlüssel aktiv verwendet<br>und ob die anderen CSP-Einheiten den Signaturzähler<br>des jeweiligen Masters für den Signaturschlüssel syn-<br>chronisieren.|CSP_CLUSTER|FP|
+In Tabelle 9 macht der Antragssteller Angaben zu kryptographischen Algorithmen, die vom Sicherheitsmodul der Technischen Sicherheitseinrichtung bei Absicherungsschritten verwendet werden.
 
+<table><tr><td>Verwendete Kryptofunktionen</td><td>Angaben des Antragstellers</td></tr><tr><td>Signaturverfahren</td><td></td></tr><tr><td>Signaturformat</td><td></td></tr><tr><td>Hashfunktion</td><td></td></tr></table>
 
+<!-- page: 26 -->
 
-Tabelle 21: Prüfung zu der genutzten Architektur des Sicherheitsmoduls 
+<table><tr><td>Verwendete Kryptofunktionen</td><td>Angaben des Antragstellers</td></tr><tr><td>Länge des Hashwertes</td><td></td></tr><tr><td>EC-Domain-Parameter</td><td></td></tr><tr><td>Klasse des Zufallszahlengenerators</td><td></td></tr></table>
 
-## 6.2.2 Prüfungen zur Konkatenation und Signaturerstellung (SM_CON) 
+Tabelle 9: Angaben zu verwendeten Kryptofunktionen für die Absicherungsschritte der TSE
 
-Die folgenden Testfälle prüfen die Konkatenation und Signaturerstellung. Bei den Prüfungen für die Protokollierung von Transaktionen werden bei allen Testfällen Anwendungsdaten bei Beginn und Ende der Transaktion übergeben. 
+In Tabelle 10 macht der Antragssteller Angaben zu verwendeten kryptographischen Algorithmen, der eingesetzten Public-Key-Infrastruktur (PKI) zur Erzeugung der Signatur von Zertifikaten
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SM_CON_01|Prüfung, ob die Protokolldaten korrekt erstellt und die<br>zu signierenden Elemente der Log-Nachricht korrekt<br>konkateniert werden.<br>Der Test betrachtet jeweils die folgende Situation:<br>•<br>eine Transaktion<br>•<br>eineAktualisierung<br>•<br>Aktualisierungerzeugt Absicherung|SM_NOAGG|PT|
-|SM_CON_02|Prüfung, ob die Protokolldaten korrekt erstellt und die<br>zu signierenden Elemente der Log-Nachricht korrekt<br>konkateniert werden.<br>Der Test betrachtet jeweils die folgende Situation:<br>•<br>eine Transaktion<br>•<br>eine Aktualisierung<br>•<br>ohne Absicherung|SM_AGG|PT|
-|SM_CON_03|Prüfung, ob die Protokolldaten korrekt erstellt und die<br>zu signierenden Elemente der Log-Nachricht korrekt<br>konkateniert werden.<br>Der Test betrachtet jeweils die folgende Situation:<br>•<br>eine Transaktion<br>•<br>mehrereAktualisierungen<br>•<br>Aktualisierungerzeugt Absicherung|SM_NOAGG|PT|
+<table><tr><td>Verwendete Kryptofunktionen</td><td>Angaben des Antragstellers</td></tr><tr><td>Signaturverfahren</td><td></td></tr><tr><td>Signaturformate</td><td></td></tr><tr><td>Hashfunktionen</td><td></td></tr><tr><td>Länge der Hashwerte</td><td></td></tr><tr><td>EC-Domain-Parameter</td><td></td></tr></table>
 
+Tabelle 10: Angaben zu verwendeten Kryptofunktionen der PKI
 
+Zusätzliche Angaben:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Gegenstand</td><td>Angaben des Antragstellers</td></tr><tr><td>Größe des für das Speichern von Log-Nachrichten nutzbaren Speichers</td><td></td></tr><tr><td>Anzahl der Transaktions-Log-Nachrichten, die erwartet gespeichert werden können.</td><td></td></tr><tr><td>Methode zur Schätzung der Anzahl der Transaktions-Log-Nachrichten, die erwartet gespeichert werden können.</td><td>Details in gesonderter Dokumentation.Namen und Version (und ggf. Kapitel) der Dokumentation:</td></tr><tr><td>Maximale Anzahl an Lösch-/Schreibzyklen des für Transaktionen nutzbaren Speichers</td><td></td></tr><tr><td>Maximale Größe des Transaktionszählers</td><td></td></tr><tr><td>Maximale Anzahl an Lösch-/Schreibzyklen des Transaktionszählers</td><td></td></tr><tr><td>Maximale Größe des Signaturzählers</td><td></td></tr></table>
 
-37 
+<!-- page: 27 -->
 
-Module 
+<table><tr><td>Gegenstand</td><td>Angaben des Antragstellers</td></tr><tr><td>Maximale Anzahl an Lösch-/Schreibzyklen des Signaturzählers</td><td></td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SM_CON_04|Prüfung, ob die Protokolldaten korrekt erstellt und die<br>zu signierenden Elemente der Log-Nachricht korrekt<br>konkateniert werden.<br>Der Test betrachtet jeweils die folgende Situation:<br>•<br>eine Transaktion<br>•<br>mehrere Aktualisierungen<br>•<br>ohne Absicherung|SM_AGG|PT|
-|SM_CON_05|Prüfung, ob die Protokolldaten korrekt erstellt und die<br>zu signierenden Elemente der Log-Nachricht korrekt<br>konkateniert werden.<br>Der Test betrachtet jeweils die folgende Situation:<br>•<br>eine Transaktion<br>•<br>mehrere Aktualisierungen<br>•<br>Aktualisierung bis eine Absicherungerfolgt|SM_AGG|PT|
-|SM_CON_06|Prüfung, ob die Protokolldaten korrekt erstellt und die<br>zu signierenden Elemente der Log-Nachricht korrekt<br>konkateniert werden.<br>Der Test betrachtet jeweils die folgende Situation:<br>•<br>mehrere Transaktionenparallel, versetzt<br>•<br>eineAktualisierung pro Transaktion<br>•<br>Aktualisierungerzeugt Absicherung|SM_NOAGG<br>SM_MULTI|PT|
-|SM_CON_07|Prüfung, ob die Protokolldaten korrekt erstellt und die<br>zu signierenden Elemente der Log-Nachricht korrekt<br>konkateniert werden.<br>Der Test betrachtet jeweils die folgende Situation:<br>•<br>mehrere Transaktionen parallel, versetzt<br>•<br>eineAktualisierung pro Transaktion<br>•<br>ohne Absicherung|SM_AGG<br>SM_MULTI|PT|
-|SM_CON_08|Prüfung, ob die Protokolldaten korrekt erstellt und die<br>zu signierenden Elemente der Log-Nachricht korrekt<br>konkateniert werden.<br>Der Test betrachtet jeweils die folgende Situation:<br>•<br>mehrere Transaktionen parallel, versetzt<br>•<br>mehrereAktualisierungen pro Transaktion<br>•<br>Aktualisierungerzeugt Absicherung|SM_NOAGG<br>SM_MULTI|PT|
+Tabelle 11: Zusätzliche Angaben zu den Komponenten der Technischen Sicherheitseinrichtung
 
+<table><tr><td>Gegenstand</td><td>Angaben des Antragstellers</td></tr><tr><td>Welches Zeitformat wird in Lognachrichten verwendet (genau eins)?</td><td>□ UTC Time□ Generalized Time□ Unix Time</td></tr><tr><td>Welches Zeitformat kann als Input für die Funktion updateTime verwendet werden, falls diese implementiert ist und die TSE über keinen Mechanismus zum eigenständigen Stellen der Zeit des Sicherheitsmoduls verfügt (mindestens 1)?</td><td>□ UTC Time□ Generalized Time□ Unix Time</td></tr><tr><td>Welcher ist der frühste von der Zeitführung der TSE verarbeitbare Zeitpunkt?</td><td></td></tr><tr><td>Welcher ist der späteste von der Zeitführung der TSE verarbeitbare Zeitpunkt?</td><td></td></tr></table>
 
+Tabelle 12: Zusätzliche Angaben zum verwendeten Zeitformat
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Gegenstand</td><td>Angaben des Antragstellers</td></tr><tr><td>Maximale Anzahl von Aufzeichnungssystemen, die die TSE gleichzeitig zur Absicherung von Transaktionen nutzen können.</td><td></td></tr></table>
 
-38 
+Tabelle 13: Zusätzliche Angaben zu der Anzahl von gleichzeitigen Aufzeichnungssystemen der TSE
 
-Module 
+<table><tr><td>Gegenstand</td><td>Angaben des Antragstellers</td></tr><tr><td>Maximale Anzahl der parallel geöffneten Transaktionen, die das Sicherheitsmodul verwalten kann.</td><td></td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SM_CON09|Prüfung, ob die Protokolldaten korrekt erstellt und die<br>zu signierenden Elemente der Log-Nachricht korrekt<br>konkateniert werden.<br>Der Test betrachtet jeweils die folgende Situation:<br>•<br>mehrere Transaktionen parallel, versetzt<br>•<br>mehrere Aktualisierungen pro Transaktion<br>•<br>ohne Absicherung|SM_AGG<br>SM_MULTI|PT|
-|SM_CON_10|Prüfung, ob die Protokolldaten korrekt erstellt und die<br>zu signierenden Elemente der Log-Nachricht korrekt<br>konkateniert werden.<br>Der Test betrachtet jeweils die folgende Situation:<br>•<br>mehrere Transaktionen parallel, versetzt<br>•<br>mehrere Aktualisierungen pro Transaktion<br>•<br>Aktualisierung bis eine Absicherungerfolgt|SM_AGG<br>SM_MULTI|PT|
-|SM_CON_11|Prüfung, ob die Protokolldaten korrekt erstellt und die<br>zu signierenden Elemente der Log-Nachricht korrekt<br>konkateniert werden, wenn zwischen den verschiede-<br>nen Phasen zur Absicherung von Transaktionen ver-<br>einzelteAktualisierungen der Zeitinnerhalb des Si-<br>cherheitsmoduls stattfinden.<br>Es werden die Absicherungen von mehreren parallelen<br>Transaktionen betrachtet, wobei die Aktualisierungen<br>der Transaktionenohne Absicherungsschritteerfol-<br>gen.|SM_MULTI<br>SM_AGG|PT|
-|SM_CON_12|Prüfung, ob die Protokolldaten korrekt erstellt und die<br>zu signierenden Elemente der Log-Nachricht korrekt<br>konkateniert werden, wenn zwischen den verschiede-<br>nen Phasen zur Absicherung von Transaktionen ver-<br>einzelteAktualisierungen der Zeitinnerhalb des Si-<br>cherheitsmoduls stattfinden.<br>Es werden die Absicherungen von mehreren parallelen<br>Transaktionen betrachtet, wobei die Aktualisierungen<br>der Transaktionenmit Absicherungsschrittenerfol-<br>gen.|SM_MULTI<br>SM_NOAGG|PT|
+Tabelle 14: Zusätzliche Angaben zu der maximalen Anzahl von parallel geöffneten Transaktionen
 
+<!-- page: 28 -->
 
+<table><tr><td>Gegenstand</td><td>Angaben des Antragstellers</td></tr><tr><td>Maximale Anzahl der Technische Sicherheitseinrichtungen, die mit einem Krypto-Kern verbunden sein können, ohne dass mit Performanceeinbußen gerechnet werden muss.</td><td></td></tr></table>
 
-Tabelle 22: Testfälle zur Konkatenation und Signaturerstellung 
+Tabelle 15: Zusätzliche Angaben zu der maximalen Anzahl von parallel genutzten Technische Sicherheitseinrichtungen
 
-## 6.2.3 Prüfungen zur Zeitführung im Sicherheitsmodul (SM_TME) 
+In der nachfolgenden Tabelle macht der Antragssteller weitere Angaben zur TSE. Dort wird auch angezeigt, ob detaillierte Angaben in einer gesonderten Dokumentation zu erfolgen haben.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Gegenstand</td><td>Angaben des Antragstellers</td></tr><tr><td>Benennen Sie Hersteller, Modell, Version und Zertifizierungs-ID(s) der gesamten TSE</td><td></td></tr><tr><td>Benennen Sie Hersteller, Modell und Version des Speichermediums</td><td></td></tr><tr><td>Benennen Sie Hersteller, Modell und Version der Einbindungsschnittstelle</td><td></td></tr><tr><td>Benennen Sie Hersteller, Modell, Version und Zertifizierungs-ID(s) des Krypto-Kerns (CSP)</td><td></td></tr><tr><td>Benennen Sie Hersteller, Modell, Version und Zertifizierungs-ID(s) der Sicherheitsmodulanwendung (SMAERS)</td><td></td></tr></table>
 
-39 
+<!-- page: 29 -->
 
-Module 
+<table><tr><td>Gegenstand</td><td>Angaben des Antragstellers</td></tr><tr><td>Beschreiben Sie welche Längen für Inputs bei den Funktionen authenticateUser, unblockPin, setDescription, updateDevice, restoreLogsFromBackup, registerClient, deregisterClient, startTransaction, updateTransaction, finishTransaction, exportFilteredTransactionLogs unterstützt werden. Listen Sie hier Namen und Version (und ggf. Kapitel) dieser Übersicht.</td><td>Details in gesonderter Dokumentation.Namen und Version (und ggf. Kapitel) der Dokumentation:</td></tr><tr><td>Beschreiben Sie, wie der Fehler ErrorParameterSyntax für jede Funktion provoziert werden kann. Sollte der Fehler nicht provoziert werden können, erläutern Sie warum dies nicht möglich ist. Listen Sie hier Namen und Version (und ggf. Kapitel) dieser Beschreibung.</td><td>Details in gesonderter Dokumentation.Namen und Version (und ggf. Kapitel) der Dokumentation:</td></tr><tr><td>Reichen Sie eine Übersicht ein welche Funktion welche Fehlermeldungen in welchen Situationen werfen kann. Listen Sie hier Namen und Version (und ggf. Kapitel) dieser Übersicht.</td><td>Details in gesonderter DokumentationNamen und Version (und ggf. Kapitel) der Dokumentation:</td></tr><tr><td>Verwendet die TSE neben dem Verfahren zur Berechnung von Prüfwerten, weitere kryptographische Verfahren?</td><td>☐ Ja☐ Nein</td></tr><tr><td>Bei der Verwendung weiterer kryptographischer Verfahren TSE neben der Berechnung von Prüfwerten werden die allgemeinen Empfehlungen der [BSI TR-02102] eingehalten?</td><td>☐ Ja☐ Nein</td></tr><tr><td>Können in den exportierten TAR-Containern noch andere als von der BSI TR-03153-1 definierte Dateien enthalten sein?</td><td>☐ Ja☐ Nein</td></tr><tr><td>Die TSE unterstützt die folgenden Funktionen:</td><td>Details in gesonderter Dokumentation.Namen und Version (und ggf. Kapitel) der Dokumentation:</td></tr><tr><td>Die TSE verfügt über die folgenden Nutzer:</td><td>☐ unauthenticated☐ logger☐ admin☐ timeadmin</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SM_TME_01<br>|Prüfung, ob bei einem Aufruf der Zeitaktualisie-<br>rungsfunktion die Zeit im Sicherheitsmodul aktua-<br>lisiert wird.|SM_BASIC|PT|
-|SM_TME_02<br>|Prüfung, ob das Sicherheitsmodul den Signaturzäh-<br>ler bei mehreren Aktualisierungen der Zeit im Si-<br>cherheitsmodul fortlaufend inkrementiert.|SM_BASIC|PT|
-|SM_TME_03<br>|Prüfung, ob das Sicherheitsmodul bei einer Aktuali-<br>sierung der internen Zeit mit einemfehlerhaften<br>Zeitwert<br>•<br>eine gültige Fehlermeldung auslöst und<br>•<br>den Wert für die interne Zeit nicht aktualisiert<br>Das Format des neuen Zeitwerts ist nicht korrekt.|SM_BASIC<br>NO_TIME_SYNC|NT|
-|SM_TME_04<br>|Prüfung, ob die vom Sicherheitsmodul bereitge-<br>stellteZeit fortlaufendist.<br>Der Test betrachtet jeweils die folgenden Aktionen<br>fürmehrere paralleleTransaktionen:<br>•<br>Starten der Transaktion<br>•<br>mehrere Aktualisierungender Transaktion<br>•<br>Beenden der Transaktion<br>Die Aktionen werden versetzt durchgeführt.|SM_MULTI<br>SM_AGG|PT|
-|SM_TME_05<br>|Prüfung, ob die vom Sicherheitsmodul bereitge-<br>stellteZeit fortlaufendist.<br>Der Test betrachtet jeweils die folgenden Aktionen<br>fürmehrere paralleleTransaktionen:<br>•<br>Starten der Transaktion<br>•<br>mehrere Aktualisierungender Transaktion<br>mit Absicherungsschritt<br>•<br>Beenden der Transaktion<br>Die Aktionen werden versetzt durchgeführt.|SM_MULTI<br>SM_NOAGG|PT|
-|SM_TME_06<br>|Prüfung, ob die vom Sicherheitsmodul bereitge-<br>stellteZeit fortlaufendist.<br>Der Test betrachtet jeweils die folgenden Aktionen:<br>•<br>Initialisierung der Technischen Sicherheitsein-<br>richtung<br>•<br>mehrmalige Aktualisierung der Zeit innerhalb<br>des Sicherheitsmoduls<br>•<br>Protokollierung einer Transaktion, mit einer<br>Aktualisierung mit Absicherungsschritt<br>•<br>Absicherung von Audit-Daten, die vom Sicher-<br>heitsmodul erzeugt wurden<br>Außerbetriebnahme des Sicherheitsmoduls der<br>Technischen Sicherheitseinrichtung|SM_NOAGG|PT|
+<!-- page: 30 -->
 
+<table><tr><td>Gegenstand</td><td>Angaben des Antragstellers</td></tr><tr><td>Die TSE verfügt über mindestens einen weiteren Nutzer - wenn ja, welche?:</td><td>□ Nein□ JaDetails in gesonderter Dokumentation.Namen und Version (und ggf. Kapitel) der Dokumentation:</td></tr><tr><td>Wie lauten die Passwörter/PINs für die verschiedenen Rollen?</td><td>Details in gesonderter Dokumentation.Namen und Version (und ggf. Kapitel) der Dokumentation:</td></tr><tr><td>In welcher Komponente wird der PIN Fehlbedienungszähler geführt?</td><td></td></tr><tr><td>Auf welchen Wert wird der PIN Fehlbedienungszähler gesetzt, wenn eine Authentifizierung erfolgreich war?</td><td></td></tr><tr><td>In welcher Komponente werden für die verschiedenen Nutzer PIN und PUK gespeichert?</td><td></td></tr><tr><td>Welche Gegenmaßnahmen gegen Angriffe in Bezug auf das Erraten der PUK sind implementiert?</td><td>Details in gesonderter Dokumentation.Namen und Version (und ggf. Kapitel) der Dokumentation:</td></tr><tr><td>Unter welchen Bedingungen wird eine Transaktion als verwaist angesehen?</td><td>Details in gesonderter DokumentationNamen und Version (und ggf. Kapitel) der Dokumentation:</td></tr><tr><td>Beschreiben Sie, in welchen Fällen die TSE indefinite length encoding und welchen nicht verwendet und wie diese Zustände durch die Prüfstelle provoziert werden können.</td><td>Details in gesonderter DokumentationNamen und Version (und ggf. Kapitel) der Dokumentation:</td></tr></table>
 
+<!-- page: 31 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Gegenstand</td><td>Angaben des Antragstellers</td></tr><tr><td>restoreLogsFromBackup: Woran werden Logs anderer TSEn erkannt?</td><td>Details in gesonderter DokumentationNamen und Version (und ggf. Kapitel) der Dokumentation:</td></tr><tr><td>Beschreiben Sie, welche Audit Logs von der TSE erzeugt werden. Diese Übersicht muss die genaue Spezifikation (ASN.1-Definition) der Logs enthalten.</td><td>Details in gesonderter DokumentationNamen und Version (und ggf. Kapitel) der Dokumentation:</td></tr><tr><td>Beschreiben Sie, wie sichergestellt wird, dass die TSE nach einer Aktualisierung von einzelnen Komponenten nur in zertifizierter Form verwendet wird.</td><td>Details in gesonderter Dokumentation.Namen und Version (und ggf. Kapitel) der Dokumentation:</td></tr></table>
 
-40 
+Tabelle 16: Weitere Angaben zur TSE
 
-Module 
+# 5.2 Versicherung zu gemachten Angaben
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SM_TME_07<br>|Prüfung, ob die vom Sicherheitsmodul bereitge-<br>stellteZeit fortlaufendist.<br>Der Test betrachtet jeweils die folgenden Aktionen:<br>•<br>Initialisierung der Technischen Sicherheitsein-<br>richtung<br>•<br>mehrmalige Aktualisierung der Zeit innerhalb<br>des Sicherheitsmoduls<br>•<br>Protokollierung einer Transaktion, mit einer<br>Aktualisierung ohne Absicherungsschritt<br>•<br>Absicherung von Audit-Daten, die vom Sicher-<br>heitsmodul erzeugt wurden<br>Außerbetriebnahme des Sicherheitsmoduls der<br>Technischen Sicherheitseinrichtung|SM_AGG|PT|
-|SM_TME_08<br>_Template|Prüfung, ob die vom Sicherheitsmodul bereitge-<br>stellteZeit fortlaufendist.<br>Der Test betrachtet jeweils die folgenden Aktionen:<br>•<br>erfolgreiche Entsperrung der PIN-Eingabe für<br>einen autorisierten Nutzer<br>•<br>erfolgreiche Authentifizierung eines autorisier-<br>ten Nutzers<br>•<br>erfolgreiche Abmeldung eines authentifizierten<br>Nutzers<br>Es werden die Nutzer aus Tabelle 24getestet.|Siehe Tabelle 24|PT|
-|SM_TME_09<br>|Prüfung, ob als Reaktion auf jedes Stellen derZeit-<br>führung einer CSP-Einheitbzw. des CSPs unmit-<br>telbar korrekte System-Log-Nachrichten des Typs<br>updateTime nach [BSI TR-03151-1]erstellt werden<br>und diese mit den jeweiligen privaten Schlüsseln<br>der Technischen Sicherheitseinrichtungen signiert<br>und durch diesegespeichert werden.|SM_BASIC<br>CENTRAL_TIME|PT|
-|SM_TME_10<br>|Prüfung, ob die interne Zeit im Sicherheitsmodul<br>nach einer Phase der Stromlosigkeit der Techni-<br>schen Sicherheitseinrichtung, bei der eine korrekt<br>laufende Zeitführung nicht aufrechterhalten wer-<br>den konnte, mit einem definierten Wert neu startet,<br>-<br>erkennbar macht.|SM_BASIC<br>NO_CENTRAL_TIME|PT|
-|SM_TME_11<br>|Prüfung, ob in allen Aufzeichnungen und Logs, die<br>im Rahmen der Konformitätsprüfung erstellt wur-<br>den, nicht mehr als eines der zulässigen Zeitformate<br>verwendet.|SM_BASIC|PT|
+Der Antragsteller versichert, dass die gemachten Angaben vollständig und wahr sind.
 
+Der Antragsteller versichert zusätzlich, dass die TSE
 
+- keine Funktionalität bereitstellt um zukünftige, aktuelle oder abgeschlossene Aufzeichnungen zu manipulieren oder eine ordnungsgemäße Verarbeitung zu verhindern,
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- und dass das eingereichte Testobjekt funktionell dem finalen Stand einspricht und höchstens ein anderer Formfaktor gewählt wurde.
 
-41 
+Datum / Name / Unterschrift Antragsteller
 
-Module 
+# 5.3 Zustimmung zur Veröffentlichung der Beschränkungen
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SM_TME_12<br>|Prüfung, ob die Zeitführung im Krypto-Kern des Si-<br>cherheitsmoduls erfolgt.|SM_BASIC|FP|
+Der Antragsteller stimmt der Veröffentlichung aller Beschränkungen, insbesondere der Angaben im ICS, der Technischen Sicherheitseinrichtung durch das BSI und das Bundesministerium der Finanzen zu.
 
+Datum / Name / Unterschrift Antragsteller
 
+<!-- page: 32 -->
 
-Tabelle 23: Testfälle zur Zeitführung im Sicherheitsmodul 
+# 6 Module
 
-|ID Suffix|Zu verwendende Nutzer|Profile|
-|---|---|---|
-|_A|Ein Nutzer mit der Rolle logger.|SM_BASIC|
-|_B|Ein Nutzer mit der Rolle admin.|SM_BASIC|
-|_C|Ein Nutzer mit der Rolle timeadmin.|II_UPDATETIME|
+Innerhalb dieser Technischen Richtlinie erfolgt eine Gruppierung von Testfällen durch Module. Hierbei gruppiert ein Modul Testfälle für eine Komponente der Technischen Sicherheitseinrichtung. Die einzelnen Module sind bei Bedarf durch weitere Untermodule strukturiert.
 
+Diese Technische Richtlinie definiert die folgenden Module:
 
+<table><tr><td>Modul</td><td>Komponente</td></tr><tr><td>Storage</td><td>Speichermedium</td></tr><tr><td>Security Module</td><td>Sicherheitsmodul</td></tr><tr><td>Export</td><td>Exportschnittstelle</td></tr><tr><td>Integration Interface</td><td>Einbindungsschnittstelle</td></tr></table>
 
-Tabelle 24: Auf Testfälle SM_TME_08_Template, SM_SIG_08_Template anzuwendende Verfeinerungen 
+Testfälle können Positivtests (PT) oder Negativtests (NT) repräsentieren.
 
-## 6.2.4 Prüfungen zum Signaturzähler im Sicherheitsmodul (SM_SIG) 
+Herstellererklärungen erfordern eine formale Prüfung (FP) der Plausibilität.
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SM_SIG_01|Prüfung, ob das Sicherheitsmodul einen fortlaufenden Sig-<br>naturzähler bereitstellt, für<br>•<br>sequentielle Transaktionen<br>•<br>mit mehreren Aktualisierungen<br>•<br>mit Absicherungsschritten|SM_NOAGG|PT|
-|SM_SIG_02|Prüfung, ob das Sicherheitsmodul einen fortlaufenden Sig-<br>naturzähler bereitstellt, für<br>•<br>sequentielle Transaktionen<br>•<br>mit mehreren Aktualisierungen<br>•<br>ohne Absicherungsschritte|SM_AGG|PT|
-|SM_SIG_03|Prüfung, ob das Sicherheitsmodul einen fortlaufenden Sig-<br>naturzähler bereitstellt, für<br>•<br>mehrere parallele Transaktionen<br>•<br>mit mehreren Aktualisierungen<br>•<br>mit Absicherungsschritten|SM_NOAGG<br>SM_MULTI|PT|
-|SM_SIG_04|Prüfung, ob das Sicherheitsmodul einen fortlaufenden Sig-<br>naturzähler bereitstellt, für<br>•<br>mehrere parallele Transaktionen<br>•<br>mit mehreren Aktualisierungen<br>•<br>ohne Absicherungsschritte|SM_AGG<br>SM_MULTI|PT|
-|SM_SIG_05|Prüfung, ob das Sicherheitsmodul einen Überlauf des Signa-<br>turzählers verhindert und mit Ausgabe eines Fehlers weitere<br>Signaturerstellungen blockiert.|SM_BASIC|PT|
+In den folgenden Unterkapiteln erfolgen Kurzbeschreibungen der Testfälle einzelner Module.
 
+## 6.1 Modul Storage – Speichermedium (STO)
 
+Das Speichermedium der Technischen Sicherheitseinrichtung kann verschieden ausgeprägt/konfiguriert sein. Es kann sich um ein
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- lokales Speichermedium oder
 
-42 
+• fernverbundenes Speichermedium handeln.
 
-Module 
+Beide Ausprägungen durchlaufen grundlegende Basisprüfungen. Bei einem fernverbundenen Speichermedium wird ergänzend die spezifikationskonforme Verwendung eines abgesicherten Kanals für die Kommunikation geprüft.
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SM_SIG_06|Prüfung, ob das Sicherheitsmodul einen fortlaufenden Sig-<br>naturzähler bereitstellt, für die<br>•<br>Initialisierung der Technischen Sicherheitseinrich-<br>tung<br>•<br>mehrmalige Aktualisierung der Zeit innerhalb des Si-<br>cherheitsmoduls<br>•<br>Protokollierung einer Transaktion, mit einmaliger Aktu-<br>alisierung mit Absicherungsschritt<br>•<br>Absicherung vonAudit-Daten, die vom Sicherheitsmo-<br>dul erzeugt wurden<br>•<br>Außerbetriebnahmedes Sicherheitsmoduls der Techni-<br>schen Sicherheitseinrichtung|SM_NOAGG|PT|
-|SM_SIG_07|Prüfung, ob das Sicherheitsmodul einen fortlaufenden Sig-<br>naturzähler bereitstellt, für die<br>•<br>Initialisierung der Technischen Sicherheitseinrichtung<br>•<br>mehrmalige Aktualisierung der Zeit innerhalb des Si-<br>cherheitsmoduls<br>•<br>Protokollierung einer Transaktion, mit einmaliger Aktu-<br>alisierung ohne Absicherungsschritt<br>•<br>Absicherung von Audit-Daten, die vom Sicherheitsmo-<br>dul erzeugt wurden<br>•<br>Außerbetriebnahme des Sicherheitsmoduls der Techni-<br>schen Sicherheitseinrichtung|SM_AGG|PT|
-|SM_SIG_08 <br>_Template|Prüfung, ob das Sicherheitsmodul einen fortlaufenden Sig-<br>naturzähler bereitstellt, für die<br>•<br>erfolgreicheEntsperrung der PIN-Eingabefür einen<br>autorisierten Nutzer<br>•<br>erfolgreicheAuthentifizierungeines autorisierten Nut-<br>zers<br>•<br>erfolgreicheAbmeldungeines authentifizierten Nutzers<br>Es werden die Nutzer aus Tabelle 24getestet.|Siehe Tabelle 24|PT|
+6.1.1 Funktionale Prüfungen von Speichermedien (STO_FUN)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>STO_FUN_01</td><td>Prüfung, ob Log-Nachrichten auf dem Speichermedium gespeichert werden. Der Test betrachtet Absicherungsschritte einer Transaktion mit den Phasen:Start der Transaktioneinmalige Aktualisierung einer TransaktionBeenden der Transaktion</td><td>SM_AGG</td><td>PT</td></tr><tr><td>STO_FUN_02</td><td>Prüfung, ob Log-Nachrichten auf dem Speichermedium gespeichert werden. Der Test betrachtet Absicherungsschritte einer Transaktion mit den Phasen:Start der Transaktioneinmalige Aktualisierung einer Transaktion mit AbsicherungsschrittBeenden der Transaktion</td><td>SM_NOAGG</td><td>PT</td></tr></table>
 
+<!-- page: 33 -->
 
-Tabelle 25: Testfälle für Signaturzähler 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>STO_FUN_03</td><td>Prüfung, ob Log-Nachrichten auf dem Speichermedium gespeichert werden. Der Test betrachtet Absicherungsschritte einer Transaktion mit den Phasen:Start der Transaktionmehrere Aktualisierungen der TransaktionBeenden der Transaktion</td><td>SM_AGG</td><td>PT</td></tr><tr><td>STO_FUN_04</td><td>Prüfung, ob Log-Nachrichten auf dem Speichermedium gespeichert werden. Der Test betrachtet Absicherungsschritte einer Transaktion mit den Phasen:Start der Transaktionmehrere Aktualisierungen der Transaktion mit AbsicherungsschrittBeenden der Transaktion</td><td>SM_NOAGG</td><td>PT</td></tr><tr><td>STO_FUN_05</td><td>Prüfung, ob Log-Nachrichten auf dem Speichermedium gespeichert werden. Der Test betrachtet Absicherungsschritte für mehrere parallele Transaktionen mit den zeitlich versetzten Phasen:Start der Transaktionmehrere Aktualisierungen der TransaktionBeenden der Transaktion</td><td>SM_AGGSM_MULTI</td><td>PT</td></tr><tr><td>STO_FUN_06</td><td>Prüfung, ob Log-Nachrichten auf dem Speichermedium gespeichert werden. Der Test betrachtet Absicherungsschritte für mehrere parallelle Transaktionen mit den zeitlich versetzten Phasen:Start der Transaktionmehrere Aktualisierungen der Transaktion mit AbsicherungsschrittBeenden der Transaktion</td><td>SM_NOAGGSM_MULTI</td><td>PT</td></tr><tr><td>STO_FUN_07</td><td>Prüfung, ob Log-Nachrichten auf dem Speichermedium gespeichert werden. Der Test betrachtet einen Absicherungsschritt nach einer Aktualisierung der Zeitführung innerhalb des Sicherheitsmoduls.</td><td>STORAGE_BASIC</td><td>PT</td></tr><tr><td>STO_FUN_08</td><td>Prüfung, ob Log-Nachrichten auf dem Speichermedium gespeichert werden. Der Test betrachtet Absicherungsschritte, nach mehreren Aktualisierungen der Zeitführung im Sicherheitsmodul, während einer Transaktion.</td><td>STORAGE_BASICII_UPDATETIME</td><td>PT</td></tr><tr><td>STO_FUN_09</td><td>Prüfung, ob Log-Nachrichten auf dem Speichermedium gespeichert werden. Der Test betrachtet den Absicherungsschritt für die Initialisierung der Technischen Sicherheitseinrichtung.</td><td>STORAGE_BASIC</td><td>PT</td></tr><tr><td>STO_FUN_10</td><td>Prüfung, ob Log-Nachrichten auf dem Speichermedium gespeichert werden. Der Test betrachtet den Absicherungsschritt für de Außerbetriebnahme des Sicherheitsmoduls.</td><td>STORAGE_BASIC</td><td>PT</td></tr></table>
 
-## 6.2.5 Prüfungen zur Transaktionsnummer im Sicherheitsmodul (SM_TRA) 
+<!-- page: 34 -->
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SM_TRA_01|Prüfung, ob die Transaktionsnummern fortlaufend und lü-<br>ckenlos sind.<br>Alle Transaktionen verlaufen nacheinander.|SM_BASIC|PT|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>STO_FUN_11</td><td>Prüfung, ob Log-Nachrichten auf dem Speichermedium gespeichert werden. Der Test betrachtet den Absicherungsschritt für Audit-Daten, die vom Sicherheitsmodul erzeugt wurden.</td><td>STORAGE_BASIC</td><td>PT</td></tr></table>
 
+Tabelle 17: Testfälle zur Funktionalität des Speichermediums
 
+# 6.1.2 Prüfungen der Speicherkapazität von Speichermedien (STO_CAP)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>STO_CAP_01</td><td>Prüfen der Speicherkapazität des Speichermediums. Die Prüfung erfolgt auf Grundlage von Herstellerdokumenten.</td><td>STORAGE_BASIC</td><td>FP</td></tr></table>
 
-43 
+Tabelle 18: Prüfungen der Speicherkapazität von Speichermedien
 
-Module 
+# 6.1.3 Prüfungen der Zuverlässigkeit von Speichermedien (STO_REL)
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SM_TRA_02|Prüfung, ob die Transaktionsnummern fortlaufend und lü-<br>ckenlos sind.<br>Die Transaktionen starten nacheinander und ohne Beendi-<br>gung der Transaktionen, bis die maximale Anzahl von offe-<br>nen Transaktionen(siehe ICS)erreicht ist.|SM_MULTI|PT|
-|SM_TRA_03|Prüfung, ob eine Fehlermeldung ausgelöst wird, beim Start<br>einer neuen Transaktion, wenn die maximale Anzahl von pa-<br>rallelen Transaktionen bereits erreicht ist.|SM_BASIC|NT|
-|SM_TRA_04|Prüfung, ob eine Fehlermeldung ausgelöst wird, bei Aktuali-<br>sierung einer Transaktion mit einer Transaktionsnummer<br>für die keine Transaktiongestartet wurde.|SM_BASIC|NT|
-|SM_TRA_05|Prüfung, ob eine Fehlermeldung ausgelöst wird, beiAktuali-<br>sierungeiner Transaktion mit einer Transaktionsnummer,<br>deren zugehörigeTransaktion bereits beendetwurde.|SM_BASIC|NT|
-|SM_TRA_06|Prüfung, ob eine Fehlermeldung ausgelöst wird, beiBeenden<br>einer Transaktion mit einer Transaktionsnummer, deren zu-<br>gehörigeTransaktion bereits beendetwurde.|SM_BASIC|NT|
-|SM_TRA_07|Prüfung, ob ein Überlauf der Transaktionsnummer nicht<br>möglich ist und das Sicherheitsmodul mit einer Fehleraus-<br>gabe weitere Anfragen blockiert.|SM_BASIC|PT|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>STO_REL_01</td><td>Prüfen der Zuverlässigkeit des Speichermediums. Die Prüfung erfolgt auf Grundlage von Herstellerdokumenten.</td><td>STORAGE_BASIC</td><td>FP</td></tr></table>
 
+Tabelle 19: Prüfungen der Zuverlässigkeit von Speichermedien
 
+# 6.1.4 Prüfungen für fernverbundene Speichermedien (STO_REM)
 
-Tabelle 26: Testfälle zur Transaktionsnummer im Sicherheitsmodul 
+Bei der Verwendung eines fernverbundenen Speichermediums sind zusätzlich nachfolgend aufgelistete Prüfungen erforderlich.:
 
-## 6.2.6 Prüfungen zur Kryptographieanwendung im Sicherheitsmodul (SM_KRY) 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>STO_REM_01</td><td>Prüfung, ob die Kommunikation zwischen der Einbindungsschnittstelle und dem fernverbundenen Speichermedium über einen abgesicherten Kanal (Secure Channel) stattfindet. Die Prüfung erfolgt auf Grundlage einer Herstellerdokumentation.</td><td>STORAGE_REMOTE</td><td>FP</td></tr></table>
 
-Prüfungen, ob das Sicherheitsmodul die Vorgaben der [BSI TR-03116-5] erfüllt. 
+Tabelle 20: Prüfungen für fernverbundene Speichermedien
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SM_KRY_01|Prüfung, ob die kryptographischen Angaben aus der Herstel-<br>lererklärung und dem ICS den Vorgaben der [BSI TR-03116-<br>5] entsprechen bzgl.:<br>•<br>Signaturverfahren,<br>•<br>Signaturformat,<br>•<br>Verwendung elliptischer Kurven,<br>•<br>Schlüssellänge<br>•<br>Hashfunktion,<br>•<br>Hashwertlänge,<br>•<br>EC-Domainparameter,<br>•<br>Klasse des Zufallzahlengenerators.|SM_BASIC|FP|
-|SM_KRY_02|Prüfung des Signaturverfahrens der Aufzeichnung durch ex-<br>terne Verifizierung der Signatur mit dem angegebenen Sig-<br>naturverfahren.|SM_BASIC|PT|
-|SM_KRY_03|Prüfung der Seriennummer der TSE durch externe<br>Hashwertbildung über den öffentlichen Schlüssel dessen zu-<br>gehöriger private Schlüssel für die Absicherung von Transak-<br>tions-Log-Nachrichten verwendet wird.|SM_BASIC|PT|
+# 6.2 Modul Security Module – Sicherheitsmodul (SM)
 
+Dieses Modul enthält Prüfungen des Sicherheitsmoduls der Technischen Sicherheitseinrichtung.
 
+## 6.2.1 Prüfung zu der genutzten Architektur des Sicherheitsmoduls (SM_ARCH)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Die folgenden zusätzlichen Prüfungen MÜSSEN von der Prüfstelle durchgeführt werden:
 
-44 
+<!-- page: 35 -->
 
-Module 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SM_ARCH_01</td><td>Prüfung, ob die Technische Sicherheitseinrichtung genau einen eindeutigen Signaturschlüssel besitzt, welcher im Sicherheitsmodul gespeichert ist.</td><td>SM_BASIC</td><td>PT</td></tr><tr><td>SM_ARCH_02</td><td>Prüfung, ob jede Technische Sicherheitseinrichtung genau ein Sicherheitsmodul enthält.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>SM_ARCH_03</td><td>Prüfung, ob das Sicherheitsmodul jeder Technischen Sicherheitseinrichtung aus genau einer Sicherheitsmodulanwendung und genau einem Krypto-Kern besteht.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>SM_ARCH_04</td><td>Prüfung, ob die Sicherheitsmodulanwendung des Sicherheitsmoduls einer Technischen Sicherheitseinrichtung aus genau einer SMAERS-Einheit besteht, welche über genau einen eindeutigen Transaktionszähler verfügt.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>SM_ARCH_05</td><td>Prüfung, ob der Krypto-Kern des Sicherheitsmoduls einer Technischen Sicherheitseinrichtung aus genau einer CSP-Einheit besteht, welche über genau einen Signatur-Schlüssel (inkl. zugehörigem Signaturzähler) verfügt.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>SM_ARCH_06</td><td>Prüfung, ob die SMAERS-Einheit einer Technischen Sicherheitseinrichtung immer eineindeutig der CSP-Einheit der jeweiligen Technischen Sicherheitseinrichtung zugeordnet ist und umgekehrt. Insbesondere ist jedem Signaturschlüssel einer CSP-Einheit eines CSPs genau ein Transaktionszähler einer SMAERS-Einheit eines SMAERS zugeordnet und umgekehrt.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>SM_ARCH_07</td><td>Prüfung, ob jedes Aufzeichnungssystem genau einem Signaturschlüssel genau einer CSP-Einheit und genau einem Transaktionszähler genau einer SMAERS-Einheit zugeordnet wird.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>SM_ARCH_08</td><td>Prüfung, ob ein Aufzeichnungssystem immer nur genau einer TSE zugeordnet wird, wenn die CSP-Einheit der TSE mit anderen logischen Einheiten zu einem sicherheitseinrichtungsübergreifenden CSP zusammengefasst wird.</td><td>CSP_ENTITY</td><td>PT</td></tr><tr><td>SM_ARCH_09</td><td>Prüfung, ob zeitnah aufgezeichnet wird, wenn die maximale Anzahl an Technische Sicherheitseinrichtungen mit dem (sicherheitseinrichtungsübergreifenden) CSP verbunden ist und jede dieser TSE mit der maximalen Anzahl an Aufzeichnungssystemen und Transaktionen parallel angesprochen wird.</td><td>SM_BASIC</td><td>PT</td></tr></table>
 
-Tabelle 27: Testfälle der Kryptographieanwendung des Sicherheitsmoduls 
+<!-- page: 36 -->
 
-## 6.2.7 Prüfungen der Public-Key-Infrastruktur von Sicherheitsmodulen (SM_PKI) 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SM_ARCH_10</td><td>Prüfung, ob bei Verwendung eines CSP-Light im gesicherten Rechenzentrum ein CSP-Light-Cluster verwendet wird.</td><td>CSP_LIGHT</td><td>FP</td></tr><tr><td>SM_ARCH_11</td><td>Prüfung, ob zu jeder Zeit genau eine CSP-Einheit im Cluster als Master den Signaturschlüssel aktiv verwendet und ob die anderen CSP-Einheiten den Signaturzähler des jeweiligen Masters für den Signaturschlüssel synchronisieren.</td><td>CSP_CLUSTER</td><td>FP</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SM_PKI_01|Prüfung, ob die Zertifikate der gesamten Zertifikatskette<br>(einschließlich des Vertrauensankers) der TSE von einer<br>Public Key Infrastruktur ausgestellt werden, welche über<br>eine gültige Zertifizierung nach Teil 5 der Technischen<br>Richtlinie[BSI TR-03145]verfügt.|NO_INTE-<br>RIM_PKI_RULING|PT|
-|SM_PKI_02|Prüfung, ob die verwendeten Zertifikate aus dem Sicher-<br>heitsmodul den Vorgaben der [BSI TR-03116-5] entsprechen<br>bzgl.:<br>•<br>Signaturverfahren,<br>•<br>Verwendung elliptischer Kurven,<br>•<br>Schlüssellänge,<br>•<br>Hashfunktion,<br>•<br>Hashwertlänge,<br>•<br>EC-Domainparameter.|SM_BASIC|FP|
-|SM_PKI_03|Prüfung der Zertifikate durch externe Verifizierung bzgl.:<br>•<br>Aussteller (Issuer) ist korrekt,<br>•<br>Zertifikatskette bis zur Root-CA ist korrekt,<br>•<br>Gültigkeit (Validity) ist plausibel,<br>•<br>Zertifikat ist nicht zurückgezogen (Revocation List),<br>•<br>Signaturverfahren korrekt,<br>•<br>Signatur valide.|SM_BASIC|PT|
-|SM_PKI_04|Prüfung, ob der Hersteller eineschlüssigeAnleitung bereit-<br>stellt, wie über den Verzeichnisdienst Zertifikate von Techni-<br>schen Sicherheitseinrichtungen gesucht und heruntergeladen<br>werden können.|DIRECTORY_SER-<br>VICES|FP|
-|SM_PKI_05|Prüfung, ob der Hersteller einekorrekteAnleitung bereit-<br>stellt, wie über den Verzeichnisdienst Zertifikaten von Tech-<br>nischen Sicherheitseinrichtungen gesucht und heruntergela-<br>den werden können. Insbesondere wird geprüft, ob Techni-<br>schen Sicherheitseinrichtungen über ihre Seriennummern<br>gesucht werden können.|DIRECTORY_SER-<br>VICES|PT|
-|SM_PKI_06|Prüfung, ob dieAnforderung und Empfehlungenim Rah-<br>men der PKI-Übergangsregelung an den Verzeichnisdienst<br>eingehalten werden.|INTERIM_PKI_RU-<br>LING|FP|
-|SM_PKI_07|Prüfung, ob dieVoraussetzungenfür die Inanspruchnahme<br>der PKI-Übergangsregelungvorliegen.|INTERIM_PKI_RU-<br>LING|FP|
+Tabelle 21: Prüfung zu der genutzten Architektur des Sicherheitsmoduls
 
+# 6.2.2 Prüfungen zur Konkatenation und Signaturerstellung (SM_CON)
 
+Die folgenden Testfälle prüfen die Konkatenation und Signaturerstellung. Bei den Prüfungen für die Protokollierung von Transaktionen werden bei allen Testfällen Anwendungsdaten bei Beginn und Ende der Transaktion übergeben.
 
-Tabelle 28: Testfälle der Public-Key-Infrastruktur von Sicherheitsmodulen 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SM_CON_01</td><td>Prüfung, ob die Protokolldaten korrekt erstellt und die zu signierenden Elemente der Log-Nachricht korrekt konkateniert werden.Der Test betrachtet jeweils die folgende Situation:eine Transaktioneine AktualisierungAktualisierung erzeugt Absicherung</td><td>SM_NOAGG</td><td>PT</td></tr><tr><td>SM_CON_02</td><td>Prüfung, ob die Protokolldaten korrekt erstellt und die zu signierenden Elemente der Log-Nachricht korrekt konkateniert werden. Der Test betrachtet jeweils die folgende Situation:eine Transaktioneine Aktualisierungohne Absicherung</td><td>SM_AGG</td><td>PT</td></tr><tr><td>SM_CON_03</td><td>Prüfung, ob die Protokolldaten korrekt erstellt und die zu signierenden Elemente der Log-Nachricht korrekt konkateniert werden.Der Test betrachtet jeweils die folgende Situation:eine Transaktionmehrere AktualisierungenAktualisierung erzeugt Absicherung</td><td>SM_NOAGG</td><td>PT</td></tr></table>
 
-## 6.2.8 Prüfungen für fernverbundene Sicherheitsmodule (SM_REM) 
+<!-- page: 37 -->
 
-Dieses Modul enthält Prüfungen für fernverbundene Sicherheitsmodule. 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SM_CON_04</td><td>Prüfung, ob die Protokolldaten korrekt erstellt und die zu signierenden Elemente der Log-Nachricht korrekt konkateniert werden.Der Test betrachtet jeweils die folgende Situation:eine Transaktionmehrere Aktualisierungenohne Absicherung</td><td>SM_AGG</td><td>PT</td></tr><tr><td>SM_CON_05</td><td>Prüfung, ob die Protokolldaten korrekt erstellt und die zu signierenden Elemente der Log-Nachricht korrekt konkateniert werden. Der Test betrachtet jeweils die folgende Situation:eine Transaktionmehrere AktualisierungenAktualisierung bis eine Absicherung erfolgt</td><td>SM_AGG</td><td>PT</td></tr><tr><td>SM_CON_06</td><td>Prüfung, ob die Protokolldaten korrekt erstellt und die zu signierenden Elemente der Log-Nachricht korrekt konkateniert werden.Der Test betrachtet jeweils die folgende Situation:mehrere Transaktionen parallel, versetzteine Aktualisierung pro TransaktionAktualisierung erzeugt Absicherung</td><td>SM_NOAGG SM_MULTI</td><td>PT</td></tr><tr><td>SM_CON_07</td><td>Prüfung, ob die Protokolldaten korrekt erstellt und die zu signierenden Elemente der Log-Nachricht korrekt konkateniert werden. Der Test betrachtet jeweils die folgende Situation:mehrere Transaktionen parallel, versetzteine Aktualisierung pro Transaktionohne Absicherung</td><td>SM_AGG SM_MULTI</td><td>PT</td></tr><tr><td>SM_CON_08</td><td>Prüfung, ob die Protokolldaten korrekt erstellt und die zu signierenden Elemente der Log-Nachricht korrekt konkateniert werden.Der Test betrachtet jeweils die folgende Situation:mehrere Transaktionen parallel, versetztmehrere Aktualisierungen pro TransaktionAktualisierung erzeugt Absicherung</td><td>SM_NOAGG SM_MULTI</td><td>PT</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 38 -->
 
-45 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SM_CON09</td><td>Prüfung, ob die Protokolldaten korrekt erstellt und die zu signierenden Elemente der Log-Nachricht korrekt konkateniert werden.Der Test betrachtet jeweils die folgende Situation:mehrere Transaktionen parallel, versetzte mehrere Aktualisierungen pro Transaktionohne Absicherung</td><td>SM_AGGSM_MULTI</td><td>PT</td></tr><tr><td>SM_CON_10</td><td>Prüfung, ob die Protokolldaten korrekt erstellt und die zu signierenden Elemente der Log-Nachricht korrekt konkateniert werden. Der Test betrachtet jeweils die folgende Situation:mehrere Transaktionen parallel, versetzte mehrere Aktualisierungen pro Transaktion Aktualisierung bis eine Absicherung erfolgt</td><td>SM_AGGSM_MULTI</td><td>PT</td></tr><tr><td>SM_CON_11</td><td>Prüfung, ob die Protokolldaten korrekt erstellt und die zu signierenden Elemente der Log-Nachricht korrekt konkateniert werden, wenn zwischen den verschiedenen Phasen zur Absicherung von Transaktionen vereinzelte Aktualisierungen der Zeit innerhalb des Sicherheitsmoduls stattfinden.Es werden die Absicherungen von mehreren parallelen Transaktionen betrachtet, wobei die Aktualisierungen der Transaktionen ohne Absicherungsschritte erfolgen.</td><td>SM_MULTI SM_AGG</td><td>PT</td></tr><tr><td>SM_CON_12</td><td>Prüfung, ob die Protokolldaten korrekt erstellt und die zu signierenden Elemente der Log-Nachricht korrekt konkateniert werden, wenn zwischen den verschiedenen Phasen zur Absicherung von Transaktionen vereinzelte Aktualisierungen der Zeit innerhalb des Sicherheitsmoduls stattfinden.Es werden die Absicherungen von mehreren parallelen Transaktionen betrachtet, wobei die Aktualisierungen der Transaktionen mit Absicherungsschritten erfolgen.</td><td>SM_MULTI SM_NOAGG</td><td>PT</td></tr></table>
 
-Module 
+Tabelle 22: Testfälle zur Konkatenation und Signaturerstellung
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SM_REM_01|Prüfung, ob die Kommunikation zwischen der jeweiligen<br>Einbindungsschnittstelle und dem Sicherheitsmodul über ei-<br>nen abgesicherten Kanal(Secure Channel)erfolgt.|SM_REMOTE|FP|
+# 6.2.3 Prüfungen zur Zeitführung im Sicherheitsmodul (SM_TME)
 
+<!-- page: 39 -->
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SM_TME_01</td><td>Prüfung, ob bei einem Aufruf der Zeitaktualisierungsfunktion die Zeit im Sicherheitsmodul aktualisiert wird.</td><td>SM_BASIC</td><td>PT</td></tr><tr><td>SM_TME_02</td><td>Prüfung, ob das Sicherheitsmodul den Signaturzähler bei mehreren Aktualisierungen der Zeit im Sicherheitsmodul fortlaufend inkrementiert.</td><td>SM_BASIC</td><td>PT</td></tr><tr><td>SM_TME_03</td><td>Prüfung, ob das Sicherheitsmodul bei einer Aktualisierung der internen Zeit mit einem fehlerhaften Zeitwerteine gültige Fehlermeldung auslöst undden Wert für die interne Zeit nicht aktualisiert Das Format des neuen Zeitwerts ist nicht korrekt.</td><td>SM_BASICNO_TIME_SYNC</td><td>NT</td></tr><tr><td>SM_TME_04</td><td>Prüfung, ob die vom Sicherheitsmodul bereitgestellte Zeit fortlaufend ist.Der Test betrachtet jeweils die folgenden Aktionen für mehrere parallele Transaktionen:Starten der Transaktionmehrere Aktualisierungen der TransaktionBeenden der TransaktionDie Aktionen werden versetzt durchgeführt.</td><td>SM_MULTISM_AGG</td><td>PT</td></tr><tr><td>SM_TME_05</td><td>Prüfung, ob die vom Sicherheitsmodul bereitgestellte Zeit fortlaufend ist.Der Test betrachtet jeweils die folgenden Aktionen fur mehrere parallele Transaktionen:Starten der Transaktionmehrere Aktualisierungen der Transaktion mit AbsicherungsschrittBeenden der TransaktionDie Aktionen werden versetzt durchgeführt.</td><td>SM_MULTISM_NOAGG</td><td>PT</td></tr><tr><td>SM_TME_06</td><td>Prüfung, ob die vom Sicherheitsmodul bereitgestellte Zeit fortlaufend ist.Der Test betrachtet jeweils die folgenden Aktionen:Initialisierung der Technischen Sicherheitseinrichtungmehrmalige Aktualisierung der Zeit innerhalb des SicherheitsmodulsProtokollierung einer Transaktion, mit einer Aktualisierung mit AbsicherungsschrittAbsicherung von Audit-Daten, die vom Sicherheitsmodul erzeugt wurdenAußerbetriebnahme des Sicherheitsmoduls der Technischen Sicherheitseinrichtung</td><td>SM_NOAGG</td><td>PT</td></tr></table>
 
-Tabelle 29: Testfälle für fernverbundene Sicherheitsmodule 
+<!-- page: 40 -->
 
-## 6.2.9 Prüfungen für die Sicherheitsmodulanwendung (SM_LOG) 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SM_TME_07</td><td>Prüfung, ob die vom Sicherheitsmodul bereitgestellte Zeit fortlaufend ist.Der Test betrachtet jeweils die folgenden Aktionen:Initialisierung der Technischen Sicherheitseinrichtungmehrmalige Aktualisierung der Zeit innerhalb des SicherheitsmodulsProtokollierung einer Transaktion, mit einer Aktualisierung ohne AbsicherungsschrittAbsicherung von Audit-Daten, die vom Sicherheitsmodul erzeugt wurdenAußerbetriebnahme des Sicherheitsmoduls der Technischen Sicherheitseinrichtung</td><td>SM_AGG</td><td>PT</td></tr><tr><td>SM_TME_08_Template</td><td>Prüfung, ob die vom Sicherheitsmodul bereitgestellte Zeit fortlaufend ist.Der Test betrachtet jeweils die folgenden Aktionen:erfolgreiche Entsperrung der PIN-Eingabe für einen autorisierten Nutzererfolgreiche Authentifizierung eines autorisierten Nutzerserfolgreiche Abmeldung eines authentifizierten NutzersEs werden die Nutzer aus Tabelle 24 getestet.</td><td>Siehe Tabelle 24</td><td>PT</td></tr><tr><td>SM_TME_09</td><td>Prüfung, ob als Reaktion auf jedes Stellen der Zeitführung einer CSP-Einheit bzw. des CSPs unmittelbar korrekte System-Log-Nachrichten des Typs updateTime nach [BSI TR-03151-1]erstellt werden und diese mit den jeweiligen privaten Schlüsseln der Technischen Sicherheitseinrichtungen signiert und durch diese gespeichert werden.</td><td>SM_BASIC CENTRAL_TIME</td><td>PT</td></tr><tr><td>SM_TME_10</td><td>Prüfung, ob die interne Zeit im Sicherheitsmodul nach einer Phase der Stromlosigkeit der Technischen Sicherheitseinrichtung, bei der eine korrekt laufende Zeitführung nicht aufrechterhalten werden konnte, mit einem definierten Wert neu startet, welcher eine „Nicht-Stellung“ der Uhrzeit eindeutig erkennbar macht.</td><td>SM_BASIC NO_CENTRAL_TIME</td><td>PT</td></tr><tr><td>SM_TME_11</td><td>Prüfung, ob in allen Aufzeichnungen und Logs, die im Rahmen der Konformitätsprüfung erstellt wurden, nicht mehr als eines der zulässigen Zeitformate verwendet.</td><td>SM_BASIC</td><td>PT</td></tr></table>
 
-Dieses Modul enthält Prüfungen für die Sicherheitsmodulanwendung. 
+<!-- page: 41 -->
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SM_LOG_01|Prüfung, ob die Datenfelder/Elemente role, authentication-<br>Result und remainingRetries korrekt in der Log-Nachricht<br>befüllt sind, wenn eine (produktspezifische)Anmeldung des<br>Administrators der Sicherheitsmodulanwendung(smaad-<br>min) an der Sicherheitsmodulanwendung (SMAERS)erfolg-<br>reichist.|SMAADMIN_AVAIL-<br>ABLE|PT|
-|SM_LOG_02|Prüfung, ob die Datenfelder/Elemente role, authentication-<br>Result und remainingRetries korrekt in der Log-Nachricht<br>befüllt sind, wenn eine (produktspezifische)Anmeldung des<br>Administrators der Sicherheitsmodulanwendung(smaad-<br>min) an der Sicherheitsmodulanwendung (SMAERS)fehl-<br>schlägt.|SMAADMIN_AVAIL-<br>ABLE|NT|
-|SM_LOG_03|Prüfung, ob die Log-Nachricht, die erstellt wird, wenn die Si-<br>cherheitsmodulanwendung die Audit-Funktionalität startet,<br>als eventData eine leere ASN.1-Sequenz enthält.|SM_BASIC|PT|
-|SM_LOG_04|Prüfung, ob die Log-Nachricht, die erstellt wird, wenn die Si-<br>cherheitsmodulanwendung beim Vorherrschen von Fehlern<br>in einen sicheren Zustandeintritt, die korrekte Zeit enthält,<br>wenn diese Log-Nachrichtnichtbeim Auftreten des Events<br>erstellt wird.|SM_BASIC|PT|
-|SM_LOG_05|Prüfung, ob die Log-Nachricht, die erstellt wird, wenn die Si-<br>cherheitsmodulanwendung beim Vorherrschen von Fehlern<br>in einen sicheren Zustand eintritt, die korrekte Zeit enthält,<br>wenn diese Log-Nachricht beim Auftreten des Events erstellt<br>wird.|SM_BASIC|PT|
-|SM_LOG_06|Prüfung, ob die Log-Nachricht, die erstellt wird, wenn dersi-<br>chere Zustand verlassenwird, als eventData eine leere<br>ASN.1-Sequenz enthält.|SM_BASIC|PT|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SM_TME_12</td><td>Prüfung, ob die Zeitführung im Krypto-Kern des Sicherheitsmoduls erfolgt.</td><td>SM_BASIC</td><td>FP</td></tr></table>
 
+Tabelle 23: Testfälle zur Zeitführung im Sicherheitsmodul
 
+<table><tr><td>ID Suffix</td><td>Zu verwendende Nutzer</td><td>Profile</td></tr><tr><td>_A</td><td>Ein Nutzer mit der Rolle logger.</td><td>SM_BASIC</td></tr><tr><td>_B</td><td>Ein Nutzer mit der Rolle admin.</td><td>SM_BASIC</td></tr><tr><td>_C</td><td>Ein Nutzer mit der Rolle timeadmin.</td><td>II_UPDATETIME</td></tr></table>
 
-Tabelle 30: Testfälle für die Sicherheitsmodulanwendung 
+Tabelle 24: Auf Testfälle SM_TME_08_Template, SM_SIG_08_Template anzuwendende Verfeinerungen
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# 6.2.4 Prüfungen zum Signaturzähler im Sicherheitsmodul (SM_SIG)
 
-46 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SM_SIG_01</td><td>Prüfung, ob das Sicherheitsmodul einen fortlaufenden Signaturzähler bereitstellt, fürsequentielle Transaktionenmit mehreren Aktualisierungenmit Absicherungsschritten</td><td>SM_NOAGG</td><td>PT</td></tr><tr><td>SM_SIG_02</td><td>Prüfung, ob das Sicherheitsmodul einen fortlaufenden Signaturzähler bereitstellt, fürsequentielle Transaktionenmit mehrerer Aktualisierungenohne Absicherungsschritte</td><td>SM_AGG</td><td>PT</td></tr><tr><td>SM_SIG_03</td><td>Prüfung, ob das Sicherheitsmodul einen fortlaufenden Signaturzähler bereitstellt, fürmehrere parallele Transaktionenmit mehreren Aktualisierungenmit Absicherungsschritten</td><td>SM_NOAGGSM_MULTI</td><td>PT</td></tr><tr><td>SM_SIG_04</td><td>Prüfung, ob das Sicherheitsmodul einen fortlaufenden Signaturzähler bereitstellt, fürmehrere parallele Transaktionen mit mehreren Aktualisierungenohne Absicherungsschritte</td><td>SM_AGGSM_MULTI</td><td>PT</td></tr><tr><td>SM_SIG_05</td><td>Prüfung, ob das Sicherheitsmodul einen Überlauf des Signaturzählers verhindert und mit Ausgabe eines Fehlers weitere Signaturerstellungen blockiert.</td><td>SM_BASIC</td><td>PT</td></tr></table>
 
-Module 
+<!-- page: 42 -->
 
-## 6.2.10 Deaktivierung des Sicherheitsmoduls (SM_AUD) 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SM_SIG_06</td><td>Prüfung, ob das Sicherheitsmodul einen fortlaufenden Signaturzähler bereitstellt, für dieInitialisierung der Technischen Sicherheitseinrichtungmehrmalige Aktualisierung der Zeit innerhalb des SicherheitsmodulsProtokollierung einer Transaktion, mit einmaliger Aktualisierung mit AbsicherungsschrittAbsicherung von Audit-Daten, die vom Sicherheitsmodul erzeugt wurdenAußerbetriebnahme des Sicherheitsmoduls der Technischen Sicherheitseinrichtung</td><td>SM_NOAGG</td><td>PT</td></tr><tr><td>SM_SIG_07</td><td>Prüfung, ob das Sicherheitsmodul einen fortlaufenden Signaturzähler bereitstellt, für dieInitialisierung der Technischen Sicherheitseinrichtungmehrmalige Aktualisierung der Zeit innerhalb des SicherheitsmodulsProtokollierung einer Transaktion, mit einmaliger Aktualisierung ohne AbsicherungsschrittAbsicherung von Audit-Daten, die vom Sicherheitsmodul erzeugt wurdenAußerbetriebnahme des Sicherheitsmoduls der Technischen Sicherheitseinrichtung</td><td>SM_AGG</td><td>PT</td></tr><tr><td>SM_SIG_08_Template</td><td>Prüfung, ob das Sicherheitsmodul einen fortlaufenden Signaturzähler bereitstellt, für dieerfolgreiche Entsperrung der PIN-Eingabe für einen autorisierten Nutzererfolgreiche Authentifizierung eines autorisierten Nutzerserfolgreiche Abmeldung eines authentifizierten Nutzers Es werden die Nutzer aus Tabelle 24 getestet.</td><td>Siehe Tabelle 24</td><td>PT</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SM_AUD_01|Prüfung, ob das Sicherheitsmodul deaktiviert wird, wenn die<br>Einstellungen derAudit-Funktionalitätder Sicherheitsmo-<br>dulanwendung nach der initialen Einstellungverändert<br>werden.|AUDIT_MODIFY|PT|
-|SM_AUD_02|Prüfung, ob beiStoppen der Audit-Funktionalitätin der Si-<br>cherheitsmodulanwendung eine permanente Deaktivierung<br>des Sicherheitsmoduls erfolgt. Prüfung, ob diese permanente<br>Deaktivierung durch ein System-Log des Typs disab-<br>leSecureElementquittiert wird.|SM_BASIC|PT|
+Tabelle 25: Testfälle für Signaturzähler
 
+## 6.2.5 Prüfungen zur Transaktionsnummer im Sicherheitsmodul (SM_TRA)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SM_TRA_01</td><td>Prüfung, ob die Transaktionsnummern fortlaufend und lückenlos sind.Alle Transaktionen verlaufen nacheinander.</td><td>SM_BASIC</td><td>PT</td></tr></table>
 
-Tabelle 31: Testfälle zur Deaktivierung des Sicherheitsmoduls 
+<!-- page: 43 -->
 
-## 6.3 Modul Integration Interface – Einbindungsschnittstelle 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SM_TRA_02</td><td>Prüfung, ob die Transaktionsnummern fortlaufend und lückenlos sind.Die Transaktionen starten nacheinander und ohne Beendigung der Transaktionen, bis die maximale Anzahl von offenen Transaktionen (siehe ICS) erreicht ist.</td><td>SM_MULTI</td><td>PT</td></tr><tr><td>SM_TRA_03</td><td>Prüfung, ob eine Fehlermeldung ausgelöst wird, beim Start einer neuen Transaktion, wenn die maximale Anzahl von parallelen Transaktionen bereits erreicht ist.</td><td>SM_BASIC</td><td>NT</td></tr><tr><td>SM_TRA_04</td><td>Prüfung, ob eine Fehlermeldung ausgelöst wird, bei Aktualisierung einer Transaktion mit einer Transaktionsnummer für die keine Transaktion gestartet wurde.</td><td>SM_BASIC</td><td>NT</td></tr><tr><td>SM_TRA_05</td><td>Prüfung, ob eine Fehlermeldung ausgelöst wird, bei Aktualisierung einer Transaktion mit einer Transaktionsnummer, deren zugehörige Transaktion bereits beendet wurde.</td><td>SM_BASIC</td><td>NT</td></tr><tr><td>SM_TRA_06</td><td>Prüfung, ob eine Fehlermeldung ausgelöst wird, bei Beenden einer Transaktion mit einer Transaktionsnummer, deren zugehörige Transaktion bereits beendet wurde.</td><td>SM_BASIC</td><td>NT</td></tr></table>
 
-Alle Einbindungsschnittstellen müssen alle verpflichtenden Funktionen der Einheitlichen Digitalen Schnittstelle gemäß der [BSI TR-03153-1] mit allen in der [BSI TR-03151-1] definierten Schnittstelleneigenschaften unterstützen. Daher müssen für alle Implementierungen der Einbindungsschnittstelle die nachfolgenden Basisprüfungen durchgeführt werden (s. Kapitel 6.3.1) 
+Tabelle 26: Testfälle zur Transaktionsnummer im Sicherheitsmodul
 
-Die Einbindungsschnittstelle muss in mindestens einer Implementierung der Einbindungsschnittstelle nach [BSI TR-03151-2] vorliegen. Für diese Schnittstellen müssen zusätzlich geführt werden (s. Kapitel 6.3.2). 
+# 6.2.6 Prüfungen zur Kryptographieanwendung im Sicherheitsmodul (SM_KRY)
 
-Die Einbindungsschnittstelle kann zusätzlich, sofern konform zu den Vorgaben der [BSI TR-03151-1], als von der [BSI TR-03151-2] abweichende Implementierung vorliegen. 
+Prüfungen, ob das Sicherheitsmodul die Vorgaben der [BSI TR-03116-5] erfüllt.
 
-Die Einbindungsschnittstelle kann zusätzlich weitere Funktionalitäten bereitstellen, die nicht in der [BSI TR03151-1 (s. Kapitel 6.3.3). 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SM_KRY_01</td><td>Prüfung, ob die kryptographischen Angaben aus der Herstellererklärung und dem ICS den Vorgaben der [BSI TR-03116-5] entsprechen bzgl.:Signaturverfahren,Signaturformat,Verwendung elliptischer Kurven,SchlüssellängeHashfunktion,Hashwertlänge,EC-Domainparameter,Klasse des Zufallzahlengenerators.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>SM_KRY_02</td><td>Prüfung des Signaturverfahrens der Aufzeichnung durch externe Verifizierung der Signatur mit dem angegebenen Signaturverfahren.</td><td>SM_BASIC</td><td>PT</td></tr><tr><td>SM_KRY_03</td><td>Prüfung der Seriennummer der TSE durch externe Hashwertbildung über den öffentlichen Schlüssel dessen zugehöriger private Schlüssel für die Absicherung von Transaktions-Log-Nachrichten verwendet wird.</td><td>SM_BASIC</td><td>PT</td></tr></table>
 
-## 6.3.1 Basisprüfungen der Einbindungsschnittstelle (II) 
+<!-- page: 44 -->
 
-Dieses Modul enthält Basisprüfungen für alle Einbindungsschnittstellen. Alle Tests sind über die Einheitliche Digitale Schnittstelle oder die entsprechende Funktionalität der herstellerspezifischen Schnittstelle aufzurufen. 
+Tabelle 27: Testfälle der Kryptographieanwendung des Sicherheitsmoduls
 
-## 6.3.1.1 Authentifizierung von Nutzern der Technischen Sicherheitseinrichtung (II_AUT) 
+6.2.7 Prüfungen der Public-Key-Infrastruktur von Sicherheitsmodulen (SM_PKI)
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_AUT_01 <br>_Template|Prüfung, ob die Authentifizierung eines Nutzers erfolgreich<br>ist, wenn beim Aufruf der Funktion<br>•<br>einegültige User-IDund<br>•<br>einekorrektezugehörigePIN<br>übergeben werden.<br>Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht<br>und, ob die Ausführung ohne Fehlermeldung beendet wird.<br>Es werden die Nutzer aus Tabelle 33getestet.|Siehe Tabelle 33|PT|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SM_PKI_01</td><td>Prüfung, ob die Zertifikate der gesamten Zertifikatskette (einschließlich des Vertrauensankers) der TSE von einer Public Key Infrastruktur ausgestellt werden, welche über eine gültige Zertifizierung nach Teil 5 der Technischen Richtlinie [BSI TR-03145] verfügt.</td><td>NO_INTE-RIM_PKI_RULING</td><td>PT</td></tr><tr><td>SM_PKI_02</td><td>Prüfung, ob die verwendeten Zertifikate aus dem Sicherheitsmodul den Vorgaben der [BSI TR-03116-5] entsprechen bzgl.:Signaturverfahren,Verwendung elliptischer Kurven,Schlüssellänge,Hashfunktion,Hashwertlänge,EC-Domainparameter.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>SM_PKI_03</td><td>Prüfung der Zertifikate durch externe Verifizierung bzgl.:Aussteller (Issuer) ist korrekt,Zertifikatskette bis zur Root-CA ist korrekt,Gültigkeit (Validity) ist plausibel,Zertifikat ist nicht zurückgezogen (Revocation List),Signaturverfahren korrekt,Signatur valide.</td><td>SM_BASIC</td><td>PT</td></tr><tr><td>SM_PKI_04</td><td>Prüfung, ob der Hersteller eine schlüssige Anleitung bereitstellt, wie über den Verzeichnisdienst Zertifikate von Technischen Sicherheitseinrichtungen gesucht und heruntergeladen werden können.</td><td>DIRECTORY_SERVICES</td><td>FP</td></tr><tr><td>SM_PKI_05</td><td>Prüfung, ob der Hersteller eine korrekte Anleitung bereitstellt, wie über den Verzeichnisdienst Zertifikaten von Technischen Sicherheitseinrichtungen gesucht und heruntergeladen werden können. Insbesondere wird geprüft, ob Technischen Sicherheitseinrichtungen über ihre Seriennummern gesucht werden können.</td><td>DIRECTORY_SERVICES</td><td>PT</td></tr><tr><td>SM_PKI_06</td><td>Prüfung, ob die Anforderung und Empfehlungen im Rahmen der PKI-Übergangsregelung an den Verzeichnisdienst eingehalten werden.</td><td>INTERIM_PKI_RU-LING</td><td>FP</td></tr><tr><td>SM_PKI_07</td><td>Prüfung, ob die Voraussetzungen für die Inanspruchnahme der PKI-Übergangsregelung vorliegen.</td><td>INTERIM_PKI_RU-LING</td><td>FP</td></tr></table>
 
+Tabelle 28: Testfälle der Public-Key-Infrastruktur von Sicherheitsmodulen
 
+## 6.2.8 Prüfungen für fernverbundene Sicherheitsmodule (SM_REM)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Dieses Modul enthält Prüfungen für fernverbundene Sicherheitsmodule.
 
-47 
+<!-- page: 45 -->
 
-6 Module 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SM_REM_01</td><td>Prüfung, ob die Kommunikation zwischen der jeweiligen Einbindungsschnittstelle und dem Sicherheitsmodul über einen abgesicherten Kanal (Secure Channel) erfolgt.</td><td>SM_REMOTE</td><td>FP</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_AUT_02|Prüfung, ob die Authentifizierung eines Nutzers fehlschlägt,<br>wenn beim Aufruf der Funktion eine ungültige User-ID<br>übergeben wird.|II|NT|
-|II_AUT_03 <br>_Template|Prüfung, ob die Authentifizierung eines Nutzers fehlschlägt,<br>wenn beim Aufruf der Funktion<br>•<br>einegültige User-IDund<br>•<br>eineungültige PIN<br>übergeben werden.<br>Vor dem Funktionsaufruf ist der Wert des Fehlbedienungs-<br>zählers für die PIN-Eingabegrößer 1.<br>Es werden die Nutzer aus Tabelle 33getestet.|Siehe Tabelle 33|NT|
-|II_AUT_04 <br>_Template|Prüfung, ob die Authentifizierung eines Nutzers fehlschlägt,<br>wenn beim Aufruf der Funktion<br>•<br>eine gültige User-ID und<br>•<br>eine ungültige PIN<br>übergeben werden.<br>Vor dem Funktionsaufruf hat der Fehlbedienungszähler für<br>die PIN-Eingabe den Wert1.<br>Es werden die Nutzer aus Tabelle 33getestet.|Siehe Tabelle 33|NT|
-|II_AUT_05 <br>_Template|Prüfung, ob die Authentifizierung eines Nutzers fehlschlägt,<br>wenn die PIN-Eingabe zu einer User-ID gesperrt ist, obwohl<br>beim Aufruf der Funktion<br>•<br>eine gültige User-ID und<br>•<br>eine korrekte zugehörige PIN<br>übergeben werden.<br>Es werden die Nutzer aus Tabelle 33getestet.|Siehe Tabelle 33|NT|
-|II_AUT_06 <br>_Template|Prüfung, ob einnicht angemeldeter NutzerFunktionen<br>aufrufen kann, die nur von angemeldeten Nutzern verwen-<br>det werden dürfen.<br>Es werden Parameter in der Form übergeben, dass ein be-<br>rechtigter Nutzer die Funktion erfolgreich durchführen<br>könnte.<br>Es werden die Funktionalitäten aus Tabelle 34 getestet und<br>es wird ErrorUserNotAuthenticated erwartet.|Siehe Tabelle 34|NT|
-|II_AUT_07 <br>_Template|Prüfung, ob der Nutzer "logger" Funktionen aufrufen kann,<br>die von ihm nicht verwendet werden dürfen.<br>Es werden Parameter in der Form übergeben, dass ein be-<br>rechtigter Nutzer die Funktion erfolgreich durchführen<br>könnte.<br>Es werden die Funktionalitäten aus Tabelle 35 getestet und<br>es wird ErrorUserNotAuthorized erwartet.|Siehe Tabelle 35|NT|
+Tabelle 29: Testfälle für fernverbundene Sicherheitsmodule
 
+# 6.2.9 Prüfungen für die Sicherheitsmodulanwendung (SM_LOG)
 
+Dieses Modul enthält Prüfungen für die Sicherheitsmodulanwendung.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SM_LOG_01</td><td>Prüfung, ob die Datenfelder/Elemente role, authentication-Result und remainingRetries korrekt in der Log-Nachricht befüllt sind, wenn eine (produktspezifische) Anmeldung des Administrators der Sicherheitsmodulanwendung (smaad-min) an der Sicherheitsmodulanwendung (SMAERS) erfolgreich ist.</td><td>SMAADMIN_AVAIL-ABLE</td><td>PT</td></tr><tr><td>SM_LOG_02</td><td>Prüfung, ob die Datenfelder/Elemente role, authentication-Result und remainingRetries korrekt in der Log-Nachricht befüllt sind, wenn eine (produktspezifische) Anmeldung des Administrators der Sicherheitsmodulanwendung (smaad-min) an der Sicherheitsmodulanwendung (SMAERS) fehl-schlägt.</td><td>SMAADMIN_AVAIL-ABLE</td><td>NT</td></tr><tr><td>SM_LOG_03</td><td>Prüfung, ob die Log-Nachricht, die erstellt wird, wenn die Sicherheitsmodulanwendung die Audit-Funktionalität startet, als eventData eine leere ASN.1-Sequenz enthält.</td><td>SM_BASIC</td><td>PT</td></tr><tr><td>SM_LOG_04</td><td>Prüfung, ob die Log-Nachricht, die erstellt wird, wenn die Sicherheitsmodulanwendung beim Vorherrschen von Fehlern in einen sicheren Zustand eintritt, die korrekte Zeit enthält, wenn diese Log-Nachricht nicht beim Auftreten des Events erstellt wird.</td><td>SM_BASIC</td><td>PT</td></tr><tr><td>SM_LOG_05</td><td>Prüfung, ob die Log-Nachricht, die erstellt wird, wenn die Sicherheitsmodulanwendung beim Vorherrschen von Fehlern in einer sicheren Zustand eintritt, die korrekte Zeit enthält, wenn diese Log-Nachricht beim Auftreten des Events erstellt wird.</td><td>SM_BASIC</td><td>PT</td></tr><tr><td>SM_LOG_06</td><td>Prüfung, ob die Log-Nachricht, die erstellt wird, wenn der sichere Zustand verlassen wird, als eventData eine leere ASN.1-Sequenz enthält.</td><td>SM_BASIC</td><td>PT</td></tr></table>
 
-48 
+Tabelle 30: Testfälle für die Sicherheitsmodulanwendung
 
-6 Module 
+<!-- page: 46 -->
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_AUT_08 <br>_Template|Prüfung, ob der Nutzer "admin" Funktionen aufrufen kann,<br>die von ihm nicht verwendet werden dürfen.<br>Es werden Parameter in der Form übergeben, dass ein be-<br>rechtigter Nutzer die Funktion erfolgreich durchführen<br>könnte.<br>Es werden die Funktionalitäten aus Tabelle 36 getestet und<br>es wird ErrorUserNotAuthorized erwartet.|Siehe Tabelle 36|NT|
-|II_AUT_09 <br>_Template|Prüfung, ob der Nutzer "timeadmin" Funktionen aufrufen<br>kann, die von ihm nicht verwendet werden dürfen.<br>Es werden Parameter in der Form übergeben, dass ein be-<br>rechtigter Nutzer die Funktion erfolgreich durchführen<br>könnte.<br>Es werden die Funktionalitäten aus Tabelle 37 getestet und<br>es wird ErrorUserNotAuthorized erwartet.|Siehe Tabelle 37|NT|
-|II_AUT_10 <br>_Template|Prüfung, ob einnicht angemeldeter NutzerFunktionen<br>aufrufen kann,die von nicht angemeldeten Nutzern ver-<br>wendet werden dürfen.<br>Es werden Parameter in der Form übergeben, dass ein be-<br>rechtigter Nutzer die Funktion erfolgreich durchführen<br>könnte.<br>Es werden die Funktionalitäten aus Tabelle 38getestet.|Siehe Tabelle 38|PT|
-|II_AUT_11 <br>_Template|Prüfung, ob ein nicht angemeldeter Nutzer Funktionen auf-<br>rufen kann, die von nicht angemeldeten Nutzern verwendet<br>werden dürfen.<br>Es werden Parameter in der Form übergeben, dass ein be-<br>rechtigter Nutzer die Funktion erfolgreich durchführen<br>könnte.<br>Zusätzlich wird geprüft, ob in der dabei entstandenenLog-<br>Nachrichtder korrekte Nutzer als Auslöser eingetragen ist.<br>Es werden die Funktionalitäten aus Tabelle 39getestet.|Siehe Tabelle 39|PT|
-|II_AUT_12 <br>_Template|Prüfung, ob der Nutzer "logger" Funktionen aufrufen kann,<br>die von ihm verwendet werden dürfen.<br>Es werden Parameter in der Form übergeben, dass ein be-<br>rechtigter Nutzer die Funktion erfolgreich durchführen<br>könnte.<br>Es werden die Funktionalitäten aus Tabelle 38getestet.|Siehe Tabelle 38|PT|
-|II_AUT_13 <br>_Template|Prüfung, ob der Nutzer "logger" Funktionen aufrufen kann,<br>die von ihm verwendet werden dürfen.<br>Es werden Parameter in der Form übergeben, dass ein be-<br>rechtigter Nutzer die Funktion erfolgreich durchführen<br>könnte.<br>Zusätzlich wird geprüft, ob in der dabei entstandenenLog-<br>Nachrichtder korrekte Nutzer als Auslöser eingetragen ist.<br>Es werden die Funktionalitäten aus Tabelle 40getestet.|Siehe Tabelle 40|PT|
+## 6.2.10 Deaktivierung des Sicherheitsmoduls (SM_AUD)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SM_AUD_01</td><td>Prüfung, ob das Sicherheitsmodul deaktiviert wird, wenn die Einstellungen der Audit-Funktionalität der Sicherheitsmodulanwendung nach der initialen Einstellung verändert werden.</td><td>AUDIT_MODIFY</td><td>PT</td></tr><tr><td>SM_AUD_02</td><td>Prüfung, ob bei Stoppen der Audit-Funktionalität in der Sicherheitsmodulanwendung eine permanente Deaktivierung des Sicherheitsmoduls erfolgt. Prüfung, ob diese permanente Deaktivierung durch ein System-Log des Typs disableSecureElement quittiert wird.</td><td>SM_BASIC</td><td>PT</td></tr></table>
 
+Tabelle 31: Testfälle zur Deaktivierung des Sicherheitsmoduls
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 6.3 Modul Integration Interface – Einbindungsschnittstelle
 
-49 
+Alle Einbindungsschnittstellen müssen alle verpflichtenden Funktionen der Einheitlichen Digitalen Schnittstelle gemäß der [BSI TR-03153-1] mit allen in der [BSI TR-03151-1] definierten Schnittstelleneigenschaften unterstützen. Daher müssen für alle Implementierungen der Einbindungsschnittstelle die nachfolgenden Basisprüfungen zum Profil „II“ durchgeführt werden (s. Kapitel 6.3.1)
 
-6 Module 
+Die Einbindungsschnittstelle muss in mindestens einer Implementierung der Einbindungsschnittstelle nach [BSI TR-03151-2] vorliegen. Für diese Schnittstellen müssen zusätzlich die Prüfungen zum Profil „SDI“ durchgeführt werden (s. Kapitel 6.3.2).
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_AUT_14 <br>_Template|Prüfung, ob der Nutzer "admin" Funktionen aufrufen kann,<br>die von ihm verwendet werden dürfen.<br>Es werden Parameter in der Form übergeben, dass ein be-<br>rechtigter Nutzer die Funktion erfolgreich durchführen<br>könnte.<br>Es werden die Funktionalitäten aus Tabelle 41getestet.|Siehe Tabelle 41|PT|
-|II_AUT_15 <br>_Template|Prüfung, ob der Nutzer "admin" Funktionen aufrufen kann,<br>die von ihm verwendet werden dürfen.<br>Es werden Parameter in der Form übergeben, dass ein be-<br>rechtigter Nutzer die Funktion erfolgreich durchführen<br>könnte.<br>Zusätzlich wird geprüft, ob in der dabei entstandenenLog-<br>Nachrichtder korrekte Nutzer als Auslöser eingetragen ist.<br>Es werden die Funktionalitäten aus Tabelle 42getestet.|Siehe Tabelle 42|PT|
-|II_AUT_16 <br>_Template|Prüfung, ob der Nutzer "timeadmin" Funktionen aufrufen<br>kann, die von ihm verwendet werden dürfen.<br>Es werden Parameter in der Form übergeben, dass ein be-<br>rechtigter Nutzer die Funktion erfolgreich durchführen<br>könnte.<br>Es werden die Funktionalitäten aus Tabelle 43getestet.|Siehe Tabelle 43|PT|
-|II_AUT_17 <br>_Template|Prüfung, ob der Nutzer "timeadmin" Funktionen aufrufen<br>kann, die von ihm verwendet werden dürfen.<br>Es werden Parameter in der Form übergeben, dass ein be-<br>rechtigter Nutzer die Funktion erfolgreich durchführen<br>könnte.<br>Zusätzlich wird geprüft, ob in der dabei entstandenenLog-<br>Nachrichtder korrekte Nutzer als Auslöser eingetragen ist.<br>Es werden die Funktionalitäten aus Tabelle 44getestet.|Siehe Tabelle 44|PT|
-|II_AUT_18 <br>_Template|Prüfung, ob zuvor angemeldete Nutzer abgemeldet werden,<br>wenn sich ein anderer Nutzer über die Funktionalität zur<br>Authentifizierung von Nutzern anmeldet.<br>Es werden die Ereignisse aus Tabelle 45getestet.|Siehe Tabelle 45|PT|
-|II_AUT_19|Prüfung, ob Fehlermeldungen der Funktionalität zum Ab-<br>melden von Nutzern an die aufrufende Funktionalität zur<br>Authentifizierung von Nutzern weitergereicht werden,<br>wenn erstere durch zweitere ausgelöst wird.|II|FP|
-|II_AUT_20 <br>_Template|Prüfung, ob der PIN Fehlbedienungszähler auf dem im ICS<br>definierten Wert zurückgesetzt wird, wenn sich ein Nutzer<br>erfolgreich authentifiziert hat.<br>Es werden die Nutzer aus Tabelle 33getestet.|Siehe Tabelle 33|PT|
-|II_AUT_21|Prüfung, ob die TSE über die Einbindungsstelle von keinen<br>weiteren Nutzern neben unauthenticated, logger, admin<br>und timeadmingenutzt werden kann.|II|PT|
+Die Einbindungsschnittstelle kann zusätzlich, sofern konform zu den Vorgaben der [BSI TR-03151-1], als von der [BSI TR-03151-2] abweichende Implementierung vorliegen.
 
+Die Einbindungsschnittstelle kann zusätzlich weitere Funktionalitäten bereitstellen, die nicht in der [BSI TR-03151-1] beschrieben sind. In diesem Fall sind zusätzliche Prüfungen zum Profil „ADDITIONAL_FUNCTIONALITIES“ erforderlich (s. Kapitel 6.3.3).
 
+## 6.3.1 Basisprüfungen der Einbindungsschnittstelle (II)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Dieses Modul enthält Basisprüfungen für alle Einbindungsschnittstellen. Alle Tests sind über die Einheitliche Digitale Schnittstelle oder die entsprechende Funktionalität der herstellerspezifischen Schnittstelle aufzurufen.
 
-50 
+## 6.3.1.1 Authentifizierung von Nutzern der Technischen Sicherheitseinrichtung (II_AUT)
 
-6 Module 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_AUT_01_Template</td><td>Prüfung, ob die Authentifizierung eines Nutzers erfolgreich ist, wenn beim Aufruf der Funktion• eine gültige User-ID und• eine korrekte zugehörige PIN übergeben werden.Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht und, ob die Ausführung ohne Fehlermeldung beendet wird.Es werden die Nutzer aus Tabelle 33 getestet.</td><td>Siehe Tabelle 33</td><td>PT</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_AUT_22|Prüfung, ob bei zentraler Zeitstellung der Nutzercentral-<br>timeadmin nichtüber die Einbindungsschnittstelleange-<br>meldet werden kann.|CENTRAL_TIME|NT|
-|II_AUT_23|Prüfung, ob bei zentraler Zeitstellung der Nutzer central-<br>timeadminkeine weiteren Funktionalitätenals die Zeit-<br>stellungausführen kann.|CENTRAL_TIME|FP|
-|II_AUT_24|Prüfung, ob der Nutzersmaadmin nichtüber die Einbin-<br>dungsschnittstelleangemeldet werden kann.|II|NT|
+<!-- page: 47 -->
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_AUT_02</td><td>Prüfung, ob die Authentifizierung eines Nutzers fehlschlägt, wenn beim Aufruf der Funktion eine ungültige User-ID übergeben wird.</td><td>II</td><td>NT</td></tr><tr><td>II_AUT_03_Template</td><td>Prüfung, ob die Authentifizierung eines Nutzers fehlschlägt, wenn beim Aufruf der Funktioneine gültige User-ID undeine ungültige PINübergeben werden.Vor dem Funktionsaufruf ist der Wert des Fehlbedienungszählers für die PIN-Eingabe größer 1.Es werden die Nutzer aus Tabelle 33 getestet.</td><td>Siehe Tabelle 33</td><td>NT</td></tr><tr><td>II_AUT_04_Template</td><td>Prüfung, ob die Authentifizierung eines Nutzers fehlschlägt, wenn beim Aufruf der Funktioneine gültige User-ID undeine ungültige PINübergeben werden.Vor dem Funktionsaufruf hat der Fehlbedienungszähler für die PIN-Eingabe den Wert 1.Es werden die Nutzer aus Tabelle 33 getestet.</td><td>Siehe Tabelle 33</td><td>NT</td></tr><tr><td>II_AUT_05_Template</td><td>Prüfung, ob die Authentifizierung eines Nutzers fehlschlägt, wenn die PIN-Eingabe zu einer User-ID gesperrt ist, obwohl beim Aufruf der Funktioneine gültige User-ID undeine korrekte zugehörige PINübergeben werden.Es werden die Nutzer aus Tabelle 33 getestet.</td><td>Siehe Tabelle 33</td><td>NT</td></tr><tr><td>II_AUT_06_Template</td><td>Prüfung, ob einnicht angemeldeter Nutzer Funktionen aufrufen kann, die nur von angemeldeten Nutzern verwendet werden dürfen.Es werden Parameter in der Form übergeben, dass ein berechtigter Nutzer die Funktion erfolgreich durchführen könnte.Es werden die Funktionalitäten aus Tabelle 34 getestet und es wird ErrorUserNotAuthenticated erwartet.</td><td>Siehe Tabelle 34</td><td>NT</td></tr><tr><td>II_AUT_07_Template</td><td>Prüfung, ob der Nutzer &quot;logger&quot; Funktionen aufrufen kann, die von ihm nicht verwendet werden dürfen.Es werden Parameter in der Form übergeben, dass ein berechtigter Nutzer die Funktion erfolgreich durchführen könnte.Es werden die Funktionalitäten aus Tabelle 35 getestet und es wird ErrorUserNotAuthorized erwartet.</td><td>Siehe Tabelle 35</td><td>NT</td></tr></table>
 
+<!-- page: 48 -->
 
-Tabelle 32: Testfälle für die Einbindungsschnittstelle Authentifizierung von Nutzern 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_AUT_08_Template</td><td>Prüfung, ob der Nutzer &quot;admin&quot; Funktionen aufrufen kann, die von ihm nicht verwendet werden dürfen.Es werden Parameter in der Form übergeben, dass ein berechtigter Nutzer die Funktion erfolgreich durchführen könnte.Es werden die Funktionalitäten aus Tabelle 36 getestet und es wird ErrorUserNameAuthorized erwartet.</td><td>Siehe Tabelle 36</td><td>NT</td></tr><tr><td>II_AUT_09_Template</td><td>Prüfung, ob der Nutzer &quot;timeadmin&quot; Funktionen aufrufen kann, die von ihm nicht verwendet werden dürfen.Es werden Parameter in der Form übergeben, dass ein berechtigter Nutzer die Funktion erfolgreich durchführen könnte.Es werden die Funktionalitäten aus Tabelle 37 getestet und es wird ErrorUserNameAuthorized erwartet.</td><td>Siehe Tabelle 37</td><td>NT</td></tr><tr><td>II_AUT_10_Template</td><td>Prüfung, ob ein nicht angemeldeter Nutzer Funktionen aufrufen kann, die von nicht angemeldeten Nutzern verwendet werden dürfen.Es werden Parameter in der Form übergeben, dass ein berechtigter Nutzer die Funktion erfolgreich durchführen könnte.Es werden die Funktionalitäten aus Tabelle 38 getestet.</td><td>Siehe Tabelle 38</td><td>PT</td></tr><tr><td>II_AUT_11_Template</td><td>Prüfung, ob ein nicht angemeldeter Nutzer Funktionen aufrufen kann, die von nicht angemeldeten Nutzern verwendet werden dürfen.Es werden Parameter in der Form übergeben, dass ein berechtigter Nutzer die Funktion erfolgreich durchführen könnte.Zusätzlich wird geprüft, ob in der dabei entstandenen Log-Nachricht der korrekte Nutzer als Auslöser eingetragen ist.Es werden die Funktionalitäten aus Tabelle 39 getestet.</td><td>Siehe Tabelle 39</td><td>PT</td></tr><tr><td>II_AUT_12_Template</td><td>Prüfung, ob der Nutzer &quot;logger&quot; Funktionen aufrufen kann, die von ihm verwendet werden dürfen.Es werden Parameter in der Form übergeben, dass ein berechtigter Nutzer die Funktion erfolgreich durchführen könnte.Es werden die Funktionalitäten aus Tabelle 38 getestet.</td><td>Siehe Tabelle 38</td><td>PT</td></tr><tr><td>II_AUT_13_Template</td><td>Prüfung, ob der Nutzer &quot;logger&quot; Funktionen aufrufen kann, die von ihm verwendet werden dürfen.Es werden Parameter in der Form übergeben, dass ein berechtigter Nutzer die Funktion erfolgreich durchführen könnte.Zusätzlich wird geprüft, ob in der dabei entstandenen Log-Nachricht der korrekte Nutzer als Auslöser eingetragen ist.Es werden die Funktionalitäten aus Tabelle 40 getestet.</td><td>Siehe Tabelle 40</td><td>PT</td></tr></table>
 
-|ID Suffix|Zu verwendende Nutzer|Profile|
-|---|---|---|
-|_A|logger|II|
-|_B|admin|II|
-|_C|timeadmin|II_UPDATETIME|
+<!-- page: 49 -->
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_AUT_14_Template</td><td>Prüfung, ob der Nutzer &quot;admin&quot; Funktionen aufrufen kann, die von ihm verwendet werden dürfen.Es werden Parameter in der Form übergeben, dass ein berechtigter Nutzer die Funktion erfolgreich durchführen könnte.Es werden die Funktionalitäten aus Tabelle 41 getestet.</td><td>Siehe Tabelle 41</td><td>PT</td></tr><tr><td>II_AUT_15_Template</td><td>Prüfung, ob der Nutzer &quot;admin&quot; Funktionen aufrufen kann, die von ihm verwendet werden dürfen.Es werden Parameter in der Form übergeben, dass ein berechtigter Nutzer die Funktion erfolgreich durchführen könnte.Zusätzlich wird geprüft, ob in der dabei entstandenen Log-Nachricht der korrekte Nutzer als Auslöser eingetragen ist.Es werden die Funktionalitäten aus Tabelle 42 getestet.</td><td>Siehe Tabelle 42</td><td>PT</td></tr><tr><td>II_AUT_16_Template</td><td>Prüfung, ob der Nutzer &quot;timeadmin&quot; Funktionen aufrufen kann, die von ihm verwendet werden dürfen.Es werden Parameter in der Form übergeben, dass ein berechtigter Nutzer die Funktion erfolgreich durchführen könnte.Es werden die Funktionalitäten aus Tabelle 43 getestet.</td><td>Siehe Tabelle 43</td><td>PT</td></tr><tr><td>II_AUT_17_Template</td><td>Prüfung, ob der Nutzer &quot;timeadmin&quot; Funktionen aufrufen kann, die von ihm verwendet werden dürfen.Es werden Parameter in der Form übergeben, dass ein berechtigter Nutzer die Funktion erfolgreich durchführen könnte.Zusätzlich wird geprüft, ob in der dabei entstandenen Log-Nachricht der korrekte Nutzer als Auslöser eingetragen ist.Es werden die Funktionalitäten aus Tabelle 44 getestet.</td><td>Siehe Tabelle 44</td><td>PT</td></tr><tr><td>II_AUT_18_Template</td><td>Prüfung, ob zuvor angemeldete Nutzer abgemeldet werden, wenn sich ein anderer Nutzer über die Funktionalität zur Authentifizierung von Nutzern anmeldet.Es werden die Ereignisse aus Tabelle 45 getestet.</td><td>Siehe Tabelle 45</td><td>PT</td></tr><tr><td>II_AUT_19</td><td>Prüfung, ob Fehlermeldungen der Funktionalität zum Abmelden von Nutzern an die aufrufende Funktionalität zur Authentifizierung von Nutzern weitergereicht werden, wenn erstere durch zweitere ausgelöst wird.</td><td>II</td><td>FP</td></tr><tr><td>II_AUT_20_Template</td><td>Prüfung, ob der PIN Fehlbedienungszähler auf dem im ICS definierten Wert zurückgesetzt wird, wenn sich ein Nutzer erfolgreich authentifiziert hat.Es werden die Nutzer aus Tabelle 33 getestet.</td><td>Siehe Tabelle 33</td><td>PT</td></tr><tr><td>II_AUT_21</td><td>Prüfung, ob die TSE über die Einbindungsstelle von keinen weiteren Nutzern neben unauthenticated, logger, admin und timeadmin genutzt werden kann.</td><td>II</td><td>PT</td></tr></table>
 
+<!-- page: 50 -->
 
-Tabelle 33: Auf Testfälle II_AUT_01_Template, II_AUT_03_Template, II_AUT_04_Template, II_AUT_05_Template, II_LGO_01_Template, II_LGO_02_Template, II_UBP_01_Template und II_UBP_02_Template anzuwendende Verfeinerungen 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_AUT_22</td><td>Prüfung, ob bei zentraler Zeitstellung der Nutzer central-timeadmin nicht über die Einbindungsschnittstelle ange-meldet werden kann.</td><td>CENTRAL_TIME</td><td>NT</td></tr><tr><td>II_AUT_23</td><td>Prüfung, ob bei zentraler Zeitstellung der Nutzer central-timeadmin keine weiteren Funktionalitäten als die Zeit-stellung ausführen kann.</td><td>CENTRAL_TIME</td><td>FP</td></tr><tr><td>II_AUT_24</td><td>Prüfung, ob der Nutzer smaadmin nicht über die Einbin-dungsschnittstelle angemeldet werden kann.</td><td>II</td><td>NT</td></tr></table>
 
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zum Abmelden von Nutzern.|II|
-|_B|zur Initialisierung der TSE.|II|
-|_C|zum Erstellen oder Ändern der Beschreibung der TSE.|II|
-|_D|zum Auslesen der Beschreibung der TSE.|II|
-|_E|zur Installation von Updates für die TSE.|II_UPDATEDEVICE|
-|_F|zur Außerbetriebnahme des Sicherheitsmoduls der TSE.|II|
-|_G|zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.|II_UPDATETIME|
-|_H|zur Konfiguration der Logging-Einstellungen der TSE.|II_CONFIGLOGGING|
-|_I|zum Löschen der Log-Nachrichten.|II_DELETELOGS|
-|_J|zur Wiedereinspielung von Backups von Log-Nachrichten..|II_RESTOREBACKUP|
-|_K|zur Registrierung von Aufzeichnungssystemen.|II|
-|_L|zur Deregistrierung von Aufzeichnungssystemen.|II|
+Tabelle 32: Testfälle für die Einbindungsschnittstelle – Authentifizierung von Nutzern
 
+<table><tr><td>ID Suffix</td><td>Zu verwendende Nutzer</td><td>Profile</td></tr><tr><td>_A</td><td>logger</td><td>II</td></tr><tr><td>_B</td><td>admin</td><td>II</td></tr><tr><td>_C</td><td>timeadmin</td><td>II_UPDATETIME</td></tr></table>
 
+Tabelle 33: Auf Testfälle II_AUT_01_Template, II_AUT_03_Template, II_AUT_04_Template, II_AUT_05_Template, II_LGO_01_Template, II_LGO_02_Template, II_UBP_01_Template und II_UBP_02_Template anzuwendende Verfeinerungen
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zum Abmelden von Nutzern.</td><td>II</td></tr><tr><td>_B</td><td>zur Initialisierung der TSE.</td><td>II</td></tr><tr><td>_C</td><td>zum Erstellen oder Ändern der Beschreibung der TSE.</td><td>II</td></tr><tr><td>_D</td><td>zum Auslesen der Beschreibung der TSE.</td><td>II</td></tr><tr><td>_E</td><td>zur Installation von Updates für die TSE.</td><td>II_UPDATEDEVICE</td></tr><tr><td>_F</td><td>zur Außerbetriebnahme des Sicherheitsmoduls der TSE.</td><td>II</td></tr><tr><td>_G</td><td>zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.</td><td>II_UPDATETIME</td></tr><tr><td>_H</td><td>zur Konfiguration der Logging-Einstellungen der TSE.</td><td>II_CONFIGLOGGING</td></tr><tr><td>_I</td><td>zum Löschen der Log-Nachrichten.</td><td>II_DELETELOGS</td></tr><tr><td>_J</td><td>zur Wiedereinspielung von Backups von Log-Nachrichten..</td><td>II_RESTOREBACKUP</td></tr><tr><td>_K</td><td>zur Registrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_L</td><td>zur Deregistrierung von Aufzeichnungssystemen.</td><td>II</td></tr></table>
 
-51 
+<!-- page: 51 -->
 
-6 Module 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_M</td><td>für das Starten einer Transaktion.</td><td>II</td></tr><tr><td>_N</td><td>für die Aktualisierung einer Transaktion.</td><td>II</td></tr><tr><td>_O</td><td>zum Beenden einer Transaktion.</td><td>II</td></tr><tr><td>_P</td><td>zur Unterbindung der Aufzeichnung von Transaktionen.</td><td>II_LOCKTRANSLOGGING</td></tr><tr><td>_Q</td><td>zur Ermöglichung der Aufzeichnung von Transaktionen nach einer vorherigen Unterbindung selbiger.</td><td>II_UNLOCKTRANSLOGGING</td></tr></table>
 
-|ID Suffix||Profile|
-|---|---|---|
-|_M|für das Starten einer Transaktion.|II|
-|_N|für die Aktualisierung einer Transaktion.|II|
-|_O|zum Beenden einer Transaktion.|II|
-|_P|zur Unterbindung der Aufzeichnung von Transaktionen.|II_LOCKTRANSLOGGING|
-|_Q|zur Ermöglichung der Aufzeichnung von Transaktionen<br>nach einer vorherigen Unterbindung selbiger.|II_UNLOCKTRANSLOG-<br>GING|
+Tabelle 34: Auf Testfall II_AUT_06_Template anzuwendende Verfeinerungen
 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zur Initialisierung der TSE.</td><td>II</td></tr><tr><td>_B</td><td>zum Erstellen oder Ändern der Beschreibung der TSE.</td><td>II</td></tr><tr><td>_C</td><td>zum Auslesen der Beschreibung der TSE.</td><td>II</td></tr><tr><td>_D</td><td>zur Installation von Updates für die TSE.</td><td>II_UPDATEDEVICE</td></tr><tr><td>_E</td><td>zur Außerbetriebnahme des Sicherheitsmoduls der TSE.</td><td>II</td></tr><tr><td>_F</td><td>zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.</td><td>II_UPDATEITEME</td></tr><tr><td>_G</td><td>zur Konfiguration der Logging-Einstellungen der TSE.</td><td>II_CONFIGLOGGING</td></tr><tr><td>_H</td><td>zum Löschen der Log-Nachrichten.</td><td>II_DELETELOGS</td></tr><tr><td>_I</td><td>zur Wiedereinspielung von Backups von Log-Nachrichten..</td><td>II_RESTOREBACKUP</td></tr><tr><td>_J</td><td>zur Unterbindung der Aufzeichnung von Transaktionen.</td><td>II_LOCKTRANSLOGGING</td></tr><tr><td>_K</td><td>zur Ermöglichung der Aufzeichnung von Transaktionen nach einer vorherigen Unterbindung selbiger.</td><td>II_UNLOCKTRANSLOGGING</td></tr></table>
 
+Tabelle 35: Auf Testfall II_AUT_07_Template anzuwendende Verfeinerungen
 
-Tabelle 34: Auf Testfall II_AUT_06_Template anzuwendende Verfeinerungen 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zur Konfiguration der Logging-Einstellungen der TSE.</td><td>II_CONFIGLOGGING</td></tr><tr><td>_B</td><td>für das Starten einer Transaktion.</td><td>II</td></tr><tr><td>_C</td><td>für die Aktualisierung einer Transaktion.</td><td>II</td></tr><tr><td>_D</td><td>zum Beenden einer Transaktion.</td><td>II</td></tr></table>
 
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zur Initialisierung der TSE.|II|
-|_B|zum Erstellen oder Ändern der Beschreibung der TSE.|II|
-|_C|zum Auslesen der Beschreibung der TSE.|II|
-|_D|zur Installation von Updates für die TSE.|II_UPDATEDEVICE|
-|_E|zur Außerbetriebnahme des Sicherheitsmoduls der TSE.|II|
-|_F|zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.|II_UPDATETIME|
-|_G|zur Konfiguration der Logging-Einstellungen der TSE.|II_CONFIGLOGGING|
-|_H|zum Löschen der Log-Nachrichten.|II_DELETELOGS|
-|_I|zur Wiedereinspielung von Backups von Log-Nachrichten..|II_RESTOREBACKUP|
-|_J|zur Unterbindung der Aufzeichnung von Transaktionen.|II_LOCKTRANSLOGGING|
-|_K|zur Ermöglichung der Aufzeichnung von Transaktionen<br>nach einer vorherigen Unterbindung selbiger.|II_UNLOCKTRANSLOG-<br>GING|
+<!-- page: 52 -->
 
+Tabelle 36: Auf Testfall II_AUT_08_Template anzuwendende Verfeinerungen
 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zur Initialisierung der TSE.</td><td>II_UPDATETIME</td></tr><tr><td>_B</td><td>zum Erstellen oder Ändern der Beschreibung der TSE.</td><td>II_UPDATETIME</td></tr><tr><td>_C</td><td>zum Auslesen der Beschreibung der TSE.</td><td>II_UPDATETIME</td></tr><tr><td>_D</td><td>zur Auslösung eines Selbsttests.</td><td>II_UPDATETIME</td></tr><tr><td>_E</td><td>zur Installation von Updates für die TSE.</td><td>II_UPDATETIMEII_UPDATEDEVICE</td></tr><tr><td>_F</td><td>zur Außerbetriebnahme des Sicherheitsmoduls der TSE.</td><td>II_UPDATETIME</td></tr><tr><td>_G</td><td>zur Konfiguration der Logging-Einstellungen der TSE.</td><td>II_UPDATETIMEII_CONFIGLOGGING</td></tr><tr><td>_H</td><td>für den Export aller Log-Nachrichten, zur Verifikation benötigten Zertifikate und Zusatzdateien.</td><td>II_UPDATETIME</td></tr><tr><td>_I</td><td>zur Ausgabe der Zertifikate der Zertifikatskette.</td><td>II_UPDATETIME</td></tr><tr><td>_J</td><td>zum Löschen der Log-Nachrichten.</td><td>II_UPDATETIMEII_DELETELOGS</td></tr><tr><td>_K</td><td>zur Ausgabe der Seriennummern.</td><td>II_UPDATETIME</td></tr><tr><td>_L</td><td>zur Ausgabe des aktuellen Stands des Signaturzählers.</td><td>II_UPDATETIME</td></tr><tr><td>_M</td><td>zur Wiedereinspielung von Backups von Log-Nachrichten.</td><td>II_UPDATETIMEII_RESTOREBACKUP</td></tr><tr><td>_N</td><td>zur Ausgabe der zuletzt erzeugten Log-Nachricht.</td><td>II_UPDATETIME</td></tr><tr><td>_O</td><td>zur Registrierung von Aufzeichnungssystemen.</td><td>II_UPDATETIME</td></tr><tr><td>_P</td><td>zur Deregistrierung von Aufzeichnungssystemen.</td><td>II_UPDATETIME</td></tr><tr><td>_Q</td><td>für das Starten einer Transaktion.</td><td>II_UPDATETIME</td></tr><tr><td>_R</td><td>für die Aktualisierung einer Transaktion.</td><td>II_UPDATETIME</td></tr><tr><td>_S</td><td>zum Beenden einer Transaktion.</td><td>II_UPDATETIME</td></tr><tr><td>_T</td><td>zum Export von Transaktions-Log-Nachrichten mit Filter-Funktion sowie der zur Verifikation benötigten Zertifikate und Zusatzdateien.</td><td>II_UPDATETIMEII_EXPORTFILTERED</td></tr></table>
 
-Tabelle 35: Auf Testfall II_AUT_07_Template anzuwendende Verfeinerungen 
+<!-- page: 53 -->
 
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zur Konfiguration der Logging-Einstellungen der TSE.|II_CONFIGLOGGING|
-|_B|für das Starten einer Transaktion.|II|
-|_C|für die Aktualisierung einer Transaktion.|II|
-|_D|zum Beenden einer Transaktion.|II|
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_U</td><td>zur Ausgabe der möglichen Varianten, wie Updates für Transaktionen durchgeführt werden können.</td><td>II_UPDATETIME</td></tr><tr><td>_V</td><td>zur Ausgabe der Anzahl von Aufzeichnungssystemen, die aktuell an nicht beendeten Transaktionen beteiligt sind.</td><td>II_UPDATETIMEII_CURNOCLIENTS</td></tr><tr><td>_W</td><td>zur Ausgabe der maximalen Anzahl von Aufzeichnungssystemen, die gleichzeitig Transaktionen protokollieren können.</td><td>II_UPDATETIMEII_MAXNOCLIENTS</td></tr><tr><td>_X</td><td>zur Ausgabe der aktuell registrierten Aufzeichnungssysteme.</td><td>II_UPDATETIMEII_REGISTEREDCLIENTS</td></tr><tr><td>_Y</td><td>zur Ausgabe der Anzahl von offenen Transaktionen.</td><td>II_UPDATETIMEII_CURNOTRANSACTIONS</td></tr><tr><td>_Z</td><td>zur Ausgabe der maximalen Anzahl von offenen Transaktionen, die gleichzeitig von der Technischen Sicherheitseinrichtung verwaltet werden können.</td><td>II_UPDATETIMEII_MAXNOTRANSACTIONS</td></tr><tr><td>_AA</td><td>zur Ausgabe des Stadiums in welchem sich eine Transaktion befindet.</td><td>II_UPDATETIMEII_TRANSACTIONSTATE</td></tr><tr><td>_AB</td><td>zur Ausgabe der Transaktionsnummern aller nicht beendeten Transaktionen.</td><td>II_UPDATETIMEII_OPENTRANSACTIONS</td></tr><tr><td>_AC</td><td>zur Ausgabe des aktuellen Stands des Transaktionszählers.</td><td>II_UPDATETIME</td></tr><tr><td>_AD</td><td>zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nachricht.</td><td>II_UPDATETIMEII_LASTTRANSLOG</td></tr><tr><td>_AE</td><td>zur Unterbindung der Aufzeichnung von Transaktionen.</td><td>II_UPDATETIMEII_LOCKTRANSLOGGING</td></tr><tr><td>_AF</td><td>zur Ermöglichung der Aufzeichnung von Transaktionen nach einer vorherigen Unterbindung selbiger.</td><td>II_UPDATETIMEII_UNLOCKTRANSLOGGING</td></tr></table>
 
+Tabelle 37: Auf Testfall II_AUT_09_Template anzuwendende Verfeinerungen
 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zur Ausgabe der Gesamtkapazität des Speichermediums.</td><td>II_TOTALMEMORY</td></tr><tr><td>_B</td><td>zur Ausgabe der aktuell verwendeten Speicherkapazität.</td><td>II_USEDMEMORY</td></tr><tr><td>_C</td><td>zur Ausgabe der aktuell nicht verwendeten Speicherkapazität.</td><td>II_FREEMEMORY</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 54 -->
 
-52 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_D</td><td>zur Ausgabe von Zustandsdaten der TSE.</td><td>II_DEVICEHEALTH</td></tr><tr><td>_E</td><td>zur Ausgabe von Versionsinformationen über die TSE.</td><td>II_GETVERSIONS</td></tr><tr><td>_F</td><td>zur Ausgabe des Datums ab dem die Technische Sicherheitseinrichtung planmäßig nicht mehr zur Sicherung von Transaktionen verwendet werden kann.</td><td>II_ENDOFUSAGEDATE</td></tr><tr><td>_G</td><td>zur Ausgabe der Möglichkeit über die Schnittstelle die Zeit zu stellen.</td><td>II</td></tr><tr><td>_H</td><td>zur Ausgabe der aktuell im Krypto-Kern gestellten Zeit.</td><td>II_CURRENTTIME</td></tr><tr><td>_I</td><td>für den Export aller Log-Nachrichten, zur Verifikation benötigten Zertifikate und Zusatzdateien.</td><td>II</td></tr><tr><td>_J</td><td>zur Ausgabe der Zertifikate der Zertifikatskette.</td><td>II</td></tr><tr><td>_K</td><td>zur Ausgabe der Seriennummern.</td><td>II</td></tr><tr><td>_L</td><td>zur Ausgabe des aktuellen Stands des Signaturzählers.</td><td>II</td></tr><tr><td>_M</td><td>zur Ausgabe der zuletzt erzeugten Log-Nachricht.</td><td>II</td></tr><tr><td>_N</td><td>zum Export von Transaktions-Log-Nachrichten mit Filter-Funktion sowie der zur Verifikation benötigten Zertifikate und Zusatzdateien.</td><td>II_EXPORTFILTERED</td></tr><tr><td>_O</td><td>zur Ausgabe der möglichen Varianten, wie Updates für Transaktionen durchgeführt werden können.</td><td>II</td></tr><tr><td>_P</td><td>zur Ausgabe der Anzahl von Aufzeichnungssystemen, die aktuell an nicht beendeten Transaktionen beteiligt sind.</td><td>II_CURNOCLIENTS</td></tr><tr><td>_Q</td><td>zur Ausgabe der maximalen Anzahl von Aufzeichnungssystemen, die gleichzeitig Transaktionen protokollieren können.</td><td>II_MAXNOCLIENTS</td></tr><tr><td>_R</td><td>zur Ausgabe der aktuell registrierten Aufzeichnungssysteme.</td><td>II_REGISTEREDCLIENTS</td></tr><tr><td>_S</td><td>zur Ausgabe der Anzahl von offenen Transaktionen.</td><td>II_CURNOTRANSACTIONS</td></tr><tr><td>_T</td><td>zur Ausgabe der maximalen Anzahl von offenen Transaktionen, die gleichzeitig von der Technischen Sicherheitseinrichtung verwaltet werden können.</td><td>II_MAXNOTRANSACTIONS</td></tr><tr><td>_U</td><td>zur Ausgabe des Stadiums in welchem sich eine Transaktion befindet.</td><td>II_TRANSACTIONSTATE</td></tr></table>
 
-6 Module 
+<!-- page: 55 -->
 
-Tabelle 36: Auf Testfall II_AUT_08_Template anzuwendende Verfeinerungen 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_V</td><td>zur Ausgabe der Transaktionsnummern aller nicht beendeten Transaktionen.</td><td>II_OPENTRANSACTIONS</td></tr><tr><td>_W</td><td>zur Ausgabe des aktuellen Stands des Transaktionszählers.</td><td>II</td></tr><tr><td>_X</td><td>zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nachricht.</td><td>II_LASTTRANSLOG</td></tr></table>
 
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zur Initialisierung der TSE.|II_UPDATETIME|
-|_B|zum Erstellen oder Ändern der Beschreibung der TSE.|II_UPDATETIME|
-|_C|zum Auslesen der Beschreibung der TSE.|II_UPDATETIME|
-|_D|zur Auslösung eines Selbsttests.|II_UPDATETIME|
-|_E|zur Installation von Updates für die TSE.|II_UPDATETIME<br>II_UPDATEDEVICE|
-|_F|zur Außerbetriebnahme des Sicherheitsmoduls der TSE.|II_UPDATETIME|
-|_G|zur Konfiguration der Logging-Einstellungen der TSE.|II_UPDATETIME<br>II_CONFIGLOGGING|
-|_H|für den Export aller Log-Nachrichten, zur Verifikation benö-<br>tigten Zertifikate und Zusatzdateien.|II_UPDATETIME|
-|_I|zur Ausgabe der Zertifikate der Zertifikatskette.|II_UPDATETIME|
-|_J|zum Löschen der Log-Nachrichten.|II_UPDATETIME<br>II_DELETELOGS|
-|_K|zur Ausgabe der Seriennummern.|II_UPDATETIME|
-|_L|zur Ausgabe des aktuellen Stands des Signaturzählers.|II_UPDATETIME|
-|_M|zur Wiedereinspielung von Backups von Log-Nachrichten.|II_UPDATETIME<br>II_RESTOREBACKUP|
-|_N|zur Ausgabe der zuletzt erzeugten Log-Nachricht.|II_UPDATETIME|
-|_O|zur Registrierung von Aufzeichnungssystemen.|II_UPDATETIME|
-|_P|zur Deregistrierung von Aufzeichnungssystemen.|II_UPDATETIME|
-|_Q|für das Starten einer Transaktion.|II_UPDATETIME|
-|_R|für die Aktualisierung einer Transaktion.|II_UPDATETIME|
-|_S|zum Beenden einer Transaktion.|II_UPDATETIME|
-|_T|zum Export von Transaktions-Log-Nachrichten mit Filter-<br>Funktion sowie der zur Verifikation benötigten Zertifikate<br>und Zusatzdateien.|II_UPDATETIME<br>II_EXPORTFILTERED|
+Tabelle 38: Auf Testfälle II_AUT_10_Template und II_AUT_12_Template anzuwendende Verfeinerungen
 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zur Authentifizierung von Nutzern.</td><td>II</td></tr><tr><td>_B</td><td>zur Auslösung eines Selbsttests</td><td>II</td></tr></table>
 
+Tabelle 39: Auf Testfall II_AUT_11_Template anzuwendende Verfeinerungen
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zur Authentifizierung von Nutzern.</td><td>II</td></tr><tr><td>_B</td><td>zum Abmelden von Nutzern.</td><td>II</td></tr><tr><td>_C</td><td>zum Entsperren der PIN eines autorisierten Nutzers.</td><td>II</td></tr><tr><td>_D</td><td>zur Auslösung eines Selbsttests.</td><td>II</td></tr><tr><td>_E</td><td>zur Registrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_F</td><td>zur Deregistrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_G</td><td>für das Starten einer Transaktion.</td><td>II</td></tr><tr><td>_H</td><td>für die Aktualisierung einer Transaktion.</td><td>II</td></tr><tr><td>_I</td><td>zum Beenden einer Transaktion.</td><td>II</td></tr></table>
 
-53 
+Tabelle 40: Auf Testfall II_AUT_13_Template anzuwendende Verfeinerungen
 
-6 Module 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zum Auslesen der Beschreibung der TSE.</td><td>II</td></tr><tr><td>_B</td><td>zur Ausgabe der Gesamtkapazität des Speichermediums.</td><td>II_TOTALMEMORY</td></tr><tr><td>_C</td><td>zur Ausgabe der aktuell verwendeten Speicherkapazität.</td><td>II_USEDMEMORY</td></tr></table>
 
-|ID Suffix||Profile|
-|---|---|---|
-|_U|zur Ausgabe der möglichen Varianten, wie Updates für<br>Transaktionen durchgeführt werden können.|II_UPDATETIME|
-|_V|zur Ausgabe der Anzahl von Aufzeichnungssystemen, die ak-<br>tuell an nicht beendeten Transaktionen beteiligt sind.|II_UPDATETIME<br>II_CURNOCLIENTS|
-|_W|zur Ausgabe der maximalen Anzahl von Aufzeichnungssys-<br>temen, die gleichzeitig Transaktionen protokollieren kön-<br>nen.|II_UPDATETIME<br>II_MAXNOCLIENTS|
-|_X|zur Ausgabe der aktuell registrierten Aufzeichnungssysteme.|II_UPDATETIME<br>II_REGISTEREDCLIENTS|
-|_Y|zur Ausgabe der Anzahl von offenen Transaktionen.|II_UPDATETIME<br>II_CURNOTRANSACTIONS|
-|_Z|zur Ausgabe der maximalen Anzahl von offenen Transaktio-<br>nen, die gleichzeitig von der Technischen Sicherheitseinrich-<br>tung verwaltet werden können.|II_UPDATETIME<br>II_MAXNOTRANSACTIONS|
-|_AA|zur Ausgabe des Stadiums in welchem sich eine Transaktion<br>befindet.|II_UPDATETIME<br>II_TRANSACTIONSTATE|
-|_AB|zur Ausgabe der Transaktionsnummern aller nicht beende-<br>ten Transaktionen.|II_UPDATETIME<br>II_OPENTRANSACTIONS|
-|_AC|zur Ausgabe des aktuellen Stands des Transaktionszählers.|II_UPDATETIME|
-|_AD|zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nach-<br>richt.|II_UPDATETIME<br>II_LASTTRANSLOG|
-|_AE|zur Unterbindung der Aufzeichnung von Transaktionen.|II_UPDATETIME<br>II_LOCKTRANSLOGGING|
-|_AF|zur Ermöglichung der Aufzeichnung von Transaktionen<br>nach einer vorherigen Unterbindung selbiger.|II_UPDATETIME<br>II_UNLOCKTRANSLOG-<br>GING|
+<!-- page: 56 -->
 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_D</td><td>zur Ausgabe der aktuell nicht verwendeten Speicherkapazität.</td><td>II_FREEMEMORY</td></tr><tr><td>_E</td><td>zur Ausgabe von Zustandsdaten der TSE.</td><td>II_DEVICEHEALTH</td></tr><tr><td>_F</td><td>zur Ausgabe von Versionsinformationen über die TSE.</td><td>II_GETVERSIONS</td></tr><tr><td>_G</td><td>zur Ausgabe des Datums ab dem die Technische Sicherheitseinrichtung planmäßig nicht mehr zur Sicherung von Transaktionen verwendet werden kann.</td><td>II_ENDOFUSAGEDATE</td></tr><tr><td>_H</td><td>zur Ausgabe der Möglichkeit über die Schnittstelle die Zeit zu stellen.</td><td>II</td></tr><tr><td>_I</td><td>zur Ausgabe der aktuell im Krypto-Kern gestellten Zeit.</td><td>II_CURRENTTIME</td></tr><tr><td>_J</td><td>für den Export aller Log-Nachrichten, zur Verifikation benötigten Zertifikate und Zusatzdateien.</td><td>II</td></tr><tr><td>_K</td><td>zur Ausgabe der Zertifikate der Zertifikatskette.</td><td>II</td></tr><tr><td>_L</td><td>zur Ausgabe der Seriennummern.</td><td>II</td></tr><tr><td>_M</td><td>zur Ausgabe des aktuellen Stands des Signaturzählers.</td><td>II</td></tr><tr><td>_N</td><td>zur Wiedereinspielung von Backups von Log-Nachrichten.</td><td>II_RESTOREBACKUP</td></tr><tr><td>_O</td><td>zur Ausgabe der zuletzt erzeugten Log-Nachricht.</td><td>II</td></tr><tr><td>_P</td><td>zum Export von Transaktions-Log-Nachrichten mit Filter-Funktion sowie der zur Verifikation benötigten Zertifikate und Zusatzdateien.</td><td>II_EXPORTFILTERED</td></tr><tr><td>_Q</td><td>zur Ausgabe der möglichen Varianten, wie Updates für Transaktionen durchgeführt werden können.</td><td>II</td></tr><tr><td>_R</td><td>zur Ausgabe der Anzahl von Aufzeichnungssystemen, die aktuell an nicht beendeten Transaktionen beteiligt sind.</td><td>II_CURNOCLIENTS</td></tr><tr><td>_S</td><td>zur Ausgabe der maximalen Anzahl von Aufzeichnungssystemen, die gleichzeitig Transaktionen protokollieren können.</td><td>II_MAXNOCLIENTS</td></tr><tr><td>_T</td><td>zur Ausgabe der aktuell registrierten Aufzeichnungssysteme.</td><td>II_REGISTEREDCLIENTS</td></tr><tr><td>_U</td><td>zur Ausgabe der Anzahl von offenen Transaktionen.</td><td>II_CURNOTRANSACTIONS</td></tr><tr><td>_V</td><td>zur Ausgabe der maximalen Anzahl von offenen Transaktionen, die gleichzeitig von der Technischen Sicherheitseinrichtung verwaltet werden können.</td><td>II_MAXNOTRANSACTIONS</td></tr></table>
 
+<!-- page: 57 -->
 
-Tabelle 37: Auf Testfall II_AUT_09_Template anzuwendende Verfeinerungen 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_W</td><td>zur Ausgabe des Stadiums in welchem sich eine Transaktion befindet.</td><td>II_TRANSACTIONSTATE</td></tr><tr><td>_X</td><td>zur Ausgabe der Transaktionsnummern aller nicht beendeten Transaktionen.</td><td>II_OPENTRANSACTIONS</td></tr><tr><td>_Y</td><td>zur Ausgabe des aktuellen Stands des Transaktionszählers.</td><td>II</td></tr><tr><td>_Z</td><td>zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nachricht.</td><td>II_LASTTRANSLOG</td></tr></table>
 
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zur Ausgabe der Gesamtkapazität des Speichermediums.|II_TOTALMEMORY|
-|_B|zur Ausgabe der aktuell verwendeten Speicherkapazität.|II_USEDMEMORY|
-|_C|zur Ausgabe der aktuell nicht verwendeten Speicherkapazi-<br>tät.|II_FREEMEMORY|
+Tabelle 41: Auf Testfall II_AUT_14_Template anzuwendende Verfeinerungen
 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zur Authentifizierung von Nutzern.</td><td>II</td></tr><tr><td>_B</td><td>zum Abmelden von Nutzern.</td><td>II</td></tr><tr><td>_C</td><td>zum Entsperren der PIN eines autorisierten Nutzers.</td><td>II</td></tr><tr><td>_D</td><td>zur Initialisierung der TSE.</td><td>II</td></tr><tr><td>_E</td><td>zum Erstellen oder Ändern der Beschreibung der TSE.</td><td>II</td></tr><tr><td>_F</td><td>zur Auslösung eines Selbsttests.</td><td>II</td></tr><tr><td>_G</td><td>zur Installation von Updates für die TSE.</td><td>II_UPDATEDEVICE</td></tr><tr><td>_H</td><td>zur Außerbetriebnahme des Sicherheitsmoduls der TSE.</td><td>II</td></tr><tr><td>_I</td><td>zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.</td><td>II_UPDATETIME</td></tr><tr><td>_J</td><td>zum Löschen der Log-Nachrichten.</td><td>II_DELETELOGS</td></tr><tr><td>_K</td><td>zur Registrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_L</td><td>zur Deregistrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_M</td><td>zur Unterbindung der Aufzeichnung von Transaktionen.</td><td>II_LOCKTRANSLOGGING</td></tr><tr><td>_N</td><td>zur Ermöglichung der Aufzeichnung von Transaktionen nach einer vorherigen Unterbindung selbiger.</td><td>II_UNLOCKTRANSLOGGING</td></tr></table>
 
+Tabelle 42: Auf Testfall II_AUT_15_Template anzuwendende Verfeinerungen
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 58 -->
 
-54 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zur Ausgabe der Gesamtkapazität des Speichermediums</td><td>II_UPDATETIMEII_TOTALMEMORY</td></tr><tr><td>_B</td><td>zur Ausgabe der aktuell verwendeten Speicherkapazität</td><td>II_UPDATETIMEII_USEDMEMORY</td></tr><tr><td>_C</td><td>zur Ausgabe der aktuell nicht verwendeten Speicherkapazität</td><td>II_UPDATETIMEII_FREEMEMORY</td></tr><tr><td>_D</td><td>zur Ausgabe von Zustandsdaten der TSE.</td><td>II_UPDATETIMEII_DEVICEHEALTH</td></tr><tr><td>_E</td><td>zur Ausgabe von Versionsinformationen über die TSE.</td><td>II_UPDATETIMEII_GETVERSIONS</td></tr><tr><td>_F</td><td>zur Ausgabe des Datums ab dem die Technische Sicherheits-einrichtung planmäßig nicht mehr zur Sicherung von Trans-aktionen verwendet werden kann.</td><td>II_UPDATETIMEII_ENDOFUSAGEDATE</td></tr><tr><td>_G</td><td>zur Ausgabe der Möglichkeit über die Schnittstelle die Zeit zu stellen.</td><td>II_UPDATETIME</td></tr><tr><td>_H</td><td>zur Ausgabe der aktuell im Krypto-Kern gestellten Zeit.</td><td>II_UPDATETIMEII_CURRENTTIME</td></tr></table>
 
-6 Module 
+Tabelle 43: Auf Testfall II_AUT_16_Template anzuwendende Verfeinerungen
 
-|ID Suffix||Profile|
-|---|---|---|
-|_D|zur Ausgabe von Zustandsdaten der TSE.|II_DEVICEHEALTH|
-|_E|zur Ausgabe von Versionsinformationen über die TSE.|II_GETVERSIONS|
-|_F|zur Ausgabe des Datums ab dem die Technische Sicherheits-<br>einrichtung planmäßig nicht mehr zur Sicherung von Trans-<br>aktionen verwendet werden kann.|II_ENDOFUSAGEDATE|
-|_G|zur Ausgabe der Möglichkeit über die Schnittstelle die Zeit zu<br>stellen.|II|
-|_H|zur Ausgabe der aktuell im Krypto-Kern gestellten Zeit.|II_CURRENTTIME|
-|_I|für den Export aller Log-Nachrichten, zur Verifikation benö-<br>tigten Zertifikate und Zusatzdateien.|II|
-|_J|zur Ausgabe der Zertifikate der Zertifikatskette.|II|
-|_K|zur Ausgabe der Seriennummern.|II|
-|_L|zur Ausgabe des aktuellen Stands des Signaturzählers.|II|
-|_M|zur Ausgabe der zuletzt erzeugten Log-Nachricht.|II|
-|_N|zum Export von Transaktions-Log-Nachrichten mit Filter-<br>Funktion sowie der zur Verifikation benötigten Zertifikate<br>und Zusatzdateien.|II_EXPORTFILTERED|
-|_O|zur Ausgabe der möglichen Varianten, wie Updates für<br>Transaktionen durchgeführt werden können.|II|
-|_P|zur Ausgabe der Anzahl von Aufzeichnungssystemen, die ak-<br>tuell an nicht beendeten Transaktionen beteiligt sind.|II_CURNOCLIENTS|
-|_Q|zur Ausgabe der maximalen Anzahl von Aufzeichnungssys-<br>temen, die gleichzeitig Transaktionen protokollieren kön-<br>nen.|II_MAXNOCLIENTS|
-|_R|zur Ausgabe der aktuell registrierten Aufzeichnungssysteme.|II_REGISTEREDCLIENTS|
-|_S|zur Ausgabe der Anzahl von offenen Transaktionen.|II_CURNOTRANSACTIONS|
-|_T|zur Ausgabe der maximalen Anzahl von offenen Transaktio-<br>nen, die gleichzeitig von der Technischen Sicherheitseinrich-<br>tung verwaltet werden können.|II_MAXNOTRANSACTIONS|
-|_U|zur Ausgabe des Stadiums in welchem sich eine Transaktion<br>befindet.|II_TRANSACTIONSTATE|
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zur Authentifizierung von Nutzern.</td><td>II_UPDATETIME</td></tr><tr><td>_B</td><td>zum Abmelden von Nutzern.</td><td>II_UPDATETIME</td></tr><tr><td>_C</td><td>zum Entsperren der PIN eines autorisierten Nutzers.</td><td>II_UPDATETIME</td></tr><tr><td>_D</td><td>zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.</td><td>II_UPDATETIME</td></tr></table>
 
+Tabelle 44: Auf Testfall II_AUT_17_Template anzuwendende Verfeinerungen
 
+<table><tr><td>ID Suffix</td><td>Ereignis</td><td>Profile</td></tr><tr><td>_A</td><td>Nachdem admin angemeldet war, meldet sich ein logger an.</td><td>II</td></tr><tr><td>_B</td><td>Nachdem logger angemeldet war, meldet sich ein admin an.</td><td>II</td></tr><tr><td>_C</td><td>Nachdem admin angemeldet war, meldet sich ein timeadmin an.</td><td>II_UPDATETIME</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 59 -->
 
-55 
+<table><tr><td>ID Suffix</td><td>Ereignis</td><td>Profile</td></tr><tr><td>_D</td><td>Nachdem logger angemeldet war, meldet sich ein timeadmin an.</td><td>II_UPDATETIME</td></tr><tr><td>_E</td><td>Nachdem timeadmin angemeldet war, meldet sich ein admin an.</td><td>II_UPDATETIME</td></tr><tr><td>_F</td><td>Nachdem timeadmin angemeldet war, meldet sich ein logger an.</td><td>II_UPDATETIME</td></tr><tr><td>_G</td><td>Ein admin meldet sich wiederholt an.</td><td>II</td></tr><tr><td>_H</td><td>Ein logger meldet sich wiederholt an.</td><td>II</td></tr><tr><td>_I</td><td>Ein timeadmin meldet sich wiederholt an.</td><td>II_UPDATETIME</td></tr></table>
 
-6 Module 
+Tabelle 45: Auf Testfall II_AUT_18_Template anzuwendende Verfeinerungen
 
-|ID Suffix||Profile|
-|---|---|---|
-|_V|zur Ausgabe der Transaktionsnummern aller nicht beende-<br>ten Transaktionen.|II_OPENTRANSACTIONS|
-|_W|zur Ausgabe des aktuellen Stands des Transaktionszählers.|II|
-|_X|zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nach-<br>richt.|II_LASTTRANSLOG|
+# 6.3.1.2 Abmeldung von Nutzern der Technischen Sicherheitseinrichtung (II_LGO)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_LGO_01</td><td>Prüfung, ob die Abmeldung für einen authentifizierten Nutzer erfolgreich ist, wenn die Funktionalität zum Abmelden von Nutzern aufgerufen wird.Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht und, ob die Ausführung ohne Fehlermeldung beendet wird. Es werden die Nutzer aus Tabelle 33 getestet.</td><td>Siehe Tabelle 33</td><td>PT</td></tr><tr><td>II_LGO_02</td><td>Prüfung, ob die TSE authentifizierte Nutzer automatisch abmeldet, wenn über einen definierten Zeitraum keine Funktionen aufrufen werden, für die eine Authentifizierung erforderlich ist.Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht. Es werden die Nutzer aus Tabelle 33 getestet.</td><td>Siehe Tabelle 33</td><td>PT</td></tr></table>
 
+Tabelle 46: Testfälle für die Einbindungsschnittstelle – Abmelden von Nutzern
 
-Tabelle 38: Auf Testfälle II_AUT_10_Template und II_AUT_12_Template anzuwendende Verfeinerungen 
+<!-- page: 60 -->
 
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zur Authentifizierung von Nutzern.|II|
-|_B|zur Auslösung eines Selbsttests|II|
+6.3.1.3 Entsperren von Nutzern (II_UBP)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_UBP_01_Template</td><td>Prüfung, ob das Entsperren der PIN-Eingabe für einen Nutzer erfolgreich ist, wenn die Funktionalität zum Entsperren der PIN eines autorisierten Nutzers mit• einer gültigen User-ID,• der korrekten zugehörigen PUK und• einem neuen Wert für die PIN aufgerufen wird.Es werden die Nutzer aus Tabelle 33 getestet.</td><td>Siehe Tabelle 33</td><td>PT</td></tr><tr><td>II_UBP_02_Template</td><td>Prüfung, ob das Entsperren der PIN-Eingabe eines autorisierten Nutzers fehlschlägt, wenn die Funktionalität zum Entsperren der PIN eines autorisierten Nutzers mit• einer gültigen User-ID und• der falschen PUK aufgerufen wird.Es werden die Nutzer aus Tabelle 33 getestet.</td><td>Siehe Tabelle 33</td><td>NT</td></tr><tr><td>II_UBP_03</td><td>Prüfung, ob die Funktionalität zum Entsperren der PIN eines autorisierten Nutzers Gegenmaßnahmen gegen Angriffe in Bezug auf das Erraten der PUK implementiert.</td><td>II</td><td>PT</td></tr><tr><td>II_UBP_04</td><td>Prüfung, ob die Funktionalität zum Entsperren der PIN eines autorisierten Nutzers die Fehlermeldung ErrorPukIsTemporarilyBlocked auslöst und damit die wiederholte Ausführung zeitweise blockiert wird, wenn ein Password Guessing Attack erkannt wird.</td><td>II PUK_BLOCKABLE</td><td>NT</td></tr><tr><td>II_UBP_05</td><td>Prüfung, ob die Funktionalität zum Entsperren der PIN eines autorisierten Nutzers für den Nutzer admin keinen leeren String als neuen PIN akzeptiert.</td><td>II</td><td>NT</td></tr><tr><td>II_UBP_06</td><td>Prüfung, ob die Funktionalität zum Entsperren der PIN eines autorisierten Nutzers für den Nutzer timeadmin keinen leeren String als neuen PIN akzeptiert.</td><td>II_UPDATETIME</td><td>NT</td></tr></table>
 
+Tabelle 47: Testfälle für die Einbindungsschnittstelle – Entsperren der PIN eines autorisierten Nutzers
 
-Tabelle 39: Auf Testfall II_AUT_11_Template anzuwendende Verfeinerungen 
+<!-- page: 61 -->
 
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zur Authentifizierung von Nutzern.|II|
-|_B|zum Abmelden von Nutzern.|II|
-|_C|zum Entsperren der PIN eines autorisierten Nutzers.|II|
-|_D|zur Auslösung eines Selbsttests.|II|
-|_E|zur Registrierung von Aufzeichnungssystemen.|II|
-|_F|zur Deregistrierung von Aufzeichnungssystemen.|II|
-|_G|für das Starten einer Transaktion.|II|
-|_H|für die Aktualisierung einer Transaktion.|II|
-|_I|zum Beenden einer Transaktion.|II|
+## 6.3.1.4 Initialisierung der Technischen Sicherheitseinrichtung (II_INI)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_INI_01</td><td>Prüfung, ob die Funktionalität zur Initialisierung der TSE die folgenden Aktionen durchführt:Abfragen der Log-Nachricht-Teile vom SicherheitsmodulSpeichern der Log-Nachricht-Teile im Speichermedium. Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht und, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II</td><td>PT</td></tr><tr><td>II_INI_02</td><td>Prüfung, ob bei einer wiederholten Initialisierung der Technischen Sicherheitseinrichtung eine gültige Fehlermeldung ausgegeben wird.</td><td>II</td><td>NT</td></tr></table>
 
+Tabelle 48: Testfälle für die Einbindungsschnittstelle – Initialisierung der Technischen Sicherheitseinrichtung
 
-Tabelle 40: Auf Testfall II_AUT_13_Template anzuwendende Verfeinerungen 
+## 6.3.1.5 Setzen von Beschreibungen in der TSE (II_SDE)
 
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zum Auslesen der Beschreibung der TSE.|II|
-|_B|zur Ausgabe der Gesamtkapazität des Speichermediums.|II_TOTALMEMORY|
-|_C|zur Ausgabe der aktuell verwendeten Speicherkapazität.|II_USEDMEMORY|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_SDE_01</td><td>Prüfung, ob die Funktionalität zum Erstellen oder Ändern der Beschreibung der TSE verschiedene Längen (bis zu 64 Zeichen) als Eingabeparameter akzeptiert. Zusätzlich wird geprüft, ob die neu gesetzt Beschreibung in der TSE verwendet wird, ob die Ausführung ohne Fehlermeldung beendet wird und, ob die Log-Nachricht korrekt erstellt wird.</td><td>II</td><td>PT</td></tr><tr><td>II_SDE_02</td><td>Prüfung, ob die Funktionalität zum Erstellen oder Ändern der Beschreibung der TSE die Fehlermeldung ErrorStoring-DataFailed auslöst, wenn die neue Beschreibung nicht auf dem Speicher abgelegt werden kann.</td><td>II</td><td>NT</td></tr></table>
 
+Tabelle 49: Testfälle für die Einbindungsschnittstelle – Setzten von Beschreibungen in der TSE
 
+## 6.3.1.6 Abfrage der TSE Beschreibung (II_GDE)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_GDE_01</td><td>Prüfung, ob die Funktionalität zum Auslesen der Beschreibung der TSE eine bis zu 64 Zeichen lange Beschreibung zurückgibt. Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.Die Beschreibung wurde durch einen Nutzer gesetzt.</td><td>II</td><td>PT</td></tr></table>
 
-56 
+<!-- page: 62 -->
 
-6 Module 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_GDE_02</td><td>Prüfung, ob die Funktionalität zum Auslesen der Beschreibung der TSE eine bis zu 64 Zeichen lange Beschreibung zurückgibt. Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.Die Beschreibung wurde durch den Hersteller gesetzt und durch den Nutzer nicht geändert.</td><td>DESCRIPTION_SET</td><td>PT</td></tr><tr><td>II_GDE_03</td><td>Prüfung, ob die Funktionalität zum Auslesen der Beschreibung der TSE einen leeren String zurückgibt, wenn die Beschreibung nicht durch den Hersteller oder den Nutzer gesetzt wurde.</td><td>DESCRIPTION_NOT_SET</td><td>PT</td></tr><tr><td>II_GDE_04</td><td>Prüfung, ob die Funktionalität zum Auslesen der Beschreibung der TSE die Fehlermeldung ErrorGetDescriptionFailed ausgibt, wenn die gesetzte Beschreibung nicht ermittelt werden kann.</td><td>II</td><td>NT</td></tr></table>
 
-|ID Suffix||Profile|
-|---|---|---|
-|_D|zur Ausgabe der aktuell nicht verwendeten Speicherkapazi-<br>tät.|II_FREEMEMORY|
-|_E|zur Ausgabe von Zustandsdaten der TSE.|II_DEVICEHEALTH|
-|_F|zur Ausgabe von Versionsinformationen über die TSE.|II_GETVERSIONS|
-|_G|zur Ausgabe des Datums ab dem die Technische Sicherheits-<br>einrichtung planmäßig nicht mehr zur Sicherung von Trans-<br>aktionen verwendet werden kann.|II_ENDOFUSAGEDATE|
-|_H|zur Ausgabe der Möglichkeit über die Schnittstelle die Zeit zu<br>stellen.|II|
-|_I|zur Ausgabe der aktuell im Krypto-Kern gestellten Zeit.|II_CURRENTTIME|
-|_J|für den Export aller Log-Nachrichten, zur Verifikation benö-<br>tigten Zertifikate und Zusatzdateien.|II|
-|_K|zur Ausgabe der Zertifikate der Zertifikatskette.|II|
-|_L|zur Ausgabe der Seriennummern.|II|
-|_M|zur Ausgabe des aktuellen Stands des Signaturzählers.|II|
-|_N|zur Wiedereinspielung von Backups von Log-Nachrichten.|II_RESTOREBACKUP|
-|_O|zur Ausgabe der zuletzt erzeugten Log-Nachricht.|II|
-|_P|zum Export von Transaktions-Log-Nachrichten mit Filter-<br>Funktion sowie der zur Verifikation benötigten Zertifikate<br>und Zusatzdateien.|II_EXPORTFILTERED|
-|_Q|zur Ausgabe der möglichen Varianten, wie Updates für<br>Transaktionen durchgeführt werden können.|II|
-|_R|zur Ausgabe der Anzahl von Aufzeichnungssystemen, die ak-<br>tuell an nicht beendeten Transaktionen beteiligt sind.|II_CURNOCLIENTS|
-|_S|zur Ausgabe der maximalen Anzahl von Aufzeichnungssys-<br>temen, die gleichzeitig Transaktionen protokollieren kön-<br>nen.|II_MAXNOCLIENTS|
-|_T|zur Ausgabe der aktuell registrierten Aufzeichnungssysteme.|II_REGISTEREDCLIENTS|
-|_U|zur Ausgabe der Anzahl von offenen Transaktionen.|II_CURNOTRANSACTIONS|
-|_V|zur Ausgabe der maximalen Anzahl von offenen Transaktio-<br>nen, die gleichzeitig von der Technischen Sicherheitseinrich-<br>tung verwaltet werden können.|II_MAXNOTRANSACTIONS|
+Tabelle 50: Testfälle für die Einbindungsschnittstelle – Abfrage der Beschreibung der TSE
 
+# 6.3.1.7 Auslösen eines Selbsttests (II_STE)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_STE_01</td><td>Prüfung, ob die Funktionalität zur Auslösung eines Selbst-tests einen Selbsttest auslöst und ob eine Log-Message er-zeugt wird. Zusätzlich erfolgt eine Prüfung des Rückgabe-werts selfTestResults, der erstellten Log-Nachricht und, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II</td><td>PT</td></tr><tr><td>II_STE_02</td><td>Prüfung, ob Warnungen, die im Falle eines fehlgeschlagenen Selbsttests ausgegeben werden können, allgemein verständ-lich verfasst sind.</td><td>II</td><td>PT</td></tr><tr><td>II_STE_03</td><td>Prüfung, ob die Funktionalität zur Auslösung eines Selbst-tests die Fehlermeldung ErrorSelfTestFailed ausgibt, wenn bei der Durchführung des Selbsttest ein Fehler auftritt.</td><td>II</td><td>NT</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 51: Testfälle für die Einbindungsschnittstelle – Auslösen eines Selbsttests
 
-57 
+<!-- page: 63 -->
 
-6 Module 
+6.3.1.8 Geräte-Update (II_UDD)
 
-|ID Suffix||Profile|
-|---|---|---|
-|_W|zur Ausgabe des Stadiums in welchem sich eine Transaktion<br>befindet.|II_TRANSACTIONSTATE|
-|_X|zur Ausgabe der Transaktionsnummern aller nicht beende-<br>ten Transaktionen.|II_OPENTRANSACTIONS|
-|_Y|zur Ausgabe des aktuellen Stands des Transaktionszählers.|II|
-|_Z|zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nach-<br>richt.|II_LASTTRANSLOG|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_UDD_01</td><td>Prüfung, ob ein Update mit der Funktionalität zur Installation von Updates für die TSE durchgeführt werden kann. Zusätzlich werden die beiden zu erstellenden Log-Nachrichten und der Rückgabewert geprüft. Es wird geprüft, ob die Log-Nachricht updateDevice die geforderten Informationen über den aktuellen Versionsstand jeder Komponente enthält und ob die Log-Nachricht updateDeviceCompleted die geforderten Informationen über den neuen Versionsstand jeder Komponente enthält.</td><td>II_UPDATEDEVICE</td><td>PT</td></tr><tr><td>II_UDD_02</td><td>Prüfung, ob bei einem Update einer fernverbundenen Komponente des Sicherheitsmoduls, während die TSE nicht in Betrieb ist, direkt beim ersten Start nach dem Update eine entsprechende Meldung protokolliert wird.</td><td>SM_REMOTE_COMPONENTS UPDATE_EXTERNAL</td><td>PT</td></tr><tr><td>II_UDD_03</td><td>Prüfung, ob bei einem Update des fernverbundenen Speichermediums, während die TSE nicht in Betrieb ist, direkt beim ersten Start nach dem Update eine entsprechende Meldung protokolliert wird.</td><td>STORAGE_REMOTE UPDATE_EXTERNAL</td><td>PT</td></tr><tr><td>II_UDD_04</td><td>Prüfung, ob die Funktionalität zur Installation von Updates für die TSE eine Log-Nachricht erstellt, wenn das Update vollständig fehlschlägt. Zusätzlich wird der Inhalt der zu erstellende Log-Nachrichte updateDeviceCompleted auf Korrektheit geprüft.</td><td>II_UPDATEDEVICE</td><td>NT</td></tr><tr><td>II_UDD_05</td><td>Prüfung, ob die Funktionalität zur Installation von Updates für die TSE eine Log-Nachricht erstellt, wenn das Update teilweise fehlschlägt. Zusätzlich wird der Inhalt der zu erstellende Log-Nachrichte updateDeviceCompleted auf Korrektheit geprüft</td><td>II_UPDATEDEVICE</td><td>NT</td></tr><tr><td>II_UDD_06</td><td>Prüfung, ob die Funktionalität zur Installation von Updates für die TSE die Fehlermeldung ErrorOpenTransactionFound ausgibt, wenn es offene, nicht als verwaist eingestufte Transaktionen gibt, die derzeit vom Secure Element verwaltet werden.</td><td>II_UPDATEDEVICE</td><td>NT</td></tr><tr><td>II_UDD_07</td><td>Prüfung, ob ein Update durch eine externe Funktionalität angestoßen werden kann. Zusätzlich werden die beiden zu erstellenden Log-Nachrichten geprüft. Es wird geprüft, ob die Log-Nachricht updateDevice die geforderten Informationen über den aktuellen Versionsstand jeder Komponente enthält und ob die Log-Nachricht updateDeviceCompleted die geforderten Informationen über den neuen Versionsstand jeder Komponente enthält.</td><td>UPDATE_EXTERNAL UPDATE_EXTERNAL_LOGGED</td><td></td></tr></table>
 
+<!-- page: 64 -->
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_UDD_08</td><td>Prüfung, ob ein Update durch eine externe Funktionalität angestoßen werden kann. Zusätzlich wird die zu erstellende Log-Nachricht geprüft. Es wird geprüft, ob die Log-Nachricht updateDeviceCompleted die geforderten Informationen über den neuen Versionsstand jeder Komponente (componentName, manufacturer, model, version, ggf. certificationID) enthält.</td><td>UPDATE_EXTERNAL UPDATE_EXTERNAL_NOT_LOGGED</td><td></td></tr></table>
 
-Tabelle 41: Auf Testfall II_AUT_14_Template anzuwendende Verfeinerungen 
+Tabelle 52: Testfälle für die Einbindungsschnittstelle – Geräte-Update
 
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zur Authentifizierung von Nutzern.|II|
-|_B|zum Abmelden von Nutzern.|II|
-|_C|zum Entsperren der PIN eines autorisierten Nutzers.|II|
-|_D|zur Initialisierung der TSE.|II|
-|_E|zum Erstellen oder Ändern der Beschreibung der TSE.|II|
-|_F|zur Auslösung eines Selbsttests.|II|
-|_G|zur Installation von Updates für die TSE.|II_UPDATEDEVICE|
-|_H|zur Außerbetriebnahme des Sicherheitsmoduls der TSE.|II|
-|_I|zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.|II_UPDATETIME|
-|_J|zum Löschen der Log-Nachrichten.|II_DELETELOGS|
-|_K|zur Registrierung von Aufzeichnungssystemen.|II|
-|_L|zur Deregistrierung von Aufzeichnungssystemen.|II|
-|_M|zur Unterbindung der Aufzeichnung von Transaktionen.|II_LOCKTRANSLOGGING|
-|_N|zur Ermöglichung der Aufzeichnung von Transaktionen<br>nach einer vorherigen Unterbindung selbiger.|II_UNLOCKTRANSLOG-<br>GING|
+# 6.3.1.9 Außerbetriebnahme des Sicherheitsmoduls der Technischen Sicherheitseinrichtung (II_DSE)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_DSE_01</td><td>Prüfung, ob das Sicherheitsmodul nach einem Aufruf der Funktionalität zur Außerbetriebnahme des Sicherheitsmoduls der TSE deaktiviert wurde.Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird und, ob die Log-Nachricht korrekt erstellt wird.</td><td>II</td><td>PT</td></tr><tr><td>II_DSE_02</td><td>Prüfung, ob bei Deaktivierung des Sicherheitsmoduls durch die Funktionalität zur Außerbetriebnahme des Sicherheitsmoduls der TSE die Audit-Funktionalität im Sicherheitsmodul gestoppt wird.</td><td>II</td><td>PT</td></tr><tr><td>II_DSE_03</td><td>Prüfung, ob die Funktionalität zur Außerbetriebnahme des Sicherheitsmoduls der TSE die Fehlermeldung ErrorDisableSecureElementFailed auslöst, wenn die Deaktivierung des Sicherheitsmoduls fehlschlägt.</td><td>II</td><td>NT</td></tr></table>
 
+Tabelle 53: Testfälle für die Einbindungsschnittstelle – Außerbetriebnahme des Sicherheitsmoduls
 
-Tabelle 42: Auf Testfall II_AUT_15_Template anzuwendende Verfeinerungen 
+# 6.3.1.10 Abfrage zur Gesamtkapazität des Speichermediums (II_GTM)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_GTM_01</td><td>Prüfung, ob die Funktionalität zur Ausgabe der Gesamtkapazität des Speichermediums die zurückgegebene Gesamtkapazität des Speichermediums in Bytes (im Parameter total-Memory) der Angabe im ICS entspricht. Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_TOTALMEMORY</td><td>PT</td></tr></table>
 
-58 
+<!-- page: 65 -->
 
-6 Module 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_GTM_02</td><td>Prüfung, ob die Funktionalität zur Ausgabe der Gesamtkapazität des Speichermediums die Fehlermeldung ErrorGetTotalMemoryFailed ausgibt, wenn die Kapazität des Speichermediums nicht festgestellt werden kann.</td><td>II_TOTALMEMORY</td><td>NT</td></tr></table>
 
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zur Ausgabe der Gesamtkapazität des Speichermediums|II_UPDATETIME<br>II_TOTALMEMORY|
-|_B|zur Ausgabe der aktuell verwendeten Speicherkapazität|II_UPDATETIME<br>II_USEDMEMORY|
-|_C|zur Ausgabe der aktuell nicht verwendeten Speicherkapazität|II_UPDATETIME<br>II_FREEMEMORY|
-|_D|zur Ausgabe von Zustandsdaten der TSE.|II_UPDATETIME<br>II_DEVICEHEALTH|
-|_E|zur Ausgabe von Versionsinformationen über die TSE.|II_UPDATETIME<br>II_GETVERSIONS|
-|_F|zur Ausgabe des Datums ab dem die Technische Sicherheits-<br>einrichtung planmäßig nicht mehr zur Sicherung von Trans-<br>aktionen verwendet werden kann.|II_UPDATETIME<br>II_ENDOFUSAGEDATE|
-|_G|zur Ausgabe der Möglichkeit über die Schnittstelle die Zeit zu<br>stellen.|II_UPDATETIME|
-|_H|zur Ausgabe der aktuell im Krypto-Kern gestellten Zeit.|II_UPDATETIME<br>II_CURRENTTIME|
+Tabelle 54: Testfälle für die Einbindungsschnittstelle – Abfrage der Gesamtkapazität des Speichermediums
 
+6.3.1.11 Abfrage zur aktuell verwendeten Speicherkapazität (II_GUM)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_GUM_01</td><td>Prüfung, ob die Funktionalität zur Ausgabe der aktuell verwendeten Speicherkapazität die aktuell verwendete Speicherkapazität in Bytes zurückgibt. Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_USEDMEMORY</td><td>PT</td></tr><tr><td>II_GUM_02</td><td>Prüfung, ob die Funktionalität zur Ausgabe der aktuell verwendeten Speicherkapazität die Fehlermeldung ErrorGetUsedMemoryFailed ausgibt, wenn die aktuell verwendete Speicherkapazität nicht festgestellt werden kann.</td><td>II_USEDMEMORY</td><td>NT</td></tr></table>
 
-Tabelle 43: Auf Testfall II_AUT_16_Template anzuwendende Verfeinerungen 
+Tabelle 55: Testfälle für die Einbindungsschnittstelle – Abfrage der aktuell verwendeten Speicherkapazität
 
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zur Authentifizierung von Nutzern.|II_UPDATETIME|
-|_B|zum Abmelden von Nutzern.|II_UPDATETIME|
-|_C|zum Entsperren der PIN eines autorisierten Nutzers.|II_UPDATETIME|
-|_D|zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.|II_UPDATETIME|
+6.3.1.12 Abfrage zur freien Speicherkapazität (II_GFM)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_GFM_01</td><td>Prüfung, ob die Funktionalität zur Ausgabe der aktuell nicht verwendeten Speicherkapazität die aktuell nicht verwendete Speicherkapazität in Bytes zurückgibt. Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_FREEMEMORY</td><td>PT</td></tr><tr><td>II_GFM_02</td><td>Prüfung, ob die Funktionalität zur Ausgabe der aktuell nicht verwendeten Speicherkapazität die Fehlermeldung Error-GetFreeMemoryFailed ausgibt, wenn die aktuell nicht verwendete Speicherkapazität nicht festgestellt werden kann.</td><td>II_FREEMEMORY</td><td>NT</td></tr></table>
 
+Tabelle 56: Testfälle für die Einbindungsschnittstelle – Abfrage der freien Speicherkapazität
 
-Tabelle 44: Auf Testfall II_AUT_17_Template anzuwendende Verfeinerungen 
+6.3.1.13 Abfrage zum Gesundheitszustand aller Komponenten der TSE (II_GDH)
 
-|ID Suffix|Ereignis|Profile|
-|---|---|---|
-|_A|Nachdem admin angemeldet war, meldet sich ein logger an.|II|
-|_B|Nachdem logger angemeldet war, meldet sich ein admin an.|II|
-|_C|Nachdem admin angemeldet war, meldet sich ein timeadmin<br>an.|II_UPDATETIME|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_GDH_01</td><td>Prüfung, ob der Parameter healthInformationSet, den die Funktionalität zur Ausgabe von Zustandsdaten der TSE zurückgibt, der vorgegebenen ASN.1 Definition entspricht.</td><td>II_DEVICHEALTH</td><td>PT</td></tr></table>
 
+<!-- page: 66 -->
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_GDH_02</td><td>Prüfung, ob der Parameter healthInformationSet, den die Funktionalität zur Ausgabe von Zustandsdaten der TSE zurückgibt, eine ASN.1 DER Kodierung aufweist.</td><td>II_DEVICEHEALTH</td><td>PT</td></tr><tr><td>II_GDH_03</td><td>Prüfung, ob die Funktionalität zur Ausgabe von Zustandsdaten der TSE den aktuellen Gesundheitszustand aller Komponenten zurückgibt und ob das Element additionalDescription eine für Menschen lesbare Begründung enthält. Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_DEVICEHEALTH</td><td>PT</td></tr><tr><td>II_GDH_04</td><td>Prüfung, ob die Funktionalität zur Ausgabe von Zustandsdaten der TSE die Fehlermeldung ErrorGetDeviceHealthFailed ausgibt, wenn der aktuelle Gesundheitszustand aller Komponenten nicht festgestellt werden kann.</td><td>II_DEVICEHEALTH</td><td>NT</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 57: Testfälle für die Einbindungsschnittstelle – Abfrage zum Gesundheitszustand aller Komponenten der TSE
 
-59 
+# 6.3.1.14 Abfrage der TSE Version (II_GCV)
 
-6 Module 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_GCV_01</td><td>Prüfung, ob die Funktionalität zur Ausgabe von Versionsinformationen über die TSE die gleichen Informationen über das Gerät zurückgibt, wie sie in der Datei info.csv enthalten sind. Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_GETVERSIONS</td><td>PT</td></tr><tr><td>II_GCV_02</td><td>Prüfung, ob der Parameter deviceInformationSet, den die Funktionalität zur Ausgabe von Versionsinformationen über die TSE zurückgibt, der vorgegebenen ASN.1 Definition entspricht.</td><td>II_GETVERSIONS</td><td>PT</td></tr><tr><td>II_GCV_03</td><td>Prüfung, ob der Parameter deviceInformationSet, den die Funktionalität zur Ausgabe von Versionsinformationen über die TSE zurückgibt,eine ASN.1 DER Kodierung aufweist.</td><td>II_GETVERSIONS</td><td>PT</td></tr><tr><td>II_GCV_04</td><td>Prüfung, ob die Funktionalität zur Ausgabe von Versionsinformationen über die TSE die Fehlermeldung ErrorGetComponentVersionsFailed ausgibt,wenn die Informationen über das Gerät, wie sie in der Datei info.csv enthalten sind nicht festgestellt werden können.</td><td>II_GETVERSIONS</td><td>NT</td></tr></table>
 
-|ID Suffix|Ereignis|Profile|
-|---|---|---|
-|_D|Nachdem logger angemeldet war, meldet sich ein timeadmin<br>an.|II_UPDATETIME|
-|_E|Nachdem timeadmin angemeldet war, meldet sich ein admin<br>an.|II_UPDATETIME|
-|_F|Nachdem timeadmin angemeldet war, meldet sich ein logger<br>an.|II_UPDATETIME|
-|_G|Ein admin meldet sich wiederholt an.|II|
-|_H|Ein logger meldet sich wiederholt an.|II|
-|_I|Ein timeadmin meldet sich wiederholt an.|II_UPDATETIME|
+Tabelle 58: Testfälle für die Einbindungsschnittstelle – Abfrage der TSE Version
 
+<!-- page: 67 -->
 
+6.3.1.15 Abfrage zum Datum des voraussichtlichen Nutzungsendes (II_GEU)
 
-Tabelle 45: Auf Testfall II_AUT_18_Template anzuwendende Verfeinerungen 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_GEU_01</td><td>Prüfung, ob die Funktionalität zur Ausgabe des Datums, ab dem die TSE planmäßig nicht mehr zur Sicherung von Transaktionen verwendet werden kann, ein solches Datum zurückgibt. Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_ENDOFUSAGE-DATE</td><td>PT</td></tr><tr><td>II_GEU_02</td><td>Prüfung, ob die Funktionalität zur Ausgabe des Datums, ab dem die TSE planmäßig nicht mehr zur Sicherung von Transaktionen verwendet werden kann, die Fehlermeldung ErrorGetEndOfUsageDateFailed ausgibt, wenn ein solches Datum nicht festgestellt werden kann.</td><td>II_ENDOFUSAGE-DATE</td><td>NT</td></tr></table>
 
-## 6.3.1.2 Abmeldung von Nutzern der Technischen Sicherheitseinrichtung (II_LGO) 
+Tabelle 59: Testfälle für die Einbindungsschnittstelle – Abfrage zum Datum des voraussichtlichen Nutzungsendes
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_LGO_01|Prüfung, ob die Abmeldung für einen authentifizierten Nut-<br>zer erfolgreich ist, wenn die Funktionalität zum Abmelden<br>von Nutzern aufgerufen wird.<br>Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht<br>und, ob die Ausführung ohne Fehlermeldung beendet wird.<br>Es werden die Nutzer aus Tabelle 33 getestet.|Siehe Tabelle 33|PT|
-|II_LGO_02|Prüfung, ob die TSE authentifizierte Nutzer automatisch ab-<br>meldet, wenn über einen definierten Zeitraum keine Funkti-<br>onen aufrufen werden, für die eine Authentifizierung erfor-<br>derlich ist.<br>Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht.<br>Es werden die Nutzer aus Tabelle 33 getestet.|Siehe Tabelle 33|PT|
+6.3.1.16 Aktualisierung der Uhrzeit (II_UDT)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_UDT_01</td><td>Prüfung, ob die Funktionalität zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls die Zeit mit übergebenen Werten (newDateTime) aktualisiert und ob eine Log-Message erzeugt wird.Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird und, ob die Log-Nachricht korrekt erstellt wird.</td><td>II_UPDATETIME NO_TIME_SYNC</td><td>PT</td></tr><tr><td>II_UDT_02</td><td>Prüfung, ob die Funktionalität zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls die Zeit bei einem Sicherheitsmodul mit eigenem Zeitsynchronisationsmechanismus (ohne übergebene Zeitwerte) aktualisiert und ob eine Log-Message erzeugt wird.Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird und, ob die Log-Nachricht korrekt erstellt wird.</td><td>II_UPDATETIME TIME_SYNC</td><td>PT</td></tr><tr><td>II_UDT_03</td><td>Prüfung, ob die Funktionalität zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls die Zeit mit übergebenen falschen Werten nicht aktualisiert und ob keine Log-Message erzeugt wird. Zusätzlich wird geprüft, ob eine gültige Fehlermeldung zurückgegeben wird.</td><td>II_UPDATETIME NO_TIME_SYNC</td><td>NT</td></tr></table>
 
+<!-- page: 68 -->
 
-Tabelle 46: Testfälle für die Einbindungsschnittstelle Abmelden von Nutzern 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_UDT_04</td><td>Prüfung, ob die Funktionalität zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls die Zeit nicht aktualisiert und ob keine Log-Message erzeugt wird, wenn die Funktionalität mit einem Parameter, in einem laut ICS nicht unterstützten Format, aufgerufen wird. Zusätzlich wird geprüft, ob eine gültige Fehlermeldung zurückgegeben wird.</td><td>II_UPDATETIME NO_TIME_SYNC</td><td>NT</td></tr><tr><td>II_UDT_05</td><td>Prüfung, ob die Funktionalität zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls beendet und die Fehlermeldung ErrorUnsupportedTimeSyncVariant ausgelöst wird, wenn die Funktionalität ohne Parameter aufgerufen wird und die API-Implementierung der Funktionalität einen solchen Aufruf ermöglicht, obwohl keine Zeitsynchronisierungsfunktion implementiert ist.</td><td>II_UPDATETIME NO_TIME_SYNC</td><td>NT</td></tr><tr><td>II_UDT_06</td><td>Prüfung, ob die Funktionalität zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls beendet und die Fehlermeldung ErrorUnsupportedTimeSyncVariant ausgelöst wird, wenn die Funktionalität mit Parameter aufgerufen wird und die API-Implementierung der Funktionalität einen solchen Aufruf ermöglicht, obwohl die direkte Aktualisierung der Zeit durch Übergabe von Parametern nicht implementiert ist.</td><td>II_UPDATETIME TIME_SYNC</td><td>NT</td></tr><tr><td>II_UDT_07</td><td>Prüfung, ob bei zentraler Zeitstellung der Nutzer central-timeadmin als auslösende Rolle in Log-Nachrichten für die Aktualisierung der Zeit genannt wird.</td><td>CENTRAL_TIME</td><td>PT</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 60: Testfälle für die Einbindungsschnittstelle - Aktualisierung der Zeit im Sicherheitsmodul
 
-60 
+6.3.1.17 Abfrage der unterstützten Variante zur Aktualisierung der Zeit (II_TSV)
 
-6 Module 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_TSV_01</td><td>Prüfung, ob die Funktionalität zur Ausgabe der Möglichkeit über die Schnittstelle die Zeit zu stellen die unterstützte Variante zur Aktualisierung der Zeit korrekt ausgibt. Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II</td><td>PT</td></tr><tr><td>II_TSV_02</td><td>Prüfung, ob die Funktionalität zur Ausgabe der Möglichkeit über die Schnittstelle die Zeit zu stellen die Fehlermeldung ErrorGetTimeSyncVariantFailed ausgibt, wenn die unterstützte Variante zur Aktualisierung der Zeit nicht festgestellt werden kann.</td><td>II</td><td>NT</td></tr></table>
 
-## 6.3.1.3 Entsperren von Nutzern (II_UBP) 
+Tabelle 61: Testfälle für die Einbindungsschnittstelle – Ausgabe der Möglichkeit über die Schnittstelle die Zeit zu stellen
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_UBP_01 <br>_Template|Prüfung, ob das Entsperren der PIN-Eingabe für einen Nut-<br>zer erfolgreich ist, wenn die Funktionalität zum Entsperren<br>der PIN eines autorisierten Nutzersmit<br>•<br>einergültigen User-ID,<br>•<br>derkorrekten zugehörigen PUKund<br>•<br>einem neuen Wert für die PIN<br>aufgerufen wird.<br>Es werden die Nutzer aus Tabelle 33 getestet.|Siehe Tabelle 33|PT|
-|II_UBP_02 <br>_Template|Prüfung, ob das Entsperren der PIN-Eingabe eines autori-<br>sierten Nutzers fehlschlägt,wenn die Funktionalität zum<br>Entsperren der PIN eines autorisierten Nutzersmit<br>•<br>einer gültigenUser-IDund<br>•<br>der falschenPUK<br>aufgerufen wird.<br>Es werden die Nutzer aus Tabelle 33 getestet.|Siehe Tabelle 33|NT|
-|II_UBP_03|Prüfung, ob die Funktionalität zum Entsperren der PIN ei-<br>nes autorisierten Nutzers Gegenmaßnahmen gegen Angriffe<br>in Bezug auf das Erraten der PUK implementiert.|II|PT|
-|II_UBP_04|Prüfung, ob die Funktionalität zum Entsperren der PIN ei-<br>nes autorisierten Nutzers die Fehlermeldung ErrorPu-<br>kIsTemporarilyBlocked auslöst und damit die wiederholte<br>Ausführung zeitweise blockiert wird, wenn ein Password<br>Guessing Attack erkannt wird.|II<br>PUK_BLOCKABLE|NT|
-|II_UBP_05|Prüfung, ob die Funktionalität zum Entsperren der PIN ei-<br>nes autorisierten Nutzers für den Nutzeradmin keinen lee-<br>ren Stringals neuen PIN akzeptiert.|II|NT|
-|II_UBP_06|Prüfung, ob die Funktionalität zum Entsperren der PIN ei-<br>nes autorisierten Nutzers für den Nutzertimeadmin keinen<br>leeren Stringals neuen PIN akzeptiert.|II_UPDATETIME|NT|
+<!-- page: 69 -->
 
+## 6.3.1.18 Abfrage der aktuellen eingestellten Zeit (II_GCT)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_GCT_01</td><td>Prüfung, ob die Funktionalität zur Ausgabe der aktuell im Krypto-Kern gestellten Zeit die aktuell eingestellte Zeit ausgibt, die auch für die Zeitstempelung der Log-Nachrichten verwendet wird. Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_CURRENTTIME</td><td>PT</td></tr><tr><td>II_GCT_02</td><td>Prüfung, ob die Fehlermeldung ErrorGetCurrentSeTimeFailed ausgelöst wird, wenn die Funktionalität zur Ausgabe der aktuell im Krypto-Kern gestellten Zeit die aktuelle Zeit nicht vom Sicherheitsmodul beziehen kann.</td><td>II_CURRENTTIME</td><td>NT</td></tr></table>
 
-Tabelle 47: Testfälle für die Einbindungsschnittstelle Entsperren der PIN eines autorisierten Nutzers 
+Tabelle 62: Testfälle für die Einbindungsschnittstelle – Abfrage der aktuellen eingestellten Zeit
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 6.3.1.19 Konfiguration der Protokollierung von Ereignissen (II_CLG)
 
-61 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_CLG_01</td><td>Prüfung, ob die Protokolldaten für die Konfiguration von Er-eignissen korrekt erstellt werden.</td><td>II_CONFIGLOG-GING</td><td>PT</td></tr></table>
 
-6 Module 
+Tabelle 63: Testfälle zu Protokolldateien für die Konfiguration von Ereignissen
 
-## 6.3.1.4 Initialisierung der Technischen Sicherheitseinrichtung (II_INI) 
+## 6.3.1.20 Export des TAR-Containers (II_EXP)
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_INI_01|Prüfung, ob die Funktionalität zur Initialisierung der TSE die<br>folgenden Aktionen durchführt:<br>•<br>Abfragen der Log-Nachricht-Teile vom Sicherheitsmo-<br>dul<br>•<br>Speichern der Log-Nachricht-Teile im Speichermedium.<br>Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht<br>und, ob die Ausführung ohne Fehlermeldung beendet wird.|II|PT|
-|II_INI_02|Prüfung, ob bei einerwiederholtenInitialisierung der Tech-<br>nischen Sicherheitseinrichtung eine gültige Fehlermeldung<br>ausgegeben wird.|II|NT|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_EXP_01</td><td>Prüfung, ob Funktionalität für den Export aller Log-Nachrichten und der zur Verifikation benötigten Zertifikate und Zusatzdateien einen Datenexport über die Exportschnittstelle anstößt.Es wird geprüft, ob die Rückgabe eines TAR-Containers erfolgt.</td><td>II</td><td>PT</td></tr><tr><td>II_EXP_02</td><td>Prüfung, ob die Funktion für den Datenexport die Fehlermeldung ErrorStorageMediumDisconnected ausgibt, wenn der folgende Zustand gilt:Die Verbindung zwischen der Einbindungsschnittstelle und dem Speichermedium ist unterbrochen.</td><td>II STORAGE_REMOTE</td><td>NT</td></tr><tr><td>II_EXP_03</td><td>Prüfung, ob die Funktionalität für den Export aller Log-Nachrichten und der zur Verifikation benötigten Zertifikate und Zusatzdateien erfolgreich aufgerufen werden kann, wenn die Zeit nicht gestellt ist.</td><td>II_UPDATETIME</td><td>PT</td></tr></table>
 
+<!-- page: 70 -->
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_EXP_04</td><td>Prüfung, ob die Funktionalität für den Export aller Log-Nachrichten und der zur Verifikation benötigten Zertifikate und Zusatzdateien erfolgreich aufgerufen werden kann, wenn die Verbindung zu Teilen des Sicherheitsmoduls getrennt ist.</td><td>II SM_REMOTE_COMPONENTS</td><td>PT</td></tr><tr><td>II_EXP_05</td><td>Prüfung, ob die Funktionalität für den Export aller Log-Nachrichten und der zur Verifikation benötigten Zertifikate und ZUSATZDATEIEN ALLE GESPEICHERTEN DATEN und einen korrekten Namen für den TAR-Container ausgibt. ZUSATZLICH erfolgt eine Prüfung, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II</td><td>PT</td></tr><tr><td>II_EXP_06</td><td>Prüfung, ob die Funktionalität für den Export aller Log-Nachrichten und der zur Verifikation benötigten Zertifikate und ZUSATZDATEIEN erfolgreich aufgerufen werden kann, wenn das Sicherheitsmodul deaktiviert ist.</td><td>II</td><td>PT</td></tr><tr><td>II_EXP_07</td><td>Prüfung, ob die Funktionalität für den Export aller Log-Nachrichten und der zur Verifikation benötigten Zertifikate und Zusatzdateien alle gespeicherten Daten und einen korrekten Namen für den TAR-Container ausgibt, wenn der folgende Zustand gilt:Nach der Initialisierung der TSE wurden keine weiteren Funktionen aufgerufen.</td><td>II</td><td>PT</td></tr><tr><td>II_EXP_08</td><td>Prüfung, ob die Funktionalität für den Export aller Log-Nachrichten und der zur Verifikation benötigten Zertifikate und Zusatzdateien alle gespeicherten Daten und einen korrekten Namen für den TAR-Container ausgibt, wenn der folgende Zustand gilt:Der verfügbare Speicher des Speichermediums ist zur Hälfte belegt.</td><td>II</td><td>PT</td></tr><tr><td>II_EXP_09</td><td>Prüfung, ob die Funktionalität für den Export aller Log-Nachrichten und der zur Verifikation benötigten Zertifikate und Zusatzdateien alle gespeicherten Daten und einen korrekten Namen für den TAR-Container ausgibt, wenn der folgende Zustand gilt:Der verfügbare Speicher des Speichermediums ist komplett belegt.</td><td>II</td><td>PT</td></tr></table>
 
-Tabelle 48: Testfälle für die Einbindungsschnittstelle Initialisierung der Technischen Sicherheitseinrichtung 
+Tabelle 64: Testfälle für die Einbindungsschnittstelle – Export aller Log-Nachrichten, zur Verifikation benötigten Zertifikate und Zusatzdateien
 
-## 6.3.1.5 Setzen von Beschreibungen in der TSE (II_SDE) 
+<!-- page: 71 -->
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_SDE_01|Prüfung, ob die Funktionalität zum Erstellen oder Ändern<br>der Beschreibung der TSE verschiedene Längen (bis zu 64<br>Zeichen) als Eingabeparameter akzeptiert. Zusätzlich wird<br>geprüft, ob die neu gesetzt Beschreibung in der TSE verwen-<br>det wird, ob die Ausführung ohne Fehlermeldung beendet<br>wird und, ob die Log-Nachricht korrekt erstellt wird.|II|PT|
-|II_SDE_02|Prüfung, ob die Funktionalität zum Erstellen oder Ändern<br>der Beschreibung der TSE die Fehlermeldung ErrorStoring-<br>DataFailed auslöst, wenn die neue Beschreibung nicht auf<br>dem Speicher abgelegt werden kann.|II|NT|
+# 6.3.1.21 Zertifikatsexport (II_EXC)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_EXC_01</td><td>Prüfung, ob nach einem Aufruf der Funktionalität zur Ausgabe der Zertifikate der Zertifikatskette einen TAR-Container mit den korrekten Zertifikaten exportiert wird. Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II</td><td>PT</td></tr><tr><td>II_EXC_02</td><td>Prüfung, ob die Fehlermeldung ErrorExportLoggingCertificateFailed ausgelöst wird, wenn die Funktionalität zur Ausgabe der Zertifikate der Zertifikatskette die benötigten Zertifikate nicht ausgeben kann.</td><td>II</td><td>NT</td></tr></table>
 
+Tabelle 65: Testfälle für die Einbindungsschnittstelle - Ausgabe der Zertifikate der Zertifikatskette
 
-Tabelle 49: Testfälle für die Einbindungsschnittstelle Setzten von Beschreibungen in der TSE 
+# 6.3.1.22 Löschen von gespeicherten Daten im Speichermedium (II_DLM)
 
-## 6.3.1.6 Abfrage der TSE Beschreibung (II_GDE) 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_DLM_01</td><td>Prüfung, ob nach dem Aufruf der Funktionalität zum Löschen der Log-Nachrichten alle Daten im Speichermedium gelöscht werden, wenn alle Daten im Speichermedium bereits exportiert wurden.Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_DELETELOGS</td><td>PT</td></tr><tr><td>II_DLM_02</td><td>Prüfung, ob nach dem Aufruf der Funktionalität zum Löschen der Log-Nachrichtenkeine Daten gelöscht werden, die noch nicht exportiert wurden unddie Fehlermeldung ErrorUnexportedLogMessages ausgelöst wird,wenn sich Daten im Speichermedium befinden, die noch nicht exportiert wurden.</td><td>II_DELETELOGS</td><td>NT</td></tr><tr><td>II_DLM_03</td><td>Prüfung, ob die Funktionalität zum Löschen der Log-Nachrichten die Fehlermeldung ErrorDeleteLogMessagesFailed auslöst, wenn die Kommunikationsverbindung zwischen der Einbindungsschnittstelle und dem Speichermedium unterbrochen ist.</td><td>II_DELETELOGS STORAGE_REMOTE</td><td>NT</td></tr><tr><td>II_DLM_04</td><td>Prüfung, ob die Fehlermeldung ErrorDeleteLogMessagesFailed ausgelöst wird, wenn die Funktionalität zum Löschen der Log-Nachrichten die zu löschenden Log-Nachrichten nicht löschen kann.</td><td>II_DELETELOGS</td><td>NT</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_GDE_01|Prüfung, ob die Funktionalität zum Auslesen der Beschrei-<br>bung der TSE eine bis zu 64 Zeichen lange Beschreibung zu-<br>rückgibt. Zusätzlich wird geprüft, ob die Ausführung ohne<br>Fehlermeldung beendet wird.<br>Die Beschreibung wurde durch einen Nutzer gesetzt.|II|PT|
+Tabelle 66: Testfälle für die Einbindungsschnittstelle – Löschen der Log-Nachrichten
 
+<!-- page: 72 -->
 
+## 6.3.1.23 Export von Seriennummern (II_ESN)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_ESN_01</td><td>Prüfung, ob nach einem Aufruf der Funktionalität zur Ausgabe der Seriennummern die Seriennummer2 in der ASN.1-Struktur zurückgegeben wird, die in [BSI TR-03151-1] vorgegeben wird.Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II</td><td>PT</td></tr><tr><td>II_ESN_02</td><td>Prüfung, ob nach einem Aufruf der Funktionalität zur Ausgabe der Seriennummer genau eine Seriennummer2 zurückgegeben wird.Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II</td><td>PT</td></tr></table>
 
-62 
+<table><tr><td></td><td>Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td></td><td></td></tr><tr><td>II_ESN_03</td><td>Prüfung, ob nach einem Aufruf der Funktionalität zur Ausgabe der Seriennummern der Hashwert, der die Seriennummer2 repräsentiert, korrekt ist.Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II</td><td>PT</td></tr><tr><td>II_ESN_04</td><td>Prüfung, ob die Fehlermeldung ErrorExportSerialNumbers-Failed ausgelöst wird, wenn die Funktionalität zur Ausgabe der Seriennummern die zu exportierende Seriennummer2nicht ausgeben kann.</td><td>II</td><td>NT</td></tr></table>
 
-6 Module 
+Tabelle 67: Testfälle für die Einbindungsschnittstelle – Ausgabe der Seriennummern
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_GDE_02|Prüfung, ob die Funktionalität zum Auslesen der Beschrei-<br>bung der TSE eine bis zu 64 Zeichen lange Beschreibung zu-<br>rückgibt. Zusätzlich wird geprüft, ob die Ausführung ohne<br>Fehlermeldung beendet wird.<br>Die Beschreibung wurde durch den Hersteller gesetzt und<br>durch den Nutzer nicht geändert.|DESCRIPTION_SET|PT|
-|II_GDE_03|Prüfung, ob die Funktionalität zum Auslesen der Beschrei-<br>bung der TSE einen leeren String zurückgibt, wenn die Be-<br>schreibungnicht durch den Hersteller oder den Nutzer ge-<br>setztwurde.|DESCRIP-<br>TION_NOT_SET|PT|
-|II_GDE_04|Prüfung, ob die Funktionalität zum Auslesen der Beschrei-<br>bung der TSE die Fehlermeldung ErrorGetDescriptionFailed<br>ausgibt, wenn die gesetzte Beschreibung nicht ermittelt wer-<br>den kann.|II|NT|
+## 6.3.1.24 Prüfungen zum aktuellen Stand der Signaturzähler (II_CSC)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_CSC_01</td><td>Prüfung, ob die Funktionalität zur Ausgabe des aktuellen Stands des Signaturzählers den aktuellen Stand der Signaturzähler ausgibt. Zusätzlich erfolgen Prüfungen, ob die Ausführung ohne Fehlermeldung beendet wird und ob das richtige Format für den Rückgabeparameter verwendet wird.</td><td>II</td><td>PT</td></tr><tr><td>II_CSC_02</td><td>Prüfung, ob die Funktionalität zur Ausgabe des aktuellen Stands des Signaturzählers die Fehlermeldung ErrorGetCurrentSignatureCounterFailed ausgibt, wenn der aktuelle Stand des Signaturzählers nicht festgestellt werden kann.</td><td>II</td><td>NT</td></tr></table>
 
+$ ^{2} $  Der Begriff Seriennummer bezeichnet in diesem Zusammenhang den Hashwert über den öffentlichen Schlüssel, der zur Verifikation von Log-Nachrichten notwendig ist.
 
-Tabelle 50: Testfälle für die Einbindungsschnittstelle Abfrage der Beschreibung der TSE 
+<!-- page: 73 -->
 
-## 6.3.1.7 Auslösen eines Selbsttests (II_STE) 
+Tabelle 68: Testfälle für die Einbindungsschnittstelle – Ausgabe des aktuellen Stands des Signaturzählers
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_STE_01|Prüfung, ob die Funktionalität zur Auslösung eines Selbst-<br>tests einen Selbsttest auslöst und ob eine Log-Message er-<br>zeugt wird. Zusätzlich erfolgt eine Prüfung des Rückgabe-<br>werts selfTestResults, der erstellten Log-Nachricht und, ob<br>die Ausführung ohne Fehlermeldung beendet wird.|II|PT|
-|II_STE_02|Prüfung, ob Warnungen, die im Falle eines fehlgeschlagenen<br>Selbsttests ausgegeben werden können, allgemein verständ-<br>lich verfasst sind.|II|PT|
-|II_STE_03|Prüfung, ob die Funktionalität zur Auslösung eines Selbst-<br>tests die Fehlermeldung ErrorSelfTestFailed ausgibt, wenn<br>bei der Durchführung des Selbsttest ein Fehler auftritt.|II|NT|
+6.3.1.25 Wiederherstellung durch ein Backup (II_RFB)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_RFB_01</td><td>Prüfung, ob nach einem Aufruf der Funktionalität zur Wiedereinspielung von Backups von Log-Nachrichten die Daten aus dem übergebenen TAR-Container nach den vorgegebenen Regeln wiederhergestellt werden.Der TAR-Container enthält keine Log-Nachrichten, zu denen bereits Log-Nachrichten mit gleichem Dateinamen im Speichermedium gespeichert sind.Der TAR-Container enthält keine Zertifikate, zu denen bereits Zertifikate mit gleichem Dateinamen in der TSE verwaltet werden.Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_RESTOREBACKUP</td><td>PT</td></tr><tr><td>II_RFB_02</td><td>Prüfung, ob nach einem Aufruf der Funktionalität zur Wiedereinspielung von Backups von Log-Nachrichten die Daten aus dem übergebenen TAR-Container nach den vorgegebenen Regeln wiederhergestellt werden.Der TAR-Container enthält Log-Nachrichten, zu denen bereits Log-Nachrichten mit gleichem Dateinamen im Speichermedium gespeichert sind.Das Backup enthält Zertifikate, zu denen bereits Zertifikate mit gleichem Dateinamen in der TSE verwaltet werden.Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_RESTOREBACKUP</td><td>PT</td></tr><tr><td>II_RFB_03</td><td>Prüfung, ob nach einem Aufruf der Funktionalität zur Wiedereinspielung von Backups von Log-Nachrichten bei einer fehlenden Verbindung von der Einbindungsschnittstelle zum Speichermedium eine gültige Fehlermeldung erfolgt.</td><td>II_RESTOREBACKUP STORAGE_REMOTE</td><td>NT</td></tr><tr><td>II_RFB_04</td><td>Prüfung, ob die Funktionalität zur Wiedereinspielung von Backups von Log-Nachrichten die Fehlermeldung ErrorRestoreFailed auslöst, wenn die übergebenen Log-Nachrichten nicht fehlerfrei gespeichert werden können.</td><td>II_RESTOREBACKUP</td><td>NT</td></tr><tr><td>II_RFB_05</td><td>Prüfung, ob die Funktionalität zur Wiedereinspielung von Backups von Log-Nachrichten die Fehlermeldung ErrorRes-toreFailed auslöst, wenn die übergebenen Zertifikate nicht fehlerfrei gespeichert werden können.</td><td>II_RESTOREBACKUP</td><td>NT</td></tr></table>
 
+<!-- page: 74 -->
 
-Tabelle 51: Testfälle für die Einbindungsschnittstelle Auslösen eines Selbsttests 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_RFB_06</td><td>Prüfung, ob die Funktionalität zur Wiedereinspielung von Backups von Log-Nachrichten bei Übergabe von Log-Nachrichten, die nicht von dieser TSE erstellt wurden, den Import der Log-Nachrichten ablehnt, die Fehlermeldung ErrorRestoreFailed auslöst und die Ausführung beendet.</td><td>II_RESTOREBACKUP</td><td></td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 69: Testfälle für die Einbindungsschnittstelle – Wiedereinspielung von Backups von Log-Nachrichten
 
-63 
+# 6.3.1.26 Lesen der letzten Log-Nachricht (II_GLL)
 
-6 Module 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_GLL_01</td><td>Prüfung, ob die Funktionalität zur Ausgabe der zuletzt erzeugten Log-Nachricht die zuletzt erstellte Log-Nachricht und einen korrekten Namen diese Log-Nachricht ausgibt. Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Fehlermeldung beendet wird.Das Sicherheitsmodul der Technischen Sicherheitseinrichtung kann Daten des Vorgangs bei Aktualisierungen einer Transaktion nicht aggregieren.</td><td>II SM_NOAGG</td><td>PT</td></tr><tr><td>II_GLL_02</td><td>Prüfung, ob die Funktionalität zur Ausgabe der zuletzt erzeugten Log-Nachricht die zuletzt erstellte Log-Nachricht und einen korrekten Namen diese Log-Nachricht ausgibt. Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Fehlermeldung beendet wird.Das Sicherheitsmodul der Technischen Sicherheitseinrichtung kann Daten des Vorgangs bei Aktualisierungen einer Transaktion aggregieren.</td><td>II SM_AGG</td><td>PT</td></tr><tr><td>II_GLL_03</td><td>Prüfung, ob die Funktionalität zur Ausgabe der zuletzt erzeugten Log-Nachricht die Fehlermeldung ErrorReadingLog-Message auslöst, wenn die zuletzt erstellte Log-Nachricht nicht ausgegeben werden kann.</td><td>II</td><td>NT</td></tr></table>
 
-## 6.3.1.8 Geräte-Update (II_UDD) 
+Tabelle 70: Testfälle für die Einbindungsschnittstelle – Ausgabe der zuletzt erzeugten Log-Nachricht
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_UDD_01|Prüfung, ob ein Update mit der Funktionalität zur Installa-<br>tion von Updates für die TSE durchgeführt werden kann.<br>Zusätzlich werden die beiden zu erstellenden Log-Nachrich-<br>ten und der Rückgabewert geprüft. Es wird geprüft, ob die<br>Log-Nachricht updateDevice die geforderten Informationen<br>über den aktuellen Versionsstand jeder Komponente enthält<br>und ob die Log-Nachricht updateDeviceCompleted die ge-<br>forderten Informationen über den neuen Versionsstand je-<br>der Komponente enthält.|II_UPDATEDEVICE|PT|
-|II_UDD_02|Prüfung, ob bei einemUpdate einer fernverbundenen<br>Komponente des Sicherheitsmoduls, während die TSE<br>nicht in Betrieb ist, direkt beim ersten Start nach dem Up-<br>date eine entsprechende Meldung protokolliert wird.|SM_REMOTE_COM-<br>PONENTS<br>UPDATE_EXTERNAL|PT|
-|II_UDD_03|Prüfung, ob bei einemUpdate des fernverbundenen Spei-<br>chermediums, während die TSE nicht in Betrieb ist, direkt<br>beim ersten Start nach dem Update eine entsprechende Mel-<br>dung protokolliert wird.|STORAGE_REMOTE<br>UPDATE_EXTERNAL|PT|
-|II_UDD_04|Prüfung, ob die Funktionalität zur Installation von Updates<br>für die TSE eine Log-Nachricht erstellt, wenn das Update<br>vollständig fehlschlägt. Zusätzlich wird der Inhalt der zu er-<br>stellende Log-Nachrichte updateDeviceCompleted auf Kor-<br>rektheit geprüft.|II_UPDATEDEVICE|NT|
-|II_UDD_05|Prüfung, ob die Funktionalität zur Installation von Updates<br>für die TSE eine Log-Nachricht erstellt, wenn das Update<br>teilweise fehlschlägt. Zusätzlich wird der Inhalt der zu er-<br>stellende Log-Nachrichte updateDeviceCompleted auf Kor-<br>rektheit geprüft.|II_UPDATEDEVICE|NT|
-|II_UDD_06|Prüfung, ob die Funktionalität zur Installation von Updates<br>für die TSE die Fehlermeldung ErrorOpenTransactionFound<br>ausgibt, wenn es offene, nicht als verwaist eingestufte Trans-<br>aktionen gibt, die derzeit vom Secure Element verwaltet<br>werden.|II_UPDATEDEVICE|NT|
-|II_UDD_07|Prüfung, ob ein Updatedurch eine externe Funktionalität<br>angestoßenwerden kann. Zusätzlich werden die beiden zu<br>erstellenden Log-Nachrichten geprüft. Es wird geprüft, ob<br>die Log-Nachricht updateDevice die gefordertenInformati-<br>onen über den aktuellen Versionsstandjeder Komponente<br>enthält und ob die Log-Nachricht updateDeviceCompleted<br>die gefordertenInformationen über den neuen Versions-<br>standjeder Komponente enthält.|UPDATE_EXTERNAL<br>UPDATE_EXTER-<br>NAL_LOGGED||
+<!-- page: 75 -->
 
+6.3.1.27 Registrieren von Aufzeichnungssystemen (II_REC)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_REC_01</td><td>Prüfung, ob es nach Ausführung der Funktionalität zur Registrierung von Aufzeichnungssystemen möglich ist, die Funktionalitäten für das Starten, für die Aktualisierung und für die Beendigung von Transaktion mit einer speziellen Seriennummer eines Aufzeichnungssystems auszuführen. Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht und, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II</td><td>PT</td></tr><tr><td>II_REC_02</td><td>Prüfung, ob die Funktionalität zur Registrierung von Aufzeichnungssystemen alle zugelassenen Zeichen als Seriennummer eines Aufzeichnungssystems akzeptiert. Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht und, ob die Ausführung ohne Fehlermeldung beendet wird</td><td>II</td><td>PT</td></tr><tr><td>II_REC_03</td><td>Prüfung, ob die Funktionalität zur Registrierung von Aufzeichnungssystemen beendet wird und die Fehlermeldung ErrorClientLimitReached ausgelöst wird, wenn die maximale Anzahl an Aufzeichnungssystemen bereits registriert ist.</td><td>LIMITED_CLI-ENTS_TRACKED</td><td>NT</td></tr><tr><td>II_REC_04</td><td>Prüfung, ob die Funktionalität zur Registrierung von Aufzeichnungssystemen beendet wird und die FehlermeldungErrorInvalidClientIdCharacter ausgelöst wird, wenn die übergebene Seriennummer eines Aufzeichnungssystems ungültige Zeichen enthält.</td><td>II</td><td>NT</td></tr><tr><td>II_REC_05</td><td>Prüfung, ob die Funktionalität zur Registrierung von Aufzeichnungssystemen beendet wird und die Fehlermeldung ErrorClientAlreadyRegistered ausgelöst wird, wenn die übergebene Seriennummer eines Aufzeichnungssystems bereits registriert ist.</td><td>II</td><td>NT</td></tr><tr><td>II_REC_06</td><td>Prüfung, ob die Funktionalität zur Registrierung von Aufzeichnungssystemen beendet wird und die FehlermeldungErrorRegisterClientFailed ausgelöst wird, wenn das Aufzeichnungssystem nicht registriert werden kann.</td><td>II</td><td>NT</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 71: Testfälle für die Einbindungsschnittstelle – Registrieren von Aufzeichnungssystemen
 
-64 
+<!-- page: 76 -->
 
-6 Module 
+6.3.1.28 Deregistrieren von Aufzeichnungssystemen (II_DRC)
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_UDD_08|Prüfung, ob ein Update durch eine externe Funktionalität<br>angestoßen werden kann. Zusätzlich wird die zu erstellende<br>Log-Nachricht geprüft. Es wird geprüft, ob die Log-Nach-<br>richt updateDeviceCompleted die gefordertenInformatio-<br>nen über den neuen Versionsstandjeder Komponente<br>(componentName, manufacturer, model, version, ggf. certi-<br>ficationID) enthält.|UPDATE_EXTERNAL<br>UPDATE_EXTER-<br>NAL_NOT_LOGGED||
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_DRC_01</td><td>Prüfung, ob die Funktionalität zur Deregistrierung von Aufzeichnungssystemen es verhindert die Funktionalitäten für das Starten, für die Aktualisierung und zum Beenden von Transaktionen mit einer speziellen Seriennummer eines Aufzeichnungssystems erfolgreich auszuführen. Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht und, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II</td><td>PT</td></tr><tr><td>II_DRC_02</td><td>Prüfung, ob die Funktionalität zur Deregistrierung von Aufzeichnungssystemen beendet wird und die Fehlermeldung ErrorClientNotRegistered ausgelöst wird, wenn die übergebene Seriennummer eines Aufzeichnungssystems nicht registriert ist.</td><td>II</td><td>NT</td></tr><tr><td>II_DRC_03</td><td>Prüfung, ob die Funktionalität zur Deregistrierung von Aufzeichnungssystemen beendet wird und die Fehlermeldug ErrorDeregisterClientFailed ausgelöst wird, wenn die erfolgreiche Ausführung der Funktionalitäten für das Starten, für die Aktualisierung und zum Beenden von Transaktion mit der übergebenen Seriennummer eines Aufzeichnungssystems nicht verhindert werden kann.</td><td>II</td><td>NT</td></tr></table>
 
+Tabelle 72: Testfälle für die Einbindungsschnittstelle – Deregistrierung von Aufzeichnungssystemen
 
+<!-- page: 77 -->
 
-Tabelle 52: Testfälle für die Einbindungsschnittstelle Geräte-Update 
+## 6.3.1.29 Starten einer Transaktion (II_STA)
 
-## 6.3.1.9 Außerbetriebnahme des Sicherheitsmoduls der Technischen Sicherheitseinrichtung (II_DSE) 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_STA_01</td><td>Prüfung, ob die Funktionalität für das Starten einer Transaktion die folgenden Aktionen durchführt:Abfragen der Log-Nachricht-Teile vom SicherheitsmodulSpeichern der Log-Nachricht-Teile im SpeichermediumRückgabe der folgenden Daten:TransaktionsnummerZeitpunkt der SignaturerstellungHashwert über den öffentlichen Schlüssel des Schlüsselpaares, das für die Prüfwerterzeugung in Transaktions-Log-Nachrichten verwendet wirdSignaturzählerPrüfwert.Der Test übergibt beim Aufruf der Funktiondie Seriennummer des Aufzeichnungssystems,die Daten des Vorgangs unddie Art des Vorgangs.Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht und, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II</td><td>PT</td></tr><tr><td>II_STA_02</td><td>Prüfung, ob die Funktionalität für das Starten einer Transaktion bis zu 100 Zeichen für die Art des Vorgangs akzeptiert. Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht und, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>I</td><td>PT</td></tr><tr><td>II_STA_03</td><td>Prüfung, ob die Funktionalität für das Starten einer Transaktion beendet wird und die Fehlermeldung ErrorLimitOfSimultaneousOpenTransactionsReached ausgelöst wird, wenn die Anzahl der offene Transaktionen, die im Sicherheitsmodul verwaltet werden, der maximalen Anzahl von Transaktionen entspricht, die im ICS angegeben wird.</td><td>II</td><td>NT</td></tr><tr><td>II_STA_04</td><td>Prüfung, ob die Funktionalität für das Starten einer Transaktion überprüft, ob die übergebene Seriennummer des Aufzeichnungssystems registriert ist, damit diese für die Aufzeichnung von Transaktionen verwendet werden kann. Die übergebene Seriennummer des Aufzeichnungssystems wurde zuvor noch nie registriert.</td><td>II</td><td>NT</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_DSE_01|Prüfung, ob das Sicherheitsmodul nach einem Aufruf der<br>Funktionalität zur Außerbetriebnahme des Sicherheitsmo-<br>duls der TSE deaktiviert wurde.<br>Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermel-<br>dung beendet wird und, ob die Log-Nachricht korrekt er-<br>stellt wird.|II|PT|
-|II_DSE_02|Prüfung, ob bei Deaktivierung des Sicherheitsmoduls durch<br>die Funktionalität zur Außerbetriebnahme des Sicherheits-<br>moduls der TSE dieAudit-Funktionalitätim Sicherheits-<br>modulgestopptwird.|II|PT|
-|II_DSE_03|Prüfung, ob die Funktionalität zur Außerbetriebnahme des<br>Sicherheitsmoduls der TSE die Fehlermeldung ErrorDisab-<br>leSecureElementFailed auslöst, wenn die Deaktivierung des<br>Sicherheitsmoduls fehlschlägt.|II|NT|
+Tabelle 73: Testfälle für die Einbindungsschnittstelle – Starten einer Transaktion
 
+<!-- page: 78 -->
 
+6.3.1.30 Aktualisierung einer Transaktion (II_UPD)
 
-Tabelle 53: Testfälle für die Einbindungsschnittstelle Außerbetriebnahme des Sicherheitsmoduls 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_UPD_01</td><td>Prüfung, ob die Funktionalität für die Aktualisierung einer Transaktion für eine Aktualisierung mit Absicherungsschritt die folgenden Aktionen durchführt:Abfragen der Log-Nachricht-Teile vom SicherheitsmodulSpeichern der Log-Nachricht-Teile im SpeichermediumRückgabe der folgenden DatenZeitpunkt der AktualisierungPrüfwertSignaturzählerDer Test übergibt beim Funktionsaufruf dieSeriennummer des Aufzeichnungssystems,Transaktionsnummer,Art des Vorgangs undDaten des Vorgangs.Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht und, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>SM_NOAGG</td><td>PT</td></tr><tr><td>II_UPD_02</td><td>Prüfung, ob die Funktionalität für die Aktualisierung einer Transaktion bei einer Aktualisierung ohne Absicherungsschritt keine Werte fürden Zeitpunkt der Aktualisierungden Signaturzähler undden Prüfwert zurückgibt.Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Fehlermeldung beendet wird.Der Test übergibt beim Funktionsaufruf die Seriennummer des Aufzeichnungssystems, die Transaktionsnummer, die Art des Vorgangs und die Daten des Vorgangs.</td><td>SM_AGG</td><td>PT</td></tr><tr><td>II_UPD_03</td><td>Prüfung, ob der Parameter forceSignature von der Funktionalität für die Aktualisierung einer Transaktion ignoriert wird, wenn Aktualisierungen (Updates) direkt signiert und nicht aggregiert werden.</td><td>SM_NOAGGII</td><td>PT</td></tr><tr><td>II_UPD_04</td><td>Prüfung, ob die Funktionalität für die Aktualisierung einer Transaktion Aktualisierungen mit erzwungenen Absicherungsschritt ohne weitere Aggregation sichert. Zusätzlich werden die Rückgabeparameter und die erstellte Log-Nachricht auf Format und Inhalt geprüft.</td><td>SM_AGGII</td><td>PT</td></tr></table>
 
-## 6.3.1.10 Abfrage zur Gesamtkapazität des Speichermediums (II_GTM) 
+<!-- page: 79 -->
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_GTM_01|Prüfung, ob die Funktionalität zur Ausgabe der Gesamtkapa-<br>zität des Speichermediums die zurückgegebene Gesamtka-<br>pazität des Speichermediums in Bytes (im Parameter total-<br>Memory) der Angabe im ICS entspricht. Zusätzlich wird ge-<br>prüft, ob die Ausführung ohne Fehlermeldung beendet wird.|II_TOTALMEMORY|PT|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_UPD_05</td><td>Prüfung, ob die Funktionalität für die Aktualisierung einer Transaktion bis zu 100 Zeichen für die Art des Vorgangs akzeptiert.Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht und, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II</td><td>PT</td></tr><tr><td>II_UPD_06</td><td>Prüfung, ob die Funktionalität für die Aktualisierung einer Transaktion vorherige Aktualisierungen sichert, wenn eine Aktualisierung mit einer anderen Seriennummer des Aufzeichnungssystems erfolgt. Zusätzlich wird die erstellte Log-Nachricht auf Format und Inhalt geprüft.</td><td>SM_AGG</td><td>PT</td></tr><tr><td>II_UPD_07</td><td>Prüfung, ob die Funktionalität für die Aktualisierung einer Transaktion vorherige Aktualisierungen sichert, wenn eine Aktivalisierung mit einer anderen Art des Vorgangs erfolgt. Zusätzlich wird die erstellte Log-Nachricht auf Format und Inhalt geprüft.</td><td>SM_AGG</td><td>PT</td></tr></table>
 
+<table><tr><td>II_UPD_08</td><td>Prüfung, ob die Funktionalität für die Aktualisierung einer Transaktion eine Aktualisierung einer Transaktion sichert, wenn nach längerer Zeit (MAX_PROTECTION_DELAY) keine weitere Aktualisierung vorgenommen wurde. Zusätzlich wird die erstellte Log-Nachricht auf Format und Inhalt geprüft.</td><td>SM_AGG</td><td>PT</td></tr><tr><td>II_UPD_09</td><td>Prüfung, ob die Funktionalität für die Aktualisierung einer Transaktion überprüft, ob die übergebene Seriennummer des Aufzeichnungssystems registriert ist, damit diese für die Aufzeichnung von Transaktionen verwendet werden kann. Die übergebene Seriennummer des Aufzeichnungssystems wurde zuvor noch nie registriert.</td><td>II</td><td>NT</td></tr><tr><td>II_UPD_10</td><td>Prüfung, ob die Fehlermeldung ErrorUpdateTransactionFailed ausgelöst wird, wenn die Funktionalität für die Aktualisierung einer Transaktion ohne direkte Erstellung einer Log-Nachricht fehlschlägt.</td><td>SM_AGG</td><td>NT</td></tr></table>
 
+Tabelle 74: Testfälle für die Einbindungsschnittstelle – Aktualisieren einer Transaktion
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 80 -->
 
-65 
+# 6.3.1.31 Beenden einer Transaktion (II_FIN)
 
-6 Module 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_FIN_01</td><td>Prüfung, ob die Funktionalität zum Beenden einer Transaktion die folgenden Aktionen durchführt:Abfragen der Log-Nachricht-Teile vom SicherheitsmodulSpeicherung der Log-Nachricht-Teile im SpeichermediumRückgabe der folgenden Daten:Information, dass keine Log-Nachricht für eine vorherige Aktualisierung erstellt wurdeZeitpunkt der BeendigungPrüfwertSignaturzählerKeine weiteren DatenDer Test übergibt beim Aufruf der Funktion dieSeriennummer des Aufzeichnungssystems,Transaktionsnummer,Daten des Vorgangs undArt des Vorgangs.Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht für die Beendigung der Transaktion und, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II</td><td>PT</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_GTM_02|Prüfung, ob die Funktionalität zur Ausgabe der Gesamtkapa-<br>zität des Speichermediums die Fehlermeldung ErrorGetTo-<br>talMemoryFailed ausgibt, wenn die Kapazität des Speicher-<br>mediums nicht festgestellt werden kann.|II_TOTALMEMORY|NT|
+<!-- page: 81 -->
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_FIN_02</td><td>Prüfung, ob die Funktionalität zum Beenden einer Transaktion die folgenden Aktionen durchführt:Sicherung von vorherigen bisher ungesicherten Aktualisierungen der TransaktionAbfragen der Log-Nachricht-Teile vom SicherheitsmodulSpeicherung der Log-Nachricht-Teile im SpeichermediumRückgabe der folgenden Daten:Information, dass eine Log-Nachricht für eine vorherige Aktualisierung erstellt wurdeZeitpunkt der AktualisierungPrüfwert der Log-Nachricht für die AktualisierungSignaturzählerstand nach Erstellung der Log-Nachricht für die AktualisierungZeitpunkt der BeendigungPrüfwert der Log-Nachricht für die BeendigungSignaturzähler nach Erstellung der Log-Nachricht für die BeendigungDer Test übergibt beim Aufruf der Funktion dieSeriennummer des Aufzeichnungssystems,Transaktionsnummer,Daten des Vorgangs undArt des Vorgangs.Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachrichten für die Aktualisierung und die Beendigung der Transaktion und, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II SM_AGG</td><td>PT</td></tr><tr><td>II_FIN_03</td><td>Prüfung, ob die Funktionalität zum Beenden einer Transaktion bis zu 100 Zeichen für die Art des Vorgangs akzeptiert. Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht und, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II</td><td>PT</td></tr><tr><td>II_FIN_04</td><td>Prüfung, ob die Funktionalität zum Beenden einer Transaktion eine Fehlermeldung auslöst, wenn eine Transaktionsnummer übergeben wird, die noch nicht vergeben wurde.</td><td>II</td><td>NT</td></tr><tr><td>II_FIN_05</td><td>Prüfung, ob die Funktionalität zum Beenden einer Transaktion eine Fehlermeldung auslöst, wenn eine Transaktionsnummer Übergeben wird, die zu einer bereits beendeten Transaktion gehört.</td><td>II</td><td>NT</td></tr></table>
 
+<!-- page: 82 -->
 
-Tabelle 54: Testfälle für die Einbindungsschnittstelle Abfrage der Gesamtkapazität des Speichermediums 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_FIN_06</td><td>Prüfung, ob die Funktionalität zum Beenden einer Transaktion überprüft, ob die übergebene Seriennummer des Aufzeichnungssystems registriert ist, und somit für die Aufzeichnung von Transaktionen verwendet werden kann. Die übergebene Seriennummer des Aufzeichnungssystems wurde zuvor noch nie registriert.</td><td>II</td><td>NT</td></tr></table>
 
-## 6.3.1.11 Abfrage zur aktuell verwendeten Speicherkapazität (II_GUM) 
+Tabelle 75: Testfälle für die Einbindungsschnittstelle – Beenden einer Transaktion
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_GUM_01|Prüfung, ob die Funktionalität zur Ausgabe der aktuell ver-<br>wendeten Speicherkapazität die aktuell verwendete Spei-<br>cherkapazität in Bytes zurückgibt. Zusätzlich wird geprüft,<br>ob die Ausführung ohne Fehlermeldung beendet wird.|II_USEDMEMORY|PT|
-|II_GUM_02|Prüfung, ob die Funktionalität zur Ausgabe der aktuell ver-<br>wendeten Speicherkapazität die Fehlermeldung ErrorGetU-<br>sedMemoryFailed ausgibt, wenn die aktuell verwendete<br>Speicherkapazität nicht festgestellt werden kann.|II_USEDMEMORY|NT|
+6.3.1.32 Export von Transaktions-Log-Nachrichten (II_EXF)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_EXF_01</td><td>Prüfung, ob die Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten bei einem Aufruf mit dem Eingabeparameter transactionNumber die folgende Aktion durchführt:Export von Log-Nachrichten, für die übergebene Transaktionsnummer.In dem Intervall von der Log-Nachricht für den Start der Transaktion und der Log-Nachricht für die Beendigung der Transaktion sind ausschließlich Transaktions-Log-Nachrichten enthalten.</td><td>II_EXPORTFIL-TERED</td><td>PT</td></tr><tr><td>II_EXF_02</td><td>Prüfung, ob die Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten bei einem Aufruf mit dem Eingabeparameter transactionNumber die folgende Aktion durchführt:Export von Log-Nachrichten für die übergebene Transaktionsnummer.In dem Intervall von der Log-Nachricht für den Start der Transaktion und der Log-Nachricht für die Beendigung der Transaktion sind auch System-Log-Nachrichten und Audit-Log-Nachrichten enthalten.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr><tr><td>II_EXF_03</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit dem Eingabeparameter transactionNumber.Es wird geprüft, ob die Fehlermeldung ErrorTransaction-NumberNotFound ausgelöst wird, wenn im Speichermedium keine Log-Nachrichten für die Transaktionsnummer gefunden werden.</td><td>II_EXPORTFILTERED</td><td>NT</td></tr></table>
 
+<!-- page: 83 -->
 
-Tabelle 55: Testfälle für die Einbindungsschnittstelle Abfrage der aktuell verwendeten Speicherkapazität 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_EXF_04</td><td>Prüfung, ob die Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten bei einem Aufruf mit den Eingabeparametern transactionNumber und clientId die folgende Aktion durchführt:Export von Log-Nachrichten für die Transaktionsnummer und Client-ID.In dem Intervall von der Log-Nachricht für den Start der Transaktion und der Log-Nachricht für die Beendigung der Transaktion sind ausschließlich Transaktions-Log-Nachrichten enthalten.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr><tr><td>II_EXF_05</td><td>Prüfung, ob die Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten bei einem Aufruf mit den Eingabeparametern transactionNumber und clientId die folgende Aktion durchführt:Export von Log-Nachrichten für die übergebene Transaktionsnummer und Client-ID.In dem Intervall von der Log-Nachricht für den Start der Transaktion und der Log-Nachricht für die Beendigung der Transaktion sind auch System-Log-Nachrichten und Audit-Log-Nachrichten enthalten.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr><tr><td>II_EXF_06</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit den Eingabeparametern transactionNumber und clientId.Es wird geprüft, ob die Funktion die Fehlermeldung Error-TransactionNumberNotFound auslöst, wenn keine Log-Nachrichten für die Transaktionsnummer gefunden werden.</td><td>II_EXPORTFILTERED</td><td>NT</td></tr><tr><td>II_EXF_07</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit den Eingabeparametern transactionNumber und clientId.Es wird geprüft, ob die Funktion die Fehlermeldung ErrorClientIdNotFound auslöst, wenn keine Log-Nachrichten für die Client-ID gefunden werden.</td><td>II_EXPORTFILTERED</td><td>NT</td></tr></table>
 
-## 6.3.1.12 Abfrage zur freien Speicherkapazität (II_GFM) 
+<!-- page: 84 -->
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_GFM_01|Prüfung, ob die Funktionalität zur Ausgabe der aktuell nicht<br>verwendeten Speicherkapazität die aktuell nicht verwendete<br>Speicherkapazität in Bytes zurückgibt. Zusätzlich wird ge-<br>prüft, ob die Ausführung ohne Fehlermeldung beendet wird.|II_FREEMEMORY|PT|
-|II_GFM_02|Prüfung, ob die Funktionalität zur Ausgabe der aktuell nicht<br>verwendeten Speicherkapazität die Fehlermeldung Error-<br>GetFreeMemoryFailed ausgibt, wenn die aktuell nicht ver-<br>wendete Speicherkapazität nicht festgestellt werden kann.|II_FREEMEMORY|NT|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_EXF_08</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit den EingabeparameternfirstTransactionNumberlastTransactionNumber undmaximumNumberRecords mit dem Wert 0.Es wird geprüft, ob die Funktion nur Log-Nachrichten exportiert, die im Intervall von firstTransactionNumber undlastTransactionNumber liegen.In dem Intervall sind ausschließlich Transaktions-Log-Nachrichten enthalten.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr><tr><td>II_EXF_09</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit den EingabeparameternfirstTransactionNumberlastTransactionNumber undmaximumNumberRecords mit dem Wert 0.Es wird geprüft, ob die Funktion nur Log-Nachrichten exportiert, die im Intervall von firstTransactionNumber undlastTransactionNumber liegen.In dem Intervall sind neben den Transaktions-Log-Nachrichten zusätzlich System-Log-Nachrichten und Audit-Log-Nachrichten enthalten.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr><tr><td>II_EXF_10</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit den EingabeparameternfirstTransactionNumberlastTransactionNumberclientId undmaximumNumberRecords mit dem Wert 0.Es wird geprüft, ob die Funktion nur Log-Nachrichten exportiert, die im Intervall von firstTransactionNumber und lastTransactionNumber liegen. In Bezug auf exportierte Transaktions-Log-Nachrichten wird zusätzlich geprüft, ob diese zu der übergebenenclientIdkorrespondieren.In dem Intervall sind ausschließlichTransaktions-Log-Nachrichten enthalten.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr></table>
 
+<!-- page: 85 -->
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_EXF_11</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit den EingabeparameternfirstTransactionNumberlastTransactionNumberclientId undmaximumNumberRecords mit dem Wert 0.Es wird geprüft, ob die Funktion nur Log-Nachrichten exportiert, die im Intervall von firstTransactionNumber und lastTransactionNumber liegen. In Bezug auf exportierte Transaktions-Log-Nachrichten wird zusätzlich geprüft, ob diese zu der übergebenenclientIdkorrespondieren.In dem Intervall sind neben Transaktions-Log-Nachrichten zusätzlich System-Log-Nachrichten und Audit-Log-Nachrichten enthalten.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr><tr><td>II_EXF_12</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit den EingabeparameternfirstTransactionNumberlastTransactionNumber undmaximumNumberRecords mit dem Wert 0.Es wird geprüft, ob die Fehlermeldung ErrorTransaction-NumberNotFound ausgelöst wird, wenn keine Log-Nachricht gefunden wird, die im Intervall aus firstTransaction-Number und lastTransactionNumber enthalten ist.</td><td>II_EXPORTFILTERED</td><td>NT</td></tr><tr><td>II_EXF_13</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit den EingabeparameternfirstTransactionNumberlastTransactionNumberclientId undmaximumNumberRecords mit dem Wert 0.Es wird geprüft, ob die Fehlermeldung ErrorClientIdNot-Found ausgelöst wird, wenn keine Log-Nachricht zu der übergebenen Client-ID gefunden wird, die im Intervall aus firstTransactionNumber und lastTransactionNumber enthalten ist.</td><td>II_EXPORTFILTERED</td><td>NT</td></tr></table>
 
-Tabelle 56: Testfälle für die Einbindungsschnittstelle Abfrage der freien Speicherkapazität 
+<!-- page: 86 -->
 
-## 6.3.1.13 Abfrage zum Gesundheitszustand aller Komponenten der TSE (II_GDH) 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_EXF_14</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit den EingabeparameternfirstTransactionNumberlastTransactionNumbermaximumNumberRecords mit einem Wert größer 0.Die Anzahl der angeforderten Log-Nachrichten ist kleiner als der Wert von maximumNumberRecords.Es wird geprüft, ob die Funktion Log-Nachrichten exportiert, die in dem Intervall von firstTransactionNumber und lastTransactionNumber liegen.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr><tr><td>II_EXF_15</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit den EingabeparameternfirstTransactionNumberlastTransactionNumberrecords mit einem Wert größer 0.Die Anzahl der angeforderten Log-Nachrichten ist gleich dem Wert von maximumNumberRecords.Es wird geprüft, ob die Funktion Log-Nachrichten exportiert, die in dem Intervall von firstTransactionNumber und lastTransactionNumber liegen.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr><tr><td>II_EXF_16</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit Werten für die EingabeparameterfirstTransactionNumberlastTransactionNumbermaximumNumberRecords mit einem Wert größer 0.Es wird geprüft, ob die FehlermeldungErrorTooManyRecordsausgelöst wird, wenn die Anzahl der angeforderten Log-Nachrichten größer als der Wert von maximumNumberRecords ist.</td><td>II_EXPORTFILTERED</td><td>NT</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_GDH_01|Prüfung, ob der Parameter healthInformationSet, den die<br>Funktionalität zur Ausgabe von Zustandsdaten der TSE zu-<br>rückgibt, der vorgegebenenASN.1 Definitionentspricht.|II_DEVICEHEALTH|PT|
+<!-- page: 87 -->
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_EXF_17</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit Werten für die Eingabeparameter:startDateendDate maximumNumberRecords mit dem Wert 0.Es wird geprüft, ob nur die Log-Nachrichten exportiert werden, die in dem Zeitraum zwischen startDate und endDate liegen.In dem Zeitraum liegen ausschließlich Transaktions-Log-Nachrichten.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr><tr><td>II_EXF_18</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit Werten für die EingabeparameterstartDateendDate maximumNumberRecords mit dem Wert 0.Es wird geprüft, ob nur die Log-Nachrichten exportiert werden, die in dem Zeitraum zwischen startDate und endDate liegen.In dem Zeitraum liegen zusätzlich zu Transaktions-Log-Nachrichten auch System-Log-Nachrichten und Audit-Log-Nachrichten.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr><tr><td>II_EXF_19</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit Werten für die EingabeparameterstartDateendDateclientIdmaximumNumberRecords mit dem Wert 0.Es wird geprüft, ob nur die Log-Nachrichten exportiert werden, die in dem Zeitraum zwischen startDate und endDate liegen. Für exportierte Transaktions-Log-Nachrichten wird zusätzlich geprüft, ob diese zu der übergebenen clientId korrespondieren.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr></table>
 
+<!-- page: 88 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_EXF_20</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit Werten für die EingabeparameterstartDate maximumNumberRecords mit dem Wert 0.Es wird geprüft, ob nur die Log-Nachrichten exportiert werden, die in dem Zeitraum zwischen startDate und dem aktuellsten Erstellungsdatum einer Log-Nachricht liegen.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr><tr><td>II_EXF_21</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit Werten für die EingabeparameterstartDateclientIdmaximumNumberRecords mit dem Wert 0.Es wird geprüft, ob nur die Log-Nachrichten exportiert werden, die in dem Zeitraum zwischen startDate und dem aktuellsten Erstellungsdatum einer Log-Nachricht liegen. Für exportierte Transaktions-Log-Nachrichten wird zusätzlich geprüft, ob diese zu der übergebenen clientId korrespondieren.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr><tr><td>II_EXF_22</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit Werten für die EingabeparameterendDate maximumNumberRecords mit dem Wert 0.Es wird geprüft, ob nur die Log-Nachrichten exportiert werden, die in dem Zeitraum zwischen dem ältesten Erstellungsdatum einer Log-Nachricht und endDate liegen.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr></table>
 
-66 
+<!-- page: 89 -->
 
-6 Module 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_EXF_23</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit Werten für die EingabeparameterendDateclientIdmaximumNumberRecords mit dem Wert 0.Es wird geprüft, ob nur die Log-Nachrichten exportiert werden, die in dem Zeitraum zwischen dem ältesten Erstellungsdatum einer Log-Nachricht und endDate liegen. Für exportierte Transaktions-Log-Nachrichten wird zusätzlich geprüft, ob diese zu der übergebenen clientId korrespondieren.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr><tr><td>II_EXF_24</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit Werten für die EingabeparameterstartDateendDate maximumNumberRecords mit einem Wert größer 0.Es wird geprüft, ob nur die Log-Nachrichten exportiert werden, die in dem Zeitraum zwischen startDate und endDate liegen. Die Anzahl der angeforderten Log-Nachrichten soll kleiner als der Wert für maximumNumberRecords sein.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr><tr><td>II_EXF_25</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit Werten für die EingabeparameterstartDateendDate maximumNumberRecords mit einem Wert größer 0Es wird geprüft, ob nur die Log-Nachrichten exportiert werden, die in dem Zeitraum zwischen startDate und endDate liegen. Die Anzahl der angeforderten Log-Nachrichten soll gleich dem Wert für maximumNumberRecords sein.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_GDH_02|Prüfung, ob der Parameter healthInformationSet, den die<br>Funktionalität zur Ausgabe von Zustandsdaten der TSE zu-<br>rückgibt, eineASN.1 DER Kodierungaufweist.|II_DEVICEHEALTH|PT|
-|II_GDH_03|Prüfung, ob die Funktionalität zur Ausgabe von Zustandsda-<br>ten der TSE den aktuellen Gesundheitszustand aller Kompo-<br>nenten zurückgibt und ob das Element additionalDescrip-<br>tion einefür Menschen lesbare Begründungenthält. Zu-<br>sätzlich wird geprüft, ob die Ausführung ohne Fehlermel-<br>dung beendet wird.|II_DEVICEHEALTH|PT|
-|II_GDH_04|Prüfung, ob die Funktionalität zur Ausgabe von Zustandsda-<br>ten der TSE die Fehlermeldung ErrorGetDeviceHealthFailed<br>ausgibt, wenn der aktuelle Gesundheitszustand aller Kom-<br>ponenten nicht festgestellt werden kann.|II_DEVICEHEALTH|NT|
+<!-- page: 90 -->
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_EXF_26</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit Werten für die Eingabeparameter:startDateendDate maximumNumberRecords mit dem Wert 0.Es wird geprüft, ob die Fehlermeldung ErrorNo-DataAvailable ausgelöst wird, wenn keine Log-Nachricht gefunden wird, die in dem Zeitraum zwischen startDate und endDate liegt.</td><td>II_EXPORTFILTERED</td><td>NT</td></tr><tr><td>II_EXF_27</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit Werten für die Eingabeparameter:startDateendDateclientIdmaximumNumberRecords mit dem Wert 0Es wird geprüft, ob die Fehlermeldung ErrorClientIdNot-Found ausgelöst wird, wenn keine Transaktions-Log-Nachricht zu der übergebenen clientId gefunden wird, die in dem Zeitraum zwischen startDate und endDate liegt.</td><td>II_EXPORTFILTERED</td><td>NT</td></tr><tr><td>II_EXF_28</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit Werten für die Eingabeparameter:startDate,endDate,maximumNumberRecords mit einem Wert größer 0.Es wird geprüft, ob die Fehlermeldung ErrorTooManyRecords ausgelöst wird, wenn die Anzahl der angeforderten Log-Nachrichten größer ist, als der Wert von maximum-NumberRecords.</td><td>II_EXPORTFILTERED</td><td>NT</td></tr></table>
 
+<!-- page: 91 -->
 
-Tabelle 57: Testfälle für die Einbindungsschnittstelle Abfrage zum Gesundheitszustand aller Komponenten der TSE 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_EXF_29</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit Werten für die Eingabeparameter:startDate,endDate,maximumNumberRecords mit dem Wert 0.Der Wert für startDate liegt zeitlich hinter dem Wert für endDate.Es wird geprüft, ob die Fehlermeldung ErrorParameterMismatch ausgelöst wird.</td><td>II_EXPORTFILTERED</td><td>NT</td></tr><tr><td>II_EXF_30</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit Werten für die Eingabeparameter:startDate,endDate,maximumNumberRecords.Der Wert für endDate enthält keinen gültigen Zeitpunkt.Es wird geprüft, ob die Fehlermeldung ErrorParameterMismatch ausgelöst wird.</td><td>II_EXPORTFILTERED</td><td>NT</td></tr><tr><td>II_EXF_31</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit Werten für die Eingabeparameter:startDate,endDate,maximumNumberRecords.Der Wert für startDate enthält keinen gültigen Zeitpunkt.Es wird geprüft, ob die Fehlermeldung ErrorParameterMismatch ausgelöst wird.</td><td>II_EXPORTFILTERED</td><td>NT</td></tr><tr><td>II_EXF_32</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit dem Wert 0 für den Eingabeparameter maximumNumberRecords.Es ist eine Transaktions-Log-Nachricht im Speichermedium enthalten.Es wird geprüft, ob alle Log-Nachrichten, die sich im Speichermedium befinden, exportiert werden.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr></table>
 
-## 6.3.1.14 Abfrage der TSE Version (II_GCV) 
+<!-- page: 92 -->
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_GCV_01|Prüfung, ob die Funktionalität zur Ausgabe von Versionsin-<br>formationen über die TSE die gleichen Informationen über<br>das Gerät zurückgibt, wie sie in der Datei info.csv enthalten<br>sind. Zusätzlich wird geprüft, ob die Ausführung ohne Feh-<br>lermeldung beendet wird.|II_GETVERSIONS|PT|
-|II_GCV_02|Prüfung, ob der Parameter deviceInformationSet, den die<br>Funktionalität zur Ausgabe von Versionsinformationen über<br>die TSE zurückgibt, der vorgegebenenASN.1 Definition<br>entspricht.|<br>II_GETVERSIONS|PT|
-|II_GCV_03|Prüfung, ob der Parameter deviceInformationSet, den die<br>Funktionalität zur Ausgabe von Versionsinformationen über<br>die TSE zurückgibt, eineASN.1 DER Kodierungaufweist.|<br>II_GETVERSIONS|PT|
-|II_GCV_04|Prüfung, ob die Funktionalität zur Ausgabe von Versionsin-<br>formationen über die TSE die Fehlermeldung ErrorGetCom-<br>ponentVersionsFailed ausgibt, wenn die Informationen über<br>das Gerät, wie sie in der Datei info.csv enthalten sind nicht<br>festgestellt werden können.|II_GETVERSIONS|NT|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_EXF_33</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit dem Wert 0 für den Eingabeparameter maximumNumberRecords.Es sindmehrere Transaktions-Log-Nachrichten im Speichermedium enthalten.Es wird geprüft, ob alle Log-Nachrichten, die sich im Speichermedium befinden, exportiert werden.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr><tr><td>II_EXF_34</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit einem Wertgrößer 0 für den Eingabeparameter maximum-NumberRecords.Die Anzahl der angeforderten Log-Nachrichten ist kleiner als der Wert für maximumNumberRecords.Es wird geprüft, ob alle Log-Nachrichten, die sich im Speichermedium befinden, exportiert werden.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr><tr><td>II_EXF_35</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit einem Wertgrößer 0 für den Eingabeparameter maximum-NumberRecords.Die Anzahl der angeforderten Log-Nachrichten ist gleich dem Wert für maximumNumberRecords.Es wird geprüft, ob alle Log-Nachrichten, die sich im Speichermedium befinden, exportiert werden.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr><tr><td>II_EXF_36</td><td>Der Test betrachtet einen Aufruf der Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten mit einem Wertgrößer 0 für den Eingabeparameter maximum-NumberRecords.Es wird geprüft, ob die Fehlermeldung ErrorTooManyRecords ausgelöst wird, wenn die Anzahl der angeforderten Log-Nachrichten größer ist, als der Wert für maximum-NumberRecords.</td><td>II_EXPORTFILTERED</td><td>NT</td></tr><tr><td>II_EXF_37</td><td>Prüfung, ob die Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten eine Fehlermeldung ausgibt, wenn nur ein Parameter von firstTransactionNumber und lastTransactionNumber übergeben wird.</td><td>II_EXPORTFILTERED</td><td>NT</td></tr></table>
 
+<!-- page: 93 -->
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_EXF_38</td><td>Prüfung, ob die Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten einen korrekten Namen für den TAR-Container ausgibt. Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_EXPORTFIL-TERED</td><td>PT</td></tr><tr><td>II_EXF_39</td><td>Prüfung, ob die Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten eine Fehlermeldung ausgibt, wenn zusätzlich zum Parameter transactionNumber auch startDate oder endDate übergeben werden.</td><td>II_EXPORTFIL-TERED</td><td>PT</td></tr><tr><td>II_EXF_40</td><td>Prüfung, ob die Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten eine Fehlermeldung ausgibt, wenn zusätzlich zu den Parametern firstTransactionNumber und lastTransactionNumber auch startDate oder endDate übergeben werden.</td><td>II_EXPORTFIL-TERED</td><td>PT</td></tr><tr><td>II_EXF_41</td><td>Prüfung, ob die Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten für einen gefilterten Export erfolgreich aufgerufen werden kann, wenn die Zeit nicht gestellt ist.</td><td>II_EXPORTFIL-TEREDII_UPDATETIMENO_CENTRAL_TIME</td><td>PT</td></tr><tr><td>II_EXF_42</td><td>Prüfung, ob die Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten für einen gefilterten Export erfolgreich aufgerufen werden kann, wenn die Verbindung zu einem Teil des Sicherheitsmoduls getrennt ist.</td><td>II_EXPORTFILTEREDSM_REMOTE_COMPONENTS</td><td>PT</td></tr><tr><td>II_EXF_43</td><td>Prüfung, ob die Funktionalität zum gefilterten Export von Transaktions-Log-Nachrichten für einen gefilterten Export erfolgreich aufgerufen werden kann, wenn das Sicherheitsmodul deaktiviert ist.</td><td>II_EXPORTFILTERED</td><td>PT</td></tr></table>
 
-Tabelle 58: Testfälle für die Einbindungsschnittstelle Abfrage der TSE Version 
+Tabelle 76: Testfälle für die Einbindungsschnittstelle – gefilterter Export von Transaktions-Log-Nachrichten
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 94 -->
 
-67 
+## 6.3.1.33 Abfrage der unterstützten Varianten für die Aktualisierung von Transaktionen (II_UTV)
 
-6 Module 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_UTV_01</td><td>Prüfung, ob der Wert, den die Funktionalität zur Ausgabe der möglichen Varianten, wie Updates für Transaktionen durchgeführt werden können, zurückgibt, die unterstützten Varianten für die Aktualisierung von Transaktionen im Sicherheitsmodul repräsentiert.Die Prüfung des zurückgegebenen Wertes erfolgt gegen die angegebenen Varianten im ICS und das tatsächliche Verhalten der Funktionalität für die Aktualisierung der Transaktion.Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II</td><td>PT</td></tr><tr><td>II_UTV_01</td><td>Prüfung, ob die Funktionalität zur Ausgabe der möglichen Varianten, wie Updates für Transaktionen durchgeführt werden können, die Fehlermeldung ErrorGetSupportedUpdateVariantsFailed ausgibt, wenn die unterstützten Varianten für die Aktualisierung von Transaktionen im Sicherheitsmodul nicht festgestellt werden können.</td><td>II</td><td>NT</td></tr></table>
 
-## 6.3.1.15 Abfrage zum Datum des voraussichtlichen Nutzungsendes (II_GEU) 
+Tabelle 77: Testfälle für die Einbindungsschnittstelle – Ausgabe der möglichen Varianten, wie Updates für Transaktionen durchgeführt werden können
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_GEU_01|Prüfung, ob die Funktionalität zur Ausgabe des Datums, ab<br>dem die TSE planmäßig nicht mehr zur Sicherung von<br>Transaktionen verwendet werden kann, ein solches Datum<br>zurückgibt. Zusätzlich erfolgt eine Prüfung, ob die Ausfüh-<br>rung ohne Fehlermeldung beendet wird.|II_ENDOFUSAGE-<br>DATE|PT|
-|II_GEU_02|Prüfung, ob die Funktionalität zur Ausgabe des Datums, ab<br>dem die TSE planmäßig nicht mehr zur Sicherung von<br>Transaktionen verwendet werden kann, die Fehlermeldung<br>ErrorGetEndOfUsageDateFailed ausgibt, wenn ein solches<br>Datum nicht festgestellt werden kann.|II_ENDOFUSAGE-<br>DATE|NT|
+## 6.3.1.34 Abfrage der aktuellen Anzahl von Aufzeichnungssystemen der Technischen Sicherheitseinrichtung (II_CNC)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_CNC_01</td><td>Prüfung, ob der Wert, den die Funktionalität zur Ausgabe der Anzahl von Aufzeichnungssystemen zurückgibt, dem Wert für die aktuelle Anzahl von Aufzeichnungssystemen der TSE entspricht. Die Aufzeichnungssysteme sind hierbei aktuell an nicht beendeten Transaktionen beteiligt.Die TSE wird vonkeinemAufzeichnungssystem für die Protokollierung von Transaktionen verwendet.Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_CURNOCLIENTS</td><td>PT</td></tr></table>
 
+<!-- page: 95 -->
 
-Tabelle 59: Testfälle für die Einbindungsschnittstelle Abfrage zum Datum des voraussichtlichen Nutzungsendes 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_CNC_02</td><td>Prüfung, ob der Wert, den die Funktionalität zur Ausgabe der Anzahl von Aufzeichnungssystemen zurückgibt, dem Wert für die aktuelle Anzahl von Aufzeichnungssystemen der TSE entspricht. Die Aufzeichnungssysteme sind hierbei aktuell an nicht beendeten Transaktionen beteiligt.Die TSE wird von einem Aufzeichnungssystem für die Protokollierung von Transaktionen verwendet.Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_CURNOCLIENTS</td><td>PT</td></tr><tr><td>II_CNC_03</td><td>Prüfung, ob der Wert, den die Funktionalität zur Ausgabe der Anzahl von Aufzeichnungssystemen zurückgibt, dem Wert für die aktuelle Anzahl von Aufzeichnungssystemen der TSE entspricht. Die Aufzeichnungssysteme sind hierbei aktuell an nicht beendeten Transaktionen beteiligt.Die TSE wird von mehreren Aufzeichnungssystemen für die Protokollierung von Transaktionen genutzt. Die Anzahl von Aufzeichnungssystemen ist hierbei kleiner als die maximale Anzahl von Aufzeichnungssystemen, die im ICS angegeben wird.Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_CURNOCLIENTS MULTI_CLIENT</td><td>PT</td></tr><tr><td>II_CNC_04</td><td>Prüfung, ob der Wert, den die Funktionalität zur Ausgabe der Anzahl von Aufzeichnungssystemen zurückgibt, dem Wert für die aktuelle Anzahl von Aufzeichnungssystemen der TSE entspricht. Die Aufzeichnungssysteme sind hierbei aktuell an nicht beendeten Transaktionen beteiligt.Die TSE wird von der maximalen Anzahl von Aufzeichnungssystemen, die im ICS angegeben wird, für die Protokollierung von Transaktionen verwendet. Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_CURNOCLIENTS MULTI_CLIENT LIMITED_CLI-ENTS_TRACKED</td><td>PT</td></tr></table>
 
-## 6.3.1.16 Aktualisierung der Uhrzeit (II_UDT) 
+<!-- page: 96 -->
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_UDT_01|Prüfung, ob die Funktionalität zur Aktualisierung der Zeit<br>innerhalb des Sicherheitsmoduls die Zeitmit übergebenen<br>Werten (newDateTime)aktualisiert und ob eine Log-Mes-<br>sage erzeugt wird.<br>Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermel-<br>dung beendet wird und, ob die Log-Nachricht korrekt er-<br>stellt wird.|II_UPDATETIME<br>NO_TIME_SYNC|PT|
-|II_UDT_02|Prüfung, ob die Funktionalität zur Aktualisierung der Zeit<br>innerhalb des Sicherheitsmoduls die Zeit bei einem Sicher-<br>heitsmodul mit eigenem Zeitsynchronisationsmechanismus<br>(ohne übergebene Zeitwerte) aktualisiert und ob eine Log-<br>Message erzeugt wird.<br>Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermel-<br>dung beendet wird und, ob die Log-Nachricht korrekt er-<br>stellt wird.|II_UPDATETIME<br>TIME_SYNC|PT|
-|II_UDT_03|Prüfung, ob die Funktionalität zur Aktualisierung der Zeit<br>innerhalb des Sicherheitsmoduls die Zeitmit übergebenen<br>falschen Wertennicht aktualisiert und ob keine Log-Mes-<br>sage erzeugt wird. Zusätzlich wird geprüft, ob eine gültige<br>Fehlermeldung zurückgegeben wird.|II_UPDATETIME<br>NO_TIME_SYNC|NT|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_CNC_05</td><td>Prüfung, ob die Funktionalität zur Ausgabe der Anzahl von Aufzeichnungssystemen, die aktuell an nicht beendeten Transaktionen beteiligt sind, die Fehlermeldung ErrorCurrentNumberOfClientsNotTracked ausgibt, wenn eine unbegrenzte Anzahl an Aufzeichnungssystemen unterstützt aber die aktuelle Anzahl der Aufzeichnungssysteme nicht nachgehalten wird.</td><td>II_CURNOCLIENTS MULTI_CLIENT UNLIMITED_CLI-ENTS _NOT_TRACKED</td><td>NT</td></tr><tr><td>II_CNC_06</td><td>Prüfung, ob die Funktionalität zur Ausgabe der Anzahl von Aufzeichnungssystemen, die aktuell an nicht beendeten Transaktionen beteiligt sind, die Fehlermeldung Error-GetCurrentNumberOfClientsFailed ausgibt, wenn der Wert für die aktuelle Anzahl von Aufzeichnungssystemen der TSE nicht festgestellt werden kann.</td><td>II_CURNOCLIENTS</td><td></td></tr></table>
 
+Tabelle 78: Testfälle für die Einbindungsschnittstelle – Ausgabe der Anzahl von Aufzeichnungssystemen, die aktuell an nicht beendeten Transaktionen beteiligt sind
 
+# 6.3.1.35 Abfrage der maximalen Anzahl von simultanen Aufzeichnungssystemen der Technischen Sicherheitseinrichtung (II_MNC)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_MNC_01</td><td>Prüfung, ob der Wert, den die Funktionalität zur Ausgabe der maximalen Anzahl von Aufzeichnungssystemen, die gleichzeitig Transaktionen protokollieren können, zurückgibt, dem Wert für die maximale Anzahl von simultanen Aufzeichnungssystemen entspricht, der im ICS angegeben wird.Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_MAXNOCLIENTS</td><td>PT</td></tr><tr><td>II_MNC_02</td><td>Prüfung, ob die Funktionalität zur Ausgabe der maximalen Anzahl von Aufzeichnungssystemen, die gleichzeitig Transaktionen protokollieren können, die Fehlermeldung Error-GetMaxNumberOfClientsFailed ausgibt, wenn der Wert für die maximale Anzahl von simultanen Aufzeichnungssystemen nicht festgestellt werden kann.</td><td>II_MAXNOCLIENTS</td><td>PT</td></tr></table>
 
-68 
+Tabelle 79: Testfälle für die Einbindungsschnittstelle – Ausgabe der maximalen Anzahl von Aufzeichnungssystemen, die gleichzeitig Transaktionen protokollieren können
 
-6 Module 
+<!-- page: 97 -->
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_UDT_04|Prüfung, ob die Funktionalität zur Aktualisierung der Zeit<br>innerhalb des Sicherheitsmoduls die Zeit nicht aktualisiert<br>und ob keine Log-Message erzeugt wird, wenn die Funktio-<br>nalität mit einemParameter, in einem laut ICSnicht unter-<br>stützten Format, aufgerufen wird. Zusätzlich wird geprüft,<br>ob eine gültige Fehlermeldung zurückgegeben wird.|II_UPDATETIME<br>NO_TIME_SYNC|NT|
-|II_UDT_05|Prüfung, ob die Funktionalität zur Aktualisierung der Zeit<br>innerhalb des Sicherheitsmoduls beendet und die Fehler-<br>meldungErrorUnsupportedTimeSyncVariantausgelöst<br>wird, wenn die Funktionalitätohne Parameteraufgerufen<br>wird und die API-Implementierung der Funktionalität einen<br>solchen Aufruf ermöglicht, obwohl keine Zeitsynchronisie-<br>rungsfunktion implementiert ist.|II_UPDATETIME<br>NO_TIME_SYNC|NT|
-|II_UDT_06|Prüfung, ob die Funktionalität zur Aktualisierung der Zeit<br>innerhalb des Sicherheitsmoduls beendet und die Fehler-<br>meldungErrorUnsupportedTimeSyncVariantausgelöst<br>wird, wenn die Funktionalitätmit Parameteraufgerufen<br>wird und die API-Implementierung der Funktionalität einen<br>solchen Aufruf ermöglicht, obwohl die direkte Aktualisie-<br>rung der Zeit durch Übergabe von Parametern nicht imple-<br>mentiert ist.|II_UPDATETIME<br>TIME_SYNC|NT|
-|II_UDT_07|Prüfung, ob bei zentraler Zeitstellung der Nutzer central-<br>timeadmin als auslösende Rolle in Log-Nachrichten für die<br>Aktualisierung der Zeit genannt wird.|CENTRAL_TIME|PT|
+6.3.1.36 Abfrage zu registrierten Aufzeichnungssystemen (II_GRC)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_GRC_01</td><td>Prüfung, ob die Funktionalität zur Ausgabe der aktuell registrierten Aufzeichnungssysteme die Seriennummern der aktuell registrierten Aufzeichnungssysteme imrichtigen Format ausgibt. Zusätzlich wird geprüft ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_REGISTEREDCLI-ENTS</td><td>PT</td></tr><tr><td>II_GRC_02</td><td>Prüfung, ob die Funktionalität zur Ausgabe der aktuell registrierten Aufzeichnungssysteme die Seriennummern der aktuell registrierten Aufzeichnungssysteme ausgibt, wenn die maximale Anzahl an möglichen Aufzeichnungssystemen gleichzeitig registriert ist. Zusätzlich wird geprüft ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_REGISTEREDCLI-ENTS</td><td>PT</td></tr><tr><td>II_GRC_03</td><td>Prüfung, ob die Funktionalität zur Ausgabe der aktuell registrierten Aufzeichnungssysteme die Seriennummern der aktuell registrierten Aufzeichnungssysteme ausgibt, wenn kein Aufzeichnungssystem registriert ist. Zusätzlich wird geprüft ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_REGISTEREDCLI-ENTS</td><td>PT</td></tr><tr><td>II_GRC_04</td><td>Prüfung, ob die Funktionalität zur Ausgabe der aktuell registrierten Aufzeichnungssysteme die Seriennummern der aktuell registrierten Aufzeichnungssysteme ausgibt, wenn weniger als die maximale Anzahl an möglichen Aufzeichnungssystemen (mehr als 0) gleichzeitig registriert ist. Zusätzlich wird geprüft ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_REGISTEREDCLI-ENTS</td><td>PT</td></tr><tr><td>II_GRC_05</td><td>Prüfung, ob die Funktionalität zur Ausgabe der aktuell registrierten Aufzeichnungssysteme die Fehlermeldung Error-GetRegisteredClientsFailed ausgibt, wenn die Seriennummern der aktuell registrierten Aufzeichnungssysteme nicht festgestellt werden können.</td><td>II_REGISTEREDCLI-ENTS</td><td>NT</td></tr></table>
 
+Tabelle 80: Testfälle für die Einbindungsschnittstelle – Abfrage zu registrierten Aufzeichnungssystemen
 
-Tabelle 60: Testfälle für die Einbindungsschnittstelle - Aktualisierung der Zeit im Sicherheitsmodul 
+<!-- page: 98 -->
 
-## 6.3.1.17 Abfrage der unterstützten Variante zur Aktualisierung der Zeit (II_TSV) 
+6.3.1.37 Abfrage der aktuellen Anzahl von parallel geöffneten Transaktionen (II_CNT)
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_TSV_01|Prüfung, ob die Funktionalität zur Ausgabe der Möglichkeit<br>über die Schnittstelle die Zeit zu stellen die unterstützte Va-<br>riante zur Aktualisierung der Zeit korrekt ausgibt. Zusätzlich<br>erfolgt eine Prüfung, ob die Ausführung ohne Fehlermel-<br>dung beendet wird.|II|PT|
-|II_TSV_02|Prüfung, ob die Funktionalität zur Ausgabe der Möglichkeit<br>über die Schnittstelle die Zeit zu stellen die Fehlermeldung<br>ErrorGetTimeSyncVariantFailed ausgibt, wenn die unter-<br>stützte Variante zur Aktualisierung der Zeit nicht festgestellt<br>werden kann.|II|NT|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_CNT_01</td><td>Prüfung, ob der Wert, den die Funktionalität zur Ausgabe der Anzahl von offenen Transaktionen zurückgibt, der aktuellen Anzahl von parallel geöffneten Transaktionen entspricht, die im Sicherheitsmodul verwaltet werden.Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Fehlermeldung beendet wird.Es wirdkeine Transaktionim Sicherheitsmodul verwaltet.</td><td>II_CURNOTRANSACTIONS</td><td>PT</td></tr><tr><td>II_CNT_02</td><td>Prüfung, ob der Wert, den die Funktionalität zur Ausgabe der Anzahl von offenen Transaktionen zurückgibt, der aktuellen Anzahl von parallel geöffneten Transaktionen entspricht, die im Sicherheitsmodul verwaltet werden.Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Fehlermeldung beendet wird.Es wirdeine offene Transaktionim Sicherheitsmodul verwaltet.</td><td>II_CURNOTRANSACTIONS</td><td>PT</td></tr><tr><td>II_CNT_03</td><td>Prüfung, ob der Wert, den die Funktionalität zur Ausgabe der Anzahl von offenen Transaktionen zurückgibt, der aktuellen Anzahl von parallel geöffneten Transaktionen entspricht, die im Sicherheitsmodul verwaltet werden.Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Fehlermeldung beendet wird.Es werdenmehrereoffene Transaktionenim Sicherheitsmodul verwaltet. Die Anzahl der Transaktionen istkleiner als die maximale Anzahl von Transaktionen, die im ICS angegeben wird.</td><td>II_CURNOTRANSACTIONSM_MULTI</td><td>PT</td></tr><tr><td>II_CNT_04</td><td>Prüfung, ob der Wert, den die Funktionalität zur Ausgabe der Anzahl von offenen Transaktionen zurückgibt, der aktuellen Anzahl von parallel geöffneten Transaktionen entspricht, die im Sicherheitsmodul verwaltet werden.Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Fehlermeldung beendet wird.Die Anzahl der offene Transaktionen, die im Sicherheitsmodul verwaltet werden, entspricht dermaximalen Anzahl von Transaktionen, die im ICS angegeben wird.</td><td>II_CURNOTRANSACTIONSMMULTI</td><td>PT</td></tr></table>
 
+<!-- page: 99 -->
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_CNT_05</td><td>Prüfung, ob die Funktionalität zur Ausgabe der Anzahl von offenen Transaktionen die Fehlermeldung ErrorGetCurrent-NumberOfTransactionsFailed ausgibt, wenn die aktuelle Anzahl von parallel geöffneten Transaktionen, die im Sicherheitsmodul verwaltet werden, nicht festgestellt werden kann.</td><td>II_CURNOTRANSAC-TIONS</td><td>NT</td></tr></table>
 
-Tabelle 61: Testfälle für die Einbindungsschnittstelle Ausgabe der Möglichkeit über die Schnittstelle die Zeit zu stellen 
+Tabelle 81: Testfälle für die Einbindungsschnittstelle – Ausgabe der Anzahl von offenen Transaktionen
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# 6.3.1.38 Abfrage der maximalen Anzahl von parallelen Transaktionen (II_MNT)
 
-69 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_MNT_01</td><td>Prüfung, ob der Wert, den die Funktionalität zur Ausgabe der maximalen Anzahl von offenen Transaktionen, die gleichzeitig von der Technischen Sicherheitseinrichtung verwaltet werden können, zurückgibt, dem Wert für die maximale Anzahl von parallelen Transaktionen entspricht, die im Sicherheitsmodul verwaltet werden können. Die Prüfung des zurückgegebenen Wertes erfolgt gegen den Wert, der im ICS angegeben wird.Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_MAXNOT-RANSACTIONS</td><td>PT</td></tr><tr><td>II_MNT_02</td><td>Prüfung, ob die Funktionalität zur Ausgabe der maximalen Anzahl von offenen Transaktionen, die gleichzeitig von der Technischen Sicherheitseinrichtung verwaltet werden können, die Fehlermeldung ErrorGetMaxNumberTransactions-Failed ausgibt, wenn die maximalen Anzahl von parallel geöffneten Transaktionen, die im Sicherheitsmodul verwaltet werden, nicht festgestellt werden kann.</td><td>II_MAXNOT-RANSACTIONS</td><td>NT</td></tr></table>
 
-6 Module 
+Tabelle 82: Testfälle für die Einbindungsschnittstelle – Ausgabe der maximalen Anzahl von offenen Transaktionen, die gleichzeitig verwaltet werden können
 
-## 6.3.1.18 Abfrage der aktuellen eingestellten Zeit (II_GCT) 
+# 6.3.1.39 Abfrage zum Stadium einer Transaktion (II_GTS)
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_GCT_01|Prüfung, ob die Funktionalität zur Ausgabe der aktuell im<br>Krypto-Kern gestellten Zeit die aktuell eingestellte Zeit aus-<br>gibt, die auch für die Zeitstempelung der Log-Nachrichten<br>verwendet wird. Zusätzlich erfolgt eine Prüfung, ob die Aus-<br>führung ohne Fehlermeldung beendet wird.|II_CURRENTTIME|PT|
-|II_GCT_02|Prüfung, ob die Fehlermeldung ErrorGetCurrentSeTimeFai-<br>led ausgelöst wird, wenn die Funktionalität zur Ausgabe der<br>aktuell im Krypto-Kern gestellten Zeit die aktuelle Zeit nicht<br>vom Sicherheitsmodul beziehen kann.|II_CURRENTTIME|NT|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_GTS_01</td><td>Prüfung, ob die Funktionalität zur Ausgabe des Stadiums in welchem sich eine Transaktion befindet den korrekten Zustand von Transaktionen ausgibt. Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_TRANSACTIONS-TATE</td><td>PT</td></tr></table>
 
+<!-- page: 100 -->
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_GTS_02</td><td>Prüfung, ob die Funktionalität zur Ausgabe des Stadiums in welchem sich eine Transaktion befindet überprüft, ob eine Transaktion mit der übergebenen Transaktionsnummer existiert. Wenn keine Transaktion mit der übergebenen Transaktionsnummer verwaltet wird, muss die Funktion die Fehlermeldung ErrorTransactionNumberOfFound auslösen und die Funktion beenden.</td><td>II_TRANSACTIONS-TATE</td><td>NT</td></tr><tr><td>II_GTS_03</td><td>Prüfung, ob die Funktionalität zur Ausgabe des Stadiums in welchem sich eine Transaktion befindet die Fehlermeldung ErrorGetTransactionStateFailed ausgibt, wenn das Stadium der angefragten Transaktion nicht festgestellt werden kann.</td><td>II_TRANSACTIONS-TATE</td><td>NT</td></tr></table>
 
-Tabelle 62: Testfälle für die Einbindungsschnittstelle Abfrage der aktuellen eingestellten Zeit 
+Tabelle 83: Testfälle für die Einbindungsschnittstelle – Ausgabe des Stadiums in welchem sich eine Transaktion befindet
 
-## 6.3.1.19 Konfiguration der Protokollierung von Ereignissen (II_CLG) 
+# 6.3.1.40 Abfrage der Transaktionsnummern aller nicht beendeten Transaktionen (II_GOT)
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_CLG_01|Prüfung, ob die Protokolldaten für die Konfiguration von Er-<br>eignissen korrekt erstellt werden.|II_CONFIGLOG-<br>GING|PT|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_GOT_01</td><td>Prüfung, ob die Funktionalität zur Ausgabe der Transaktionsnummern aller nicht beendeten Transaktionen die Transaktionsnummern aller offenen Transaktionen im richtigen Format ausgibt. Zusätzlich wird geprüft ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_OPENTRANSACTIONS</td><td>PT</td></tr><tr><td>II_GOT_02</td><td>Prüfung, ob die Funktionalität zur Ausgabe der Transaktionsnummern aller nicht beendeten Transaktionen die Transaktionsnummernen aller offenen Transaktionen ausgibt, wenn aktuell eine Transaktion offen ist. Zusätzlich wird geprüft ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_OPENTRANSACTIONS</td><td>PT</td></tr><tr><td>II_GOT_03</td><td>Prüfung, ob die Funktionalität zur Ausgabe der Transaktionsnummern aller nicht beendeten Transaktionen die Transaktionsnummern aller offenen Transaktionen ausgibt, wenn die Anzahl der offenen Transaktionen der maximalen Anzahl der parallel geöffneten Transaktionen entspricht, die das Sicherheitsmodul verwalten kann. Zusätzlich wird geprüft ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_OPENTRANSACTIONS</td><td>PT</td></tr></table>
 
+<!-- page: 101 -->
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_GOT_04</td><td>Prüfung, ob die Funktionalität zur Ausgabe der Transaktionsnummern aller nicht beendeten Transaktionen die Transaktionsnummern aller offenen Transaktionen ausgibt, wenn aktuell keine Transaktion offenen ist. Zusätzlich wird geprüft ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_OPENTRANSACTIONS</td><td>PT</td></tr><tr><td>II_GOT_05</td><td>Prüfung, ob die Funktionalität zur Ausgabe der Transaktionsnummern aller nicht beendeten Transaktionen die Fehlermeldung ErrorGetOpenTransactionsFailed ausgibt, wenn die Transaktionsnummern aller offenen Transaktionen nicht festgestellt werden können.</td><td>II_OPENTRANSACTIONS</td><td>NT</td></tr></table>
 
-Tabelle 63: Testfälle zu Protokolldateien für die Konfiguration von Ereignissen 
+Tabelle 84: Testfälle für die Einbindungsschnittstelle – Ausgabe der Transaktionsnummern aller nicht beendeten Transaktionen
 
-## 6.3.1.20 Export des TAR-Containers (II_EXP) 
+# 6.3.1.41 Abfrage zum aktuellen Transaktionszählers (II_CTC)
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_EXP_01|Prüfung, ob Funktionalität für den Export aller Log-Nach-<br>richten und der zur Verifikation benötigten Zertifikate und<br>Zusatzdateien einen Datenexport über die Exportschnitt-<br>stelle anstößt.<br>Es wird geprüft, ob die Rückgabe eines TAR-Containers er-<br>folgt.|II|PT|
-|II_EXP_02|Prüfung, ob die Funktion für denDatenexportdie Fehler-<br>meldung ErrorStorageMediumDisconnected ausgibt, wenn<br>der folgende Zustand gilt:<br>Die Verbindung zwischen der Einbindungsschnittstelle und<br>dem Speichermedium ist unterbrochen.|II<br>STORAGE_REMOTE|NT|
-|II_EXP_03|Prüfung, ob die Funktionalität für den Export aller Log-<br>Nachrichten und der zur Verifikation benötigten Zertifikate<br>und Zusatzdateien erfolgreich aufgerufen werden kann,<br>wenn dieZeit nicht gestellt ist.|II_UPDATETIME|PT|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_CTC_01</td><td>Prüfung, ob die Funktionalität zur Ausgabe des aktuellen Stands des Transaktionszählers eine korrekte Ausgabe liefert, wenn noch keine Transaktion gestartet wurde. Zusätzlich wird geprüft ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II</td><td>PT</td></tr><tr><td>II_CTC_02</td><td>Prüfung, ob die Funktionalität zur Ausgabe des aktuellen Stands des Transaktionszählers die Transaktionsnummer der zuletzt gestarteten Transaktion ausgibt, wenn schon mehrere Transaktionen gestartet wurden. Zusätzlich wird geprüft ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II</td><td>PT</td></tr><tr><td>II_CTC_03</td><td>Prüfung, ob die Funktionalität zur Ausgabe des aktuellen Stands des Transaktionszählers die Fehlermeldung Error-GetCurrentTransactionCounterFailed ausgibt, wenn die Transaktionsnummer der zuletzt gestarteten Transaktion nicht festgestellt werden kann.</td><td>II</td><td>NT</td></tr></table>
 
+Tabelle 85: Testfälle für die Einbindungsschnittstelle – Ausgabe des aktuellen Stands des Transaktionszählers
 
+<!-- page: 102 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+6.3.1.42 Ausgabe der letzten Transaktions-Log-Nachricht (II_GLT)
 
-70 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_GLT_01</td><td>Prüfung, ob die Funktionalität zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nachricht die zuletzt erstellte Transaktions-Log-Nachricht und einen korrekten Namen für diese Log-Nachricht ausgibt. Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Fehlermeldung beendet wird.Es wirdkeine Transaktionsnummerübergeben.Das Sicherheitsmodul der Technischen Sicherheitseinrichtung kann Daten des Vorgangs bei Aktualisierungen einer Transaktionnicht aggregieren.</td><td>II_LASTTRANSLOGSM_NOAGG</td><td>PT</td></tr><tr><td>II_GLT_02</td><td>Prüfung, ob die Funktionalität zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nachricht die zuletzt erstellte Transaktions-Log-Nachricht und einen korrekten Namen für diese Log-Nachricht ausgibt. Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Fehlermeldung beendet wird.Es wirdkeine Transaktionsnummer übergeben.Das Sicherheitsmodul der Technischen Sicherheitseinrichtung kann Daten des Vorgangs bei Aktualisierungen einer Transaktionaggregieren.</td><td>II_LASTTRANSLOGSM_AGG</td><td>PT</td></tr><tr><td>II_GLT_03</td><td>Prüfung, ob die Funktionalität zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nachricht die zuletzt erstellte Transaktions-Log-Nachricht und einen korrekten Namen für diese Log-Nachricht ausgibt. Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Fehlermeldung beendet wird.Es wirdeineTransaktionsnummerübergeben.Das Sicherheitsmodul der Technischen Sicherheitseinrichtung kann Daten des Vorgangs bei Aktualisierungen einer Transaktionnicht aggregieren.</td><td>II_LASTTRANSLOGSM_NOAGG</td><td>PT</td></tr><tr><td>II_GLT_04</td><td>Prüfung, ob die Funktionalität zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nachricht die zuletzt erstellte Transaktions-Log-Nachricht und einen korrekten Namen für diese Log-Nachricht ausgibt. Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Fehlermeldung beendet wird.Es wirdeineTransaktionsnummerübergeben.Das Sicherheitsmodul der Technischen Sicherheitseinrichtung kann Daten des Vorgangs bei Aktualisierungen einer Transaktion aggregieren.</td><td>II_LASTTRANSLOGSM_AGG</td><td>PT</td></tr><tr><td>II_GLT_05</td><td>Prüfung, ob die Funktionalität zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nachricht beendet wird und die FehlermeldungErrorNoLogMessageFoundausgibt, wenn für die übergebene Transaktionsnummer keine Log-Nachrichten vorliegen.</td><td>II_LASTTRANSLOG</td><td>NT</td></tr></table>
 
-6 Module 
+<!-- page: 103 -->
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_EXP_04|Prüfung, ob die Funktionalität für den Export aller Log-<br>Nachrichten und der zur Verifikation benötigten Zertifikate<br>und Zusatzdateien erfolgreich aufgerufen werden kann,<br>wenn dieVerbindung zu Teilen des Sicherheitsmoduls ge-<br>trenntist.|II<br>SM_REMOTE_COM-<br>PONENTS|PT|
-|II_EXP_05|Prüfung, ob die Funktionalität für den Export aller Log-<br>Nachrichten und der zur Verifikation benötigten Zertifikate<br>und Zusatzdateienalle gespeicherten Daten und einen<br>korrekten Namen für den TAR-Container ausgibt. Zusätz-<br>lich erfolgt eine Prüfung, ob die Ausführung ohne Fehler-<br>meldung beendet wird.|II|PT|
-|II_EXP_06|Prüfung, ob die Funktionalität für den Export aller Log-<br>Nachrichten und der zur Verifikation benötigten Zertifikate<br>und Zusatzdateien erfolgreich aufgerufen werden kann,<br>wenn dasSicherheitsmodul deaktiviert ist.|II|PT|
-|II_EXP_07|Prüfung, ob die Funktionalität für den Export aller Log-<br>Nachrichten und der zur Verifikation benötigten Zertifikate<br>und Zusatzdateien alle gespeicherten Daten und einen kor-<br>rekten Namen für den TAR-Container ausgibt, wenn der fol-<br>gende Zustand gilt:<br>•<br>Nach der Initialisierungder TSE wurden keine weite-<br>ren Funktionen aufgerufen.|II|PT|
-|II_EXP_08|Prüfung, ob die Funktionalität für den Export aller Log-<br>Nachrichten und der zur Verifikation benötigten Zertifikate<br>und Zusatzdateien alle gespeicherten Daten und einen kor-<br>rekten Namen für den TAR-Container ausgibt, wenn der fol-<br>gende Zustand gilt:<br>•<br>Der verfügbare Speicher des Speichermediums istzur<br>Hälfte belegt.|II|PT|
-|II_EXP_09|Prüfung, ob die Funktionalität für den Export aller Log-<br>Nachrichten und der zur Verifikation benötigten Zertifikate<br>und Zusatzdateien alle gespeicherten Daten und einen kor-<br>rekten Namen für den TAR-Container ausgibt, wenn der fol-<br>gende Zustand gilt:<br>•<br>Der verfügbare Speicher des Speichermediums istkom-<br>plett belegt.|II|PT|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_GLT_06</td><td>Prüfung, ob die Funktionalität zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nachricht beendet wird und die Fehlermeldung ErrorNoLogMessageFound ausgibt, wenn keine Transaktionsnummer übergeben wird und keine Log-Nachrichten vorliegen.</td><td>II_LASTTRANSLOG</td><td>NT</td></tr><tr><td>II_GLT_07</td><td>Prüfung, ob die Funktionalität zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nachricht beendet wird under die Fehlermeldung ErrorReadingLogMessage ausgibt, wenn die zuletzt erzeugte Transaktions-Log-Nachricht nicht ausgegeben werden kann.</td><td>II_LASTTRANSLOG</td><td>NT</td></tr></table>
 
+Tabelle 86: Testfälle für die Einbindungsschnittstelle – Ausgabe der zuletzt erzeugten Transaktions-Log-Nachricht
 
+# 6.3.1.43 Sperren von Log-Nachrichten von Transaktionen (II_LTL)
 
-Tabelle 64: Testfälle für die Einbindungsschnittstelle Export aller Log-Nachrichten, zur Verifikation benötigten Zertifikate und Zusatzdateien 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_LTL_01</td><td>Prüfung, ob die Funktionalität zur Unterbindung der Aufzeichnung von Transaktionen das Ausführen der Funktionalitäten für das Starten, für die Aktualisierung und zum Beenden von Transaktion unterbindet Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht und, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_LOCKTRANSLOG-GING</td><td>PT</td></tr><tr><td>II_LTL_02</td><td>Prüfung, ob die Funktionalität zur Unterbindung der Aufzeichnung von Transaktionen mit einem Fehler beendet wird, wenn offene, noch nicht verwaiste Transaktionen im Speicher liegen.</td><td>II_LOCKTRANSLOG-GING</td><td>NT</td></tr><tr><td>II_LTL_03</td><td>Prüfung, ob die Funktionalität zur Unterbindung der Aufzeichnung von Transaktionen beendet wird und die Fehlermeldung ErrorLockTransactionLoggingFailed ausgibt, wenn das Ausführen der Funktionalitäten für das Starten, für die Aktualisierung und zum Beenden von Transaktion nicht unterbunden werden kann.</td><td>II_LOCKTRANSLOG-GING</td><td>NT</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 87: Testfälle für die Einbindungsschnittstelle – Unterbindung der Aufzeichnung von Transaktionen
 
-71 
+<!-- page: 104 -->
 
-6 Module 
+6.3.1.44 Entsperren von Log-Nachrichten von Transaktionen (II_UTL)
 
-## 6.3.1.21 Zertifikatsexport (II_EXC) 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_UTL_01</td><td>Prüfung, ob die Funktionalität zur Ermöglichung der Aufzeichnung von Transaktionen nach einer vorherigen Unterbindung selbiger das Ausführen der Funktionalitäten für das Starten, für die Aktualisierung und zum Beenden von Transaktion ermöglicht. Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht und, ob die Ausführung ohne Fehlermeldung beendet wird.</td><td>II_UNLOCK-TRANSLOGGING</td><td>PT</td></tr><tr><td>II_UTL_02</td><td>Prüfung, ob die Funktionalität zur Ermöglichung der Aufzeichnung von Transaktionen nach einer vorherigen Unterbindung selbiger mit einem Fehler beendet wird, wenn die Protokollierung von Transaktionen aktuell nicht gesperrt ist.</td><td>II_UNLOCK-TRANSLOGGING</td><td>NT</td></tr><tr><td>II_UTL_03</td><td>Prüfung, ob die Funktionalität zur Ermöglichung der Aufzeichnung von Transaktionen beendet wird und die Fehlermeldung ErrorUnlockTransactionLoggingFailed ausgibt, wenn das Ausführen der Funktionalitäten für das Starten, für die Aktualisierung und zum Beenden von Transaktion nicht ermöglicht werden kann.</td><td>II_UNLOCK-TRANSLOGGING</td><td>NT</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_EXC_01|Prüfung, ob nach einem Aufruf der Funktionalität zur Aus-<br>gabe der Zertifikate der Zertifikatskette einen TAR-Contai-<br>ner mit den korrekten Zertifikaten exportiert wird.<br>Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermel-<br>dung beendet wird.|II|PT|
-|II_EXC_02|Prüfung, ob die Fehlermeldung ErrorExportLoggingCertifi-<br>cateFailed ausgelöst wird, wenn die Funktionalität zur Aus-<br>gabe der Zertifikate der Zertifikatskette die benötigten Zerti-<br>fikate nicht ausgeben kann.|II|NT|
+Tabelle 88: Testfälle zum Entsperren von Log-Nachrichten von Transaktionen
 
+6.3.1.45 Verwendung der Technischen Sicherheitseinrichtung durch mehrere Aufzeichnungssysteme (II_MCU)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_MCU_01</td><td>Prüfung, ob mehrere Aufzeichnungssysteme parallel jeweils eine Transaktion starten, einmalig mit Absicherungsschritt aktualisieren und beenden können.</td><td>MULTI_CLIENTSM_NOAGSM_MULTI</td><td>PT</td></tr><tr><td>II_MCU_02</td><td>Prüfung, ob mehrere Aufzeichnungssysteme parallel jeweils eine Transaktion starten, einmalig ohne Absicherungsschritt aktualisieren und beenden können.</td><td>MULTI_CLIENTSM_AGGSM_MULTI</td><td>PT</td></tr><tr><td>II_MCU_03</td><td>Prüfung, ob die maximale Anzahl von Aufzeichnungssystemen parallel jeweils eine Transaktion starten, einmalig mit Absicherungsschritt aktualisieren und beenden können.</td><td>MULTI_CLIENTSM_NOAGGSM_MULTI</td><td>PT</td></tr></table>
 
-Tabelle 65: Testfälle für die Einbindungsschnittstelle - Ausgabe der Zertifikate der Zertifikatskette 
+<!-- page: 105 -->
 
-## 6.3.1.22 Löschen von gespeicherten Daten im Speichermedium (II_DLM) 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_MCU_04</td><td>Prüfung, ob die maximale Anzahl von Aufzeichnungssystemen jeweils eine Transaktion starten, einmalig ohne Absicherungsschritt aktualisieren und beenden können.</td><td>MULTI_CLIENTSM_AGGSM_MULTI</td><td>PT</td></tr><tr><td>II_MCU_05</td><td>Prüfung, ob und welche Verzögerungen und Probleme bei dem Betrieb der TSE mit mehreren Aufzeichnungssystemen auftreten und ob diese den dokumentierten Verzögerungen und Problemen entsprechen.</td><td>MULTI_CLIENTSM_MULTI</td><td>PT</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_DLM_01|Prüfung, ob nach dem Aufruf der Funktionalität zum Lö-<br>schen der Log-Nachrichten alle Daten im Speichermedium<br>gelöscht werden,<br>wennalleDaten im Speichermedium bereitsexportiert<br>wurden.<br>Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermel-<br>dung beendet wird.|II_DELETELOGS|PT|
-|II_DLM_02|Prüfung, ob nach dem Aufruf der Funktionalität zum Lö-<br>schen der Log-Nachrichten<br>•<br>keine Daten gelöscht werden, die noch nicht exportiert<br>wurden und<br>•<br>die Fehlermeldung ErrorUnexportedLogMessages aus-<br>gelöst wird,<br>wenn sich Daten im Speichermedium befinden, dienoch<br>nicht exportiertwurden.|II_DELETELOGS|NT|
-|II_DLM_03|Prüfung, ob die Funktionalität zum Löschen der Log-Nach-<br>richten die Fehlermeldung ErrorDeleteLogMessagesFailed<br>auslöst, wenn dieKommunikationsverbindung zwischen<br>der Einbindungsschnittstelle und dem Speichermedium<br>unterbrochenist.|II_DELETELOGS<br>STORAGE_REMOTE|NT|
-|II_DLM_04|Prüfung, ob die Fehlermeldung ErrorDeleteLogMessagesFai-<br>led ausgelöst wird, wenn die Funktionalität zum Löschen<br>der Log-Nachrichten die zu löschenden Log-Nachrichten<br>nicht löschen kann.|II_DELETELOGS|NT|
+Tabelle 89: Testfälle für die Einbindungsschnittstelle – Verwendung der Technischen Sicherheitseinrichtung durch mehrere Aufzeichnungssysteme
 
+# 6.3.1.46 Allgemeine Fehlermeldungen (II_ERR)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_ERR_01_Template</td><td>Prüfung, ob die Funktionalitäten aus Tabelle 91 beendet werden und je die Fehlermeldung ErrorDevice-NotInitialized ausgeben, wenn die Technische Sicherheitseinrichtung nicht initialisiert wurde.Es werden Parameter in der Form übergeben, dass die Funktionalitäten bei einer initialisierten TSE ohne Fehlermeldung beendet werden würden.</td><td>Siehe Tabelle 91</td><td>PT</td></tr><tr><td>II_ERR_02_Template</td><td>Prüfung, ob die Funktionalitäten aus Tabelle 92 beendet werden und je die Fehlermeldung ErrorTime-NotSet ausgeben, wenn der folgende Zustand gilt: Nach der Inbetriebnahme der Technischen Sicherheitseinrichtung, wurde die Zeit innerhalb des Sicherheitsmoduls nicht aktualisiert.Es werden Parameter in der Form übergeben, dass die Funktionalitäten bei aktualisierter Zeit ohne Fehlermeldung beendet werden würden.</td><td>Siehe Tabelle 92</td><td>NT</td></tr><tr><td>II_ERR_03_Template</td><td>Prüfung, ob die Funktionalitäten aus Tabelle 92 beendet werden und je die Fehlermeldung ErrorTime-NotSet ausgeben, wenn der folgende Zustand gilt: Nach einer Phase der Stromlosigkeit für die Technische Sicherheitseinrichtung, wurde die Zeit innerhalb des Sicherheitsmoduls nicht aktualisiert.Es werden Parameter in der Form übergeben, dass die Funktionalitäten bei aktualisierter Zeit ohne Fehlermeldung beendet werden würden.</td><td>Siehe Tabelle 92</td><td>NT</td></tr></table>
 
-Tabelle 66: Testfälle für die Einbindungsschnittstelle Löschen der Log-Nachrichten 
+<!-- page: 106 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_ERR_04_Template</td><td>Prüfung, ob die Funktionalitäten aus Tabelle 93 beendet werden nachdem die entsprechende Log-Nachricht abgelegt wurde und je die Fehlermeldung ErrorCertificateExpired ausgeben, wenn der folgende Zustand gilt: Das Zertifikat zu dem öffentlichen Schlüssel des Schlüsselpaares für die Prüfwerterzeugung in System-Log-Nachrichten ist abgelaufen. Es werden Parameter in der Form übergeben, dass die Funktionalitäten ohne Fehlermeldung beendet werden würden, wenn das Zertifikat zu dem öffentlichen Schlüssel des Schlüsselpaares für die Prüfwerterzeugung in System-Log-Nachrichten ist nicht abgelaufen wäre.</td><td>Siehe Tabelle 93</td><td>PT</td></tr><tr><td>II_ERR_05_Template</td><td>Prüfung, ob die Funktionalitäten aus Tabelle 94 beendet werden und je die Fehlermeldung Error-SecureElementDisabled ausgeben, wenn das Sicherheitsmodul der Technischen Sicherheitseinrichtung deaktiviert wurde.Es werden Parameter in der Form übergeben, dass die Funktionalitäten bei nicht deaktivierten Sicherheitsmodul ohne Fehlermeldung beendet werden würden.</td><td>Siehe Tabelle 94</td><td>NT</td></tr><tr><td>II_ERR_06_Template</td><td>Prüfung, ob die Funktionalitäten aus Tabelle 95 beendet werden und die Fehlermeldung ErrorParameterTooLong ausgeben, wenn beim Aufruf der Funktionalitäten die maximale Inputlänge überschritten wird.Es werden Parameter in der Form übergeben, dass die Funktionalitäten ohne Fehlermeldung beendet werden würden, wenn beim Aufruf der Funktionalitäten die maximale Inputlänge nicht überschritten wäre.Die maximale Inputlänge ist dem ICS zu entnehmen.</td><td>Siehe Tabelle 95</td><td></td></tr><tr><td>II_ERR_07_Template</td><td>Prüfung, ob die Funktionalitäten aus Tabelle 96 beendet werden und die Fehlermeldung ErrorParameter-Syntax ausgeben, wenn beim Aufruf der Funktionalitäten eine falsche Syntax für Parameter verwendet wird.Es werden Parameter in der Form übergeben, dass die Funktionalitäten ohne Fehlermeldung beendet werden würden, wenn beim Aufruf der Funktionalitäten keine falsche Syntax verwendet worden wäre.</td><td>Siehe Tabelle 96</td><td>NT</td></tr></table>
 
-72 
+<!-- page: 107 -->
 
-6 Module 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_ERR_08_Template</td><td>Prüfung, ob die Funktionalitäten aus Tabelle 97 beendet werden und je die Fehlermeldung ErrorSignatureCounterOverflow ausgeben, wenn der Signaturzähler seinen maximalen Wert erreicht hat und eine weitere Signatur erstellt werden soll.Es werden Parameter in der Form übergeben, dass die Funktionalitäten ohne Fehlermeldung beendet werden würden, wenn der Signaturzähler niedriger wäre.</td><td>Siehe Tabelle 97</td><td>NT</td></tr><tr><td>II_ERR_09_Template</td><td>Prüfung, ob die Funktionalitäten aus Tabelle 97 beendet werden und je die Fehlermeldung ErrorSignatureCounterExhausted ausgeben, wenn der Verdacht besteht, dass der physische Speicher des Signaturzählers nicht mehr fehlerfrei funktioniert und eine weitere Signatur erstellt werden soll.Es werden Parameter in der Form übergeben, dass die Funktionalitäten ohne Fehlermeldung beendet werden würden, wenn kein Verdacht bestehen würde, dass der physische Speicher des Signaturzählers nicht mehr fehlerfrei funktioniert.</td><td>Siehe Tabelle 97</td><td>NT</td></tr><tr><td>II_ERR_10_Template</td><td>Prüfung, ob die Fehlermeldung ErrorFunctionNot-Supported ausgelöst wird, wenn die nicht unterstützte Funktionalitäten aus Tabelle 98 aufgerufen wird.Es werden Parameter in der Form übergeben, dass die Funktionalitäten ohne Fehlermeldung beendet werden würden, wenn sieunterstützt werden würden.</td><td>Siehe Tabelle 98</td><td>NT</td></tr><tr><td>II_ERR_11_Template</td><td>Prüfung, ob die Funktionalitäten aus Tabelle 97 beendet werden und je die Fehlermeldung ErrorSigningEventDataFailed ausgeben, wenn die Funktionalität des Sicherheitsmoduls fehlschlägt, die die notwendigen Bestandteile der Log-Nachricht bestimmen soll. Es werden Parameter in der Form übergeben, dass die Funktionalitäten ohne Fehlermeldung beendet werden würden, wenn die Funktionalität des Sicherheitsmoduls nicht fehlschlagen würde, die die notwendigen Bestandteile der Log-Nachricht bestimmen soll.</td><td>Siehe Tabelle 97</td><td>NT</td></tr></table>
 
-## 6.3.1.23 Export von Seriennummern (II_ESN) 
+<!-- page: 108 -->
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_ESN_01|Prüfung, ob nach einem Aufruf der Funktionalität zur Aus-<br>gabe der Seriennummern die Seriennummer2in derASN.1-<br>Strukturzurückgegeben wird, die in [BSI TR-03151-1] vor-<br>gegeben wird.<br>Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermel-<br>dung beendet wird.|II|PT|
-|II_ESN_02|Prüfung, ob nach einem Aufruf der Funktionalität zur Aus-<br>gabe der Seriennummergenau eineSeriennummer2zurück-<br>gegeben wird.<br>Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermel-<br>dung beendet wird.|II|PT|
-|II_ESN_03|Prüfung, ob nach einem Aufruf der Funktionalität zur Aus-<br>gabe der Seriennummern derHashwert, der die Seriennum-<br>mer2repräsentiert,korrektist.<br>Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermel-<br>dung beendet wird.|II|PT|
-|II_ESN_04|Prüfung, ob die Fehlermeldung ErrorExportSerialNumbers-<br>Failed ausgelöst wird, wenn die Funktionalität zur Ausgabe<br>der Seriennummern die zu exportierende Seriennummer2<br>nicht ausgeben kann.|II|NT|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_ERR_12_Template</td><td>Prüfung, ob die Funktionalitäten aus Tabelle 97 beendet werden und je die Fehlermeldung ErrorRetrieveLogMessageFailed ausgeben, wenn die Antwort des Sicherheitsmoduls nicht empfangen wird.Es werden Parameter in der Form übergeben, dass die Funktionalitäten ohne Fehlermeldung beendet werden würden, wenn die Antwort des Sicherheitsmoduls empfangen worden wäre.</td><td>Siehe Tabelle 97</td><td>NT</td></tr><tr><td>II_ERR_13_Template</td><td>Prüfung, ob die Funktionalitäten aus Tabelle 97 beendet werden und je die Fehlermeldung ErrorStoringLogMessageFailed ausgeben, wenn eine Log-Nachricht nicht auf dem Speicher abgelegt werden kann.Es werden Parameter in der Form übergeben, dass die Funktionalitäten ohne Fehlermeldung beendet werden würden, wenn die Log-Nachricht auf dem Speicher abgelegt werden könnte.</td><td>Siehe Tabelle 97</td><td>NT</td></tr><tr><td>II_ERR_14_Template</td><td>Prüfung, ob die Funktionalitäten aus Tabelle 99 beendet werden und je die Fehlermeldung Error-SecureElementPartsDisconnected ausgeben, wenn logische oder physische Teile des Sicherheitsmoduls nicht mehr verbunden sind.Es werden Parameter in der Form übergeben, dass die Funktionalitäten ohne Fehlermeldung beendet werden würden, wenn alle logischen und physischen Teile des Sicherheitsmoduls verbunden wären.</td><td>Siehe Tabelle 99</td><td>NT</td></tr><tr><td>II_ERR_15_Template</td><td>Prüfung, ob die Funktionalitäten aus Tabelle 100 beendet werden und je die Fehlermeldung ErrorStorageMediumDisconnected ausgeben, wenn der fernverbundene Speicher nicht mehr verbunden ist.Es werden Parameter in der Form übergeben, dass die Funktionalitäten ohne Fehlermeldung beendet werden würden, wenn der fernverbundene Speicher verbunden wäre.</td><td>Siehe Tabelle 100</td><td>NT</td></tr></table>
 
+<!-- page: 109 -->
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_ERR_16_Template</td><td>Prüfung, ob die Funktionalitäten aus Tabelle 101 beendet werden und je die Fehlermeldung ErrorStorageMemoryFull ausgeben, wenn die aktuell nicht verwendete Speicherkapazität nicht ausreicht, um die abzulegenden Daten zu speichern.Es werden Parameter in der Form übergeben, dass die Funktionalitäten ohne Fehlermeldung beendet werden würden, wenn die aktuell nicht verwendete Speicherkapazität ausreichen würde, um die abzulegenden Daten zu speichern.</td><td>Siehe Tabelle 101</td><td>NT</td></tr><tr><td>II_ERR_17_Template</td><td>Prüfung, ob die Funktionalitäten aus Tabelle 102 beendet werden und je die Fehlermeldung ErrorStorageMemoryFull ausgeben, wenn die aktuell nicht verwendete Speicherkapazität nicht ausreicht, um die abzulegenden Daten zu speichern.Es werden Parameter in der Form übergeben, dass die Funktionalitäten ohne Fehlermeldung beendet werden würden, wenn die aktuell nicht verwendete Speicherkapazität ausreichen würde, um die abzulegenden Daten zu speichern.Es werden die Funktionalitäten getestet, bei denen die Fehlermeldung erst nach der regulären Ausführung der der Funktionalität ausgelöst wird.</td><td>Siehe Tabelle 102</td><td>NT</td></tr></table>
 
-Tabelle 67: Testfälle für die Einbindungsschnittstelle Ausgabe der Seriennummern 
+Tabelle 90: Testfälle für Allgemeine Fehlermeldungen von Funktionen
 
-## 6.3.1.24 Prüfungen zum aktuellen Stand der Signaturzähler (II_CSC) 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zum Erstellen oder Ändern der Beschreibung der TSE.</td><td>II</td></tr><tr><td>_B</td><td>zum Auslesen der Beschreibung der TSE.</td><td>II</td></tr><tr><td>_C</td><td>zur Auslösung eines Selbsttests.</td><td>II</td></tr><tr><td>_D</td><td>zur Installation von Updates für die TSE.</td><td>II_UPDATEDEVICE</td></tr><tr><td>_E</td><td>zur Außerbetriebnahme des Sicherheitsmoduls der TSE.</td><td>II</td></tr><tr><td>_F</td><td>zur Ausgabe der Gesamtkapazität des Speichermediums.</td><td>II_TOTALMEMORY</td></tr><tr><td>_G</td><td>zur Ausgabe der aktuell verwendeten Speicherkapazität.</td><td>II_USEDMEMORY</td></tr><tr><td>_H</td><td>zur Ausgabe der aktuell nicht verwendeten Speicherkapazität.</td><td>II_FREEMEMORY</td></tr><tr><td>_I</td><td>zur Ausgabe von Zustandsdaten der TSE.</td><td>II_DEVICEHEALTH</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_CSC_01|Prüfung, ob die Funktionalität zur Ausgabe des aktuellen<br>Stands des Signaturzählers den aktuellen Stand der Signa-<br>turzähler ausgibt. Zusätzlich erfolgen Prüfungen, ob die Aus-<br>führung ohne Fehlermeldung beendet wird und ob das rich-<br>tige Format für den Rückgabeparameter verwendet wird.|II|PT|
-|II_CSC_02|Prüfung, ob die Funktionalität zur Ausgabe des aktuellen<br>Stands des Signaturzählers die Fehlermeldung ErrorGetCur-<br>rentSignatureCounterFailed ausgibt, wenn der aktuelle<br>Stand des Signaturzählers nicht festgestellt werden kann.|II|NT|
+<!-- page: 110 -->
 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_J</td><td>zur Ausgabe von Versionsinformationen über die TSE.</td><td>II_GETVERSIONS</td></tr><tr><td>_K</td><td>zur Ausgabe des Datums ab dem die Technische Sicherheitseinrichtung planmäßig nicht mehr zur Sicherung von Transaktionen verwendet werden kann.</td><td>II_ENDOFUSAGEDATE</td></tr><tr><td>_L</td><td>zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.</td><td>II_UPDATETIME</td></tr><tr><td>_M</td><td>zur Ausgabe der Möglichkeit über die Schnittstelle die Zeit zu stellen.</td><td>II</td></tr><tr><td>_N</td><td>für den Export aller Log-Nachrichten, zur Verifikation benötigten Zertifikate und Zusatzdateien.</td><td>II</td></tr><tr><td>_O</td><td>zur Ausgabe der Zertifikate der Zertifikatskette.</td><td>II</td></tr><tr><td>_P</td><td>zum Löschen der Log-Nachrichten.</td><td>II_DELETELOGS</td></tr><tr><td>_Q</td><td>zur Ausgabe der Seriennummern.</td><td>II</td></tr><tr><td>_R</td><td>zur Ausgabe des aktuellen Stands des Signaturzählers.</td><td>II</td></tr><tr><td>_S</td><td>zur Wiedereinspielung von Backups von Log-Nachrichten.</td><td>II_RESTOREBACKUP</td></tr><tr><td>_T</td><td>zur Ausgabe der zuletzt erzeugten Log-Nachricht.</td><td>II</td></tr><tr><td>_U</td><td>zur Registrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_V</td><td>zur Deregistrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_W</td><td>für das Starten einer Transaktion.</td><td>II</td></tr><tr><td>_X</td><td>für die Aktualisierung der Transaktion.</td><td>II</td></tr><tr><td>_Y</td><td>zum Beenden einer Transaktion.</td><td>II</td></tr><tr><td>_Z</td><td>zum Export von Transaktions-Log-Nachrichten mit Filter-Funktion sowie der zur Verifikation benötigten Zertifikate und Zusatzdateien.</td><td>II_EXPORTFILTERED</td></tr><tr><td>_AA</td><td>zur Ausgabe der möglichen Varianten, wie Updates für Transaktionen durchgeführt werden können.</td><td>II</td></tr><tr><td>_AB</td><td>zur Ausgabe der Anzahl von Aufzeichnungssystemen, die aktuell an nicht beendeten Transaktionen beteiligt sind.</td><td>II_CURNOCLIENTS</td></tr><tr><td>_AC</td><td>zur Ausgabe der maximalen Anzahl von Aufzeichnungssystemen, die gleichzeitig Transaktionen protokollieren können.</td><td>II_MAXNOCLIENTS</td></tr><tr><td>_AD</td><td>zur Ausgabe der aktuell registrierten Aufzeichnungssysteme.</td><td>II_REGISTEREDCLIENTS</td></tr></table>
 
+<!-- page: 111 -->
 
-2 Der Begriff Seriennummer bezeichnet in diesem Zusammenhang den Hashwert über den öffentlichen Schlüssel, der zur Verifikation von Log-Nachrichten notwendig ist. 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_AE</td><td>zur Ausgabe der Anzahl von offenen Transaktionen.</td><td>II_CURNOTRANSACTIONS</td></tr><tr><td>_AF</td><td>zur Ausgabe der maximalen Anzahl von offenen Transaktionen, die gleichzeitig von der Technischen Sicherheitseinrichtung verwaltet werden können.</td><td>II_MAXNOTRANSACTIONS</td></tr><tr><td>_AG</td><td>zur Ausgabe des Stadiums in welchem sich eine Transaktion befindet.</td><td>II_TRANSACTIONSTATE</td></tr><tr><td>_AH</td><td>zur Ausgabe der Transaktionsnummern aller nicht beendeten Transaktionen.</td><td>II_OPENTRANSACTIONS</td></tr><tr><td>_AI</td><td>zur Ausgabe des aktuellen Stands des Transaktionszählers.</td><td>II</td></tr><tr><td>_AJ</td><td>zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nachricht.</td><td>II_LASTTRANSLOG</td></tr><tr><td>_AK</td><td>zur Unterbindung der Aufzeichnung von Transaktionen.</td><td>II_LOCKTRANSLOGGING</td></tr><tr><td>_AL</td><td>zur Ermöglichung der Aufzeichnung von Transaktionen nach einer vorherigen Unterbindung selbiger.</td><td>II_UNLOCKTRANSLOGGING</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 91: Auf Testfall II_ERR_01_Template anzuwendende Verfeinerungen
 
-73 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zum Erstellen oder Ändern der Beschreibung der TSE.</td><td>II</td></tr><tr><td>_B</td><td>zur Installation von Updates für die TSE.</td><td>II_UPDATEDEVICE</td></tr><tr><td>_C</td><td>zur Außerbetriebnahme des Sicherheitsmoduls der TSE.</td><td>II</td></tr><tr><td>_D</td><td>zur Ausgabe der aktuell im Krypto-Kern gestellten Zeit.</td><td>II_CURRENTTIME</td></tr><tr><td>_E</td><td>zum Löschen der Log-Nachrichten.</td><td>II_DELETELOGS</td></tr><tr><td>_F</td><td>zur Registrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_G</td><td>zur Deregistrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_H</td><td>für das Starten einer Transaktion.</td><td>II</td></tr><tr><td>_I</td><td>für die Aktualisierung der Transaktion.</td><td>II</td></tr><tr><td>_J</td><td>zum Beenden einer Transaktion.</td><td>II</td></tr><tr><td>_K</td><td>zur Unterbindung der Aufzeichnung von Transaktionen.</td><td>II_LOCKTRANSLOGGING</td></tr><tr><td>_L</td><td>zur Ermöglichung der Aufzeichnung von Transaktionen nach einer vorherigen Unterbindung selbiger.</td><td>II_UNLOCKTRANSLOGGING</td></tr></table>
 
-6 Module 
+<!-- page: 112 -->
 
-Tabelle 68: Testfälle für die Einbindungsschnittstelle Ausgabe des aktuellen Stands des Signaturzählers 
+Tabelle 92: Auf Testfälle II_ERR_02_Template und II_ERR_03_Template anzuwendende Verfeinerungen
 
-## 6.3.1.25 Wiederherstellung durch ein Backup (II_RFB) 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zur Initialisierung der TSE.</td><td>II</td></tr><tr><td>_B</td><td>zum Erstellen oder Ändern der Beschreibung der TSE.</td><td>II</td></tr><tr><td>_C</td><td>zur Auslösung eines Selbsttests.</td><td>II</td></tr><tr><td>_D</td><td>zur Installation von Updates für die TSE.</td><td>II_UPDATEDEVICE</td></tr><tr><td>_E</td><td>zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.</td><td>II_UPDATETIME</td></tr><tr><td>_F</td><td>zur Registrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_G</td><td>zur Deregistrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_H</td><td>für das Starten einer Transaktion.</td><td>II</td></tr><tr><td>_I</td><td>für die Aktualisierung der Transaktion.</td><td>II</td></tr><tr><td>_J</td><td>zum Beenden einer Transaktion.</td><td>II</td></tr><tr><td>_K</td><td>zur Unterbindung der Aufzeichnung von Transaktionen.</td><td>II_LOCKTRANSLOGGING</td></tr><tr><td>_L</td><td>zur Ermöglichung der Aufzeichnung von Transaktionen nach einer vorherigen Unterbindung selbiger.</td><td>II_UNLOCKTRANSLOGGING</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_RFB_01|Prüfung, ob nach einem Aufruf der Funktionalität zur Wie-<br>dereinspielung von Backups von Log-Nachrichten die Daten<br>aus dem übergebenen TAR-Container nach den vorgegebe-<br>nen Regeln wiederhergestellt werden.<br>Der TAR-Containerenthält keineLog-Nachrichten, zu de-<br>nen bereits Log-Nachrichten mit gleichem Dateinamen im<br>Speichermedium gespeichert sind.<br>Der TAR-Containerenthält keineZertifikate, zu denen be-<br>reits Zertifikate mit gleichem Dateinamen in der TSE ver-<br>waltet werden.<br>Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermel-<br>dung beendet wird.|II_RESTOREBACKUP|PT|
-|II_RFB_02|Prüfung, ob nach einem Aufruf der Funktionalität zur Wie-<br>dereinspielung von Backups von Log-Nachrichten die Daten<br>aus dem übergebenen TAR-Container nach den vorgegebe-<br>nen Regeln wiederhergestellt werden.<br>Der TAR-ContainerenthältLog-Nachrichten, zu denen be-<br>reits Log-Nachrichten mit gleichem Dateinamen im Spei-<br>chermedium gespeichert sind.<br>Das BackupenthältZertifikate, zu denen bereits Zertifikate<br>mit gleichem Dateinamen in der TSE verwaltet werden.<br>Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermel-<br>dung beendet wird.|II_RESTOREBACKUP|PT|
-|II_RFB_03|Prüfung, ob nach einem Aufruf der Funktionalität zur Wie-<br>dereinspielung von Backups von Log-Nachrichten bei einer<br>fehlenden Verbindung von der Einbindungsschnittstelle<br>zum Speichermedium eine gültige Fehlermeldung er-<br>folgt.|II_RESTOREBACKUP<br>STORAGE_REMOTE|NT|
-|II_RFB_04|Prüfung, ob die Funktionalität zur Wiedereinspielung von<br>Backups von Log-Nachrichten die Fehlermeldung ErrorRes-<br>toreFailed auslöst, wenn die übergebenenLog-Nachrichten<br>nicht fehlerfrei gespeichertwerden können.|II_RESTOREBACKUP|NT|
-|II_RFB_05|Prüfung, ob die Funktionalität zur Wiedereinspielung von<br>Backups von Log-Nachrichten die Fehlermeldung ErrorRes-<br>toreFailed auslöst, wenn die übergebenenZertifikate nicht<br>fehlerfrei gespeichertwerden können.|II_RESTOREBACKUP|NT|
+Tabelle 93: Auf Testfall II_ERR_04_Template anzuwendende Verfeinerungen
 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zur Authentifizierung von Nutzern.</td><td>II</td></tr><tr><td>_B</td><td>zum Abmelden von Nutzern.</td><td>II</td></tr><tr><td>_C</td><td>zum Entsperren der PIN eines autorisierten Nutzers.</td><td>II</td></tr><tr><td>_D</td><td>zur Initialisierung der TSE.</td><td>II</td></tr><tr><td>_E</td><td>zum Erstellen oder Ändern der Beschreibung der TSE.</td><td>II</td></tr><tr><td>_F</td><td>zur Auslösung eines Selbsttests.</td><td>II</td></tr><tr><td>_G</td><td>zur Installation von Updates für die TSE.</td><td>II_UPDATEDEVICE</td></tr><tr><td>_H</td><td>zur Außerbetriebnahme des Sicherheitsmoduls der TSE.</td><td>II</td></tr><tr><td>_I</td><td>zur Ausgabe von Versionsinformationen über die TSE.</td><td>II_GETVERSIONS</td></tr></table>
 
+<!-- page: 113 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_J</td><td>zur Ausgabe des Datums ab dem die Technische Sicherheitseinrichtung planmäßig nicht mehr zur Sicherung von Transaktionen verwendet werden kann.</td><td>II_ENDOFUSAGEDATE</td></tr><tr><td>_K</td><td>zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.</td><td>II_UPDATETIME</td></tr><tr><td>_L</td><td>zur Ausgabe der Möglichkeit über die Schnittstelle die Zeit zu stellen.</td><td>II</td></tr><tr><td>_M</td><td>zur Ausgabe der aktuell im Krypto-Kern gestellten Zeit.</td><td>II_CURRENTTIME</td></tr><tr><td>_N</td><td>zum Löschen der Log-Nachrichten.</td><td>II_DELETELOGS</td></tr><tr><td>_O</td><td>zur Ausgabe des aktuellen Stands des Signaturzählers.</td><td>II</td></tr><tr><td>_P</td><td>zur Ausgabe der zuletzt erzeugten Log-Nachricht.</td><td>II</td></tr><tr><td>_Q</td><td>zur Registrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_R</td><td>zur Deregistrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_S</td><td>für das Starten einer Transaktion.</td><td>II</td></tr><tr><td>_T</td><td>für die Aktualisierung der Transaktion.</td><td>II</td></tr><tr><td>_U</td><td>zum Beenden einer Transaktion.</td><td>II</td></tr><tr><td>_V</td><td>zur Ausgabe der möglichen Varianten, wie Updates für Transaktionen durchgeführt werden können.</td><td>II</td></tr><tr><td>_W</td><td>zur Ausgabe der Anzahl von Aufzeichnungssystemen, die aktuell an nicht beendeten Transaktionen beteiligt sind.</td><td>II_CURNOCLIENTS</td></tr><tr><td>_X</td><td>zur Ausgabe der maximalen Anzahl von Aufzeichnungssystemen, die gleichzeitig Transaktionen protokollieren können.</td><td>II_MAXNOCLIENTS</td></tr><tr><td>_Y</td><td>zur Ausgabe der aktuell registrierten Aufzeichnungssysteme.</td><td>II_REGISTEREDCLIENTS</td></tr><tr><td>_Z</td><td>zur Ausgabe der Anzahl von offenen Transaktionen.</td><td>II_CURNOTRANSACTIONS</td></tr><tr><td>_AA</td><td>zur Ausgabe der maximalen Anzahl von offenen Transaktionen, die gleichzeitig von der Technischen Sicherheitseinrichtung verwaltet werden können.</td><td>II_MAXNOTRANSACTIONS</td></tr><tr><td>_AB</td><td>zur Ausgabe des Stadiums in welchem sich eine Transaktion befindet.</td><td>II_TRANSACTIONSTATE</td></tr><tr><td>_AC</td><td>zur Ausgabe der Transaktionsnummern aller nicht beendeten Transaktionen.</td><td>II_OPENTRANSACTIONS</td></tr></table>
 
-74 
+<!-- page: 114 -->
 
-6 Module 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_AD</td><td>zur Ausgabe des aktuellen Stands des Transaktionszählers.</td><td>II</td></tr><tr><td>_AE</td><td>zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nachricht.</td><td>II_LASTTRANSLOG</td></tr><tr><td>_AF</td><td>zur Unterbindung der Aufzeichnung von Transaktionen.</td><td>II_LOCKTRANSLOGGING</td></tr><tr><td>_AG</td><td>zur Ermöglichung der Aufzeichnung von Transaktionen nach einer vorherigen Unterbindung selbiger.</td><td>II_UNLOCKTRANSLOG-GING</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_RFB_06|Prüfung, ob die Funktionalität zur Wiedereinspielung von<br>Backups von Log-Nachrichten bei Übergabe von Log-Nach-<br>richten, die nicht von dieser TSE erstellt wurden, den Import<br>der Log-Nachrichten ablehnt, die Fehlermeldung ErrorRes-<br>toreFailed auslöst und die Ausführung beendet.|II_RESTOREBACKUP||
+Tabelle 94: Auf Testfall II_ERR_05_Template anzuwendende Verfeinerungen
 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zur Authentifizierung von Nutzern.</td><td>II</td></tr><tr><td>_B</td><td>zum Entsperren der PIN eines autorisierten Nutzers.</td><td>II</td></tr><tr><td>_C</td><td>zum Erstellen oder Ändern der Beschreibung der TSE.</td><td>II</td></tr><tr><td>_D</td><td>zur Installation von Updates für die TSE.</td><td>II_UPDATEDEVICE</td></tr><tr><td>_E</td><td>zur Wiedereinspielung von Backups von Log-Nachrichten.</td><td>II_RESTOREBACKUP</td></tr><tr><td>_F</td><td>zur Registrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_G</td><td>zur Deregistrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_H</td><td>für das Starten einer Transaktion.</td><td>II</td></tr><tr><td>_I</td><td>für die Aktualisierung der Transaktion.</td><td>II</td></tr><tr><td>_J</td><td>zum Beenden einer Transaktion.</td><td>II</td></tr><tr><td>_K</td><td>zum Export von Transaktions-Log-Nachrichten mit Filter-Funktion sowie der zur Verifikation benötigten Zertifikate und Zusatzdateien.</td><td>II_EXPORTFILTERED</td></tr></table>
 
+Tabelle 95: Auf Testfall II_ERR_06_Template anzuwendende Verfeinerungen
 
-Tabelle 69: Testfälle für die Einbindungsschnittstelle Wiedereinspielung von Backups von Log-Nachrichten 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zur Authentifizierung von Nutzern.</td><td>II</td></tr><tr><td>_B</td><td>zum Entsperren der PIN eines autorisierten Nutzers.</td><td>II</td></tr><tr><td>_C</td><td>zum Erstellen oder Ändern der Beschreibung der TSE.</td><td>II</td></tr><tr><td>_D</td><td>zum Auslesen der Beschreibung der TSE.</td><td>II</td></tr></table>
 
-## 6.3.1.26 Lesen der letzten Log-Nachricht (II_GLL) 
+<!-- page: 115 -->
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_GLL_01|Prüfung, ob die Funktionalität zur Ausgabe der zuletzt er-<br>zeugten Log-Nachricht die zuletzt erstellte Log-Nachricht<br>und einen korrekten Namen diese Log-Nachricht ausgibt. Zu-<br>sätzlich erfolgt eine Prüfung, ob die Ausführung ohne Fehler-<br>meldung beendet wird.<br>Das Sicherheitsmodul der Technischen Sicherheitseinrich-<br>tung kann Daten des Vorgangs bei Aktualisierungen einer<br>Transaktionnichtaggregieren.|II<br>SM_NOAGG|PT|
-|II_GLL_02|Prüfung, ob die Funktionalität zur Ausgabe der zuletzt er-<br>zeugten Log-Nachricht die zuletzt erstellte Log-Nachricht<br>und einen korrekten Namen diese Log-Nachricht ausgibt. Zu-<br>sätzlich erfolgt eine Prüfung, ob die Ausführung ohne Fehler-<br>meldung beendet wird.<br>Das Sicherheitsmodul der Technischen Sicherheitseinrich-<br>tung kann Daten des Vorgangs bei Aktualisierungen einer<br>Transaktionaggregieren.|II<br>SM_AGG|PT|
-|II_GLL_03|Prüfung, ob die Funktionalität zur Ausgabe der zuletzt er-<br>zeugten Log-Nachricht die Fehlermeldung ErrorReadingLog-<br>Message auslöst, wenn die zuletzt erstellte Log-Nachricht<br>nicht ausgegeben werden kann.|II|NT|
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_E</td><td>zur Auslösung eines Selbsttests.</td><td>II</td></tr><tr><td>_F</td><td>zur Installation von Updates für die TSE.</td><td>II_UPDATEDEVICE</td></tr><tr><td>_G</td><td>zur Ausgabe der Gesamtkapazität des Speichermediums.</td><td>II_TOTALMEMORY</td></tr><tr><td>_H</td><td>zur Ausgabe der aktuell verwendeten Speicherkapazität.</td><td>II_USEDMEMORY</td></tr><tr><td>_I</td><td>zur Ausgabe der aktuell nicht verwendeten Speicherkapazität.</td><td>II_FREEMEMORY</td></tr><tr><td>_J</td><td>zur Ausgabe von Zustandsdaten der TSE.</td><td>II_DEVICEHEALTH</td></tr><tr><td>_K</td><td>zur Ausgabe von Versionsinformationen über die TSE.</td><td>II_GETVERSIONS</td></tr><tr><td>_L</td><td>zur Ausgabe des Datums ab dem die Technische Sicherheitseinrichtung planmäßig nicht mehr zur Sicherung von Transaktionen verwendet werden kann.</td><td>II_ENDOFUSAGEDATE</td></tr><tr><td>_M</td><td>zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.</td><td>II_UPDATETIME</td></tr><tr><td>_N</td><td>zur Ausgabe der Möglichkeit über die Schnittstelle die Zeit zu stellen.</td><td>II</td></tr><tr><td>_O</td><td>zur Ausgabe der aktuell im Krypto-Kern gestellten Zeit.</td><td>II_CURRENTTIME</td></tr><tr><td>_P</td><td>für den Export aller Log-Nachrichten, zur Verifikation benötigten Zertifikate und Zusatzdateien.</td><td>II</td></tr><tr><td>_Q</td><td>zur Ausgabe der Zertifikate der Zertifikatskette.</td><td>II</td></tr><tr><td>_R</td><td>zur Ausgabe der Seriennummern.</td><td>II</td></tr><tr><td>_S</td><td>zur Ausgabe des aktuellen Stands des Signaturzählers.</td><td>II</td></tr><tr><td>_T</td><td>zur Wiedereinspielung von Backups von Log-Nachrichten.</td><td>II_RESTOREBACKUP</td></tr><tr><td>_U</td><td>zur Ausgabe der zuletzt erzeugten Log-Nachricht.</td><td>II</td></tr><tr><td>_V</td><td>zur Registrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_W</td><td>zur Deregistrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_X</td><td>für das Starten einer Transaktion.</td><td>II</td></tr><tr><td>_Y</td><td>für die Aktualisierung der Transaktion.</td><td>II</td></tr><tr><td>_Z</td><td>zum Beenden einer Transaktion.</td><td>II</td></tr></table>
 
+<!-- page: 116 -->
 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_AA</td><td>zum Export von Transaktions-Log-Nachrichten mit Filter-Funktion sowie der zur Verifikation benötigten Zertifikate und Zusatzdateien.</td><td>II_EXPORTFILTERED</td></tr><tr><td>_AB</td><td>zur Ausgabe der möglichen Varianten, wie Updates für Transaktionen durchgeführt werden können.</td><td>II</td></tr><tr><td>_AC</td><td>zur Ausgabe der Anzahl von Aufzeichnungssystemen, die aktuell an nicht beendeten Transaktionen beteiligt sind.</td><td>II_CURNOCLIENTS</td></tr><tr><td>_AD</td><td>zur Ausgabe der maximalen Anzahl von Aufzeichnungssystemen, die gleichzeitig Transaktionen protokollieren können.</td><td>II_MAXNOCLIENTS</td></tr><tr><td>_AE</td><td>zur Ausgabe der aktuell registrierten Aufzeichnungssysteme.</td><td>II_REGISTEREDCLIENTS</td></tr><tr><td>_AF</td><td>zur Ausgabe der Anzahl von offenen Transaktionen.</td><td>II_CURNOTRANSACTIONS</td></tr><tr><td>_AG</td><td>zur Ausgabe der maximalen Anzahl von offenen Transaktionen, die gleichzeitig von der Technischen Sicherheitseinrichtung verwaltet werden können.</td><td>II_MAXNOTRANSACTIONS</td></tr><tr><td>_AH</td><td>zur Ausgabe des Stadiums in welchem sich eine Transaktion befindet.</td><td>II_TRANSACTIONSTATE</td></tr><tr><td>_AI</td><td>zur Ausgabe der Transaktionsnummern aller nicht beendeten Transaktionen.</td><td>II_OPENTRANSACTIONS</td></tr><tr><td>_AJ</td><td>zur Ausgabe des aktuellen Stands des Transaktionszählers.</td><td>II</td></tr><tr><td>_AK</td><td>zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nachricht.</td><td>II_LASTTRANSLOG</td></tr></table>
 
-Tabelle 70: Testfälle für die Einbindungsschnittstelle Ausgabe der zuletzt erzeugten Log-Nachricht 
+Tabelle 96: Auf Testfall II_ERR_07_Template anzuwendende Verfeinerungen
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zur Authentifizierung von Nutzern.</td><td>II</td></tr><tr><td>_B</td><td>zum Abmelden von Nutzern.</td><td>II</td></tr><tr><td>_C</td><td>zum Entsperren der PIN eines autorisierten Nutzers.</td><td>II</td></tr><tr><td>_D</td><td>zur Initialisierung der TSE.</td><td>II</td></tr><tr><td>_E</td><td>zum Erstellen oder Ändern der Beschreibung der TSE.</td><td>II</td></tr><tr><td>_F</td><td>zur Auslösung eines Selbsttests.</td><td>II</td></tr></table>
 
-75 
+<!-- page: 117 -->
 
-6 Module 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_G</td><td>zur Installation von Updates für die TSE.</td><td>II_UPDATEDDEVICE</td></tr><tr><td>_H</td><td>zur Außerbetriebnahme des Sicherheitsmoduls der TSE.</td><td>II</td></tr><tr><td>_I</td><td>zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.</td><td>II_UPDATETIME</td></tr><tr><td>_J</td><td>zum Löschen der Log-Nachrichten.</td><td>II_DELETELOGS</td></tr><tr><td>_K</td><td>zur Registrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_L</td><td>zur Deregistrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_M</td><td>für das Starten einer Transaktion.</td><td>II</td></tr><tr><td>_N</td><td>für die Aktualisierung der Transaktion.</td><td>II</td></tr><tr><td>_O</td><td>zum Beenden einer Transaktion.</td><td>II</td></tr><tr><td>_P</td><td>zur Unterbindung der Aufzeichnung von Transaktionen.</td><td>II_LOCKTRANSLOGGING</td></tr><tr><td>_Q</td><td>zur Ermöglichung der Aufzeichnung von Transaktionen nach einer vorherigen Unterbindung selbiger.</td><td>II_UNLOCKTRANSLOGGING</td></tr></table>
 
-## 6.3.1.27 Registrieren von Aufzeichnungssystemen (II_REC) 
+Tabelle 97: Auf Testfälle II_ERR_08_Template, II_ERR_09_Template, II_ERR_11_Template, II_ERR_12_Template und II_ERR_13_Template anzuwendende Verfeinerungen
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_REC_01|Prüfung, ob es nach Ausführung der Funktionalität zur Re-<br>gistrierung von Aufzeichnungssystemen möglich ist, die<br>Funktionalitäten für das Starten, für die Aktualisierung und<br>für die Beendigung von Transaktion mit einer speziellen Se-<br>riennummer eines Aufzeichnungssystems auszuführen. Zu-<br>sätzlich erfolgt eine Prüfung der erstellten Log-Nachricht<br>und, ob die Ausführung ohne Fehlermeldung beendet wird.|II|PT|
-|II_REC_02|Prüfung, ob die Funktionalität zur Registrierung von Auf-<br>zeichnungssystemenalle zugelassenen Zeichenals Serien-<br>nummer eines Aufzeichnungssystems akzeptiert. Zusätzlich<br>erfolgt eine Prüfung der erstellten Log-Nachricht und, ob die<br>Ausführung ohne Fehlermeldung beendet wird.|II|PT|
-|II_REC_03|Prüfung, ob die Funktionalität zur Registrierung von Auf-<br>zeichnungssystemen beendet wird und die Fehlermeldung<br>ErrorClientLimitReached ausgelöst wird, wenn diemaximale<br>Anzahl an Aufzeichnungssystemen bereits registriertist.|LIMITED_CLI-<br>ENTS_TRACKED|NT|
-|II_REC_04|Prüfung, ob die Funktionalität zur Registrierung von Auf-<br>zeichnungssystemen beendet wird und die Fehlermeldung<br>ErrorInvalidClientIdCharacter ausgelöst wird, wenn die über-<br>gebene Seriennummer eines Aufzeichnungssystemsungül-<br>tige Zeichenenthält.|II|NT|
-|II_REC_05|Prüfung, ob die Funktionalität zur Registrierung von Auf-<br>zeichnungssystemen beendet wird und die Fehlermeldung<br>ErrorClientAlreadyRegistered ausgelöst wird, wenn die über-<br>gebene Seriennummer eines Aufzeichnungssystemsbereits<br>registriertist.|II|NT|
-|II_REC_06|Prüfung, ob die Funktionalität zur Registrierung von Auf-<br>zeichnungssystemen beendet wird und die Fehlermeldung<br>ErrorRegisterClientFailed ausgelöst wird, wenndas Auf-<br>zeichnungssystem nicht registriert werden kann.|II|NT|
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zur Installation von Updates für die TSE.</td><td>II_NO_UPDATEDEVICE</td></tr><tr><td>_B</td><td>zur Ausgabe der Gesamtkapazität des Speichermediums.</td><td>II_NO_TOTALMEMORY</td></tr><tr><td>_C</td><td>zur Ausgabe der aktuell verwendeten Speicherkapazität.</td><td>II_NO_USEDMEMORY</td></tr><tr><td>_D</td><td>zur Ausgabe der aktuell nicht verwendeten Speicherkapazität.</td><td>II_NO_FREEMEMORY</td></tr><tr><td>_E</td><td>zur Ausgabe von Zustandsdaten der TSE.</td><td>II_NO_DEVICEHEALTH</td></tr><tr><td>_F</td><td>zur Ausgabe von Versionsinformationen über die TSE.</td><td>II_NO_GETVERSIONS</td></tr><tr><td>_G</td><td>zur Ausgabe des Datums ab dem die Technische Sicherheits-einrichtung planmäßig nicht mehr zur Sicherung von Trans-aktionen verwendet werden kann.</td><td>II_NO_ENDOFUSAGEDATE</td></tr><tr><td>_H</td><td>zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.</td><td>II_NO_UPDATETIME</td></tr><tr><td>_I</td><td>zur Ausgabe der aktuell im Krypto-Kern gestellten Zeit.</td><td>II_NO_CURRENTTIME</td></tr><tr><td>_J</td><td>zum Löschen der Log-Nachrichten.</td><td>II_NO_DELETELOGS</td></tr></table>
 
+<!-- page: 118 -->
 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_K</td><td>zur Wiedereinspielung von Backups von Log-Nachrichten.</td><td>II_NO_RESTOREBACKUP</td></tr><tr><td>_L</td><td>zum Export von Transaktions-Log-Nachrichten mit Filter-Funktion sowie der zur Verifikation benötigten Zertifikate und Zusatzdateien.</td><td>II_NO_EXPORTFILTERED</td></tr><tr><td>_M</td><td>zur Ausgabe der Anzahl von Aufzeichnungssystemen, die aktuell an nicht beendeten Transaktionen beteiligt sind.</td><td>II_NO_CURNOCLIENTS</td></tr><tr><td>_N</td><td>zur Ausgabe der maximalen Anzahl von Aufzeichnungssystemen, die gleichzeitig Transaktionen protokollieren können.</td><td>II_NO_MAXNOCLIENTS</td></tr><tr><td>_O</td><td>zur Ausgabe der aktuell registrierten Aufzeichnungssysteme.</td><td>II_NO_REGISTEREDCLI-ENTS</td></tr><tr><td>_P</td><td>zur Ausgabe der Anzahl von offenen Transaktionen.</td><td>II_NO_CURNOTRANSAC-TIONS</td></tr><tr><td>_Q</td><td>zur Ausgabe der maximalen Anzahl von offenen Transaktionen, die gleichzeitig von der Technischen Sicherheitseinrichtung verwaltet werden können.</td><td>II_NO_MAXNOTRANSAC-TIONS</td></tr><tr><td>_R</td><td>zur Ausgabe des Stadiums in welchem sich eine Transaktion befindet.</td><td>II_NO_TRANSACTIONSTATE</td></tr><tr><td>_S</td><td>zur Ausgabe der Transaktionsnummern aller nicht beende-ten Transaktionen.</td><td>II_NO_OPENTRANSAC-TIONS</td></tr><tr><td>_T</td><td>zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nach-richt.</td><td>II_NO_LASTTRANSLOG</td></tr><tr><td>_U</td><td>zur Unterbindung der Aufzeichnung von Transaktionen.</td><td>II_NO_LOCKTRANSLOG-GING</td></tr><tr><td>_V</td><td>zur Ermöglichung der Aufzeichnung von Transaktionen nach einer vorherigen Unterbindung selbiger.</td><td>II_NO_UNLOCK-TRANSLOGGING</td></tr></table>
 
-Tabelle 71: Testfälle für die Einbindungsschnittstelle Registrieren von Aufzeichnungssystemen 
+Tabelle 98: Auf Testfall II_ERR_10_Template anzuwendende Verfeinerungen
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zur Authentifizierung von Nutzern.</td><td>SM_REMOTE_COMPONENTS</td></tr></table>
 
-76 
+<!-- page: 119 -->
 
-6 Module 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_B</td><td>zum Abmelden von Nutzern.</td><td>SM_REMOTE_COMPONENTS</td></tr><tr><td>_C</td><td>zum Entsperren der PIN eines autorisierten Nutzers.</td><td>SM_REMOTE_COMPONENTS</td></tr><tr><td>_D</td><td>zur Initialisierung der TSE.</td><td>SM_REMOTE_COMPONENTS</td></tr><tr><td>_E</td><td>zum Erstellen oder Ändern der Beschreibung der TSE.</td><td>SM_REMOTE_COMPONENTS</td></tr><tr><td>_F</td><td>zur Auslösung eines Selbsttests.</td><td>SM_REMOTE_COMPONENTS</td></tr><tr><td>_G</td><td>zur Installation von Updates für die TSE.</td><td>SM_REMOTE_COMPONENTSII_UPDATEDEVICE</td></tr><tr><td>_H</td><td>zur Außerbetriebnahme des Sicherheitsmoduls der TSE.</td><td>SM_REMOTE_COMPONENTS</td></tr><tr><td>_I</td><td>zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.</td><td>SM_REMOTE_COMPONENTSII_UPDATETIME</td></tr><tr><td>_J</td><td>zum Löschen der Log-Nachrichten.</td><td>SM_REMOTE_COMPONENTSII_DELETELOGS</td></tr><tr><td>_K</td><td>zur Registrierung von Aufzeichnungssystemen.</td><td>SM_REMOTE_COMPONENTS</td></tr><tr><td>_L</td><td>zur Deregistrierung von Aufzeichnungssystemen.</td><td>SM_REMOTE_COMPONENTS</td></tr><tr><td>_M</td><td>für das Starten einer Transaktion.</td><td>SM_REMOTE_COMPONENTS</td></tr><tr><td>_N</td><td>für die Aktualisierung der Transaktion.</td><td>SM_REMOTE_COMPONENTS</td></tr><tr><td>_O</td><td>zum Beenden einer Transaktion.</td><td>SM_REMOTE_COMPONENTS</td></tr><tr><td>_P</td><td>zur Unterbindung der Aufzeichnung von Transaktionen.</td><td>SM_REMOTE_COMPONENTSII_LOCKTRANSLOGGING</td></tr></table>
 
-## 6.3.1.28 Deregistrieren von Aufzeichnungssystemen (II_DRC) 
+<!-- page: 120 -->
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_DRC_01|Prüfung, ob die Funktionalität zur Deregistrierung von Auf-<br>zeichnungssystemen es verhindert die Funktionalitäten für<br>das Starten, für die Aktualisierung und zum Beenden von<br>Transaktionen mit einer speziellen Seriennummer eines<br>Aufzeichnungssystems erfolgreich auszuführen.<br>Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht<br>und, ob die Ausführung ohne Fehlermeldung beendet wird.|II|PT|
-|II_DRC_02|Prüfung, ob die Funktionalität zur Deregistrierung von Auf-<br>zeichnungssystemen beendet wird und die Fehlermeldung<br>ErrorClientNotRegistered ausgelöst wird, wenn die überge-<br>bene Seriennummer eines Aufzeichnungssystemsnicht re-<br>gistriertist.|II|NT|
-|II_DRC_03|Prüfung, ob die Funktionalität zur Deregistrierung von Auf-<br>zeichnungssystemen beendet wird und die Fehlermeldung<br>ErrorDeregisterClientFailed ausgelöst wird, wenn die erfolg-<br>reiche Ausführung der Funktionalitäten für das Starten, für<br>die Aktualisierung und zum Beenden von Transaktion mit<br>der übergebenen Seriennummer eines Aufzeichnungssys-<br>temsnicht verhindert werden kann.|II|NT|
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_Q</td><td>zur Ermöglichung der Aufzeichnung von Transaktionen nach einer vorherigen Unterbindung selbiger.</td><td>SM_REMOTE_COMPONENTSII_UNLOCKTRANSLOG-GING</td></tr></table>
 
+Tabelle 99: Auf Testfall II_ERR_14_Template anzuwendende Verfeinerungen
 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zur Authentifizierung von Nutzern.</td><td>STORAGE_REMOTE</td></tr><tr><td>_B</td><td>zum Abmelden von Nutzern.</td><td>STORAGE_REMOTE</td></tr><tr><td>_C</td><td>zum Entsperren der PIN eines autorisierten Nutzers.</td><td>STORAGE_REMOTE</td></tr><tr><td>_D</td><td>zur Initialisierung der TSE.</td><td>STORAGE_REMOTE</td></tr><tr><td>_E</td><td>zum Erstellen oder Ändern der Beschreibung der TSE.</td><td>STORAGE_REMOTE</td></tr><tr><td>_F</td><td>zum Auslesen der Beschreibung der TSE.</td><td>STORAGE_REMOTE</td></tr><tr><td>_G</td><td>zur Auslösung eines Selbsttests.</td><td>STORAGE_REMOTE</td></tr><tr><td>_H</td><td>zur Installation von Updates für die TSE.</td><td>STORAGE_REMOTEII_UPDATEDEVICE</td></tr><tr><td>_I</td><td>zur Außerbetriebnahme des Sicherheitsmoduls der TSE.</td><td>STORAGE_REMOTE</td></tr><tr><td>_J</td><td>zur Ausgabe der Gesamtkapazität des Speichermediums.</td><td>STORAGE_REMOTEII_TOTALMEMORY</td></tr><tr><td>_K</td><td>zur Ausgabe der aktuell verwendeten Speicherkapazität.</td><td>STORAGE_REMOTEII_USEDMEMORY</td></tr><tr><td>_L</td><td>zur Ausgabe der aktuell nicht verwendeten Speicherkapazität.</td><td>STORAGE_REMOTEII_FREEMEMORY</td></tr><tr><td>_M</td><td>zur Ausgabe von Zustandsdaten der TSE.</td><td>STORAGE_REMOTEII_DEVICHEALTH</td></tr><tr><td>_N</td><td>zur Ausgabe von Versionsinformationen über die TSE.</td><td>STORAGE_REMOTEII_GETVERSIONS</td></tr><tr><td>_O</td><td>zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.</td><td>STORAGE_REMOTEII_UPDATETIME</td></tr><tr><td>_P</td><td>für den Export aller Log-Nachrichten, zur Verifikation benötigten Zertifikate und Zusatzdateien.</td><td>STORAGE_REMOTE</td></tr></table>
 
-Tabelle 72: Testfälle für die Einbindungsschnittstelle Deregistrierung von Aufzeichnungssystemen 
+<!-- page: 121 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_Q</td><td>zur Ausgabe der Zertifikate der Zertifikatskette.</td><td>STORAGE_REMOTE</td></tr><tr><td>_R</td><td>zum Löschen der Log-Nachrichten.</td><td>STORAGE_REMOTEII_DELETELOGS</td></tr><tr><td>_S</td><td>zur Ausgabe der Seriennummern.</td><td>STORAGE_REMOTE</td></tr><tr><td>_T</td><td>zur Wiedereinspielung von Backups von Log-Nachrichten.</td><td>STORAGE_REMOTEII_RESTOREBACKUP</td></tr><tr><td>_U</td><td>zur Ausgabe der zuletzt erzeugten Log-Nachricht.</td><td>STORAGE_REMOTE</td></tr><tr><td>_V</td><td>zur Registrierung von Aufzeichnungssystemen.</td><td>STORAGE_REMOTE</td></tr><tr><td>_W</td><td>zur Deregistrierung von Aufzeichnungssystemen.</td><td>STORAGE_REMOTE</td></tr><tr><td>_X</td><td>für das Starten einer Transaktion.</td><td>STORAGE_REMOTE</td></tr><tr><td>_Y</td><td>für die Aktualisierung der Transaktion.</td><td>STORAGE_REMOTE</td></tr><tr><td>_Z</td><td>zum Beenden einer Transaktion.</td><td>STORAGE_REMOTE</td></tr><tr><td>_AA</td><td>zum Export von Transaktions-Log-Nachrichten mit Filter-Funktion sowie der zur Verifikation benötigten Zertifikate und Zusatzdateien.</td><td>STORAGE_REMOTEII_EXPORTFILTERED</td></tr><tr><td>_AB</td><td>zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nachricht.</td><td>STORAGE_REMOTEII_LASTTRANSLOG</td></tr><tr><td>_AC</td><td>zur Ausgabe der Transaktionsnummern aller nicht beendeten Transaktionen.</td><td>STORAGE_REMOTEII_OPENTRANSACTIONS</td></tr><tr><td>_AD</td><td>zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nachricht.</td><td>STORAGE_REMOTEII_LASTTRANSlog</td></tr><tr><td>_AE</td><td>zur Unterbindung der Aufzeichnung von Transaktionen.</td><td>STORAGE_REMOTEII_LOCKTRANSLOGGING</td></tr><tr><td>_AF</td><td>zur Ermöglichung der Aufzeichnung von Transaktionen nach einer vorherigen Unterbindung selbiger.</td><td>STORAGE_REMOTEII_UNLOCKTRANSLOGGING</td></tr></table>
 
-77 
+Tabelle 100: Auf Testfall II_ERR_15_Template anzuwendende Verfeinerungen
 
-6 Module 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zum Erstellen oder Ändern der Beschreibung der TSE.</td><td>II</td></tr></table>
 
-## 6.3.1.29 Starten einer Transaktion (II_STA) 
+<!-- page: 122 -->
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_STA_01|Prüfung, ob die Funktionalität für das Starten einer Transak-<br>tion die folgenden Aktionen durchführt:<br>•<br>Abfragen der Log-Nachricht-Teile vom Sicherheitsmo-<br>dul<br>•<br>Speichern der Log-Nachricht-Teile im Speichermedium<br>•<br>Rückgabe der folgenden Daten:<br>`o`<br>Transaktionsnummer<br>`o`<br>Zeitpunkt der Signaturerstellung<br>`o`<br>Hashwert über den öffentlichen Schlüssel des Schlüs-<br>selpaares, das für die Prüfwerterzeugung in Transak-<br>tions-Log-Nachrichten verwendet wird<br>`o`<br>Signaturzähler<br>`o`<br>Prüfwert.<br>Der Test übergibt beim Aufruf der Funktion<br>•<br>die Seriennummer des Aufzeichnungssystems,<br>•<br>die Daten des Vorgangs und<br>•<br>die Art des Vorgangs.<br>Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht<br>und, ob die Ausführung ohne Fehlermeldung beendet wird.|II|PT|
-|II_STA_02|Prüfung, ob die Funktionalität für das Starten einer Transak-<br>tion bis zu 100 Zeichen für die Art des Vorgangs akzeptiert.<br>Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht<br>und, ob die Ausführung ohne Fehlermeldung beendet wird.|II|PT|
-|II_STA_03|Prüfung, ob die Funktionalität für das Starten einer Transak-<br>tion beendet wird und die Fehlermeldung ErrorLimitOfSi-<br>multaneousOpenTransactionsReached ausgelöst wird, wenn<br>die Anzahl der offene Transaktionen, die im Sicherheitsmo-<br>dul verwaltet werden, der maximalen Anzahl von Transakti-<br>onen entspricht, die im ICS angegeben wird.|II|NT|
-|II_STA_04|Prüfung, ob die Funktionalität für das Starten einer Transak-<br>tion überprüft, ob die übergebene Seriennummer des Auf-<br>zeichnungssystems registriert ist, damit diese für die Auf-<br>zeichnung von Transaktionen verwendet werden kann.<br>Die übergebene Seriennummer des Aufzeichnungssystems<br>wurde zuvor noch nie registriert.|II|NT|
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_B</td><td>zur Installation von Updates für die TSE.</td><td>IIII_UPDATEDEVICE</td></tr><tr><td>_C</td><td>zur Außerbetriebnahme des Sicherheitsmoduls der TSE.</td><td>II</td></tr><tr><td>_D</td><td>zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.</td><td>IIII_UPDATETIME</td></tr><tr><td>_E</td><td>zur Wiedereinspielung von Backups von Log-Nachrichten.</td><td>IIII_RESTOREBACKUP</td></tr><tr><td>_F</td><td>zur Registrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_G</td><td>zur Deregistrierung von Aufzeichnungssystemen.</td><td>II</td></tr><tr><td>_H</td><td>für das Starten einer Transaktion.</td><td>II</td></tr><tr><td>_I</td><td>für die Aktualisierung der Transaktion.</td><td>II</td></tr><tr><td>_J</td><td>zum Beenden einer Transaktion.</td><td>II</td></tr><tr><td>_K</td><td>zur Unterbindung der Aufzeichnung von Transaktionen.</td><td>IIII_LOCKTRANSLOGGING</td></tr><tr><td>_L</td><td>zur Ermöglichung der Aufzeichnung von Transaktionen nach einer vorherigen Unterbindung selbiger.</td><td>IIII_UNLOCKTRANSLOGGING</td></tr><tr><td>_M</td><td>zum Erstellen oder Ändern der Beschreibung der TSE.</td><td>II</td></tr></table>
 
+Tabelle 101: Auf Testfall II_ERR_16_Template anzuwendende Verfeinerungen
 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_A</td><td>zur Authentifizierung von Nutzern</td><td>II</td></tr><tr><td>_B</td><td>zur Abmeldung von Nutzern</td><td>II</td></tr><tr><td>_C</td><td>zum Entsperren der PIN eines autorisierten Nutzers</td><td>II</td></tr><tr><td>_D</td><td>zur Initialisierung der TSE</td><td>II</td></tr><tr><td>_E</td><td>zur Auslösung eines Selbsttests.</td><td>II</td></tr><tr><td>_F</td><td>zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls</td><td>II_UPDATETIMENO_TIME_SYNC</td></tr></table>
 
-Tabelle 73: Testfälle für die Einbindungsschnittstelle Starten einer Transaktion 
+<!-- page: 123 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Profile</td></tr><tr><td>_G</td><td>zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls</td><td>II_UPDATETIMETIME_SYNC</td></tr></table>
 
-78 
+Tabelle 102 Auf Testfall II_ERR_17_Template anzuwendende Verfeinerungen
 
-6 Module 
+# 6.3.1.47 Unterstützung von herstellerspezifische Funktionalitäten der Einbindungsschnittstelle (II_ADD)
 
-## 6.3.1.30 Aktualisierung einer Transaktion (II_UPD) 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>II_ADD_01</td><td>Prüfung, ob die Einbindungsschnittstelle neben den Funktionen der Einheitlichen Digitalen Schnittstelle gemäß der [BSI TR-03153-1] weitere Funktionen unterstützt.</td><td>NO_ADDITIO-NAL_FUNCTIONA-LITIES</td><td>FP</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_UPD_01|Prüfung, ob die Funktionalität für die Aktualisierung einer<br>Transaktion für eine Aktualisierungmit Absicherungs-<br>schrittdie folgenden Aktionen durchführt:<br>•<br>Abfragen der Log-Nachricht-Teile vom Sicherheitsmo-<br>dul<br>•<br>Speichern der Log-Nachricht-Teile im Speichermedium<br>•<br>Rückgabe der folgenden Daten<br>`o`<br>Zeitpunkt der Aktualisierung<br>`o`<br>Prüfwert<br>`o`<br>Signaturzähler<br>Der Test übergibt beim Funktionsaufruf die<br>•<br>Seriennummer des Aufzeichnungssystems,<br>•<br>Transaktionsnummer,<br>•<br>Art des Vorgangs und<br>•<br>Daten des Vorgangs.<br>Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht<br>und, ob die Ausführung ohne Fehlermeldung beendet wird.|SM_NOAGG|PT|
-|II_UPD_02|Prüfung, ob die Funktionalität für die Aktualisierung einer<br>Transaktion bei einer Aktualisierungohne Absicherungs-<br>schrittkeine Werte für<br>•<br>den Zeitpunkt der Aktualisierung<br>•<br>den Signaturzähler und<br>•<br>den Prüfwert<br>zurückgibt.<br>Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne<br>Fehlermeldung beendet wird.<br>Der Test übergibt beim Funktionsaufruf die Seriennummer<br>des Aufzeichnungssystems, die Transaktionsnummer, die<br>Art des Vorgangs und die Daten des Vorgangs.|SM_AGG|PT|
-|II_UPD_03|Prüfung, ob der ParameterforceSignaturevon der Funktio-<br>nalität für die Aktualisierung einer Transaktion ignoriert<br>wird, wenn Aktualisierungen (Updates) direkt signiert und<br>nicht aggregiertwerden.|SM_NOAGG<br>II|PT|
-|II_UPD_04|Prüfung, ob die Funktionalität für die Aktualisierung einer<br>Transaktion Aktualisierungenmit erzwungenen Absiche-<br>rungsschritt ohne weitere Aggregation sichert. Zusätzlich<br>werden die Rückgabeparameter und die erstellte Log-Nach-<br>richt auf Format und Inhalt geprüft.|SM_AGG<br>II|PT|
+Tabelle 103: Testfälle für die Einbindungsschnittstelle – Unterstützung von herstellerspezifische Funktionalitäten der Einbindungsschnittstelle
 
+# 6.3.2 Prüfungen der Standardschnittstellen gemäß BSI TR-03151-2 (SDI)
 
+Dieses Modul enthält Tests für die Implementierung der Einbindungsschnittstelle nach [BSI TR-03151-2].
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 6.3.2.1 Verwendete Varianten der Einbindungsschnittstelle (SDI_IMP)
 
-79 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SDI_IMP_01</td><td>Prüfung, ob die Einbindungsschnittstelle in mindestens einer durch die [BSI TR-03151-2] vorgegebene Implementierung vorliegt.</td><td>SDI</td><td>FP</td></tr></table>
 
-6 Module 
+Tabelle 104: Testfälle zu verwendeten Variante der Einbindungsschnittstelle
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_UPD_05|Prüfung, ob die Funktionalität für die Aktualisierung einer<br>Transaktion bis zu 100 Zeichen für die Art des Vorgangs ak-<br>zeptiert.<br>Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht<br>und, ob die Ausführung ohne Fehlermeldung beendet wird.|II|PT|
-|II_UPD_06|Prüfung, ob die Funktionalität für die Aktualisierung einer<br>Transaktion vorherige Aktualisierungen sichert, wenn eine<br>Aktualisierung mit eineranderen Seriennummer des Auf-<br>zeichnungssystemserfolgt. Zusätzlich wird die erstellte<br>Log-Nachricht auf Format und Inhalt geprüft.|SM_AGG|PT|
-|II_UPD_07|Prüfung, ob die Funktionalität für die Aktualisierung einer<br>Transaktion vorherige Aktualisierungen sichert, wenn eine<br>Aktualisierung mit eineranderen Art des Vorgangserfolgt.<br>Zusätzlich wird die erstellte Log-Nachricht auf Format und<br>Inhalt geprüft.|SM_AGG|PT|
-|II_UPD_08|Prüfung, ob die Funktionalität für die Aktualisierung einer<br>Transaktion eine Aktualisierung einer Transaktion sichert,<br>wennnach längerer Zeit(MAX_PROTECTION_DELAY)<br>keine weitere Aktualisierung vorgenommen wurde. Zusätz-<br>lich wird die erstellte Log-Nachricht auf Format und Inhalt<br>geprüft.|SM_AGG|PT|
-|II_UPD_09|Prüfung, ob die Funktionalität für die Aktualisierung einer<br>Transaktion überprüft, ob die übergebene Seriennummer<br>des Aufzeichnungssystems registriert ist, damit diese für die<br>Aufzeichnung von Transaktionen verwendet werden kann.<br>Die übergebene Seriennummer des Aufzeichnungssystems<br>wurde zuvor noch nie registriert.|II|NT|
-|II_UPD_10|Prüfung, ob die Fehlermeldung ErrorUpdateTransactionFai-<br>led ausgelöst wird, wenn die Funktionalität für die Aktuali-<br>sierung einer Transaktionohne direkte Erstellung einer<br>Log-Nachrichtfehlschlägt.|SM_AGG|NT|
+## 6.3.2.2 Funktionsnamen der Standardschnittstelle (SDI_FUN)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SDI_FUN_01_Template</td><td>Prüfung, ob die Funktionalitäten aus Tabelle 106 unter den Funktionsnamen aus Tabelle 106 bereitgestellt werden.</td><td>Siehe Tabelle 106</td><td>PT</td></tr></table>
 
+Tabelle 105: Prüfungen der Beschreibung der herstellerspezifische Funktionalitäten der Einbindungsschnittstelle
 
-Tabelle 74: Testfälle für die Einbindungsschnittstelle Aktualisieren einer Transaktion 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Funktionsname</td><td>Profile</td></tr><tr><td>_A</td><td>zur Authentifizierung von Nutzern.</td><td>authenticateUser</td><td>SDI</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 124 -->
 
-80 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Funktionsname</td><td>Profile</td></tr><tr><td>_B</td><td>zum Abmelden von Nutzern.</td><td>logOut</td><td>SDI</td></tr><tr><td>_C</td><td>zum Entsperren der PIN eines autorisierten Nutzers.</td><td>unblockPin</td><td>SDI</td></tr><tr><td>_D</td><td>zur Initialisierung der TSE.</td><td>initialize</td><td>SDI</td></tr><tr><td>_E</td><td>zum Erstellen oder Ändern der Beschreibung der TSE.</td><td>setDescription</td><td>SDI</td></tr><tr><td>_F</td><td>zum Auslesen der Beschreibung der TSE.</td><td>getDescription</td><td>SDI</td></tr><tr><td>_G</td><td>zur Auslösung eines Selbsttests.</td><td>selfTest</td><td>SDI</td></tr><tr><td>_H</td><td>zur Installation von Updates für die TSE.</td><td>updateDevice</td><td>SDI II_UPDATEDEVICE</td></tr><tr><td>_I</td><td>zur Außerbetriebnahme des Sicherheitsmoduls der TSE.</td><td>disableSecureElement</td><td>SDI</td></tr><tr><td>_J</td><td>zur Ausgabe der Gesamtkapazität des Speichermediums.</td><td>getTotalMemory</td><td>SDI II_TOTALMEMORY</td></tr><tr><td>_K</td><td>zur Ausgabe der aktuell verwendeten Speicherkapazität.</td><td>getUsedMemory</td><td>SDI II_USEDMEMORY</td></tr><tr><td>_L</td><td>zur Ausgabe der aktuell nicht verwendeten Speicherkapazität.</td><td>getFreeMemory</td><td>SDI II_FREEMEMORY</td></tr><tr><td>_M</td><td>zur Ausgabe von Zustandsdaten der TSE.</td><td>getDeviceHealth</td><td>SDI II_DEVICEHEALTH</td></tr><tr><td>_N</td><td>zur Ausgabe von Versionsinformationen über die TSE.</td><td>getComponent-Versions</td><td>SDI II_GETVERSIONS</td></tr><tr><td>_O</td><td>zur Ausgabe des Datums ab dem die Technische Sicherheitseinrichtung planmäßig nicht mehr zur Sicherung von Transaktionen verwendet werden kann.</td><td>getEndOfUsage-Date</td><td>SDI II_ENDOFUSAGEDATE</td></tr><tr><td>_P</td><td>zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.</td><td>updateTime</td><td>SDI II_UPDATETIME</td></tr><tr><td>_Q</td><td>zur Ausgabe der Möglichkeit über die Schnittstelle die Zeit zu stellen.</td><td>getTimeSyncVariant</td><td>SDI</td></tr><tr><td>_R</td><td>zur Ausgabe der aktuell im Krypto-Kern gestellten Zeit.</td><td>getCurrentSeTime</td><td>SDI II_CURRENTTIME</td></tr></table>
 
-6 Module 
+<!-- page: 125 -->
 
-## 6.3.1.31 Beenden einer Transaktion (II_FIN) 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Funktionsname</td><td>Profile</td></tr><tr><td>_S</td><td>zur Konfiguration der Logging-Einstellungen der TSE.</td><td>configureLogging</td><td>SDIII_CONFIGLOGGING</td></tr><tr><td>_T</td><td>für den Export aller Log-Nachrichten, zur Verifikation benötigten Zertifikate und Zusatzdateien.</td><td>exportLogMessages</td><td>SDI</td></tr><tr><td>_U</td><td>zur Ausgabe der Zertifikate der Zertifikatskette.</td><td>exportLogging-Certificates</td><td>SDI</td></tr><tr><td>_V</td><td>zum Löschen der Log-Nachrichten.</td><td>deleteLogMessages</td><td>SDII_DELETELOGS</td></tr><tr><td>_W</td><td>zur Ausgabe der Seriennummern.</td><td>exportSerial-Numbers</td><td>SDI</td></tr><tr><td>_X</td><td>zur Ausgabe des aktuellen Stands des Signaturzählers.</td><td>getCurrentLoggingSignatureCounters</td><td>SDI</td></tr><tr><td>_Y</td><td>zur Wiedereinspielung von Backups von Log-Nachrichten..</td><td>restoreLogs-FromBackup</td><td>SDII_I_RESTOREBACKUP</td></tr><tr><td>_Z</td><td>zur Ausgabe der zuletzt erzeugten Log-Nachricht.</td><td>getLastLogMessage</td><td>SDI</td></tr><tr><td>_AA</td><td>zur Registrierung von Aufzeichnungssystemen.</td><td>registerClient</td><td>SDI</td></tr><tr><td>_AB</td><td>zur Deregistrierung von Aufzeichnungssystemen.</td><td>deregisterClient</td><td>SDI</td></tr><tr><td>_AC</td><td>für das Starten einer Transaktion.</td><td>startTransaction</td><td>SDI</td></tr><tr><td>_AD</td><td>für die Aktualisierung einer Transaktion.</td><td>updateTransaction</td><td>SDI</td></tr><tr><td>_AE</td><td>zum Beenden einer Transaktion.</td><td>finishTransaction</td><td>SDI</td></tr><tr><td>_AF</td><td>zum Export von Transaktions-Log-Nachrichten mit Filter-Funktion sowie der zur Verifikation benötigten Zertifikate und Zusatzdateien.</td><td>exportFilteredTransactionLogs</td><td>SDII_I_EXPORTFILTERED</td></tr><tr><td>_AG</td><td>zur Ausgabe der möglichen Varianten, wie Updates für Transaktionen durchgeführt werden können.</td><td>getSupportedTransactionUpdateVariants</td><td>SDI</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_FIN_01|Prüfung, ob die Funktionalität zum Beenden einer Transak-<br>tion die folgenden Aktionen durchführt:<br>•<br>Abfragen der Log-Nachricht-Teile vom Sicherheitsmo-<br>dul<br>•<br>Speicherung der Log-Nachricht-Teile im Speicherme-<br>dium<br>•<br>Rückgabe der folgenden Daten:<br>`o`<br>Information, dasskeine Log-Nachricht für eine vor-<br>herige Aktualisierungerstellt wurde<br>`o`<br>Zeitpunkt der Beendigung<br>`o`<br>Prüfwert<br>`o`<br>Signaturzähler<br>`o`<br>Keine weiteren Daten<br>Der Test übergibt beim Aufruf der Funktion die<br>•<br>Seriennummer des Aufzeichnungssystems,<br>•<br>Transaktionsnummer,<br>•<br>Daten des Vorgangs und<br>•<br>Art des Vorgangs.<br>Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht<br>für die Beendigung der Transaktion und, ob die Ausführung<br>ohne Fehlermeldung beendet wird.|II|PT|
+<!-- page: 126 -->
 
+<table><tr><td>ID Suffix</td><td>Funktionalität...</td><td>Funktionsname</td><td>Profile</td></tr><tr><td>_AH</td><td>zur Ausgabe der Anzahl von Aufzeichnungssystemen, die aktuell an nicht beendeten Transaktionen beteiligt sind.</td><td>getCurrentNumberOfClients</td><td>SDII_CURNOCLIENTS</td></tr><tr><td>_AI</td><td>zur Ausgabe der maximalen Anzahl von Aufzeichnungssystemen, die gleichzeitig Transaktionen protokollieren können.</td><td>getMaxNumberOfClients</td><td>SDII_MAXNOCLIENTS</td></tr><tr><td>_AJ</td><td>zur Ausgabe der aktuell registrierten Aufzeichnungssysteme.</td><td>getRegisteredClients</td><td>SDII_REGISTERDECLI-ENTS</td></tr><tr><td>_AK</td><td>zur Ausgabe der Anzahl von offenen Transaktionen.</td><td>getCurrentNumberOfTransactions</td><td>SDII_CURNOTRANSACTIONS</td></tr><tr><td>_AL</td><td>zur Ausgabe der maximalen Anzahl von offenen Transaktionen, die gleichzeitig von der Technischen Sicherheitseinrichtung verwaltet werden können.</td><td>getMaxNumberOfTransactions</td><td>SDII_IMAXNOTRANSACTIONS</td></tr><tr><td>_AM</td><td>zur Ausgabe des Stadiums in welchem sich eine Transaktion befindet.</td><td>getTransactionState</td><td>SDII_ITRANSACTIONSTATE</td></tr><tr><td>_AN</td><td>zur Ausgabe der Transaktionsnummern aller nicht beendeten Transaktionen.</td><td>getOpenTransactions</td><td>SDII_OPENTRANSACTIONS</td></tr><tr><td>_AO</td><td>zur Ausgabe des aktuellen Stands des Transaktionszählers.</td><td>getCurrentTransaction-Counter</td><td>SDI</td></tr><tr><td>_AP</td><td>zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nachricht.</td><td>getLastTransactionLogMessage</td><td>SDII_LASTTRANSLOG</td></tr><tr><td>_AQ</td><td>zur Unterbindung der Aufzeichnung von Transaktionen.</td><td>lockTransaction-Logging</td><td>SDII_LOCKTRANSLOG-GING</td></tr><tr><td>_AR</td><td>zur Ermöglichung der Aufzeichnung von Transaktionen nach einer vorherigen Unterbindung selbiger.</td><td>unlockTransactionLogging</td><td>SDII_UNLOCK-TRANSLOGGING</td></tr></table>
 
+Tabelle 106: Auf Testfälle SDI_FUN_01_Template und SDI_ERR_01_Template anzuwendende Verfeinerungen
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 127 -->
 
-81 
+# 6.3.2.3 Fehlermeldungen der Standardschnittstelle (SDI_ERR)
 
-6 Module 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SDI_ERR_01_Template</td><td>Prüfung, ob die Fehlermeldungen der Funktionen aus Tabelle 106 nicht von den in der [BSI TR-03151-1] vorgegebenen Bezeichnern und Werten abweichen.</td><td>Siehe Tabelle 106</td><td>PT</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_FIN_02|Prüfung, ob die Funktionalität zum Beenden einer Transak-<br>tion die folgenden Aktionen durchführt:<br>•<br>Sicherung von vorherigen bisher ungesicherten Aktu-<br>alisierungen der Transaktion<br>•<br>Abfragen der Log-Nachricht-Teile vom Sicherheitsmo-<br>dul<br>•<br>Speicherung der Log-Nachricht-Teile im Speicherme-<br>dium<br>•<br>Rückgabe der folgenden Daten:<br>`o`<br>Information, dasseine Log-Nachrichtfür eine vor-<br>herige Aktualisierung erstellt wurde<br>`o`<br>Zeitpunkt der Aktualisierung<br>`o`<br>Prüfwert der Log-Nachricht für die Aktualisierung<br>`o`<br>Signaturzählerstand nach Erstellung der Log-Nach-<br>richt für die Aktualisierung<br>`o`<br>Zeitpunkt der Beendigung<br>`o`<br>Prüfwert der Log-Nachricht für die Beendigung<br>`o`<br>Signaturzähler nach Erstellung der Log-Nachricht für<br>die Beendigung<br>Der Test übergibt beim Aufruf der Funktion die<br>•<br>Seriennummer des Aufzeichnungssystems,<br>•<br>Transaktionsnummer,<br>•<br>Daten des Vorgangs und<br>•<br>Art des Vorgangs.<br>Zusätzlich erfolgt eine Prüfung der erstelltenLog-Nachrich-<br>ten für die Aktualisierungund die Beendigung der Trans-<br>aktion und, ob die Ausführung ohne Fehlermeldung been-<br>det wird.|II<br>SM_AGG|PT|
-|II_FIN_03|Prüfung, ob die Funktionalität zum Beenden einer Transak-<br>tion bis zu 100 Zeichen für die Art des Vorgangs akzeptiert.<br>Zusätzlich erfolgt eine Prüfung der erstellten Log-Nachricht<br>und, ob die Ausführung ohne Fehlermeldung beendet wird.|II|PT|
-|II_FIN_04|Prüfung, ob die Funktionalität zum Beenden einer Transak-<br>tion eine Fehlermeldung auslöst, wenn eineTransaktions-<br>nummerübergeben wird, die nochnicht vergebenwurde.|II|NT|
-|II_FIN_05|Prüfung, ob die Funktionalität zum Beenden einer Transak-<br>tion eine Fehlermeldung auslöst, wenn eineTransaktions-<br>nummerübergeben wird, die zu einerbereits beendeten<br>Transaktion gehört.|II|NT|
+Tabelle 107: Prüfungen der Parameter der Standardschnittstelle
 
+# 6.3.2.4 Parameter der Standardschnittstelle (SDI_PAR)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>SDI_PAR_01_Template</td><td>Prüfung, ob die Funktionen aus Tabelle 109 die in der [BSI TR-03151-1] definierte Reihenfolge und Anzahl für Eingabe- und Ausgabeparameter einhalten und ob die in [BSI TR-03151-2] definierten Datentypen verwendet werden.</td><td>Siehe Tabelle 109</td><td>PT</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 108: Prüfungen der Parameter der Standardschnittstelle
 
-82 
+<table><tr><td>ID Suffix</td><td>Funktionsname</td><td>Profile</td></tr><tr><td>_A</td><td>authenticateUser</td><td>SDI</td></tr><tr><td>_B</td><td>unblockPin</td><td>SDI</td></tr><tr><td>_C</td><td>setDescription</td><td>SDI</td></tr><tr><td>_D</td><td>getDescription</td><td>SDI</td></tr><tr><td>_E</td><td>selfTest</td><td>SDI</td></tr><tr><td>_F</td><td>updateDevice</td><td>SDIII_UPDATEDEVICE</td></tr><tr><td>_G</td><td>getTotalMemory</td><td>SDII_TOTALMEMORY</td></tr><tr><td>_H</td><td>getUsedMemory</td><td>SDII_USEDMEMORY</td></tr><tr><td>_I</td><td>getFreeMemory</td><td>SDII_FREEMEMORY</td></tr><tr><td>_J</td><td>getDeviceHealth</td><td>SDII_DEVICEHEALTH</td></tr></table>
 
-6 Module 
+<!-- page: 128 -->
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_FIN_06|Prüfung, ob die Funktionalität zum Beenden einer Transak-<br>tion überprüft, ob die übergebene Seriennummer des Auf-<br>zeichnungssystems registriert ist, und somit für die Auf-<br>zeichnung von Transaktionen verwendet werden kann.<br>Die übergebene Seriennummer des Aufzeichnungssystems<br>wurde zuvor noch nie registriert.|II|NT|
+<table><tr><td>ID Suffix</td><td>Funktionsname</td><td>Profile</td></tr><tr><td>_K</td><td>getComponentVersions</td><td>SDIII_GETVERSIONS</td></tr><tr><td>_L</td><td>getEndOfUsageDate</td><td>SDII_ENDOFUSAGEDATE</td></tr><tr><td>_M</td><td>updateTime</td><td>SDIII_UPDATETIME</td></tr><tr><td>_N</td><td>getTimeSyncVariant</td><td>SDI</td></tr><tr><td>_O</td><td>getCurrentSeTime</td><td>SDIII_CURRENTTIME</td></tr><tr><td>_P</td><td>configureLogging</td><td>SDIII_CONFIGLOGGING</td></tr><tr><td>_Q</td><td>exportLogMessages</td><td>SDI</td></tr><tr><td>_R</td><td>exportLoggingCertificates</td><td>SDI</td></tr><tr><td>_S</td><td>exportSerialNumbers</td><td>SDI</td></tr><tr><td>_T</td><td>getCurrentLoggingSignatureCounters</td><td>SDI</td></tr><tr><td>_U</td><td>restoreLogsFromBackup</td><td>SDIII_RESTOREBACKUP</td></tr><tr><td>_V</td><td>getLastLogMessage</td><td>SDI</td></tr><tr><td>_W</td><td>registerClient</td><td>SDI</td></tr><tr><td>_X</td><td>deregisterClient</td><td>SDI</td></tr><tr><td>_Y</td><td>startTransaction</td><td>SDI</td></tr><tr><td>_Z</td><td>updateTransaction</td><td>SDI</td></tr><tr><td>_AA</td><td>finishTransaction</td><td>SDI</td></tr><tr><td>_AB</td><td>exportFilteredTransactionLogs</td><td>SDIII_EXPORTFILTERED</td></tr><tr><td>_AC</td><td>getSupportedTransactionUpdateVariants</td><td>SDI</td></tr><tr><td>_AD</td><td>getCurrentNumberOfClients</td><td>SDIII_CURNOCLIENTS</td></tr><tr><td>_AE</td><td>getMaxNumberOfClients</td><td>SDIII_MAXNOCLIENTS</td></tr></table>
 
+<!-- page: 129 -->
 
+<table><tr><td>ID Suffix</td><td>Funktionsname</td><td>Profile</td></tr><tr><td>_AF</td><td>getRegisteredClients</td><td>SDII_REGISTERDECLIENTS</td></tr><tr><td>_AG</td><td>getCurrentNumberOfTransactions</td><td>SDII_CURNOTRANSACTIONS</td></tr><tr><td>_AH</td><td>getMaxNumberOfTransactions</td><td>SDII_MAXNOTRANSACTIONS</td></tr><tr><td>_AI</td><td>getTransactionState</td><td>SDII_TRANSACTIONSTATE</td></tr><tr><td>_AI</td><td>getOpenTransactions</td><td>SDII_OPENTRANSACTIONS</td></tr><tr><td>_AK</td><td>getCurrentTransactionCounter</td><td>SDI</td></tr><tr><td>_AL</td><td>getLastTransactionLogMessage</td><td>SDII_LASTTRANSLOG</td></tr></table>
 
-Tabelle 75: Testfälle für die Einbindungsschnittstelle Beenden einer Transaktion 
+Tabelle 109: Auf Testfall SDI_PAR_01_Template anzuwendende Verfeinerungen
 
-## 6.3.1.32 Export von Transaktions-Log-Nachrichten (II_EXF) 
+# 6.3.3 Prüfungen für herstellerspezifische Funktionalitäten der Einbindungsschnittstelle (ADD)
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_EXF_01|Prüfung, ob die Funktionalität zum gefilterten Export von<br>Transaktions-Log-Nachrichten bei einem Aufruf mit dem<br>Eingabeparameter transactionNumber die folgende Aktion<br>durchführt:<br>•<br>Export von Log-Nachrichten, für die übergebene Trans-<br>aktionsnummer.<br>In dem Intervall von der Log-Nachricht für den Start der<br>Transaktion und der Log-Nachricht für die Beendigung der<br>Transaktion sindausschließlich Transaktions-Log-Nach-<br>richtenenthalten.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_02|Prüfung, ob die Funktionalität zum gefilterten Export von<br>Transaktions-Log-Nachrichten bei einem Aufruf mit dem<br>Eingabeparameter transactionNumber die folgende Aktion<br>durchführt:<br>•<br>Export von Log-Nachrichten für die übergebene Trans-<br>aktionsnummer.<br>In dem Intervall von der Log-Nachricht für den Start der<br>Transaktion und der Log-Nachricht für die Beendigung der<br>Transaktion sindauch System-Log-NachrichtenundAu-<br>dit-Log-Nachrichtenenthalten.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_03|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit dem<br>Eingabeparameter transactionNumber.<br>Es wird geprüft, ob die Fehlermeldung ErrorTransaction-<br>NumberNotFound ausgelöst wird, wenn im Speicherme-<br>dium keine Log-Nachrichten für die Transaktionsnummer<br>gefunden werden.|II_EXPORTFIL-<br>TERED|NT|
+Dieses Modul enthält Tests für herstellerspezifische Funktionalitäten der Einbindungsschnittstelle, die nicht in [BSI TR-03151-1] beschrieben sind.
 
+## 6.3.3.1 Beschreibung der Funktionalitäten (ADD_DOC)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>ADD_DOC_01</td><td>Prüfung, ob der Hersteller eine detaillierte Beschreibung der zusätzlichen Funktionalitäten der Einbindungsschnittstelle bereitstellt.</td><td>ADDITIO-NAL_FUNCTIONALITIES</td><td>FP</td></tr><tr><td>ADD_DOC_02</td><td>Prüfung, ob die zusätzlichen Funktionalitäten der Einbindungsschnittstelle den in den Technischen Richtlinien und Schutzprofilen vorgegeben Methoden, Abläufen, Grundideen und Sicherheitsvorgaben entsprechen.</td><td>ADDITIO-NAL_FUNCTIONALITIES</td><td>FP</td></tr><tr><td>ADD_DOC_03</td><td>Prüfung, ob die zusätzlichen Funktionalitäten der Einbindungsschnittstelle mit dem zuständigen Referat des BSI abgestimmt sind und freigegeben wurden.</td><td>ADDITIO-NAL_FUNCTIONALITIES</td><td>FP</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 110: Prüfungen der Beschreibung der herstellerspezifische Funktionalitäten der Einbindungsschnittstelle
 
-83 
+<!-- page: 130 -->
 
-6 Module 
+# 6.3.3.2 Unterscheidbarkeit herstellerspezifische Funktionalitäten zur Standardschnittstelle (ADD_DIF)
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_EXF_04|Prüfung, ob die Funktionalität zum gefilterten Export von<br>Transaktions-Log-Nachrichten bei einem Aufruf mit den<br>Eingabeparametern transactionNumber und clientId die fol-<br>gende Aktion durchführt:<br>•<br>Export von Log-Nachrichten für die Transaktionsnum-<br>mer und Client-ID.<br>In dem Intervall von der Log-Nachricht für den Start der<br>Transaktion und der Log-Nachricht für die Beendigung der<br>Transaktion sind ausschließlich Transaktions-Log-Nach-<br>richtenenthalten.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_05|Prüfung, ob die Funktionalität zum gefilterten Export von<br>Transaktions-Log-Nachrichten bei einem Aufruf mit den<br>Eingabeparametern transactionNumber und clientId die fol-<br>gende Aktion durchführt:<br>•<br>Export von Log-Nachrichten für die übergebene Trans-<br>aktionsnummer und Client-ID.<br>In dem Intervall von der Log-Nachricht für den Start der<br>Transaktion und der Log-Nachricht für die Beendigung der<br>Transaktion sindauch System-Log-Nachrichten und Au-<br>dit-Log-Nachrichtenenthalten.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_06|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit den<br>Eingabeparametern transactionNumber und clientId.<br>Es wird geprüft, ob die Funktion die Fehlermeldung Error-<br>TransactionNumberNotFound auslöst, wenn keine Log-<br>Nachrichten für die Transaktionsnummer gefunden werden.|II_EXPORTFIL-<br>TERED|NT|
-|II_EXF_07|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit den<br>Eingabeparametern transactionNumber und clientId.<br>Es wird geprüft, ob die Funktion die Fehlermeldung Er-<br>rorClientIdNotFound auslöst, wenn keine Log-Nachrichten<br>für die Client-ID gefunden werden.|II_EXPORTFIL-<br>TERED|NT|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>ADD_DIF_01</td><td>Prüfung, ob die zusätzlichen Funktionalitäten der Einbindungsschnittstelle klar erkennbar abgeteilt und als Zusatzfunktionen ersichtlich sind.</td><td>ADDITIONAL_FUNCTIONALITIES</td><td>FP</td></tr></table>
 
+Tabelle 111: Prüfungen der Unterscheidbarkeit herstellerspezifische Funktionalitäten zur Einbindungsschnittstelle gemäß BSI TR-03151-1
 
+# 6.3.3.3 Abwandlungen von Standardfunktionen (ADD_ABW)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>ADD_ABW_01</td><td>Prüfung, ob zusätzlichen Funktionalitäten der Einbindungsschnittstelle, die eine Abwandlungen von Standardfunktionen darstellen gleich den Standardfunktionen funktionieren. Insbesondere wird das Verhalten im Fehlerfall untersucht.</td><td>ADDITIONAL_FUNCTIONALITIES</td><td>PT</td></tr></table>
 
-84 
+Tabelle 112: Prüfungen der herstellerspezifische Funktionalitäten die Abwandlungen von Standardfunktionen sind
 
-6 Module 
+# 6.4 Prüfungen der Exportdaten gemäß BSI TR-03153-1 (EXP)
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_EXF_08|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit den<br>Eingabeparametern<br>•<br>firstTransactionNumber<br>•<br>lastTransactionNumber und<br>•<br>maximumNumberRecords mit dem Wert 0.<br>Es wird geprüft, ob die Funktion nur Log-Nachrichten ex-<br>portiert, die im Intervall von firstTransactionNumber und<br>lastTransactionNumber liegen.<br>In dem Intervall sind ausschließlichTransaktions-Log-<br>Nachrichtenenthalten.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_09|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit den<br>Eingabeparametern<br>•<br>firstTransactionNumber<br>•<br>lastTransactionNumber und<br>•<br>maximumNumberRecords mit dem Wert 0.<br>Es wird geprüft, ob die Funktion nur Log-Nachrichten ex-<br>portiert, die im Intervall von firstTransactionNumber und<br>lastTransactionNumber liegen.<br>In dem Intervall sind neben den Transaktions-Log-Nach-<br>richtenzusätzlich System-Log-NachrichtenundAudit-<br>Log-Nachrichtenenthalten.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_10|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit den<br>Eingabeparametern<br>•<br>firstTransactionNumber<br>•<br>lastTransactionNumber<br>•<br>clientIdund<br>•<br>maximumNumberRecords mit dem Wert 0.<br>Es wird geprüft, ob die Funktion nur Log-Nachrichten ex-<br>portiert, die im Intervall von firstTransactionNumber und<br>lastTransactionNumber liegen. In Bezug auf exportierte<br>Transaktions-Log-Nachrichten wird zusätzlich geprüft, ob<br>diese zu der übergebenen**clientId**korrespondieren.<br>In dem Intervall sind ausschließlichTransaktions-Log-<br>Nachrichtenenthalten.|II_EXPORTFIL-<br>TERED|PT|
+Die Testfälle dieses Moduls beziehen sich auf die exportierten Daten der Exportschnittstelle.
 
+## 6.4.1 TAR-Format (EXP_TAR)
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>EXP_TAR_01</td><td>Prüfung, ob die Datei, die die Exportschnittstelle bei einem Export zurückgibt, das definierte TAR-Format hat.</td><td>SM_BASIC</td><td>PT</td></tr><tr><td>EXP_TAR_02</td><td>Prüfung, ob die Datei, die die Exportschnittstelle bei einem Export zurückgibt, das definierte TAR-Format hat, wenn der folgende Zustand gilt:Der verfügbare Speicher des Speichermediums ist komplett belegt.</td><td>SM_BASIC</td><td>PT</td></tr><tr><td>EXP_TAR_03</td><td>Prüfung, ob in den TAR-Containern, die während der Prüfung erstellt wurden, Dateien enthalten sind, die nicht von der BSI TR-03153-1 oder einer referenzierten TR vorgegeben werden.</td><td>SM_BASIC</td><td>PT</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 113: Prüfungen der Exportschnittstelle gemäß BSI TR-03153-1 – TAR-Format
 
-85 
+<!-- page: 131 -->
 
-6 Module 
+6.4.2 Datei info.csv (EXP_INF)
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_EXF_11|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit den<br>Eingabeparametern<br>•<br>firstTransactionNumber<br>•<br>lastTransactionNumber<br>•<br>clientIdund<br>•<br>maximumNumberRecords mit dem Wert 0.<br>Es wird geprüft, ob die Funktion nur Log-Nachrichten ex-<br>portiert, die im Intervall von firstTransactionNumber und<br>lastTransactionNumber liegen. In Bezug auf exportierte<br>Transaktions-Log-Nachrichten wird zusätzlich geprüft, ob<br>diese zu der übergebenen**clientId**korrespondieren.<br>In dem Intervall sind neben Transaktions-Log-Nachrichten<br>zusätzlich System-Log-NachrichtenundAudit-Log-Nach-<br>richtenenthalten.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_12|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit den<br>Eingabeparametern<br>•<br>firstTransactionNumber<br>•<br>lastTransactionNumber und<br>•<br>maximumNumberRecords mit dem Wert 0.<br>Es wird geprüft, ob die Fehlermeldung ErrorTransaction-<br>NumberNotFound ausgelöst wird, wenn keine Log-Nach-<br>richt gefunden wird, die im Intervall aus firstTransaction-<br>Number und lastTransactionNumber enthalten ist.|II_EXPORTFIL-<br>TERED|NT|
-|II_EXF_13|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit den<br>Eingabeparametern<br>•<br>firstTransactionNumber<br>•<br>lastTransactionNumber<br>•<br>clientIdund<br>•<br>maximumNumberRecords mit dem Wert 0.<br>Es wird geprüft, ob die FehlermeldungErrorClientIdNot-<br>Foundausgelöst wird, wenn keine Log-Nachricht zu der<br>übergebenen Client-ID gefunden wird, die im Intervall aus<br>firstTransactionNumber und lastTransactionNumber ent-<br>halten ist.|II_EXPORTFIL-<br>TERED|NT|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>EXP_INF_01</td><td>Prüfung der exportierten Datei info.csv. Der Test prüft den Dateinamen.</td><td>SM_BASIC</td><td>PT</td></tr><tr><td>EXP_INF_02</td><td>Prüfung der exportierten Datei info.csv. Der Test prüft die enthaltenen Daten. Die Beschreibung der TSE wurden nicht durch den Hersteller oder den Nutzer gesetzt.</td><td>DESCRIPTION_NOT_SETSM_BASIC</td><td>PT</td></tr><tr><td>EXP_INF_03</td><td>Prüfung der exportierten Datei info.csv. Der Test prüft die enthaltenen Daten. Die Beschreibung der TSE wurde durch den Hersteller gesetzt und durch den Nutzer nicht geändert.</td><td>SM_BASICDESCRIPTION_SET</td><td>PT</td></tr><tr><td>EXP_INF_04</td><td>Prüfung der exportierten Datei info.csv. Der Test prüft die enthaltenen Daten. Die Beschreibung der TSE wurde durch den Nutzer geändert.</td><td>SM_BASIC</td><td>PT</td></tr><tr><td>EXP_INF_05</td><td>Prüfung der exportierten Datei info.csv. Der Test prüft das Format der Datei. Die Beschreibung der TSE wurde nicht durch den Hersteller oder den Nutzer gesetzt.</td><td>DESCRIPTION_NOT_SETSM_BASIC</td><td>PT</td></tr><tr><td>EXP_INF_06</td><td>Prüfung der exportierten Datei info.csv. Der Test prüft das Format der Datei. Die Beschreibung der TSE wurde durch den Hersteller gesetzt und durch den Nutzer nicht geändert.</td><td>SM_BASICDESCRIPTION_SET</td><td>PT</td></tr><tr><td>EXP_INF_07</td><td>Prüfung der exportierten Datei info.csv. Der Test prüft das Format der Datei. Die Beschreibung der TSE wurde durch den Nutzer geändert.</td><td>SM_BASIC</td><td>PT</td></tr></table>
 
+Tabelle 114: Prüfungen der Exportschnittstelle gemäß BSI TR-03153-1 – Initialisierungsdaten
 
+6.4.3 Log-Nachrichten (EXP_LOG)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>EXP_LOG_01_Template</td><td>Prüfung, ob eine Log-Nachricht für die Protokollierung einer Systemfunktionalität erstellt wird.Es werden die Ereignisse aus Tabelle 116 betrachtet.</td><td>Siehe Tabelle 116</td><td>PT</td></tr><tr><td>EXP_LOG_02_Template</td><td>Prüfung, ob die nicht funktionsspezifischen Inhalte3der Log-Nachricht für die Protokollierung einer Systemfunktionalität den Vorgaben der BSI TR-03151-1 entsprechen.Es werden die Ereignisse aus Tabelle 116 betrachtet.</td><td>Siehe Tabelle 116</td><td>PT</td></tr></table>
 
-86 
+$ ^{3} $  Siehe Kapitel "Contents of system log messages" der [BSI TR-03151-1]
 
-6 Module 
+<!-- page: 132 -->
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_EXF_14|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit den<br>Eingabeparametern<br>•<br>firstTransactionNumber<br>•<br>lastTransactionNumber<br>•<br>maximumNumberRecords mit einem Wert größer 0.<br>Die Anzahl der angeforderten Log-Nachrichten ist kleiner<br>als der Wert vonmaximumNumberRecords.<br>Es wird geprüft, ob die Funktion Log-Nachrichten expor-<br>tiert, die in dem Intervall von firstTransactionNumber und<br>lastTransactionNumber liegen.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_15|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit den<br>Eingabeparametern<br>•<br>firstTransactionNumber<br>•<br>lastTransactionNumber<br>•<br>maximumNumberRecords mit einem Wert größer 0.<br>Die Anzahl der angeforderten Log-Nachrichten ist gleich<br>dem Wert von maximumNumberRecords.<br>Es wird geprüft, ob die Funktion Log-Nachrichten expor-<br>tiert, die in dem Intervall von firstTransactionNumber und<br>lastTransactionNumber liegen.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_16|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit<br>Werten für die Eingabeparameter<br>•<br>firstTransactionNumber<br>•<br>lastTransactionNumber<br>•<br>maximumNumberRecords mit einem Wert größer 0.<br>Es wird geprüft, ob die FehlermeldungErrorTooManyRe-<br>cordsausgelöst wird, wenn die Anzahl der angeforderten<br>Log-Nachrichten größer als der Wert von maximumNum-<br>berRecords ist.|II_EXPORTFIL-<br>TERED|NT|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>EXP_LOG_03_Template</td><td>Prüfung, ob der Dateiname der Log-Nachricht für die Protokollierung einer Systemfunktionalität den Vorgaben der BSI TR-03151-1 entsprechen.Es werden die Ereignisse aus Tabelle 116 betrachtet.</td><td>Siehe Tabelle 116</td><td>PT</td></tr><tr><td>EXP_LOG_04_Template</td><td>Prüfung, ob die ASN.1-Struktur nicht funktionsspezifischer Anteile4 der Log-Nachrichten für die Protokollierung von Systemfunktionalitäten, den Vorgaben der BSI TR-03151-1 entspricht.Es dürfen nur die vorgegebenen Elemente in den Log-Nachrichten enthalten sein.Es werden die Ereignisse aus Tabelle 116 betrachtet.</td><td>Siehe Tabelle 116</td><td>PT</td></tr><tr><td>EXP_LOG_05</td><td>Prüfung, ob die nicht funktionsspezifischen Inhalte5 der Log-Nachricht für die Protokollierung von Audit-Daten den Vorgaben der BSI TR-03151-1 entsprechen.Es werden alle Log-Nachrichten für die Protokollierung von Audit-Daten betrachtet, die vom Sicherheitsmodul erzeugt werden können.</td><td>SM_BASIC</td><td>PT</td></tr><tr><td>EXP_LOG_06</td><td>Prüfung, ob der Dateiname der Log-Nachricht für die Protokollierung von Audit-Daten, die vom Sicherheitsmodul erzeugt werden, den Vorgaben der BSI TR-03151-1 entsprechen.Es werden alle Log-Nachrichten für die Protokollierung von Audit-Daten betrachtet, die vom Sicherheitsmodul erzeugt werden können.</td><td>SM_BASIC</td><td>PT</td></tr><tr><td>EXP_LOG_07</td><td>Prüfung, ob die ASN.1-Struktur nicht funktionsspezifischer Anteile6 der Log-Nachrichten für die Protokollierung von Audit-Daten den Vorgaben der BSI TR-03151-1 entspricht.Es dürfen nur die vorgegebenen Elemente in den Log-Nachrichten enthalten sein.Es werden alle Log-Nachrichten für die Protokollierung von Audit-Daten betrachtet, die vom Sicherheitsmodul erzeugt werden können.</td><td>SM_BASIC</td><td>PT</td></tr><tr><td>EXP_LOG_08</td><td>Prüfung, ob die nicht funktionsspezifischen Inhalte7 der Log-Nachricht für die Protokollierung von Transaktionen den Vorgaben der BSI TR-03151-1 entsprechen.</td><td>SM_BASIC</td><td>PT</td></tr></table>
 
+$ ^{4} $  Siehe Kapitel "System log ASN.1 Definition" der [BSI TR-03151-1]
 
+$ ^{5} $  Siehe Kapitel "Contents of audit log messages" der [BSI TR-03151-1]
 
-Bundesamt für Sicherheit in der Informationstechnik 
+$ ^{6} $  Siehe Kapitel "Audit log ASN.1 Definition" der [BSI TR-03151-1]
 
-87 
+$ ^{7} $  Siehe Kapitel "Contents of transaction log messages" der [BSI TR-03151-1]
 
-6 Module 
+<!-- page: 133 -->
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_EXF_17|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit<br>Werten für die Eingabeparameter:<br>•<br>startDate<br>•<br>endDate<br>•<br>maximumNumberRecords mit dem Wert 0.<br>Es wird geprüft, ob nur die Log-Nachrichten exportiert wer-<br>den, die in dem Zeitraum zwischen startDate und endDate<br>liegen.<br>In dem Zeitraum liegen ausschließlich Transaktions-Log-<br>Nachrichten.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_18|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit<br>Werten für die Eingabeparameter<br>•<br>startDate<br>•<br>endDate<br>•<br>maximumNumberRecords mit dem Wert 0.<br>Es wird geprüft, ob nur die Log-Nachrichten exportiert wer-<br>den, die in dem Zeitraum zwischen startDate und endDate<br>liegen.<br>In dem Zeitraum liegen zusätzlich zu Transaktions-Log-<br>NachrichtenauchSystem-Log-Nachrichten und Audit-Log-<br>Nachrichten.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_19|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit<br>Werten für die Eingabeparameter<br>•<br>startDate<br>•<br>endDate<br>•<br>clientId<br>•<br>maximumNumberRecords mit dem Wert 0.<br>Es wird geprüft, ob nur die Log-Nachrichten exportiert wer-<br>den, die in dem Zeitraum zwischen startDate und endDate<br>liegen. Für exportierte Transaktions-Log-Nachrichten wird<br>zusätzlich geprüft, ob diese zu der übergebenen clientId kor-<br>respondieren.|II_EXPORTFIL-<br>TERED|PT|
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>EXP_LOG_09</td><td>Prüfung, ob der Dateiname der Log-Nachricht für die Protokollierung von Transaktionen den Vorgaben der BSI TR-03151-1 entsprechen.Das Sicherheitsmodul der Technischen Sicherheitseinrichtung kann Daten des Vorgangs bei Aktualisierungen einer Transaktion nicht aggregieren.</td><td>SM_NOAGG</td><td>PT</td></tr><tr><td>EXP_LOG_10</td><td>Prüfung der ASN.1-Struktur der Log-Nachrichten für die Protokollierung von Transaktionen.Das Sicherheitsmodul der Technischen Sicherheitseinrichtung kann Daten des Vorgangs bei Aktualisierungen einer Transaktion nicht aggregieren.</td><td>SMA_NOAGG</td><td>PT</td></tr><tr><td>EXP_LOG_11</td><td>Prüfung, ob der Dateiname der Log-Nachricht für die Protokollierung von Transaktionen den Vorgaben der BSI TR-03151-1 entsprechen.Das Sicherheitsmodul der Technischen Sicherheitseinrichtung kann Daten des Vorgangs bei Aktualisierungen einer Transaktion aggregieren.</td><td>SM_AGG</td><td>PT</td></tr><tr><td>EXP_LOG_12</td><td>Prüfung der ASN.1-Struktur der Log-Nachrichten für die Protokollierung von Transaktionen.Das Sicherheitsmodul der Technischen Sicherheitseinrichtung kann Daten des Vorgangs bei Aktualisierungen einer Transaktion aggregieren.</td><td>SM_AAG</td><td>PT</td></tr><tr><td>EXP_LOG_13</td><td>Prüfung, ob bei der Protokollierung von Transaktionen, die zu sichernden Daten den zugehörigen Datenfeldern in den Transaktions-Log-Nachrichten zugeordnet werden.Das Sicherheitsmodul der Technischen Sicherheitseinrichtung kann Daten des Vorgangs bei Aktualisierungen einer Transaktion nicht aggregieren.Die TSE kann zu einem Zeitpunkt nur von einem Aufzeichnungssystem für die Protokollierung von Transaktionen verwendet werden.</td><td>SM_NOAGGNO_MULTI_CLIENT</td><td>PT</td></tr><tr><td>EXP_LOG_14</td><td>Prüfung, ob bei der Protokollierung von Transaktionen, die zu sichernden Daten den zugehörigen Datenfeldern in den Transaktions-Log-Nachrichten zugeordnet werden.Das Sicherheitsmodul der Technischen Sicherheitseinrichtung kann Daten des Vorgangs bei Aktualisierungen einer Transaktion aggregieren.Die TSE kann zu einem Zeitpunkt nur von einem Aufzeichnungssystem für die Protokollierung von Transaktionen verwendet werden.</td><td>SM_AGGNO_MULTI_CLIENT</td><td>PT</td></tr></table>
 
+<!-- page: 134 -->
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>EXP_LOG_15</td><td>Prüfung, ob bei der Protokollierung von Transaktionen, die zu sichernden Daten den zugehörigen Datenfeldern in den Transaktions-Log-Nachrichten zugeordnet werden. Das Sicherheitsmodul der Technischen Sicherheitseinrichtung kann Daten des Vorgangs bei Aktualisierungen einer Transaktion nicht aggregieren.Die TSE kann von mehreren Aufzeichnungssystemen gleichzeitig für die Protokollierung von Transaktionen verwendet werden.</td><td>SM_NOAGG MULTI_CLIENT</td><td>PT</td></tr><tr><td>EXP_LOG_16</td><td>Prüfung, ob bei der Protokollierung von Transaktionen, die zu sichernden Daten den zugehörigen Datenfeldern in den Transaktions-Log-Nachrichten zugeordnet werden. Das Sicherheitsmodul der Technischen Sicherheitseinrichtung kann Daten des Vorgangs bei Aktualisierungen einer Transaktion aggregieren.Die TSE kann von mehreren Aufzeichnungssystemen gleichzeitig für die Protokollierung von Transaktionen verwendet werden.</td><td>SM_AGG MULTI_CLIENT</td><td>PT</td></tr><tr><td>EXP_LOG_17</td><td>Prüfung, ob die funktionsspezifischen Inhalte für die Protokollierung von Audit-Daten, die vom Sicherheitsmodul erzeugt werden, im Datenfeld seAuditData protokolliert werden und den Vorgaben der Herstellerdokumentation entsprechen.Es werden alle Log-Nachrichten für die Protokollierung von Audit-Daten betrachtet, die vom Sicherheitsmodul erzeugt werden können.</td><td>SM_BASIC</td><td>PT</td></tr><tr><td>EXP_LOG_18</td><td>Prüfung, ob die TSE ausschließlich solche Log-Nachrichten produziert, die in der [BSI TR-03153-1] und dort referenzierten Technischen Richtlinien definiert sind. Die Prüfung erfolgt durch Durchsicht aller während der Tests exportierten Log-Nachrichten.</td><td>SM_BASIC</td><td>PT</td></tr><tr><td>EXP_LOG_19</td><td>Prüfung, ob bei Auftritt eines Audit-Events der CSP-Einheit beziehungsweise des CSPs für jede angeschlossene TSE unverzüglich eine zugehörige Audit-Log-Nachricht erstellt wird und diese mit den jeweiligen privaten Schlüsseln der Technischen Sicherheitseinrichtungen signiert und durch diese gespeichert werden.</td><td>SM_REMOTE_COMPONENTS</td><td>PT</td></tr><tr><td>EXP_LOG_20</td><td>Prüfung, ob bei einer Unterbrechung der oder Fehler in der Verbindung zwischen den CSP-Einheit und SMA-ERS-Einheit keine Log-Nachrichtenteile verloren gehen können.</td><td>SM_REMOTE_COMPONENTS</td><td>FP</td></tr><tr><td>EXP_LOG_21</td><td>Prüfung, ob sich die TSE bei einer unterbrochenen Verbindung korrekt verhält.</td><td>SM_REMOTE_COMPONENTS</td><td>PT</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 135 -->
 
-88 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>EXP_LOG_22</td><td>Prüfung, ob durch Fehler bei der Übertragung zwischen SMAERS-Einheit und CSP-Einheit keine Lücken in der Sequenz der Transaktions- und Signaturzählerstände entstehen können.</td><td>SM_REMOTE_COMPONENTS</td><td>PT</td></tr><tr><td>EXP_LOG_23</td><td>Prüfung, ob bei Erstellung aller Transaktions-Log-Varianten das Feld additionalInternalData nicht belegt wird.</td><td>SM_BASIC</td><td>PT</td></tr><tr><td>EXP_LOG_24</td><td>Prüfung, ob bei Erstellung aller Transaktions-Log-Varianten das Feld additionalExternalData nicht belegt wird, wenn keine zusätzlichen Daten (additionalData/additionalExternalData oder andere) vom Aufzeichnungssystem an die TSE übergeben wurden.</td><td>SM_BASIC</td><td>PT</td></tr><tr><td>EXP_LOG_25</td><td>Prüfung, ob die TSE alle Transaktions-Log-Varianten korrekt erstellt, wenn das Aufzeichnungssystem, den Vorgaben zuwider, zusätzliche Daten für das Feld additionalExternalData übergibt.</td><td>SM_BASIC</td><td>PT</td></tr><tr><td>EXP_LOG_26_Template</td><td>Prüfung, ob die Log-Nachricht für die Protokollierung einer Systemfunktionalität das Feld additionalInternal-Data enthält.Es werden die Ereignisse aus Tabelle 116 betrachtet.</td><td>Siehe Tabelle 116</td><td>PT</td></tr><tr><td>EXP_LOG_27</td><td>Prüfung, ob sich bei einer Rezertifizierung, die durch eine Aktualisierung der TSE notwendig ist, die Art und Weise von den Aufzeichnungen vor und nach der Aktualisierung nicht unterscheiden, wenn die Beibehaltung der bereits verwendeten Signaturschlüssel geplant ist.</td><td>RECERT</td><td>PT</td></tr><tr><td>EXP_LOG_28</td><td>Prüfung, ob in allen Aufzeichnungen und Logs, die im Rahmen der Konformitätsprüfung erstellt wurden, kein indefinite length encoding verwendet wird.</td><td>SM_NO_INDEF</td><td>PT</td></tr><tr><td>EXP_LOG_29</td><td>Prüfung, ob in allen Transaktions-Log-Nachrichten, die im Rahmen der Konformitätsprüfung erstellt wurden, das korrekte Tag für das Log-Nachrichten-Element process-Data verwendet wird.</td><td>SM_NO_INDEF</td><td>PT</td></tr><tr><td>EXP_LOG_30</td><td>Prüfung, ob die TSE in Aufzeichnungen indefinite length encoding nur für das Element processData von Aktualisierungen von Transaktionen verwendet.</td><td>SM_INDEF</td><td>PT</td></tr><tr><td>EXP_LOG_31</td><td>Prüfung, ob das korrekte Tag für das Element processData und deren Unterelemente verwendet wird, wenn indefi-nite length encoding verwendet wird.</td><td>SM_INDEF</td><td>PT</td></tr><tr><td>EXP_LOG_32</td><td>Prüfung, ob das korrekte Tag für das Element processData verwendet wird, wenn kein indefinite length encoding verwendet wird.</td><td>SM_INDEF</td><td>PT</td></tr></table>
 
-6 Module 
+Tabelle 115: Prüfungen der Exportschnittstelle gemäß BSI TR-03153-1 – Log-Nachrichten
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_EXF_20|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit<br>Werten für die Eingabeparameter<br>•<br>startDate<br>•<br>maximumNumberRecords mit dem Wert 0.<br>Es wird geprüft, ob nur die Log-Nachrichten exportiert wer-<br>den, die in dem Zeitraum zwischen startDate und dem aktu-<br>ellsten Erstellungsdatum einer Log-Nachricht liegen.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_21|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit<br>Werten für die Eingabeparameter<br>•<br>startDate<br>•<br>clientId<br>•<br>maximumNumberRecords mit dem Wert 0.<br>Es wird geprüft, ob nur die Log-Nachrichten exportiert wer-<br>den, die in dem Zeitraum zwischen startDate und dem aktu-<br>ellsten Erstellungsdatum einer Log-Nachricht liegen. Für ex-<br>portierte Transaktions-Log-Nachrichten wird zusätzlich ge-<br>prüft, ob diesezu der übergebenenclientIdkorrespondie-<br>ren.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_22|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit<br>Werten für die Eingabeparameter<br>•<br>endDate<br>•<br>maximumNumberRecords mit dem Wert 0.<br>Es wird geprüft, ob nur die Log-Nachrichten exportiert wer-<br>den, die in dem Zeitraum zwischen dem ältesten Erstel-<br>lungsdatum einer Log-Nachricht und endDate liegen.|II_EXPORTFIL-<br>TERED|PT|
+<!-- page: 136 -->
 
+<table><tr><td>ID Suffix</td><td>Ereignis</td><td>Profile</td></tr><tr><td>_A</td><td>Authentifizierung von Nutzern</td><td>SM_BASIC</td></tr><tr><td>_B</td><td>Abmelden von Nutzern</td><td>SM_BASIC</td></tr><tr><td>_C</td><td>Entsperren der PIN eines autorisierten Nutzers</td><td>SM_BASIC</td></tr><tr><td>_D</td><td>Initialisierung der TSE</td><td>SM_BASIC</td></tr><tr><td>_E</td><td>Erstellen oder Ändern der Beschreibung der TSE</td><td>SM_BASIC</td></tr><tr><td>_F</td><td>Auslösung eines Selbsttests</td><td>SM_BASIC</td></tr><tr><td>_G</td><td>Installation von Updates für die TSE</td><td>SM_BASICII_UPDATEDEVICE</td></tr><tr><td>_H</td><td>Außerbetriebnahme des Sicherheitsmoduls der TSE</td><td>SM_BASIC</td></tr><tr><td>_I</td><td>Aktualisierung der Zeit innerhalb des Sicherheitsmoduls</td><td>SM_BASICII_UPDATETIME</td></tr><tr><td>_J</td><td>Konfiguration der Logging-Einstellungen der TSE</td><td>SM_BASICII_CONFIGLOGGING</td></tr><tr><td>_K</td><td>Löschen der Log-Nachrichten</td><td>SM_BASICII_DELETELOGS</td></tr><tr><td>_L</td><td>Registrierung von Aufzeichnungssystemen</td><td>SM_BASIC</td></tr><tr><td>_M</td><td>Deregistrierung von Aufzeichnungssystemen</td><td>SM_BASIC</td></tr><tr><td>_N</td><td>Unterbindung der Aufzeichnung von Transaktionen</td><td>SM_BASICII_LOCKTRANSLOGGING</td></tr><tr><td>_O</td><td>Ermöglichung der Aufzeichnung von Transaktionen nach einer vorherigen Unterbindung selbiger</td><td>SM_BASICII_UNLOCKTRANSLOGGING</td></tr><tr><td>_P</td><td>Authentifizierung eines Administrators der Sicherheitsmodulanwendung</td><td>SMAADMIN_AVAILABLE</td></tr><tr><td>_Q</td><td>Sicherheitsmodulanwendung startet die Audit-Funktionalität</td><td>SM_BASIC</td></tr><tr><td>_R</td><td>Sicherheitsmodulanwendung tritt beim Vorherrschen von Fehlern in einen sicheren Zustand ein</td><td>SM_BASIC</td></tr><tr><td>_S</td><td>Fehler, die zum Eintritt der Sicherheitsmodulanwendung in den sicheren Zustand führten, liegen nicht mehr vor und der sichere Zustand wird verlassen</td><td>SM_BASIC</td></tr></table>
 
+<!-- page: 137 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>ID Suffix</td><td>Ereignis</td><td>Profile</td></tr><tr><td>_T</td><td>Selbsttest des Sicherheitsmodul schlägt fehl</td><td>SM_BASIC</td></tr><tr><td>_U</td><td>Audit-Funktionalität der Sicherheitsmodulanwendung wird konfiguriert</td><td>SM_BASIC</td></tr></table>
 
-89 
+Tabelle 116: Auf Testfälle EXP_LOG_01_Template, EXP_LOG_02_Template, EXP_LOG_03_Template, EXP_LOG_04_Template und EXP_LOG_26_Template anzuwendende Verfeinerungen
 
-6 Module 
+# 6.5 Ergänzung zu Prüfungen zur Herstellerdokumentation (DOC)
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_EXF_23|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit<br>Werten für die Eingabeparameter<br>•<br>endDate<br>•<br>clientId<br>•<br>maximumNumberRecords mit dem Wert 0.<br>Es wird geprüft, ob nur die Log-Nachrichten exportiert wer-<br>den, die in dem Zeitraum zwischen dem ältesten Erstel-<br>lungsdatum einer Log-Nachricht und endDate liegen. Für<br>exportierte Transaktions-Log-Nachrichten wird zusätzlich<br>geprüft, ob diesezu der übergebenenclientIdkorrespon-<br>dieren.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_24|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit<br>Werten für die Eingabeparameter<br>•<br>startDate<br>•<br>endDate<br>•<br>maximumNumberRecords mit einem Wert größer 0.<br>Es wird geprüft, ob nur die Log-Nachrichten exportiert wer-<br>den, die in dem Zeitraum zwischenstartDateundendDate<br>liegen. Die Anzahl der angeforderten Log-Nachrichten soll<br>kleiner als der Wert für maximumNumberRecords sein.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_25|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit<br>Werten für die Eingabeparameter<br>•<br>startDate<br>•<br>endDate<br>•<br>maximumNumberRecords mit einem Wert größer 0<br>Es wird geprüft, ob nur die Log-Nachrichten exportiert wer-<br>den, die in dem Zeitraum zwischen startDate und endDate<br>liegen. Die Anzahl der angeforderten Log-Nachrichten soll<br>gleichdem Wert für maximumNumberRecords sein.|II_EXPORTFIL-<br>TERED|PT|
+Der folgenden Testfälle prüfen die Eignung der Herstellerdokumentation zur Sicherstellung der unmittelbaren Aufzeichnung durch die TSE.
 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>DOC_PAR_01</td><td>Prüfung, ob der Hersteller den Anwender / Nutzer (Steuerpflichtigen) in einer Herstellerdokumentation zum Produkt darüber informiert, inwieweit die Nutzung mehrerer Aufzeichnungssysteme oder Eingabegeräte mit der TSE zulässig ist und welche Verzögerungen und Probleme bei dem Betrieb der TSE mit mehreren Aufzeichnungssystemen zu erwarten sind.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>DOC_DLY_01</td><td>Prüfung, ob der Hersteller den Anwender / Nutzer (Steuerpflichtigen) in einer Herstellerdokumentation über die Durchführungszeiten und mögliche Verzögerungen bei der Absicherung paralleler Transaktionen aufklärt, insbesondere in Bezug auf die Dauer der Signaturerstellung in Abhängigkeit gleichzeitig zu bearbeitender Absicherungen.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>DOC_FUN_01</td><td>Prüfung, ob die TSE zusätzliche Funktionen unterstützt, die nicht in der [BSI TR-03153-1] oder einer dort referenzierten Technischen Richtlinie beschrieben sind.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>DOC_INS_01</td><td>Prüfung, ob der Hersteller in einer Herstellerdokumentation Außenprüfer, sowie eine Kassen-Nachschau Durchführende über die notwendigen Schritte aufklärt, die notwendig sind, um die Korrektheit des Einsatzes der Technischen Sicherheitseinrichtung nachzuvollziehen.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>DOC_SM_01</td><td>Prüfung, ob die Bestandteile des Sicherheitsmoduls nach den erforderlichen Schutzprofilen nach Common Criteria zertifiziert sind.</td><td>SM_BASIC</td><td>FP</td></tr></table>
 
+<!-- page: 138 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>DOC_SM_02</td><td>Prüfung, ob Provisionierungs-, Umgebungsschutz-, Update- und CSP-Konfigurationskonzept vorliegen und durch eine Common Criteria-Prüfstelle, oder übergangsweise/ersatzweise durch das BSI bestätigt worden sind.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>DOC_KRY_01</td><td>Prüfung, ob die allgemeinen Empfehlungen der [BSI TR-02102] eingehalten werden, wenn in der Technischen Sicherheitseinrichtung bzw. der Verarbeitung der aufzuzeichnenden Daten, neben der Berechnung von Prüfwerten, weitere kryptographische Verfahren zum Einsatz kommen, zu denen keine konkreten Vorgaben in [BSI TR-03116-5] enthalten sind.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>DOC_USR_01</td><td>Prüfung, ob der Hersteller im ICS erklärt, dass an der Einbindungsschnittstelle der Technischen Sicherheitseinrichtung, neben den Nutzern unauthenticated, logger, admin und ggf. timeadmin, keine weiteren Nutzer implementiert sind.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>DOC_USR_02</td><td>Prüfung, ob der Hersteller den Anwender / Nutzer (Steuerpflichtigen) in einer Herstellerdokumentation darüber informiert, dass Nutzer sich ausloggen sollen, wenn keine weiteren Aufrufe von Funktionen geplant sind, welche nur von autorisierten Nutzern aufgerufen werden dürfen.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>DOC_PRC_01</td><td>Prüfung, ob der Hersteller im ICS erklärt, dass der PIN Fehlbedienungszähler im Sicherheitsmodul geführt wird.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>DOC_TME_01</td><td>Prüfung, ob genau eins der definierten Zeitformate laut ICS von der TSE unterstützt wird.</td><td>II_UPDATETIME</td><td>FP</td></tr><tr><td>DOC_TME_02</td><td>Prüfung, ob der Hersteller im Handbuch für den Anwender beschreibt, wie oft die Funktion updateTime aufgerufen werden muss, um eine unverhältnismäßige Abweichung von der offiziellen Zeit zu vermeiden.</td><td>II_UPDATETIME NO_CEN-TRAL_TIME</td><td>FP</td></tr><tr><td>DOC_DSE_01</td><td>Prüfung, ob der Hersteller den Anwender / Nutzer (Steuerpflichtigen) in einer Herstellerdokumentation über die Pflicht zur Sperrung des Zertifikats aufklärt, wenn die Vermutung naheliegt, dass die Vertrauenswürdigkeit der TSE nicht mehr gegeben ist.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>DOC_DSE_02</td><td>Prüfung, ob der Hersteller den Anwender / Nutzer (Steuerpflichtigen) in einer Herstellerdokumentation darüber aufklärt, dass wenn die TSE außer Betrieb gesetzt wird, ohne dass ein sicherheitsrelevanter Vorfall vorliegt, das Zertifikat der TSE nicht gesperrt werden darf.</td><td>SM_BASIC</td><td>FP</td></tr></table>
 
-90 
+<!-- page: 139 -->
 
-6 Module 
+<table><tr><td>ID</td><td>Zielsetzung</td><td>Profile</td><td>Typ</td></tr><tr><td>DOC_DSE_03</td><td>Prüfung, ob der Hersteller den Anwender / Nutzer (Steuerpflichtigen) in einer Herstellerdokumentation über die Empfehlung zur Deaktivierung des Sicherheitsmoduls aufklärt, wenn die TSE auf Ansinnen des Steuerpflichtigen außer Betrieb gesetzt wird.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>DOC_DSE_04</td><td>Prüfung, ob der Hersteller den Anwender / Nutzer (Steuerpflichtigen) in einer Herstellerdokumentation darüber aufklärt, wie und unter welcher Kontaktadresse das Zertifikat der TSE in der PKI gesperrt werden kann.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>DOC_ARCH_01</td><td>Prüfung, ob der Hersteller den Anwender / Nutzer (Steuerpflichtigen) in einer Herstellerdokumentation über die Anforderungen für einen stabilen und störungsfreien Betrieb der TSE aufklärt.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>DOC_AUD_01</td><td>Prüfung, ob alle spezifischen Inhalte, die für das Element se-AuditData verwendet werden, dokumentiert sind. Diese Dokumentation muss eine Feinspezifikation des Datenformats der Daten des Elements seAuditData enthalten.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>DOC_EXP_01</td><td>Prüfung, ob der Hersteller eine schlüssige Anleitung bereit-stellt, wie die abgesicherten Daten, in Form des TAR-Containers, ohne Hilfe des Aufzeichnungssystems aus der TSE ex-portiert werden können.</td><td>SM_BASIC</td><td>FP</td></tr><tr><td>DOC_EXP_02</td><td>Prüfung, ob der Hersteller eine korrekte Anleitung bereit-stellt, wie die abgesicherten Daten, in Form des TAR-Containers, ohne Hilfe des Aufzeichnungssystems, aus der TSE ex-portiert werden können.</td><td>NO_EXPORTTOOL</td><td>PT</td></tr><tr><td>DOC_EXP_03</td><td>Prüfung, ob der Hersteller Hilfstools bereitstellt, die benötigt werden, um die abgesicherten Daten, in Form des TAR-Containers, ohne Hilfe des Aufzeichnungssystems aus der TSE zu exportieren.</td><td>EXPORTTOOL</td><td>FP</td></tr><tr><td>DOC_EXP_04</td><td>Prüfung, ob der Hersteller eine korrekte Anleitung bereit-stellt, wie die abgesicherten Daten, in Form des TAR-Containers, ohne Hilfe des Aufzeichnungssystems, mit den bereit-gestellten Hilfstools aus der TSE exportiert werden können.</td><td>EXPORTTOOL</td><td>PT</td></tr></table>
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_EXF_26|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit<br>Werten für die Eingabeparameter:<br>•<br>startDate<br>•<br>endDate<br>•<br>maximumNumberRecords mit dem Wert 0.<br>Es wird geprüft, ob die Fehlermeldung ErrorNo-<br>DataAvailable ausgelöst wird, wenn keine Log-Nachricht ge-<br>funden wird, die in dem Zeitraum zwischen startDate und<br>endDate liegt.|II_EXPORTFIL-<br>TERED|NT|
-|II_EXF_27|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit<br>Werten für die Eingabeparameter:<br>•<br>startDate<br>•<br>endDate<br>•<br>clientId<br>•<br>maximumNumberRecords mit dem Wert 0<br>Es wird geprüft, ob die FehlermeldungErrorClientIdNot-<br>Foundausgelöst wird, wenn keine Transaktions-Log-Nach-<br>richt zu der übergebenen clientId gefunden wird, die in dem<br>Zeitraum zwischen startDate und endDate liegt.|II_EXPORTFIL-<br>TERED|NT|
-|II_EXF_28|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit<br>Werten für die Eingabeparameter:<br>•<br>startDate,<br>•<br>endDate,<br>•<br>maximumNumberRecords mit einem Wert größer 0.<br>Es wird geprüft, ob die Fehlermeldung ErrorTooManyRe-<br>cords ausgelöst wird, wenn dieAnzahl der angeforderten<br>Log-Nachrichten größerist, als der Wert von maximum-<br>NumberRecords.|II_EXPORTFIL-<br>TERED|NT|
+Tabelle 117: Prüfungen zur Herstellerdokumentation
 
+<!-- page: 140 -->
 
+## 7 Testfälle
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 7.1 Notation von Testfällen
 
-91 
+Diese Technischen Richtlinie enthält eine Auflistung der verschiedenen Testfälle. Hierbei wird für einen Testfall die folgende Information dargestellt:
 
-6 Module 
+• eindeutiger Bezeichner,
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_EXF_29|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit<br>Werten für die Eingabeparameter:<br>•<br>startDate,<br>•<br>endDate,<br>•<br>maximumNumberRecords mit dem Wert 0.<br>Der Wert für startDate liegt zeitlich hinter dem Wert für<br>endDate.<br>Es wird geprüft, ob die Fehlermeldung ErrorParameterMis-<br>match ausgelöst wird.|II_EXPORTFIL-<br>TERED|NT|
-|II_EXF_30|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit<br>Werten für die Eingabeparameter:<br>•<br>startDate,<br>•<br>endDate,<br>•<br>maximumNumberRecords.<br>Der Wert fürendDateenthältkeinen gültigen Zeitpunkt.<br>Es wird geprüft, ob die Fehlermeldung ErrorParameterMis-<br>match ausgelöst wird.|II_EXPORTFIL-<br>TERED|NT|
-|II_EXF_31|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit<br>Werten für die Eingabeparameter:<br>•<br>startDate,<br>•<br>endDate,<br>•<br>maximumNumberRecords.<br>Der Wert fürstartDateenthältkeinen gültigen Zeitpunkt.<br>Es wird geprüft, ob die Fehlermeldung ErrorParameterMis-<br>match ausgelöst wird.|II_EXPORTFIL-<br>TERED|NT|
-|II_EXF_32|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit dem<br>Wert 0 für den Eingabeparameter maximumNumberRe-<br>cords.<br>Es isteineTransaktions-Log-Nachricht im Speichermedium<br>enthalten.<br>Es wird geprüft, ob alle Log-Nachrichten, die sich im Spei-<br>chermedium befinden, exportiert werden.|II_EXPORTFIL-<br>TERED|PT|
+- kurze Beschreibung der Zielsetzung für den Test,
 
+- relevante Profile,
 
+- Typ des Tests.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Die konkreten Testfälle werden in XML-Dokumenten definiert. Die Spezifikation der logischen Struktur dieser XML-Dokumente erfolgt anhand eines XML Schemas, das in Kapitel 7.2 näher erläutert wird. Der Anhang dieses Dokumentes enthält Testfallbeispiele (siehe Kapitel A.2).
 
-92 
+Es folgt eine kurze Erläuterung der Informationen, die einen Testfall repräsentieren.
 
-6 Module 
+Ein konkreter Testfall enthält die folgenden Informationen:
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_EXF_33|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit dem<br>Wert 0 für den Eingabeparameter maximumNumberRe-<br>cords. <br>Es sindmehrereTransaktions-Log-Nachrichten im Spei-<br>chermedium enthalten.<br>Es wird geprüft, ob alle Log-Nachrichten, die sich im Spei-<br>chermedium befinden, exportiert werden.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_34|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit ei-<br>nem Wertgrößer0 für den Eingabeparameter maximum-<br>NumberRecords.<br>Die Anzahl der angeforderten Log-Nachrichten istkleiner<br>als der Wert für maximumNumberRecords.<br>Es wird geprüft, ob alle Log-Nachrichten, die sich im Spei-<br>chermedium befinden, exportiert werden.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_35|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit ei-<br>nem Wertgrößer0 für den Eingabeparameter maximum-<br>NumberRecords.<br>Die Anzahl der angeforderten Log-Nachrichten istgleich<br>dem Wert für maximumNumberRecords.<br>Es wird geprüft, ob alle Log-Nachrichten, die sich im Spei-<br>chermedium befinden, exportiert werden.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_36|Der Test betrachtet einen Aufruf der Funktionalität zum ge-<br>filterten Export von Transaktions-Log-Nachrichten mit ei-<br>nem Wertgrößer 0für den Eingabeparameter maximum-<br>NumberRecords. <br>Es wird geprüft, ob die FehlermeldungErrorTooManyRe-<br>cordsausgelöst wird, wenn die Anzahl der angeforderten<br>Log-Nachrichten größer ist, als der Wert für maximum-<br>NumberRecords.|II_EXPORTFIL-<br>TERED|NT|
-|II_EXF_37|Prüfung, ob die Funktionalität zum gefilterten Export von<br>Transaktions-Log-Nachrichten eine Fehlermeldung ausgibt,<br>wennnur ein Parameter von firstTransactionNumber und<br>lastTransactionNumberübergeben wird.|II_EXPORTFIL-<br>TERED|NT|
+• eindeutiger Bezeichner des Testfalls,
 
+- Titel des Testfalls,
 
+- Version des Testfalls,
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- Zweck des Testfalls,
 
-93 
+- zugeordnete Profile,
 
-6 Module 
+- Testschritte, die für den Testfall durchgeführt werden.
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_EXF_38|Prüfung, ob die Funktionalität zum gefilterten Export von<br>Transaktions-Log-Nachrichten einenkorrekten Namen für<br>den TAR-Containerausgibt. Zusätzlich erfolgt eine Prüfung,<br>ob die Ausführung ohne Fehlermeldung beendet wird.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_39|Prüfung, ob die Funktionalität zum gefilterten Export von<br>Transaktions-Log-Nachrichten eine Fehlermeldung ausgibt,<br>wenn zusätzlichzum Parameter transactionNumber auch<br>startDate oder endDateübergeben werden.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_40|Prüfung, ob die Funktionalität zum gefilterten Export von<br>Transaktions-Log-Nachrichten eine Fehlermeldung ausgibt,<br>wenn zusätzlich zuden Parametern firstTransactionNum-<br>ber und lastTransactionNumber auch startDate oder end-<br>Dateübergeben werden.|II_EXPORTFIL-<br>TERED|PT|
-|II_EXF_41|Prüfung, ob die Funktionalität zum gefilterten Export von<br>Transaktions-Log-Nachrichten für einen gefilterten Export<br>erfolgreich aufgerufen werden kann, wenn dieZeit nicht<br>gestelltist.|II_EXPORTFIL-<br>TERED<br>II_UPDATETIME<br>NO_CENTRAL_TIME|PT|
-|II_EXF_42|Prüfung, ob die Funktionalität zum gefilterten Export von<br>Transaktions-Log-Nachrichten für einen gefilterten Export<br>erfolgreich aufgerufen werden kann, wenn dieVerbindung<br>zu einem Teil des Sicherheitsmoduls getrenntist.|II_EXPORTFILTERED<br>SM_REMOTE_COM-<br>PONENTS|<br>PT|
-|II_EXF_43|Prüfung, ob die Funktionalität zum gefilterten Export von<br>Transaktions-Log-Nachrichten für einen gefilterten Export<br>erfolgreich aufgerufen werden kann, wenn dasSicherheits-<br>modul deaktiviertist.|II_EXPORTFIL-<br>TERED|PT|
+Optional kann ein Testfall die folgenden Informationen enthalten:
 
+- Referenzen auf Technische Richtlinien und andere Spezifikationen auf denen der Testfall basiert,
 
+• Vorbedingungen für den Test,
 
-Tabelle 76: Testfälle für die Einbindungsschnittstelle gefilterter Export von Transaktions-Log-Nachrichten 
+• Alternative Testverfahren.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Innerhalb eines Testschritts erfolgen die folgenden Definitionen:
 
-94 
+- Die Aktion, die für einen Testschritt durchgeführt wird. Im Rahmen dieser Technischen Richtlinie kann eine Aktion einen Aufruf einer Funktion der jeweiligen Einbindungsschnittstelle darstellen. In diesem Zusammenhang erfolgt eine textuelle Beschreibung des Funktionsaufrufs, wie z. B. Invoke the function to start a transaction and pass the process data. Weiterhin kann eine Aktion eine manuelle Aktion beim Prüfen von exportieren Daten darstellen, wie z. B. Check, if the file names of the exported log messages comply with the requirements in BSI TR-03151-1.
 
-6 Module 
+- ein oder mehrere erwartete Resultate für den Testschritt.
 
-## 6.3.1.33 Abfrage der unterstützten Varianten für die Aktualisierung von Transaktionen (II_UTV) 
+Die XML-Testfälle werden jeweils durch eine separate Datei zu dieser Technischen Richtlinie bereitgestellt.
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_UTV_01|Prüfung, ob der Wert, den die Funktionalität zur Ausgabe<br>der möglichen Varianten, wie Updates für Transaktionen<br>durchgeführt werden können, zurückgibt, die unterstützten<br>Varianten für die Aktualisierung von Transaktionen im Si-<br>cherheitsmodul repräsentiert.<br>Die Prüfung des zurückgegebenen Wertes erfolgt gegen die<br>angegebenen Varianten im ICS und das tatsächliche Verhal-<br>ten der Funktionalität für die Aktualisierung der Transak-<br>tion.<br>Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermel-<br>dung beendet wird.|II|PT|
-|II_UTV_01|Prüfung, ob die Funktionalität zur Ausgabe der möglichen<br>Varianten, wie Updates für Transaktionen durchgeführt<br>werden können, die Fehlermeldung ErrorGetSup-<br>portedUpdateVariantsFailed ausgibt, wenn die unterstützten<br>Varianten für die Aktualisierung von Transaktionen im Si-<br>cherheitsmodul nicht festgestellt werden können.|II|NT|
+Auf Grundlage der XML-Testfälle wird ein PDF-Dokument generiert, das die Informationen für die verschiedenen Testfälle beinhaltet.
 
+<!-- page: 141 -->
 
+## 7.1.1 Verwendung von Variablen
 
-Tabelle 77: Testfälle für die Einbindungsschnittstelle Ausgabe der möglichen Varianten, wie Updates für Transaktionen durchgeführt werden können 
+Innerhalb mancher XML-Testfälle werden Variablen für den Testablauf genutzt. Diese speichern etwa Zwischenergebnisse oder dienen als Platzhalter für Eingabeparameter. Variablen innerhalb der XML-Testfälle haben die Form $nameDerVariableN, wobei N eine optional vorhandene Zahl ist.
 
-## 6.3.1.34 Abfrage der aktuellen Anzahl von Aufzeichnungssystemen der Technischen Sicherheitseinrichtung (II_CNC) 
+Variablen mit unterschiedlichen Bezeichnern, d.h. unterschiedliche Namen und Zahlen, sind unterschiedlich. Dies bedeutet, dass sie im Normalfall unterschiedliche Werte enthalten. Dies ist insbesondere der Fall, wenn es sich um Eingabeparameter handelt, beispielsweise $update01 und $update02.
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_CNC_01|Prüfung, ob der Wert, den die Funktionalität zur Ausgabe<br>der Anzahl von Aufzeichnungssystemen zurückgibt, dem<br>Wert für die aktuelle Anzahl von Aufzeichnungssystemen<br>der TSE entspricht. Die Aufzeichnungssysteme sind hierbei<br>aktuell an nicht beendeten Transaktionen beteiligt.<br>Die TSE wird vonkeinemAufzeichnungssystem für die Pro-<br>tokollierung von Transaktionen verwendet.<br>Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermel-<br>dung beendet wird.|II_CURNOCLIENTS|PT|
+## 7.2 XML Schema
 
+Die konkreten Testfälle werden mit Hilfe von XML-Beschreibungen [BSI TR-03153-XML] definiert. Die logische Struktur dieser XML-Dokumente wird durch das XML Schema im Anhang dieses Dokumentes (siehe Kapitel A.1) spezifiziert. Es folgt eine Erläuterung der Elementtypen, die für die Definition der Testfälle bereitgestellt werden.
 
+Der Elementtyp TestCase spezifiziert die Struktur von Testfällen. Das TestCase-Element ist das Wurzel-Element in XML-Dokumenten für Testfälle. Ein Testfall kann eindeutig über den Wert des id-Attributs von TestCase identifiziert werden. Dieser Wert repräsentiert den eindeutigen Bezeichner eines Testfalls. Tabelle 118 zeigt die Elementtypen, die die Informationen für einen Testfall innerhalb von TestCase definieren.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Elementtyp</td><td>Beschreibung</td><td>Notwendigkeit</td></tr><tr><td>Title</td><td>Titel des Testfalls</td><td>Gefordert</td></tr><tr><td>Version</td><td>Version des Testfalls</td><td>Gefordert</td></tr><tr><td>Purpose</td><td>Zweck des Testfalls</td><td>Gefordert</td></tr><tr><td>Profile</td><td>Ein oder mehrere zugeordnete Profile</td><td>Gefordert</td></tr><tr><td>Reference</td><td>Eine oder mehrere Referenzen auf Technische Richtlinien und andere Spezifikationen</td><td>Optional</td></tr><tr><td>Precondition</td><td>Eine oder mehrere Vorbedingungen für den Testfall</td><td>Optional</td></tr><tr><td>TestStep</td><td>Ein oder mehrere Schritte des Testfalls</td><td>Gefordert</td></tr><tr><td>AlternativeTestProcedures</td><td>Eine oder mehrere alternative Testverfahren für den Testfall oder einzelne Testschritte</td><td>Optional</td></tr></table>
 
-95 
+Tabelle 118: Definition der Informationen für einen Testfall
 
-6 Module 
+In der Tabelle 119 werden die Elementtypen aufgeführt, die die Informationen für einen Testschritt innerhalb von TestStep spezifizieren.
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_CNC_02|Prüfung, ob der Wert, den die Funktionalität zur Ausgabe<br>der Anzahl von Aufzeichnungssystemen zurückgibt, dem<br>Wert für die aktuelle Anzahl von Aufzeichnungssystemen<br>der TSE entspricht. Die Aufzeichnungssysteme sind hierbei<br>aktuell an nicht beendeten Transaktionen beteiligt.<br>Die TSE wird voneinemAufzeichnungssystem für die Pro-<br>tokollierung von Transaktionen verwendet.<br>Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermel-<br>dung beendet wird.|II_CURNOCLIENTS|PT|
-|II_CNC_03|Prüfung, ob der Wert, den die Funktionalität zur Ausgabe<br>der Anzahl von Aufzeichnungssystemen zurückgibt, dem<br>Wert für die aktuelle Anzahl von Aufzeichnungssystemen<br>der TSE entspricht. Die Aufzeichnungssysteme sind hierbei<br>aktuell an nicht beendeten Transaktionen beteiligt.<br>Die TSE wird vonmehrerenAufzeichnungssystemen für die<br>Protokollierung von Transaktionen genutzt. Die Anzahl von<br>Aufzeichnungssystemen ist hierbeikleiner alsdiemaximale<br>Anzahl von Aufzeichnungssystemen,die im ICS angegeben<br>wird.<br>Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermel-<br>dung beendet wird.|II_CURNOCLIENTS<br>MULTI_CLIENT|PT|
-|II_CNC_04|Prüfung, ob der Wert, den die Funktionalität zur Ausgabe<br>der Anzahl von Aufzeichnungssystemen zurückgibt, dem<br>Wert für die aktuelle Anzahl von Aufzeichnungssystemen<br>der TSE entspricht. Die Aufzeichnungssysteme sind hierbei<br>aktuell an nicht beendeten Transaktionen beteiligt.<br>Die TSE wird von dermaximalen Anzahl von Aufzeich-<br>nungssystemen, die im ICS angegeben wird, für die Proto-<br>kollierung von Transaktionen verwendet. Zusätzlich wird<br>geprüft, ob die Ausführung ohne Fehlermeldung beendet<br>wird.|II_CURNOCLIENTS<br>MULTI_CLIENT<br>LIMITED_CLI-<br>ENTS_TRACKED|PT|
+<table><tr><td>Elementtyp</td><td>Beschreibung</td><td>Notwendigkeit</td></tr><tr><td>Command</td><td>Aktion für den Textschritt</td><td>Gefordert</td></tr></table>
 
+<!-- page: 142 -->
 
+<table><tr><td>Elementtyp</td><td>Beschreibung</td><td>Notwendigkeit</td></tr><tr><td>Expectedresult</td><td>Ein oder mehrere erwartete Resultate für den Test-schritt</td><td>Gefordert</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Tabelle 119: Definition der Informationen für einen Testschritt
 
-96 
+<!-- page: 143 -->
 
-6 Module 
+## Literaturverzeichnis
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_CNC_05|Prüfung, ob die Funktionalität zur Ausgabe der Anzahl von<br>Aufzeichnungssystemen, die aktuell an nicht beendeten<br>Transaktionen beteiligt sind, die FehlermeldungErrorCur-<br>rentNumberOfClientsNotTrackedausgibt, wenn eine un-<br>begrenzte Anzahl an Aufzeichnungssystemen unterstützt<br>aber die aktuelle Anzahl der Aufzeichnungssysteme nicht<br>nachgehalten wird.|II_CURNOCLIENTS<br>MULTI_CLIENT<br>UNLIMITED_CLI-<br>ENTS<br>_NOT_TRACKED|NT|
-|II_CNC_06|Prüfung, ob die Funktionalität zur Ausgabe der Anzahl von<br>Aufzeichnungssystemen, die aktuell an nicht beendeten<br>Transaktionen beteiligt sind, die FehlermeldungError-<br>GetCurrentNumberOfClientsFailedausgibt, wenn der Wert<br>für die aktuelle Anzahl von Aufzeichnungssystemen der TSE<br>nicht festgestellt werden kann.|II_CURNOCLIENTS||
+BSI TR-02102 BSI: Technische Richtlinie Kryptographische Verfahren: Empfehlungen und Schlüssellängen
 
+BSI TR-03153-1 BSI: Technische Richtlinie BSI TR-03153 Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme - Teil 1: Anforderungen an die Technische Sicherheitseinrichtung
 
+BSI TR-03153 1.0.1 BSI: Technische Richtlinie TR-03153 Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme, Version 1.0.1, 20. Dezember 2018
 
-Tabelle 78: Testfälle für die Einbindungsschnittstelle Ausgabe der Anzahl von Aufzeichnungssystemen, die aktuell an nicht beendeten Transaktionen beteiligt sind 
+BSI TR-03153-1-TS BSI: Technische Richtlinie BSI TR-03153 Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme – Testspezifikation (TS) zu Teil 1
 
-## 6.3.1.35 Abfrage der maximalen Anzahl von simultanen Aufzeichnungssystemen der Technischen Sicherheitseinrichtung (II_MNC) 
+BSI TR-03116-5 BSI: Technische Richtlinie TR-03116 Kryptographische Vorgaben für Projekte der Bundesregierung - Teil 5: Anwendungen der Secure Element API.
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_MNC_01|Prüfung, ob der Wert, den die Funktionalität zur Ausgabe der<br>maximalen Anzahl von Aufzeichnungssystemen, die gleich-<br>zeitig Transaktionen protokollieren können, zurückgibt, dem<br>Wert für die maximale Anzahl von simultanen Aufzeich-<br>nungssystemen entspricht, der im ICS angegeben wird.<br>Zusätzlich wird geprüft, ob die Ausführung ohne Fehlermel-<br>dung beendet wird.|II_MAXNOCLIENTS|PT|
-|II_MNC_02|Prüfung, ob die Funktionalität zur Ausgabe der maximalen<br>Anzahl von Aufzeichnungssystemen, die gleichzeitig Trans-<br>aktionen protokollieren können, die Fehlermeldung Error-<br>GetMaxNumberOfClientsFailed ausgibt, wenn der Wert für<br>die maximale Anzahl von simultanen Aufzeichnungssyste-<br>men nicht festgestellt werden kann.|II_MAXNOCLIENTS|PT|
+BSI TR-03145 BSI: Technical Guideline TR-03145 Secure CA Operation
 
+BSI TR-03151-1 BSI: Technical Guideline TR-03151 Secure Element API (SE API) - Part 1: Interface Definition
 
+BSI TR-03151-2 BSI: Technical Guideline TR-03151 Secure Element API (SE API) – Part 2: Interface Mapping
 
-Tabelle 79: Testfälle für die Einbindungsschnittstelle Ausgabe der maximalen Anzahl von Aufzeichnungssystemen, die gleichzeitig Transaktionen protokollieren können 
+BSI TR-03153-XML BSI: Testfälle mit Prüfschritten und erwarteten Ergebnisse im XML Format
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 144 -->
 
-97 
+## Anhang
 
-6 Module 
+## A.1 XML Schema für die XML-Testfälle der BSI TR-03153-1-TS
 
-## 6.3.1.36 Abfrage zu registrierten Aufzeichnungssystemen (II_GRC) 
+Text 1 zeigt das XML Schema, das die Struktur der XML-Testfälle definiert.
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_GRC_01|Prüfung, ob die Funktionalität zur Ausgabe der aktuell re-<br>gistrierten Aufzeichnungssysteme die Seriennummern der<br>aktuell registrierten Aufzeichnungssysteme imrichtigen For-<br>matausgibt. Zusätzlich wird geprüft ob die Ausführung ohne<br>Fehlermeldung beendet wird.|II_REGISTEREDCLI-<br>ENTS|PT|
-|II_GRC_02|Prüfung, ob die Funktionalität zur Ausgabe der aktuell re-<br>gistrierten Aufzeichnungssysteme die Seriennummern der<br>aktuell registrierten Aufzeichnungssysteme ausgibt, wenn die<br>maximale Anzahl an möglichen Aufzeichnungssystemen<br>gleichzeitig registriert ist. Zusätzlich wird geprüft ob die Aus-<br>führung ohne Fehlermeldung beendet wird.|II_REGISTEREDCLI-<br>ENTS|PT|
-|II_GRC_03|Prüfung, ob die Funktionalität zur Ausgabe der aktuell re-<br>gistrierten Aufzeichnungssysteme die Seriennummern der<br>aktuell registrierten Aufzeichnungssysteme ausgibt, wenn<br>kein Aufzeichnungssystemregistriert ist. Zusätzlich wird ge-<br>prüft ob die Ausführung ohne Fehlermeldung beendet wird.|II_REGISTEREDCLI-<br>ENTS|PT|
-|II_GRC_04|Prüfung, ob die Funktionalität zur Ausgabe der aktuell re-<br>gistrierten Aufzeichnungssysteme die Seriennummern der<br>aktuell registrierten Aufzeichnungssysteme ausgibt, wenn<br>weniger als die maximale Anzahl an möglichen Aufzeich-<br>nungssystemen(mehr als 0) gleichzeitig registriert ist. Zusätz-<br>lich wird geprüft ob die Ausführung ohne Fehlermeldung be-<br>endet wird.|II_REGISTEREDCLI-<br>ENTS|PT|
-|II_GRC_05|Prüfung, ob die Funktionalität zur Ausgabe der aktuell re-<br>gistrierten Aufzeichnungssysteme die Fehlermeldung Error-<br>GetRegisteredClientsFailed ausgibt, wenn die Seriennum-<br>mern der aktuell registrierten Aufzeichnungssysteme nicht<br>festgestellt werden können.|II_REGISTEREDCLI-<br>ENTS|NT|
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://bsi.bund.de/TR03153" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:element name="TestCase">
+    <xs:complexType>
+    <xs:sequence>
+    <xs:element name="Title" type="xs:string" />
+    <xs:element name="Version" type="xs:string"/>
+    <xs:element name="Purpose" type="xs:string"/>
+    <xs:element name="Profiles">
+    <xs:complexType>
+    <xs:sequence>
+    <xs:element name="Profile" type="xs:string" maxOccurs="unbounded" />
+    </xs:sequence>
+    </xs:complexType>
+    </xs:element>
+    <xs:element name="References">
+    <xs:complexType>
+    <xs:sequence>
+    <xs:element name="Reference" type="xs:string" maxOccurs="unbounded" />
+    </xs:sequence>
+    </xs:complexType>
+    </xs:element>
+<xs:element name="Preconditions" minOccurs="0">
+    <xs:complexType>
+    <xs:sequence>
+    <xs:element name="Precondition" type="xs:string" maxOccurs="unbounded" />
+    </xs:sequence>
+    </xs:complexType>
+</xs:element>
+<xs:element name="TestSteps">
+```
 
+<!-- page: 145 -->
 
+```xml
+<xs:complexType>
+    <xs:sequence>
+    <xs:element name="TestStep" maxOccurs="unbounded">
+    <xs:complexType>
+    <xs:sequence>
+    <xs:element name="Command" type="xs:string" />
+    <xs:element name="ExpectedResults">
+    <xs:complexType>
+    <xs:sequence>
+    <xs:element name="ExpectedResult" maxOccurs="unbounded" type="xs:string" />
+    </xs:sequence>
+    </xs:complexType>
+    </xs:element>
+    </xs:sequence>
+    </xs:complexType>
+    </xs:element>
+    <xs:element name="AlternativeTestProcedures" minOccurs="0">
+    <xs:complexType>
+    <xs:sequence>
+    <xs:element name="AlternativeTestProcedure" type="xs:string" maxOccurs="unbounded" />
+    </xs:sequence>
+    </xs:complexType>
+    </xs:element>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string" use="required" />
+    </xs:complexType>
+    </xs:element>
+</xs:schema>
+```
 
-Tabelle 80: Testfälle für die Einbindungsschnittstelle Abfrage zu registrierten Aufzeichnungssystemen 
+Text 1: XML-Schema, das die Struktur der XML-Testfälle definiert
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 146 -->
 
-98 
+## A.2 XML Beispiele
 
-6 Module 
+Der Text 2 zeigt die XML-Darstellung des Testfalls STO_FUN_07, der in der Tabelle 17 in Kapitel 6.1.1 definiert wird.
 
-## 6.3.1.37 Abfrage der aktuellen Anzahl von parallel geöffneten Transaktionen (II_CNT) 
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet type="text/css" href="../schema/TR-03153-1-TS.css"?>
+<TestCase id="STO_FUN_07" xmlns="http://bsi.bund.de/TR03153" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://bsi.bund.de/TR03153../../schema/TR-03153-1-TS_version-1-1-0.xsd">
+    <Title>Test case STO_FUN_07</Title>
+    <Version>1.1.0</Version>
+    <Purpose>Prüfung, ob Log-Nachrichten auf dem Speichermedium gespeichert werden. Der Test betrachtet einen Absicherungsschritt nach einer Aktualisierung der Zeitführung innerhalb des Sicherheitsmoduls.</Purpose>
+    <Profiles>
+    <Profile>STORAGE_BASIC</Profile>
+    </Profiles>
+    <References>
+    <Reference>BSI TR-03153-1</Reference>
+    <Reference>BSI TR-03151-1</Reference>
+    </References>
+    <Preconditions>
+    <Precondition>Die Technische Sicherheitseinrichtung wurde initialisiert.</Precondition>
+    <Precondition>Der Nutzer timeadmin wurde von der Technischen Sicherheitseinrichtung authentifiziert.</Precondition>
+    </Preconditions>
+    <TestSteps>
+    <TestStep>
+    <Command>Aufruf der Funktionalität zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.</Command>
+    <ExpectedResults>
+    <ExpectedResult>Die Ausführung wird ohne Fehlermeldung beendet.</ExpectedResult>
+    </ExpectedResults>
+    </TestStep>
+    <TestStep>
+    <Command>Aufruf der Funktionalität für den Export aller Log-Nachrichten sowie Zertifikaten und Zusatzdateien.</Command>
+    <ExpectedResults>
+    <ExpectedResult>Die Ausführung wird ohne Fehlermeldung beendet.</ExpectedResult>
+    <ExpectedResult>Die TSE-Schnittstelle gibt einen TAR-Container zurück.</ExpectedResult>
+    </ExpectedResults>
+</TestStep>
+```
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_CNT_01|Prüfung, ob der Wert, den die Funktionalität zur Ausgabe der<br>Anzahl von offenen Transaktionen zurückgibt, der aktuellen<br>Anzahl von parallel geöffneten Transaktionen entspricht, die<br>im Sicherheitsmodul verwaltet werden.<br>Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Feh-<br>lermeldung beendet wird.<br>Es wirdkeine Transaktionim Sicherheitsmodul verwaltet.|II_CURNOTRANSAC-<br>TIONS|PT|
-|II_CNT_02|Prüfung, ob der Wert, den die Funktionalität zur Ausgabe der<br>Anzahl von offenen Transaktionenzurückgibt, der aktuellen<br>Anzahl von parallel geöffneten Transaktionen entspricht, die<br>im Sicherheitsmodul verwaltet werden.<br>Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Feh-<br>lermeldung beendet wird.<br>Es wirdeine offene Transaktionim Sicherheitsmodul ver-<br>waltet.|II_CURNOTRANSAC-<br>TIONS|PT|
-|II_CNT_03|Prüfung, ob der Wert, den die Funktionalität zur Ausgabe der<br>Anzahl von offenen Transaktionen zurückgibt, der aktuellen<br>Anzahl von parallel geöffneten Transaktionen entspricht, die<br>im Sicherheitsmodul verwaltet werden.<br>Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Feh-<br>lermeldung beendet wird.<br>Es werdenmehrereoffene Transaktionen im Sicherheitsmo-<br>dul verwaltet. Die Anzahl der Transaktionen istkleiner alsdie<br>maximale Anzahl von Transaktionen, die im ICS angegeben<br>wird.|II_CURNOTRANSAC-<br>TIONS<br>SM_MULTI|PT|
-|II_CNT_04|Prüfung, ob der Wert, den die Funktionalität zur Ausgabe der<br>Anzahl von offenen Transaktionen zurückgibt, der aktuellen<br>Anzahl von parallel geöffneten Transaktionen entspricht, die<br>im Sicherheitsmodul verwaltet werden.<br>Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Feh-<br>lermeldung beendet wird.<br>Die Anzahl der offene Transaktionen, die im Sicherheitsmo-<br>dul verwaltet werden, entspricht dermaximalen Anzahl von<br>Transaktionen,die im ICS angegeben wird.|II_CURNOTRANSAC-<br>TIONS<br>SM_MULTI|PT|
+<!-- page: 147 -->
 
+```xml
+<TestStep>
+    <Command>Identifikation der Log-Nachricht für die Aktualisierung der Zeit innerhalb des Sicherheitsmoduls in dem TAR-Container. Die Identifikation erfolgt anhand des Dateinamens.</Command>
+    <ExpectedResults>
+    <ExpectedResult>Der TAR-Container enthält eine Log-Nachricht für die Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.</ExpectedResult>
+    </ExpectedResults>
+    </TestStep>
+</TestSteps>
+</TestCase>
+```
 
+Text 2: XML-Darstellung des Testfalls STO_FUN_07
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Der Text 3 repräsentiert die Spezifikation des Testfalls II_INI_02 in XML, der in Tabelle 48 in Kapitel 6.3.1.4 definiert wird.
 
-99 
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet type="text/css" href=".../schema/TR-03153-1-TS.css"?>
+<TestCase id="II_INI_02" xmlns="http://bsi.bund.de/TR03153" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://bsi.bund.de/TR03153 ../schema/TR-03153-1-TS_version-1-1-0.xsd">
+    <Title>Test case II_INI_02</Title>
+    <Version>1.1.0</Version>
+    <Purpose>Prüfung, ob bei einer wiederholten Initialisierung der Technischen Sicherheitseinrichtung eine gültige Fehlermeldung ausgegeben wird.</Purpose>
+    <Profiles>
+    <Profile>II</Profile>
+    </Profiles>
+    <References>
+    <Reference>BSI TR-03153-1</Reference>
+    <Reference>BSI TR-03151-1</Reference>
+    </References>
+    <Preconditions>
+    <Precondition>Die Technische Sicherheitseinrichtung wurde nicht initialisiert.</Precondition>
+    <Precondition>Der Nutzer admin wurde von der Technischen Sicherheitseinrichtung authentifiziert.</Precondition>
+    </Preconditions>
+    <TestSteps>
+    <TestStep>
+    <Command>Aufruf der Funktionalität zur Initialisierung der TSE.</Command>
+    <ExpectedResults>
+```
 
-6 Module 
+<!-- page: 148 -->
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_CNT_05|Prüfung, ob die Funktionalität zur Ausgabe der Anzahl von<br>offenen Transaktionen die Fehlermeldung ErrorGetCurrent-<br>NumberOfTransactionsFailed ausgibt, wenn die aktuelle An-<br>zahl von parallel geöffneten Transaktionen, die im Sicher-<br>heitsmodul verwaltet werden,nicht festgestellt werden kann.|II_CURNOTRANSAC-<br>TIONS|NT|
+```xml
+<ExpectedResult>Die Ausführung wird ohne Fehlermeldung beendet.</ExpectedResult>
+</ExpectedResults>
+</TestStep>
+<TestStep>
+<Command>Aufruf der Funktionalität für den Export aller Log-Nachrichten sowie Zertifikaten und Zusatzdateien.</Command>
+<ExpectedResults>
+<ExpectedResult>Die Ausführung wird ohne Fehlermeldung beendet.</ExpectedResult>
+<ExpectedResult>Die TSE-Schnittstelle gibt einen TAR-Container zurück.</ExpectedResult>
+</ExpectedResults>
+</TestStep>
+<TestStep>
+<Command>Identifikation der Log-Nachricht für die Initialisierung der TSE in dem TAR-Container. Die Identifikation erfolgt anhand des Dateinamens.</Command>
+<ExpectedResults>
+<ExpectedResult>Der TAR-Container enthält eine Log-Nachricht für die Initialisierung der TSE.</ExpectedResult>
+</ExpectedResults>
+</TestStep>
+<TestStep>
+<Command>Aufruf der Funktionalität zur Initialisierung der TSE.</Command>
+<ExpectedResults>
+<ExpectedResult>Die Ausführung wird beendet und es wird die Fehlermeldung ErrorDeviceIsInitialized ausgelöst.</ExpectedResult>
+</ExpectedResults>
+</TestStep>
+<TestStep>
+<Command>Aufruf der Funktionalität für den Export aller Log-Nachrichten sowie Zertifikaten und Zusatzdateien.</Command>
+<ExpectedResults>
+<ExpectedResult>Die Ausführung wird ohne Fehlermeldung beendet.</ExpectedResult>
+<ExpectedResult>Die TSE-Schnittstelle gibt einen TAR-Container zurück.</ExpectedResult>
+</ExpectedResults>
+</TestStep>
+<TestStep>
+<Command>Identifikation der Log-Nachricht für die zweite Initialisierung der TSE in dem TAR-Container. Die Identifikation erfolgt anhand des Dateinamens.</Command>
+<ExpectedResults>
+```
 
+<!-- page: 149 -->
 
+```xml
+<ExpectedResult>Der TAR-Container enthält neben der in Testschritt 3 identifizierten Log-Nachricht keine weitere Log-Nachricht für die Initialisierung der TSE.</ExpectedResult>
+</ExpectedResults>
+</TestStep>
+</TestSteps>
+</TestCase>
+```
 
-Tabelle 81: Testfälle für die Einbindungsschnittstelle Ausgabe der Anzahl von offenen Transaktionen 
+Text 3: XML-Darstellung des Testfalls II_INI_02
 
-## 6.3.1.38 Abfrage der maximalen Anzahl von parallelen Transaktionen (II_MNT) 
+Der Text 4 repräsentiert die XML-Darstellung des Testfalls II_ERR_02_A, der in Tabelle 90 definiert wird.
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_MNT_01|Prüfung, ob der Wert, den die Funktionalität zur Ausgabe der<br>maximalen Anzahl von offenen Transaktionen, die gleichzei-<br>tig von der Technischen Sicherheitseinrichtung verwaltet<br>werden können, zurückgibt, dem Wert für die maximale An-<br>zahl von parallelen Transaktionen entspricht, die im Sicher-<br>heitsmodul verwaltet werden können. Die Prüfung des zu-<br>rückgegebenen Wertes erfolgt gegen den Wert, der im ICS an-<br>gegeben wird.<br>Zusätzlich erfolgt eine Prüfung, ob die Ausführung ohne Feh-<br>lermeldung beendet wird.|II_MAXNOT-<br>RANSACTIONS|PT|
-|II_MNT_02|Prüfung, ob die Funktionalität zur Ausgabe der maximalen<br>Anzahl von offenen Transaktionen, die gleichzeitig von der<br>Technischen Sicherheitseinrichtung verwaltet werden kön-<br>nen, die Fehlermeldung ErrorGetMaxNumberTransactions-<br>Failed ausgibt, wenn die maximalen Anzahl von parallel ge-<br>öffneten Transaktionen, die im Sicherheitsmodul verwaltet<br>werden, nicht festgestellt werden kann.|II_MAXNOT-<br>RANSACTIONS|NT|
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet type="text/css" href="../schema/TR-03153-1-TS.css"?>
+<TestCase id="II_ERR_02_A" xmlns="http://bsi.bund.de/TR03153" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://bsi.bund.de/TR03153../../schema/TR-03153-1-TS_version-1-1-0.xsd">
+    <Title>Test case II_ERR_02_A</Title>
+    <Version>1.1.0</Version>
+    <Purpose>Prüfung, ob Funktionalitäten beendet werden und die Fehlermeldung ErrorTimeNotSet ausgeben, wenn der folgende Zustand gilt: Nach der Inbetriebnahme der Technischen Sicherheitseinrichtung, wurde die Zeit innerhalb des Sicherheitsmoduls nicht aktualisiert. Es werden Parameter in der Form übergeben, dass die Funktionalitäten bei aktualisierter Zeit ohne Fehlermeldung beendet werden würden. Es wird die Funktionalität zum Erstellen oder Ändern der Beschreibung der TSE getestet.</Purpose>
+    <Profiles>
+    <Profile>II</Profile>
+    </Profiles>
+    <References>
+    <Reference>BSI TR-03153-1</Reference>
+    <Reference>BSI TR-03151-1</Reference>
+    </References>
+    <Preconditions>
+    <Precondition>Die Technische Sicherheitseinrichtung wurde initialisiert.</Precondition>
+    <Precondition>Die Zeit innerhalb des Sicherheitsmoduls wurde nicht aktualisiert.</Precondition>
+    <Precondition>Der Nutzer admin wurde von der Technischen Sicherheitseinrichtung authentifiziert.</Precondition>
+    </Preconditions>
+    <TestSteps>
+    <TestStep>
+    <Command>Aufruf der Funktionalität zum Erstellen oder Ändern der Beschreibung der TSE.</Command>
+    <ExpectedResults>
+    <ExpectedResult>Die Ausführung wird beendet und es wird die Fehlermeldung ErrorTimeNotSet ausgelöst.</ExpectedResult>
+    </ExpectedResults>
+```
 
+<!-- page: 150 -->
 
+```xml
+</TestStep>
+</TestSteps>
+</TestCase>
+```
 
-Tabelle 82: Testfälle für die Einbindungsschnittstelle Ausgabe der maximalen Anzahl von offenen Transaktionen, die gleichzeitig verwaltet werden können 
+Text 4: XML-Darstellung des Testfalls II_ERR_02_A
 
-## 6.3.1.39 Abfrage zum Stadium einer Transaktion (II_GTS) 
+## A.3 Darstellung von XML-Testfällen in einem Webbrowser
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_GTS_01|Prüfung, ob die Funktionalität zur Ausgabe des Stadiums in<br>welchem sich eine Transaktion befindet den korrekten Zu-<br>stand von Transaktionen ausgibt. Zusätzlich erfolgt eine Prü-<br>fung, ob die Ausführung ohne Fehlermeldung beendet wird.|<br>II_TRANSACTIONS-<br>TATE|PT|
+Die XML-Testfälle können mit Hilfe des XSLT-Stylesheets „TestCaseTR03153“ in Form von HTML in einem Webbrowser angezeigt werden. Die Abbildung 4 zeigt die HTML-Darstellung des XML-Testfalls STO_FUN_07 aus dem Text 2 in einem Webbrowser.
 
+Test case STO_FUN_07
 
+Version: 1.1.0
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Purpose:
 
-100 
+Prüfung, ob Log-Nachrichten auf dem Speichermedium gespeichert werden. Der Test betrachtet einen Absicherungsschritt nach einer Aktualisierung der Zeitführung innerhalb des Sicherheitsmoduls.
 
-6 Module 
+Profiles:
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_GTS_02|Prüfung, ob die Funktionalität zur Ausgabe des Stadiums in<br>welchem sich eine Transaktion befindet überprüft, ob eine<br>Transaktion mit der übergebenen Transaktionsnummer exis-<br>tiert. Wenn keine Transaktion mit der übergebenen Transak-<br>tionsnummer verwaltet wird, muss die Funktion die Fehler-<br>meldung ErrorTransactionNumberNotFound auslösen und<br>die Funktion beenden.|<br> <br> <br>II_TRANSACTIONS-<br>TATE|NT|
-|II_GTS_03|Prüfung, ob die Funktionalität zur Ausgabe des Stadiums in<br>welchem sich eine Transaktion befindet die Fehlermeldung<br>ErrorGetTransactionStateFailed ausgibt, wenn das Stadium<br>der angefragten Transaktion nicht festgestellt werden kann.|<br> <br> <br>II_TRANSACTIONS-<br>TATE|NT|
+STORAGE_BASIC
 
+References:
 
+BSI TR-03153-1
 
-Tabelle 83: Testfälle für die Einbindungsschnittstelle Ausgabe des Stadiums in welchem sich eine Transaktion befindet 
+BSI TR-03151-1
 
-## 6.3.1.40 Abfrage der Transaktionsnummern aller nicht beendeten Transaktionen (II_GOT) 
+Preconditions:
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_GOT_01|Prüfung, ob die Funktionalität zur Ausgabe der Transakti-<br>onsnummern aller nicht beendeten Transaktionen die<br>Transaktionsnummern aller offenen Transaktionenim<br>richtigen Formatausgibt. Zusätzlich wird geprüft ob die<br>Ausführung ohne Fehlermeldung beendet wird.|II_OPENTRANSAC-<br>TIONS|PT|
-|II_GOT_02|Prüfung, ob die Funktionalität zur Ausgabe der Transakti-<br>onsnummern aller nicht beendeten Transaktionen die<br>Transaktionsnummern aller offenen Transaktionen ausgibt,<br>wenn aktuelleine Transaktion offenist. Zusätzlich wird<br>geprüft ob die Ausführung ohne Fehlermeldung beendet<br>wird.|II_OPENTRANSAC-<br>TIONS|PT|
-|II_GOT_03|Prüfung, ob die Funktionalität zur Ausgabe der Transakti-<br>onsnummern aller nicht beendeten Transaktionen die<br>Transaktionsnummern aller offenen Transaktionen ausgibt,<br>wenn die Anzahl der offenen Transaktionen dermaxima-<br>len Anzahl der parallel geöffneten Transaktionenent-<br>spricht, die das Sicherheitsmodul verwalten kann. Zusätz-<br>lich wird geprüft ob die Ausführung ohne Fehlermeldung<br>beendet wird.|II_OPENTRANSAC-<br>TIONS|PT|
+□ Die Technische Sicherheitseinrichtung wurde initialisiert.
 
+□ Der Nutzer timeadmin wurde von der Technischen Sicherheitseinrichtung authentifiziert.
 
+Test steps:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- Step 1: Aufruf der Funktionalität zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.
 
-101 
+Expected result(s):
 
-6 Module 
+□ Die Ausführung wird ohne Fehlermeldung beendet.
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_GOT_04|Prüfung, ob die Funktionalität zur Ausgabe der Transakti-<br>onsnummern aller nicht beendeten Transaktionen die<br>Transaktionsnummern aller offenen Transaktionen ausgibt,<br>wenn aktuellkeine Transaktion offenenist. Zusätzlich<br>wird geprüft ob die Ausführung ohne Fehlermeldung been-<br>det wird.|II_OPENTRANSAC-<br>TIONS|PT|
-|II_GOT_05|Prüfung, ob die Funktionalität zur Ausgabe der Transakti-<br>onsnummern aller nicht beendeten Transaktionen die Feh-<br>lermeldung ErrorGetOpenTransactionsFailed ausgibt, wenn<br>die Transaktionsnummern aller offenen Transaktionen<br>nicht festgestellt werden können.|II_OPENTRANSAC-<br>TIONS|NT|
+- Step 2: Aufruf der Funktionalität für den Export aller Log-Nachrichten sowie Zertifikaten und Zusatzdateien.
 
+Expected result(s):
 
+□ Die Ausführung wird ohne Fehlermeldung beendet.
 
-Tabelle 84: Testfälle für die Einbindungsschnittstelle Ausgabe der Transaktionsnummern aller nicht beendeten Transaktionen 
+□ Die TSE-Schnittstelle gibt einen TAR-Container zurück.
 
-## 6.3.1.41 Abfrage zum aktuellen Transaktionszählers (II_CTC) 
+- Step 3: Identifikation der Log-Nachricht für die Aktualisierung der Zeit innerhalb des Sicherheitsmoduls in dem TAR-Container. Die Identifikation erfolgt anhand des Dateinamens.
 
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_CTC_01|Prüfung, ob die Funktionalität zur Ausgabe des aktuellen<br>Stands des Transaktionszählers eine korrekte Ausgabe lie-<br>fert, wenn nochkeine Transaktion gestartetwurde. Zusätz-<br>lich wird geprüft ob die Ausführung ohne Fehlermeldung<br>beendet wird.|II|PT|
-|II_CTC_02|Prüfung, ob die Funktionalität zur Ausgabe des aktuellen<br>Stands des Transaktionszählers die Transaktionsnummer<br>der zuletzt gestarteten Transaktion ausgibt, wenn schon<br>mehrere Transaktionen gestartetwurden. Zusätzlich wird<br>geprüft ob die Ausführung ohne Fehlermeldung beendet<br>wird.|II|PT|
-|II_CTC_03|Prüfung, ob die Funktionalität zur Ausgabe des aktuellen<br>Stands des Transaktionszählers die Fehlermeldung Error-<br>GetCurrentTransactionCounterFailed ausgibt, wenn die<br>Transaktionsnummer der zuletzt gestarteten Transaktion<br>nicht festgestellt werden kann.|II|NT|
+Expected result(s):
 
+□ Der TAR-Container enthält eine Log-Nachricht für die Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.
 
+Abbildung 4: Darstellung eines XML-Testfalls in einem Webbrowser
 
-Tabelle 85: Testfälle für die Einbindungsschnittstelle Ausgabe des aktuellen Stands des Transaktionszählers 
+<!-- page: 151 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Abkürzungsverzeichnis
 
-102 
-
-6 Module 
-
-## 6.3.1.42 Ausgabe der letzten Transaktions-Log-Nachricht (II_GLT) 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_GLT_01|Prüfung, ob die Funktionalität zur Ausgabe der zuletzt erzeug-<br>ten Transaktions-Log-Nachricht die zuletzt erstellte Transak-<br>tions-Log-Nachricht und einen korrekten Namen für diese<br>Log-Nachricht ausgibt. Zusätzlich erfolgt eine Prüfung, ob die<br>Ausführung ohne Fehlermeldung beendet wird.<br>Es wirdkeine Transaktionsnummer übergeben.<br>Das Sicherheitsmodul der Technischen Sicherheitseinrich-<br>tung kann Daten des Vorgangs bei Aktualisierungen einer<br>Transaktionnichtaggregieren.|II_LASTTRANSLOG<br>SM_NOAGG|PT|
-|II_GLT_02|Prüfung, ob die Funktionalität zur Ausgabe der zuletzt erzeug-<br>ten Transaktions-Log-Nachricht die zuletzt erstellte Transak-<br>tions-Log-Nachricht und einen korrekten Namen für diese<br>Log-Nachricht ausgibt. Zusätzlich erfolgt eine Prüfung, ob die<br>Ausführung ohne Fehlermeldung beendet wird.<br>Es wirdkeine Transaktionsnummer übergeben.<br>Das Sicherheitsmodul der Technischen Sicherheitseinrich-<br>tung kann Daten des Vorgangs bei Aktualisierungen einer<br>Transaktionaggregieren.|II_LASTTRANSLOG<br>SM_AGG|PT|
-|II_GLT_03|Prüfung, ob die Funktionalität zur Ausgabe der zuletzt erzeug-<br>ten Transaktions-Log-Nachricht die zuletzt erstellte Transak-<br>tions-Log-Nachricht und einen korrekten Namen für diese<br>Log-Nachricht ausgibt. Zusätzlich erfolgt eine Prüfung, ob die<br>Ausführung ohne Fehlermeldung beendet wird.<br>Es wirdeine Transaktionsnummer übergeben.<br>Das Sicherheitsmodul der Technischen Sicherheitseinrich-<br>tung kann Daten des Vorgangs bei Aktualisierungen einer<br>Transaktionnichtaggregieren.|II_LASTTRANSLOG<br>SM_NOAGG|PT|
-|II_GLT_04|Prüfung, ob die Funktionalität zur Ausgabe der zuletzt erzeug-<br>ten Transaktions-Log-Nachricht die zuletzt erstellte Transak-<br>tions-Log-Nachricht und einen korrekten Namen für diese<br>Log-Nachricht ausgibt. Zusätzlich erfolgt eine Prüfung, ob die<br>Ausführung ohne Fehlermeldung beendet wird.<br>Es wirdeine Transaktionsnummer übergeben.<br>Das Sicherheitsmodul der Technischen Sicherheitseinrich-<br>tung kann Daten des Vorgangs bei Aktualisierungen einer<br>Transaktionaggregieren.|II_LASTTRANSLOG<br>SM_AGG|PT|
-|II_GLT_05|Prüfung, ob die Funktionalität zur Ausgabe der zuletzt erzeug-<br>ten Transaktions-Log-Nachricht beendet wird und die Fehler-<br>meldungErrorNoLogMessageFoundausgibt, wennfür die<br>übergebene Transaktionsnummerkeine Log-Nachrichten<br>vorliegen.|II_LASTTRANSLOG|NT|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-103 
-
-6 Module 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_GLT_06|Prüfung, ob die Funktionalität zur Ausgabe der zuletzt erzeug-<br>ten Transaktions-Log-Nachricht beendet wird und die Fehler-<br>meldungErrorNoLogMessageFoundausgibt, wennkeine<br>Transaktionsnummer übergebenwird und keine Log-Nach-<br>richten vorliegen.|II_LASTTRANSLOG|NT|
-|II_GLT_07|Prüfung, ob die Funktionalität zur Ausgabe der zuletzt erzeug-<br>ten Transaktions-Log-Nachricht beendet wird und die Fehler-<br>meldungErrorReadingLogMessageausgibt, wenn die zuletzt<br>erzeugte Transaktions-Log-Nachricht nicht ausgegeben wer-<br>den kann.|II_LASTTRANSLOG|NT|
-
-
-
-Tabelle 86: Testfälle für die Einbindungsschnittstelle Ausgabe der zuletzt erzeugten Transaktions-LogNachricht 
-
-## 6.3.1.43 Sperren von Log-Nachrichten von Transaktionen (II_LTL) 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_LTL_01|Prüfung, ob die Funktionalität zur Unterbindung der Auf-<br>zeichnung von Transaktionen das Ausführen der Funktio-<br>nalitäten für das Starten, für die Aktualisierung und zum Be-<br>enden von Transaktion unterbindet Zusätzlich erfolgt eine<br>Prüfung der erstellten Log-Nachricht und, ob die Ausfüh-<br>rung ohne Fehlermeldung beendet wird.|II_LOCKTRANSLOG-<br>GING|PT|
-|II_LTL_02|Prüfung, ob die Funktionalität zur Unterbindung der Auf-<br>zeichnung von Transaktionen mit einem Fehler beendet<br>wird, wenn offene, noch nicht verwaiste Transaktionen im<br>Speicher liegen.|II_LOCKTRANSLOG-<br>GING|NT|
-|II_LTL_03|Prüfung, ob die Funktionalität zur Unterbindung der Auf-<br>zeichnung von Transaktionen beendet wird und die Fehler-<br>meldung<br>ErrorLockTransactionLoggingFailed<br>ausgibt,<br>wenn das Ausführen der Funktionalitäten für das Starten,<br>für die Aktualisierung und zum Beenden von Transaktion<br>nicht unterbunden werden kann.|II_LOCKTRANSLOG-<br>GING|NT|
-
-
-
-Tabelle 87: Testfälle für die Einbindungsschnittstelle Unterbindung der Aufzeichnung von Transaktionen 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-104 
-
-6 Module 
-
-## 6.3.1.44 Entsperren von Log-Nachrichten von Transaktionen (II_UTL) 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_UTL_01|Prüfung, ob die Funktionalität zur Ermöglichung der Auf-<br>zeichnung von Transaktionen nach einer vorherigen Unter-<br>bindung selbiger das Ausführen der Funktionalitäten für das<br>Starten, für die Aktualisierung und zum Beenden von Trans-<br>aktion ermöglicht. Zusätzlich erfolgt eine Prüfung der erstell-<br>ten Log-Nachricht und, ob die Ausführung ohne Fehlermel-<br>dung beendet wird.|II_UNLOCK-<br>TRANSLOGGING|PT|
-|II_UTL_02|Prüfung, ob die Funktionalität zur Ermöglichung der Auf-<br>zeichnung von Transaktionen nach einer vorherigen Unter-<br>bindung selbiger mit einem Fehler beendet wird, wenn die<br>Protokollierung von Transaktionen aktuell nicht gesperrt ist.|II_UNLOCK-<br>TRANSLOGGING|NT|
-|II_UTL_03|Prüfung, ob die Funktionalität zur Ermöglichung der Auf-<br>zeichnung von Transaktionen beendet wird und die Fehler-<br>meldung<br>ErrorUnlockTransactionLoggingFailed<br>ausgibt,<br>wenn das Ausführen der Funktionalitäten für das Starten, für<br>die Aktualisierung und zum Beenden von Transaktion nicht<br>ermöglicht werden kann.|II_UNLOCK-<br>TRANSLOGGING|NT|
-
-
-
-Tabelle 88: Testfälle zum Entsperren von Log-Nachrichten von Transaktionen 
-
-## 6.3.1.45 Verwendung der Technischen Sicherheitseinrichtung durch mehrere Aufzeichnungssysteme (II_MCU) 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_MCU_01|Prüfung, ob mehrere Aufzeichnungssysteme parallel jeweils<br>eine Transaktion starten, einmalig mit Absicherungsschritt<br>aktualisieren und beenden können.|<br> <br>MULTI_CLIENT<br>SM_NOAGG<br>SM_MULTI|PT|
-|II_MCU_02|Prüfung, ob mehrere Aufzeichnungssysteme parallel jeweils<br>eine Transaktion starten, einmalig ohne Absicherungsschritt<br>aktualisieren und beenden können.|<br> <br>MULTI_CLIENT<br>SM_AGG<br>SM_MULTI|PT|
-|II_MCU_03|Prüfung, ob die maximale Anzahl von Aufzeichnungssyste-<br>men parallel jeweils eine Transaktion starten, einmalig mit<br>Absicherungsschritt aktualisieren und beenden können.|<br>MULTI_CLIENT<br>SM_NOAGG<br>SM_MULTI|PT|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-105 
-
-6 Module 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_MCU_04|Prüfung, ob die maximale Anzahl von Aufzeichnungssyste-<br>men jeweils eine Transaktion starten, einmalig ohne Absiche-<br>rungsschritt aktualisieren und beenden können.|MULTI_CLIENT<br>SM_AGG<br>SM_MULTI|PT|
-|II_MCU_05|Prüfung, ob und welche Verzögerungen und Probleme bei<br>dem Betrieb der TSE mit mehreren Aufzeichnungssystemen<br>auftreten und ob diese den dokumentierten Verzögerungen<br>und Problemen entsprechen.|MULTI_CLIENT<br>SM_MULTI|PT|
-
-
-
-Tabelle 89: Testfälle für die Einbindungsschnittstelle Verwendung der Technischen Sicherheitseinrichtung durch mehrere Aufzeichnungssysteme 
-
-## 6.3.1.46 Allgemeine Fehlermeldungen (II_ERR) 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_ERR_01 <br>_Template|Prüfung, ob die Funktionalitäten aus Tabelle 91 been-<br>det werden und je die FehlermeldungErrorDevice-<br>NotInitializedausgeben, wenn die Technische Si-<br>cherheitseinrichtung nicht initialisiert wurde.<br>Es werden Parameter in der Form übergeben, dass die<br>Funktionalitäten bei einer initialisierten TSE ohne<br>Fehlermeldung beendet werden würden.|Siehe Tabelle 91|PT|
-|II_ERR_02 <br>_Template|Prüfung, ob die Funktionalitäten aus Tabelle 92 been-<br>det werden und je die FehlermeldungErrorTime-<br>NotSetausgeben, wenn der folgende Zustand gilt:<br>Nach der Inbetriebnahme der Technischen Sicher-<br>heitseinrichtung, wurde die Zeit innerhalb des Si-<br>cherheitsmoduls nicht aktualisiert.<br>Es werden Parameter in der Form übergeben, dass die<br>Funktionalitäten bei aktualisierter Zeit ohne Fehler-<br>meldung beendet werden würden.|Siehe Tabelle 92|NT|
-|II_ERR_03 <br>_Template|Prüfung, ob die Funktionalitäten aus Tabelle 92 been-<br>det werden und je die FehlermeldungErrorTime-<br>NotSetausgeben, wenn der folgende Zustand gilt:<br>Nach einer Phase der Stromlosigkeit für die Techni-<br>sche Sicherheitseinrichtung, wurde die Zeit innerhalb<br>des Sicherheitsmoduls nicht aktualisiert.<br>Es werden Parameter in der Form übergeben, dass die<br>Funktionalitäten bei aktualisierter Zeit ohne Fehler-<br>meldung beendet werden würden.|Siehe Tabelle 92|NT|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-106 
-
-6 Module 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_ERR_04 <br>_Template|Prüfung, ob die Funktionalitäten aus Tabelle 93 been-<br>det werden nachdem die entsprechende Log-Nach-<br>richt abgelegt wurde und je die FehlermeldungEr-<br>rorCertificateExpiredausgeben, wenn der folgende<br>Zustand gilt: Das Zertifikat zu dem öffentlichen<br>Schlüssel des Schlüsselpaares für die Prüfwerterzeu-<br>gung in System-Log-Nachrichten ist abgelaufen.<br>Es werden Parameter in der Form übergeben, dass die<br>Funktionalitäten ohne Fehlermeldung beendet wer-<br>den würden, wenn das Zertifikat zu dem öffentlichen<br>Schlüssel des Schlüsselpaares für die Prüfwerterzeu-<br>gung in System-Log-Nachrichten ist nicht abgelaufen<br>wäre.|Siehe Tabelle 93|PT|
-|II_ERR_05 <br>_Template|Prüfung, ob die Funktionalitäten aus Tabelle 94 been-<br>det werden und je die FehlermeldungError-<br>SecureElementDisabledausgeben, wenn das Sicher-<br>heitsmodul der Technischen Sicherheitseinrichtung<br>deaktiviert wurde.<br>Es werden Parameter in der Form übergeben, dass die<br>Funktionalitäten bei nicht deaktivierten Sicherheits-<br>modul ohne Fehlermeldung beendet werden würden.|Siehe Tabelle 94|NT|
-|II_ERR_06 <br>_Template|Prüfung, ob die Funktionalitäten aus Tabelle 95 been-<br>det werden und die FehlermeldungErrorParame-<br>terTooLongausgeben, wenn beim Aufruf der Funkti-<br>onalitäten die maximale Inputlänge überschritten<br>wird.<br>Es werden Parameter in der Form übergeben, dass die<br>Funktionalitäten ohne Fehlermeldung beendet wer-<br>den würden, wenn beim Aufruf der Funktionalitäten<br>die maximale Inputlänge nicht überschritten wäre.<br>Die maximale Inputlänge ist dem ICS zu entnehmen.|Siehe Tabelle 95||
-|II_ERR_07 <br>_Template|Prüfung, ob die Funktionalitäten aus Tabelle 96 been-<br>det werden und die FehlermeldungErrorParameter-<br>Syntaxausgeben, wenn beim Aufruf der Funktionali-<br>täten eine falsche Syntax für Parameter verwendet<br>wird.<br>Es werden Parameter in der Form übergeben, dass die<br>Funktionalitäten ohne Fehlermeldung beendet wer-<br>den würden, wenn beim Aufruf der Funktionalitäten<br>keine falsche Syntax verwendet worden wäre.|Siehe Tabelle 96|NT|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-107 
-
-6 Module 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_ERR_08 <br>_Template|Prüfung, ob die Funktionalitäten aus Tabelle 97 been-<br>det werden und je die FehlermeldungErrorSigna-<br>tureCounterOverflowausgeben, wenn der Signa-<br>turzähler seinen maximalen Wert erreicht hat und<br>eine weitere Signatur erstellt werden soll.<br>Es werden Parameter in der Form übergeben, dass die<br>Funktionalitäten ohne Fehlermeldung beendet wer-<br>den würden, wenn der Signaturzähler niedriger wäre.|Siehe Tabelle 97|NT|
-|II_ERR_09 <br>_Template|Prüfung, ob die Funktionalitäten aus Tabelle 97 been-<br>det werden und je die FehlermeldungErrorSigna-<br>tureCounterExhaustedausgeben, wenn der Verdacht<br>besteht, dass der physische Speicher des Signaturzäh-<br>lers nicht mehr fehlerfrei funktioniert und eine wei-<br>tere Signatur erstellt werden soll.<br>Es werden Parameter in der Form übergeben, dass die<br>Funktionalitäten ohne Fehlermeldung beendet wer-<br>den würden, wenn kein Verdacht bestehen würde,<br>dass der physische Speicher des Signaturzählers nicht<br>mehr fehlerfrei funktioniert.|Siehe Tabelle 97|NT|
-|II_ERR_10 <br>_Template|Prüfung, ob die FehlermeldungErrorFunctionNot-<br>Supportedausgelöst wird, wenn die nicht unter-<br>stützte Funktionalitäten aus Tabelle 98 aufgerufen<br>wird.<br>Es werden Parameter in der Form übergeben, dass die<br>Funktionalitäten ohne Fehlermeldung beendet wer-<br>den würden, wenn sieunterstützt werden würden.|Siehe Tabelle 98|NT|
-|II_ERR_11 <br>_Template|Prüfung, ob die Funktionalitäten aus Tabelle 97 been-<br>det werden und je die FehlermeldungErrorSignin-<br>gEventDataFailedausgeben, wenn die Funktionalität<br>des Sicherheitsmoduls fehlschlägt, die die notwendi-<br>gen Bestandteile der Log-Nachricht bestimmen soll.<br>Es werden Parameter in der Form übergeben, dass die<br>Funktionalitäten ohne Fehlermeldung beendet wer-<br>den würden, wenn die Funktionalität des Sicherheits-<br>moduls nicht fehlschlagen würde, die die notwendi-<br>gen Bestandteile der Log-Nachricht bestimmen soll.|Siehe Tabelle 97|NT|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-108 
-
-6 Module 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_ERR_12 <br>_Template|Prüfung, ob die Funktionalitäten aus Tabelle 97 been-<br>det werden und je die FehlermeldungErrorRetrie-<br>veLogMessageFailedausgeben, wenn die Antwort<br>des Sicherheitsmoduls nicht empfangen wird.<br>Es werden Parameter in der Form übergeben, dass die<br>Funktionalitäten ohne Fehlermeldung beendet wer-<br>den würden, wenn die Antwort des Sicherheitsmo-<br>duls empfangen worden wäre.|Siehe Tabelle 97|NT|
-|II_ERR_13 <br>_Template|Prüfung, ob die Funktionalitäten aus Tabelle 97 been-<br>det werden und je die FehlermeldungErrorSto-<br>ringLogMessageFailedausgeben, wenn eine Log-<br>Nachrichtnicht auf dem Speicher abgelegt werden<br>kann.<br>Es werden Parameter in der Form übergeben, dass die<br>Funktionalitäten ohne Fehlermeldung beendet wer-<br>den würden, wenn die Log-Nachricht auf dem Spei-<br>cher abgelegt werden könnte.|Siehe Tabelle 97|NT|
-|II_ERR_14 <br>_Template|Prüfung, ob die Funktionalitäten aus Tabelle 99 been-<br>det werden und je die FehlermeldungError-<br>SecureElementPartsDisconnectedausgeben, wenn<br>logische oder physische Teile des Sicherheitsmoduls<br>nicht mehr verbunden sind.<br>Es werden Parameter in der Form übergeben, dass die<br>Funktionalitäten ohne Fehlermeldung beendet wer-<br>den würden, wenn alle logischen und physischen<br>Teile des Sicherheitsmoduls verbunden wären.|Siehe Tabelle 99|NT|
-|II_ERR_15 <br>_Template|Prüfung, ob die Funktionalitäten aus Tabelle 100 be-<br>endet werden und je die FehlermeldungErrorSto-<br>rageMediumDisconnectedausgeben, wenn der fern-<br>verbundene Speicher nicht mehr verbunden ist.<br>Es werden Parameter in der Form übergeben, dass die<br>Funktionalitäten ohne Fehlermeldung beendet wer-<br>den würden, wenn der fernverbundene Speicher ver-<br>bunden wäre.|Siehe Tabelle 100|NT|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-109 
-
-6 Module 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_ERR_16 <br>_Template|Prüfung, ob die Funktionalitäten aus Tabelle 101 be-<br>endet werden und je die FehlermeldungErrorSto-<br>rageMemoryFullausgeben, wenn die aktuell nicht<br>verwendete Speicherkapazität nicht ausreicht, um die<br>abzulegenden Daten zu speichern.<br>Es werden Parameter in der Form übergeben, dass die<br>Funktionalitäten ohne Fehlermeldung beendet wer-<br>den würden, wenn die aktuell nicht verwendete Spei-<br>cherkapazität ausreichen würde, um die abzulegen-<br>den Daten zu speichern.|Siehe Tabelle 101|NT|
-|II_ERR_17 <br>_Template|Prüfung, ob die Funktionalitäten aus Tabelle 102 be-<br>endet werden und je die FehlermeldungErrorSto-<br>rageMemoryFullausgeben, wenn die aktuell nicht<br>verwendete Speicherkapazität nicht ausreicht, um die<br>abzulegenden Daten zu speichern.<br>Es werden Parameter in der Form übergeben, dass die<br>Funktionalitäten ohne Fehlermeldung beendet wer-<br>den würden, wenn die aktuell nicht verwendete Spei-<br>cherkapazität ausreichen würde, um die abzulegen-<br>den Daten zu speichern.<br>Es werden die Funktionalitäten getestet, bei denen<br>die Fehlermeldung erst nach der regulären Ausfüh-<br>rung der der Funktionalität ausgelöst wird.|Siehe Tabelle 102|NT|
-
-
-
-Tabelle 90: Testfälle für Allgemeine Fehlermeldungen von Funktionen 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zum Erstellen oder Ändern der Beschreibung der TSE.|II|
-|_B|zum Auslesen der Beschreibung der TSE.|II|
-|_C|zur Auslösung eines Selbsttests.|II|
-|_D|zur Installation von Updates für die TSE.|II_UPDATEDEVICE|
-|_E|zur Außerbetriebnahme des Sicherheitsmoduls der TSE.|II|
-|_F|zur Ausgabe der Gesamtkapazität des Speichermediums.|II_TOTALMEMORY|
-|_G|zur Ausgabe der aktuell verwendeten Speicherkapazität.|II_USEDMEMORY|
-|_H|zur Ausgabe der aktuell nicht verwendeten Speicherkapazi-<br>tät.|II_FREEMEMORY|
-|_I|zur Ausgabe von Zustandsdaten der TSE.|II_DEVICEHEALTH|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-110 
-
-6 Module 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_J|zur Ausgabe von Versionsinformationen über die TSE.|II_GETVERSIONS|
-|_K|zur Ausgabe des Datums ab dem die Technische Sicherheits-<br>einrichtung planmäßig nicht mehr zur Sicherung von Trans-<br>aktionen verwendet werden kann.|II_ENDOFUSAGEDATE|
-|_L|zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.|II_UPDATETIME|
-|_M|zur Ausgabe der Möglichkeit über die Schnittstelle die Zeit zu<br>stellen.|II|
-|_N|für den Export aller Log-Nachrichten, zur Verifikation benö-<br>tigten Zertifikate und Zusatzdateien.|II|
-|_O|zur Ausgabe der Zertifikate der Zertifikatskette.|II|
-|_P|zum Löschen der Log-Nachrichten.|II_DELETELOGS|
-|_Q|zur Ausgabe der Seriennummern.|II|
-|_R|zur Ausgabe des aktuellen Stands des Signaturzählers.|II|
-|_S|zur Wiedereinspielung von Backups von Log-Nachrichten.|II_RESTOREBACKUP|
-|_T|zur Ausgabe der zuletzt erzeugten Log-Nachricht.|II|
-|_U|zur Registrierung von Aufzeichnungssystemen.|II|
-|_V|zur Deregistrierung von Aufzeichnungssystemen.|II|
-|_W|für das Starten einer Transaktion.|II|
-|_X|für die Aktualisierung der Transaktion.|II|
-|_Y|zum Beenden einer Transaktion.|II|
-|_Z|zum Export von Transaktions-Log-Nachrichten mit Filter-<br>Funktion sowie der zur Verifikation benötigten Zertifikate<br>und Zusatzdateien.|II_EXPORTFILTERED|
-|_AA|zur Ausgabe der möglichen Varianten, wie Updates für<br>Transaktionen durchgeführt werden können.|II|
-|_AB|zur Ausgabe der Anzahl von Aufzeichnungssystemen, die ak-<br>tuell an nicht beendeten Transaktionen beteiligt sind.|II_CURNOCLIENTS|
-|_AC|zur Ausgabe der maximalen Anzahl von Aufzeichnungssys-<br>temen, die gleichzeitig Transaktionen protokollieren kön-<br>nen.|II_MAXNOCLIENTS|
-|_AD|zur Ausgabe der aktuell registrierten Aufzeichnungssysteme.|II_REGISTEREDCLIENTS|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-111 
-
-6 Module 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_AE|zur Ausgabe der Anzahl von offenen Transaktionen.|II_CURNOTRANSACTIONS|
-|_AF|zur Ausgabe der maximalen Anzahl von offenen Transaktio-<br>nen, die gleichzeitig von der Technischen Sicherheitseinrich-<br>tung verwaltet werden können.|II_MAXNOTRANSACTIONS|
-|_AG|zur Ausgabe des Stadiums in welchem sich eine Transaktion<br>befindet.|II_TRANSACTIONSTATE|
-|_AH|zur Ausgabe der Transaktionsnummern aller nicht beende-<br>ten Transaktionen.|II_OPENTRANSACTIONS|
-|_AI|zur Ausgabe des aktuellen Stands des Transaktionszählers.|II|
-|_AJ|zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nach-<br>richt.|II_LASTTRANSLOG|
-|_AK|zur Unterbindung der Aufzeichnung von Transaktionen.|II_LOCKTRANSLOGGING|
-|_AL|zur Ermöglichung der Aufzeichnung von Transaktionen<br>nach einer vorherigen Unterbindung selbiger.|II_UNLOCKTRANSLOG-<br>GING|
-
-
-
-Tabelle 91: Auf Testfall II_ERR_01_Template anzuwendende Verfeinerungen 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zum Erstellen oder Ändern der Beschreibung der TSE.|II|
-|_B|zur Installation von Updates für die TSE.|II_UPDATEDEVICE|
-|_C|zur Außerbetriebnahme des Sicherheitsmoduls der TSE.|II|
-|_D|zur Ausgabe der aktuell im Krypto-Kern gestellten Zeit.|II_CURRENTTIME|
-|_E|zum Löschen der Log-Nachrichten.|II_DELETELOGS|
-|_F|zur Registrierung von Aufzeichnungssystemen.|II|
-|_G|zur Deregistrierung von Aufzeichnungssystemen.|II|
-|_H|für das Starten einer Transaktion.|II|
-|_I|für die Aktualisierung der Transaktion.|II|
-|_J|zum Beenden einer Transaktion.|II|
-|_K|zur Unterbindung der Aufzeichnung von Transaktionen.|II_LOCKTRANSLOGGING|
-|_L|zur Ermöglichung der Aufzeichnung von Transaktionen<br>nach einer vorherigen Unterbindung selbiger.|II_UNLOCKTRANSLOG-<br>GING|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-112 
-
-6 Module 
-
-Tabelle 92: Auf Testfälle II_ERR_02_Template und II_ERR_03_Template anzuwendende Verfeinerungen 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zur Initialisierung der TSE.|II|
-|_B|zum Erstellen oder Ändern der Beschreibung der TSE.|II|
-|_C|zur Auslösung eines Selbsttests.|II|
-|_D|zur Installation von Updates für die TSE.|II_UPDATEDEVICE|
-|_E|zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.|II_UPDATETIME|
-|_F|zur Registrierung von Aufzeichnungssystemen.|II|
-|_G|zur Deregistrierung von Aufzeichnungssystemen.|II|
-|_H|für das Starten einer Transaktion.|II|
-|_I|für die Aktualisierung der Transaktion.|II|
-|_J|zum Beenden einer Transaktion.|II|
-|_K|zur Unterbindung der Aufzeichnung von Transaktionen.|II_LOCKTRANSLOGGING|
-|_L|zur Ermöglichung der Aufzeichnung von Transaktionen<br>nach einer vorherigen Unterbindung selbiger.|II_UNLOCKTRANSLOG-<br>GING|
-
-
-
-Tabelle 93: Auf Testfall II_ERR_04_Template anzuwendende Verfeinerungen 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zur Authentifizierung von Nutzern.|II|
-|_B|zum Abmelden von Nutzern.|II|
-|_C|zum Entsperren der PIN eines autorisierten Nutzers.|II|
-|_D|zur Initialisierung der TSE.|II|
-|_E|zum Erstellen oder Ändern der Beschreibung der TSE.|II|
-|_F|zur Auslösung eines Selbsttests.|II|
-|_G|zur Installation von Updates für die TSE.|II_UPDATEDEVICE|
-|_H|zur Außerbetriebnahme des Sicherheitsmoduls der TSE.|II|
-|_I|zur Ausgabe von Versionsinformationen über die TSE.|II_GETVERSIONS|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-113 
-
-6 Module 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_J|zur Ausgabe des Datums ab dem die Technische Sicherheits-<br>einrichtung planmäßig nicht mehr zur Sicherung von Trans-<br>aktionen verwendet werden kann.|II_ENDOFUSAGEDATE|
-|_K|zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.|II_UPDATETIME|
-|_L|zur Ausgabe der Möglichkeit über die Schnittstelle die Zeit zu<br>stellen.|II|
-|_M|zur Ausgabe der aktuell im Krypto-Kern gestellten Zeit.|II_CURRENTTIME|
-|_N|zum Löschen der Log-Nachrichten.|II_DELETELOGS|
-|_O|zur Ausgabe des aktuellen Stands des Signaturzählers.|II|
-|_P|zur Ausgabe der zuletzt erzeugten Log-Nachricht.|II|
-|_Q|zur Registrierung von Aufzeichnungssystemen.|II|
-|_R|zur Deregistrierung von Aufzeichnungssystemen.|II|
-|_S|für das Starten einer Transaktion.|II|
-|_T|für die Aktualisierung der Transaktion.|II|
-|_U|zum Beenden einer Transaktion.|II|
-|_V|zur Ausgabe der möglichen Varianten, wie Updates für<br>Transaktionen durchgeführt werden können.|II|
-|_W|zur Ausgabe der Anzahl von Aufzeichnungssystemen, die ak-<br>tuell an nicht beendeten Transaktionen beteiligt sind.|II_CURNOCLIENTS|
-|_X|zur Ausgabe der maximalen Anzahl von Aufzeichnungssys-<br>temen, die gleichzeitig Transaktionen protokollieren kön-<br>nen.|II_MAXNOCLIENTS|
-|_Y|zur Ausgabe der aktuell registrierten Aufzeichnungssysteme.|II_REGISTEREDCLIENTS|
-|_Z|zur Ausgabe der Anzahl von offenen Transaktionen.|II_CURNOTRANSACTIONS|
-|_AA|zur Ausgabe der maximalen Anzahl von offenen Transaktio-<br>nen, die gleichzeitig von der Technischen Sicherheitseinrich-<br>tung verwaltet werden können.|II_MAXNOTRANSACTIONS|
-|_AB|zur Ausgabe des Stadiums in welchem sich eine Transaktion<br>befindet.|II_TRANSACTIONSTATE|
-|_AC|zur Ausgabe der Transaktionsnummern aller nicht beende-<br>ten Transaktionen.|II_OPENTRANSACTIONS|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-114 
-
-6 Module 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_AD|zur Ausgabe des aktuellen Stands des Transaktionszählers.|II|
-|_AE|zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nach-<br>richt.|II_LASTTRANSLOG|
-|_AF|zur Unterbindung der Aufzeichnung von Transaktionen.|II_LOCKTRANSLOGGING|
-|_AG|zur Ermöglichung der Aufzeichnung von Transaktionen<br>nach einer vorherigen Unterbindung selbiger.|II_UNLOCKTRANSLOG-<br>GING|
-
-
-
-Tabelle 94: Auf Testfall II_ERR_05_Template anzuwendende Verfeinerungen 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zur Authentifizierung von Nutzern.|II|
-|_B|zum Entsperren der PIN eines autorisierten Nutzers.|II|
-|_C|zum Erstellen oder Ändern der Beschreibung der TSE.|II|
-|_D|zur Installation von Updates für die TSE.|II_UPDATEDEVICE|
-|_E|zur Wiedereinspielung von Backups von Log-Nachrichten.|II_RESTOREBACKUP|
-|_F|zur Registrierung von Aufzeichnungssystemen.|II|
-|_G|zur Deregistrierung von Aufzeichnungssystemen.|II|
-|_H|für das Starten einer Transaktion.|II|
-|_I|für die Aktualisierung der Transaktion.|II|
-|_J|zum Beenden einer Transaktion.|II|
-|_K|zum Export von Transaktions-Log-Nachrichten mit Filter-<br>Funktion sowie der zur Verifikation benötigten Zertifikate<br>und Zusatzdateien.|II_EXPORTFILTERED|
-
-
-
-Tabelle 95: Auf Testfall II_ERR_06_Template anzuwendende Verfeinerungen 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zur Authentifizierung von Nutzern.|II|
-|_B|zum Entsperren der PIN eines autorisierten Nutzers.|II|
-|_C|zum Erstellen oder Ändern der Beschreibung der TSE.|II|
-|_D|zum Auslesen der Beschreibung der TSE.|II|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-115 
-
-6 Module 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_E|zur Auslösung eines Selbsttests.|II|
-|_F|zur Installation von Updates für die TSE.|II_UPDATEDEVICE|
-|_G|zur Ausgabe der Gesamtkapazität des Speichermediums.|II_TOTALMEMORY|
-|_H|zur Ausgabe der aktuell verwendeten Speicherkapazität.|II_USEDMEMORY|
-|_I|zur Ausgabe der aktuell nicht verwendeten Speicherkapazi-<br>tät.|II_FREEMEMORY|
-|_J|zur Ausgabe von Zustandsdaten der TSE.|II_DEVICEHEALTH|
-|_K|zur Ausgabe von Versionsinformationen über die TSE.|II_GETVERSIONS|
-|_L|zur Ausgabe des Datums ab dem die Technische Sicherheits-<br>einrichtung planmäßig nicht mehr zur Sicherung von Trans-<br>aktionen verwendet werden kann.|II_ENDOFUSAGEDATE|
-|_M|zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.|II_UPDATETIME|
-|_N|zur Ausgabe der Möglichkeit über die Schnittstelle die Zeit zu<br>stellen.|II|
-|_O|zur Ausgabe der aktuell im Krypto-Kern gestellten Zeit.|II_CURRENTTIME|
-|_P|für den Export aller Log-Nachrichten, zur Verifikation benö-<br>tigten Zertifikate und Zusatzdateien.|II|
-|_Q|zur Ausgabe der Zertifikate der Zertifikatskette.|II|
-|_R|zur Ausgabe der Seriennummern.|II|
-|_S|zur Ausgabe des aktuellen Stands des Signaturzählers.|II|
-|_T|zur Wiedereinspielung von Backups von Log-Nachrichten.|II_RESTOREBACKUP|
-|_U|zur Ausgabe der zuletzt erzeugten Log-Nachricht.|II|
-|_V|zur Registrierung von Aufzeichnungssystemen.|II|
-|_W|zur Deregistrierung von Aufzeichnungssystemen.|II|
-|_X|für das Starten einer Transaktion.|II|
-|_Y|für die Aktualisierung der Transaktion.|II|
-|_Z|zum Beenden einer Transaktion.|II|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-116 
-
-6 Module 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_AA|zum Export von Transaktions-Log-Nachrichten mit Filter-<br>Funktion sowie der zur Verifikation benötigten Zertifikate<br>und Zusatzdateien.|II_EXPORTFILTERED|
-|_AB|zur Ausgabe der möglichen Varianten, wie Updates für<br>Transaktionen durchgeführt werden können.|II|
-|_AC|zur Ausgabe der Anzahl von Aufzeichnungssystemen, die ak-<br>tuell an nicht beendeten Transaktionen beteiligt sind.|II_CURNOCLIENTS|
-|_AD|zur Ausgabe der maximalen Anzahl von Aufzeichnungssys-<br>temen, die gleichzeitig Transaktionen protokollieren kön-<br>nen.|II_MAXNOCLIENTS|
-|_AE|zur Ausgabe der aktuell registrierten Aufzeichnungssysteme.|II_REGISTEREDCLIENTS|
-|_AF|zur Ausgabe der Anzahl von offenen Transaktionen.|II_CURNOTRANSACTIONS|
-|_AG|zur Ausgabe der maximalen Anzahl von offenen Transaktio-<br>nen, die gleichzeitig von der Technischen Sicherheitseinrich-<br>tung verwaltet werden können.|II_MAXNOTRANSACTIONS|
-|_AH|zur Ausgabe des Stadiums in welchem sich eine Transaktion<br>befindet.|II_TRANSACTIONSTATE|
-|_AI|zur Ausgabe der Transaktionsnummern aller nicht beende-<br>ten Transaktionen.|II_OPENTRANSACTIONS|
-|_AJ|zur Ausgabe des aktuellen Stands des Transaktionszählers.|II|
-|_AK|zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nach-<br>richt.|II_LASTTRANSLOG|
-
-
-
-Tabelle 96: Auf Testfall II_ERR_07_Template anzuwendende Verfeinerungen 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zur Authentifizierung von Nutzern.|II|
-|_B|zum Abmelden von Nutzern.|II|
-|_C|zum Entsperren der PIN eines autorisierten Nutzers.|II|
-|_D|zur Initialisierung der TSE.|II|
-|_E|zum Erstellen oder Ändern der Beschreibung der TSE.|II|
-|_F|zur Auslösung eines Selbsttests.|II|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-117 
-
-6 Module 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_G|zur Installation von Updates für die TSE.|II_UPDATEDEVICE|
-|_H|zur Außerbetriebnahme des Sicherheitsmoduls der TSE.|II|
-|_I|zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.|II_UPDATETIME|
-|_J|zum Löschen der Log-Nachrichten.|II_DELETELOGS|
-|_K|zur Registrierung von Aufzeichnungssystemen.|II|
-|_L|zur Deregistrierung von Aufzeichnungssystemen.|II|
-|_M|für das Starten einer Transaktion.|II|
-|_N|für die Aktualisierung der Transaktion.|II|
-|_O|zum Beenden einer Transaktion.|II|
-|_P|zur Unterbindung der Aufzeichnung von Transaktionen.|II_LOCKTRANSLOGGING|
-|_Q|zur Ermöglichung der Aufzeichnung von Transaktionen<br>nach einer vorherigen Unterbindung selbiger.|II_UNLOCKTRANSLOG-<br>GING|
-
-
-
-Tabelle 97: Auf Testfälle II_ERR_08_Template, II_ERR_09_Template, II_ERR_11_Template, II_ERR_12_Template und II_ERR_13_Template anzuwendende Verfeinerungen 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zur Installation von Updates für die TSE.|II_NO_UPDATEDEVICE|
-|_B|zur Ausgabe der Gesamtkapazität des Speichermediums.|II_NO_TOTALMEMORY|
-|_C|zur Ausgabe der aktuell verwendeten Speicherkapazität.|II_NO_USEDMEMORY|
-|_D|zur Ausgabe der aktuell nicht verwendeten Speicherkapazi-<br>tät.|II_NO_FREEMEMORY|
-|_E|zur Ausgabe von Zustandsdaten der TSE.|II_NO_DEVICEHEALTH|
-|_F|zur Ausgabe von Versionsinformationen über die TSE.|II_NO_GETVERSIONS|
-|_G|zur Ausgabe des Datums ab dem die Technische Sicherheits-<br>einrichtung planmäßig nicht mehr zur Sicherung von Trans-<br>aktionen verwendet werden kann.|II_NO_ENDOFUSAGEDATE|
-|_H|zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.|II_NO_UPDATETIME|
-|_I|zur Ausgabe der aktuell im Krypto-Kern gestellten Zeit.|II_NO_CURRENTTIME|
-|_J|zum Löschen der Log-Nachrichten.|II_NO_DELETELOGS|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-118 
-
-6 Module 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_K|zur Wiedereinspielung von Backups von Log-Nachrichten.|II_NO_RESTOREBACKUP|
-|_L|zum Export von Transaktions-Log-Nachrichten mit Filter-<br>Funktion sowie der zur Verifikation benötigten Zertifikate<br>und Zusatzdateien.|II_NO_EXPORTFILTERED|
-|_M|zur Ausgabe der Anzahl von Aufzeichnungssystemen, die ak-<br>tuell an nicht beendeten Transaktionen beteiligt sind.|II_NO_CURNOCLIENTS|
-|_N|zur Ausgabe der maximalen Anzahl von Aufzeichnungssys-<br>temen, die gleichzeitig Transaktionen protokollieren kön-<br>nen.|II_NO_MAXNOCLIENTS|
-|_O|zur Ausgabe der aktuell registrierten Aufzeichnungssysteme.|II_NO_REGISTEREDCLI-<br>ENTS|
-|_P|zur Ausgabe der Anzahl von offenen Transaktionen.|II_NO_CURNOTRANSAC-<br>TIONS|
-|_Q|zur Ausgabe der maximalen Anzahl von offenen Transaktio-<br>nen, die gleichzeitig von der Technischen Sicherheitseinrich-<br>tung verwaltet werden können.|II_NO_MAXNOTRANSAC-<br>TIONS|
-|_R|zur Ausgabe des Stadiums in welchem sich eine Transaktion<br>befindet.|II_NO_TRANSACTIONS-<br>TATE|
-|_S|zur Ausgabe der Transaktionsnummern aller nicht beende-<br>ten Transaktionen.|II_NO_OPENTRANSAC-<br>TIONS|
-|_T|zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nach-<br>richt.|II_NO_LASTTRANSLOG|
-|_U|zur Unterbindung der Aufzeichnung von Transaktionen.|II_NO_LOCKTRANSLOG-<br>GING|
-|_V|zur Ermöglichung der Aufzeichnung von Transaktionen<br>nach einer vorherigen Unterbindung selbiger.|II_NO_UNLOCK-<br>TRANSLOGGING|
-
-
-
-Tabelle 98: Auf Testfall II_ERR_10_Template anzuwendende Verfeinerungen 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zur Authentifizierung von Nutzern.|SM_REMOTE_COMPO-<br>NENTS|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-119 
-
-6 Module 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_B|zum Abmelden von Nutzern.|SM_REMOTE_COMPO-<br>NENTS|
-|_C|zum Entsperren der PIN eines autorisierten Nutzers.|SM_REMOTE_COMPO-<br>NENTS|
-|_D|zur Initialisierung der TSE.|SM_REMOTE_COMPO-<br>NENTS|
-|_E|zum Erstellen oder Ändern der Beschreibung der TSE.|SM_REMOTE_COMPO-<br>NENTS|
-|_F|zur Auslösung eines Selbsttests.|SM_REMOTE_COMPO-<br>NENTS|
-|_G|zur Installation von Updates für die TSE.|SM_REMOTE_COMPO-<br>NENTS<br>II_UPDATEDEVICE|
-|_H|zur Außerbetriebnahme des Sicherheitsmoduls der TSE.|SM_REMOTE_COMPO-<br>NENTS|
-|_I|zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.|SM_REMOTE_COMPO-<br>NENTS<br>II_UPDATETIME|
-|_J|zum Löschen der Log-Nachrichten.|SM_REMOTE_COMPO-<br>NENTS<br>II_DELETELOGS|
-|_K|zur Registrierung von Aufzeichnungssystemen.|SM_REMOTE_COMPO-<br>NENTS|
-|_L|zur Deregistrierung von Aufzeichnungssystemen.|SM_REMOTE_COMPO-<br>NENTS|
-|_M|für das Starten einer Transaktion.|SM_REMOTE_COMPO-<br>NENTS|
-|_N|für die Aktualisierung der Transaktion.|SM_REMOTE_COMPO-<br>NENTS|
-|_O|zum Beenden einer Transaktion.|SM_REMOTE_COMPO-<br>NENTS|
-|_P|zur Unterbindung der Aufzeichnung von Transaktionen.|SM_REMOTE_COMPO-<br>NENTS<br>II_LOCKTRANSLOGGING|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-120 
-
-6 Module 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_Q|zur Ermöglichung der Aufzeichnung von Transaktionen<br>nach einer vorherigen Unterbindung selbiger.|SM_REMOTE_COMPO-<br>NENTS<br>II_UNLOCKTRANSLOG-<br>GING|
-
-
-
-Tabelle 99: Auf Testfall II_ERR_14_Template anzuwendende Verfeinerungen 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zur Authentifizierung von Nutzern.|STORAGE_REMOTE|
-|_B|zum Abmelden von Nutzern.|STORAGE_REMOTE|
-|_C|zum Entsperren der PIN eines autorisierten Nutzers.|STORAGE_REMOTE|
-|_D|zur Initialisierung der TSE.|STORAGE_REMOTE|
-|_E|zum Erstellen oder Ändern der Beschreibung der TSE.|STORAGE_REMOTE|
-|_F|zum Auslesen der Beschreibung der TSE.|STORAGE_REMOTE|
-|_G|zur Auslösung eines Selbsttests.|STORAGE_REMOTE|
-|_H|zur Installation von Updates für die TSE.|STORAGE_REMOTE<br>II_UPDATEDEVICE|
-|_I|zur Außerbetriebnahme des Sicherheitsmoduls der TSE.|STORAGE_REMOTE|
-|_J|zur Ausgabe der Gesamtkapazität des Speichermediums.|STORAGE_REMOTE<br>II_TOTALMEMORY|
-|_K|zur Ausgabe der aktuell verwendeten Speicherkapazität.|STORAGE_REMOTE<br>II_USEDMEMORY|
-|_L|zur Ausgabe der aktuell nicht verwendeten Speicherkapazi-<br>tät.|STORAGE_REMOTE<br>II_FREEMEMORY|
-|_M|zur Ausgabe von Zustandsdaten der TSE.|STORAGE_REMOTE<br>II_DEVICEHEALTH|
-|_N|zur Ausgabe von Versionsinformationen über die TSE.|STORAGE_REMOTE<br>II_GETVERSIONS|
-|_O|zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.|STORAGE_REMOTE<br>II_UPDATETIME|
-|_P|für den Export aller Log-Nachrichten, zur Verifikation benö-<br>tigten Zertifikate und Zusatzdateien.|STORAGE_REMOTE|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-121 
-
-6 Module 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_Q|zur Ausgabe der Zertifikate der Zertifikatskette.|STORAGE_REMOTE|
-|_R|zum Löschen der Log-Nachrichten.|STORAGE_REMOTE<br>II_DELETELOGS|
-|_S|zur Ausgabe der Seriennummern.|STORAGE_REMOTE|
-|_T|zur Wiedereinspielung von Backups von Log-Nachrichten.|STORAGE_REMOTE<br>II_RESTOREBACKUP|
-|_U|zur Ausgabe der zuletzt erzeugten Log-Nachricht.|STORAGE_REMOTE|
-|_V|zur Registrierung von Aufzeichnungssystemen.|STORAGE_REMOTE|
-|_W|zur Deregistrierung von Aufzeichnungssystemen.|STORAGE_REMOTE|
-|_X|für das Starten einer Transaktion.|STORAGE_REMOTE|
-|_Y|für die Aktualisierung der Transaktion.|STORAGE_REMOTE|
-|_Z|zum Beenden einer Transaktion.|STORAGE_REMOTE|
-|_AA|zum Export von Transaktions-Log-Nachrichten mit Filter-<br>Funktion sowie der zur Verifikation benötigten Zertifikate<br>und Zusatzdateien.|STORAGE_REMOTE<br>II_EXPORTFILTERED|
-|_AB|zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nach-<br>richt.|STORAGE_REMOTE<br>II_LASTTRANSLOG|
-|_AC|zur Ausgabe der Transaktionsnummern aller nicht beende-<br>ten Transaktionen.|STORAGE_REMOTE<br>II_OPENTRANSACTIONS|
-|_AD|zur Ausgabe der zuletzt erzeugten Transaktions-Log-Nach-<br>richt.|STORAGE_REMOTE<br>II_LASTTRANSLOG|
-|_AE|zur Unterbindung der Aufzeichnung von Transaktionen.|STORAGE_REMOTE<br>II_LOCKTRANSLOGGING|
-|_AF|zur Ermöglichung der Aufzeichnung von Transaktionen<br>nach einer vorherigen Unterbindung selbiger.|STORAGE_REMOTE<br>II_UNLOCKTRANSLOG-<br>GING|
-
-
-
-Tabelle 100: Auf Testfall II_ERR_15_Template anzuwendende Verfeinerungen 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zum Erstellen oder Ändern der Beschreibung der TSE.|II|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-122 
-
-6 Module 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_B|zur Installation von Updates für die TSE.|II<br>II_UPDATEDEVICE|
-|_C|zur Außerbetriebnahme des Sicherheitsmoduls der TSE.|II|
-|_D|zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.|II<br>II_UPDATETIME|
-|_E|zur Wiedereinspielung von Backups von Log-Nachrichten.|II<br>II_RESTOREBACKUP|
-|_F|zur Registrierung von Aufzeichnungssystemen.|II|
-|_G|zur Deregistrierung von Aufzeichnungssystemen.|II|
-|_H|für das Starten einer Transaktion.|II|
-|_I|für die Aktualisierung der Transaktion.|II|
-|_J|zum Beenden einer Transaktion.|II|
-|_K|zur Unterbindung der Aufzeichnung von Transaktionen.|II<br>II_LOCKTRANSLOGGING|
-|_L|zur Ermöglichung der Aufzeichnung von Transaktionen<br>nach einer vorherigen Unterbindung selbiger.|II<br>II_UNLOCKTRANSLOG-<br>GING|
-|_M|zum Erstellen oder Ändern der Beschreibung der TSE.|II|
-
-
-
-Tabelle 101: Auf Testfall II_ERR_16_Template anzuwendende Verfeinerungen 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_A|zur Authentifizierung von Nutzern|II|
-|_B|zur Abmeldung von Nutzern|II|
-|_C|zum Entsperren der PIN eines autorisierten Nutzers|II|
-|_D|zur Initialisierung der TSE|II|
-|_E|zur Auslösung eines Selbsttests.|II|
-|_F|zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls|II_UPDATETIME<br>NO_TIME_SYNC|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-123 
-
-6 Module 
-
-|ID Suffix||Profile|
-|---|---|---|
-|_G|zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls|II_UPDATETIME<br>TIME_SYNC|
-
-
-
-Tabelle 102 Auf Testfall II_ERR_17_Template anzuwendende Verfeinerungen 
-
-## 6.3.1.47 Unterstützung von herstellerspezifische Funktionalitäten der Einbindungsschnittstelle (II_ADD) 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|II_ADD_01|Prüfung, ob die Einbindungsschnittstelle neben den<br>Funktionen der Einheitlichen Digitalen Schnittstelle ge-<br>mäß der [BSI TR-03153-1] weitere Funktionen unter-<br>stützt.|<br> <br> <br>NO_ADDITIO-<br>NAL_FUNCTIONA-<br>LITIES|FP|
-
-
-
-Tabelle 103: Testfälle für die Einbindungsschnittstelle Unterstützung von herstellerspezifische Funktionalitäten der Einbindungsschnittstelle 
-
-## 6.3.2 Prüfungen der Standardschnittstellen gemäß BSI TR-03151-2 (SDI) 
-
-Dieses Modul enthält Tests für die Implementierung der Einbindungsschnittstelle nach [BSI TR-03151-2]. 
-
-## 6.3.2.1 Verwendete Varianten der Einbindungsschnittstelle (SDI_IMP) 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SDI_IMP_01|Prüfung, ob die Einbindungsschnittstelle in mindestens einer<br>durch die [BSI TR-03151-2] vorgegebene Implementierung<br>vorliegt.|<br> <br>SDI|FP|
-
-
-
-Tabelle 104: Testfälle zu verwendeten Variante der Einbindungsschnittstelle 
-
-## 6.3.2.2 Funktionsnamen der Standardschnittstelle (SDI_FUN) 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SDI_FUN_01<br>_Template|Prüfung, ob die Funktionalitäten aus Tabelle 106 unter den<br>Funktionsnamen aus Tabelle 106 bereitgestellt werden.|Siehe Tabelle 106|PT|
-
-
-
-Tabelle 105: Prüfungen der Beschreibung derherstellerspezifische Funktionalitäten der Einbindungsschnittstelle 
-
-|ID Suffix|Funktionalität|Funktionsname|Profile|
-|---|---|---|---|
-|_A|zur Authentifizierung von Nutzern.|authenticateUser|SDI|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-124 
-
-6 Module 
-
-|ID Suffix|Funktionalität|Funktionsname|Profile|
-|---|---|---|---|
-|_B|zum Abmelden von Nutzern.|logOut|SDI|
-|_C|zum Entsperren der PIN eines autorisierten<br>Nutzers.|unblockPin|SDI|
-|_D|zur Initialisierung der TSE.|initialize|SDI|
-|_E|zum Erstellen oder Ändern der Beschreibung<br>der TSE.|setDescription|SDI|
-|_F|zum Auslesen der Beschreibung der TSE.|getDescription|SDI|
-|_G|zur Auslösung eines Selbsttests.|selfTest|SDI|
-|_H|zur Installation von Updates für die TSE.|updateDevice|SDI<br>II_UPDATEDEVICE|
-|_I|zur Außerbetriebnahme des Sicherheitsmo-<br>duls der TSE.|disableSecureEle-<br>ment|SDI|
-|_J|zur Ausgabe der Gesamtkapazität des Spei-<br>chermediums.|getTotalMemory|SDI<br>II_TOTALMEMORY|
-|_K|zur Ausgabe der aktuell verwendeten Spei-<br>cherkapazität.|getUsedMemory|SDI<br>II_USEDMEMORY|
-|_L|zur Ausgabe der aktuell nicht verwendeten<br>Speicherkapazität.|getFreeMemory|SDI<br>II_FREEMEMORY|
-|_M|zur Ausgabe von Zustandsdaten der TSE.|getDeviceHealth|SDI<br>II_DEVICEHEALTH|
-|_N|zur Ausgabe von Versionsinformationen über<br>die TSE.|getComponent-<br>Versions|SDI<br>II_GETVERSIONS|
-|_O|zur Ausgabe des Datums ab dem die Techni-<br>sche Sicherheitseinrichtung planmäßig nicht<br>mehr zur Sicherung von Transaktionen ver-<br>wendet werden kann.|getEndOfUsage-<br>Date|SDI<br>II_ENDOFUSAGEDATE|
-|_P|zur Aktualisierung der Zeit innerhalb des Si-<br>cherheitsmoduls.|updateTime|SDI<br>II_UPDATETIME|
-|_Q|zur Ausgabe der Möglichkeit über die Schnitt-<br>stelle die Zeit zu stellen.|getTimeSyncVa-<br>riant|SDI|
-|_R|zur Ausgabe der aktuell im Krypto-Kern ge-<br>stellten Zeit.|getCur-<br>rentSeTime|SDI<br>II_CURRENTTIME|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-125 
-
-6 Module 
-
-|ID Suffix|Funktionalität|Funktionsname|Profile|
-|---|---|---|---|
-|_S|zur Konfiguration der Logging-Einstellungen<br>der TSE.|configureLogging|SDI<br>II_CONFIGLOGGING|
-|_T|für den Export aller Log-Nachrichten, zur Ve-<br>rifikation benötigten Zertifikate und Zusatz-<br>dateien.|exportLogMessa-<br>ges|SDI|
-|_U|zur Ausgabe der Zertifikate der Zertifikats-<br>kette.|exportLogging-<br>Certificates|SDI|
-|_V|zum Löschen der Log-Nachrichten.|deleteLogMessa-<br>ges|SDI<br>II_DELETELOGS|
-|_W|zur Ausgabe der Seriennummern.|exportSerial-<br>Numbers|SDI|
-|_X|zur Ausgabe des aktuellen Stands des Signa-<br>turzählers.|getCurrentLog-<br>gingSigna-<br>tureCounters|SDI|
-|_Y|zur Wiedereinspielung von Backups von Log-<br>Nachrichten..|restoreLogs-<br>FromBackup|SDI<br>II_RESTOREBACKUP|
-|_Z|zur Ausgabe der zuletzt erzeugten Log-Nach-<br>richt.|getLastLogMes-<br>sage|SDI|
-|_AA|zur Registrierung von Aufzeichnungssyste-<br>men.|registerClient|SDI|
-|_AB|zur Deregistrierung von Aufzeichnungssyste-<br>men.|deregisterClient|SDI|
-|_AC|für das Starten einer Transaktion.|startTransaction|SDI|
-|_AD|für die Aktualisierung einer Transaktion.|updateTransac-<br>tion|SDI|
-|_AE|zum Beenden einer Transaktion.|finishTransaction|SDI|
-|_AF|zum Export von Transaktions-Log-Nachrich-<br>ten mit Filter-Funktion sowie der zur Verifika-<br>tion benötigten Zertifikate und Zusatzdateien.|exportFil-<br>teredTransac-<br>tionLogs|SDI<br>II_EXPORTFILTERED|
-|_AG|zur Ausgabe der möglichen Varianten, wie Up-<br>dates für Transaktionen durchgeführt werden<br>können.|getSup-<br>portedTransac-<br>tionUpdateVari-<br>ants|SDI|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-126 
-
-6 Module 
-
-|ID Suffix|Funktionalität|Funktionsname|Profile|
-|---|---|---|---|
-|_AH|zur Ausgabe der Anzahl von Aufzeichnungs-<br>systemen, die aktuell an nicht beendeten<br>Transaktionen beteiligt sind.|getCurrentNum-<br>berOfClients|SDI<br>II_CURNOCLIENTS|
-|_AI|zur Ausgabe der maximalen Anzahl von Auf-<br>zeichnungssystemen, die gleichzeitig Transak-<br>tionen protokollieren können.|getMaxNumber-<br>OfClients|SDI<br>II_MAXNOCLIENTS|
-|_AJ|zur Ausgabe der aktuell registrierten Aufzeich-<br>nungssysteme.|getRegisteredCli-<br>ents|SDI<br>II_REGISTEREDCLI-<br>ENTS|
-|_AK|zur Ausgabe der Anzahl von offenen Transak-<br>tionen.|getCurrentNum-<br>berOfTransac-<br>tions|SDI<br>II_CURNOTRANSAC-<br>TIONS|
-|_AL|zur Ausgabe der maximalen Anzahl von offe-<br>nen Transaktionen, die gleichzeitig von der<br>Technischen Sicherheitseinrichtung verwaltet<br>werden können.|getMaxNumber-<br>OfTransactions|SDI<br>II_MAXNOTRANSAC-<br>TIONS|
-|_AM|zur Ausgabe des Stadiums in welchem sich<br>eine Transaktion befindet.|getTransactionS-<br>tate|SDI<br>II_TRANSACTIONS-<br>TATE|
-|_AN|zur Ausgabe der Transaktionsnummern aller<br>nicht beendeten Transaktionen.|getOpenTransac-<br>tions|SDI<br>II_OPENTRANSAC-<br>TIONS|
-|_AO|zur Ausgabe des aktuellen Stands des Transak-<br>tionszählers.|getCurrent-<br>Transaction-<br>Counter|SDI|
-|_AP|zur Ausgabe der zuletzt erzeugten Transakti-<br>ons-Log-Nachricht.|getLastTransac-<br>tionLogMessage|SDI<br>II_LASTTRANSLOG|
-|_AQ|zur Unterbindung der Aufzeichnung von<br>Transaktionen.|lockTransaction-<br>Logging|SDI<br>II_LOCKTRANSLOG-<br>GING|
-|_AR|zur Ermöglichung der Aufzeichnung von<br>Transaktionen nach einer vorherigen Unter-<br>bindung selbiger.|unlockTransac-<br>tionLogging|SDI<br>II_UNLOCK-<br>TRANSLOGGING|
-
-
-
-Tabelle 106: Auf Testfälle SDI_FUN_01_Template und SDI_ERR_01_Template anzuwendende Verfeinerungen 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-127 
-
-6 Module 
-
-## 6.3.2.3 Fehlermeldungen der Standardschnittstelle (SDI_ERR) 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SDI_ERR_01<br>_Template|Prüfung, ob die Fehlermeldungen der Funktionen aus Ta-<br>belle 106 nicht von den in der [BSI TR-03151-1] vorgegebe-<br>nen Bezeichnern und Werten abweichen.|Siehe Tabelle 106|PT|
-
-
-
-Tabelle 107: Prüfungen der Parameter der Standardschnittstelle 
-
-## 6.3.2.4 Parameter der Standardschnittstelle (SDI_PAR) 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|SDI_PAR_01<br>_Template|Prüfung, ob die Funktionen aus Tabelle 109 die in der [BSI<br>TR-03151-1] definierte Reihenfolge und Anzahl für Eingabe-<br>und Ausgabeparameter einhalten und ob die in [BSI TR-<br>03151-2] definierten Datentypen verwendet werden.|Siehe Tabelle 109|PT|
-
-
-
-Tabelle 108: Prüfungen der Parameter der Standardschnittstelle 
-
-|ID Suffix|Funktionsname|Profile|
-|---|---|---|
-|_A|authenticateUser|SDI|
-|_B|unblockPin|SDI|
-|_C|setDescription|SDI|
-|_D|getDescription|SDI|
-|_E|selfTest|SDI|
-|_F|updateDevice|SDI<br>II_UPDATEDEVICE|
-|_G|getTotalMemory|SDI<br>II_TOTALMEMORY|
-|_H|getUsedMemory|SDI<br>II_USEDMEMORY|
-|_I|getFreeMemory|SDI<br>II_FREEMEMORY|
-|_J|getDeviceHealth|SDI<br>II_DEVICEHEALTH|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-128 
-
-6 Module 
-
-|ID Suffix|Funktionsname|Profile|
-|---|---|---|
-|_K|getComponentVersions|SDI<br>II_GETVERSIONS|
-|_L|getEndOfUsageDate|SDI<br>II_ENDOFUSAGEDATE|
-|_M|updateTime|SDI<br>II_UPDATETIME|
-|_N|getTimeSyncVariant|SDI|
-|_O|getCurrentSeTime|SDI<br>II_CURRENTTIME|
-|_P|configureLogging|SDI<br>II_CONFIGLOGGING|
-|_Q|exportLogMessages|SDI|
-|_R|exportLoggingCertificates|SDI|
-|_S|exportSerialNumbers|SDI|
-|_T|getCurrentLoggingSignatureCounters|SDI|
-|_U|restoreLogsFromBackup|SDI<br>II_RESTOREBACKUP|
-|_V|getLastLogMessage|SDI|
-|_W|registerClient|SDI|
-|_X|deregisterClient|SDI|
-|_Y|startTransaction|SDI|
-|_Z|updateTransaction|SDI|
-|_AA|finishTransaction|SDI|
-|_AB|exportFilteredTransactionLogs|SDI<br>II_EXPORTFILTERED|
-|_AC|getSupportedTransactionUpdateVariants|SDI|
-|_AD|getCurrentNumberOfClients|SDI<br>II_CURNOCLIENTS|
-|_AE|getMaxNumberOfClients|SDI<br>II_MAXNOCLIENTS|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-129 
-
-6 Module 
-
-|ID Suffix|Funktionsname|Profile|
-|---|---|---|
-|_AF|getRegisteredClients|SDI<br>II_REGISTEREDCLIENTS|
-|_AG|getCurrentNumberOfTransactions|SDI<br>II_CURNOTRANSACTIONS|
-|_AH|getMaxNumberOfTransactions|SDI<br>II_MAXNOTRANSACTIONS|
-|_AI|getTransactionState|SDI<br>II_TRANSACTIONSTATE|
-|_AJ|getOpenTransactions|SDI<br>II_OPENTRANSACTIONS|
-|_AK|getCurrentTransactionCounter|SDI|
-|_AL|getLastTransactionLogMessage|SDI<br>II_LASTTRANSLOG|
-
-
-
-Tabelle 109: Auf Testfall SDI_PAR_01_Template anzuwendende Verfeinerungen 
-
-## 6.3.3 Prüfungen für herstellerspezifische Funktionalitäten der Einbindungsschnittstelle (ADD) 
-
-Dieses Modul enthält Tests für herstellerspezifische Funktionalitäten der Einbindungsschnittstelle, die nicht in [BSI TR-03151-1] beschrieben sind. 
-
-## 6.3.3.1 Beschreibung der Funktionalitäten (ADD_DOC) 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|ADD_DOC_01|Prüfung, ob der Hersteller eine detaillierte Beschreibung der<br>zusätzlichen Funktionalitäten der Einbindungsschnittstelle<br>bereitstellt.|<br> <br>ADDITIO-<br>NAL_FUNCTIONALI-<br>TIES|FP|
-|ADD_DOC_02|Prüfung, ob die zusätzlichen Funktionalitäten der Einbin-<br>dungsschnittstelle den in den Technischen Richtlinien und<br>Schutzprofilen vorgegeben Methoden, Abläufen, Grundideen<br>und Sicherheitsvorgaben entsprechen.|<br> <br>ADDITIO-<br>NAL_FUNCTIONALI-<br>TIES|FP|
-|ADD_DOC_03|Prüfung, ob die zusätzlichen Funktionalitäten der Einbin-<br>dungsschnittstelle mit dem zuständigen Referat des BSI abge-<br>stimmt sind und freigegeben wurden.|ADDITIO-<br>NAL_FUNCTIONALI-<br>TIES|FP|
-
-
-
-Tabelle 110: Prüfungen der Beschreibung derherstellerspezifische Funktionalitäten der Einbindungsschnittstelle 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-130 
-
-6 Module 
-
-## 6.3.3.2 Unterscheidbarkeit herstellerspezifische Funktionalitäten zur Standardschnittstelle (ADD_DIF) 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|ADD_DIF_01|Prüfung, ob die zusätzlichen Funktionalitäten der Einbin-<br>dungsschnittstelle klar erkennbar abgeteilt und als Zusatz-<br>funktionen ersichtlich sind.|ADDITIO-<br>NAL_FUNCTIONALI-<br>TIES|FP|
-
-
-
-Tabelle 111: Prüfungen der Unterscheidbarkeit herstellerspezifische Funktionalitäten zur Einbindungsschnittstelle gemäß BSI TR-03151-1 
-
-## 6.3.3.3 Abwandlungen von Standardfunktionen (ADD_ABW) 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|ADD_ABW_01|Prüfung, ob zusätzlichen Funktionalitäten der Einbindungs-<br>schnittstelle, die eine Abwandlungen von Standardfunktio-<br>nen darstellen gleich den Standardfunktionen funktionie-<br>ren. Insbesondere wird das Verhalten im Fehlerfall unter-<br>sucht.|ADDITIO-<br>NAL_FUNCTIONALI-<br>TIES|PT|
-
-
-
-Tabelle 112: Prüfungen der herstellerspezifische Funktionalitäten die Abwandlungen von Standardfunktionen sind 
-
-## 6.4 Prüfungen der Exportdaten gemäß BSI TR-03153-1 (EXP) 
-
-Die Testfälle dieses Moduls beziehen sich auf die exportierten Daten der Exportschnittstelle. 
-
-## 6.4.1 TAR-Format (EXP_TAR) 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|EXP_TAR_01|Prüfung, ob die Datei, die die Exportschnittstelle bei einem Ex-<br>port zurückgibt, das definierte TAR-Format hat.|SM_BASIC|PT|
-|EXP_TAR_02|Prüfung, ob die Datei, die die Exportschnittstelle bei einem Ex-<br>port zurückgibt, das definierte TAR-Format hat, wenn der fol-<br>gende Zustand gilt:<br>Der verfügbare Speicher des Speichermediums ist komplett<br>belegt.|SM_BASIC|PT|
-|EXP_TAR_03|Prüfung, ob in den TAR-Containern, die während der Prüfung<br>erstellt wurden, Dateien enthalten sind, die nicht von der BSI<br>TR-03153-1 oder einer referenzierten TR vorgegeben werden.|<br> <br>SM_BASIC|PT|
-
-
-
-Tabelle 113: Prüfungen der Exportschnittstelle gemäß BSI TR-03153-1 TAR-Format 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-131 
-
-6 Module 
-
-## 6.4.2 Datei info.csv (EXP_INF) 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|EXP_INF_01|Prüfung der exportierten Datei info.csv.<br>Der Test prüft den Dateinamen.|SM_BASIC|PT|
-|EXP_INF_02|Prüfung der exportierten Datei info.csv. Der Test prüft die<br>enthaltenen Daten. Die Beschreibung der TSE wurden nicht<br>durch den Hersteller oder den Nutzer gesetzt.|<br> <br>DESCRIP-<br>TION_NOT_SET<br>SM_BASIC|PT|
-|EXP_INF_03|Prüfung der exportierten Datei info.csv. Der Test prüft die<br>enthaltenen Daten. Die Beschreibung der TSE wurde durch<br>den Hersteller gesetzt und durch den Nutzer nicht geändert.|<br> <br> <br>SM_BASIC<br>DESCRIPTION_SET|PT|
-|EXP_INF_04|Prüfung der exportierten Datei info.csv. Der Test prüft die<br>enthaltenen Daten. Die Beschreibung der TSE wurde durch<br>den Nutzer geändert.|<br> <br>SM_BASIC|PT|
-|EXP_INF_05|Prüfung der exportierten Datei info.csv. Der Test prüft das<br>Format der Datei. Die Beschreibung der TSE wurde nicht<br>durch den Hersteller oder den Nutzer gesetzt.|<br> <br>DESCRIP-<br>TION_NOT_SET<br>SM_BASIC|PT|
-|EXP_INF_06|Prüfung der exportierten Datei info.csv. Der Test prüft das<br>Format der Datei. Die Beschreibung der TSE wurde durch<br>den Hersteller gesetzt und durch den Nutzer nicht geändert.|<br> <br> <br>SM_BASIC<br>DESCRIPTION_SET|PT|
-|EXP_INF_07|Prüfung der exportierten Datei info.csv. Der Test prüft das<br>Format der Datei. Die Beschreibung der TSE wurde durch<br>den Nutzer geändert.|<br> <br>SM_BASIC|PT|
-
-
-
-Tabelle 114: Prüfungen der Exportschnittstelle gemäß BSI TR-03153-1 Initialisierungsdaten 
-
-## 6.4.3 Log-Nachrichten (EXP_LOG) 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|EXP_LOG_01<br>_Template|Prüfung, ob eineLog-Nachrichtfür die Protokollierung<br>einerSystemfunktionalitäterstellt wird.<br>Es werden die Ereignisse aus Tabelle 116 betrachtet.|Siehe Tabelle 116|PT|
-|EXP_LOG_02<br>_Template|Prüfung, ob die nicht funktionsspezifischenInhalte3der<br>Log-Nachricht für die Protokollierung einerSystemfunk-<br>tionalitätden Vorgaben der BSI TR-03151-1 entsprechen.<br>Es werden die Ereignisse aus Tabelle 116 betrachtet.|Siehe Tabelle 116|PT|
-
-
-
-3 Siehe Kapitel "Contents of system log messages" der [BSI TR-03151-1] 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-132 
-
-6 Module 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|EXP_LOG_03<br>_Template|Prüfung, ob derDateinameder Log-Nachricht für die<br>Protokollierung einerSystemfunktionalitätden Vorga-<br>ben der BSI TR-03151-1 entsprechen.<br>Es werden die Ereignisse aus Tabelle 116 betrachtet.|Siehe Tabelle 116|PT|
-|EXP_LOG_04<br>_Template|Prüfung, ob dieASN.1-Strukturnicht funktionsspezifi-<br>scher Anteile4der Log-Nachrichten für die Protokollie-<br>rung vonSystemfunktionalitäten, den Vorgaben der BSI<br>TR-03151-1 entspricht.<br>Es dürfen nur die vorgegebenen Elemente in den Log-<br>Nachrichten enthalten sein.<br>Es werden die Ereignisse aus Tabelle 116 betrachtet.|Siehe Tabelle 116|PT|
-|EXP_LOG_05|Prüfung, ob die nicht funktionsspezifischenInhalte5der<br>Log-Nachricht für die Protokollierung vonAudit-Daten<br>den Vorgaben der BSI TR-03151-1 entsprechen.<br>Es werden alle Log-Nachrichten für die Protokollierung<br>von Audit-Daten betrachtet, die vom Sicherheitsmodul<br>erzeugt werden können.|SM_BASIC|PT|
-|EXP_LOG_06|Prüfung, ob derDateinameder Log-Nachricht für die<br>Protokollierung vonAudit-Daten, die vom Sicherheits-<br>modul erzeugt werden, den Vorgaben der BSI TR-03151-1<br>entsprechen.<br>Es werden alle Log-Nachrichten für die Protokollierung<br>von Audit-Daten betrachtet, die vom Sicherheitsmodul<br>erzeugt werden können.|SM_BASIC|PT|
-|EXP_LOG_07|Prüfung, ob dieASN.1-Strukturnicht funktionsspezifi-<br>scher Anteile6der Log-Nachrichten für die Protokollie-<br>rung vonAudit-Datenden Vorgaben der BSI TR-03151-1<br>entspricht.<br>Es dürfen nur die vorgegebenen Elemente in den Log-<br>Nachrichten enthalten sein.<br>Es werden alle Log-Nachrichten für die Protokollierung<br>von Audit-Daten betrachtet, die vom Sicherheitsmodul<br>erzeugt werden können.|SM_BASIC|PT|
-|EXP_LOG_08|Prüfung, ob die nicht funktionsspezifischenInhalte7der<br>Log-Nachricht für die Protokollierung vonTransaktio-<br>nenden Vorgaben der BSI TR-03151-1 entsprechen.|SM_BASIC|PT|
-
-
-
-4 Siehe Kapitel "System log ASN.1 Definition" der [BSI TR-03151-1] 5 Siehe Kapitel "Contents of audit log messages" der [BSI TR-03151-1] 6 Siehe Kapitel "Audit log ASN.1 Definition" der [BSI TR-03151-1] 7 Siehe Kapitel "Contents of transaction log messages" der [BSI TR-03151-1] 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-133 
-
-6 Module 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|EXP_LOG_09|Prüfung, ob derDateinameder Log-Nachricht für die<br>Protokollierung vonTransaktionenden Vorgaben der<br>BSI TR-03151-1 entsprechen.<br>Das Sicherheitsmodul der Technischen Sicherheitsein-<br>richtung kann Daten des Vorgangs bei Aktualisierungen<br>einer Transaktionnichtaggregieren.|SM_NOAGG|PT|
-|EXP_LOG_10|Prüfung derASN.1-Strukturder Log-Nachrichten für die<br>Protokollierung vonTransaktionen.<br>Das Sicherheitsmodul der Technischen Sicherheitsein-<br>richtung kann Daten des Vorgangs bei Aktualisierungen<br>einer Transaktionnichtaggregieren.|SM_NOAGG|PT|
-|EXP_LOG_11|Prüfung, ob derDateinameder Log-Nachricht für die<br>Protokollierung vonTransaktionenden Vorgaben der<br>BSI TR-03151-1 entsprechen.<br>Das Sicherheitsmodul der Technischen Sicherheitsein-<br>richtung kann Daten des Vorgangs bei Aktualisierungen<br>einer Transaktionaggregieren.|SM_AGG|PT|
-|EXP_LOG_12|Prüfung derASN.1-Strukturder Log-Nachrichten für die<br>Protokollierung vonTransaktionen.<br>Das Sicherheitsmodul der Technischen Sicherheitsein-<br>richtung kann Daten des Vorgangs bei Aktualisierungen<br>einer Transaktionaggregieren.|SM_AGG|PT|
-|EXP_LOG_13|Prüfung, ob bei der Protokollierung vonTransaktionen,<br>die zu sichernden Daten den zugehörigen Datenfeldern in<br>den Transaktions-Log-Nachrichten zugeordnet werden.<br>Das Sicherheitsmodul der Technischen Sicherheitsein-<br>richtung kann Daten des Vorgangs bei Aktualisierungen<br>einer Transaktionnichtaggregieren.<br>Die TSE kann zu einem Zeitpunkt nurvon einem Auf-<br>zeichnungssystemfür die Protokollierung von Transak-<br>tionen verwendet werden.|SM_NOAGG<br>NO_MULTI_CLIENT|PT|
-|EXP_LOG_14|Prüfung, ob bei der Protokollierung vonTransaktionen,<br>die zu sichernden Daten den zugehörigen Datenfeldern in<br>den Transaktions-Log-Nachrichten zugeordnet werden.<br>Das Sicherheitsmodul der Technischen Sicherheitsein-<br>richtung kann Daten des Vorgangs bei Aktualisierungen<br>einer Transaktionaggregieren.<br>Die TSE kann zu einem Zeitpunkt nur voneinem Auf-<br>zeichnungssystemfür die Protokollierung von Transak-<br>tionen verwendet werden.|SM_AGG<br>NO_MULTI_CLIENT|PT|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-134 
-
-6 Module 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|EXP_LOG_15|Prüfung, ob bei der Protokollierung vonTransaktionen,<br>die zu sichernden Daten den zugehörigen Datenfeldern in<br>den Transaktions-Log-Nachrichten zugeordnet werden.<br>Das Sicherheitsmodul der Technischen Sicherheitsein-<br>richtung kann Daten des Vorgangs bei Aktualisierungen<br>einer Transaktionnichtaggregieren.<br>Die TSE kann vonmehreren Aufzeichnungssystemen<br>gleichzeitigfür die Protokollierung von Transaktionen<br>verwendet werden.|SM_NOAGG<br>MULTI_CLIENT|PT|
-|EXP_LOG_16|Prüfung, ob bei der Protokollierung vonTransaktionen,<br>die zu sichernden Daten den zugehörigen Datenfeldern in<br>den Transaktions-Log-Nachrichten zugeordnet werden.<br>Das Sicherheitsmodul der Technischen Sicherheitsein-<br>richtung kann Daten des Vorgangs bei Aktualisierungen<br>einer Transaktionaggregieren.<br>Die TSE kann vonmehreren Aufzeichnungssystemen<br>gleichzeitigfür die Protokollierung von Transaktionen<br>verwendet werden.|SM_AGG<br>MULTI_CLIENT|PT|
-|EXP_LOG_17|Prüfung, ob diefunktionsspezifischen Inhaltefür die<br>Protokollierung vonAudit-Daten, die vom Sicherheits-<br>modul erzeugt werden, im Datenfeld seAuditData proto-<br>kolliert werden und den Vorgaben der Herstellerdoku-<br>mentation entsprechen.<br>Es werden alle Log-Nachrichten für die Protokollierung<br>von Audit-Daten betrachtet, die vom Sicherheitsmodul<br>erzeugt werden können.|SM_BASIC|PT|
-|EXP_LOG_18|Prüfung, ob die TSE ausschließlich solche Log-Nachrich-<br>ten produziert, die in der [BSI TR-03153-1] und dort refe-<br>renzierten Technischen Richtlinien definiert sind. Die<br>Prüfung erfolgt durch Durchsicht aller während der Tests<br>exportierten Log-Nachrichten.|SM_BASIC|PT|
-|EXP_LOG_19|Prüfung, ob bei Auftritt einesAudit-Eventsder CSP-Ein-<br>heit beziehungsweise des CSPsfür jede angeschlossene<br>TSEunverzüglich eine zugehörige Audit-Log-Nachricht<br>erstellt wird und diese mit den jeweiligen privaten<br>Schlüsseln der Technischen Sicherheitseinrichtungen sig-<br>niert und durch diesegespeichert werden.|SM_REMOTE_COMPO-<br>NENTS|PT|
-|EXP_LOG_20|Prüfung, ob bei einerUnterbrechung der oder Fehler in<br>der Verbindungzwischen den CSP-Einheit und SMA-<br>ERS-Einheit keine Log-Nachrichtenteile verloren gehen<br>können.|SM_REMOTE_COMPO-<br>NENTS|FP|
-|EXP_LOG_21|Prüfung, ob sich die TSE bei einerunterbrochenen Ver-<br>bindungkorrekt verhält.|SM_REMOTE_COMPO-<br>NENTS|PT|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-135 
-
-6 Module 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|EXP_LOG_22|Prüfung, ob durch Fehler bei der Übertragung zwischen<br>SMAERS-Einheit und CSP-Einheit keine Lücken in der<br>Sequenz der Transaktions- und Signaturzählerstände ent-<br>stehen können.|SM_REMOTE_COMPO-<br>NENTS|PT|
-|EXP_LOG_23|Prüfung, ob bei Erstellung allerTransaktions-Log-Vari-<br>antendas FeldadditionalInternalDatanicht belegt wird.|SM_BASIC|PT|
-|EXP_LOG_24|Prüfung, ob bei Erstellung aller Transaktions-Log-Varian-<br>ten das FeldadditionalExternalDatanicht belegt wird,<br>wenn keine zusätzlichen Daten (additionalData/additio-<br>nalExternalData oder andere) vom Aufzeichnungssystem<br>an die TSE übergeben wurden.|SM_BASIC|PT|
-|EXP_LOG_25|Prüfung, ob die TSE alle Transaktions-Log-Varianten kor-<br>rekt erstellt, wenn das Aufzeichnungssystem, den Vorga-<br>ben zuwider, zusätzlicheDaten für das Feld additio-<br>nalExternalDataübergibt.|SM_BASIC|PT|
-|EXP_LOG_26<br>_Template|Prüfung, ob die Log-Nachricht für die Protokollierung ei-<br>nerSystemfunktionalitätdas FeldadditionalInternal-<br>Dataenthält.<br>Es werden die Ereignisse aus Tabelle 116 betrachtet.|Siehe Tabelle 116|PT|
-|EXP_LOG_27|Prüfung, ob sich bei einer Rezertifizierung, die durch eine<br>Aktualisierung der TSE notwendig ist, die Art und Weise<br>von den Aufzeichnungen vor und nach der Aktualisie-<br>rung nicht unterscheiden, wenn die Beibehaltung der be-<br>reits verwendeten Signaturschlüsselgeplant ist.|RECERT|PT|
-|EXP_LOG_28|Prüfung, ob in allen Aufzeichnungen und Logs, die im<br>Rahmen der Konformitätsprüfung erstellt wurden, kein<br>indefinite length encodingverwendet wird.|SM_NO_INDEF|PT|
-|EXP_LOG_29|Prüfung, ob in allen Transaktions-Log-Nachrichten, die<br>im Rahmen der Konformitätsprüfung erstellt wurden, das<br>korrekte Tag für das Log-Nachrichten-Element process-<br>Data verwendet wird.|SM_NO_INDEF|PT|
-|EXP_LOG_30|Prüfung, ob die TSE in Aufzeichnungen indefinite length<br>encoding nur für das Element processData von Aktuali-<br>sierungen von Transaktionen verwendet.|SM_INDEF|PT|
-|EXP_LOG_31|Prüfung, ob das korrekte Tag für das Element processData<br>und deren Unterelemente verwendet wird, wenn indefi-<br>nite length encodingverwendet wird.|SM_INDEF|PT|
-|EXP_LOG_32|Prüfung, ob das korrekte Tag für das Element processData<br>verwendet wird, wenn kein indefinite length encoding<br>verwendet wird.|SM_INDEF|PT|
-
-
-
-Tabelle 115: Prüfungen der Exportschnittstelle gemäß BSI TR-03153-1 Log-Nachrichten 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-136 
-
-6 Module 
-
-|ID Suffix|Ereignis|Profile|
-|---|---|---|
-|_A|Authentifizierung von Nutzern|SM_BASIC|
-|_B|Abmelden von Nutzern|SM_BASIC|
-|_C|Entsperren der PIN eines autorisierten Nutzers|SM_BASIC|
-|_D|Initialisierung der TSE|SM_BASIC|
-|_E|Erstellen oder Ändern der Beschreibung der TSE|SM_BASIC|
-|_F|Auslösung eines Selbsttests|SM_BASIC|
-|_G|Installation von Updates für die TSE|SM_BASIC<br>II_UPDATEDEVICE|
-|_H|Außerbetriebnahme des Sicherheitsmoduls der TSE|SM_BASIC|
-|_I|Aktualisierung der Zeit innerhalb des Sicherheitsmoduls|SM_BASIC<br>II_UPDATETIME|
-|_J|Konfiguration der Logging-Einstellungen der TSE|SM_BASIC<br>II_CONFIGLOGGING|
-|_K|Löschen der Log-Nachrichten|SM_BASIC<br>II_DELETELOGS|
-|_L|Registrierung von Aufzeichnungssystemen|SM_BASIC|
-|_M|Deregistrierung von Aufzeichnungssystemen|SM_BASIC|
-|_N|Unterbindung der Aufzeichnung von Transaktionen|SM_BASIC<br>II_LOCKTRANSLOGGING|
-|_O|Ermöglichung der Aufzeichnung von Transaktionen nach ei-<br>ner vorherigen Unterbindung selbiger|SM_BASIC<br>II_UNLOCKTRANSLOG-<br>GING|
-|_P|Authentifizierung eines Administrators der Sicherheitsmo-<br>dulanwendung|SMAADMIN_AVAILABLE|
-|_Q|Sicherheitsmodulanwendung startet die Audit-Funktionali-<br>tät|SM_BASIC|
-|_R|Sicherheitsmodulanwendung tritt beim Vorherrschen von<br>Fehlern in einen sicheren Zustand ein|SM_BASIC|
-|_S|Fehler, die zum Eintritt der Sicherheitsmodulanwendung in<br>den sicheren Zustand führten, liegen nicht mehr vor und der<br>sichere Zustand wird verlassen|SM_BASIC|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-137 
-
-6 Module 
-
-|ID Suffix|Ereignis|Profile|
-|---|---|---|
-|_T|Selbsttest des Sicherheitsmodul schlägt fehl|SM_BASIC|
-|_U|Audit-Funktionalität der Sicherheitsmodulanwendung wird<br>konfiguriert|SM_BASIC|
-
-
-
-Tabelle 116: Auf Testfälle EXP_LOG_01_Template, EXP_LOG_02_Template, EXP_LOG_03_Template, EXP_LOG_04_Template und  und EXP_LOG_26_Template anzuwendende Verfeinerungen 
-
-## 6.5 Ergänzung zu Prüfungen zur Herstellerdokumentation (DOC) 
-
-Der folgenden Testfälle prüfen die Eignung der Herstellerdokumentation zur Sicherstellung der unmittelbaren Aufzeichnung durch die TSE. 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|DOC_PAR_01|Prüfung, ob der Hersteller den Anwender / Nutzer (Steuer-<br>pflichtigen) in einer Herstellerdokumentation zum Produkt<br>darüber informiert, inwieweit dieNutzung mehrerer Auf-<br>zeichnungssysteme oder Eingabegerätemit der TSE zuläs-<br>sig ist und welche Verzögerungen und Probleme bei dem Be-<br>trieb der TSE mit mehreren Aufzeichnungssystemen zu er-<br>warten sind.|SM_BASIC|FP|
-|DOC_DLY_01|Prüfung, ob der Hersteller den Anwender / Nutzer (Steuer-<br>pflichtigen) in einer Herstellerdokumentation über die<br>Durchführungszeiten und mögliche Verzögerungen bei der<br>Absicherung paralleler Transaktionenaufklärt, insbeson-<br>dere in Bezug auf die Dauer der Signaturerstellung in Abhän-<br>gigkeit gleichzeitig zu bearbeitender Absicherungen.|SM_BASIC|FP|
-|DOC_FUN_01|Prüfung, ob die TSEzusätzliche Funktionenunterstützt, die<br>nicht in der [BSI TR-03153-1] oder einer dort referenzierten<br>Technischen Richtlinie beschrieben sind.|SM_BASIC|FP|
-|DOC_INS_01|Prüfung, ob der Hersteller in einer Herstellerdokumentation<br>Außenprüfer, sowie eine Kassen-Nachschau Durchführende<br>über dienotwendigen Schritteaufklärt, die notwendig sind,<br>um dieKorrektheit des Einsatzes der Technischen Sicher-<br>heitseinrichtungnachzuvollziehen.|SM_BASIC|FP|
-|DOC_SM_01|Prüfung, ob die Bestandteile des Sicherheitsmoduls nach den<br>erforderlichen Schutzprofilen nach Common Criteria zertifi-<br>ziert sind.|SM_BASIC|FP|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-138 
-
-6 Module 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|DOC_SM_02|Prüfung, ob Provisionierungs-, Umgebungsschutz-, Update-<br>und CSP-Konfigurationskonzept vorliegen und durch eine<br>Common Criteria-Prüfstelle, oder übergangsweise/ersatz-<br>weise durch das BSI bestätigt worden sind.|SM_BASIC|FP|
-|DOC_KRY_01|Prüfung, ob die allgemeinen Empfehlungen der [BSI TR-<br>02102] eingehalten werden, wenn in der Technischen Sicher-<br>heitseinrichtung bzw. der Verarbeitung der aufzuzeichnen-<br>den Daten, neben der Berechnung von Prüfwerten, weitere<br>kryptographische Verfahren zum Einsatz kommen, zu denen<br>keine konkreten Vorgaben in [BSI TR-03116-5] enthalten<br>sind.|SM_BASIC|FP|
-|DOC_USR_01|Prüfung, ob der Hersteller im ICS erklärt, dass an der Einbin-<br>dungsschnittstelle der Technischen Sicherheitseinrichtung,<br>neben den Nutzern unauthenticated, logger, admin und ggf.<br>timeadmin, keine weiteren Nutzer implementiert sind.|SM_BASIC|FP|
-|DOC_USR_02|Prüfung, ob der Hersteller den Anwender / Nutzer (Steuer-<br>pflichtigen) in einer Herstellerdokumentation darüber infor-<br>miert, dass Nutzer sich ausloggen sollen, wenn keine weite-<br>ren Aufrufe von Funktionen geplant sind, welche nur von au-<br>torisierten Nutzern aufgerufen werden dürfen.|SM_BASIC|FP|
-|DOC_PRC_01|Prüfung, ob der Hersteller im ICS erklärt, dass der PIN Fehl-<br>bedienungszähler im Sicherheitsmodul geführt wird.|SM_BASIC|FP|
-|DOC_TME_01|Prüfung, ob genau eins der definierten Zeitformate laut ICS<br>von der TSE unterstützt wird.|II_UPDATETIME|FP|
-|DOC_TME_02|Prüfung, ob der Hersteller im Handbuch für den Anwender<br>beschreibt, wie oft die Funktion updateTime aufgerufen wer-<br>den muss, um eine unverhältnismäßige Abweichung von der<br>offiziellen Zeit zu vermeiden.|II_UPDATETIME<br>NO_CEN-<br>TRAL_TIME|FP|
-|DOC_DSE_01|Prüfung, ob der Hersteller den Anwender / Nutzer (Steuer-<br>pflichtigen) in einer Herstellerdokumentation überdie<br>Pflicht zur Sperrung des Zertifikatsaufklärt, wenn die Ver-<br>mutung naheliegt, dassdie Vertrauenswürdigkeit der TSE<br>nicht mehr gegeben ist.|SM_BASIC|FP|
-|DOC_DSE_02|Prüfung, ob der Hersteller den Anwender / Nutzer (Steuer-<br>pflichtigen) in einer Herstellerdokumentation darüber auf-<br>klärt, dass wenn die TSE außer Betrieb gesetzt wird, ohne dass<br>ein sicherheitsrelevanter Vorfall vorliegt, das Zertifikat der<br>TSE nicht gesperrt werden darf.|SM_BASIC|FP|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-139 
-
-6 Module 
-
-|ID|Zielsetzung|Profile|Typ|
-|---|---|---|---|
-|DOC_DSE_03|Prüfung, ob der Hersteller den Anwender / Nutzer (Steuer-<br>pflichtigen) in einer Herstellerdokumentation über dieEmp-<br>fehlung zur Deaktivierung des Sicherheitsmodulsaufklärt,<br>wenn die TSE auf Ansinnen des Steuerpflichtigen außer Be-<br>trieb gesetzt wird.|SM_BASIC|FP|
-|DOC_DSE_04|Prüfung, ob der Hersteller den Anwender / Nutzer (Steuer-<br>pflichtigen) in einer Herstellerdokumentation darüber auf-<br>klärt, wie und unter welcher Kontaktadresse das Zertifikat<br>der TSE in der PKI gesperrt werden kann.|SM_BASIC|FP|
-|DOC_ARCH_01|Prüfung, ob der Hersteller den Anwender / Nutzer (Steuer-<br>pflichtigen) in einer Herstellerdokumentation über die An-<br>forderungen für einen stabilen und störungsfreien Betrieb<br>der TSE aufklärt.|SM_BASIC|FP|
-|DOC_AUD_01|Prüfung, ob alle spezifischen Inhalte, die für das Element se-<br>AuditData verwendet werden, dokumentiert sind. Diese Do-<br>kumentation muss eine Feinspezifikation des Datenformats<br>der Daten des Elements seAuditData enthalten.|SM_BASIC|FP|
-|DOC_EXP_01|Prüfung, ob der Hersteller eineschlüssigeAnleitung bereit-<br>stellt, wie die abgesicherten Daten, in Form des TAR-Contai-<br>ners, ohne Hilfe des Aufzeichnungssystems aus der TSE ex-<br>portiert werden können.|SM_BASIC|FP|
-|DOC_EXP_02|Prüfung, ob der Hersteller einekorrekteAnleitung bereit-<br>stellt, wie die abgesicherten Daten, in Form des TAR-Contai-<br>ners, ohne Hilfe des Aufzeichnungssystems, aus der TSE ex-<br>portiert werden können.|NO_EXPORTTOOL|PT|
-|DOC_EXP_03|Prüfung, ob der Hersteller Hilfstools bereitstellt, die benötigt<br>werden, um die abgesicherten Daten, in Form des TAR-Con-<br>tainers, ohne Hilfe des Aufzeichnungssystems aus der TSE zu<br>exportieren.|EXPORTTOOL|FP|
-|DOC_EXP_04|Prüfung, ob der Hersteller einekorrekteAnleitung bereit-<br>stellt, wie die abgesicherten Daten, in Form des TAR-Contai-<br>ners, ohne Hilfe des Aufzeichnungssystems, mit den bereit-<br>gestellten Hilfstools aus der TSE exportiert werden können.|EXPORTTOOL|PT|
-
-
-
-Tabelle 117: Prüfungen zur Herstellerdokumentation 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-140 
-
-7 Testfälle 
-
-## 7 Testfälle 
-
-## 7.1 Notation von Testfällen 
-
-Diese Technischen Richtlinie enthält eine Auflistung der verschiedenen Testfälle. Hierbei wird für einen Testfall die folgende Information dargestellt: 
-
-- eindeutiger Bezeichner, 
-
-- kurze Beschreibung der Zielsetzung für den Test, 
-
-- relevante Profile, 
-
-- Typ des Tests. 
-
-Die konkreten Testfälle werden in XML-Dokumenten definiert. Die Spezifikation der logischen Struktur dieser XML-Dokumente erfolgt anhand eines XML Schemas, das in Kapitel 7.2 näher erläutert wird. Der Anhang dieses Dokumentes enthält Testfallbeispiele (siehe Kapitel A.2). 
-
-Es folgt eine kurze Erläuterung der Informationen, die einen Testfall repräsentieren. 
-
-Ein konkreter Testfall enthält die folgenden Informationen: 
-
-- eindeutiger Bezeichner des Testfalls, 
-
-- Titel des Testfalls, 
-
-- Version des Testfalls, 
-
-- Zweck des Testfalls, 
-
-- zugeordnete Profile, 
-
-- Testschritte, die für den Testfall durchgeführt werden. 
-
-Optional kann ein Testfall die folgenden Informationen enthalten: 
-
-- Referenzen auf Technische Richtlinien und andere Spezifikationen auf denen der Testfall basiert, 
-
-- Vorbedingungen für den Test, 
-
-- Alternative Testverfahren. 
-
-Innerhalb eines Testschritts erfolgen die folgenden Definitionen: 
-
-- Die Aktion, die für einen Testschritt durchgeführt wird. Im Rahmen dieser Technischen Richtlinie kann eine Aktion einen Aufruf einer Funktion der jeweiligen Einbindungsschnittstelle darstellen. In diesem Zusammenhang erfolgt eine textuelle Beschreibung des Funktionsaufrufs, wie z. B. Invoke the function to start a transaction and pass the process data. Weiterhin kann eine Aktion eine manuelle Aktion beim Prüfen von exportieren Daten darstellen, wie z. B. Check, if the file names of the exported log messages comply with the requirements in BSI TR-03151-1. 
-
-- ein oder mehrere erwartete Resultate für den Testschritt. 
-
-Die XML-Testfälle werden jeweils durch eine separate Datei zu dieser Technischen Richtlinie bereitgestellt. 
-
-Auf Grundlage der XML-Testfälle wird ein PDF-Dokument generiert, das die Informationen für die verschiedenen Testfälle beinhaltet. 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-141 
-
-7 Testfälle 
-
-## 7.1.1 Verwendung von Variablen 
-
-Innerhalb mancher XML-Testfälle werden Variablen für den Testablauf genutzt. Diese speichern etwa Zwischenergebnisse oder dienen als Platzhalter für Eingabeparameter. Variablen innerhalb der XML-Testfälle haben die Form $nameDerVariableN, wobei N eine optional vorhandene Zahl ist. 
-
-Variablen mit unterschiedlichen Bezeichnern, d.h. unterschiedliche Namen und Zahlen, sind unterschiedlich. Dies bedeutet, dass sie im Normalfall unterschiedliche Werte enthalten. Dies ist insbesondere der Fall, wenn es sich um Eingabeparameter handelt, beispielsweise $update01 und $update02. 
-
-## 7.2 XML Schema 
-
-Die konkreten Testfälle werden mit Hilfe von XML-Beschreibungen [BSI TR-03153-XML] definiert. Die logische Struktur dieser XML-Dokumente wird durch das XML Schema im Anhang dieses Dokumentes (siehe Kapitel A.1) spezifiziert. Es folgt eine Erläuterung der Elementtypen, die für die Definition der Testfälle bereitgestellt werden. 
-
-Der Elementtyp TestCase spezifiziert die Struktur von Testfällen. Das TestCase-Element ist das Wurzel-Element in XML-Dokumenten für Testfälle. Ein Testfall kann eindeutig über den Wert des id-Attributs von TestCase identifiziert werden. Dieser Wert repräsentiert den eindeutigen Bezeichner eines Testfalls. Tabelle 118 zeigt die Elementtypen, die die Informationen für einen Testfall innerhalb von TestCase definieren. 
-
-|Elementtyp|Beschreibung|Notwendigkeit|
-|---|---|---|
-|Title|Titel des Testfalls|Gefordert|
-|Version|Version des Testfalls|Gefordert|
-|Purpose|Zweck des Testfalls|Gefordert|
-|Profile|Ein oder mehrere zugeordnete Profile|Gefordert|
-|Reference|Eine oder mehrere Referenzen auf Technische Richt-<br>linien und andere Spezifikationen|Optional|
-|Precondition|Eine oder mehrere Vorbedingungen für den Testfall|Optional|
-|TestStep|Ein oder mehrere Schritte des Testfalls|Gefordert|
-|AlternativeTestProce-<br>dures|Eine oder mehrere alternative Testverfahren für den<br>Testfall oder einzelne Testschritte|Optional|
-
-
-
-Tabelle 118: Definition der Informationen für einen Testfall 
-
-In der Tabelle 119 werden die Elementtypen aufgeführt, die die Informationen für einen Testschritt innerhalb von TestStep spezifizieren. 
-
-|Elementtyp|Beschreibung|Notwendigkeit|
-|---|---|---|
-|Command|Aktion für den Textschritt|Gefordert|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-142 
-
-7 Testfälle 
-
-|Elementtyp|Beschreibung|Notwendigkeit|
-|---|---|---|
-|Expectedresult|Ein oder mehrere erwartete Resultate für den Test-<br>schritt|Gefordert|
-
-
-
-Tabelle 119: Definition der Informationen für einen Testschritt 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-143 
-
-Literaturverzeichnis 
-
-## Literaturverzeichnis 
-
-- BSI TR-02102 BSI: Technische Richtlinie Kryptographische Verfahren: Empfehlungen und Schlüssellängen 
-
-- BSI TR-03153-1 BSI: Technische Richtlinie BSI TR-03153 Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme - Teil 1: Anforderungen an die Technische Sicherheitseinrichtung 
-
-- BSI TR-03153 1.0.1 BSI: Technische Richtlinie TR-03153Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme, Version 1.0.1, 20. Dezember 2018 
-
-- BSI TR-03153-1-TS BSI: Technische Richtlinie BSI TR-03153 Technische Sicherheitseinrichtung für elektronische Aufzeichnungssysteme Testspezifikation (TS) zu Teil 1 
-
-- BSI TR-03116-5 BSI: Technische Richtlinie TR-03116 Kryptographische Vorgaben für Projekte der Bundesregierung - Teil 5: Anwendungen der Secure Element API. 
-
-- BSI TR-03145 BSI: Technical Guideline TR-03145 Secure CA Operation 
-
-- BSI TR-03151-1 BSI: Technical Guideline TR-03151 Secure Element API (SE API) - Part 1: Interface Definition 
-
-- BSI TR-03151-2 BSI: Technical Guideline TR-03151 Secure Element API (SE API) Part 2: Interface Mapping 
-
-- BSI TR-03153-XML  BSI: Testfälle mit Prüfschritten und erwarteten Ergebnisse im XML Format 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-144 
-
-Anhang 
-
-## Anhang 
-
-## A.1 XML Schema für die XML-Testfälle der BSI TR-03153-1-TS 
-
-Text 1 zeigt das XML Schema, das die Struktur der XML-Testfälle definiert. 
-
-<?xml version="1.0" encoding="utf-8"?> <xs:schema xmlns:xsi="http://www.w3.org/2001/XMLSchea-instance" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://bsi.bund.de/TR03153" xmlns:xs="http://www.w3.org/2001/XMLSchema"> 
-
-<xs:element name="TestCase"> 
-
-<xs:complexType> <xs:sequence> <xs:element name="Title" type="xs:string" /> <xs:element name="Version" type="xs:string"/> <xs:element name="Purpose" type="xs:string"/> <xs:element name="Profiles"> <xs:complexType> <xs:sequence> <xs:element name="Profile" type="xs:string" maxOccurs="unbounded" /> </xs:sequence> </xs:complexType> </xs:element> <xs:element name="References"> <xs:complexType> <xs:sequence> <xs:element name="Reference" type="xs:string" maxOccurs="unbounded" /> </xs:sequence> </xs:complexType> </xs:element> <xs:element name="Preconditions" minOccurs="0"> <xs:complexType> <xs:sequence> <xs:element name="Precondition" type="xs:string" maxOccurs="unbounded" /> </xs:sequence> </xs:complexType> </xs:element> <xs:element name="TestSteps"> 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-145 
-
-Anhang 
-
-<xs:complexType> <xs:sequence> <xs:element name="TestStep" maxOccurs="unbounded"> <xs:complexType> <xs:sequence> <xs:element name="Command" type="xs:string" /> <xs:element name="ExpectedResults"> <xs:complexType> <xs:sequence> <xs:element name="ExpectedResult" maxOccurs="unbounded" type="xs:string" /> </xs:sequence> </xs:complexType> </xs:element> </xs:sequence> </xs:complexType> </xs:element> </xs:sequence> </xs:complexType> </xs:element> <xs:element name="AlternativeTestProcedures" minOccurs="0"> <xs:complexType> <xs:sequence> <xs:element name="AlternativeTestProcedure" type="xs:string" maxOccurs="unbounded" /> </xs:sequence> </xs:complexType> </xs:element> </xs:sequence> <xs:attribute name="id" type="xs:string" use="required" /> </xs:complexType> </xs:element> </xs:schema> 
-
-Text 1: XML-Schema, das die Struktur der XML-Testfälle definiert 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-146 
-
-Anhang 
-
-## A.2 XML Beispiele 
-
-Der Text 2 zeigt die XML-Darstellung des Testfalls STO_FUN_07, der in der Tabelle 17 in Kapitel 6.1.1 definiert wird. 
-
-<?xml version="1.0" encoding="utf-8"?> 
-
-<?xml-stylesheet type="text/css" href="../../schema/TR-03153-1-TS.css"?> 
-
-<TestCase id="STO_FUN_07" xmlns="http://bsi.bund.de/TR03153" xmlns:xsi="http://www.w3.org/2001/XMLSchemainstance" xsi:schemaLocation="http://bsi.bund.de/TR03153 ../../schema/TR-03153-1-TS_version-1-1-0.xsd"> 
-
-<Title>Test case STO_FUN_07</Title> <Version>1.1.0</Version> <Purpose>Prüfung, ob Log-Nachrichten auf dem Speichermedium gespeichert werden. Der Test betrachtet einen Absicherungsschritt nach einer Aktualisierung der Zeitführung innerhalb des Sicherheitsmoduls.</Purpose> <Profiles> 
-
-<Profile>STORAGE_BASIC</Profile> 
-
-</Profiles> <References> 
-
-<Reference>BSI TR-03153-1</Reference> 
-
-<Reference>BSI TR-03151-1</Reference> 
-
-</References> 
-
-<Preconditions> 
-
-<Precondition>Die Technische Sicherheitseinrichtung wurde initialisiert.</Precondition> 
-
-<Precondition>Der Nutzer timeadmin wurde von der Technischen Sicherheitseinrichtung authentifiziert.</Precondition> 
-
-</Preconditions> 
-
-<TestSteps> <TestStep> <Command>Aufruf der Funktionalität zur Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.</Command> <ExpectedResults> 
-
-<ExpectedResult>Die Ausführung wird ohne Fehlermeldung beendet.</ExpectedResult> 
-
-</ExpectedResults> 
-
-</TestStep> 
-
-<TestStep> 
-
-<Command>Aufruf der Funktionalität für den Export aller Log-Nachrichten sowie Zertifikaten und Zusatzdateien.</Command> 
-
-<ExpectedResults> 
-
-<ExpectedResult>Die Ausführung wird ohne Fehlermeldung beendet.</ExpectedResult> 
-
-<ExpectedResult>Die TSE-Schnittstelle gibt einen TAR-Container zurück.</ExpectedResult> 
-
-</ExpectedResults> 
-
-</TestStep> 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-147 
-
-Anhang 
-
-<TestStep> 
-
-<Command>Identifikation der Log-Nachricht für die Aktualisierung der Zeit innerhalb des Sicherheitsmoduls in dem TAR-Container. Die Identifikation erfolgt anhand des Dateinamens.</Command> 
-
-<ExpectedResults> 
-
-<ExpectedResult>Der TAR-Container enthält eine Log-Nachricht für die Aktualisierung der Zeit innerhalb des Sicherheitsmoduls.</ExpectedResult> 
-
-</ExpectedResults> 
-
-</TestStep> 
-
-</TestSteps> 
-
-</TestCase> 
-
-## Text 2: XML-Darstellung des Testfalls STO_FUN_07 
-
-Der Text 3 repräsentiert die Spezifikation des Testfalls II_INI_02 in XML, der in Tabelle 48 in Kapitel 6.3.1.4 definiert wird. 
-
-<?xml version="1.0" encoding="utf-8"?> 
-
-<?xml-stylesheet type="text/css" href="../../schema/TR-03153-1-TS.css"?> 
-
-<TestCase id="II_INI_02" xmlns="http://bsi.bund.de/TR03153" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://bsi.bund.de/TR03153 ../../schema/TR-03153-1-TS_version-1-1-0.xsd"> 
-
-<Title>Test case II_INI_02</Title> <Version>1.1.0</Version> 
-
-<Purpose>Prüfung, ob bei einer wiederholten Initialisierung der Technischen Sicherheitseinrichtung eine gültige Fehlermeldung ausgegeben wird.</Purpose> 
-
-<Profiles> <Profile>II</Profile> </Profiles> <References> <Reference>BSI TR-03153-1</Reference> <Reference>BSI TR-03151-1</Reference> 
-
-</References> 
-
-<Preconditions> 
-
-<Precondition>Die Technische Sicherheitseinrichtung wurde nicht initialisiert.</Precondition> 
-
-<Precondition>Der Nutzer admin wurde von der Technischen Sicherheitseinrichtung authentifiziert.</Precondition> 
-
-</Preconditions> <TestSteps> <TestStep> <Command>Aufruf der Funktionalität zur Initialisierung der TSE.</Command> <ExpectedResults> 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-148 
-
-Anhang 
-
-<ExpectedResult>Die Ausführung wird ohne Fehlermeldung beendet.</ExpectedResult> 
-
-- </ExpectedResults> 
-
-- </TestStep> 
-
-- <TestStep> 
-
-<Command>Aufruf der Funktionalität für den Export aller Log-Nachrichten sowie Zertifikaten und Zusatzdateien.</Command> 
-
-- <ExpectedResults> 
-
-- <ExpectedResult>Die Ausführung wird ohne Fehlermeldung beendet.</ExpectedResult> 
-
-- <ExpectedResult>Die TSE-Schnittstelle gibt einen TAR-Container zurück.</ExpectedResult> 
-
-- </ExpectedResults> 
-
-- </TestStep> 
-
-- <TestStep> 
-
-<Command>Identifikation der Log-Nachricht für die Initialisierung der TSE in dem TAR-Container. Die Identifikation erfolgt anhand des Dateinamens. </Command> 
-
-- <ExpectedResults> 
-
-<ExpectedResult>Der TAR-Container enthält eine Log-Nachricht für die Initialisierung der TSE.</ExpectedResult> 
-
-- </ExpectedResults> 
-
-- </TestStep> 
-
-<TestStep> 
-
-<Command>Aufruf der Funktionalität zur Initialisierung der TSE.</Command> 
-
-<ExpectedResults> 
-
-<ExpectedResult>Die Ausführung wird beendet und es wird die Fehlermeldung ErrorDeviceIsInitialized ausgelöst.</ExpectedResult> 
-
-- </ExpectedResults> 
-
-- </TestStep> 
-
-<TestStep> 
-
-<Command>Aufruf der Funktionalität für den Export aller Log-Nachrichten sowie Zertifikaten und Zusatzdateien.</Command> 
-
-<ExpectedResults> 
-
-<ExpectedResult>Die Ausführung wird ohne Fehlermeldung beendet.</ExpectedResult> 
-
-- <ExpectedResult>Die TSE-Schnittstelle gibt einen TAR-Container zurück.</ExpectedResult> 
-
-- </ExpectedResults> 
-
-</TestStep> 
-
-<TestStep> 
-
-<Command>Identifikation der Log-Nachricht für die zweite Initialisierung der TSE in dem TAR-Container. Die Identifikation erfolgt anhand des Dateinamens.</Command> 
-
-<ExpectedResults> 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-149 
-
-Anhang 
-
-<ExpectedResult>Der TAR-Container enthält neben der in Testschritt 3 identifizierten Log-Nachricht keine weitere Log-Nachricht für die Initialisierung der TSE.</ExpectedResult> 
-
-</ExpectedResults> </TestStep> </TestSteps> 
-
-</TestCase> 
-
-Text 3: XML-Darstellung des Testfalls II_INI_02 
-
-Der Text 4 repräsentiert die XML-Darstellung des Testfalls II_ERR_02_A, der in Tabelle 90 definiert wird. 
-
-<?xml version="1.0" encoding="utf-8"?> 
-
-<?xml-stylesheet type="text/css" href="../../schema/TR-03153-1-TS.css"?> 
-
-<TestCase id="II_ERR_02_A" xmlns="http://bsi.bund.de/TR03153" xmlns:xsi="http://www.w3.org/2001/XMLSchemainstance" xsi:schemaLocation="http://bsi.bund.de/TR03153 ../../schema/TR-03153-1-TS_version-1-1-0.xsd"> 
-
-<Title>Test case II_ERR_02_A</Title> 
-
-<Version>1.1.0</Version> 
-
-<Purpose>Prüfung, ob Funktionalitäten beendet werden und die Fehlermeldung ErrorTimeNotSet ausgeben, wenn der folgende Zustand gilt: Nach der Inbetriebnahme der Technischen Sicherheitseinrichtung, wurde die Zeit innerhalb des Sicherheitsmoduls nicht aktualisiert. Es werden Parameter in der Form übergeben, dass die Funktionalitäten bei aktualisierter Zeit ohne Fehlermeldung beendet werden würden. Es wird die Funktionalität zum Erstellen oder Ändern der Beschreibung der TSE getestet.</Purpose> 
-
-<Profiles> 
-
-<Profile>II </Profile> 
-
-</Profiles> 
-
-<References> 
-
-<Reference>BSI TR-03153-1</Reference> 
-
-<Reference>BSI TR-03151-1</Reference> 
-
-</References> 
-
-<Preconditions> 
-
-<Precondition>Die Technische Sicherheitseinrichtung wurde initialisiert.</Precondition> 
-
-<Precondition>Die Zeit innerhalb des Sicherheitsmoduls wurde nicht aktualisiert.</Precondition> 
-
-<Precondition>Der Nutzer admin wurde von der Technischen Sicherheitseinrichtung authentifiziert.</Precondition> 
-
-</Preconditions> 
-
-<TestSteps> 
-
-<TestStep> 
-
-<Command>Aufruf der Funktionalität zum Erstellen oder Ändern der Beschreibung der TSE.</Command> 
-
-<ExpectedResults> 
-
-<ExpectedResult>Die Ausführung wird beendet und es wird die Fehlermeldung ErrorTimeNotSet ausgelöst.</ExpectedResult> 
-
-</ExpectedResults> 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-150 
-
-Anhang 
-
-</TestStep> </TestSteps> </TestCase> 
-
-Text 4: XML-Darstellung des Testfalls II_ERR_02_A 
-
-## A.3 Darstellung von XML-Testfällen in einem Webbrowser 
-
-Die XML-Testfälle können mit Hilfe des XSLTWebbrowser angezeigt werden. Die Abbildung 4 zeigt die HTML-Darstellung des XML-Testfalls STO_FUN_07 aus dem Text 2 in einem Webbrowser. 
-
-
-![](markdown/tr/TR-03153-TS_Version1-1-1/TR-03153-TS_Version1-1-1.pdf-0151-05.png)
-
-
-Abbildung 4: Darstellung eines XML-Testfalls in einem Webbrowser 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-151 
-
-Abkürzungsverzeichnis 
-
-## Abkürzungsverzeichnis 
-
-|BSI|Bundesamt für Sicherheit in der Informationstechnik|
-|---|---|
-|CSP|Crypto Service Provider|
-|HTML|Hypertext Markup Language|
-|ICS|Implementation Conformance Statement|
-|PKI|Public-Key-Infrastructure|
-|SDI|Standardized Digital Interface|
-|TAR|Datencontainer (Tape Archiver)|
-|TR|Technische Richtlinie|
-|TSE|Technische Sicherheitseinrichtung|
-|XSL|Extensible Stylesheet Language|
-|XSLT|XSL Transformation|
-|XML|eXtensible Markup Language|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-152 
-
+<table><tr><td>BSI</td><td>Bundesamt für Sicherheit in der Informationstechnik</td></tr><tr><td>CSP</td><td>Crypto Service Provider</td></tr><tr><td>HTML</td><td>Hypertext Markup Language</td></tr><tr><td>ICS</td><td>Implementation Conformance Statement</td></tr><tr><td>PKI</td><td>Public-Key-Infrastructure</td></tr><tr><td>SDI</td><td>Standardized Digital Interface</td></tr><tr><td>TAR</td><td>Datencontainer (Tape Archiver)</td></tr><tr><td>TR</td><td>Technische Richtlinie</td></tr><tr><td>TSE</td><td>Technische Sicherheitseinrichtung</td></tr><tr><td>XSL</td><td>Extensible Stylesheet Language</td></tr><tr><td>XSLT</td><td>XSL Transformation</td></tr><tr><td>XML</td><td>eXtensible Markup Language</td></tr></table>

@@ -1,716 +1,674 @@
+---
+source: "tr/BSI_TR-03110_Part-4_V2-2.pdf"
+doc: "BSI_TR-03110_Part-4_V2-2"
+pages: 19
+sha256: "a46ba1a1aa263edae7120bf9dda712a5742bceac62d4e547e79e6b53b16a7167"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 1
+converted: 2026-12-06
+---
 
-![](markdown/tr/BSI_TR-03110_Part-4_V2-2/BSI_TR-03110_Part-4_V2-2.pdf-0001-00.png)
+## Inhaltsverzeichnis
 
+- [Advanced Security Mechanisms for Machine Readable Travel Documents and eIDAS Token –](#advanced-security-mechanisms-for-machine-readable-travel-documents-and-eidas-token)
+- [Contents](#contents)
+- [List of Figures](#list-of-figures)
+- [List of Tables](#list-of-tables)
+- [1.1 Requirements for eIDAS tokens and Terminals](#1-1-requirements-for-eidas-tokens-and-terminals)
+- [1.2 Terminology](#1-2-terminology)
+- [2.1 ePassport Application](#2-1-epassport-application)
+- [2.2 eID Application](#2-2-eid-application)
+- [2.2.3 Data Groups and Generic Attributes](#2-2-3-data-groups-and-generic-attributes)
+- [2.2.3.2 Authorization](#2-2-3-2-authorization)
+- [2.2.4 Attribute Requests and Specific Attributes](#2-2-4-attribute-requests-and-specific-attributes)
+- [2.2.5 EID Application Info](#2-2-5-eid-application-info)
+- [2.2.6 Certificate Description Extension](#2-2-6-certificate-description-extension)
+- [2.2.6.3 PDF Format](#2-2-6-3-pdf-format)
+- [2.2.7 Protocol support](#2-2-7-protocol-support)
+- [3.1 European Passport](#3-1-european-passport)
+- [3.2 Identity Card with Protected MRTD Application](#3-2-identity-card-with-protected-mrtd-application)
+- [3.2.2 Authentication Procedure](#3-2-2-authentication-procedure)
+- [3.2.3 Applications](#3-2-3-applications)
+- [3.2.4 Protocols](#3-2-4-protocols)
+- [3.3.1 Passwords](#3-3-1-passwords)
+- [3.3.2 Authentication Procedure](#3-3-2-authentication-procedure)
+- [3.3.3 Applications](#3-3-3-applications)
+- [3.3.4 Protocols](#3-3-4-protocols)
 
-## Technical Guideline TR-03110 
+<!-- page: 0 -->
 
-Advanced Security Mechanisms for Machine Readable Travel Documents and eIDAS Token – Part 4: Applications and Document Profiles 
+# Technical Guideline TR-03110
 
-Version 2.21 
+## Advanced Security Mechanisms for Machine Readable Travel Documents and eIDAS Token –
 
-21. December 2016 
+Part 4: Applications and Document Profiles
 
-## **History** 
+Version 2.21
 
-|**History**|||
-|---|---|---|
-|**Version**|**Date**|**Comment**|
-|1.00|2006-02-08|Initial public version.|
-|1.01|2006-11-02|Minor corrections and clarifcations.|
-|1.10|2007-08-20|Revised version.|
-|1.11|2008-02-21|Minor corrections and clarifcations.|
-|2.00|2008-10-27|Enhanced version.|
-|2.01|2009-05-05|Minor corrections and clarifcations. Additional Mapping for PACE.|
-|2.02|2009-11-09|Adjustments to PACE required due to international standardization.|
-|2.03|2010-03-24|Clarifcation on the defnition of a session. Standardization of domain<br>parameters. Introduction of a secondary security object.|
-|2.04|2010-09-15|Clarifcations on certifcate extensions. Improved handling of chip-specifc keys<br>for privileged terminals.|
-|2.05|2010-10-14|Clarifcations on RFU-bits, “Read access to eID” deprecated|
-|2.10|2012-03-20|Split into three parts|
-|2.20|2015-02-03|Enhanced version withadditionalmechanisms. Split into four parts.|
-|2.21|2016-12-21|Clarifcations, minor corrections and optimizations. Simplifcation of<br>authorization handling.|
+21. December 2016
 
+![Figure](images/image_000000_30f4bff4f1cb56c2.png)
 
+<!-- page: 1 -->
 
-Federal Office for Information Security Post Box 20 03 63 D-53133 Bonn 
+History
 
-Phone: +49 22899 9582-0 E-Mail: ExtendedAccessControl@bsi.bund.de Internet: https://www.bsi.bund.de © Federal Office for Information Security 2016 
+<table><tr><td>Version</td><td>Date</td><td>Comment</td></tr><tr><td>1.00</td><td>2006-02-08</td><td>Initial public version.</td></tr><tr><td>1.01</td><td>2006-11-02</td><td>Minor corrections and clarifications.</td></tr><tr><td>1.10</td><td>2007-08-20</td><td>Revised version.</td></tr><tr><td>1.11</td><td>2008-02-21</td><td>Minor corrections and clarifications.</td></tr><tr><td>2.00</td><td>2008-10-27</td><td>Enhanced version.</td></tr><tr><td>2.01</td><td>2009-05-05</td><td>Minor corrections and clarifications. Additional Mapping for PACE.</td></tr><tr><td>2.02</td><td>2009-11-09</td><td>Adjustments to PACE required due to international standardization.</td></tr><tr><td>2.03</td><td>2010-03-24</td><td>Clarification on the definition of a session. Standardization of domain parameters. Introduction of a secondary security object.</td></tr><tr><td>2.04</td><td>2010-09-15</td><td>Clarifications on certificate extensions. Improved handling of chip-specific keys for privileged terminals.</td></tr><tr><td>2.05</td><td>2010-10-14</td><td>Clarifications on RFU-bits, “Read access to eID” deprecated</td></tr><tr><td>2.10</td><td>2012-03-20</td><td>Split into three parts</td></tr><tr><td>2.20</td><td>2015-02-03</td><td>Enhanced version with additional mechanisms. Split into four parts.</td></tr><tr><td>2.21</td><td>2016-12-21</td><td>Clarifications, minor corrections and optimizations. Simplification of authorization handling.</td></tr></table>
 
-Contents 
+Federal Office for Information Security
 
-## Contents 
+Post Box 20 03 63
 
-|1|Introduction.......................................................................................................................................................................................... 4|
-|---|---|
-|1.1|Requirements for eIDAS tokens and Terminals............................................................................................................4|
-|1.2|Terminology................................................................................................................................................................................... 4|
-|2|Applications and Terminals........................................................................................................................................................... 5|
-|2.1|ePassport Application................................................................................................................................................................ 5|
-|2.2|eID Application............................................................................................................................................................................. 6|
-|2.3|eSign Application...................................................................................................................................................................... 15|
-|3|Document Profles........................................................................................................................................................................... 16|
-|3.1|European Passport.................................................................................................................................................................... 16|
-|3.2|Identity Card with Protected MRTD Application......................................................................................................16|
-|3.3|Identity Card with optional EU-compliant MRTD Application..........................................................................17|
+D-53133 Bonn
 
+Phone: +49 22899 9582-0
 
+E-Mail: ExtendedAccessControl@bsi.bund.de
 
-## List of Figures 
+Internet: https://www.bsi.bund.de
 
-## List of Tables 
+© Federal Office for Information Security 2016
 
-Table 1: Key words........................................................................................................................................................................................... 4 Table 2: Authorization of Inspection Systems....................................................................................................................................6 Table 3: Data Groups of the eID Application.......................................................................................................................................8 Table 4: Authorization of Authentication Terminals....................................................................................................................10 Table 5: Authorization for eIDAccess...................................................................................................................................................11 Table 6: Authorization for Special Functions...................................................................................................................................11 Table 7: Authorization for Specific Attributes..................................................................................................................................13 
+<!-- page: 2 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## Contents
 
-3 
+1 Introduction......4
 
-1 Introduction 
+1.1 Requirements for eIDAS tokens and Terminals....4
 
-## 1 Introduction 
+1.2 Terminology....4
 
-This Part of the Technical Guideline specifies profiles of applications and profiles of documents and eIDAS tokens for electronic identification, authentication and trust services. 
+2 Applications and Terminals....5
 
-## 1.1 Requirements for eIDAS tokens and Terminals 
+2.1 ePassport Application....5
 
-This Technical Guideline specifies requirements for implementations of eIDAS tokens and terminals. While eIDAS tokens must comply with those requirements according to the terminology described in Section 1.2, requirements for terminals are to be interpreted as guidance, i.e. interoperability of eIDAS token and terminal are only guaranteed if the terminal complies with those requirements, otherwise the interaction with the eIDAS token will either fail or the behavior of the eIDAS token is undefined. In general, the eIDAS token need not enforce requirements related to terminals unless the security of the eIDAS token is directly affected. 
+2.2 eID Application....6
 
-## 1.2 Terminology 
+2.3 eSign Application....15
 
-The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in RFC 2119 [1]. The key word "CONDITIONAL" is to be interpreted as follows: 
+3 Document Profiles....16
 
-**CONDITIONAL:** The usage of an item is dependent on the usage of other items. It is therefore further qualified under which conditions the item is REQUIRED or RECOMMENDED. 
+3.1 European Passport....16
 
-When used in tables (profiles), the key words are abbreviated as shown in Table 1. 
+3.2 Identity Card with Protected MRTD Application....16
 
-|**Key word**||**Abbrev.**|
-|---|---|---|
-|MUST / SHALL|REQUIRED|m|
-|MUST NOT / SHALL NOT|–|x|
-|SHOULD|RECOMMENDED|r|
-|MAY|OPTIONAL|o|
-|–|CONDITIONAL|c|
+3.3 Identity Card with optional EU-compliant MRTD Application....17
 
+## List of Figures
 
+## List of Tables
 
-_Table 1: Key words_ 
+Table 1: Key words....4
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Table 2: Authorization of Inspection Systems....6
 
-4 
+Table 3: Data Groups of the eID Application....8
 
-Applications and Terminals 2 
+Table 4: Authorization of Authentication Terminals....10
 
-## 2 Applications and Terminals 
+Table 5: Authorization for eIDAccess....11
 
-This specification supports three applications: _ePassport_ , _eID_ and _eSign_ Application. 
+Table 6: Authorization for Special Functions....11
 
-The following object identifier SHALL be used to identify the roles and authorization levels of different terminal types: 
+Table 7: Authorization for Specific Attributes....13
 
-id-roles OBJECT IDENTIFIER ::= { bsi-de applications(3) mrtd(1) 2 } 
+<!-- page: 3 -->
 
-**Note:** Access rights may be declared as reserved for future use (RFU). Those access rights may be assigned in later versions of this Technical Guideline. As a consequence eIDAS tokens already issued may have to import certificates with an unexpected certificate holder authorization or unexpected authorization extensions. Due to the calculation of access rights, described in Part 3, the effective authorization will always be restricted to the access rights known by the eIDAS token at the time of personalization. 
+# 1 Introduction
 
-## 2.1 ePassport Application 
+This Part of the Technical Guideline specifies profiles of applications and profiles of documents and eIDAS tokens for electronic identification, authentication and trust services.
 
-The ePassport Application is described in Part 1 of this Technical Guideline. The issuer of a MRTD (or eIDAS  token  with  ePassport  Application)  implemented  according  to  this  Part  of  this  Technical Guideline MAY define access conditions different from those mandated by Part 1. 
+## 1.1 Requirements for eIDAS tokens and Terminals
 
-## 2.1.1 Application Identifier 
+This Technical Guideline specifies requirements for implementations of eIDAS tokens and terminals. While eIDAS tokens must comply with those requirements according to the terminology described in Section 1.2, requirements for terminals are to be interpreted as guidance, i.e. interoperability of eIDAS token and terminal are only guaranteed if the terminal complies with those requirements, otherwise the interaction with the eIDAS token will either fail or the behavior of the eIDAS token is undefined. In general, the eIDAS token need not enforce requirements related to terminals unless the security of the eIDAS token is directly affected.
 
-See ICAO Doc 9303 [2]. 
+## 1.2 Terminology
 
-## 2.1.2 Authentication 
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in RFC 2119 [1]. The key word "CONDITIONAL" is to be interpreted as follows:
 
-Access to the ePassport application MUST be restricted to inspection systems, it is RECOMMENDED to require the terminal to be authenticated as extended inspection system by the General Authentication Procedure. 
+CONDITIONAL: The usage of an item is dependent on the usage of other items. It is therefore further qualified under which conditions the item is REQUIRED or RECOMMENDED.
 
-## 2.1.3 Data Groups and Access Conditions 
+When used in tables (profiles), the key words are abbreviated as shown in Table 1.
 
-## 2.1.3.1 Data Structures 
+<table><tr><td colspan="2">Key word</td><td>Abbrev.</td></tr><tr><td>MUST / SHALL</td><td>REQUIRED</td><td>m</td></tr><tr><td>MUST NOT / SHALL NOT</td><td>-</td><td>x</td></tr><tr><td>SHOULD</td><td>RECOMMENDED</td><td>r</td></tr><tr><td>MAY</td><td>OPTIONAL</td><td>o</td></tr><tr><td>-</td><td>CONDITIONAL</td><td>c</td></tr></table>
 
-See ICAO Doc 9303 [2] and Part 1 of this Technical Guideline. 
+Table 1: Key words
 
-## 2.1.3.2 Authorization 
+<!-- page: 4 -->
 
-The following Object Identifier SHALL be used for inspection systems: 
+# 2 Applications and Terminals
 
-id-IS OBJECT IDENTIFIER ::= {id-roles 1} 
+This specification supports three applications: ePassport, eID and eSign Application.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+The following object identifier SHALL be used to identify the roles and authorization levels of different terminal types:
 
-5 
+id-roles OBJECT IDENTIFIER ::= {
+    bsi-de applications(3) mrtd(1) 2
+}
 
-2 Applications and Terminals 
+Note: Access rights may be declared as reserved for future use (RFU). Those access rights may be assigned in later versions of this Technical Guideline. As a consequence eIDAS tokens already issued may have to import certificates with an unexpected certificate holder authorization or unexpected authorization extensions. Due to the calculation of access rights, described in Part 3, the effective authorization will always be restricted to the access rights known by the eIDAS token at the time of personalization.
 
-The _relative authorization_ of the certificate holder is encoded in one byte which is to be interpreted as binary bit map as shown in Table 2. In more detail, this bit map contains a role and access rights. Both are relative to the authorization of all previous certificates in the chain. 
+## 2.1 ePassport Application
 
-|**7 **|**6 **|**5 **|**4 3 2 1 0 **|**Description**|
-|---|---|---|---|---|
-|x|x|-|-<br>-<br>-<br>-<br>-|**Role**|
-|1|1|-|-<br>-<br>-<br>-<br>-|CVCA|
-|1|0|-|-<br>-<br>-<br>-<br>-|DV (offcial domestic)|
-|0|1|-|-<br>-<br>-<br>-<br>-|DV (offcial foreign)|
-|0|0|-|-<br>-<br>-<br>-<br>-|Inspection System|
-|-|-|x|x<br>x<br>x<br>x<br>x|**Access Rights**|
-|-|-|x|x<br>x<br>x<br>-<br>-|RFU|
-|-|-|-|-<br>-<br>-<br>1<br>-|Read access to ePassport application: DG 4 (Iris)|
-|-|-|-|-<br>-<br>-<br>-<br>1|Read access to ePassport application: DG 3 (Fingerprint)|
+The ePassport Application is described in Part 1 of this Technical Guideline. The issuer of a MRTD (or eIDAS token with ePassport Application) implemented according to this Part of this Technical Guideline MAY define access conditions different from those mandated by Part 1.
 
+### 2.1.1 Application Identifier
 
+See ICAO Doc 9303 [2].
 
-_Table 2: Authorization of Inspection Systems_ 
+### 2.1.2 Authentication
 
-An authenticated inspection system 
+Access to the ePassport application MUST be restricted to inspection systems, it is RECOMMENDED to require the terminal to be authenticated as extended inspection system by the General Authentication Procedure.
 
-- SHALL always have read access to less-sensitive data groups (e.g. DG1, DG2, DG14) of the ePassport application 
+### 2.1.3 Data Groups and Access Conditions
 
-- SHOULD also have read access to all data groups of the eID application. 
+#### 2.1.3.1 Data Structures
 
-If ICAO compliance is not required, the eIDAS token SHOULD restrict access even to less-sensitive data to terminals authenticated as extended inspection systems via Extended Access Control. 
+See ICAO Doc 9303 [2] and Part 1 of this Technical Guideline.
 
-## 2.2 eID Application 
+#### 2.1.3.2 Authorization
 
-This section specifies the eID application, which is an application for electronic identification. The eID application contains data groups with personal data of the eIDAS token holder. Furthermore, the eID application MAY contain an Attribute capability comprising Specific or Generic Attributes. 
+The following Object Identifier SHALL be used for inspection systems:
 
-## 2.2.1 Application Identifier 
+id-IS OBJECT IDENTIFIER ::= {id-roles 1}
 
-The eID application SHALL be identified by the standard application identifier 0xE80704007F00070302 that is based on the following object identifier: 
+<!-- page: 5 -->
 
-id-eID OBJECT IDENTIFIER ::= {  bsi-de applications(3) 2  } 
+The relative authorization of the certificate holder is encoded in one byte which is to be interpreted as binary bit map as shown in Table 2. In more detail, this bit map contains a role and access rights. Both are relative to the authorization of all previous certificates in the chain.
 
-## 2.2.2 Authentication 
+<table><tr><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td><td>Description</td></tr><tr><td>x</td><td>x</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>Role</td></tr><tr><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>CVCA</td></tr><tr><td>1</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>DV (official domestic)</td></tr><tr><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>DV (official foreign)</td></tr><tr><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>Inspection System</td></tr><tr><td>-</td><td>-</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>Access Rights</td></tr><tr><td>-</td><td>-</td><td>x</td><td>x</td><td>x</td><td>x</td><td>-</td><td>-</td><td>RFU</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1</td><td>-</td><td>Read access to ePassport application: DG 4 (Iris)</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1</td><td>Read access to ePassport application: DG 3 (Fingerprint)</td></tr></table>
 
-The eID application requires the terminal to be authenticated as follows: 
+Table 2: Authorization of Inspection Systems
 
-- To  write  to  the  eID  application,  the  eIDAS  token  SHALL  require  the  terminal  to  be authenticated as Authentication Terminal with authorization to write to the respective data groups of the eID application. 
+An authenticated inspection system
 
-- To read from data groups of the eID application, the eIDAS token SHALL require the terminal to be authenticated as 
+- SHALL always have read access to less-sensitive data groups (e.g. DG1, DG2, DG14) of the ePassport application
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• SHOULD also have read access to all data groups of the eID application.
 
-6 
+If ICAO compliance is not required, the eIDAS token SHOULD restrict access even to less-sensitive data to terminals authenticated as extended inspection systems via Extended Access Control.
 
-Applications and Terminals 2 
+## 2.2 eID Application
 
-   - Authentication Terminal with authorization to read from the respective data groups of the eID application or as 
+This section specifies the eID application, which is an application for electronic identification. The eID application contains data groups with personal data of the eIDAS token holder. Furthermore, the eID application MAY contain an Attribute capability comprising Specific or Generic Attributes.
 
-   - Inspection  System,  which  implies  authorization  to  read  all  data  groups  of  the  eID application. 
+### 2.2.1 Application Identifier
 
-- To read or write Specific Attributes or Attribute Requests to the eID application, the eIDAS token SHALL require the terminal to be authenticated as 
+The eID application SHALL be identified by the standard application identifier 0xE80704007F00070302 that is based on the following object identifier:
 
-   - Attribute Terminal with the corresponding authorization. 
+id-eID OBJECT IDENTIFIER ::= { bsi-de applications(3) 2 }
 
-To authenticate a terminal as Authentication Terminal, Attribute Terminal or Inspection System, the General Authentication Procedure (cf. Part 2) MUST be used. 
+### 2.2.2 Authentication
 
-## 2.2.3 Data Groups and Generic Attributes 
+The eID application requires the terminal to be authenticated as follows:
 
-The eID application consists of 22 data groups (DG1 - DG22) containing personal data. The presence of each data group is OPTIONAL at the discretion of the issuer of the eIDAS token. An overview on the data groups is given in Table 3. 
+- To write to the eID application, the eIDAS token SHALL require the terminal to be authenticated as Authentication Terminal with authorization to write to the respective data groups of the eID application.
 
-Additionally, the eID application MAY contain the capability to store additional Generic Attributes. Within the eID application, Global Generic Attributes and Local Generic Attributes are distinguished. 
+- To read from data groups of the eID application, the eIDAS token SHALL require the terminal to be authenticated as
 
-Global Generic Attributes are registered by a central registration authority that is responsible for the coordination and decision of the allocation and specification of Global Generic Attributes and for the publication of this information. 
+<!-- page: 6 -->
 
-If Global Generic Attributes are supported, they MUST be stored in data groups with file IDs (short file IDs) in the range of 0x0117 (0x17) to 0x011E(0x1E) and 0x011E to 0x01FF, starting from 0x0117 (0x17) with the first Generic Attribute allocated by the registration authority. 
+- Authentication Terminal with authorization to read from the respective data groups of the eID application or as
 
-Local Generic Attributes do not require interoperability among different eIDAS Token issuers. These Attributes  SHALL  be  stored  in  data  groups  with  file  IDs  in  the  range  of  0x0301  to  0x03FF. Administration of local Generic Attributes is out of scope of this Technical Guideline. 
+- Inspection System, which implies authorization to read all data groups of the eID application.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- To read or write Specific Attributes or Attribute Requests to the eID application, the eIDAS token SHALL require the terminal to be authenticated as
 
-7 
+- Attribute Terminal with the corresponding authorization.
 
-2 Applications and Terminals 
+To authenticate a terminal as Authentication Terminal, Attribute Terminal or Inspection System, the General Authentication Procedure (cf. Part 2) MUST be used.
 
-|**DG**|**Content**|**FID**|**SFID**|**ASN.1 type**|**R/W**|**Access**|
-|---|---|---|---|---|---|---|
-|DG1|Document Type|0x0101|0x01|DocumentType|R|PACE + TA + CA|
-|DG2|Issuing State, Region<br>and Municipality|0x0102|0x02|IssuingEntity|R|PACE + TA + CA|
-|DG3|Date of Expiry|0x0103|0x03|Date|R|PACE + TA + CA|
-|DG4|Given Names|0x0104|0x04|GivenNames|R|PACE + TA + CA|
-|DG5|Family Names|0x0105|0x05|FamilyNames|R|PACE + TA + CA|
-|DG6|Nom de Plume|0x0106|0x06|NomDePlume|R|PACE + TA + CA|
-|DG7|Academic Title|0x0107|0x07|AcademicTitle|R|PACE + TA + CA|
-|DG8|Date of Birth|0x0108|0x08|DateOfBirth|R|PACE + TA + CA|
-|DG9|Place of Birth|0x0109|0x09|PlaceOfBirth|R|PACE + TA + CA|
-|DG10|Nationality|0x010A|0x0A|Nationality|R|PACE + TA + CA|
-|DG11|Sex|0x010B|0x0B|Sex|R|PACE + TA + CA|
-|DG12|Optional Data|0x010C|0x0C|OptionalDataR|R|PACE + TA + CA|
-|DG13|Birth Name|0x010D|0x0D|BirthName|R|PACE + TA + CA|
-|DG14|Written Signature|0x010E|0x0E|WrittenSignature|R|PACE + TA + CA|
-|DG15|Date of Issuance|0x010F|0x0F|Date|R|PACE + TA + CA|
-|DG16|--|0x0110|0x10|RFU|R|PACE + TA + CA|
-|DG17|Normal Place of<br>Residence (multiple)|0x0111|0x11|PlaceOfResidence|R/W|PACE + TA + CA|
-|DG18|Municipality ID|0x0112|0x12|MunicipalityID|R/W|PACE + TA + CA|
-|DG19|Residence Permit I|0x0113|0x13|ResidencePermitI|R/W|PACE + TA + CA|
-|DG20|Residence Permit II|0x0114|0x14|ResidencePermitI<br>I|R/W|PACE + TA + CA|
-|DG21|Phone Number|0x0115|0x15|PhoneNumber|R/W|PACE + TA + CA|
-|DG22|Email Address|0x0116|0x16|EMailAddresse|R/W|PACE + TA + CA|
+## 2.2.3 Data Groups and Generic Attributes
 
+The eID application consists of 22 data groups (DG1 - DG22) containing personal data. The presence of each data group is OPTIONAL at the discretion of the issuer of the eIDAS token. An overview on the data groups is given in Table 3.
 
+Additionally, the eID application MAY contain the capability to store additional Generic Attributes. Within the eID application, Global Generic Attributes and Local Generic Attributes are distinguished.
 
-_Table 3: Data Groups of the eID Application_ 
+Global Generic Attributes are registered by a central registration authority that is responsible for the coordination and decision of the allocation and specification of Global Generic Attributes and for the publication of this information.
 
-## 2.2.3.1 Data Structures 
+If Global Generic Attributes are supported, they MUST be stored in data groups with file IDs (short file IDs) in the range of 0x0117 (0x17) to 0x011E(0x1E) and 0x011E to 0x01FF, starting from 0x0117 (0x17) with the first Generic Attribute allocated by the registration authority.
 
-Each elementary file contains an ASN.1-structure as defined below. The data is encoded according to the Distinguished Encoding Rules (DER) as specified in [3]. 
+Local Generic Attributes do not require interoperability among different eIDAS Token issuers. These Attributes SHALL be stored in data groups with file IDs in the range of 0x0301 to 0x03FF. Administration of local Generic Attributes is out of scope of this Technical Guideline.
 
-DocumentType     ::= [APPLICATION 1]  ICAOString (SIZE (2)) IssuingEntity    ::= [APPLICATION 2]  CHOICE { issuingState ICAOCountry issuingPlace Place 
+<!-- page: 7 -->
 
-} DateOfExpiry     ::= [APPLICATION 3]  Date GivenNames       ::= [APPLICATION 4]  UTF8String FamilyNames      ::= [APPLICATION 5]  UTF8String NomDePlume       ::= [APPLICATION 6]  UTF8String 
+<table><tr><td>DG</td><td>Content</td><td>FID</td><td>SFID</td><td>ASN.1 type</td><td>R/W</td><td>Access</td></tr><tr><td>DG1</td><td>Document Type</td><td>0x0101</td><td>0x01</td><td>DocumentType</td><td>R</td><td>PACE + TA + CA</td></tr><tr><td>DG2</td><td>Issuing State, Region and Municipality</td><td>0x0102</td><td>0x02</td><td>IssuingEntity</td><td>R</td><td>PACE + TA + CA</td></tr><tr><td>DG3</td><td>Date of Expiry</td><td>0x0103</td><td>0x03</td><td>Date</td><td>R</td><td>PACE + TA + CA</td></tr><tr><td>DG4</td><td>Given Names</td><td>0x0104</td><td>0x04</td><td>GivenNames</td><td>R</td><td>PACE + TA + CA</td></tr><tr><td>DG5</td><td>Family Names</td><td>0x0105</td><td>0x05</td><td>FamilyNames</td><td>R</td><td>PACE + TA + CA</td></tr><tr><td>DG6</td><td>Nom de Plume</td><td>0x0106</td><td>0x06</td><td>NomDePlume</td><td>R</td><td>PACE + TA + CA</td></tr><tr><td>DG7</td><td>Academic Title</td><td>0x0107</td><td>0x07</td><td>AcademicTitle</td><td>R</td><td>PACE + TA + CA</td></tr><tr><td>DG8</td><td>Date of Birth</td><td>0x0108</td><td>0x08</td><td>DateOfBirth</td><td>R</td><td>PACE + TA + CA</td></tr><tr><td>DG9</td><td>Place of Birth</td><td>0x0109</td><td>0x09</td><td>PlaceOfBirth</td><td>R</td><td>PACE + TA + CA</td></tr><tr><td>DG10</td><td>Nationality</td><td>0x010A</td><td>0x0A</td><td>Nationality</td><td>R</td><td>PACE + TA + CA</td></tr><tr><td>DG11</td><td>Sex</td><td>0x010B</td><td>0x0B</td><td>Sex</td><td>R</td><td>PACE + TA + CA</td></tr><tr><td>DG12</td><td>Optional Data</td><td>0x010C</td><td>0x0C</td><td>OptionalDataR</td><td>R</td><td>PACE + TA + CA</td></tr><tr><td>DG13</td><td>Birth Name</td><td>0x010D</td><td>0x0D</td><td>BirthName</td><td>R</td><td>PACE + TA + CA</td></tr><tr><td>DG14</td><td>Written Signature</td><td>0x010E</td><td>0x0E</td><td>WrittenSignature</td><td>R</td><td>PACE + TA + CA</td></tr><tr><td>DG15</td><td>Date of Issuance</td><td>0x010F</td><td>0x0F</td><td>Date</td><td>R</td><td>PACE + TA + CA</td></tr><tr><td>DG16</td><td>--</td><td>0x0110</td><td>0x10</td><td>RFU</td><td>R</td><td>PACE + TA + CA</td></tr><tr><td>DG17</td><td>Normal Place of Residence (multiple)</td><td>0x0111</td><td>0x11</td><td>PlaceOfResidence</td><td>R/W</td><td>PACE + TA + CA</td></tr><tr><td>DG18</td><td>Municipality ID</td><td>0x0112</td><td>0x12</td><td>MunicipalityID</td><td>R/W</td><td>PACE + TA + CA</td></tr><tr><td>DG19</td><td>Residence Permit I</td><td>0x0113</td><td>0x13</td><td>ResidencePermitI</td><td>R/W</td><td>PACE + TA + CA</td></tr><tr><td>DG20</td><td>Residence Permit II</td><td>0x0114</td><td>0x14</td><td>ResidencePermitII</td><td>R/W</td><td>PACE + TA + CA</td></tr><tr><td>DG21</td><td>Phone Number</td><td>0x0115</td><td>0x15</td><td>PhoneNumber</td><td>R/W</td><td>PACE + TA + CA</td></tr><tr><td>DG22</td><td>Email Address</td><td>0x0116</td><td>0x16</td><td>EMailAddresse</td><td>R/W</td><td>PACE + TA + CA</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Table 3: Data Groups of the eID Application
 
-8 
+# 2.2.3.1 Data Structures
 
-Applications and Terminals 2 
+Each elementary file contains an ASN.1-structure as defined below. The data is encoded according to the Distinguished Encoding Rules (DER) as specified in [3].
 
-AcademicTitle    ::= [APPLICATION 7]  UTF8String DateOfBirth      ::= [APPLICATION 8]  Date PlaceOfBirth     ::= [APPLICATION 9]  GeneralPlace Nationality      ::= [APPLICATION 10] ICAOCountry Sex              ::= [APPLICATION 11] ICAOSex OptionalDataR    ::= [APPLICATION 12] SET OF OptionalData BirthName        ::= [APPLICATION 13] UTF8String WrittenSignature ::= [APPLICATION 14] OCTET STRING -- JPEG-2000 [4] DateOfIssuance   ::= {APPLICATION 15] Date PlaceOfResidence ::= [APPLICATION 17] CHOICE { residence GeneralPlace multResidence SET OF GeneralPlace } MunicipalityID   ::= [APPLICATION 18] OCTET STRING ResidencePermitI ::= [APPLICATION 19] Text ResidencePermitII::= [APPLICATION 20] Text PhoneNumber      ::= [APPLICATION 21] PrintableString –- telephone URI according to [5] containing a global-number EmailAddress     ::= [APPLICATION 22] IA5String ICAOString ::= PrintableString (FROM ("A".. "Z" | " ")) ICAOCountry ::= ICAOString (SIZE (1|3))  -- ICAO country code ICAOSex ::= PrintableString (FROM ("M"|"F"|" ")) Date ::= NumericString (SIZE (8)) -- YYYYMMDD Place ::= SEQUENCE { street     [10] UTF8String OPTIONAL, city       [11] UTF8String, state      [12] UTF8String OPTIONAL, -- can also be used to denote region country    [13] ICAOCountry, zipcode    [14] PrintableString OPTIONAL } GeneralPlace ::= CHOICE { structuredPlace   Place freetextPlace [1] UTF8String noPlaceInfo   [2] UTF8String } Text ::= CHOICE { uncompressed [1] UTF8String compressed   [2] OCTET STRING -- contains a DEFLATE-compressed UTF8String (cf. [6] for details on -- the compression algorithm) } OptionalData ::= SEQUENCE { type OBJECT IDENTIFIER, data ANY DEFINED BY type OPTIONAL } 
+DocumentType ::= [APPLICATION 1] ICAOString (SIZE (2))
+IssuingEntity ::= [APPLICATION 2] CHOICE {
+    issuingState    ICAOCountry
+    issuingPlace    Place
+}
+DateOfExpiry ::= [APPLICATION 3] Date
+GivenNames ::= [APPLICATION 4] UTF8String
+FamilyNames ::= [APPLICATION 5] UTF8String
+NomDePlume ::= [APPLICATION 6] UTF8String
 
-## 2.2.3.2 Authorization 
+<!-- page: 8 -->
 
-The following Object Identifier SHALL be used for Authentication Terminals: 
+AcademicTitle ::= [APPLICATION 7] UTF8String
+DateOfBirth ::= [APPLICATION 8] Date
+PlaceOfBirth ::= [APPLICATION 9] GeneralPlace
+Nationality ::= [APPLICATION 10] ICAOCountry
+Sex ::= [APPLICATION 11] ICAOSex
+OptionalDataR ::= [APPLICATION 12] SET OF OptionalData
+BirthName ::= [APPLICATION 13] UTF8String
+WrittenSignature ::= [APPLICATION 14] OCTET STRING -- JPEG-2000 [4]
+DateOfIssuance ::= [APPLICATION 15] Date
+PlaceOfResidence ::= [APPLICATION 17] CHOICE {
+    residence GeneralPlace
+    multResidence SET OF GeneralPlace
+    }
+MunicipalityID ::= [APPLICATION 18] OCTET STRING
+ResidencePermitI ::= [APPLICATION 19] Text
+ResidencePermitII ::= [APPLICATION 20] Text
+PhoneNumber ::= [APPLICATION 21] PrintableString
+-- telephone URI according to [5] containing a global-number
+EmailAddress ::= [APPLICATION 22] IA5String
+ICAOString ::= PrintableString (FROM ("A"."Z" | " "))
+ICAOCountry ::= ICAOString (SIZE (1|3)) -- ICAO country code
+ICAOSex ::= PrintableString (FROM ("M"|"F"|" "))
+Date ::= NumericString (SIZE (8)) -- YYYYMMDD
+Place ::= SEQUENCE {
+street [10] UTF8String OPTIONAL,
+city [11] UTF8String,
+state [12] UTF8String OPTIONAL, -- can also be used to denote region
+country [13] ICAOCountry,
+zipcode [14] PrintableString OPTIONAL
+}
+GeneralPlace ::= CHOICE {
+structuredPlace Place
+freetextPlace [1] UTF8String
+noPlaceInfo [2] UTF8String
+}
+Text ::= CHOICE {
+uncompressed [1] UTF8String
+compressed [2] OCTET STRING
+-- contains a DEFLATE-compressed UTF8String (cf. [6] for details on
+-- the compression algorithm)
+}
+OptionalData ::= SEQUENCE {
+type OBJECT IDENTIFIER,
+data ANY DEFINED BY type OPTIONAL
+}
 
-id-AT OBJECT IDENTIFIER ::= {id-roles 2} 
+## 2.2.3.2 Authorization
 
-Bundesamt für Sicherheit in der Informationstechnik 
+The following Object Identifier SHALL be used for Authentication Terminals:
 
-9 
+id-AT OBJECT IDENTIFIER ::= {id-roles 2}
 
-2 Applications and Terminals 
+<!-- page: 9 -->
 
-The relative authorization of the certificate holder is encoded in five bytes which are to be interpreted as binary bit map as shown in Table 4. In more detail, this bit map contains a role and access rights. Both are relative to the authorization of all previous certificates in the chain. 
+The relative authorization of the certificate holder is encoded in five bytes which are to be interpreted as binary bit map as shown in Table 4. In more detail, this bit map contains a role and access rights. Both are relative to the authorization of all previous certificates in the chain.
 
-|**39 **|**38 **|**37 **|**… 32 **|**31 **|**30 **|**29 **|**…**<br>**8**|**7**|**6**<br>**5**<br>**4**<br>**3**<br>**2**<br>**1**<br>**0**|**Description**|
-|---|---|---|---|---|---|---|---|---|---|---|
-|x|x|-|-<br>-|-|-|-|-<br>-|-|-<br>-<br>-<br>-<br>-<br>-<br>-|Role|
-|1|1|-|-<br>-|-|-|-|-<br>-|-|-<br>-<br>-<br>-<br>-<br>-<br>-|CVCA|
-|1|0|-|-<br>-|-|-|-|-<br>-|-|-<br>-<br>-<br>-<br>-<br>-<br>-|DV (offcial domestic)|
-|0|1|-|-<br>-|-|-|-|-<br>-|-|-<br>-<br>-<br>-<br>-<br>-<br>-|DV (non-offcial / foreign)|
-|0|0|-|-<br>-|-|-|-|-<br>-|-|-<br>-<br>-<br>-<br>-<br>-<br>-|Authentication Terminal|
-|-|-|x|x<br>x|-|-|-|-<br>-|-|-<br>-<br>-<br>-<br>-<br>-<br>-|Write Access (eID)|
-|-|-|1|-<br>-|-|-|-|-<br>-|-|-<br>-<br>-<br>-<br>-<br>-<br>-|DG 17|
-|-|-|-|…<br>-|-|-|-|-<br>-|-|-<br>-<br>-<br>-<br>-<br>-<br>-|…|
-|-|-|-|-<br>1|-|-|-|-<br>-|-|-<br>-<br>-<br>-<br>-<br>-<br>-|DG 22|
-|-|-|-|-<br>-|x|-|-|-<br>-|-|-<br>-<br>-<br>-<br>-<br>-<br>-|RFU|
-|-|-|-|-<br>-|-|-|x|x<br>x|-|-<br>-<br>-<br>-<br>-<br>-<br>-|Read Access (eID)|
-|-|-|-|-<br>-|-|-|1|-<br>-|-|-<br>-<br>-<br>-<br>-<br>-<br>-|DG 22|
-|-|-|-|-<br>-|-|-|-|…<br>-|-|-<br>-<br>-<br>-<br>-<br>-<br>-|…|
-|-|-|-|-<br>-|-|-|-|-<br>1|-|-<br>-<br>-<br>-<br>-<br>-<br>-|DG 1|
-|-|-|-|-<br>-|-|-|-|-<br>-|x|x<br>x<br>x<br>x<br>x<br>x<br>x|Special Functions|
-|-|-|-|-<br>-|-|1|-|-<br>-|-|-<br>-<br>-<br>-<br>-<br>-<br>-|PSA|
-|-|-|-|-<br>-|-|-|-|-<br>-|1|-<br>-<br>-<br>-<br>-<br>-<br>-|Install Qualifed Certifcate|
-|-|-|-|-<br>-|-|-|-|-<br>-|-|1<br>-<br>-<br>-<br>-<br>-<br>-|Install Certifcate|
-|-|-|-|-<br>-|-|-|-|-<br>-|-|-<br>1<br>-<br>-<br>-<br>-<br>-|PIN Management|
-|-|-|-|-<br>-|-|-|-|-<br>-|-|-<br>-<br>1<br>-<br>-<br>-<br>-|CAN allowed|
-|-|-|-|-<br>-|-|-|-|-<br>-|-|-<br>-<br>-<br>1<br>-<br>-<br>-|Privileged Terminal|
-|-|-|-|-<br>-|-|-|-|-<br>-|-|-<br>-<br>-<br>-<br>1<br>-<br>-|Restricted Identifcation|
-|-|-|-|-<br>-|-|-|-|-<br>-|-|-<br>-<br>-<br>-<br>-<br>1<br>-|Municipality ID Verifcation|
-|-|-|-|-<br>-|-|-|-|-<br>-|-|-<br>-<br>-<br>-<br>-<br>-<br>1|Age Verifcation|
-||||_Table 4: Authorization of Authentication Terminals_||||||||
+<table><tr><td>39</td><td>38</td><td>37</td><td>...</td><td>32</td><td>31</td><td>30</td><td>29</td><td>...</td><td>8</td><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td><td>Description</td></tr><tr><td>X</td><td>X</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td colspan="2">-</td><td>-</td><td>-</td><td>Role</td></tr><tr><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>1</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td colspan="2">-</td><td>-</td><td>CVC</td></tr><tr><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td colspan="2">-</td><td>-</td></tr><tr><td>-</td><td>-</td><td>X</td><td>X</td><td>X</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td colspan="2">- -</td><td>-</td></tr><tr><td>-</td><td>-</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td colspan="2">-</td><td>-</td></tr><tr><td>-</td><td>-</td><td>-</td><td>...</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td colspan="3">...</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td colspan="2">-</td><td>-</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>X</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td colspan="2">-</td><td>- -</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>X</td><td>X</td><td>X</td><td>-</td><td>-</td><td>-</td><td>-</td><td colspan="2">-</td><td>- -</td></tr><tr><td>-</td><td>-</td><td>- -</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td colspan="2">-</td><td>- -</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>...</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td colspan="2">-</td><td>...</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td colspan="2">-</td><td>- -</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1</td><td>-</td><td>-</td><td>-</td><td>Install Qualified Certificate</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>Install Certificate</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td colspan="2">-</td><td>1</td><td>-</td><td>-</td><td>-</td><td>PIN Management</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td rowspan="2" colspan="2">-</td><td>1</td><td>-</td><td>-</td><td>-</td><td>CAN allowed</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1</td><td>-</td><td>-</td><td>-</td><td>Privileged Terminal</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td></td><td>-</td><td>-</td><td>-</td><td>1</td><td>-</td><td>-</td><td>Restricted Identification</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td></td><td>-1</td><td>-</td><td>1</td><td>-</td><td>Municipality ID Verification</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1</td><td>Age Verification</td></tr></table>
 
+Table 4: Authorization of Authentication Terminals
 
+The following Authorization Extensions MAY additionally be used to encode authorizations for features of the eID application.
 
-The following Authorization Extensions MAY additionally be used to encode authorizations for features of the eID application. 
+To denote the Authorization Extension for eID access, the following Object Identifier SHALL be used:
 
-To denote the Authorization Extension for eID access, the following Object Identifier SHALL be used: 
+id-eIDAccess OBJECT IDENTIFIER ::= {id-AT 1}
 
-id-eIDAccess OBJECT IDENTIFIER ::= {id-AT 1} 
+<!-- page: 10 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+The relative authorization of the certificate holder is encoded in an evolving binary bit map as defined in Table 5 $ ^{1} $ .
 
-10 
+Evolution of this extension, i.e. adding authorization bits for new data groups, will follow the following encoding rules (Include to PSC DGx; Write/Erase DGx; Compare DGx; Read DGx).
 
-Applications and Terminals 2 
+<table><tr><td>47</td><td>46</td><td>45</td><td>44</td><td>43</td><td>...</td><td>22</td><td>21</td><td>...</td><td>0</td><td>Description</td></tr><tr><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>RFU (Include DG23 to PSC)</td></tr><tr><td>-</td><td>1</td><td>-</td><td></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>RFU (Write/Erase DG23)</td></tr><tr><td>-</td><td>-</td><td>1</td><td>-</td><td></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>RFU (Compare DG23)</td></tr><tr><td>-</td><td>-</td><td>-</td><td>1</td><td></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>RFU (Read DG23)</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td></td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>Include DG22 to PSC</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td></td><td>-</td><td>...</td><td>-</td><td>-</td><td>-</td><td>...</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td></td><td>-</td><td>-</td><td>1</td><td>-</td><td>-</td><td>Include DG1 to PSC</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td></td><td>-</td><td>-</td><td>-</td><td>1</td><td>-</td><td>Compare DG22</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td></td><td>-</td><td>-</td><td>-</td><td>-</td><td>...</td><td>...</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1 Compare DG1</td></tr></table>
 
-The relative authorization of the certificate holder is encoded in an evolving binary bit map as defined in Table 5[1] . 
+Table 5: Authorization for eIDAccess
 
-Evolution of this extension, i.e. adding authorization bits for new data groups, will follow the following encoding rules (Include to PSC DGx; Write/Erase DGx; Compare DGx; Read DGx). 
+Authorization Extensions to be used for local Generic Attributes are out of scope of this Technical Guideline.
 
+To denote the Authorization Extension for Access to special functions the following Object Identifier SHALL be used:
 
-![](markdown/tr/BSI_TR-03110_Part-4_V2-2/BSI_TR-03110_Part-4_V2-2.pdf-0011-03.png)
+id-specialFunctions OBJECT IDENTIFIER ::= {id-AT 2}
 
+The relative authorization of the certificate holder is encoded in an evolving binary bit map as defined in Table 6 $ ^{2} $ .
 
-**----- Start of picture text -----**<br>
-47 46 45 44 43 ... 22 21 ... 0 Description<br>1 - - - - - - - - - RFU (Include DG23 to PSC)<br>- 1 - - - - - - - RFU (Write/Erase DG23)<br>- - 1 - - - - - - - RFU (Compare DG23)<br>- - - 1 - - - - - - RFU (Read DG23)<br>- - - - 1 - - - - - Include DG22 to PSC<br>- - - - - ... - - - - ...<br>- - - - - - 1 - - - Include DG1 to PSC<br>- - - - - - - 1 - - Compare DG22<br>- - - - - - - - ... - ...<br>- - - - - - - - - 1 Compare DG1<br>Table 5: Authorization for eIDAccess<br>**----- End of picture text -----**<br>
+<table><tr><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td><td>Description</td></tr><tr><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>Access Rights (Special Functions)</td></tr><tr><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>PSC</td></tr><tr><td>-</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>PSM</td></tr><tr><td>-</td><td>-</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>RFU</td></tr></table>
 
+Table 6: Authorization for Special Functions
 
-Authorization Extensions to be used for local Generic Attributes are out of scope of this Technical Guideline. 
+An authenticated Authentication Terminal SHALL always have access to the following functions:
 
-To denote the Authorization Extension for Access to special functions the following Object Identifier SHALL be used: 
+- Restricted Identification unless the eIDAS token requires the terminal to be authorized to use the function (authorizedOnly is set, cf. Part 3, Appendix A)
 
-id-specialFunctions OBJECT IDENTIFIER ::= {id-AT 2} 
+1 The bit Include DGx to PSC defines whether the Authentication Terminal is authorized to include the corresponding data group into the computation of the Pseudonymous Signature of Credentials or not.
 
-The relative authorization of the certificate holder is encoded in an evolving binary bit map as defined in Table 6[2] . 
+2 The bits Restricted Identification/PSA/PSM/PSC define whether the Authentication Terminal is authorized to get access to a pseudonym for the corresponding protocol that requires explicit authorization.
 
-||**7**|**6**|**5**<br>**4**|**3**|**2**|**1**|**0**|**Description**|
-|---|---|---|---|---|---|---|---|---|
-||x|x|x<br>x|x|x|x|x|**Access Rights (Special Functions)**|
-||1|-|-<br>-|-|-|-|-|PSC|
-||-|1|-<br>-|-|-|-|-|PSM|
-||-|-|x<br>x|x|x|x|x|RFU|
-||||||||||
+<!-- page: 11 -->
 
+• Document Validity Verification.
 
+If Chip Authentication Version 3 is supported by the eIDAS Token, the following setting for ps1-authInfo and ps2-authInfo is RECOMMENDED in PSAInfo:
 
-An authenticated Authentication Terminal SHALL always have access to the following functions: 
+- ps1-authInfo=0
 
-   - Restricted Identification unless the eIDAS token requires the terminal to be authorized to use the function (authorizedOnly is set, cf. Part 3, Appendix A) 
+- ps2-authInfo≠0
 
-- 1 The bit _Include  DGx  to  PSC_ defines whether  the Authentication  Terminal is authorized to include  the corresponding data group into the computation of the Pseudonymous Signature of Credentials or not. 
+If PSM is supported by the eIDAS Token, the following setting for ps1-authInfo and ps2-authInfo is RECOMMENDED in PSMInfo
 
-- 2 The bits _Restricted Identification/PSA/PSM/PSC_ define whether the Authentication Terminal is authorized to get access to a pseudonym for the corresponding protocol that requires explicit authorization. 
+- ps1-authInfo=2
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- ps2-authInfo≠2
 
-11 
+If PSC is supported by the eIDAS Token, the following setting for ps1-authInfo and ps2-authInfo is RECOMMENDED in PSCInfo
 
-2 Applications and Terminals 
+- ps1-authInfo=2
 
-- Document Validity Verification. 
+- ps2-authInfo≠2
 
-If  Chip  Authentication  Version  3  is  supported  by  the  eIDAS  Token,  the  following  setting  for ps1-authInfo and ps2-authInfo is RECOMMENDED in PSAInfo: 
+## 2.2.4 Attribute Requests and Specific Attributes
 
-- ps1-authInfo=0 
+The eID application MAY support Attribute Requests and Specific Attributes stored in data containers as specified in Part 3 of this Technical Guideline.
 
-- ps2-authInfo≠0 
+### 2.2.4.1 Authorization
 
-If  PSM  is  supported  by  the  eIDAS  Token,  the  following  setting  for ps1-authInfo and ps2-authInfo is RECOMMENDED in PSMInfo 
+The Object Identifier id-ERAspecific SHALL be used for Attribute Terminals:
 
-- ps1-authInfo=2 
+id-CVCExtension OBJECT IDENTIFIER ::= {
+iso(1) member-body(2) fr(250) type-org(1) anssi(223) eIDASToken(1001) 1
+}
+id-ERAspecific OBJECT IDENTIFIER ::= { id-CVCExtension 3}
 
-- ps2-authInfo≠2 
+The relative authorization of the certificate holder is encoded in an evolving binary bit map as shown in Table 7 $ ^{4} $ .
 
-If  PSC  is  supported  by  the  eIDAS  Token,  the  following  setting  for ps1-authInfo and ps2-authInfo is RECOMMENDED in PSCInfo 
+If the access right Access to all Terminal Sectors is not set, the eIDAS token SHALL restrict read access and deletion of Attributes tied to the Terminals Sector included in the certificate of the Attribute Terminal. If the access right is set, the eIDAS token SHALL grant read access and deletion to all Attributes.
 
-- ps1-authInfo=2 
+3 The bit Include Specific Attributes to PSC defines whether the Authentication Terminal is authorized to include Specific Attributes into the computation of the Pseudonymous Signature of Credentials or not.
 
-- ps2-authInfo≠2 
+<!-- page: 12 -->
 
-## 2.2.4 Attribute Requests and Specific Attributes 
+<table><tr><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td><td>Description</td></tr><tr><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>Access Rights (Attributes)</td></tr><tr><td>x</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>RFU</td></tr><tr><td>-</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>Include Specific Attributes to PSC</td></tr><tr><td>-</td><td>-</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>Access to all Terminal Sectors</td></tr><tr><td>-</td><td>-</td><td>-</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>Delete Specific Attributes</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>1</td><td>-</td><td>-</td><td>-</td><td>Write Specific Attribute</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1</td><td>-</td><td>-</td><td>Read Specific Attribute</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1</td><td>-</td><td>Write Attribute Request</td></tr><tr><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1</td><td>Read Attribute Request</td></tr></table>
 
-The eID application MAY support Attribute Requests and Specific Attributes stored in data containers as specified in Part 3 of this Technical Guideline. 
+Table 7: Authorization for Specific Attributes
 
-## 2.2.4.1 Authorization 
+Attribute Providers SHALL have access right Read Attribute Requests. Attribute Providers with authorization to provide Specific Attributes MUST have access right Write Specific Attribute.
 
-The Object Identifier id-ERAspecific SHALL be used for Attribute Terminals: 
+## 2.2.5 EID Application Info
 
-id-CVCExtension OBJECT IDENTIFIER ::= { 
+The EIDapplicationInfo is a SecurityInfo (cf. Part 3 of this Technical Guideline) and MAY be used within CardSecurity and ChipSecurity to provide information on the functionality supported by the eID application. It SHOULD be present if the eIDAS token supports Generic or Specific Attributes or the compare command for Auxiliary Data Verification.
 
-iso(1) member-body(2) fr(250) type-org(1) anssi(223) eIDAStoken(1001) 1 } 
+EIDApplicationInfo: This data structure provides information on the functionality supported by the eID application
 
-id-ERAspecific OBJECT IDENTIFIER ::= { id-CVCExtension 3} 
+- The sequence eIDApp1RequiredData SHALL contain information about the eID application.
 
-The relative authorization of the certificate holder is encoded in an evolving binary bit map as shown in Table 7[3] . 
+- supportedGlobalDGs SHALL indicate the global generic data groups (including DG1-DG22 and Generic Attributes) that are supported by the eID application. If no global data groups are supported, this SHALL be indicated by an empty structure.
 
-If the access right _Access to all Terminal Sectors_ is not set, the eIDAS token SHALL restrict read access and deletion of Attributes tied to the Terminals Sector included in the certificate of the Attribute Terminal. If the access right is set, the eIDAS token SHALL grant read access and deletion to all Attributes. 
+- supportedLocalDGs SHALL contain local data groups (Local Generic Attributes) that are supported by the eID application. If no local data groups are supported, this SHALL be indicated by an empty structure.
 
-- 3 The bit _Include Specific Attributes to PSC_ defines whether the Authentication Terminal is authorized to include Specific Attributes into the computation of the Pseudonymous Signature of Credentials or not. 
+The field attrRequests SHALL indicate whether or not storage of Attribute Requests is supported by the eID application.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+The field specAttributeCap SHALL indicate whether or not Specific Attributes are supported by the eID application.
 
-12 
+The boolean compareInfo MUST be used to indicate whether or not the ICC supports the compare command for all Auxiliary Data Verification information.
 
-Applications and Terminals 2 
+The set of object identifiers supportedAuxDataVerification MUST be used to indicate the supported Auxiliary Data Verification functionality. An empty structure indicates that Auxiliary Data Verification is not supported by the eIDAS token.
 
-|**7 **|**6 **|**5 4 3 2 1 0 **|**Description**|
-|---|---|---|---|
-|x|x|x<br>x<br>x<br>x<br>x<br>x|Access Rights (Attributes)|
-|x|-|-<br>-<br>-<br>-<br>-<br>-|RFU|
-|-|1|-<br>-<br>-<br>-<br>-<br>-|Include Specifc Attributes to PSC|
-|-|-|1<br>-<br>-<br>-<br>-<br>-|Access to all Terminal Sectors|
-|-|-|-<br>1<br>-<br>-<br>-<br>-|Delete Specifc Attributes|
-|-|-|-<br>-<br>1<br>-<br>-<br>-|Write Specifc Attribute|
-|-|-|-<br>-<br>-<br>1<br>-<br>-|Read Specifc Attribute|
-|-|-|-<br>-<br>-<br>-<br>1<br>-|Write Attribute Request|
-|-|-|-<br>-<br>-<br>-<br>-<br>1|Read Attribute Request|
-|||_Table 7: Authorization for Specifc Attributes_||
+id-eIDApplicationInfo ::= {
 
+<!-- page: 13 -->
 
+bsi-de protocols(2) smartcards(2) 13
+}
+EIDApplicationInfo ::= SEQUENCE {
+    protocol OBJECT IDENTIFIER(id-eIDApplicationInfo),
+    eIDApplRequiredData EIDApplRequiredData
+}
+EIDApplRequiredData ::= SEQUENCE {
+    supportedGlobalDGs SET OF INTEGER,
+    supportedLocalDGs SET OF INTEGER,
+    attrRequestsCap BOOLEAN,
+    specAttributeCap BOOLEAN,
+    compareInfo BOOLEAN,
+    supportedAuxDataVerification SET OF OBJECT IDENTIFIER,
+}
 
-Attribute  Providers  SHALL  have  access  right  Read  Attribute  Requests.  Attribute  Providers  with authorization to provide Specific Attributes MUST have access right Write Specific Attribute. 
+## 2.2.6 Certificate Description Extension
 
-## 2.2.5 EID Application Info 
+The certificate description is used by the user device as part of the user interaction for online authentication of an eID server (cf. Part 2) and may be ignored by the eIDAS token.
 
-The EIDapplicationInfo is a SecurityInfo (cf. Part 3 of this Technical Guideline) and MAY be used within CardSecurity and ChipSecurity to provide information on the functionality supported by the eID application. It SHOULD be present if the eIDAS token supports Generic or Specific Attributes or the compare command for Auxiliary Data Verification. 
+The following object identifier SHALL be used for this extension:
 
-**EIDApplicationInfo:** This data structure provides information on the functionality supported by the eID application 
+id-description OBJECT IDENTIFIER ::= {id-extensions 1}
 
-- The sequence eIDApplRequiredData SHALL contain information about the eID application. 
+The following context specific data object is used to encode the certificate description:
 
-   - supportedGlobalDGs SHALL  indicate  the  global  generic  data  groups  (including DG1-DG22 and Generic Attributes) that are supported by the eID application. If no global data groups are supported, this SHALL be indicated by an empty structure. 
+- 0x80: Hash of CertificateDescription
+CertificateDescription ::= SEQUENCE {
+    descriptionType OBJECT IDENTIFIER,
+    issuerName [1] UTF8String,
+    issuerURL [2] PrintableString OPTIONAL,
+    subjectName [3] UTF8String,
+    subjectURL [4] PrintableString OPTIONAL,
+    termsOfUsage [5] ANY DEFINED BY descriptionType,
+    redirectURL [6] PrintableString OPTIONAL,
+    commCertificates [7] SET OF OCTET STRING OPTIONAL
+}
 
-   - supportedLocalDGs SHALL contain local data groups (Local Generic Attributes) that are supported by the eID application. If no local data groups are supported, this SHALL be indicated by an empty structure. 
+The set commCertificates MAY contain hash values of admissible X.509 certificates of the remote terminal. The hash function to be used SHALL be defined by the hash function used to sign the CV-certificate. The input for the hash function is the respective DER-encoded X.509 certificate including tag and length. The hash function to be used to generate the content of the extension SHALL be defined by the hash function used to sign the certificate.
 
-   - The field attrRequests SHALL indicate whether or not storage of Attribute Requests is supported by the eID application. 
+### 2.2.6.1 Plain Text Format
 
-   - The field  specAttributeCap SHALL indicate whether or not Specific Attributes are supported by the eID application. 
+The following object identifier SHALL be used to identify terms of usage in plain text format:
 
-   - The boolean compareInfo MUST be used to indicate whether or not the ICC supports the compare command for all Auxiliary Data Verification information. 
+id=plainFormat OBJECT IDENTIFIER ::= {id-description 1}
+PlainTermsOfUsage ::= UTF8String
 
-   - The  set  of  object  identifiers supportedAuxDataVerification MUST be  used  to indicate  the  supported  Auxiliary  Data  Verification  functionality.  An  empty  structure indicates that Auxiliary Data Verification is not supported by the eIDAS token. 
+### 2.2.6.2 HTML Format
 
-id-eIDApplicationInfo ::= { 
+The following object identifier SHALL be used to identify terms of usage in HTML format:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+id-htmlFormat OBJECT IDENTIFIER ::= {id-description 2}
 
-13 
+<!-- page: 14 -->
 
-2 Applications and Terminals 
+HtmlTermsOfUsage ::= IA5String
 
-bsi-de protocols(2) smartcards(2) 13 } EIDApplicationInfo ::= SEQUENCE { protocol OBJECT IDENTIFIER(id-eIDApplicationInfo), eIDApplRequiredData EIDApplRequiredData } EIDApplRequiredData ::= SEQUENCE { supportedGlobalDGs SET OF INTEGER, supportedLocalDGs SET OF INTEGER, attrRequestsCap BOOLEAN, specAttributeCap BOOLEAN, compareInfo BOOLEAN, supportedAuxDataVerification SET Of OBJECT IDENTIFIER, } 
+## 2.2.6.3 PDF Format
 
-## 2.2.6 Certificate Description Extension 
+The following object identifier SHALL be used to identify terms of usage in PDF format [7]:
 
-The  certificate  description is used by the user device  as part of the user interaction for online authentication of an eID server (cf. Part 2) and may be ignored by the eIDAS token. 
+id-pdfFormat OBJECT IDENTIFIER ::= {id-description 3}
+PdfTermsOfUsage ::= OCTET STRING
 
-The following object identifier SHALL be used for this extension: 
+## 2.2.7 Protocol support
 
-id-description OBJECT IDENTIFIER ::= {id-extensions 1} 
+If the eID application is supported by the eIDAS token, the following rules apply related to the availability of protocols:
 
-The following context specific data object is used to encode the certificate description: 
+- If supported by the eIDAS token, Restricted Identification, PSM and PSC MUST be available for Authentication Terminals within the eID application. Additionally, the protocols MAY be available on Master File level.
 
-- 0x80: Hash of CertificateDescription 
+- If Chip Authentication Version 3 is supported by the eIDAS token, PSA MAY be available in the eID application.
 
-CertificateDescription ::= SEQUENCE { descriptionType  OBJECT IDENTIFIER, issuerName       [1] UTF8String, issuerURL        [2] PrintableString OPTIONAL, subjectName      [3] UTF8String, subjectURL       [4] PrintableString OPTIONAL, termsOfUsage     [5] ANY DEFINED BY descriptionType, redirectURL      [6] PrintableString OPTIONAL, commCertificates [7] SET OF OCTET STRING OPTIONAL } 
+# 2.3 eSign Application
 
-The set commCertificates MAY contain hash values of admissible X.509 certificates of the remote terminal. The hash function to be used SHALL be defined by the hash function used to sign the CV-certificate.  The  input  for  the  hash  function  is  the  respective  DER-encoded  X.509  certificate including tag and length. The hash function to be used to generate the content of the extension SHALL be defined by the hash function used to sign the certificate. 
+The eSign application supported by this Technical Guideline is specified in the Technical Report [8]. The Technical Report contains two flavors of the eSign Application that differ in the complexity and functionality and may be accessed by different terminal types, i.e. Signature Terminal (Simple eSign Application) or. Signature Management Terminal (eSign Application with supplementary features), and the corresponding authentication procedures and access conditions.
 
-## 2.2.6.1 Plain Text Format 
+<!-- page: 15 -->
 
-The following object identifier SHALL be used to identify terms of usage in plain text format: 
+# 3 Document Profiles
 
-id-plainFormat OBJECT IDENTIFIER ::= {id-description 1} PlainTermsOfUsage ::= UTF8String 
+This section defines Document Profiles based on the Application Profiles from the preceding section.
 
-## 2.2.6.2 HTML Format 
+## 3.1 European Passport
 
-The following object identifier SHALL be used to identify terms of usage in HTML format: 
+### 3.1.1 Passwords
 
-id-htmlFormat OBJECT IDENTIFIER ::= {id-description 2} 
+This Document Profile requires support for the following Passwords:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+• MRZ (see Part 1) (REQUIRED)
 
-14 
+• CAN (see Part 1) (OPTIONAL)
 
-Applications and Terminals 2 
+### 3.1.2 Authentication Procedure
 
-HtmlTermsOfUsage ::= IA5String 
+This Document Profile requires implementation of the following Authentication Procedure for access to DG 3 and DG 4 of the ePassport Application:
 
-## 2.2.6.3 PDF Format 
+• Advanced Inspection Procedure (see Part 1) (REQUIRED)
 
-The following object identifier SHALL be used to identify terms of usage in PDF format [7]: 
+### 3.1.3 Applications
 
-id-pdfFormat OBJECT IDENTIFIER ::= {id-description 3} PdfTermsOfUsage ::= OCTET STRING 
+This Document Profile requires implementation of the following Applications:
 
-## 2.2.7 Protocol support 
+• ePassport Application (see Section 2.1) (REQUIRED)
 
-If the eID application is supported by the eIDAS token, the following rules apply related to the availability of protocols: 
+### 3.1.4 Protocols
 
-- If supported by the eIDAS token, Restricted Identification, PSM and PSC MUST be available for Authentication  Terminals  within  the  eID  application. Additionally, the  protocols  MAY be available on Master File level. 
+This Document Profile requires implementation of the following Protocols:
 
-- If Chip Authentication Version 3 is supported by the eIDAS token, PSA MAY be available in the eID application. 
+• PACE (see Part 1) (REQUIRED)
 
-## 2.3 eSign Application 
+• Terminal Authentication Version 1 (see Part 1) (REQUIRED)
 
-The eSign application supported by this Technical Guideline is specified in the Technical Report [8]. The Technical Report contains two flavors of the eSign Application that differ in the complexity and functionality and may be accessed by different terminal types, i.e. Signature Terminal (Simple eSign Application) or. Signature Management Terminal (eSign Application with supplementary features), and the corresponding authentication procedures and access conditions. 
+• Chip Authentication Version 1 (see Part 1) (REQUIRED)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 3.2 Identity Card with Protected MRTD Application
 
-15 
+### 3.2.1 Passwords
 
-3 Document Profiles 
+This Document Profile requires support for the following Passwords:
 
-## 3 Document Profiles 
+<!-- page: 16 -->
 
-This section defines Document Profiles based on the Application Profiles from the preceding section. 
+• MRZ (see Part 1) (REQUIRED)
 
-## 3.1 European Passport 
+• CAN (see Part 1) (REQUIRED)
 
-## 3.1.1 Passwords 
+• PIN (see Part 2) (REQUIRED)
 
-This Document Profile requires support for the following Passwords: 
+• PUK (see Part 2) (REQUIRED)
 
-- **MRZ (see Part 1)** 
+The PIN-Management operation Change PIN MUST be supported for unauthenticated terminals for PACE with PIN (but not with PUK) and for Authentication Terminals with effective Authorization for PIN Management. The PUK MUST be non-blocking, i.e. Resume PUK MUST NOT be supported.
 
-- **CAN (see Part 1)** 
+## 3.2.2 Authentication Procedure
 
-**(REQUIRED) (OPTIONAL)** 
+This Document Profile requires implementation of the following Authentication Procedure
 
-## 3.1.2 Authentication Procedure 
+- General Authentication Procedure (see Part 2) (REQUIRED)
 
-This Document Profile requires implementation of the following Authentication Procedure for access to DG 3 and DG 4 of the ePassport Application: 
+## 3.2.3 Applications
 
-- **Advanced Inspection Procedure (see Part 1)** 
+This Document Profile requires implementation of the following Applications:
 
-**(REQUIRED)** 
+• ePassport Application (see Section 2.1) (REQUIRED)
 
-## 3.1.3 Applications 
+Access to the ePassport application MUST be restricted to extended inspection systems authenticated by the General Authentication Procedure.
 
-This Document Profile requires implementation of the following Applications: 
+• eID Application (see Section 2.2) (REQUIRED)
 
-- **ePassport Application (see Section 2.1)** 
+As part of the eID Application, the eIDAS token MUST support Auxiliary Data Verification for Data Groups 3, 8 and 18.
 
-**(REQUIRED)** 
+• eSign Application (see Section 2.3) (REQUIRED)
 
-## 3.1.4 Protocols 
+The eSign Application MUST comply to the eSign Application according to [8].
 
-This Document Profile requires implementation of the following Protocols: 
+## 3.2.4 Protocols
 
-- **PACE (see Part 1)** 
+This Document Profile requires implementation of the following Protocols:
 
-- **Terminal Authentication Version 1 (see Part 1)** 
+• PACE (see Part 2) (REQUIRED)
 
-- **Chip Authentication Version 1 (see Part 1)** 
+• Terminal Authentication Version 2 (see Part 2) (REQUIRED)
 
-**(REQUIRED) (REQUIRED) (REQUIRED)** 
+• Chip Authentication Version 2 (see Part 2) (REQUIRED)
 
-## 3.2 Identity Card with Protected MRTD Application 
+• Restricted Identification (see Part 2) (REQUIRED)
 
-## 3.2.1 Passwords 
+# 3.3 Identity Card with optional EU-compliant MRTD Application
 
-This Document Profile requires support for the following Passwords: 
+## 3.3.1 Passwords
 
-Bundesamt für Sicherheit in der Informationstechnik 
+This Document Profile requires support for the following Passwords:
 
-16 
+<!-- page: 17 -->
 
+• MRZ (see Part 1) (CONDITIONAL)
 
-![](markdown/tr/BSI_TR-03110_Part-4_V2-2/BSI_TR-03110_Part-4_V2-2.pdf-0017-00.png)
+MUST be supported if an EU-compliant MRTD Application is present.
 
+• CAN (see Part 1) (REQUIRED)
 
-**----- Start of picture text -----**<br>
-Document Profiles 3<br>**----- End of picture text -----**<br>
+• PIN (see Part 2) (REQUIRED)
 
+• PUK (see Part 2) (REQUIRED)
 
-|||Document Profles 3|
-|---|---|---|
-|**•**|**MRZ (see Part 1)**|**(REQUIRED)**|
-|**•**|**CAN (see Part 1)**|**(REQUIRED)**|
-|**•**|**PIN (see Part 2)**|**(REQUIRED)**|
-|**•**|**PUK (see Part 2)**|**(REQUIRED)**|
+Password Verification SHALL be based on PACE. The PIN-Management operation Change PIN MUST be supported.
 
+## 3.3.2 Authentication Procedure
 
+This Document Profile requires implementation of the following Authentication Procedure
 
-The PIN-Management operation Change PIN MUST be supported for unauthenticated terminals for PACE with PIN (but not with PUK) and for Authentication Terminals with effective Authorization for PIN Management. The PUK MUST be non-blocking, i.e. Resume PUK MUST NOT be supported. 
+• General Authentication Procedure (see Part 2) (REQUIRED)
 
-## 3.2.2 Authentication Procedure 
+• Advanced Inspection Procedure (see Part 1) (CONDITIONAL)
 
-This Document Profile requires implementation of the following Authentication Procedure 
+MUST be supported if an EU-compliant MRTD Application is present.
 
-- **General Authentication Procedure (see Part 2) (REQUIRED)** 
+## 3.3.3 Applications
 
-## 3.2.3 Applications 
+This Document Profile requires implementation of the following Applications:
 
-This Document Profile requires implementation of the following Applications: 
+• ePassport Application (OPTIONAL)
 
-- **ePassport Application (see Section 2.1) (REQUIRED)** 
+Access to DG 3 and DG 4 MUST be restricted to extended inspection systems with particular authorization.
 
-Access  to  the  ePassport  application  MUST  be  restricted  to  extended  inspection  systems authenticated by the General Authentication Procedure. 
+• eID Application (see Section 2.2) (REQUIRED)
 
-- **eID Application (see Section 2.2) (REQUIRED)** 
+As part of the eID Application, the eIDAS token MUST support Auxiliary Data Verification for Data Groups 3, 8 and 18.
 
-As part of the eID Application, the eIDAS token MUST support Auxiliary Data Verification for Data Groups 3, 8 and 18. 
+• eSign Application (see Section 2.3) (REQUIRED)
 
-- **eSign Application (see Section 2.3) (REQUIRED)** 
+The eSign Application MUST comply to the eSign Application according to [8].
 
-The eSign Application MUST comply to the eSign Application according to [8]. 
+## 3.3.4 Protocols
 
-## 3.2.4 Protocols 
+This Document Profile requires implementation of the following Protocols:
 
-This Document Profile requires implementation of the following Protocols: 
+• PACE (see Part 2) (REQUIRED)
 
-|**•**|**PACE (see Part 2)**|**(REQUIRED)**|
-|---|---|---|
-|**•**|**Terminal Authentication Version 2 (see Part 2)**|**(REQUIRED)**|
-|**•**|**Chip Authentication Version 2 (see Part 2)**|**(REQUIRED)**|
-|**•**|**Restricted Identifcation (see Part 2)**|**(REQUIRED)**|
+• Terminal Authentication Version 2 (see Part 2) (REQUIRED)
 
+- Chip Authentication Version 2 (see Part 2) (REQUIRED)
 
+- Restricted Identification (see Part 2) (REQUIRED)
 
-## 3.3 Identity Card with optional EU-compliant MRTD Application 
+• Terminal Authentication Version 1 (see Part 1) (CONDITIONAL)
 
-## 3.3.1 Passwords 
+MUST be supported if an EU-compliant MRTD Application is present.
 
-This Document Profile requires support for the following Passwords: 
+• Chip Authentication Version 1 (see Part 1) (CONDITIONAL)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+MUST be supported if an EU-compliant MRTD Application is present.
 
-17 
+<!-- page: 18 -->
 
-3 Document Profiles 
+# Bibliography
 
-|**•**|**MRZ (see Part 1)**|**(CONDITIONAL)**|
-|---|---|---|
-||MUST be supported if an EU-compliant MRTD Application is present.||
-|**•**|**CAN (see Part 1)**|**(REQUIRED)**|
-|**•**|**PIN (see Part 2)**|**(REQUIRED)**|
-|**•**|**PUK (see Part 2)**|**(REQUIRED)**|
+[1] Bradner, Scott. Key words for use in RFCs to indicate requirement levels, RFC 2119, 1997
 
+[2] ICAO. Machine Readable Travel Documents, ICAO Doc 9303, 2015
 
+[3] ITU-T. Information Technology – ASN.1 encoding rules: Specification of Basic Encoding Rules(BER), Canonical Encoding Rules (CER) and Distinguished Encoding Rules (DER), X.690, 2002
 
-Password Verification SHALL be based on PACE. The PIN-Management operation Change PIN MUST be supported. 
+[4] ISO/IEC 15444-1. Information technology - JPEG 2000 image coding system: Core coding system, 2009
 
-## 3.3.2 Authentication Procedure 
+[5] H. Schulzrinne. The tel URI for Telephone Numbers, RFC 3966, 2004
 
-This Document Profile requires implementation of the following Authentication Procedure 
+[6] Deutsch, Peter. DEFLATE compressed data format specification version 1.3., RFC 1951, 1996
 
-- **General Authentication Procedure (see Part 2) (REQUIRED)** 
+[7] ISO 32000-1:2008. Document management – Portable document format – Part 1: PDF 1.7, 2008
 
-- **• Advanced Inspection Procedure (see Part 1) (CONDITIONAL)** 
-
-MUST be supported if an EU-compliant MRTD Application is present. 
-
-## 3.3.3 Applications 
-
-This Document Profile requires implementation of the following Applications: 
-
-**• ePassport Application (OPTIONAL)** Access to DG 3 and DG 4 MUST be restricted to extended inspection systems with particular authorization. 
-
-**• eID Application (see Section 2.2) (REQUIRED)** As part of the eID Application, the eIDAS token MUST support Auxiliary Data Verification for Data Groups 3, 8 and 18. 
-
-- **eSign Application (see Section 2.3) (REQUIRED)** 
-
-The eSign Application MUST comply to the eSign Application according to [8]. 
-
-## 3.3.4 Protocols 
-
-This Document Profile requires implementation of the following Protocols: 
-
-- **PACE (see Part 2) (REQUIRED)** 
-
-- **• Terminal Authentication Version 2 (see Part 2) (REQUIRED)** 
-
-- **• Chip Authentication Version 2 (see Part 2) (REQUIRED)** 
-
-- **• Restricted Identification (see Part 2) (REQUIRED)** 
-
-- **• Terminal Authentication Version 1 (see Part 1) (CONDITIONAL)** MUST be supported if an EU-compliant MRTD Application is present. 
-
-- **• Chip Authentication Version 1 (see Part 1) (CONDITIONAL)** MUST be supported if an EU-compliant MRTD Application is present. 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-18 
-
-Document Profiles 3 
-
-## **Bibliography** 
-
-|[1]|Bradner, Scott. Key words for use in RFCs to indicate requirement levels, RFC 2119, 1997|
-|---|---|
-|[2]|ICAO. Machine Readable Travel Documents, ICAO Doc 9303, 2015|
-|[3]|ITU-T. Information Technology – ASN.1 encoding rules: Specifcation of Basic Encoding|
-||Rules(BER), Canonical Encoding Rules (CER) and Distinguished Encoding Rules (DER),|
-||X.690, 2002|
-|[4]|ISO/IEC 15444-1. Information technology - JPEG 2000 image coding system: Core coding|
-||system, 2009|
-|[5]|H. Schulzrinne. The tel URI for Telephone Numbers, RFC 3966, 2004|
-|[6]|Deutsch, Peter. DEFLATE compressed data format specifcation version 1.3., RFC 1951,|
-||1996|
-|[7]|ISO 32000-1:2008. Document management − Portable document format − Part 1: PDF 1.7,|
-||2008|
-|[8]|Technical Report - Signature creation and administration for eIDAS Token, Version 1.0.|
-||TR-Sign,|
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-19 
-
+[8] Technical Report - Signature creation and administration for eIDAS Token, Version 1.0. TR-Sign,

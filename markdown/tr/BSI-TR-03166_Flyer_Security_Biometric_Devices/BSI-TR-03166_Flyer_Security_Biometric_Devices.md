@@ -1,158 +1,137 @@
+---
+source: "tr/BSI-TR-03166_Flyer_Security_Biometric_Devices.pdf"
+doc: "BSI-TR-03166_Flyer_Security_Biometric_Devices"
+pages: 2
+sha256: "2ede9058fc6c77d4a17fee25aa908bf136d3021605094e74294c3d9a91cd1707"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 18
+converted: 2026-12-06
+---
 
-![](markdown/tr/BSI-TR-03166_Flyer_Security_Biometric_Devices/BSI-TR-03166_Flyer_Security_Biometric_Devices.pdf-0001-00.png)
+## Inhaltsverzeichnis
 
+- [Our vision:](#our-vision)
+- [Biometrics as secure as a 6-digit PIN](#biometrics-as-secure-as-a-6-digit-pin)
+- [Secure biometrics: A real challenge](#secure-biometrics-a-real-challenge)
 
-_Certified Security for Biometric Devices_ 
+<!-- page: 0 -->
 
+![Figure](images/image_000000_279575920b9a8007.png)
 
-![](markdown/tr/BSI-TR-03166_Flyer_Security_Biometric_Devices/BSI-TR-03166_Flyer_Security_Biometric_Devices.pdf-0001-02.png)
+# Certified Security for Biometric Devices
 
+## Our vision:
 
-**----- Start of picture text -----**<br>
-Our vision:<br>**----- End of picture text -----**<br>
+## Biometrics as secure as a 6-digit PIN
 
+Biometrics is by far the most popular method of authentication in numerous IT-security applications with rapidly increasing demands for security and reliability.
 
+Compared to PINs, passwords or physical security tokens biometric authentication is fast and user friendly.
 
-![](markdown/tr/BSI-TR-03166_Flyer_Security_Biometric_Devices/BSI-TR-03166_Flyer_Security_Biometric_Devices.pdf-0001-03.png)
+But, is biometrics sufficiently secure?
 
+To answer this question the BSI developed the Technical Guideline BSI TR-03166 for the certification of biometric device systems.
 
-**----- Start of picture text -----**<br>
-Biometrics<br>as secure as a<br>6-digit PIN<br>**----- End of picture text -----**<br>
+For security the customer wants and the application needs.
 
+![Figure](images/image_000001_db840c04bed5c3a8.png)
 
-_Biometrics is by far the most popular method of authentication in numerous IT-security applications with rapidly increasing demands for security and reliability._ 
+## Secure biometrics: A real challenge
 
-_Compared to PINs, passwords or physical security tokens biometric authentication is fast and user friendly. But, is biometrics sufficiently secure?_ 
+![Figure](images/image_000002_8d866beaa9b1d00a.png)
 
-_To answer this question the BSI developed the Technical Guideline BSI TR03166 for the certification of biometric device systems._ 
+Biometric systems are integrated in nearly every current smartphone, for authentication purposes.
 
-_For security the customer wants and the application needs._ 
+![Figure](images/image_000003_b7fbf90e8ed897af.png)
 
+Security demanding applications need properly secure biometric solutions. How secure is your device?
 
-![](markdown/tr/BSI-TR-03166_Flyer_Security_Biometric_Devices/BSI-TR-03166_Flyer_Security_Biometric_Devices.pdf-0001-08.png)
+![Figure](images/image_000004_52b9e8b7bcc1e087.png)
 
+There is often a competition between security measures vs. convenience and speed.
 
-**----- Start of picture text -----**<br>
-CHALLENGES REQUIREMENTS<br>**----- End of picture text -----**<br>
+![Figure](images/image_000005_13f8a112074526c5.png)
 
+Assessing the security of biometric devices is challenging, including performance, presentation attacks and organisational measures.
 
+![Figure](images/image_000006_edeaebe183f95985.png)
 
-![](markdown/tr/BSI-TR-03166_Flyer_Security_Biometric_Devices/BSI-TR-03166_Flyer_Security_Biometric_Devices.pdf-0001-09.png)
+Numerous different standards and nomenclatures make it difficult for manufacturers and users to keep track.
 
+<!-- page: 1 -->
 
-**----- Start of picture text -----**<br>
-CERTIFICATION<br>**----- End of picture text -----**<br>
+# Ingredients for a BSI Biometric Security Standard
 
+![Figure](images/image_000007_661686bfca617f80.png)
 
-## **Secure biometrics: A real challenge** 
+Based on existing standards and taking state-of-the-art attack vectors into account.
 
-Biometric systems are integrated in nearly every current smartphone, for authentication purposes. 
+![Figure](images/image_000008_b689d408444f9f13.png)
 
-Security demanding applications need properly secure biometric solutions. How secure is your device? 
+Focus on efficiency an reliability to make security evaluations as quick and comprehensive as possible.
 
-There is often a competition between security measures vs. convenience and speed. 
+![Figure](images/image_000009_fa111f1fb16318ad.png)
 
-Assessing the security of biometric devices is challenging, including performance, presentation attacks and organisatorial measures. 
+Biometric assurance levels addressing performance and presentation attack detection for current applications.
 
+![Figure](images/image_000010_69190259cd72896c.png)
 
-![](markdown/tr/BSI-TR-03166_Flyer_Security_Biometric_Devices/BSI-TR-03166_Flyer_Security_Biometric_Devices.pdf-0001-15.png)
+Thinking multi-biometrics; for more security with existing devices, e.g. combining face and finger.
 
+# Certified Biometric Security - Technical Guideline BSI TR-03166
 
-Numerous different standards and nomenclatures make it difficult for manufacturers and users to keep track. 
+![Figure](images/image_000011_75ac1f82f94337a3.png)
 
-## **Ingredients for a BSI Biometric Security Standard** 
+New certification framework based on eIDAS requirements with three security levels.
 
-Based on existing standards and taking state-of-the-art attack vectors into account. 
+![Figure](images/image_000012_96961fc59f6f20cd.png)
 
+Comprehensive Evaluation Guidance balancing thoroughness and effort, featuring BSIs best practices.
 
-![](markdown/tr/BSI-TR-03166_Flyer_Security_Biometric_Devices/BSI-TR-03166_Flyer_Security_Biometric_Devices.pdf-0002-02.png)
+![Figure](images/image_000013_641a20d95c6dd66f.png)
 
+Security assessment inspired by CC/CEM with smaller overhead for faster certification and recertification processes.
 
-Focus on efficiency an reliability to make security evaluations as quick and comprehensive as possible. 
+![Figure](images/image_000014_f3ca908aa6861041.png)
 
-Biometric assurance levels adressing performance and presentation attack detection for current applications. 
+Adressing biometric performance, presentation attack detection and organisational measures.
 
-Thinking multi-biometrics; for more security with existing devices, e.g. combining face and finger. 
+# Evaluation Process Testing for fast, usable and secure biometric devices
 
-## **Certified Biometric Security - Technical Guideline BSI TR-03166** 
+![Figure](images/image_000015_a20321877733e527.png)
 
-New certification framework based on eIDAS requirements with three security levels. 
+# Technical Guideline for Biometric Devices
 
-Comprehensive Evaluation Guidance balancing thoroughness and effort, featuring BSIs best practices. 
+Biometrics is a rapidly changing technology for applications with constantly rising security demands. To tackle these challenges, we continuously improve our technical guideline to keep up with the latest developments.
 
-Security assesment inspired by CC/CEM with smaller overhead for faster certification and recertification processes. 
+For more details and newest updates scan the corresponding QR-Code to the BSI TR-03166. For further insights in our evaluation practices at the Biometric Evaluation Center (BEZ) visit the BEZ-QR-Code.
 
-Adressing biometric performance, presentation attack detection and organisational measures. 
+![BSI TR-03166 compliance for trust in Biometrics](images/image_000016_db53bd2364dd517a.png)
 
+*BSI TR-03166 compliance for trust in Biometrics*
 
-![](markdown/tr/BSI-TR-03166_Flyer_Security_Biometric_Devices/BSI-TR-03166_Flyer_Security_Biometric_Devices.pdf-0002-11.png)
+![BSI Technical Guideline
+TR-03166](images/image_000017_3bb6a7f4ff092a60.png)
 
+*BSI Technical Guideline
+TR-03166*
 
-## **Evaluation Process** 
+# Impressum
 
-## **Testing for fast, usable and secure biometric devices** 
+Federal Office for Information Security
 
+Postbox 20 03 63
 
-![](markdown/tr/BSI-TR-03166_Flyer_Security_Biometric_Devices/BSI-TR-03166_Flyer_Security_Biometric_Devices.pdf-0002-14.png)
+53133 Bonn
 
+Tel.: 0800 274 1000
 
-**----- Start of picture text -----**<br>
-1<br>**----- End of picture text -----**<br>
+E-Mail: biometrie@bsi.bund.de
 
+www.bsi.bund.de
 
+Photo credit Title: AdobeStock@Vadym; Page 1: GettyImages@
 
-![](markdown/tr/BSI-TR-03166_Flyer_Security_Biometric_Devices/BSI-TR-03166_Flyer_Security_Biometric_Devices.pdf-0002-15.png)
+KTSDESIGN; Page 2: AdobeStock@Nelson
 
-
-**----- Start of picture text -----**<br>
-PRE-EVALUATION PHASE<br>UNDERSTANDING THE DEVICE<br>2<br>**----- End of picture text -----**<br>
-
-
-
-![](markdown/tr/BSI-TR-03166_Flyer_Security_Biometric_Devices/BSI-TR-03166_Flyer_Security_Biometric_Devices.pdf-0002-16.png)
-
-
-**----- Start of picture text -----**<br>
-TESTING THE BIOMETRICS -<br>NOT THE EVALUATOR<br>3<br>**----- End of picture text -----**<br>
-
-
-
-![](markdown/tr/BSI-TR-03166_Flyer_Security_Biometric_Devices/BSI-TR-03166_Flyer_Security_Biometric_Devices.pdf-0002-17.png)
-
-
-**----- Start of picture text -----**<br>
-RELEVANT TEST CASES AND TIME-<br>EFFICIENT EVALUATION<br>4<br>**----- End of picture text -----**<br>
-
-
-
-![](markdown/tr/BSI-TR-03166_Flyer_Security_Biometric_Devices/BSI-TR-03166_Flyer_Security_Biometric_Devices.pdf-0002-18.png)
-
-
-**----- Start of picture text -----**<br>
-METRICS MADE FOR RISK-<br>ORIENTED SECURITY EVALUATIONS<br>**----- End of picture text -----**<br>
-
-
-**BSI TR-03166 compliance for trust in Biometrics** 
-
-## _Technical Guideline for Biometric Devices_ 
-
-Biometrics is a rapidly changing technology for applications with constantly rising security demands. To tackle these challenges, we continously improve our technical guideline to keep up with the latest developments. 
-
-For more details and newest updates scan the corresponding QR-Code to the BSI TR-03166. For further insights in our evaluation practices at the Biometric Evaluation Center (BEZ) visit the BEZ-QR-Code. 
-
-
-![](markdown/tr/BSI-TR-03166_Flyer_Security_Biometric_Devices/BSI-TR-03166_Flyer_Security_Biometric_Devices.pdf-0002-23.png)
-
-
-**----- Start of picture text -----**<br>
-BSI Technical Guideline<br>TR-03166<br>Biometric Evaluation<br>Center (BEZ)<br>**----- End of picture text -----**<br>
-
-
-## _Impressum_ 
-
-Federal Office for Information Security Postbox 20 03 63 53133 Bonn Tel.: 0800 274 1000 E-Mail: biometrie@bsi.bund.de www.bsi.bund.de 
-
-_**Photo credit**_ Title: AdobeStock@Vadym; Page 1: GettyImages@ KTSDESIGN; Page 2: AdobeStock@Nelson 
-
-_**Status February**_ 2025 
-
+Status February 2025

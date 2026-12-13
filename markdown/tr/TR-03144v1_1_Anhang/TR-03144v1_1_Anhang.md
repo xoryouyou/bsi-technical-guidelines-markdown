@@ -1,495 +1,324 @@
+---
+source: "tr/TR-03144v1_1_Anhang.pdf"
+doc: "TR-03144v1_1_Anhang"
+pages: 26
+sha256: "ac983433f77fcd7fe65ff40c8c6db50b59531ffc641da7055a157be1a5a68f20"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 0
+converted: 2026-12-06
+---
 
-![](markdown/tr/TR-03144v1_1_Anhang/TR-03144v1_1_Anhang.pdf-0001-00.png)
+## Inhaltsverzeichnis
 
+- [1.1 Gegenstand, Zielsetzung und Übersicht des Dokuments](#1-1-gegenstand-zielsetzung-und-bersicht-des-dokuments)
+- [1.2 Einordnung des Dokuments](#1-2-einordnung-des-dokuments)
+- [1.3 Terminologie](#1-3-terminologie)
+- [1.4 Abkürzungen](#1-4-abk-rzungen)
+- [Hinweis:](#hinweis)
+- [Hinweis:](#hinweis)
 
-## **Technische Richtlinie BSI TR-03144 Anhang** 
+<!-- page: 0 -->
 
-**eHealth –** 
+Technische Richtlinie BSI TR-03144 Anhang
 
-**Sicherungsmechanismen im Umfeld der TR-Zertifizierung von G2-Karten-Produkten** 
+eHealth –
 
-**Version 1.1 – 22.05.2015** 
+# Sicherungsmechanismen im Umfeld der TR-Zertifizierung von G2-Karten-Produkten
 
-Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 53133 Bonn E-Mail: bsi@bsi.bund.de Internet: https://www.bsi.bund.de © Bundesamt für Sicherheit in der Informationstechnik 2015 
+Version 1.1 - 22.05.2015
 
-BSI TR-03144 Anhang 
+<!-- page: 1 -->
 
-## **Inhaltsverzeichnis** 
+Bundesamt für Sicherheit in der Informationstechnik
 
-|1|Einleitung....................................................................................................................................4|
-|---|---|
-|1.1|Gegenstand, Zielsetzung und Übersicht des Dokuments...................................................................4|
-|1.2|Einordnung des Dokuments...............................................................................................................4|
-|1.3|Terminologie.....................................................................................................................................5|
-|1.4|Abkürzungen.....................................................................................................................................5|
-|1.5|Änderungshistorie.............................................................................................................................6|
-|2|Rollenkonzept.............................................................................................................................8|
-|3|Artefakte und ihre Sicherung....................................................................................................10|
-|4|Übersicht über die Signaturschlüsselpaare...............................................................................21|
-|5|Kryptographische Vorgaben......................................................................................................23|
-|6|Schlüsselverwaltung..................................................................................................................24|
-|Literaturverzeichnis............................................................................................................................26||
+Postfach 20 03 63
 
+53133 Bonn
 
+E-Mail: bsi@bsi.bund.de
 
-## **Tabellenverzeichnis** 
+Internet: https://www.bsi.bund.de
 
-Tabelle 1: Änderungshistorie................................................................................................................7 Tabelle 2: Aufgaben und Aufgabenbeschreibung.................................................................................8 Tabelle 3: Zuordnung von Rollen und ihren Aufgaben........................................................................9 Tabelle 4: Artefakte und ihre Sicherheitsziele....................................................................................11 Tabelle 5: Artefakte und ihre Sicherungsmechanismen.....................................................................19 Tabelle 6: Übersicht der Signaturschlüsselpaare................................................................................22 
+© Bundesamt für Sicherheit in der Informationstechnik 2015
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 2 -->
 
-3 
+# Inhaltsverzeichnis
 
-BSI TR-03144 Anhang 
+1 Einleitung......4
 
-## **1 Einleitung** 
+1.1 Gegenstand, Zielsetzung und Übersicht des Dokuments......4
 
-## **1.1 Gegenstand, Zielsetzung und Übersicht des Dokuments** 
+1.2 Einordnung des Dokuments......4
 
-Im Rahmen der TR-Konformitätsprüfung von eHealth Karten-Produkten der Kartengeneration G2 nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) unter Verwendung des KonsistenzPrüftools gemäß der Technischen Richtlinie BSI TR-03143 ([TR-03143]) werden aus Sicherheitsgründen heraus an verschiedenen Stellen Sicherungsmechanismen wie z.B. Signaturen verwendet. Das vorliegende Dokument betrachtet die hierzu erforderlichen Details, insbesondere hinsichtlich des Key Managements sowie hinsichtlich technischer und/oder organisatorischer Verfahren und Maßnahmen. 
+1.3 Terminologie....5
 
-Berücksichtigt werden in den nachfolgenden Ausführungen nur die für die TR-Konformitätsprüfung eines Karten-Produktes nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) auf Seiten des Herstellers des Karten-Produktes, der TR-Prüfstelle für das betreffende Karten-Produkt, der CCPrüfstelle für die dem Karten-Produkt unterliegende Karten-Plattform, der TR-Zertifizierungsstelle des BSI und der gematik für die Nutzung des Konsistenz-Prüftools der gematik grundsätzlich benötigten Artefakte. Nicht betrachtet werden die vom Hersteller des Karten-Produktes und der dem Karten-Produkt unterliegenden Karten-Plattform für die TR-Konformitätsprüfung des betreffenden Karten-Produktes beizusteuernden Hersteller-abhängigen Artefakte (wie z.B. das Karten-Produkt selbst, zugehörige Benutzerdokumentation zur Karten-Plattform und zum Karten-Produkt usw.) mit Ausnahme des Challenge/Fingerprint-Referenzwert-Paars der Karten-Plattform. Für diese Beistellungen des Herstellers des Karten-Produktes und der dem Karten-Produkt unterliegenden KartenPlattform kommen in der Regel Hersteller-spezifische Sicherungsmechanismen, insbesondere für den Auslieferungsweg zum tragen, die außerhalb des Scopes des vorliegenden Dokuments liegen. 
+1.4 Abkürzungen....5
 
-Der vorliegende Anhang zur Technischen Richtlinie BSI TR-03144 ([TR-03144])  richtet sich an TR-Prüfstellen, die die TR-Konformitätsprüfung von Karten-Produkten der Kartengeneration G2 im Rahmen des G2-Zertifizierungskonzepts wie in der Technischen Richtlinie BSI TR-03106 ([TR-03106] dargestellt auf Basis der Technischen Richtlinie BSI TR-03144 ([TR-03144]) durchführen. Weiterhin richtet sich der vorliegende Anhang zur Technischen Richtlinie BSI TR-03144 ([TR-03144] an Hersteller von Karten-Produkten der Generation G2, die ihre Karten-Produkte einer TRZertifizierung nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) im Rahmen des G2Zertifizierungskonzepts mit dem Ziel einer Zulassung ihrer Karten-Produkte durch die gematik für einen Einsatz in der Telematikinfrastruktur im deutschen Gesundheitswesen unterziehen. 
+1.5 Änderungshistorie......6
 
-Das vorliegende Dokument beschreibt in Kap. 2 das für die Ausgestaltung der oben genannten Sicherungsmechanismen vorgesehene Rollenkonzept. In Kap. 3 werden die Artefakte und ihre Sicherung genauer beleuchtet. Kap. 4 gibt eine Übersicht über die erforderlichen Signaturschlüsselpaare. In Kap. 5 werden kryptographische Vorgaben zusammengestellt und in Kap. 6 schließlich Informationen zur Schlüsselverwaltung bereitgestellt. 
+2 Rollenkonzept....8
 
-## **1.2 Einordnung des Dokuments** 
+3 Artefakte und ihre Sicherung....10
 
-Das vorliegende Dokument bildet einen Anhang zur Technischen Richtlinie BSI TR-03144 ([TR-03144], die die TR-Konformitätsprüfung und -Zertifizierung von eHealth Karten-Produkten der Kartengeneration G2 im Fokus hat. 
+4 Übersicht über die Signaturschlüsselpaare....21
 
-Die Technische Richtlinie BSI TR-03144 ([TR-03144]) gliedert sich in das Zertifizierungskonzept für die eHealth-Karten der Kartengeneration G2 ein und ist als nachgelagerte Dokumentation zur 
+5 Kryptographische Vorgaben....23
 
-Bundesamt für Sicherheit in der Informationstechnik 
+6 Schlüsselverwaltung....24
 
-4 
+Literaturverzeichnis....26
 
-BSI TR-03144 Anhang 
+# Tabellenverzeichnis
 
-Technischen Richtlinie BSI TR-03106 „eHealth – Zertifizierungskonzept für Karten der Generation G2“ ([TR-03106]), die eine detaillierte Beschreibung dieses Zertifizierungskonzepts für die G2Karten beinhaltet, zu betrachten. 
+Tabelle 1: Änderungshistorie....7
 
-Die Technische Richtlinie BSI TR-03144 ([TR-03144]) referenziert weiterhin auf die Technische Richtlinie BSI TR-03143 „eHealth G2-COS Konsistenz-Prüftool“ ([TR-03143]), die das für das G2-Zertifizierungskonzept bzw. für die TR-Konformitätsprüfung von Karten-Produkten nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) erforderliche Konsistenz-Prüftool der gematik spezifiziert sowie die TR-Zertifizierung dieses Konsistenz-Prüftools selbst regelt. Die TR-Zertifizierung eines Karten-Produktes, die Gegenstand der Technischen Richtlinie BSI TR-03144 ([TR-03144] ist, macht von dem nach der Technischen Richtlinie BSI TR-03143 ([TR-03143]) zertifizierten Konsistenz-Prüftool der gematik wesentlich Gebrauch. 
+Tabelle 2: Aufgaben und Aufgabenbeschreibung......8
 
-## **1.3 Terminologie** 
+Tabelle 3: Zuordnung von Rollen und ihren Aufgaben....9
 
-Dieser Anhang zur Technischen Richtlinie BSI TR-03144 ([TR-03144]) ist grundsätzlich als normativ anzusehen. Informative Teile werden explizit als solche gekennzeichnet (mit dem Vermerk „informativ“ oder „Hinweis“). 
+Tabelle 4: Artefakte und ihre Sicherheitsziele....11
 
-Ferner orientiert sich dieser Anhang zur Technischen Richtlinie BSI TR-03144 ([TR-03144]) an den dort vereinbarten Begrifflichkeiten und deren Beschreibungen. 
+Tabelle 5: Artefakte und ihre Sicherungsmechanismen....19
 
-## **1.4 Abkürzungen** 
+Tabelle 6: Übersicht der Signaturschlüsselpaare....22
 
-In diesem Anhang zur Technischen Richtlinie BSI TR-03144 ([TR-03144]) sowie in den Dokumenten [TR-03106] und [TR-03143] werden folgende Abkürzungen verwendet: 
+<!-- page: 3 -->
 
-- A Application 
+# 1 Einleitung
 
-- ADF Application Dedicated File ATR Answer To Reset BMG Bundesministerium für Gesundheit BSI Bundesamt für Sicherheit in der Informationstechnik CC Common Criteria CMS Card Management System COS Card Operating System DF Dedicated File EF Elementary File eGK elektronische Gesundheitskarte FW Firmware G1 eHealth Kartengeneration G1 G2 eHealth Kartengeneration G2 G2-COS G2 Card Operating System gSMC-K gerätespezifische Security Module Card Typ K 
+## 1.1 Gegenstand, Zielsetzung und Übersicht des Dokuments
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Im Rahmen der TR-Konformitätsprüfung von eHealth Karten-Produkten der Kartengeneration G2 nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) unter Verwendung des Konsistenz-Prüftools gemäß der Technischen Richtlinie BSI TR-03143 ([TR-03143]) werden aus Sicherheitsgründen heraus an verschiedenen Stellen Sicherungsmechanismen wie z.B. Signaturen verwendet. Das vorliegende Dokument betrachtet die hierzu erforderlichen Details, insbesondere hinsichtlich des Key Managements sowie hinsichtlich technischer und/oder organisatorischer Verfahren und Maßnahmen.
 
-5 
+Berücksichtigt werden in den nachfolgenden Ausführungen nur die für die TR-Konformitätsprüfung eines Karten-Produktes nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) auf Seiten des Herstellers des Karten-Produktes, der TR-Prüfstelle für das betreffende Karten-Produkt, der CC-Prüfstelle für die dem Karten-Produkt unterliegende Karten-Plattform, der TR-Zertifizierungsstelle des BSI und der gematik für die Nutzung des Konsistenz-Prüftools der gematik grundsätzlich benötigten Artefakte. Nicht betrachtet werden die vom Hersteller des Karten-Produktes und der dem Karten-Produkt unterliegenden Karten-Plattform für die TR-Konformitätsprüfung des betreffenden Karten-Produktes beizustuernden Hersteller-abhängigen Artefakte (wie z.B. das Karten-Produkt selbst, zugehörige Benutzerdokumentation zur Karten-Plattform und zum Karten-Produkt usw.) mit Ausnahme des Challenge/Fingerprint-Referenzwert-Paars der Karten-Plattform. Für diese Beistellungen des Herstellers des Karten-Produktes und der dem Karten-Produkt unterliegenden Karten-Plattform kommen in der Regel Hersteller-spezifische Sicherungsmechanismen, insbesondere für den Auslieferungsweg zum tragen, die außerhalb des Scopes des vorliegenden Dokuments liegen.
 
-BSI TR-03144 Anhang 
+Der vorliegende Anhang zur Technischen Richtlinie BSI TR-03144 ([TR-03144]) richtet sich an TR-Prüfstellen, die die TR-Konformitätsprüfung von Karten-Produkten der Kartengeneration G2 im Rahmen des G2-Zertifizierungskonzepts wie in der Technischen Richtlinie BSI TR-03106 ([TR-03106] dargestellt auf Basis der Technischen Richtlinie BSI TR-03144 ([TR-03144]) durchführen. Weiterhin richtet sich der vorliegende Anhang zur Technischen Richtlinie BSI TR-03144 ([TR-03144] an Hersteller von Karten-Produkten der Generation G2, die ihre Karten-Produkte einer TR-Zertifizierung nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) im Rahmen des G2-Zertifizierungskonzepts mit dem Ziel einer Zulassung ihrer Karten-Produkte durch die gematik für einen Einsatz in der Telematikinfrastruktur im deutschen Gesundheitswesen unterziehen.
 
-|gSMC-KT|gerätespezifische Security Module Card Typ KT|
-|---|---|
-|HBA|Heilberufsausweis|
-|IC|Integrated Circuit|
-|PDF|Portable Document Format|
-|PGP|Pretty Good Privacy|
-|PIN|Personal Identification Number|
-|PKI|Public Key Infrastructure|
-|PP|Protection Profile (Common Criteria)|
-|PT|Prüftool|
-|PUK|Personal Unblocking Key|
-|QES|Qualified Electronic Signature|
-|RSA|Rivest, Shamir, Adleman|
-|SAK|Signaturanwendungskomponente|
-|SFR|Security Functional Requirement (Common Criteria)|
-|SGB|Sozialgesetzbuch|
-|SHA|Secure Hash Algorithm|
-|SigG|Signaturgesetz|
-|SigV|Signaturverordnung|
-|SMC-B|Security Module Card Typ B|
-|SSCD|Secure Signature Creation Device|
-|SSEE|Sichere Signaturerstellungseinheit|
-|TI|Telematikinfrastruktur|
-|TOE|Target Of Evaluation (Common Criteria)|
-|TR|Technische Richtlinie|
-|VSDD|Versichertenstammdatendienst|
-|XML|Extensible Markup Language|
-|ZDA|Zertifizierungsdiensteanbieter|
+Das vorliegende Dokument beschreibt in Kap. 2 das für die Ausgestaltung der oben genannten Sicherungsmechanismen vorgesehene Rollenkonzept. In Kap. 3 werden die Artefakte und ihre Sicherung genauer beleuchtet. Kap. 4 gibt eine Übersicht über die erforderlichen Signaturschlüsselpaare. In Kap. 5 werden kryptographische Vorgaben zusammengestellt und in Kap. 6 schließlich Informationen zur Schlüsselverwaltung bereitgestellt.
 
+## 1.2 Einordnung des Dokuments
 
+Das vorliegende Dokument bildet einen Anhang zur Technischen Richtlinie BSI TR-03144 ([TR-03144], die die TR-Konformitätsprüfung und -Zertifizierung von eHealth Karten-Produkten der Kartengeneration G2 im Fokus hat.
 
-## **1.5 Änderungshistorie** 
+Die Technische Richtlinie BSI TR-03144 ([TR-03144]) gliedert sich in das Zertifizierungskonzept für die eHealth-Karten der Kartengeneration G2 ein und ist als nachgelagerte Dokumentation zur
 
+<!-- page: 4 -->
 
-![](markdown/tr/TR-03144v1_1_Anhang/TR-03144v1_1_Anhang.pdf-0006-03.png)
+Technischen Richtlinie BSI TR-03106 „eHealth – Zertifizierungskonzept für Karten der Generation G2“ ([TR-03106]), die eine detaillierte Beschreibung dieses Zertifizierungskonzepts für die G2-Karten beinhaltet, zu betrachten.
 
+Die Technische Richtlinie BSI TR-03144 ([TR-03144]) referenziert weiterhin auf die Technische Richtlinie BSI TR-03143 „eHealth G2-COS Konsistenz-Prüftool“ ([TR-03143]), die das für das G2-Zertifizierungskonzept bzw. für die TR-Konformitätsprüfung von Karten-Produkten nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) erforderliche Konsistenz-Prüftool der gematik spezifiziert sowie die TR-Zertifizierung dieses Konsistenz-Prüftools selbst regelt. Die TR-Zertifizierung eines Karten-Produktes, die Gegenstand der Technischen Richtlinie BSI TR-03144 ([TR-03144] ist, macht von dem nach der Technischen Richtlinie BSI TR-03143 ([TR-03143]) zertifizierten Konsistenz-Prüftool der gematik wesentlich Gebrauch.
 
-**----- Start of picture text -----**<br>
-Version Datum Änderung<br>v0.1 05.06.2014 Erstausgabe<br>v1.0 29.07.2014 Veröffentlichung<br>v1.1 22.05.2015 Einzelne inhaltliche Ergänzungen und Klarstellungen in verschiedenen<br>Kapiteln<br>**----- End of picture text -----**<br>
+## 1.3 Terminologie
 
+Dieser Anhang zur Technischen Richtlinie BSI TR-03144 ([TR-03144]) ist grundsätzlich als normativ anzusehen. Informative Teile werden explizit als solche gekennzeichnet (mit dem Vermerk „informativ“ oder „Hinweis“).
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Ferner orientiert sich dieser Anhang zur Technischen Richtlinie BSI TR-03144 ([TR-03144]) an den dort vereinbarten Begrifflichkeiten und deren Beschreibungen.
 
-6 
+## 1.4 Abkürzungen
 
-BSI TR-03144 Anhang 
+In diesem Anhang zur Technischen Richtlinie BSI TR-03144 ([TR-03144]) sowie in den Dokumenten [TR-03106] und [TR-03143] werden folgende Abkürzungen verwendet:
 
-**Version Datum Änderung** 
+<table><tr><td>A</td><td>Application</td></tr><tr><td>ADF</td><td>Application Dedicated File</td></tr><tr><td>ATR</td><td>Answer To Reset</td></tr><tr><td>BMG</td><td>Bundesministerium für Gesundheit</td></tr><tr><td>BSI</td><td>Bundesamt für Sicherheit in der Informationstechnik</td></tr><tr><td>CC</td><td>Common Criteria</td></tr><tr><td>CMS</td><td>Card Management System</td></tr><tr><td>COS</td><td>Card Operating System</td></tr><tr><td>DF</td><td>Dedicated File</td></tr><tr><td>EF</td><td>Elementary File</td></tr><tr><td>eGK</td><td>elektronische Gesundheitskarte</td></tr><tr><td>FW</td><td>Firmware</td></tr><tr><td>G1</td><td>eHealth Kartengeneration G1</td></tr><tr><td>G2</td><td>eHealth Kartengeneration G2</td></tr><tr><td>G2-COS</td><td>G2 Card Operating System</td></tr><tr><td>gSMC-K</td><td>gerätespezifische Security Module Card Typ K</td></tr></table>
 
-Tabelle 1: Änderungshistorie 
+<!-- page: 5 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>gSMC-KT</td><td>gerätespezifische Security Module Card Typ KT</td></tr><tr><td>HBA</td><td>Heilberufsausweis</td></tr><tr><td>IC</td><td>Integrated Circuit</td></tr><tr><td>PDF</td><td>Portable Document Format</td></tr><tr><td>PGP</td><td>Pretty Good Privacy</td></tr><tr><td>PIN</td><td>Personal Identification Number</td></tr><tr><td>PKI</td><td>Public Key Infrastructure</td></tr><tr><td>PP</td><td>Protection Profile (Common Criteria)</td></tr><tr><td>PT</td><td>Prüftool</td></tr><tr><td>PUK</td><td>Personal Unblocking Key</td></tr><tr><td>QES</td><td>Qualified Electronic Signature</td></tr><tr><td>RSA</td><td>Rivest, Shamir, Adleman</td></tr><tr><td>SAK</td><td>Signaturanwendungskomponente</td></tr><tr><td>SFR</td><td>Security Functional Requirement (Common Criteria)</td></tr><tr><td>SGB</td><td>Sozialgesetzbuch</td></tr><tr><td>SHA</td><td>Secure Hash Algorithm</td></tr><tr><td>SigG</td><td>Signaturgesetz</td></tr><tr><td>SigV</td><td>Signaturverordnung</td></tr><tr><td>SMC-B</td><td>Security Module Card Typ B</td></tr><tr><td>SSCD</td><td>Secure Signature Creation Device</td></tr><tr><td>SSEE</td><td>Sichere Signaturerstellungseinheit</td></tr><tr><td>TI</td><td>Telematikinfrastruktur</td></tr><tr><td>TOE</td><td>Target Of Evaluation (Common Criteria)</td></tr><tr><td>TR</td><td>Technische Richtlinie</td></tr><tr><td>VSDD</td><td>Versichertenstammdatendienst</td></tr><tr><td>XML</td><td>Extensible Markup Language</td></tr><tr><td>ZDA</td><td>Zertifizierungsdiensteanbieter</td></tr></table>
 
-7 
+# 1.5 Änderungshistorie
 
-BSI TR-03144 Anhang 
+<table><tr><td>Version</td><td>Datum</td><td>Änderung</td></tr><tr><td>v0.1</td><td>05.06.2014</td><td>Erstausgabe</td></tr><tr><td>v1.0</td><td>29.07.2014</td><td>Veröffentlichung</td></tr><tr><td>v1.1</td><td>22.05.2015</td><td>Einzelne inhaltliche Ergänzungen und Klarstellungen in verschiedenen Kapiteln</td></tr><tr><td></td><td></td><td></td></tr></table>
 
-## **2 Rollenkonzept** 
+<!-- page: 6 -->
 
-Im Rahmen der TR-Konformitätsprüfung eines Karten-Produktes nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) unter Nutzung des Konsistenz-Prüftools werden grundsätzlich einige Artefakte benötigt, die aus Sicherheitsgründen heraus abzusichern sind. Siehe hierzu die genaueren Ausführungen in Kap. 3. 
+<table><tr><td>Version</td><td>Datum</td><td>Änderung</td></tr><tr><td></td><td></td><td></td></tr></table>
 
-In der nachfolgenden Tabelle 2 werden die für diese Absicherung der Artefakte anfallenden Aufgaben zusammengestellt und genauer beschrieben. 
+Tabelle 1: Änderungshistorie
 
-Notation: Der konkrete Inhalt der Beschreibung „Sicherung der ...“ in der nachstehenden Tabelle 2 wird in den folgenden Kapiteln genauer bestimmt und ausgeführt. 
+<!-- page: 7 -->
 
+# 2 Rollenkonzept
 
-![](markdown/tr/TR-03144v1_1_Anhang/TR-03144v1_1_Anhang.pdf-0008-05.png)
+Im Rahmen der TR-Konformitätsprüfung eines Karten-Produktes nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) unter Nutzung des Konsistenz-Prüftools werden grundsätzlich einige Artefakte benötigt, die aus Sicherheitsgründen heraus abzusichern sind. Siehe hierzu die genaueren Ausführungen in Kap. 3.
 
+In der nachfolgenden Tabelle 2 werden die für diese Absicherung der Artefakte anfallenden Aufgaben zusammengestellt und genauer beschrieben.
 
-**----- Start of picture text -----**<br>
-Aufgabe Aufgabenbeschreibung<br>R_Prüftool-Code Sicherung der Implementierung des Konsistenz-Prüftools.<br>R_Prüftool-Schemata Sicherung der zum Konsistenz-Prüftool zugehörigen XML-Schemata der<br>G2-COS-Spezifikation, der Challenge/Fingerprint-Referenzwert-Paare<br>und der Testberichte.<br>R_Prüftool-Dokumentation Sicherung der zum Konsistenz-Prüftool zugehörigen Dokumentation (Be-<br>nutzerdokumentation usw.).<br>R_Prüftool-Konf-Dateien Sicherung der vom Konsistenz-Prüftool im Rahmen der Überprüfung ei-<br>nes Karten-Produktes benötigten Konfigurationsdateien.<br>Hinweis: Diese gemäß den Vorgaben der Benutzerdokumentation zum<br>Konsistenz-Prüftool codierten Dateien enthalten jeweils eine Signatur<br>bzw. einen Signaturprüfschlüssel (siehe untenstehende Ausführungen in<br>Kap. 3).<br>R_Objektsys-Spezifikation Sicherung der XML-Dateien der Objektsystem-Spezifikationen (XML-<br>Master / XML-Derivat).<br>R_Plattform-Fingerprint Sicherung der Challenge/Fingerprint-Referenzwert-Paare einer Karten-<br>Plattform.<br>R_Testbericht Sicherung des vom Konsistenz-Prüftool ausgegebenen Testberichts.<br>R_Schlüsseltabelle Verwaltung und Sicherung der Schlüsseltabelle mit den Signaturprüf-<br>schlüsseln (siehe Kap. 6).<br>**----- End of picture text -----**<br>
+Notation: Der konkrete Inhalt der Beschreibung „Sicherung der ...“ in der nachstehenden Tabelle 2 wird in den folgenden Kapiteln genauer bestimmt und ausgeführt.
 
+<table><tr><td>Aufgabe</td><td>Aufgabenbeschreibung</td></tr><tr><td>R_Prüftool-Code</td><td>Sicherung der Implementierung des Konsistenz-Prüftools.</td></tr><tr><td>R_Prüftool-Schemata</td><td>Sicherung der zum Konsistenz-Prüftool zugehörigen XML-Schemata der G2-COS-Spezifikation, der Challenge/Fingerprint-Referenzwert-Paare und der Testberichte.</td></tr><tr><td>R_Prüftool-Dokumentation</td><td>Sicherung der zum Konsistenz-Prüftool zugehörigen Dokumentation (Benutzerdokumentation usw.).</td></tr><tr><td>R_Prüftool-Konf-Dateien</td><td>Sicherung der vom Konsistenz-Prüftool im Rahmen der Überprüfung eines Karten-Produktes benötigten Konfigurationsdateien.Hinweis: Diese gemäß den Vorgaben der Benutzerdokumentation zum Konsistenz-Prüftool codierten Dateien enthalten jeweils eine Signatur bzw. einen Signaturprüfschlüssel (siehe untenstehende Ausführungen in Kap. 3).</td></tr><tr><td>R_Objektsys-Spezifikation</td><td>Sicherung der XML-Dateien der Objektsystem-Spezifikationen (XML-Master / XML-Derivat).</td></tr><tr><td>R_Plattform-Fingerprint</td><td>Sicherung der Challenge/Fingerprint-Referenzwert-Paare einer Karten-Plattform.</td></tr><tr><td>R_Testbericht</td><td>Sicherung des vom Konsistenz-Prüftool ausgegebenen Testerichts.</td></tr><tr><td>R_Schlüsselabelle</td><td>Verwaltung und Sicherung der Schlüsselabelle mit den Signaturprüf-schlüsseln (siehe Kap. 6).</td></tr></table>
 
-Tabelle 2: Aufgaben und Aufgabenbeschreibung 
+Tabelle 2: Aufgaben und Aufgabenbeschreibung
 
-In der nachfolgenden Tabelle 3 erfolgt eine Zuordnung der in die TR-Konformitätsprüfung eines Karten-Produktes nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) involvierten Rollen und der in Tabelle 2 definierten Aufgaben. 
+In der nachfolgenden Tabelle 3 erfolgt eine Zuordnung der in die TR-Konformitätsprüfung eines Karten-Produktes nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) involvierten Rollen und der in Tabelle 2 definierten Aufgaben.
 
+<table><tr><td>Rolle</td><td>Aufgaben</td></tr><tr><td>TR-Prüfstelle für Karten-Produkt</td><td>R_Testbericht</td></tr></table>
 
-![](markdown/tr/TR-03144v1_1_Anhang/TR-03144v1_1_Anhang.pdf-0008-08.png)
+<!-- page: 8 -->
 
+<table><tr><td>Rolle</td><td>Aufgaben</td></tr><tr><td>CC-Prüfstelle für Karten-Plattform</td><td>R_Plattform-Fingerprint</td></tr><tr><td>gematik</td><td>R_Prüftool-CodeR_Prüftool-SchemataR_Prüftool-DokumentationR_Prüftool-Konf-DateienR_Objektsys-Spezifikation</td></tr><tr><td>TR-Zertifizierungsstelle (BSI)</td><td>R_Schlüsselabelle</td></tr></table>
 
-**----- Start of picture text -----**<br>
-Rolle Aufgaben<br>TR-Prüfstelle für Karten-Produkt R_Testbericht<br>**----- End of picture text -----**<br>
+Tabelle 3: Zuordnung von Rollen und ihren Aufgaben
 
+<!-- page: 9 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# 3 Artefakte und ihre Sicherung
 
-8 
+In der nachfolgenden Tabelle 4 werden die für die TR-Konformitätsprüfung eines Karten-Produktes nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) für die Nutzung des Konsistenz-Prüftools grundsätzlich benötigten Artefakte zusammengestellt. Für jedes Artefakt werden seine Sicherheitsziele definiert und Informationen zu seiner kryptographischen Sicherung angegeben.
 
-BSI TR-03144 Anhang 
+In den nachfolgenden Ausführungen wird der Begriff „Konfigurationsdatei“ für Dateien verwendet, die zur Übergabe von Signaturen und Signaturprüfschlüsseln an das Konsistenz-Prüftool benutzt werden. Formatierungsvorgaben für solche Konfigurationsdateien sind Gegenstand der zum Konsistenz-Prüftool zugehörigen Benutzerdokumentation.
 
+<table><tr><td>Artefakt</td><td>Sicherheitsziel(e)</td><td>Kryptographische Sicherung</td><td>Art der Signatur</td></tr><tr><td colspan="4">Konsistenz-Prüftool</td></tr><tr><td>Code / Dateien mit den Java-Bibliotheken des Konsistenz-Prüftools (inklusive Java-Laufzeitumgebung)</td><td>Integrität, Authentizität</td><td>Signatur</td><td>äußere technische Signatur</td></tr><tr><td>XML-Schema der G2-COS-Spezifikation (zugehörig zum Konsistenz-Prüftool)</td><td>Integrität, Authentizität</td><td>Signatur</td><td>äußere technische Signatur</td></tr><tr><td>XML-Schema der Challenge/Fingerprint-Referenzwert-Paare (zugehörig zum Konsistenz-Prüftool)</td><td>Integrität, Authentizität</td><td>Signatur</td><td>äußere technische Signature</td></tr><tr><td>XML-Schema der Testberichte (zugehörig zum Konsistenz-Prüftool)</td><td>Integrität, Authentizität</td><td>Signatur</td><td>äußere technische Signatur</td></tr><tr><td>Benutzerdokumentation zum Konsistenz-Prüftool</td><td>Integrität, Authentizität</td><td>Signatur (bei elektronischer Auslieferung)</td><td>äußere technische Signature</td></tr><tr><td>TR-Zertifikat und -Konformitätsreport zum Konsistenz-Prüftool</td><td>Integrität, Authentizität</td><td>---</td><td>---</td></tr><tr><td colspan="4">Inputquellen für das Konsistenz-Prüftool</td></tr><tr><td>Konfigurationsdatei mit der Signatur über das Konsistenz-Prüftool (Code / Dateien mit den Java-Bibliotheken inklusive Java-Laufzeitumgebung)</td><td>Integrität, Authentizität</td><td>---</td><td>---</td></tr><tr><td>Konfigurationsdatei mit der Signatur über das XML-Schema der G2-COS-Spezifikation</td><td>Integrität, Authentizität</td><td>---</td><td>---</td></tr><tr><td>Konfigurationsdatei mit der Signatur über das XML-Schema der Challenge/Fingerprint-Referenzwert-</td><td>Integrität, Authentizität</td><td>---</td><td>---</td></tr></table>
 
-![](markdown/tr/TR-03144v1_1_Anhang/TR-03144v1_1_Anhang.pdf-0009-01.png)
+<!-- page: 10 -->
 
+<table><tr><td>Artefakt</td><td>Sicherheitsziel(e)</td><td>Kryptographische Sicherung</td><td>Art der Signatur</td></tr><tr><td>Paare</td><td></td><td></td><td></td></tr><tr><td>Konfigurationsdatei mit der Signatur über das XML-Schema der Testberichte</td><td>Integrität, Authentizität</td><td>---</td><td>---</td></tr><tr><td>Konfigurationsdatei mit der Signatur über die XML-Datei der Objektsystem-Spezifikation xy (XML-Master / XML-Derivat)(xy = eGK/HBA/SMC-B/gSMC-K/gSMC-KT/...)</td><td>Integrität, Authentizität</td><td>---</td><td>---</td></tr><tr><td>Konfigurationsdatei mit der Signatur über das Challenge/Fingerprint-Referenzwert-Paar der Karten-Plattform</td><td>Integrität, Authentizität</td><td>---</td><td>---</td></tr><tr><td>Konfigurationsdatei mit dem Signaturprüfschlüssel für die Prüfung der Signatur über die XML-Datei der Objektsystem-Spezifikation xy (XML-Master / XML-Derivat)(xy = eGK/HBA/SMC-B/gSMC-K/gSMC-KT/...)</td><td>Integrität, Authentizität</td><td>---</td><td>---</td></tr><tr><td>Konfigurationsdatei mit dem Signaturprüfschlüssel für die Trüfung der Signatur über das Challenge/Fingerprint-Referenzwert-Paar der Karten-Plattform</td><td>Integrität, Authentizität</td><td>---</td><td>---</td></tr><tr><td>XML-Datei der Objektsystem-Spezifikation xy (XML-Master / XML-Derivat)(xy = eGK/HBA/SMC-B/gSMC-K/gSMC-KT/...)</td><td>Integrität, Authentizität</td><td>Signatur</td><td>äußere technische Signatur</td></tr><tr><td>Challenge/Fingerprint-Referenzwert-Paar der Karten-Plattform</td><td>Integrität, Authentizität, Vertraulichkeit</td><td>Signatur, Verschlüsselung</td><td>äußere technische Signatur</td></tr><tr><td colspan="4">Output des Konsistenz-Prüftools</td></tr><tr><td>Testbericht</td><td>Integrität, Authentizität, ggf. Vertraulichkeit</td><td>---</td><td>---</td></tr></table>
 
-**----- Start of picture text -----**<br>
-Rolle Aufgaben<br>CC-Prüfstelle für Karten-Plattform R_Plattform-Fingerprint<br>gematik R_Prüftool-Code<br>R_Prüftool-Schemata<br>R_Prüftool-Dokumentation<br>R_Prüftool-Konf-Dateien<br>R_Objektsys-Spezifikation<br>TR-Zertifizierungsstelle (BSI) R_Schlüsseltabelle<br>**----- End of picture text -----**<br>
+Tabelle 4: Artefakte und ihre Sicherheitsziele
 
+In der nachfolgenden Tabelle 5 werden die für die TR-Konformitätsprüfung eines Karten-Produktes nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) für die Nutzung des Konsistenz-Prüf-
 
-Tabelle 3: Zuordnung von Rollen und ihren Aufgaben 
+<!-- page: 11 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+tools grundsätzlich benötigten Artefakte aus Tabelle 4 genauer betrachtet und für jedes Artefakt geeignete Sicherungsmechanismen technischer und/oder organisatorischer Art angegeben.
 
-9 
+Notation: Für die Bezeichnung von Typen von Signaturschlüsseln und Signaturprüfschlüsseln siehe (Übersichts-) Tabelle 6 in Kap. 4.
 
-BSI TR-03144 Anhang 
+<!-- page: 12 -->
 
-## **3 Artefakte und ihre Sicherung** 
+<table><tr><td>Artefakt</td><td>Technische / Organisatorische Lösung</td><td>Typ des Signaturschlüssels</td><td>Speicherort des Signaturprüfschlüssels(abgesehen von der Schlüsselabelle der TR-Zertifizierungsstelle des BSI, siehe Kap. 6)</td></tr><tr><td colspan="4">Konsistenz-Prüftool</td></tr><tr><td>Code / Dateien mit den Java-Bibliotheken des Konsistenz-Prüftools (inklusive Java-Laufzeitumgebung)</td><td>Äußere technische Signatur über den Code des Konsistenz-Prüftools.Automatische Signaturprüfung im Konsistenz-Prüftool selbst im Rahmen seines Selbsttests.Für die automatische Signaturprüfung ist ein vorhergehender Import der zugehörigen Konfigurationsdatei mit der zu prüfenden Signatur über das Konsistenz-Prüftool in das Konsistenz-Prüftool erforderlich.Zusätzlich kann eine externe Signaturprüfung (ohne Nutzung des Konsistenz-Prüftools) durchgeführt werden.</td><td>S_Prüftool-Code</td><td>P_Prüftool-Code ist im Konsistenz-Prüftool selbst hinterlegt</td></tr><tr><td>XML-Schema der G2-COS-Spezifikation (zugehörig zum Konsistenz-Prüftool)</td><td>Äußere technische Signatur über das XML-Schema.Automatische Signaturprüfung im Konsistenz-Prüftool selbst.Für die automatische Signaturprüfung ist ein vorhergehender Import des XML-Schemas und der zugehörigen Konfigurationsdatei mit der zu prüfenden Signatur über das XML-Schema in das Konsistenz-Prüftool erforderlich.Zusätzlich kann eine externe Signaturprüfung (ohne Nutzung des Konsistenz-Prüftools) durchgeführt werden.</td><td>S_Prüftool-Schema</td><td>P_Prüftool-Schema ist im Konsistenz-Prüftool selbst hinterlegt</td></tr><tr><td>XML-Schema der Challenge/Fingerprint-Referenzwert-Paare (zugehörig zum Konsistenz-Prüftool)</td><td>Äußere technische Signatur über das XML-Schema.Automatische Signaturprüfung im Konsistenz-Prüftool selbst.Für die automatische Signaturprüfung ist ein vorhergehender Import des XML-Schemas und der zugehörigen Konfigurationsdatei mit der zu prüfenden Signatur über das XML-</td><td>S_Prüftool-Schema</td><td>P_Prüftool-Schema ist im Konsistenz-Prüftool selbst hinterlegt</td></tr></table>
 
-In der nachfolgenden Tabelle 4 werden die für die TR-Konformitätsprüfung eines Karten-Produktes nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) für die Nutzung des Konsistenz-Prüftools grundsätzlich benötigten Artefakte zusammengestellt. Für jedes Artefakt werden seine Sicherheitsziele definiert und Informationen zu seiner kryptographischen Sicherung angegeben. 
+<!-- page: 13 -->
 
-In den nachfolgenden Ausführungen wird der Begriff „Konfigurationsdatei“ für Dateien verwendet, die zur Übergabe von Signaturen und Signaturprüfschlüsseln an das Konsistenz-Prüftool benutzt werden. Formatierungsvorgaben für solche Konfigurationsdateien sind Gegenstand der zum Konsistenz-Prüftool zugehörigen Benutzerdokumentation. 
+<table><tr><td>Artefakt</td><td>Technische / Organisatorische Lösung</td><td>Typ des Signatur-schlüssels</td><td>Speicherort des Signaturprüf-schlüssels(abgesehen von der Schlüsseltabelle der TR-Zertifizierungsstelle des BSI, sie-he Kap. 6)</td></tr><tr><td></td><td>Schema in das Konsistenz-Prüftool erforderlich.Zusätzlich kann eine externe Signaturprüfung (ohne Nutzung des Konsistenz-Prüftools) durchgeführt werden.</td><td></td><td></td></tr><tr><td>XML-Schema der Testberichte(zugehörig zum Konsistenz-Prüftool)</td><td>Äußere technische Signatur über das XML-Schema.Automatische Signaturprüfung im Konsistenz-Prüftool selbst.Für die automatische Signaturprüfung ist ein vorhergehender Import des XML-Schemas und der zugehörigen Konfigurationsdatei mit der zu prüfenden Signatur über das XML-Schema in das Konsistenz-Prüftool erforderlich.Zusätzlich kann eine externe Signaturprüfung (ohne Nutzung des Konsistenz-Prüftools) durchgeführt werden.</td><td>S_Prüftool-Schema</td><td>P_Prüftool-Schema ist im Konsistenz-Prüftool selbst hinterlegt</td></tr><tr><td>Benutzerdokumentation zum Konsistenz-Prüftool</td><td>Integre/authentische Auslieferung der Dokumentation durch die gematik in Papierform oder in elektronischer Form.Äußere Signatur über die Dokumentation im Falle einer elektronischen Auslieferung.</td><td>(S_Prüftool-Dok)</td><td>---</td></tr><tr><td>TR-Zertifikat und -Konformitätsreport zum Konsistenz-Prüftool</td><td>Bezug von den Webseiten des BSI oder sonstige integre/authentische Auslieferung einer Kopie des Originals.</td><td>---</td><td>---</td></tr><tr><td colspan="4">Inputquellen für das Konsistenz-Prüftool</td></tr><tr><td>Konfigurationsdatei mit der Signatur über das Konsistenz-Prüftool (Code / Dateien mit den Java-Bibliotheken inklusive Java-Laufzeitumge-</td><td>Im Konsistenz-Prüftool erfolgt unter Verwendung des im Konsistenz-Prüftool hinterlegten Signaturprüf-schlüssels P_Prüftool-Code eine Prüfung der in der Konfigurations-datei enthaltenen Signatur über das</td><td>---</td><td>---</td></tr></table>
 
+<!-- page: 14 -->
 
-![](markdown/tr/TR-03144v1_1_Anhang/TR-03144v1_1_Anhang.pdf-0010-04.png)
+<table><tr><td>Artefakt</td><td>Technische / Organisatorische Lösung</td><td>Typ des Signatur-schlüssels</td><td>Speicherort des Signaturprüf-schlüssels(abgesehen von der Schlüsseltabelle der TR-Zertifizierungsstelle des BSI, sie-he Kap. 6)</td></tr><tr><td>bung)</td><td>Konsistenz-Prüftool.Für die Signaturprüfung ist ein vorhergehender Import der Konfigurationsdatei in das Konsistenz-Prüftool erforderlich.Auf eine kryptographische Sicherung der Konfigurationsdatei selbst kann verzichtet werden.</td><td></td><td></td></tr><tr><td>Konfigurationsdatei mit der Signatur über das XML-Schema der G2-COS-Spezifikation</td><td>Im Konsistenz-Prüftool erfolgt unter Verwendung des im Konsistenz-Prüftool hinterlegten Signaturprüf-schlüssels P_Prüftool-Schema eine Prüfung der in der Konfigurations-datei enthaltenen Signatur über das XML-Schema.Für die Signaturprüfung ist ein vorhergehender Import der Konfigura-tionsdatei in das Konsistenz-Prüftool erforderlich.Auf eine kryptographische Siche-rung der Konfigurationsdatei selbst kann verzichtet werden.</td><td>---</td><td>---</td></tr><tr><td>Konfigurationsdatei mit der Signatur über das XML-Schema der Challenge/Fingerprint-Referenzwert-Paare</td><td>Im Konsistenz-Prüftool erfolgt unter Verwendung des im Konsistenz-Prüftool hinterlegten Signaturprüf-schlüssels P_Prüftool-Schema eine Prüfung der in der Konfigurations-datei enthaltenen Signatur über das XML-Schema.Für die Signaturprüfung ist ein vor-hergehender Import der Konfigura-tionsdatei in das Konsistenz-Prüftool erforderlich.Auf eine kryptographische Siche-rung der Konfigurationsdatei selbst kann verzichtet werden.</td><td>---</td><td>---</td></tr><tr><td>Konfigurationsdatei mit der Signatur über das XML-Schema der Test-berichte</td><td>Im Konsistenz-Prüftool erfolgt unter Verwendung des im Konsistenz-Prüftool hinterlegten Signaturprüf-schlüssels P_Prüftool-Schema eine Prüfung der in der Konfigurations-</td><td>---</td><td>---</td></tr></table>
 
+<!-- page: 15 -->
 
-**----- Start of picture text -----**<br>
-Artefakt Sicherheitsziel(e) Kryptographische  Art der Signatur<br>Sicherung<br>Konsistenz-Prüftool<br>Code / Dateien mit den Java-Bibliothe- Integrität, Signatur  äußere technische<br>ken des Konsistenz-Prüftools (inklusive  Authentizität Signatur<br>Java-Laufzeitumgebung)<br>XML-Schema der G2-COS-Spezifikati- Integrität, Signatur äußere technische<br>on Authentizität Signatur<br>(zugehörig zum Konsistenz-Prüftool)<br>XML-Schema der Challenge/Finger- Integrität, Signatur äußere technische<br>print-Referenzwert-Paare Authentizität Signatur<br>(zugehörig zum Konsistenz-Prüftool)<br>XML-Schema der Testberichte Integrität, Signatur äußere technische<br>(zugehörig zum Konsistenz-Prüftool) Authentizität Signatur<br>Benutzerdokumentation zum Konsis- Integrität, Signatur (bei elek- äußere technische<br>tenz-Prüftool Authentizität tronischer Aus- Signatur<br>lieferung)<br>--- ---<br>TR-Zertifikat und -Konformitätsreport  Integrität,<br>zum Konsistenz-Prüftool Authentizität<br>Inputquellen für das Konsistenz-Prüftool<br>--- ---<br>Konfigurationsdatei mit der Signatur  Integrität,<br>über das Konsistenz-Prüftool (Code /  Authentizität<br>Dateien mit den Java-Bibliotheken in-<br>klusive Java-Laufzeitumgebung)<br>--- ---<br>Konfigurationsdatei mit der Signatur  Integrität,<br>über das XML-Schema der G2-COS- Authentizität<br>Spezifikation<br>--- ---<br>Konfigurationsdatei mit der Signatur  Integrität,<br>über das XML-Schema der  Authentizität<br>Challenge/Fingerprint-Referenzwert-<br>**----- End of picture text -----**<br>
+<table><tr><td>Artefakt</td><td>Technische / Organisatorische Lösung</td><td>Typ des Signatur-schlüssels</td><td>Speicherort des Signaturprüf-schlüssels(abgesehen von der Schlüsselabelle der TR-Zertifizierungsstelle des BSI, sie-he Kap. 6)</td></tr><tr><td></td><td>datei enthaltenen Signatur über das XML-Schema.Für die Signaturprüfung ist ein vorhergehender Import der Konfigurationsdatei in das Konsistenz-Prüftool erforderlich.Auf eine kryptographische Sicherung der Konfigurationsdatei selbst kann verzichtet werden.</td><td></td><td></td></tr><tr><td>Konfigurationsdatei mit der Signatur über die XML-Datei der Objekt-system-Spezifikation xy (XML-Master / XML-Derivat)(xy = eGK/HBA/SMC-B/gSMC-K/gSMC-KT/...)</td><td>Im Konsistenz-Prüftool erfolgt unter Verwendung des in das Konsistenz-Prüftool importierten Signaturprüf-schlüssels P_Objektsys-Spez (Import mittels seiner zugehörigen Konfigurationsdatei, siehe unten) eine Prüfung der in der Konfigurations-datei enthaltenen Signatur über die XML-Datei der Objektsystem-Spezifikation xy.Für die Signaturprüfung ist ein vorhergehender Import der Konfigurationsdatei in das Konsistenz-Prüftool erforderlich.Auf eine kryptographische Sicherung der Konfigurationsdatei selbst kann verzichtet werden.</td><td>---</td><td>---</td></tr><tr><td>Konfigurationsdatei mit der Signatur über das Challenge/Fingerprint-Referenzwert-Paar der Karten-Plattform</td><td>Im Konsistenz-Prüftool erfolgt unter Verwendung des in das Konsistenz-Prüftool importierten Signaturprüf-schlüssels P_Plattform-FP (Import mittels seiner zugehörigen Konfigu-rationsdatei, siehe unten) eine Prü-fung der in der Konfigurationsdatei enthaltenen Signatur über das Chal-lenge/Fingerprint-Referenzwert-Paar.Für die Signaturprüfung ist ein vor-hergehender Import der Konfigura-tionsdatei in das Konsistenz-Prüftool erforderlich.Auf eine kryptographische Siche-rung der Konfigurationsdatei selbst</td><td>---</td><td>---</td></tr></table>
 
+<!-- page: 16 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Artefakt</td><td>Technische / Organisatorische Lösung</td><td>Typ des Signatur-schlüssels</td><td>Speicherort des Signaturprüf-schlüssels(abgesehen von der Schlüsseltabelle der TR-Zertifizierungsstelle des BSI, sie-he Kap. 6)</td></tr><tr><td></td><td>kann verzichtet werden.</td><td></td><td></td></tr><tr><td>Konfigurationsdatei mit dem Signaturprüf-schlüssel für die Prüfung der Signatur über die XML-Datei der Objektsystem-Spezifikation xy (XML-Master / XML-Derivat)(xy = eGK/HBA/SMC-B/gSMC-K/gSMC-KT/...)</td><td>Außerhalb des Konsistenz-Prüftools erfolgt eine Überprüfung der Integrität/Authentizität der Konfigurationsdatei bzw. des darin enthaltenen Signaturprüfschlüssels P_Objektsys-Spez gegen die mit S_Schlüsselablele signierte Schlüsselabelle von Signaturprüfschlüsseln (siehe Kap. 6).Auf eine kryptographische Sicherung der Konfigurationsdatei selbst kann verzichtet werden.Es erfolgt ein Import der Konfigurationsdatei in das Konsistenz-Prüftool, damit der enthaltene Signaturprüfschlüssel P_Objektsys-Spez im Konsistenz-Prüftool zur weiteren Verwendung zur Verfügung steht.</td><td>---</td><td>---</td></tr><tr><td>Konfigurationsdatei mit dem Signaturprüfschlüssel für die Prüfung der Signatur über das Challenge/Fingerprint-Referenzwert-Paar der Karten-Plattform</td><td>Außerhalb des Konsistenz-Prüftools erfolgt eine Überprüfung der Integrität/Authentizität der Konfigurationsdatei bzw. des darin enthaltenen Signaturprüfschlüssels P_Plattform-FP gegen die mit S_Schlüsselable signierte Schlüsselabelle von Signaturprüfschlüsseln (siehe Kap. 6).Auf eine kryptographische Sicherung der Konfigurationsdatei selbst kann verzichtet werden.Es erfolgt ein Import der Konfigurationsdatei in das Konsistenz-Prüftool, damit der enthaltene Signaturprüfschlüssel P_Plattform-FP im Konsistenz-Prüftool zur weiteren Verwendung zur Verfügung steht.</td><td>---</td><td>---</td></tr><tr><td>XML-Datei der Objekt-system-Spezifikation xy (XML-Master / XML-Derivat)</td><td>Äußere Signatur der XML-Datei.Im Konsistenz-Prüftool erfolgt unter Verwendung des Signaturprüf-</td><td>S_Objektsys-Spez</td><td>Konfigurationsdatei mit dem Signaturprüfschlüssel P_Objektsys-Spez</td></tr></table>
 
-10 
+<!-- page: 17 -->
 
-BSI TR-03144 Anhang 
+<table><tr><td>Artefakt</td><td>Technische / Organisatorische Lösung</td><td>Typ des Signaturschlüssels</td><td>Speicherort des Signaturprüfschlüssels(abgesehen von der Schlüsselabelle der TR-Zertifizierungsstelle des BSI, siehe Kap. 6)</td></tr><tr><td>(xy = eGK/HBA/SMC-B/gSMC-K/gSMC-KT/...)</td><td>schlüssels P_Objektsys-Spez eine Prüfung der Signatur über die XML-Datei der Objektsystem-Spezifikation xy.Für die Signaturprüfung ist ein vorhergehender Import der zugehörigen Konfigurationsdatei mit dem Signaturprüfschlüssel P_Objektsys-Spez in das Konsistenz-Prüftool erforderlich.</td><td></td><td></td></tr><tr><td>Challenge/Fingerprint-Referenzwert-Paar der Karten-Platt-form</td><td>Die vertrauliche Übermittlung des signierten Challenge/Fingerprint-Referenzwert-Paars vom Hersteller der dem Karten-Produkt unterliegen-den Karten-Plattform an die TR-Prüfstelle für das betreffende Karten-Produkt erfolgt verschlüsselt. Das erforderliche Schlüsselmaterial zur Verschlüsselung des Datenaus-tausches ist vorab gesichert zwischen dem Hersteller der Karten-Plattform und der TR-Prüfstelle für das Karten-Produkt auszutauschen.Für den Hersteller der Karten-Platt-form und die TR-Prüfstelle für das Karten-Produkt wird von einer aus-reichend gesicherten Umgebung ausgegangen, so dass ein dort im Klartext vorliegendes Challenge/Fingerprint-Referenzwert-Paar aus-reichend gesichert behandelt wird.Hinweis: Das Konsistenz-Prüftool benötigt für die Weiterverwendung des Challenge/Fingerprint-Refe-renzwert-Paars dieses im Klartext, da das Konsistenz-Prüftool selbst keine Entschlüsselungsfunktion be-reitstellt.Äußere Signatur des Challenge/Fingerprint-Referenzwert-Paars.Im Konsistenz-Prüftool erfolgt unter Verwendung des Signaturprüf-schlüssels P_Plattform-FP eine Prü-</td><td>S_Plattform-FP</td><td>Konfigurationsdatei mit dem Signatur-prüfschlüssel P_Platt-form-FP</td></tr></table>
 
+<!-- page: 18 -->
 
-![](markdown/tr/TR-03144v1_1_Anhang/TR-03144v1_1_Anhang.pdf-0011-01.png)
+<table><tr><td>Artefakt</td><td>Technische / Organisatorische Lösung</td><td>Typ des Signatur-schlüssels</td><td>Speicherort des Signaturprüf-schlüssels(abgesehen von der Schlüsseltabelle der TR-Zertifizierungsstelle des BSI, sie-he Kap. 6)</td></tr><tr><td></td><td>fung der Signatur über das Challenge/Fingerprint-Referenzwert-Paar.Für die Signaturprüfung ist ein vorhergehender Import der zugehörigen Konfigurationsdatei mit dem Signaturprüfschlüssel P_Plattform-FP in das Konsistenz-Prüftool erforderlich.</td><td></td><td></td></tr><tr><td colspan="4">Output des Konsistenz-Prüftools</td></tr><tr><td>Testbericht</td><td>Es wird auf eine kryptographische Sicherung durch das Konsistenz-Prüftool selbst verzichtet.Es steht der TR-Prüfstelle für das betreffende Karten-Produkt aber frei, zusätzlich selbst eine kryptographische Sicherung an den Testbericht (z.B. in Form einer Signatur und/oder Verschlüsselung) anzubringen. In diesem Fall obliegt es der TR-Prüfstelle, zugehöriges Schlüsselmaterial (z.B. für die Prüfung der Signatur und/oder die Entschlüsselung) gesichert mit der den Testbericht nutzenden Stelle auszutauschen.Der vom Konsistenz-Prüftool ausgegebene Testbericht wird dem TR-Prüfbericht der TR-Prüfstelle für das betreffende Karten-Produkt beigefügt. Dieser TR-Prüfbericht wird insgesamt von der TR-Prüfstelle in Papierform unterschrieben und der TR-Zertifizierungsstelle des BSI übermittelt.</td><td>---</td><td>---</td></tr></table>
 
+Tabelle 5: Artefakte und ihre Sicherungsmechanismen
 
-**----- Start of picture text -----**<br>
-Artefakt Sicherheitsziel(e) Kryptographische  Art der Signatur<br>Sicherung<br>Paare<br>--- ---<br>Konfigurationsdatei mit der Signatur  Integrität,<br>über das XML-Schema der Testberichte Authentizität<br>--- ---<br>Konfigurationsdatei mit der Signatur  Integrität,<br>über die XML-Datei der Objektsystem- Authentizität<br>Spezifikation xy (XML-Master / XML-<br>Derivat)<br>(xy = eGK/HBA/SMC-B/gSMC-K/<br>gSMC-KT/...)<br>--- ---<br>Konfigurationsdatei mit der Signatur  Integrität,<br>über das Challenge/Fingerprint- Authentizität<br>Referenzwert-Paar der Karten-Plattform<br>--- ---<br>Konfigurationsdatei mit dem Signatur- Integrität,<br>prüfschlüssel für die Prüfung der Signa- Authentizität<br>tur über die XML-Datei der Objektsys-<br>tem-Spezifikation xy (XML-Master /<br>XML-Derivat)<br>(xy = eGK/HBA/SMC-B/gSMC-K/<br>gSMC-KT/...)<br>--- ---<br>Konfigurationsdatei mit dem Signatur- Integrität,<br>prüfschlüssel für die Prüfung der Signa- Authentizität<br>tur über das Challenge/<br>Fingerprint-Referenzwert-Paar der Kar-<br>ten-Plattform<br>XML-Datei der Objektsystem-Spezifi- Integrität, Signatur äußere technische<br>kation xy (XML-Master / XML-Deri- Authentizität Signatur<br>vat)<br>(xy = eGK/HBA/SMC-B/gSMC-K/<br>gSMC-KT/...)<br>Challenge/Fingerprint-Referenzwert- Integrität, Signatur, äußere technische<br>Paar der Karten-Plattform Authentizität, Verschlüsselung Signatur<br>Vertraulichkeit<br>Output des Konsistenz-Prüftools<br>Testbericht Integrität, --- ---<br>Authentizität,<br>ggf. Vertraulichkeit<br>**----- End of picture text -----**<br>
+<!-- page: 19 -->
 
+## Hinweis:
 
-Tabelle 4: Artefakte und ihre Sicherheitsziele 
+Die Signaturen über die XML-Schemata für die G2-COS-Spezifikation, Challenge/Fingerprint-Referenzwert-Paare und Testberichte sowie die Signaturen über die XML-Dateien der Objekt-system-Spezifikationen (XML-Master / XML-Derivat) sind nicht Bestandteil der zuvor genannten XML-Strukturen. Diese Signaturen werden jeweils als äußere Signaturen an die XML-Schemata bzw. XML-Dateien angebracht. Hintergrund hierfür ist, dass XML-Signaturen für XML-Schemata nach dem standardisierten XML-Signatur-Verfahren nicht möglich sind. Um eine einheitliche Implementierung der Signaturprüfung im Konsistenz-Prüftool zu erreichen, wird auch für XML-Dateien entsprechend mit einer äußeren Signatur gearbeitet. Weiterer Vorteil äußerer Signaturen im vorliegenden Fall ist die größere Flexibilität bzgl. der Auswahl kryptographischer Verfahren.
 
-In der nachfolgenden Tabelle 5 werden die für die TR-Konformitätsprüfung eines Karten-Produktes nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) für die Nutzung des Konsistenz-Prüf- 
+<!-- page: 20 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# 4 Übersicht über die Signaturschlüsselpaare
 
-11 
+In der nachfolgenden Tabelle 6 wird eine Übersicht über die benötigten Typen von Signaturschlüsselpaaren (bzw. Signaturschlüsseln und zugehörigen Signaturprüfschlüsseln), deren Verwendungszweck und deren Inhaber bzw. Nutzer gegeben. Siehe hierzu auch Kap. 3.
 
-BSI TR-03144 Anhang 
+Notation: In der letzten Tabellenspalte werden nur diejenigen Stellen benannt, die mindestens den betreffenden Signaturprüfschlüssel (direkt oder indirekt, z.B. bei Nutzung des Konsistenz-Prüftools) verwenden.
 
-tools grundsätzlich benötigten Artefakte aus Tabelle 4 genauer betrachtet und für jedes Artefakt geeignete Sicherungsmechanismen technischer und/oder organisatorischer Art angegeben. 
+<table><tr><td>Signaturschlüsselpaar(Signaturschlüssel / Signaturprüfschlüssel)</td><td>Verwendungszweck des Signaturschlüssels</td><td>Generierende Stelle / Inhaber des Signaturschlüsselpaars</td><td>Verwendende Stelle des Signaturprüfschlüssels</td></tr><tr><td>S_Prüftool-Code / P_Prüftool-Code</td><td>Signatur über die Implementierung des Konsistenz-Prüftools</td><td>gematik</td><td>TR-Zertifizierungsstelle (BSI)TR-Prüfstellen für Karten-ProdukteHinweis:Der Signaturprüfschlüssel P_Prüftool-Code ist im Konsistenz-Prüftool enthalten.</td></tr><tr><td>S_Prüftool-Schema / P_Prüftool-Schema</td><td>Signatur über die zum Konsistenz-Prüftool zugehörigen XML-Schemata der G2-COS-Spezifikation, der Challenge/Fingerprint-Referenzwert-Paare und der Testberichte</td><td>gematik</td><td>TR-Zertifizierungsstelle (BSI)TR-Prüfstellen für Karten-ProdukteHinweis:Der Signaturprüfschlüssel P_Prüftool-Schema ist im Konsistenz-Prüftool enthalten.</td></tr><tr><td>S_Prüftool-Dok /P_Prüftool-Dok</td><td>Signatur der Benutzerdokumentation zum Konsistenz-Prüftool (sofern elektronisch Auslieferung vorgesehen)</td><td>gematik</td><td>TR-Zertifizierungsstelle (BSI)TR-Prüfstellen für Karten-Produkte</td></tr><tr><td>S_Objektsys-Spez /P_Objektsys-Spez</td><td>Signatur über die XML-Dateien der Objektsystem-Spezifikationen (XML-Master / XML-Derivat)</td><td>gematik</td><td>TR-Zertifizierungsstelle (BSI)TR-Prüfstellen für Karten-ProdukteHinweis:Der Signaturprüfschlüssel P_Objektsys-Spez ist in der zur Objektsystem-Spezifikation zugehörigen Konfigurationsdatei für das</td></tr></table>
 
-Notation: Für die Bezeichnung von Typen von Signaturschlüsseln und Signaturprüfschlüsseln siehe (Übersichts-) Tabelle 6 in Kap. 4. 
+<!-- page: 21 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Signaturschlüsselpaar(Signaturschlüssel / Signaturprüfschlüssel)</td><td>Verwendungszweck des Signaturschlüssels</td><td>Generierende Stelle / Inhaber des Signaturschlüsselpaars</td><td>Verwendende Stelle des Signaturprüfschlüssels</td></tr><tr><td></td><td></td><td></td><td>Konsistenz-Prüftool enthalten.</td></tr><tr><td>S_Plattform-FP / P_Plattform-FP</td><td>Signatur über das Challenge/Fingerprint-Referenzwert-Paar einer Karten-Plattform</td><td>CC-Prüfstelle der (dem betreffenden Karten-Produkt unterliegenden) Karten-Plattform</td><td>TR-Zertifizierungsstelle (BSI)TR-Prüfstellen für Karten-Produkte, die auf der betreffenden Karten-Plattform aufsetzengematik(zur Verwendung im Rahmen von weiteren Prüf-oder Zulassungsprozessen/-verfahren für Karten-Plattformen und Karten-Produkte, die außerhalb der TR-Konformitätsprüfung von Karten-Produkten nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) liegen)Hinweis:Der Signaturprüfschlüssel P_Plattform-FP ist in der zum Challenge/Fingerprint-Referenzwert-Paar zugehörigen Konfigurationsdatei für das Konsistenz-Prüftool enthalten.</td></tr><tr><td>S_Schlüsselabelle / P_Schlüsselabelle</td><td>Signatur über die Schlüssel-tabelle mit den Signatur-prüfschlüsseln</td><td>TR-Zertifizierungsstelle (BSI)</td><td>gematikTR-Prüfstellen für Kar-ten-Produkte</td></tr></table>
 
-12 
+Tabelle 6: Übersicht der Signaturschlüsselpaare
 
-BSI TR-03144 Anhang 
+Es besteht die Möglichkeit, die Signaturschlüsselpaare
 
+• (S_Prüftool-Code, P_Prüftool-Code),
 
-![](markdown/tr/TR-03144v1_1_Anhang/TR-03144v1_1_Anhang.pdf-0013-01.png)
+• (S_Prüftool-Schema, P_Prüftool-Schema),
 
+• (S_Prüftool-Dok, P_Prüftool-Dok) und
 
-**----- Start of picture text -----**<br>
-Artefakt Technische / Organisatorische Lö- Typ des Signatur- Speicherort des Si-<br>sung schlüssels gnaturprüf-<br>schlüssels<br>(abgesehen von der Schlüs-<br>seltabelle der TR-Zertifi-<br>zierungsstelle des BSI, sie-<br>he Kap. 6)<br>Konsistenz-Prüftool<br>Code / Dateien mit den  Äußere technische Signatur über den  S_Prüftool-Code P_Prüftool-Code ist<br>Java-Bibliotheken des  Code des Konsistenz-Prüftools. im Konsistenz-<br>Konsistenz-Prüftools  Prüftool selbst hinter-<br>Automatische Signaturprüfung im<br>(inklusive Java-Lauf- legt<br>Konsistenz-Prüftool selbst im Rah-<br>zeitumgebung)<br>men seines Selbsttests.<br>Für die automatische Signaturprü-<br>fung ist ein vorhergehender Import<br>der zugehörigen Konfigurationsdatei<br>mit der zu prüfenden Signatur über<br>das Konsistenz-Prüftool in das Kon-<br>sistenz-Prüftool erforderlich.<br>Zusätzlich kann eine externe Signa-<br>turprüfung (ohne Nutzung des Kon-<br>sistenz-Prüftools) durchgeführt wer-<br>den.<br>XML-Schema der G2- Äußere technische Signatur über das  S_Prüftool-Schema P_Prüftool-Schema<br>COS-Spezifikation XML-Schema. ist im Konsistenz-<br>(zugehörig zum Konsis- Automatische Signaturprüfung im  Prüftool selbst hinter-<br>tenz-Prüftool) Konsistenz-Prüftool selbst. legt<br>Für die automatische Signaturprü-<br>fung ist ein vorhergehender Import<br>des XML-Schemas und der zugehö-<br>rigen Konfigurationsdatei mit der zu<br>prüfenden Signatur über das XML-<br>Schema in das Konsistenz-Prüftool<br>erforderlich.<br>Zusätzlich kann eine externe Signa-<br>turprüfung (ohne Nutzung des Kon-<br>sistenz-Prüftools) durchgeführt wer-<br>den.<br>XML-Schema der Chal- Äußere technische Signatur über das  S_Prüftool-Schema P_Prüftool-Schema<br>lenge/Fingerprint- XML-Schema. ist im Konsistenz-<br>Referenzwert-Paare Prüftool selbst hinter-<br>Automatische Signaturprüfung im<br>(zugehörig zum Konsis- Konsistenz-Prüftool selbst. legt<br>tenz-Prüftool)<br>Für die automatische Signaturprü-<br>fung ist ein vorhergehender Import<br>des XML-Schemas und der zugehö-<br>rigen Konfigurationsdatei mit der zu<br>prüfenden Signatur über das XML-<br>**----- End of picture text -----**<br>
+• (S_Objektsys-Spez, P_Objektsys-Spez)
 
+zusammenzufassen, also durch ein einziges Schlüsselpaar zu repräsentieren.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Für die sichere (d.h. integre und authentische) Auslieferung der Signaturprüfschlüssel ist der jeweilige Inhaber des zugehörigen Signaturschlüsselpaars verantwortlich.
 
-13 
+<!-- page: 22 -->
 
-BSI TR-03144 Anhang 
+# 5 Kryptographische Vorgaben
 
+Für die in Kap. 3 genannten Signaturen soll RSA mit einer Schlüssellänge von mindestens 2048 Bit mit SHA-256 (mit einem ausreichend sicheren Signatur-/Paddingverfahren) verwendet werden.
 
-![](markdown/tr/TR-03144v1_1_Anhang/TR-03144v1_1_Anhang.pdf-0014-01.png)
+Für die Erzeugung von Signaturen (siehe Kap. 3) soll (zunächst) eine PGP-Implementierung, die konform zur standardisierten Version OpenPGP gemäß [RFC 4880] ist, eingesetzt werden.
 
+Die Generierung der Signaturschlüsselpaare soll ebenfalls durch eine solche PGP-Implementierung erfolgen. Die PGP-Signaturschlüsselpaare werden dabei in einem zu [RFC 4880] konformen PGP-Format angelegt; das Feld userID ist dabei mit dem Namen der Organisation, der der Inhaber des Signaturschlüsselpaars angehört, zu füllen. Für weitere Details hierzu sei auf die Benutzerdokumentation zum Konsistenz-Prüftool verwiesen.
 
-**----- Start of picture text -----**<br>
-Artefakt Technische / Organisatorische Lö- Typ des Signatur- Speicherort des Si-<br>sung schlüssels gnaturprüf-<br>schlüssels<br>(abgesehen von der Schlüs-<br>seltabelle der TR-Zertifi-<br>zierungsstelle des BSI, sie-<br>he Kap. 6)<br>Schema in das Konsistenz-Prüftool<br>erforderlich.<br>Zusätzlich kann eine externe Signa-<br>turprüfung (ohne Nutzung des Kon-<br>sistenz-Prüftools) durchgeführt wer-<br>den.<br>XML-Schema der Test- Äußere technische Signatur über das  S_Prüftool-Schema P_Prüftool-Schema<br>berichte XML-Schema. ist im Konsistenz-<br>(zugehörig zum Konsis- Automatische Signaturprüfung im  Prüftool selbst hinter-<br>tenz-Prüftool) Konsistenz-Prüftool selbst. legt<br>Für die automatische Signaturprü-<br>fung ist ein vorhergehender Import<br>des XML-Schemas und der zugehö-<br>rigen Konfigurationsdatei mit der zu<br>prüfenden Signatur über das XML-<br>Schema in das Konsistenz-Prüftool<br>erforderlich.<br>Zusätzlich kann eine externe Signa-<br>turprüfung (ohne Nutzung des Kon-<br>sistenz-Prüftools) durchgeführt wer-<br>den.<br>Benutzerdokumentation  Integre/authentische Auslieferung  (S_Prüftool-Dok) ---<br>zum Konsistenz- der Dokumentation durch die gema-<br>Prüftool tik in Papierform oder in elektroni-<br>scher Form.<br>Äußere Signatur über die Dokumen-<br>tation im Falle einer elektronischen<br>Auslieferung.<br>TR-Zertifikat und -Kon- Bezug von den Webseiten des BSI  --- ---<br>formitätsreport zum  oder sonstige integre/authentische<br>Konsistenz- Auslieferung einer Kopie des Origi-<br>Prüftool nals.<br>Inputquellen für das Konsistenz-Prüftool<br>--- ---<br>Konfigurationsdatei mit  Im Konsistenz-Prüftool erfolgt unter<br>der Signatur über das  Verwendung des im Konsistenz-<br>Konsistenz-Prüftool  Prüftool hinterlegten Signaturprüf-<br>(Code / Dateien mit den  schlüssels P_Prüftool-Code eine<br>Java-Bibliotheken inklu- Prüfung der in der Konfigurations-<br>sive Java-Laufzeitumge- datei enthaltenen Signatur über das<br>**----- End of picture text -----**<br>
+Die für die Generierung eines Signaturschlüsselpaars (und für die Erzeugung von Signaturen) eingesetzte PGP-Implementierung soll weiterhin für den Signaturprüfschlüssel die Erstellung und Ausgabe eines PGP-Fingerprints ermöglichen, der in der Schlüsseltabelle mit den Signaturprüfschlüsseln (siehe Kap. 6) hinterlegt wird.
 
+## Hinweis:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Zukünftig ist vorgesehen, die PGP-Lösung durch eine andere, PKI-basierte Lösung, die sich an den Vorgaben der Technischen Richtlinie BSI TR-03116-1 ([TR-03116-1]) orientiert, zu ersetzen.
 
-14 
+<!-- page: 23 -->
 
-BSI TR-03144 Anhang 
+# 6 Schlüsselverwaltung
 
+Zwecks Schlüsselverwaltung wird eine Schlüsselabelle mit den im Rahmen von TR-Konformitätsprüfungen von Karten-Produkten nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) verwendeten Signaturprüfschlüsseln (siehe auch Kap. 4) aufgesetzt und verwaltet.
 
-![](markdown/tr/TR-03144v1_1_Anhang/TR-03144v1_1_Anhang.pdf-0015-01.png)
+Die Schlüsselabelle liefert eine Übersicht über die verwendeten Signaturprüfschlüssel und stellt für jeden eingetragenen Signaturprüfschlüssel folgende Informationen bereit:
 
+- Name und Anschrift der Stelle, der der Inhaber des zugehörigen Signaturschlüsselpaars angehört.
 
-**----- Start of picture text -----**<br>
-Artefakt Technische / Organisatorische Lö- Typ des Signatur- Speicherort des Si-<br>sung schlüssels gnaturprüf-<br>schlüssels<br>(abgesehen von der Schlüs-<br>seltabelle der TR-Zertifi-<br>zierungsstelle des BSI, sie-<br>he Kap. 6)<br>bung) Konsistenz-Prüftool.<br>Für die Signaturprüfung ist ein vor-<br>hergehender Import der Konfigura-<br>tionsdatei in das Konsistenz-Prüftool<br>erforderlich.<br>Auf eine kryptographische Siche-<br>rung der Konfigurationsdatei selbst<br>kann verzichtet werden.<br>--- ---<br>Konfigurationsdatei mit  Im Konsistenz-Prüftool erfolgt unter<br>der Signatur über das  Verwendung des im Konsistenz-<br>XML-Schema der G2- Prüftool hinterlegten Signaturprüf-<br>COS-Spezifikation schlüssels P_Prüftool-Schema eine<br>Prüfung der in der Konfigurations-<br>datei enthaltenen Signatur über das<br>XML-Schema.<br>Für die Signaturprüfung ist ein vor-<br>hergehender Import der Konfigura-<br>tionsdatei in das Konsistenz-Prüftool<br>erforderlich.<br>Auf eine kryptographische Siche-<br>rung der Konfigurationsdatei selbst<br>kann verzichtet werden.<br>--- ---<br>Konfigurationsdatei mit  Im Konsistenz-Prüftool erfolgt unter<br>der Signatur über das  Verwendung des im Konsistenz-<br>XML-Schema der Chal- Prüftool hinterlegten Signaturprüf-<br>lenge/Fingerprint- schlüssels P_Prüftool-Schema eine<br>Referenzwert-Paare Prüfung der in der Konfigurations-<br>datei enthaltenen Signatur über das<br>XML-Schema.<br>Für die Signaturprüfung ist ein vor-<br>hergehender Import der Konfigura-<br>tionsdatei in das Konsistenz-Prüftool<br>erforderlich.<br>Auf eine kryptographische Siche-<br>rung der Konfigurationsdatei selbst<br>kann verzichtet werden.<br>--- ---<br>Konfigurationsdatei mit  Im Konsistenz-Prüftool erfolgt unter<br>der Signatur über das  Verwendung des im Konsistenz-<br>XML-Schema der Test- Prüftool hinterlegten Signaturprüf-<br>berichte schlüssels P_Prüftool-Schema eine<br>Prüfung der in der Konfigurations-<br>**----- End of picture text -----**<br>
+Als Stelle kommt zur Auswahl:
 
+CC-Prüfstelle für Karten-Plattform, gematik, TR-Zertifizierungsstelle (BSI).
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- Name des Inhabers des zugehörigen Signaturschlüsselpaars.
 
-15 
+• Schlüssel-ID des Signaturprüfschlüssels.
 
-BSI TR-03144 Anhang 
+- Typ des Signaturprüfschlüssels.
 
+Als Typ des Signaturprüfschlüssels kommt zur Auswahl:
 
-![](markdown/tr/TR-03144v1_1_Anhang/TR-03144v1_1_Anhang.pdf-0016-01.png)
+P_Prüftool-Code, P_Prüftool-Schema, P_Prüftool-Dok, P_Objektsys-Spez, P_Plattform-FP, P_Schlüsselabelle.
 
+- Laufzeit (insbesondere Ablaufdatum) des zugehörigen Signaturschlüsselpaars.
 
-**----- Start of picture text -----**<br>
-Artefakt Technische / Organisatorische Lö- Typ des Signatur- Speicherort des Si-<br>sung schlüssels gnaturprüf-<br>schlüssels<br>(abgesehen von der Schlüs-<br>seltabelle der TR-Zertifi-<br>zierungsstelle des BSI, sie-<br>he Kap. 6)<br>datei enthaltenen Signatur über das<br>XML-Schema.<br>Für die Signaturprüfung ist ein vor-<br>hergehender Import der Konfigura-<br>tionsdatei in das Konsistenz-Prüftool<br>erforderlich.<br>Auf eine kryptographische Siche-<br>rung der Konfigurationsdatei selbst<br>kann verzichtet werden.<br>--- ---<br>Konfigurationsdatei mit  Im Konsistenz-Prüftool erfolgt unter<br>der Signatur über die  Verwendung des in das Konsistenz-<br>XML-Datei der Objekt- Prüftool importierten Signaturprüf-<br>system-Spezifikation xy  schlüssels P_Objektsys-Spez (Im-<br>(XML-Master / XML- port mittels seiner zugehörigen Kon-<br>Derivat) figurationsdatei, siehe unten) eine<br>(xy = eGK/HBA/ Prüfung der in der Konfigurations-<br>SMC-B/gSMC-K/ datei enthaltenen Signatur über die<br>gSMC-KT/...) XML-Datei der Objektsystem-Spe-<br>zifikation xy.<br>Für die Signaturprüfung ist ein vor-<br>hergehender Import der Konfigura-<br>tionsdatei in das Konsistenz-Prüftool<br>erforderlich.<br>Auf eine kryptographische Siche-<br>rung der Konfigurationsdatei selbst<br>kann verzichtet werden.<br>--- ---<br>Konfigurationsdatei mit  Im Konsistenz-Prüftool erfolgt unter<br>der Signatur über das  Verwendung des in das Konsistenz-<br>Challenge/Fingerprint- Prüftool importierten Signaturprüf-<br>Referenzwert-Paar der  schlüssels P_Plattform-FP (Import<br>Karten-Plattform mittels seiner zugehörigen Konfigu-<br>rationsdatei, siehe unten) eine Prü-<br>fung der in der Konfigurationsdatei<br>enthaltenen Signatur über das Chal-<br>lenge/<br>Fingerprint-Referenzwert-Paar.<br>Für die Signaturprüfung ist ein vor-<br>hergehender Import der Konfigura-<br>tionsdatei in das Konsistenz-Prüftool<br>erforderlich.<br>Auf eine kryptographische Siche-<br>rung der Konfigurationsdatei selbst<br>**----- End of picture text -----**<br>
+• PGP-Fingerprint des Signaturprüfschlüssels.
 
+Es empfiehlt sich, für einen Signaturprüfschlüssel bzw. ein Signaturschlüsselpaar eine geignete Vertreterregelung einzurichten bzw. pro Stelle mehrere Signaturschlüsselpaare bzw. Signaturprüfschlüssel vorzusehen.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Die Schlüsselabelle enthält insbesondere den (bzw. die) Signaturprüfschlüssel der TR-Zertifizierungsstelle des BSI vom Typ P_Schlüsselabelle.
 
-16 
+Die Ausgestaltung und Verwaltung der Schlüsselabelle erfolgt durch die TR-Zertifizierungsstelle des BSI. Die betreffenden Stellen haben hierzu der TR-Zertifizierungsstelle des BSI ihre Signaturprüfschlüssel sowie die benötigten weiteren Informationen zu ihren Schlüsseln in integrer und authentischer Weise bereitzustellen. Die Vergabe der Schlüssel-ID für einen Signaturprüfschlüssel erfolgt durch die TR-Zertifizierungsstelle des BSI. Die Schlüsselabelle unterliegt einer Versionierung und wird mit Versionsnummer und Datum versehen.
 
-BSI TR-03144 Anhang 
+Die Schlüsselabelle kann von den betreffenden Stellen für Zwecke der TR-Konformitätsprüfung von Karten-Produkten nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) (und für Zwecke weitergehender Prüf- und Zulassungsprozesse und -verfahren von Karten-Plattformen und Karten-Produkten auf Seiten der gematik, die außerhalb der vorgenannten TR-Konformitätsprüfung von Karten-Produkten liegen) von der TR-Zertifizierungsstelle des BSI bezogen werden.
 
+Hinweis: Je nach Erfordernis kann die Schlüsselabelle auch an CC-Prüfstellen weitergegeben werden, die für die Bestätigung eines Karten-Produktes nach SigG/SigV vom Konsistenz-Prüftool Gebrauch machen wollen.
 
-![](markdown/tr/TR-03144v1_1_Anhang/TR-03144v1_1_Anhang.pdf-0017-01.png)
+Für eine integre und authentische Auslieferung der Schlüsselabelle wird diese von der TR-Zertifizierungsstelle des BSI unter Verwendung eines Signaturschlüssels vom Typ S_Schlüsselabelle signiert und zusammen mit ihrer Signatur ausgeliefert. Der für die Prüfung der Signatur über die
 
+<!-- page: 24 -->
 
-**----- Start of picture text -----**<br>
-Artefakt Technische / Organisatorische Lö- Typ des Signatur- Speicherort des Si-<br>sung schlüssels gnaturprüf-<br>schlüssels<br>(abgesehen von der Schlüs-<br>seltabelle der TR-Zertifi-<br>zierungsstelle des BSI, sie-<br>he Kap. 6)<br>kann verzichtet werden.<br>Konfigurationsdatei mit  Außerhalb des Konsistenz-Prüftools  --- ---<br>dem Signaturprüf- erfolgt eine Überprüfung der Integri-<br>schlüssel für die Prü- tät/Authentizität der Konfigurations-<br>fung der Signatur über  datei bzw. des darin enthaltenen Si-<br>die XML-Datei der Ob- gnaturprüfschlüssels P_Objektsys-<br>jektsystem-Spezifi- Spez gegen die mit S_Schlüsselta-<br>kation xy  belle signierte Schlüsseltabelle von<br>(XML-Master / XML- Signaturprüfschlüsseln (siehe Kap.<br>Derivat) 6).<br>(xy = eGK/HBA/ Auf eine kryptographische Siche-<br>SMC-B/gSMC-K/ rung der Konfigurationsdatei selbst<br>gSMC-KT/...) kann verzichtet werden.<br>Es erfolgt ein Import der Konfigura-<br>tionsdatei in das Konsistenz-Prüf-<br>tool, damit der enthaltene Signatur-<br>prüfschlüssel P_Objektsys-Spez im<br>Konsistenz-<br>Prüftool zur weiteren Verwendung<br>zur Verfügung steht.<br>Konfigurationsdatei mit  Außerhalb des Konsistenz-Prüftools  --- ---<br>dem Signaturprüf- erfolgt eine Überprüfung der Integri-<br>schlüssel für die Prü- tät/Authentizität der Konfigurations-<br>fung der Signatur über  datei bzw. des darin enthaltenen Si-<br>das Challenge/ gnaturprüfschlüssels P_Plattform-FP<br>Fingerprint-Referenz- gegen die mit S_Schlüsseltabelle si-<br>wert-Paar der Karten- gnierte Schlüsseltabelle von Signa-<br>Plattform turprüfschlüsseln (siehe Kap. 6).<br>Auf eine kryptographische Siche-<br>rung der Konfigurationsdatei selbst<br>kann verzichtet werden.<br>Es erfolgt ein Import der Konfigura-<br>tionsdatei in das Konsistenz-Prüf-<br>tool, damit der enthaltene Signatur-<br>prüfschlüssel P_Plattform-FP im<br>Konsistenz-<br>Prüftool zur weiteren Verwendung<br>zur Verfügung steht.<br>XML-Datei der Objekt- Äußere Signatur der XML-Datei. S_Objektsys-Spez Konfigurationsdatei<br>system-Spezifikation xy  mit dem Signatur-<br>Im Konsistenz-Prüftool erfolgt unter<br>(XML-Master / XML- prüfschlüssel P_Ob-<br>Verwendung des Signaturprüf-<br>Derivat) jektsys-Spez<br>**----- End of picture text -----**<br>
+Schlüsselabelle relevante Signaturprüfschlüssel wird mit seiner Schlüssel-ID in der Schlüsseltablele ausgewiesen. (Hinweis: Auf eine Signatur eines jeden einzelnen in der Schlüsselabelle eingetragenen Signaturprüfschlüssels durch die TR-Zertifizierungsstelle des BSI kann (und soll aus Effizienzgründen) verzichtet werden, da eine Signatur über die Schlüsselabelle, die insbesondere für jeden eingetragenen Signaturprüfschlüssel seinen PGP-Fingerprint beinhaltet, als ausreichend zu erachten ist.)
 
+<!-- page: 25 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# Literaturverzeichnis
 
-17 
+[TR-03106] BSI TR-03106 eHealth - Zertifizierungskonzept für Karten der Generation G2, aktuelle Fassung, BSI
 
-BSI TR-03144 Anhang 
+[TR-03143] BSI TR-03143 eHealth G2-COS Konsistenz-Prüftool, aktuelle Fassung, BSI
 
+[TR-03144] BSI TR-03144 eHealth - Konformitätsnachweis für Karten-Produkte der Kartengeneration G2, aktuelle Fassung, BSI
 
-![](markdown/tr/TR-03144v1_1_Anhang/TR-03144v1_1_Anhang.pdf-0018-01.png)
+[TR-03116-1] BSI TR-03116-1 Kryptographische Vorgaben für Projekte der Bundesregierung, Teil 1: Telematikinfrastruktur, aktuelle Fassung, BSI
 
-
-**----- Start of picture text -----**<br>
-Artefakt Technische / Organisatorische Lö- Typ des Signatur- Speicherort des Si-<br>sung schlüssels gnaturprüf-<br>schlüssels<br>(abgesehen von der Schlüs-<br>seltabelle der TR-Zertifi-<br>zierungsstelle des BSI, sie-<br>he Kap. 6)<br>(xy = eGK/HBA/ schlüssels P_Objektsys-Spez eine<br>SMC-B/gSMC-K/ Prüfung der Signatur über die XML-<br>gSMC-KT/...) Datei der Objektsystem-Spezifikati-<br>on xy.<br>Für die Signaturprüfung ist ein vor-<br>hergehender Import der zugehörigen<br>Konfigurationsdatei mit dem Signa-<br>turprüfschlüssel P_Objektsys-Spez<br>in das Konsistenz-Prüftool erforder-<br>lich.<br>Challenge/Fingerprint- Die vertrauliche Übermittlung des  S_Plattform-FP Konfigurationsdatei<br>Referenzwert- signierten Challenge/Fingerprint- mit dem Signatur-<br>Paar der Karten-Platt- Referenzwert-Paars vom Hersteller  prüfschlüssel P_Platt-<br>form der dem Karten-Produkt unterliegen- form-FP<br>den Karten-Plattform an die TR-<br>Prüfstelle für das betreffende Kar-<br>ten-Produkt erfolgt verschlüsselt.<br>Das erforderliche Schlüsselmaterial<br>zur Verschlüsselung des Datenaus-<br>tausches ist vorab gesichert zwi-<br>schen dem Hersteller der Karten-<br>Plattform und der TR-Prüfstelle für<br>das Karten-Produkt auszutauschen.<br>Für den Hersteller der Karten-Platt-<br>form und die TR-Prüfstelle für das<br>Karten-Produkt wird von einer aus-<br>reichend gesicherten Umgebung<br>ausgegangen, so dass ein dort im<br>Klartext vorliegendes Challenge/<br>Fingerprint-Referenzwert-Paar aus-<br>reichend gesichert behandelt wird.<br>Hinweis: Das Konsistenz-Prüftool<br>benötigt für die Weiterverwendung<br>des Challenge/Fingerprint-Refe-<br>renzwert-Paars dieses im Klartext,<br>da das Konsistenz-Prüftool selbst<br>keine Entschlüsselungsfunktion be-<br>reitstellt.<br>Äußere Signatur des Challenge/<br>Fingerprint-Referenzwert-Paars.<br>Im Konsistenz-Prüftool erfolgt unter<br>Verwendung des Signaturprüf-<br>schlüssels P_Plattform-FP eine Prü-<br>**----- End of picture text -----**<br>
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-18 
-
-BSI TR-03144 Anhang 
-
-
-![](markdown/tr/TR-03144v1_1_Anhang/TR-03144v1_1_Anhang.pdf-0019-01.png)
-
-
-**----- Start of picture text -----**<br>
-Artefakt Technische / Organisatorische Lö- Typ des Signatur- Speicherort des Si-<br>sung schlüssels gnaturprüf-<br>schlüssels<br>(abgesehen von der Schlüs-<br>seltabelle der TR-Zertifi-<br>zierungsstelle des BSI, sie-<br>he Kap. 6)<br>fung der Signatur über das Challen-<br>ge/Fingerprint-Referenzwert-Paar.<br>Für die Signaturprüfung ist ein vor-<br>hergehender Import der zugehörigen<br>Konfigurationsdatei mit dem Signa-<br>turprüfschlüssel P_Plattform-FP in<br>das Konsistenz-Prüftool erforder-<br>lich.<br>Output des Konsistenz-Prüftools<br>Testbericht Es wird auf eine kryptographische  --- ---<br>Sicherung durch das Konsistenz-<br>Prüftool selbst verzichtet.<br>Es steht der TR-Prüfstelle für das<br>betreffende Karten-Produkt aber<br>frei, zusätzlich selbst eine krypto-<br>graphische Sicherung an den Testbe-<br>richt (z.B. in Form einer Signatur<br>und/oder Verschlüsselung) anzubrin-<br>gen. In diesem Fall obliegt es der<br>TR-Prüfstelle, zugehöriges Schlüs-<br>selmaterial (z.B. für die Prüfung der<br>Signatur und/oder die Entschlüsse-<br>lung) gesichert mit der den Testbe-<br>richt nutzenden Stelle auszutau-<br>schen.<br>Der vom Konsistenz-Prüftool ausge-<br>gebene Testbericht wird dem TR-<br>Prüfbericht der TR-Prüfstelle für das<br>betreffende Karten-Produkt beige-<br>fügt. Dieser TR-Prüfbericht wird<br>insgesamt von der TR-Prüfstelle in<br>Papierform unterschrieben und der<br>TR-Zertifizierungsstelle des BSI<br>übermittelt.<br>**----- End of picture text -----**<br>
-
-
-Tabelle 5: Artefakte und ihre Sicherungsmechanismen 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-19 
-
-BSI TR-03144 Anhang 
-
-## Hinweis: 
-
-Die  Signaturen  über  die  XML-Schemata  für  die  G2-COS-Spezifikation, Challenge/Fingerprint-Referenzwert-Paare und Testberichte sowie die Signaturen über die XML-Dateien der Objektsystem-Spezifikationen (XML-Master / XML-Derivat) sind _nicht_ Bestandteil der zuvor genannten XML-Strukturen. Diese Signaturen werden jeweils als äußere Signaturen an die XML-Schemata bzw. XML-Dateien angebracht. Hintergrund hierfür ist, dass XML-Signaturen für XML-Schemata nach dem standardisierten XML-Signatur-Verfahren nicht möglich sind. Um eine einheitliche Implementierung der Signaturprüfung im Konsistenz-Prüftool zu erreichen, wird auch für XML-Dateien entsprechend mit einer äußeren Signatur gearbeitet. Weiterer Vorteil äußerer Signaturen im vorliegenden Fall ist die größere Flexibilität bzgl. der Auswahl kryptographischer Verfahren. 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-20 
-
-BSI TR-03144 Anhang 
-
-## **4 Übersicht über die Signaturschlüsselpaare** 
-
-In der nachfolgenden Tabelle  6 wird eine Übersicht über die benötigten Typen von Signaturschlüsselpaaren  (bzw. Signaturschlüsseln  und  zugehörigen  Signaturprüfschlüsseln),  deren  Verwendungszweck und deren Inhaber bzw. Nutzer gegeben. Siehe hierzu auch Kap. 3. 
-
-Notation: In der letzten Tabellenspalte werden nur diejenigen Stellen benannt, die mindestens den betreffenden Signaturprüfschlüssel (direkt oder indirekt, z.B. bei Nutzung des Konsistenz-Prüftools) verwenden. 
-
-
-![](markdown/tr/TR-03144v1_1_Anhang/TR-03144v1_1_Anhang.pdf-0021-04.png)
-
-
-**----- Start of picture text -----**<br>
-Signaturschlüsselpaar Verwendungszweck des  Generierende Stelle /  Verwendende Stelle des Si-<br>Signaturschlüssels Inhaber des Signa- gnaturprüfschlüssels<br>(Signaturschlüssel /<br>turschlüssel-<br>Signaturprüfschlüssel)<br>paars<br>S_Prüftool-Code / Signatur über die Imple- gematik • TR-Zertifizierungsstelle<br>P_Prüftool-Code mentierung des Konsistenz- (BSI)<br>Prüftools • TR-Prüfstellen für Kar-<br>ten-Produkte<br>Hinweis:<br>Der Signaturprüfschlüssel P_<br>Prüftool-Code ist im Konsis-<br>tenz-Prüftool enthalten.<br>S_Prüftool-Schema / Signatur über die zum Kon- gematik • TR-Zertifizierungsstelle<br>P_Prüftool-Schema sistenz-Prüftool zu- (BSI)<br>gehörigen XML-Schemata  • TR-Prüfstellen für Kar-<br>der G2-COS-Spezifikation,<br>ten-Produkte<br>der Challenge/Fingerprint-<br>Referenzwert-Paare und der  Hinweis:<br>Testberichte Der Signaturprüfschlüssel P_<br>Prüftool-Schema ist im Kon-<br>sistenz-Prüftool enthalten.<br>S_Prüftool-Dok  Signatur der Benutzerdoku- gematik • TR-Zertifizierungsstelle<br>/P_Prüftool-Dok mentation zum Konsistenz- (BSI)<br>Prüftool (sofern elektro- • TR-Prüfstellen für Kar-<br>nisch Auslieferung vorgese-<br>ten-Produkte<br>hen)<br>S_Objektsys-Spez / Signatur über die XML- gematik • TR-Zertifizierungsstelle<br>P_Objektsys-Spez Dateien der Objektsystem- (BSI)<br>Spezifikationen (XML- • TR-Prüfstellen für Kar-<br>Master / XML-Derivat)<br>ten-Produkte<br>Hinweis:<br>Der Signaturprüfschlüssel<br>P_Objektsys-Spez ist in der<br>zur Objektsystem-<br>Spezifikation zugehörigen<br>Konfigurationsdatei für das<br>**----- End of picture text -----**<br>
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-21 
-
-BSI TR-03144 Anhang 
-
-
-![](markdown/tr/TR-03144v1_1_Anhang/TR-03144v1_1_Anhang.pdf-0022-01.png)
-
-
-**----- Start of picture text -----**<br>
-Signaturschlüsselpaar Verwendungszweck des  Generierende Stelle /  Verwendende Stelle des Si-<br>Signaturschlüssels Inhaber des Signa- gnaturprüfschlüssels<br>(Signaturschlüssel /<br>turschlüssel-<br>Signaturprüfschlüssel)<br>paars<br>Konsistenz-Prüftool enthal-<br>ten.<br>S_Plattform-FP / Signatur über das Challen- CC-Prüfstelle der  • TR-Zertifizierungsstelle<br>P_Plattform-FP ge/Fingerprint- (dem betreffenden  (BSI)<br>Referenzwert-Paar einer  Karten-Produkt unter- • TR-Prüfstellen für Kar-<br>Karten-Plattform liegenden) Karten-<br>ten-Produkte, die auf der<br>Plattform<br>betreffenden Karten-Platt-<br>form aufsetzen<br>• gematik<br>(zur Verwendung im Rah-<br>men von weiteren Prüf-<br>oder Zulassungsprozes-<br>sen/-verfahren für Karten-<br>Plattformen und Karten-<br>Produkte, die außerhalb<br>der TR-Konformitätsprü-<br>fung von Karten-Produk-<br>ten nach der Technischen<br>Richtlinie BSI TR-03144<br>([TR-03144]) liegen)<br>Hinweis:<br>Der Signaturprüfschlüssel<br>P_Plattform-FP ist in der<br>zum Challenge/Fingerprint-<br>Referenzwert-Paar zugehöri-<br>gen Konfigurationsdatei für<br>das Konsistenz-<br>Prüftool enthalten.<br>S_Schlüsseltabelle / Signatur über die Schlüssel- TR-Zertifizierungs- • gematik<br>P_Schlüsseltabelle tabelle mit den Signatur- stelle (BSI) • TR-Prüfstellen für Kar-<br>prüfschlüsseln ten-Produkte<br>**----- End of picture text -----**<br>
-
-
-Tabelle 6: Übersicht der Signaturschlüsselpaare 
-
-Es besteht die Möglichkeit, die Signaturschlüsselpaare 
-
-- (S_Prüftool-Code, P_Prüftool-Code), 
-
-- (S_Prüftool-Schema, P_Prüftool-Schema), 
-
-- (S_Prüftool-Dok, P_Prüftool-Dok) und 
-
-- (S_Objektsys-Spez, P_Objektsys-Spez) 
-
-zusammenzufassen, also durch ein einziges Schlüsselpaar zu repräsentieren. 
-
-Für die sichere (d.h. integre und authentische) Auslieferung der Signaturprüfschlüssel ist der jeweilige Inhaber des zugehörigen Signaturschlüsselpaars verantwortlich. 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-22 
-
-BSI TR-03144 Anhang 
-
-## **5 Kryptographische Vorgaben** 
-
-Für die in Kap. 3 genannten Signaturen soll RSA mit einer Schlüssellänge von mindestens 2048 Bit mit SHA-256 (mit einem ausreichend sicheren Signatur-/Paddingverfahren) verwendet werden. 
-
-Für die Erzeugung von Signaturen (siehe Kap. 3) soll (zunächst) eine PGP-Implementierung, die konform zur standardisierten Version OpenPGP gemäß [RFC 4880] ist, eingesetzt werden. 
-
-Die Generierung der Signaturschlüsselpaare soll ebenfalls durch eine solche PGP-Implementierung erfolgen. Die PGP-Signaturschlüsselpaare werden dabei in einem zu [RFC 4880] konformen PGPFormat angelegt; das Feld userID ist dabei mit dem Namen der Organisation, der der Inhaber des Signaturschlüsselpaars angehört, zu füllen. Für weitere Details hierzu sei auf die Benutzerdokumentation zum Konsistenz-Prüftool verwiesen. 
-
-Die für die Generierung eines Signaturschlüsselpaars (und für die Erzeugung von Signaturen) eingesetzte PGP-Implementierung soll weiterhin für den Signaturprüfschlüssel die Erstellung und Ausgabe eines PGP-Fingerprints ermöglichen, der in der Schlüsseltabelle mit den Signaturprüfschlüsseln (siehe Kap. 6) hinterlegt wird. 
-
-## Hinweis: 
-
-Zukünftig ist vorgesehen, die PGP-Lösung durch eine andere, PKI-basierte Lösung, die sich an den Vorgaben der Technischen Richtlinie BSI TR-03116-1 ([TR-03116-1]) orientiert, zu ersetzen. 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-23 
-
-BSI TR-03144 Anhang 
-
-## **6 Schlüsselverwaltung** 
-
-Zwecks Schlüsselverwaltung wird eine Schlüsseltabelle mit den im Rahmen von TR-Konformitätsprüfungen von Karten-Produkten nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) verwendeten Signaturprüfschlüsseln (siehe auch Kap. 4) aufgesetzt und verwaltet. 
-
-Die Schlüsseltabelle liefert eine Übersicht über die verwendeten Signaturprüfschlüssel und stellt für jeden eingetragenen Signaturprüfschlüssel folgende Informationen bereit: 
-
-- Name und Anschrift der Stelle, der der Inhaber des zugehörigen Signaturschlüsselpaars angehört. 
-
-Als Stelle kommt zur Auswahl: 
-
-CC-Prüfstelle für Karten-Plattform, gematik, TR-Zertifizierungsstelle (BSI). 
-
-- Name des Inhabers des zugehörigen Signaturschlüsselpaars. 
-
-- Schlüssel-ID des Signaturprüfschlüssels. 
-
-- Typ des Signaturprüfschlüssels. 
-
-Als Typ des Signaturprüfschlüssels kommt zur Auswahl: 
-
-P_Prüftool-Code, P_Prüftool-Schema, P_Prüftool-Dok, P_Objektsys-Spez, P_Plattform-FP, P_Schlüsseltabelle. 
-
-- Laufzeit (insbesondere Ablaufdatum) des zugehörigen Signaturschlüsselpaars. 
-
-- PGP-Fingerprint des Signaturprüfschlüssels. 
-
-Es empfiehlt sich, für einen Signaturprüfschlüssel bzw. ein Signaturschlüsselpaar eine geignete Vertreterregelung  einzurichten  bzw. pro Stelle  mehrere  Signaturschlüsselpaare  bzw. Signaturprüfschlüssel vorzusehen. 
-
-Die Schlüsseltabelle enthält insbesondere den (bzw. die) Signaturprüfschlüssel der TR-Zertifizierungsstelle des BSI vom Typ P_Schlüsseltabelle. 
-
-Die Ausgestaltung und Verwaltung der Schlüsseltabelle erfolgt durch die TR-Zertifizierungsstelle des BSI. Die betreffenden Stellen haben hierzu der TR-Zertifizierungsstelle des BSI ihre Signaturprüfschlüssel sowie die benötigten weiteren Informationen zu ihren Schlüsseln in integrer und authentischer Weise bereitzustellen. Die Vergabe der Schlüssel-ID für einen Signaturprüfschlüssel erfolgt durch die TR-Zertifizierungsstelle des BSI. Die Schlüsseltabelle unterliegt einer Versionierung und wird mit Versionsnummer und Datum versehen. 
-
-Die Schlüsseltabelle kann von den betreffenden Stellen für Zwecke der TR-Konformitätsprüfung von Karten-Produkten nach der Technischen Richtlinie BSI TR-03144 ([TR-03144]) (und für Zwecke weitergehender Prüf- und Zulassungsprozesse und -verfahren von Karten-Plattformen und Karten-Produkten auf Seiten der gematik, die außerhalb der vorgenannten TR-Konformitätsprüfung von Karten-Produkten liegen) von der TR-Zertifizierungsstelle des BSI bezogen werden. 
-
-Hinweis: Je nach Erfordernis kann die Schlüsseltabelle auch an CC-Prüfstellen weitergegeben werden, die für die Bestätigung eines Karten-Produktes nach SigG/SigV vom Konsistenz-Prüftool Gebrauch machen wollen. 
-
-Für eine integre und authentische Auslieferung der Schlüsseltabelle wird diese von der TR-Zertifizierungsstelle des BSI unter Verwendung eines Signaturschlüssels vom Typ S_Schlüsseltabelle signiert und zusammen mit ihrer Signatur ausgeliefert. Der für die Prüfung der Signatur über die 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-24 
-
-BSI TR-03144 Anhang 
-
-Schlüsseltabelle relevante Signaturprüfschlüssel wird mit seiner Schlüssel-ID in der Schlüsseltabelle ausgewiesen. (Hinweis: Auf eine Signatur eines jeden einzelnen in der Schlüsseltabelle eingetragenen Signaturprüfschlüssels durch die TR-Zertifizierungsstelle des BSI kann (und soll aus Effizienzgründen) verzichtet werden, da eine Signatur über die Schlüsseltabelle, die insbesondere für jeden eingetragenen Signaturprüfschlüssel seinen PGP-Fingerprint beinhaltet, als ausreichend zu erachten ist.) 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-25 
-
-BSI TR-03144 Anhang 
-
-## **Literaturverzeichnis** 
-
-- [TR-03106] BSI TR-03106 eHealth - Zertifizierungskonzept für Karten der Generation G2, aktuelle Fassung, BSI 
-
-- [TR-03143] BSI TR-03143 eHealth G2-COS Konsistenz-Prüftool, aktuelle Fassung, BSI 
-
-- [TR-03144] BSI TR-03144 eHealth - Konformitätsnachweis für Karten-Produkte der Kartengeneration G2, aktuelle Fassung, BSI 
-
-- [TR-03116-1] BSI TR-03116-1 Kryptographische Vorgaben für Projekte der Bundesregierung, Teil 1: Telematikinfrastruktur, aktuelle Fassung, BSI 
-
-- [RFC 4880] RFC 4880, J. Callas, L. Donnerhacke, H. Finney, D. Shaw, R. Thayer, OpenPGP Message Format, 2007, IETF 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-26 
-
+[RFC 4880] RFC 4880, J. Callas, L. Donnerhacke, H. Finney, D. Shaw, R. Thayer, OpenPGP Message Format, 2007, IETF

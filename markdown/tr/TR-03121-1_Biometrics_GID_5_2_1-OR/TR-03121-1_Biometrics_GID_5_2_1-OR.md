@@ -1,786 +1,472 @@
-## BSI Technical Guideline TR-03121-1 Biometrics for Public Sector Applications 
+---
+source: "tr/TR-03121-1_Biometrics_GID_5_2_1-OR.pdf"
+doc: "TR-03121-1_Biometrics_GID_5_2_1-OR"
+pages: 28
+sha256: "5a6e0120de85f330c72456ddeebace7b03bc8b18f0710ecf57ebcc92e1c84e77"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 3
+converted: 2026-12-06
+---
 
-Part 1: Framework 
+## Inhaltsverzeichnis
 
-Version 5.2.1 
+- [1.1 Changelog Version 5.2-draft1](#1-1-changelog-version-5-2-draft1)
+- [1.2 Changelog Version 5.2-draft2](#1-2-changelog-version-5-2-draft2)
+- [1.3.1 Changelog BSI TR-03121, General](#1-3-1-changelog-bsi-tr-03121-general)
+- [1.3.2 Changelog BSI TR-03121, Part 1](#1-3-2-changelog-bsi-tr-03121-part-1)
+- [1.4.1 Changelog BSI TR-03121, General](#1-4-1-changelog-bsi-tr-03121-general)
+- [1.4.2 Changelog BSI TR-03121, Part 1](#1-4-2-changelog-bsi-tr-03121-part-1)
+- [1.4.3 Changelog BSI TR-03121, Part 2, Volume HLBS](#1-4-3-changelog-bsi-tr-03121-part-2-volume-hlbs)
+- [1.5.1 Changelog BSI TR-03121, General](#1-5-1-changelog-bsi-tr-03121-general)
+- [2.1 Motivation and Objectives of Technical Guideline Biometrics](#2-1-motivation-and-objectives-of-technical-guideline-biometrics)
+- [2.2 Target Audience and User](#2-2-target-audience-and-user)
+- [2.3 Terminology](#2-3-terminology)
+- [2.4 Business Process Modelling Notation (BPMN)](#2-4-business-process-modelling-notation-bpmn)
+- [4 How to use this Technical Guideline](#4-how-to-use-this-technical-guideline)
+- [5.1 Use cases](#5-1-use-cases)
+- [5.2 XML schemas](#5-2-xml-schemas)
+- [7.1 Organisation of the Function Modules](#7-1-organisation-of-the-function-modules)
+- [7.2 Function Module Classes](#7-2-function-module-classes)
+- [8.1 Organisation of the Partial Application Processes](#8-1-organisation-of-the-partial-application-processes)
 
-Federal Office for Information Security PO Box 20 03 63 53133 Bonn E-Mail: TRBiometrics@bsi.bund.de Internet: https://www.bsi.bund.de © Federal Office for Information Security 2021 
+<!-- page: 0 -->
 
-BSI Technical Guideline TR-03121-1 
+BSI Technical Guideline TR-03121-1
 
-Federal Office for Information Security 
+# Biometrics for Public Sector Applications
 
-iii 
+Part 1: Framework
 
-Table of Content 
+Version 5.2.1
 
-## Table of Content 
+![Figure](images/image_000000_b777a3b34cc507dd.png)
 
-|1|Changelog ..................................................................................................................................... 1|
-|---|---|
-|1.1|Changelog Version 5.2-draft1 .................................................................................................. 1|
-|1.2|Changelog Version 5.2-draft2 .................................................................................................. 1|
-|1.3|Changelog Version 5.2-draft3 .................................................................................................. 4|
-|1.4|Changelog Version 5.2 ............................................................................................................ 7|
-|1.5|Changelog Version 5.2.1 .......................................................................................................... 8|
-|2|Introduction ................................................................................................................................ 10|
-|2.1|Motivation and Objectives of Technical Guideline Biometrics ................................................. 10|
-|2.2|Target Audience and User ..................................................................................................... 10|
-|2.3|Terminology ......................................................................................................................... 10|
-|2.4|Business Process Modelling Notation (BPMN) ........................................................................ 11|
-|3|Structure of Technical Guideline Biometrics ................................................................................. 12|
-|4|How to use this Technical Guideline ............................................................................................. 14|
-|5|Logging scheme ........................................................................................................................... 15|
-|5.1|Use cases .............................................................................................................................. 15|
-|5.2|XML schemas ....................................................................................................................... 15|
-|6|Application Profiles ...................................................................................................................... 16|
-|7|Function Modules ........................................................................................................................ 17|
-|7.1|Organisation of the Function Modules .................................................................................. 17|
-|7.2|Function Module Classes ...................................................................................................... 17|
-|8|Partial Application Processes ........................................................................................................ 19|
-|8.1|Organisation of the Partial Application Processes ................................................................... 19|
-||List of Abbreviations .................................................................................................................... 20|
-||Bibliography ................................................................................................................................ 21|
+<!-- page: 1 -->
 
+Federal Office for Information Security
 
+PO Box 20 03 63
 
-Federal Office for Information Security 
+53133 Bonn
 
-iv 
+E-Mail: TRBiometrics@bsi.bund.de
 
-List of figures 
+Internet: https://www.bsi.bund.de
 
-## List of figures 
+© Federal Office for Information Security 2021
 
-2.1. BPMN Symbols used for the Process Modelling ............................................................................. 11 3.1. Class Diagram of the Technical Guidelines .................................................................................... 13 
+<!-- page: 3 -->
 
-Federal Office for Information Security 
+# Table of Content
 
-v 
+1 Changelog 1
 
-List of figures 
+1.1 Changelog Version 5.2-draft1 1
 
-Federal Office for Information Security 
+1.2 Changelog Version 5.2-draft2 1
 
-vi 
+1.3 Changelog Version 5.2-draft3 4
 
-1 Changelog 
+1.4 Changelog Version 5.2 7
 
-## 1 Changelog 
+1.5 Changelog Version 5.2.1 8
 
-The following tables present the changes introduced to this Technical Guideline since version 5.1. The chan gelog lists the changes grouped per part of this Technical Guideline, per building block (Application Profile (AP), Partial Application Process (PAP), Task, Function Module (FM)) or element (section, table, figure). 
+2 Introduction 10
 
-## 1.1 Changelog Version 5.2-draft1 
+2.1 Motivation and Objectives of Technical Guideline Biometrics 10
 
-This chapter includes all changes between Version 5.1 and Version 5.2-draft1. 
+2.2 Target Audience and User 10
 
-## 1.1.1 Changelog BSI TR-03121, Part 3 
+2.3 Terminology 10
 
-|**TR Volume**|**Block /**<br>**Section /**<br>**Type**|**Name**|**Type of**<br>**Change**|**Change Description**|
-|---|---|---|---|---|
-|IMA|-|-|Added|Initial release of volume BSI TR-03121-3.6 (Immigration Authorities)|
+2.4 Business Process Modelling Notation (BPMN) 11
 
+3 Structure of Technical Guideline Biometrics 12
 
+4 How to use this Technical Guideline 14
 
-**Table 1.1** Changelog BSI TR-03121, Part 3 
+5 Logging scheme 15
 
-## 1.2 Changelog Version 5.2-draft2 
+5.1 Use cases 15
 
-This chapter includes all changes between Version 5.2-draft1 and Version 5.2-draft2. 
+5.2 XML schemas 15
 
-## 1.2.1 Changelog BSI TR-03121, Part 1 
+6 Application Profiles 16
 
-|**Element Name**|**Type of**<br>**Change**|**Change Description**|
-|---|---|---|
-|-|-|_No Changes_|
+7 Function Modules 17
 
+7.1 Organisation of the Function Modules 17
 
+7.2 Function Module Classes 17
 
-**Table 1.2** Changelog BSI TR-03121, Part 1 
+8 Partial Application Processes 19
 
-## 1.2.2 Changelog BSI TR-03121, Part 2, Volume HLBS 
-
-|**Element Name**|**Type of**<br>**Change**|**Change Description**|
-|---|---|---|
-|Service Definition "Faci<br>al Image Acquisition Sys<br>tem"|Changed|Added User Command "RotateManually" and feedback "QACroppedFacialImageRo<br>tation". Added information for feedback "QAEntireFacialImage" that the ImageRe<br>gion SHALL be used for marking the area of the cropped facial image.|
-|Service Definition "Basic<br>Facial Image Acquisition<br>System"|Added|Service Definition Basic Facial Image Acquisition System added.|
-|Service Definition "Faci<br>al Image Acquisition Sys<br>tem"|Changed|Changed possbile value annotation for feedback images from "Image in a common<br>data format (jpeg, bmp or png) expected" to "Image in a common data format (e.g.<br>jpeg or bmp) expected".|
-|Service Definition "Fin<br>gerprint Acquisition"|Changed|Changed possbile value annotation for feedback images from "Image in a common<br>data format (jpeg, bmp or png) expected" to "Image in a common data format (e.g.<br>jpeg or bmp) expected".|
-|Service Definition for<br>"Self Service System"|Changed|Changed possbile value annotation for feedback images from "Image in a common<br>data format (jpeg, bmp or png) expected" to "Image in a common data format (e.g.<br>jpeg or bmp) expected".|
-|Data Types "Application<br>Profile"|Added|Format Restriction added: "`IMA_MultiModalProcessingImmigrationAuthori`<br>`tiesEES`"|
-|Data Types "Application<br>Profile"|Added|Format Restriction added: "`IMA_MultiModalProcessingImmigrationAuthori`<br>`tiesSIS`"|
-
-
-
-**Table 1.3** Changelog BSI TR-03121, Part 2 
-
-Federal Office for Information Security 
-
-1 
+8.1 Organisation of the Partial Application Processes 19
 
-1 Changelog 
+List of Abbreviations 20
 
-## 1.2.3 Changelog BSI TR-03121, Part 3 
+Bibliography 21
 
-|**TR Volume**|**Block /**<br>**Section /**<br>**Type**|**Name**|**Type of**<br>**Change**|**Change Description**|
-|---|---|---|---|---|
-|BCL|FM|UI-FI-BSJ|Fixed|Requirements for the UI of the feedback screen take only effect, if<br>another FM requires the system to have such a feedback screen.|
-|BCL, GID,<br>ARE, IMA|FM|QA-FI-SB|Changed,<br>Renamed|Removed volume specific information (threshold requirements) and<br>renamed FM to QA-FI-GENERIC.|
-|BCL|FM|QA-FI-BCL|Added|Volume specific threshold requirements added to this FM.|
-|GID|FM|QA-FI-GID|Added|Volume specific threshold requirements added to this FM.|
-|ARE|FM|QA-FI-ARE|Added|Volume specific threshold requirements added to this FM.|
-|IMA|FM|QA-FI-<br>IMA|Added|Volume specific threshold requirements added to this FM.|
-|BCL, IMA|FM|COM-FI-<br>EES|Removed|Removed FM from volumes BCL and IMA.|
-|BCL|FM|COM-FI-<br>BCL|Added|Added compression requirements for entire volume.|
-|IMA|FM|COM-FI-<br>IMA|Added|Added compression requirements for entire volume.|
-|BCL, IMA|FM|COM-FP-<br>EES|Removed|Removed FM from volumes BCL and IMA.|
-|BCL|FM|COM-FP-<br>BCL|Added|Added compression requirements for entire volume.|
-|IMA|FM|COM-FP-<br>IMA|Added|Added compression requirements for entire volume.|
-|IMA|FM|REF-FI-<br>AAD|Removed|Removed FM from volume IMA.|
-|IMA|FM|REF-FP-<br>AAD|Removed|Removed FM from volume IMA.|
-|IMA|FM|O-ALL-<br>USV|Removed|Removed FM from volume IMA.|
-|IMA|FM|COM-FP-<br>WSQ|Removed|Removed FM from volume IMA.|
-|IMA|AP|Multi<br>modal Pro<br>cessing in<br>Immigrati<br>on Autho<br>rities|Changed|"elongation of resident permits" changed to "renewal of resident per<br>mits".|
-|IMA|PAP|ACQ-FI-<br>SV-4|Changed|Reference in Fig. fixed.|
-|IMA|PAP Task|ACQ-FPS-<br>SV-1|Changed|"Increment i" added in Fig.|
-|GID|FM|EVA-FI-<br>GENERIC|Changed|Detailed description in Tab.|
-|GID|FM|EVA-FP-<br>GENERIC|Changed|Detailed description in Tab.|
-|BCL|FM|AS-FP-MF|Removed|PNG as return format.|
-|BCL|FM|AS-FI-ICS|Removed|PNG as return format.|
-|BCL|FM|AS-FP-SLP|Changed|Classification threshold only for more than two classes.|
+<!-- page: 4 -->
 
+# List of figures
 
+2.1. BPMN Symbols used for the Process Modelling .... 11
 
-Federal Office for Information Security 
+3.1. Class Diagram of the Technical Guidelines .... 13
 
-2 
+<!-- page: 6 -->
 
-1 Changelog 
+# 1 Changelog
 
-|**TR Volume**|**Block /**<br>**Section /**<br>**Type**|**Name**|**Type of**<br>**Change**|**Change Description**|
-|---|---|---|---|---|
-|BCL, GID,<br>ARE, IMA|FM|LOG-ALL-<br>GENERIC|Changed|Added Application Profile element.|
-|BCL, GID,<br>ARE, IMA|FM|LOG-FI-<br>GENERIC|Changed|Added Application Profile and time out, element. For each capture<br>added the operation mode, vertical position, illumination level and<br>focus distance attribute.|
-|BCL, GID,<br>ARE, IMA|FM|LOG-FP-<br>GENERIC|Changed|Added Application Profile and time out element.|
-|IMA|PAP|ACQ-FI-<br>SV-4|Changed|Adapted Capture Process to new HLBS Service Definition Basic Faci<br>al Image Acquisition System|
-|BCL, IMA|PAP Task|ACQ-FI-1|Changed|Removed annotation with used FMs on "Retrieve image from hard<br>ware", due to ambiguous mapping of FMs in Volumes where FM is<br>not used.|
-|BCL, GID,<br>ARE, IMA|PAP|Introduc<br>tion|Changed|Removed example FM categories that may apply for Application<br>Profiles, as not all of them are existing in each Volume.|
-|IMA|FM|COD-ALL-<br>IMA|Added|Added new log schema for immigration authorities.|
-|IMA|AP|Multi<br>modal Pro<br>cessing in<br>Immigrati<br>on Autho<br>rities|Changed|Removed rolled finger acquisition and facial image acquisition from<br>overall process.|
-|IMA|FM|AH-FI-ICS|Removed|Not relevant for IMA Volume.|
-|IMA|FM|AS-FI-ICS|Removed|Not relevant for IMA Volume.|
-|IMA|FM|AS-FP-<br>ROLL|Removed|Not relevant for IMA Volume.|
-|IMA|PAP|ACQ-FI-<br>M-1|Removed|Not relevant for IMA Volume.|
-|IMA|PAP|ACQ-<br>FP10R-<br>SV-1|Removed|Not relevant for IMA Volume.|
-|IMA|PAP|ACQ-<br>FP4141-<br>SV-1|Changed|HLBS Service Definition to implement referenced.|
-|IMA|PAP|ACQ-<br>FP442-<br>SV-1|Changed|HLBS Service Definition to implement referenced.|
-|IMA|AP|Applicati<br>on Profi<br>le Multi<br>modal Pro<br>cessing in<br>Immigrati<br>on Autho<br>rities|Changed|Split into two APs: "Application Profile Multimodal Processing in<br>Immigration Authorities for EES" and "Application Profile Multi<br>modal Processing in Immigration Authorities for SIS"|
-|IMA|Introduc<br>tion|Introduc<br>tion|Changed|Introduction taken from "Application Profile Multimodal Processing<br>in Immigration Authorities"|
-|BCL, IMA|FM|BIP-FI-<br>BCL|Renamed|Renamed FM BIP-FI-BCL to BIP-FI-APP.|
-|BCL, IMA|FM|BIP-FI-<br>APP|Changed|Generalised wording (e.g. passenger to biometric subject) to better<br>suit for more volumes.|
+The following tables present the changes introduced to this Technical Guideline since version 5.1. The changelog lists the changes grouped per part of this Technical Guideline, per building block (Application Profile (AP), Partial Application Process (PAP), Task, Function Module (FM)) or element (section, table, figure).
 
+## 1.1 Changelog Version 5.2-draft1
 
+This chapter includes all changes between Version 5.1 and Version 5.2-draft1.
 
-Federal Office for Information Security 
+### 1.1.1 Changelog BSI TR-03121, Part 3
 
-3 
+<table><tr><td>TR Volume</td><td>Block / Section / Type</td><td>Name</td><td>Type of Change</td><td>Change Description</td></tr><tr><td>IMA</td><td>-</td><td>-</td><td>Added</td><td>Initial release of volume BSI TR-03121-3.6 (Immigration Authorities)</td></tr></table>
 
-1 Changelog 
+Table 1.1 Changelog BSI TR-03121, Part 3
 
-|**TR Volume**|**Block /**<br>**Section /**<br>**Type**|**Name**|**Type of**<br>**Change**|**Change Description**|
-|---|---|---|---|---|
-|BCL|FM|LOG-ALL-<br>BCL|Changed|Added recommendation to log record image also separately.|
-|IMA|FM|LOG-ALL-<br>IMA|Added|Added new FM to IMA Volume.|
-|BCL, IMA|FM|COD-ALL-<br>EES|Added|Added new FM to BCL and IMA Volume.|
-|IMA|FM|COD-ALL-<br>GSAT3|Added|Added new FM to IMA Volume.|
-|BCL, IMA|PAP|ACQ-FPS-<br>SV-1|Changed|Shortened to technical aspects and renamed to "Supervised Acquisi<br>tion Single Slap".|
-|BCL, IMA|PAP|ACQ-FPS-<br>SV-1|Changed|HLBS Service Definition to implement referenced.|
-|-|Bibliogra<br>phy|EES_ICD_FP|Removed|-|
-|-|Bibliogra<br>phy|EES_ICD_FI|Removed|-|
-|-|Bibliogra<br>phy|EES_ICD|Added|Version 06_00_00, 2021|
-|BCL, GID,<br>VIS, GIS,<br>IMA|FM|AS-FP-SLP|Changed|This FM only applies, when the scanner runs in slap acquisition mo<br>de.|
-|IMA|AP|Applicati<br>on Profi<br>le Multi<br>modal Pro<br>cessing in<br>Immigra<br>tion Aut<br>horities for<br>SIS|Changed|FI acquisition removed.|
-|BCL, IMA|PAP Task|ACQ-FPP-<br>SV-2|Changed|Added the operator decision to accept or recapture a fingerprint of<br>the process diagram in the text.|
+## 1.2 Changelog Version 5.2-draft2
 
+This chapter includes all changes between Version 5.2-draft1 and Version 5.2-draft2.
 
+### 1.2.1 Changelog BSI TR-03121, Part 1
 
-**Table 1.4** Changelog BSI TR-03121, Part 3 
+<table><tr><td>Element Name</td><td>Type of Change</td><td>Change Description</td></tr><tr><td>-</td><td>-</td><td>No Changes</td></tr></table>
 
-## 1.3 Changelog Version 5.2-draft3 
+Table 1.2 Changelog BSI TR-03121, Part 1
 
-This chapter includes all changes between Version 5.2-draft2 and Version 5.2-draft3. 
+### 1.2.2 Changelog BSI TR-03121, Part 2, Volume HLBS
 
-## 1.3.1 Changelog BSI TR-03121, General 
+<table><tr><td>Element Name</td><td>Type of Change</td><td>Change Description</td></tr><tr><td>Service Definition &quot;Facial Image Acquisition System&quot;</td><td>Changed</td><td>Added User Command &quot;RotateManually&quot; and feedback &quot;QACroppedFacialImageRotation&quot;. Added information for feedback &quot;QAEntireFacialImage&quot; that the ImageRegion SHALL be used for marking the area of the cropped facial image.</td></tr><tr><td>Service Definition &quot;Basic Facial Image Acquisition System&quot;</td><td>Added</td><td>Service Definition Basic Facial Image Acquisition System added.</td></tr><tr><td>Service Definition &quot;Facial Image Acquisition System&quot;</td><td>Changed</td><td>Changed possible value annotation for feedback images from &quot;Image in a common data format (jpeg, bmp or png) expected&quot; to &quot;Image in a common data format (e.g. jpeg or bmp) expected&quot;.</td></tr><tr><td>Service Definition &quot;Fingerprint Acquisition&quot;</td><td>Changed</td><td>Changed possible value annotation for feedback images from &quot;Image in a common data format (jpeg, bmp or png) expecting&quot; to &quot;Image in a common data format (e.g. jpeg or bmp) expected&quot;.</td></tr><tr><td>Service Definition for &quot;Self Service System&quot;</td><td>Changed</td><td>Changed possible value annotation for feedback images from &quot;Image in a common data format (jpeg, bmp or png) expected&quot; to &quot;Image in a common data format (e.g. jpeg or bmp) expected&quot;.</td></tr><tr><td>Data Types &quot;Application-Profile&quot;</td><td>Added</td><td>Format Restriction added: &quot;IMA_MultiModalProcessingImmigrationAuthoritiesEES&quot;</td></tr><tr><td>Data Types &quot;Application-Profile&quot;</td><td>Added</td><td>Format Restriction added: &quot;IMA_MultiModalProcessingImmigrationAuthorityEESIS&quot;</td></tr></table>
 
-|**Element Name**|**Type of**<br>**Change**|**Change Description**|
-|---|---|---|
-|-|-|_No Changes_|
+Table 1.3 Changelog BSI TR-03121, Part 2
 
+<!-- page: 7 -->
 
+1.2.3 Changelog BSI TR-03121, Part 3
 
-**Table 1.5** Changelog BSI TR-03121, Part 1 
+<table><tr><td>TR Volume</td><td>Block / Section / Type</td><td>Name</td><td>Type of Change</td><td>Change Description</td></tr><tr><td>BCL</td><td>FM</td><td>UI-FI-BSJ</td><td>Fixed</td><td>Requirements for the UI of the feedback screen take only effect, if another FM requires the system to have such a feedback screen.</td></tr><tr><td>BCL, GID, ARE, IMA</td><td>FM</td><td>QA-FI-SB</td><td>Changed, Renamed</td><td>Removed volume specific information (threshold requirements) and renamed FM to QA-FI-GENERIC.</td></tr><tr><td>BCL</td><td>FM</td><td>QA-FI-BCL</td><td>Added</td><td>Volume specific threshold requirements added to this FM.</td></tr><tr><td>GID</td><td>FM</td><td>QA-FI-GID</td><td>Added</td><td>Volume specific threshold requirements added to this FM.</td></tr><tr><td>ARE</td><td>FM</td><td>QA-FI-ARE</td><td>Added</td><td>Volume specific threshold requirements added to this FM.</td></tr><tr><td>IMA</td><td>FM</td><td>QA-FI-IMA</td><td>Added</td><td>Volume specific threshold requirements added to this FM.</td></tr><tr><td>BCL, IMA</td><td>FM</td><td>COM-FI-EES</td><td>Removed</td><td>Removed FM from volumes BCL and IMA.</td></tr><tr><td>BCL</td><td>FM</td><td>COM-FI-BCL</td><td>Added</td><td>Added compression requirements for entire volume.</td></tr><tr><td>IMA</td><td>FM</td><td>COM-FI-IMA</td><td>Added</td><td>Added compression requirements for entire volume.</td></tr><tr><td>BCL, IMA</td><td>FM</td><td>COM-FP-EES</td><td>Removed</td><td>Removed FM from volumes BCL and IMA.</td></tr><tr><td>BCL</td><td>FM</td><td>COM-FP-BCL</td><td>Added</td><td>Added compression requirements for entire volume.</td></tr><tr><td>IMA</td><td>FM</td><td>COM-FP-IMA</td><td>Added</td><td>Added compression requirements for entire volume.</td></tr><tr><td>IMA</td><td>FM</td><td>REF-FI-AAD</td><td>Removed</td><td>Removed FM from volume IMA.</td></tr><tr><td>IMA</td><td>FM</td><td>REF-FP-AAD</td><td>Removed</td><td>Removed FM from volume IMA.</td></tr><tr><td>IMA</td><td>FM</td><td>O-ALL-USV</td><td>Removed</td><td>Removed FM from volume IMA.</td></tr><tr><td>IMA</td><td>FM</td><td>COM-FP-WSQ</td><td>Removed</td><td>Removed FM from volume IMA.</td></tr><tr><td>IMA</td><td>AP</td><td>Multi-modal Processing in Immigration Authorities</td><td>Changed</td><td>&quot;elongation of resident permits&quot; changed to &quot;renewal of resident permits&quot;.</td></tr><tr><td>IMA</td><td>PAP</td><td>ACQ-FI-SV-4</td><td>Changed</td><td>Reference in Fig. fixed.</td></tr><tr><td>IMA</td><td>PAP Task</td><td>ACQ-FPS-SV-1</td><td>Changed</td><td>&quot;Increment i&quot; added in Fig.</td></tr><tr><td>GID</td><td>FM</td><td>EVA-FI-GENERIC</td><td>Changed</td><td>Detailed description in Tab.</td></tr><tr><td>GID</td><td>FM</td><td>EVA-FP-GENERIC</td><td>Changed</td><td>Detailed description in Tab.</td></tr><tr><td>BCL</td><td>FM</td><td>AS-FP-MF</td><td>Removed</td><td>PNG as return format.</td></tr><tr><td>BCL</td><td>FM</td><td>AS-FI-ICS</td><td>Removed</td><td>PNG as return format.</td></tr><tr><td>BCL</td><td>FM</td><td>AS-FP-SLP</td><td>Changed</td><td>Classification threshold only for more than two classes.</td></tr></table>
 
-## 1.3.2 Changelog BSI TR-03121, Part 1 
+<!-- page: 8 -->
 
-|**Element Name**|**Type of**<br>**Change**|**Change Description**|
-|---|---|---|
-|-|-|_No Changes_|
+<table><tr><td>TR Volume</td><td>Block / Section / Type</td><td>Name</td><td>Type of Change</td><td>Change Description</td></tr><tr><td>BCL, GID, ARE, IMA</td><td>FM</td><td>LOG-ALL-GENERIC</td><td>Changed</td><td>Added Application Profile element.</td></tr><tr><td>BCL, GID, ARE, IMA</td><td>FM</td><td>LOG-FI-GENERIC</td><td>Changed</td><td>Added Application Profile and time out, element. For each capture added the operation mode, vertical position, illumination level and focus distance attribute.</td></tr><tr><td>BCL, GID, ARE, IMA</td><td>FM</td><td>LOG-FP-GENERIC</td><td>Changed</td><td>Added Application Profile and time out element.</td></tr><tr><td>IMA</td><td>PAP</td><td>ACQ-FI-SV-4</td><td>Changed</td><td>Adapted Capture Process to new HLBS Service Definition Basic Facial Image Acquisition System</td></tr><tr><td>BCL, IMA</td><td>PAP Task</td><td>ACQ-FI-1</td><td>Changed</td><td>Removed annotation with used FMs on &quot;Retrieve image from hardware&quot;, due to ambiguous mapping of FMs in Volumes where FM is not used.</td></tr><tr><td>BCL, GID, ARE, IMA</td><td>PAP</td><td>Introduction</td><td>Changed</td><td>Removed example FM categories that may apply for Application Profiles, as not all of them are existing in each Volume.</td></tr><tr><td>IMA</td><td>FM</td><td>COD-ALL-IMA</td><td>Added</td><td>Added new log schema for immigration authorities.</td></tr><tr><td>IMA</td><td>AP</td><td>Multi-modal Processing in Immigration Authorities</td><td>Changed</td><td>Removed rolled finger acquisition and facial image acquisition from overall process.</td></tr><tr><td>IMA</td><td>FM</td><td>AH-FI-ICS</td><td>Removed</td><td>Not relevant for IMA Volume.</td></tr><tr><td>IMA</td><td>FM</td><td>AS-FI-ICS</td><td>Removed</td><td>Not relevant for IMA Volume.</td></tr><tr><td>IMA</td><td>FM</td><td>AS-FP-ROLL</td><td>Removed</td><td>Not relevant for IMA Volume.</td></tr><tr><td>IMA</td><td>PAP</td><td>ACQ-FI-M-1</td><td>Removed</td><td>Not relevant for IMA Volume.</td></tr><tr><td>IMA</td><td>PAP</td><td>ACQ-FP10R-SV-1</td><td>Removed</td><td>Not relevant for IMA Volume.</td></tr><tr><td>IMA</td><td>PAP</td><td>ACQ-FP4141-SV-1</td><td>Changed</td><td>HLBS Service Definition to implement referenced.</td></tr><tr><td>IMA</td><td>PAP</td><td>ACQ-FP442-SV-1</td><td>Changed</td><td>HLBS Service Definition to implement referenced.</td></tr><tr><td>IMA</td><td>AP</td><td>Application Profile Multi-modal Processing in Immigration Authorities</td><td>Changed</td><td>Split into two APs: &quot;Application Profile Multimodal Processing in Immigration Authorities for EES&quot; and &quot;Application Profile Multimodal Processing in Immigration Authorities for SIS&quot;</td></tr><tr><td>IMA</td><td>Introduction</td><td>Introduction</td><td>Changed</td><td>Introduction taken from &quot;Application Profile Multimodal Processing in Immigration Authorities&quot;</td></tr><tr><td>BCL, IMA</td><td>FM</td><td>BIP-FI-BCL</td><td>Renamed</td><td>Renamed FM BIP-FI-BCL to BIP-FI-APP.</td></tr><tr><td>BCL, IMA</td><td>FM</td><td>BIP-FI-APP</td><td>Changed</td><td>Generalised wording (e.g. passenger to biometric subject) to better suit for more volumes.</td></tr></table>
 
+<!-- page: 9 -->
 
+<table><tr><td>TR Volume</td><td>Block / Section / Type</td><td>Name</td><td>Type of Change</td><td>Change Description</td></tr><tr><td>BCL</td><td>FM</td><td>LOG-ALL-BCL</td><td>Changed</td><td>Added recommendation to log record image also separately.</td></tr><tr><td>IMA</td><td>FM</td><td>LOG-ALL-IMA</td><td>Added</td><td>Added new FM to IMA Volume.</td></tr><tr><td>BCL, IMA</td><td>FM</td><td>COD-ALL-EES</td><td>Added</td><td>Added new FM to BCL and IMA Volume.</td></tr><tr><td>IMA</td><td>FM</td><td>COD-ALL-GSAT3</td><td>Added</td><td>Added new FM to IMA Volume.</td></tr><tr><td>BCL, IMA</td><td>PAP</td><td>ACQ-FPS-SV-1</td><td>Changed</td><td>Shortened to technical aspects and renamed to &quot;Supervised Acquisition Single Slap&quot;.</td></tr><tr><td>BCL, IMA</td><td>PAP</td><td>ACQ-FPS-SV-1</td><td>Changed</td><td>HLBS Service Definition to implement referenced.</td></tr><tr><td>-</td><td>Bibliography</td><td>EES_ICD_FP</td><td>Removed</td><td>-</td></tr><tr><td>-</td><td>Bibliography</td><td>EES_ICD_FI</td><td>Removed</td><td>-</td></tr><tr><td>-</td><td>Bibliography</td><td>EES_ICD</td><td>Added</td><td>Version 06_00_00, 2021</td></tr><tr><td>BCL, GID, VIS, GIS, IMA</td><td>FM</td><td>AS-FP-SLP</td><td>Changed</td><td>This FM only applies, when the scanner runs in slap acquisition mode.</td></tr><tr><td>IMA</td><td>AP</td><td>Application Profile Multi-modal Processing in Immigration Authorities for SIS</td><td>Changed</td><td>FI acquisition removed.</td></tr><tr><td>BCL, IMA</td><td>PAP Task</td><td>ACQ-FPP-SV-2</td><td>Changed</td><td>Added the operator decision to accept or recapture a fingerprint of the process diagram in the text.</td></tr></table>
 
-**Table 1.6** Changelog BSI TR-03121, Part 1 
+Table 1.4 Changelog BSI TR-03121, Part 3
 
-Federal Office for Information Security 
+# 1.3 Changelog Version 5.2-draft3
 
-4 
+This chapter includes all changes between Version 5.2-draft2 and Version 5.2-draft3.
 
-1 Changelog 
+## 1.3.1 Changelog BSI TR-03121, General
 
-## 1.3.3 Changelog BSI TR-03121, Part 2, Volume HLBS 
+<table><tr><td>Element Name</td><td>Type of Change</td><td>Change Description</td></tr><tr><td>-</td><td>-</td><td>No Changes</td></tr></table>
 
-|**Element Name**|**Type of**<br>**Change**|**Change Description**|
-|---|---|---|
-|Service Definition Self-<br>Service System|Changed|Removed ReferenceImage configuration parameter for SSS Service Definition (Au<br>tomated Acquisition of Facial Images).|
-|Client-Server Connection<br>Scenarios|Added|Figure for logical HLBS Architecture.|
+Table 1.5 Changelog BSI TR-03121, Part 1
 
+## 1.3.2 Changelog BSI TR-03121, Part 1
 
+<table><tr><td>Element Name</td><td>Type of Change</td><td>Change Description</td></tr><tr><td>-</td><td>-</td><td>No Changes</td></tr></table>
 
-**Table 1.7** Changelog BSI TR-03121, Part 2 
+Table 1.6 Changelog BSI TR-03121, Part 1
 
-## 1.3.4 Changelog BSI TR-03121, Part 3 
+<!-- page: 10 -->
 
-|**TR Volume**|**Block /**<br>**Section /**<br>**Type**|**Name**|**Type of**<br>**Change**|**Change Description**|
-|---|---|---|---|---|
-|BCL|FM|AH-ALL-<br>SSS|Changed|Clarified that the identification of multiple persons is required du<br>ring the capture of fingerprints.|
-|BCL, IMA|PAP Task|ACQ-FPS-<br>SV-1|Fixed|Uniformed information of text and process diagram (added more in<br>formation about counter handling in the text).|
-|ARE|PAP Task|ACQ-FPS-<br>SV-2|Fixed|Uniformed information of text and process diagram (added more in<br>formation about counter handling in the text).|
-|BCL, GID|PAP Task|ACQ-FPP-<br>SV-2|Fixed|Uniformed information of text and process diagram (added more in<br>formation about counter handling in the text).|
-|ARE|PAP Task|ACQ-FPS-<br>SV-2|Changed|Slap classifier added.|
-|ARE|AP|Applicati<br>on Profile<br>Arrival At<br>testation<br>Document|Changed|FM AS-FP-SLP added to List of Mandatory Function Modules.|
-|BCL|AP|Applicati<br>on Profile<br>Automa<br>ted Border<br>Control<br>(Face-Ve<br>rification<br>Only)|Changed|FM COD-FI-GENERIC added to List of Mandatory Function Modu<br>les.|
-|BCL, VIS,<br>IMA|FM|COD-ALL-<br>GENERIC|Removed||
-|BCL|FM|AH-FI-<br>BCL|Changed|Background blurring removed.|
-|BCL, GID,<br>VIS, ARE,<br>GIS, IMA|FM|QA-FI-SB|Removed|All references to FM QA-FI-SB changed to FM QA-FI-GENERIC and<br>FM QA-FI-<VL>|
-|BCL|PAP|ACQ-FI-<br>M-1|Renamed|The process was renamed from PAP ACQ-FI-M-1 "Manual Facial<br>Image Acquisition System" to PAP ACQ-FI-SV-5 "Supervised Facial<br>Image Acquisition System".|
-|BCL|PAP|ACQ-FI-<br>SV-5|Changed|Specified process to perform cropping and de-rotation to face auto<br>matically with the option for the operator to optimise the cropping<br>and the de-rotation manually.|
-|BCL|PAP|ACQ-FI-<br>AUTO-1|Changed|Specified process to perform cropping and de-rotation to face auto<br>matically.|
-|BCL|PAP|ACQ-FI-<br>USV-1|Changed|Specified process to perform cropping and de-rotation to face auto<br>matically.|
+# 1.3.3 Changelog BSI TR-03121, Part 2, Volume HLBS
 
+<table><tr><td>Element Name</td><td>Type of Change</td><td>Change Description</td></tr><tr><td>Service Definition Self-Service System</td><td>Changed</td><td>Removed ReferenceImage configuration parameter for SSS Service Definition (Automated Acquisition of Facial Images).</td></tr><tr><td>Client-Server Connection Scenarios</td><td>Added</td><td>Figure for logical HLBS Architecture.</td></tr></table>
 
+Table 1.7 Changelog BSI TR-03121, Part 2
 
-Federal Office for Information Security 
+# 1.3.4 Changelog BSI TR-03121, Part 3
 
-5 
+<table><tr><td>TR Volume</td><td>Block / Section / Type</td><td>Name</td><td>Type of Change</td><td>Change Description</td></tr><tr><td>BCL</td><td>FM</td><td>AH-ALL-SSS</td><td>Changed</td><td>Clarified that the identification of multiple persons is required during the capture of fingerprints.</td></tr><tr><td>BCL, IMA</td><td>PAP Task</td><td>ACQ-FPS-SV-1</td><td>Fixed</td><td>Uniformed information of text and process diagram (added more information about counter handling in the text).</td></tr><tr><td>ARE</td><td>PAP Task</td><td>ACQ-FPS-SV-2</td><td>Fixed</td><td>Uniformed information of text and process diagram (added more information about counter handling in the text).</td></tr><tr><td>BCL, GID</td><td>PAP Task</td><td>ACQ-FPP-SV-2</td><td>Fixed</td><td>Uniformed information of text and process diagram (added more information about counter handling in the text).</td></tr><tr><td>ARE</td><td>PAP Task </td><td>ACQ-FPS-SV-2</td><td>Changed</td><td>Slap classifier added.</td></tr><tr><td>ARE</td><td>AP</td><td>Application Profile Arrival Attestation Document</td><td>Changed</td><td>FM AS-FP-SLP added to List of Mandatory Function Modules.</td></tr><tr><td>BCL</td><td>AP</td><td>Application Profile Automated Border Control (Face-Verification Only)</td><td>Changed</td><td>FM COD-FI-GENERIC added to List of Mandatory Function Modules.</td></tr><tr><td>BCL, VIS, IMA</td><td>FM</td><td>COD-ALL-GENERIC</td><td>Removed</td><td></td></tr><tr><td>BCL</td><td>FM</td><td>AH-FI-BCL</td><td>Changed</td><td>Background blurring removed.</td></tr><tr><td>BCL, GID, VIS, ARE, GIS, IMA</td><td>FM</td><td>QA-FI-SB</td><td>Removed</td><td>All references to FM QA-FI-SB changed to FM QA-FI-GENERIC and FM QA-FI-</td></tr><tr><td>BCL</td><td>PAP</td><td>ACQ-FI-M-1</td><td>Renamed</td><td>The process was renamed from PAP ACQ-FI-M-1 &quot;Manual Facial Image Acquisition System&quot; to PAP ACQ-FI-SV-5 &quot;Supervised Facial Image Acquisition System&quot;.</td></tr><tr><td>BCL</td><td>PAP</td><td>ACQ-FI-SV-5</td><td>Changed</td><td>Specified process to perform cropping and de-rotation to face automatically with the option for the operator to optimise the cropping and the de-rotation manually.</td></tr><tr><td>BCL</td><td>PAP</td><td>ACQ-FI-AUTO-1</td><td>Changed</td><td>Specified process to perform cropping and de-rotation to face automatically.</td></tr><tr><td>BCL</td><td>PAP</td><td>ACQ-FI-USV-1</td><td>Changed</td><td>Specified process to perform cropping and de-rotation to face automatically.</td></tr></table>
 
-1 Changelog 
+<!-- page: 11 -->
 
-|**TR Volume**|**Block /**<br>**Section /**<br>**Type**|**Name**|**Type of**<br>**Change**|**Change Description**|
-|---|---|---|---|---|
-|BCL|PAP Task|Slap Ac<br>quisition<br>Request<br>EES|Removed||
-|BCL|PAP|ACQ-FPS-<br>USV-1|Changed|Process simplified. Title changed to: "Unsupervised Acquisition Slap"<br>and process description added.|
-|ARE|FM|COD-ALL-<br>AAD|Renamed|Renamed FM COD-ALL-AAD to FM COD-ALL-ARE.|
-|ARE|FM|COD-ALL-<br>ARE|Changed|The name of corresponding schema file for logging changed from<br>`aadXvX.xsd`to`areXvX.xsd`and the root element changed from<br>`aad-app`to`are-log`.|
-|ARE|FM|EVA-ALL-<br>AAD|Renamed|Renamed FM EVA-ALL-AAD to FM EVA-ALL-ARE.|
-|ARE|FM|EVA-FI-<br>AAD|Renamed|Renamed FM EVA-FI-AAD to FM EVA-FI-ARE.|
-|ARE|FM|EVA-FP-<br>AAD|Renamed|Renamed FM EVA-FP-AAD to FM EVA-FP-ARE.|
-|ARE|FM|LOG-ALL-<br>AAD|Renamed|Renamed FM LOG-ALL-AAD to FM LOG-ALL-ARE.|
-|ARE|FM|REF-FI-<br>AAD|Renamed|Renamed FM REF-FI-AAD to FM REF-FI-ARE.|
-|ARE|FM|REF-FP-<br>AAD|Renamed|Renamed FM REF-FP-AAD to FM REF-FP-ARE.|
-|GID, ARE,<br>GIS, IMA|FM|AS-FI-DC|Changed|Camera resolution SHALL be chosen to acquire a facial image of at<br>least 1200 x 1600 pixels with an inter eye distance of at least 120 pi<br>xels.|
-|GID, VIS|PAP Task|ACQ-FPP-<br>USV-1|Added|Display warning message to user, if sequence check fails.|
-|BCL|FM|AS-FI-ICS|Removed|Export requirements for uncompressed images removed.|
-|GID|FM|COD-FI-<br>GID2|Added||
-|GID|AP|Facial<br>Images<br>Cloud|Added|Initial Release.|
-|GID|AP|Biometric<br>Data<br>Selection<br>Procedure|Added|Initial Release.|
-|GID|FM|PAD-FI-<br>APP1|Added||
-|BCL|AP|Applicati<br>on Profile<br>Semi-Mo<br>bile Ma<br>nual Bor<br>der Con<br>trol|Added|Initial Release.|
-|BCL|AP|Applicati<br>on Profi<br>le Update<br>Process|Removed|Removed empty application profile.|
+<table><tr><td>TR Volume</td><td>Block / Section / Type</td><td>Name</td><td>Type of Change</td><td>Change Description</td></tr><tr><td>BCL</td><td>PAP Task</td><td>Slap Acquisition Request EES</td><td>Removed</td><td></td></tr><tr><td>BCL</td><td>PAP</td><td>ACQ-FPS-USV-1</td><td>Changed</td><td>Process simplified. Title changed to: &quot;Unsupervised Acquisition Slap&quot; and process description added.</td></tr><tr><td>ARE</td><td>FM</td><td>COD-ALL-AAD</td><td>Renamed</td><td>Renamed FM COD-ALL-AAD to FM COD-ALL-ARE.</td></tr><tr><td>ARE</td><td>FM</td><td>COD-ALL-ARE</td><td>Changed</td><td>The name of corresponding schema file for logging changed from aadXvX.xsd to areXvX.xsd and the root element changed from aad-app to are-log.</td></tr><tr><td>ARE</td><td>FM</td><td>EVA-ALL-AAD</td><td>Renamed</td><td>Renamed FM EVA-ALL-AAD to FM EVA-ALL-ARE.</td></tr><tr><td>ARE</td><td>FM</td><td>EVA-FI-AAD</td><td>Renamed</td><td>Renamed FM EVA-FI-AAD to FM EVA-FI-ARE.</td></tr><tr><td>ARE</td><td>FM</td><td>EVA-FP-AAD</td><td>Renamed</td><td>Renamed FM EVA-FP-AAD to FM EVA-FP-ARE.</td></tr><tr><td>ARE</td><td>FM</td><td>LOG-ALL-AAD</td><td>Renamed</td><td>Renamed FM LOG-ALL-AAD to FM LOG-ALL-ARE.</td></tr><tr><td>ARE</td><td>FM</td><td>REF-FI-AAD</td><td>Renamed</td><td>Renamed FM REF-FI-AAD to FM REF-FI-ARE.</td></tr><tr><td>ARE</td><td>FM</td><td>REF-FP-AAD</td><td>Renamed</td><td>Renamed FM REF-FP-AAD to FM REF-FP-ARE.</td></tr><tr><td>GID, ARE, GIS, IMA</td><td>FM</td><td>AS-FI-DC</td><td>Changed</td><td>Camera resolution SHALL be chosen to acquire a facial image of at least 1200 x 1600 pixels with an inter eye distance of at least 120 pixels.</td></tr><tr><td>GID, VIS</td><td>PAP Task</td><td>ACQ-FPP-USV-1</td><td>Added</td><td>Display warning message to user, if sequence check fails.</td></tr><tr><td>BCL</td><td>FM</td><td>AS-FI-ICS</td><td>Removed</td><td>Export requirements for uncompressed images removed.</td></tr><tr><td>GID</td><td>FM</td><td>COD-FI-GID2</td><td>Added</td><td></td></tr><tr><td>GID</td><td>AP</td><td>Facial Images Cloud</td><td>Added</td><td>Initial Release.</td></tr><tr><td>GID</td><td>AP</td><td>Biometric Data Selection Procedure</td><td>Added</td><td>Initial Release.</td></tr><tr><td>GID</td><td>FM</td><td>PAD-FI-APP1</td><td>Added</td><td></td></tr><tr><td>BCL</td><td>AP</td><td>Application Profile Semi-Mobile Manual Border Control</td><td>Added</td><td>Initial Release.</td></tr><tr><td>BCL</td><td>AP</td><td>Application Profile Update Process</td><td>Removed</td><td>Removed empty application profile.</td></tr></table>
 
+<!-- page: 12 -->
 
+<table><tr><td>TR Volume</td><td>Block / Section / Type</td><td>Name</td><td>Type of Change</td><td>Change Description</td></tr><tr><td>BCL</td><td>AP</td><td>Application Profile Second Line</td><td>Removed</td><td>Removed unused application profile. See application profile MBC or Semi-Mobile MBC as replacements.</td></tr><tr><td>IMA</td><td>AP</td><td>Application Profile Multimodal Processing in Immigration Authorities for EES</td><td>Changed</td><td>FM QA-FI-PG is no requirement anymore within this application profile.</td></tr><tr><td>BCL, GID, ARE</td><td>PAP</td><td>General Process Requirements</td><td>Removed</td><td></td></tr><tr><td>BCL, GID, ARE</td><td>FM</td><td>Category Biometric Comparison</td><td>Changed</td><td>FM is now recommended.</td></tr><tr><td>BCL</td><td>PAP</td><td>VER-FP-1</td><td>Removed</td><td></td></tr></table>
 
-Federal Office for Information Security 
+Table 1.8 Changelog BSI TR-03121, Part 3
 
-6 
+# 1.4 Changelog Version 5.2
 
-1 Changelog 
+This chapter includes all changes between Version 5.2-draft3 and Version 5.2.
 
-|**TR Volume**|**Block /**<br>**Section /**<br>**Type**|**Name**|**Type of**<br>**Change**|**Change Description**|
-|---|---|---|---|---|
-|BCL|AP|Applicati<br>on Profile<br>Second Li<br>ne|Removed|Removed unused application profile. See application profile MBC or<br>Semi-Mobile MBC as replacements.|
-|IMA|AP|Applica<br>tion Pro<br>file Mul<br>timodal<br>Processing<br>in Immi<br>gration<br>Autho<br>rities for<br>EES|Changed|FM QA-FI-PG is no requirement anymore within this application<br>profile.|
-|BCL, GID,<br>ARE|PAP|General<br>Process<br>Require<br>ments|Removed||
-|BCL, GID,<br>ARE|FM|Category<br>Biometric<br>Compari<br>son|Changed|FM is now recommended.|
-|BCL|PAP|VER-FP-1|Removed||
+## 1.4.1 Changelog BSI TR-03121, General
 
+<table><tr><td>Element Name</td><td>Type of Change</td><td>Change Description</td></tr><tr><td>-</td><td>-</td><td>No Changes</td></tr></table>
 
+Table 1.9 Changelog BSI TR-03121, Part 1
 
-**Table 1.8** Changelog BSI TR-03121, Part 3 
+## 1.4.2 Changelog BSI TR-03121, Part 1
 
-## 1.4 Changelog Version 5.2 
+<table><tr><td>Element Name</td><td>Type of Change</td><td>Change Description</td></tr><tr><td>Function Module Classes</td><td>Add</td><td>Primary Information Item added to table.</td></tr></table>
 
-This chapter includes all changes between Version 5.2-draft3 and Version 5.2. 
+Table 1.10 Changelog BSI TR-03121, Part 1
 
-## 1.4.1 Changelog BSI TR-03121, General 
+## 1.4.3 Changelog BSI TR-03121, Part 2, Volume HLBS
 
-|**Element Name**|**Type of**<br>**Change**|**Change Description**|
-|---|---|---|
-|-|-|_No Changes_|
+<table><tr><td>Element Name</td><td>Type of Change</td><td>Change Description</td></tr><tr><td>API DataType &quot;ApplicationProfile&quot;</td><td>Changed</td><td>Added elements &quot;BCL_SemiMobileManualBorderControl&quot; and &quot;BCL_SelfService-System&quot;. Removed &quot;VIS_ManualCounter&quot; and &quot;GIS_MultimodalIndenticationWithWatchlistChecks&quot;.</td></tr></table>
 
+Table 1.11 Changelog BSI TR-03121, Part 2
 
+<!-- page: 13 -->
 
-**Table 1.9** Changelog BSI TR-03121, Part 1 
+1.4.4 Changelog BSI TR-03121, Part 3
 
-## 1.4.2 Changelog BSI TR-03121, Part 1 
+<table><tr><td>TR Volume</td><td>Block / Section / Type</td><td>Name</td><td>Type of Change</td><td>Change Description</td></tr><tr><td>GID</td><td>FM</td><td>QA-FI-PT</td><td>Clarified</td><td>The way template gets on the image is variable (e.g. manually done by supervisor or automatically done by software) and the medium of the template is not fixed (it can be physically or digitally).</td></tr><tr><td>GID</td><td>FM</td><td>COD-ALL-GID</td><td>Changed</td><td>Relevant schema version is 4v6 for this release.</td></tr><tr><td>ARE</td><td>FM</td><td>COD-ALL-ARE</td><td>Changed</td><td>Relevant schema version is 4v6 for this release.</td></tr><tr><td>BCL, GID, ARE, IMA</td><td>FM</td><td>COD-FI-GENERIC</td><td>Changed</td><td>Relevant schema version for volumes BCL and IMA is 4v7. Relevant schema version for volumes GID and ARE is 4v6.</td></tr><tr><td>BCL</td><td>FM</td><td>LOG-ALL-BCL</td><td>Changed</td><td>Added mapping of BCL Application Profiles to ApplicationProfile-element for logging.</td></tr><tr><td>IMA</td><td>FM</td><td>LOG-ALL-IMA</td><td>Changed</td><td>Added mapping of IMA Application Profiles to ApplicationProfile-element for logging. Removed requirement to not log purpose in case purpose is ambiguous (purpose &quot;other&quot; may be used now).</td></tr><tr><td>BCL, GID, ARE, IMA</td><td>FM</td><td>QA-FI-GENERIC</td><td>Changed</td><td>Clarified that the image type to process depends on the requirements of the application profile to implement.</td></tr><tr><td>BCL, GID, ARE, IMA</td><td>FM</td><td>LOG</td><td>Changed</td><td>Clarified that the logging modules and schema-requirements apply both.</td></tr><tr><td>BCL, GID, ARE, IMA</td><td>FM</td><td>LOG-FP-GENERIC</td><td>Changed</td><td>Reference to probe SHALL be logged.</td></tr><tr><td>BCL</td><td>FM</td><td>COD-ALL-BCL</td><td>Changed</td><td>Optional schema elements/attributes SHALL be considered as far as possible.</td></tr><tr><td>GID</td><td>FM</td><td>COD-ALL-GID</td><td>Changed</td><td>Optional schema elements/attributes SHALL be considered as far as possible.</td></tr><tr><td>ARE</td><td>FM</td><td>COD-ALL-ARE</td><td>Changed</td><td>Optional schema elements/attributes SHALL be considered as far as possible.</td></tr><tr><td>IMA</td><td>FM</td><td>COD-ALL-IMA</td><td>Changed</td><td>Optional schema elements/attributes SHALL be considered as far as possible.</td></tr><tr><td>BCL, GID</td><td>PAP Task</td><td>ACQ-FPS-USV-1</td><td>Changed</td><td>Harmonized BPMN-process with process description (sequence check only required for acquisitions of multiple slaps).</td></tr></table>
 
-|**Element Name**|**Type of**<br>**Change**|**Change Description**|
-|---|---|---|
-|Function Modu<br>le Classes|Add|Primary Information Item added to table.|
+Table 1.12 Changelog BSI TR-03121, Part 3
 
+# 1.5 Changelog Version 5.2.1
 
+This chapter includes all changes between Version 5.2 and Version 5.2.1.
 
-**Table 1.10** Changelog BSI TR-03121, Part 1 
+## 1.5.1 Changelog BSI TR-03121, General
 
-## 1.4.3 Changelog BSI TR-03121, Part 2, Volume HLBS 
+<table><tr><td>Element Name</td><td>Type of Change</td><td>Change Description</td></tr><tr><td>-</td><td>-</td><td>No Changes</td></tr></table>
 
-|**Element Name**|**Type of**<br>**Change**|**Change Description**|
-|---|---|---|
-|API DataType "Applicati<br>onProfile"|Changed|Added elements "BCL_SemiMobileManualBorderControl" and "BCL_SelfService<br>System". Removed "VIS_ManualCounter" and "GIS_MultimodalIndenticiationWi<br>thWatchlistChecks".|
+Table 1.13 Changelog BSI TR-03121, Part 1
 
+<!-- page: 14 -->
 
+# 1.5.2 Changelog BSI TR-03121, Part 1
 
-**Table 1.11** Changelog BSI TR-03121, Part 2 
+<table><tr><td>Element Name</td><td>Type of Change</td><td>Change Description</td></tr><tr><td>-</td><td>-</td><td>No Changes</td></tr></table>
 
-Federal Office for Information Security 
+Table 1.14 Changelog BSI TR-03121, Part 1
 
-7 
+# 1.5.3 Changelog BSI TR-03121, Part 2, Volume HLBS
 
-1 Changelog 
+<table><tr><td>Element Name</td><td>Type of Change</td><td>Change Description</td></tr><tr><td>-</td><td>-</td><td>No Changes</td></tr></table>
 
-## 1.4.4 Changelog BSI TR-03121, Part 3 
+Table 1.15 Changelog BSI TR-03121, Part 2
 
-|**TR Volume**|**Block /**<br>**Section /**<br>**Type**|**Name**|**Type of**<br>**Change**|**Change Description**|
-|---|---|---|---|---|
-|GID|FM|QA-FI-PT|Clarified|The way template gets on the image is variable (e.g. manually done<br>by supervisor or automatically done by software) and the medium of<br>the template is not fixed (it can be physically or digitally).|
-|GID|FM|COD-ALL-<br>GID|Changed|Relevant schema version is 4v6 for this release.|
-|ARE|FM|COD-ALL-<br>ARE|Changed|Relevant schema version is 4v6 for this release.|
-|BCL, GID,<br>ARE, IMA|FM|COD-FI-<br>GENERIC|Changed|Relevant schema version for volumes BCL and IMA is 4v7. Relevant<br>schema version for volumes GID and ARE is 4v6.|
-|BCL|FM|LOG-ALL-<br>BCL|Changed|Added mapping of BCL Application Profiles to ApplicationProfi<br>le-element for logging.|
-|IMA|FM|LOG-ALL-<br>IMA|Changed|Added mapping of IMA Application Profiles to ApplicationProfi<br>le-element for logging. Removed requriement to not log purpose in<br>case purpose is ambiguous (purpose "other" may be used now).|
-|BCL, GID,<br>ARE, IMA|FM|QA-FI-<br>GENERIC|Changed|Clarified that the image type to process depends on the require<br>ments of the application profile to implement.|
-|BCL, GID,<br>ARE, IMA|FM|LOG|Changed|Clarified that the logging modules and schema-requirements apply<br>both.|
-|BCL, GID,<br>ARE, IMA|FM|LOG-FP-<br>GENERIC|Changed|Reference to probe SHALL be logged.|
-|BCL|FM|COD-ALL-<br>BCL|Changed|Optional schema elements/attributes SHALL be considered as far as<br>possible.|
-|GID|FM|COD-ALL-<br>GID|Changed|Optional schema elements/attributes SHALL be considered as far as<br>possible.|
-|ARE|FM|COD-ALL-<br>ARE|Changed|Optional schema elements/attributes SHALL be considered as far as<br>possible.|
-|IMA|FM|COD-ALL-<br>IMA|Changed|Optional schema elements/attributes SHALL be considered as far as<br>possible.|
-|BCL, GID|PAP Task|ACQ-FPS-<br>USV-1|Changed|Harmonized BPMN-process with process description (sequence<br>check only required for acquisitions of multiple slaps).|
+# 1.5.4 Changelog BSI TR-03121, Part 3
 
+<table><tr><td>TR Volume</td><td>Block / Section / Type</td><td>Name</td><td>Type of Change</td><td>Change Description</td></tr><tr><td>GID</td><td>AP</td><td>Facial Images Cloud</td><td>Removed</td><td>AP only required for Live Enrolment May 2025.</td></tr><tr><td>GID</td><td>AP</td><td>Biometric Data Selection Procedure</td><td>Removed</td><td>AP only required for Live Enrolment May 2025.</td></tr><tr><td>GID</td><td>FM</td><td>COD-FI-GID2</td><td>Removed</td><td>Part of AP Facial Images Cloud and therefore not needed anymore.</td></tr><tr><td>GID</td><td>FM</td><td>COD-FI-EXIF</td><td>Removed</td><td>Part of AP Facial Images Cloud and therefore not needed anymore.</td></tr></table>
 
+Table 1.16 Changelog BSI TR-03121, Part 3
 
-**Table 1.12** Changelog BSI TR-03121, Part 3 
+<!-- page: 15 -->
 
-## 1.5 Changelog Version 5.2.1 
+# 2 Introduction
 
-This chapter includes all changes between Version 5.2 and Version 5.2.1. 
+## 2.1 Motivation and Objectives of Technical Guideline Biometrics
 
-## 1.5.1 Changelog BSI TR-03121, General 
+Biometric methods are used in many different areas of applications. The solutions and systems available on the market are able to serve a broad range regarding performance, security, usability and standard conformance. For public sector applications, it is necessary to define precise requirements and general conditions. Furthermore, the systems have to be defined in a way which allows for extension in future developments.
 
-|**Element Name**|**Type of**<br>**Change**|**Change Description**|
-|---|---|---|
-|-|-|_No Changes_|
+The objective of this Technical Guideline (TR Biometrics) is to offer a basis for a consistent and comparable quality of public sector applications and for building a common architecture.
 
+This guideline has the following objectives:
 
+- Modularity: The complete guideline is built from several single guideline modules. For a single application area only the respective modules have to be taken into account. This is done in order to avoid side effects between different kinds of applications which would occur due to changes of special functions.
 
-**Table 1.13** Changelog BSI TR-03121, Part 1 
+- Clarity: The concept of this guideline follows a well structured framework. With this framework it is easily understandable which kind of guideline modules are valid for the respective application scenario.
 
-Federal Office for Information Security 
+- Expandability: Modularity is the key component of expandability in the scope of this guideline. This is valid regarding new applications as well as new functional units.
 
-8 
+- Standard conformance: The Technical Guideline takes national and international standards and guidelines into account and deploys them for governmental applications.
 
-1 Changelog 
+- Conformance and certification: The guideline modules are designed in such a way that requirements and conditions for single functional units are clearly separated from each other. Products for single functional units are clearly defined regarding the interfaces and the range of their functionality so that they can be tested for conformance with this guideline and certified.
 
-## 1.5.2 Changelog BSI TR-03121, Part 1 
+- Ability to reference: The use of functional units allows to specify precise requirements for products that are used in according application scenarios. Therefore, this guideline can be used as a reference e.g. for tenders.
 
-|**Element Name**|**Type of**<br>**Change**|**Change Description**|
-|---|---|---|
-|-|-|_No Changes_|
+- Market orientation: The definition of functional units is related to the products that can be found on the market. Requirements of the guideline can be unambiguously assigned to the respective systems and components.
 
+It should be noted that the content of this guideline is limited to the aspects of biometric characteristics. Interfaces to further technologies (e.g. connection of optical or electronic document readers) are out of scope of this document.
 
+## 2.2 Target Audience and User
 
-**Table 1.14** Changelog BSI TR-03121, Part 1 
+Audience for this guideline are institutions that are dealing with projects using biometric characteristics in public sector applications. These include:
 
-## 1.5.3 Changelog BSI TR-03121, Part 2, Volume HLBS 
+- Agencies that are issuing identity documents or visas, e.g. passport agencies of the local authorities or missions abroad of the Federal Foreign Office.
 
-|**Element Name**|**Type of**<br>**Change**|**Change Description**|
-|---|---|---|
-|-|-|_No Changes_|
+- Public Authorities using biometric applications for identity verification of people, e.g. the German Federal Police (Polizeien des Bundes) or the Police of the Federal States (Polizeien der Länder), the German Customs Administration (Bundeszollverwaltung) or the Federal Administrative Office (Bundesverwaltungsamt).
 
+Beside these users, this guideline also addresses vendors of biometric systems as well as integrators and application developers.
 
+## 2.3 Terminology
 
-**Table 1.15** Changelog BSI TR-03121, Part 2 
+The key words "MUST", MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this Technical Guideline are to be interpreted as described in [BIB_RFC2119].
 
-## 1.5.4 Changelog BSI TR-03121, Part 3 
+<!-- page: 16 -->
 
-|**TR Volume**|**Block /**<br>**Section /**<br>**Type**|**Name**|**Type of**<br>**Change**|**Change Description**|
-|---|---|---|---|---|
-|GID|AP|Facial<br>Images<br>Cloud|Removed|AP only required for Live Enrolment May 2025.|
-|GID|AP|Biometric<br>Data<br>Selection<br>Procedure|Removed|AP only required for Live Enrolment May 2025.|
-|GID|FM|COD-FI-<br>GID2|Removed|Part of AP Facial Images Cloud and therefore not needed anymore.|
-|GID|FM|COD-FI-<br>EXIF|Removed|Part of AP Facial Images Cloud and therefore not needed anymore.|
+## 2.4 Business Process Modelling Notation (BPMN)
 
+The processes in this Technical Guideline are modelled using the Business Process Modelling Notation (BPMN). ▶Figure 2.1 gives an overview over the relevant icons herein.
 
+![Figure](images/image_000001_98cd906eb1837431.png)
 
-**Table 1.16** Changelog BSI TR-03121, Part 3 
+<!-- page: 17 -->
 
-Federal Office for Information Security 
+# 3 Structure of Technical Guideline Biometrics
 
-9 
+This Technical Guideline consists of the following parts:
 
-2 Introduction 
+• Part 1: Framework (TR-03121-1)
 
-## 2 Introduction 
+TR-03121-1 is the framework document of the guideline. It explains the concept and the relation between the different parts.
 
-## 2.1 Motivation and Objectives of Technical Guideline Biometrics 
+• Part 2: Software Architecture (TR-03121-2)
 
-Biometric methods are used in many different areas of applications. The solutions and systems available on the market are able to serve a broad range regarding performance, security, usability and standard confor mance. For public sector applications, it is necessary to define precise requirements and general conditions. Furthermore, the systems have to be defined in a way which allows for extension in future developments. 
+The High Level Biometric Services (HLBS) as well as Service Definitions for specific use cases are specified here.
 
-The objective of this Technical Guideline (TR Biometrics) is to offer a basis for a consistent and comparable quality of public sector applications and for building a common architecture. 
+• Part 3: Application Profiles, Function Modules and Processes (TR-03121-3)
 
-This guideline has the following objectives: 
+- In the third part, the different Application Profiles with corresponding Partial Application Processes and Function Modules are defined. These contain the detailed technical requirements for each of the components.
 
-- _Modularity:_ The complete guideline is built from several single guideline modules. For a single application area only the respective modules have to be taken into account. This is done in order to avoid side effects between different kinds of applications which would occur due to changes of special functions. 
+- Application Profiles may reference Function Modules, Partial Application Processes and Service Definitions (refer to Part 2).
 
-- _Clarity:_ The concept of this guideline follows a well structured framework. With this framework it is easily understandable which kind of guideline modules are valid for the respective application scenario. 
+- Partial Application Processes may refer to Function Module Categories and may be comprised of Tasks. Tasks are processes which are part of more than one Partial Application Process.
 
-- _Expandability:_ Modularity is the key component of expandability in the scope of this guideline. This is valid regarding new applications as well as new functional units. 
+- For practical purposes, this part is split up in different volumes to serve different user groups.
 
-- _Standard conformance:_ The Technical Guideline takes national and international standards and guidelines into account and deploys them for governmental applications. 
+Please refer to ▶Figure 3.1 for a class diagram of the structure described above.
 
-- _Conformance and certification:_ The guideline modules are designed in such a way that requirements and conditions for single functional units are clearly separated from each other. Products for single functional units are clearly defined regarding the interfaces and the range of their functionality so that they can be tested for conformance with this guideline and certified. 
+<!-- page: 18 -->
 
-- _Ability to reference:_ The use of functional units allows to specify precise requirements for products that are used in according application scenarios. Therefore, this guideline can be used as a reference e.g. for tenders. 
+![Figure](images/image_000002_7ab0762cb24624ed.png)
 
-- _Market orientation:_ The definition of functional units is related to the products that can be found on the market. Requirements of the guideline can be unambiguously assigned to the respective systems and com ponents. 
+Additionally, the Technical Guideline BSI-TR 03122 "Conformance Test Specification for Technical Guideline TR-03121 Biometrics for Public Sector Applications" describes the requirements that are essential to declare conformance or to declare the absence of conformance. It consists of the following parts:
 
-It should be noted that the content of this guideline is limited to the aspects of biometric characteristics. In terfaces to further technologies (e.g. connection of optical or electronic document readers) are out of scope of this document. 
+• Part 1: Framework (TR-03122-1)
 
-## 2.2 Target Audience and User 
+• Part 3: Test Cases for Function Modules and Processes (TR-03122-3)
 
-Audience for this guideline are institutions that are dealing with projects using biometric characteristics in public sector applications. These include: 
+• Part 4: Additional Test Cases (TR-03122-4)
 
-- Agencies that are issuing identity documents or visas, e.g. passport agencies of the local authorities or mis sions abroad of the Federal Foreign Office. 
+<!-- page: 19 -->
 
-- Public Authorities using biometric applications for identity verification of people, e.g. the German Federal Police (Polizeien des Bundes) or the Police of the Federal States (Polizeien der Länder), the German Customs Administration (Bundeszollverwaltung) or the Federal Administrative Office (Bundesverwaltungsamt). 
+## 4 How to use this Technical Guideline
 
-Beside these users, this guideline also addresses vendors of biometric systems as well as integrators and app lication developers. 
+This chapter gives a short overview how to read and apply this guideline step by step.
 
-## 2.3 Terminology 
+1. The user chooses the desired Application Profile. With the help of the Application Profile the user can get a deeper insight into the application, the required software architecture components and the described functionality. TR-03121-2 offers further information about the software architecture component model.
 
-The key words "MUST", MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this Technical Guideline are to be interpreted as described in [BIB_RFC2119]. 
+2. Based on the Application Profile, the mandatory Partial Application Processes and Function Modules are identified. One profile can link to several Partial Application Processes and Function Modules due to different kinds of underlying biometric characteristics or the fact that different technologies (e.g. scanners or digital cameras for the digitisation of a photo) are used.
 
-Federal Office for Information Security 
+Function Modules are referenced by an explicit identifier, e.g. AH-FP-GID. The first part identifies the requirement type (e.g. Hardware), the second part represents the biometric characteristic (e.g. fingerprint), and the last part denotes a further descriptor, typically the scope (e.g. German Identity Document).
 
-10 
+Function Modules for different biometric characteristics are divided by a comma while a choice between different technologies is denoted by a slash (e.g. AH-FP-FTR, AH-PH-FBS/AH-PH-DC).
 
-2 Introduction 
+If a Function Module is denoted with a placeholder between a less-than and greater-than sign (< >) the actual referenced Function Module is dependant on the context in which the Function Module has been mentioned. For example the Function Module AH-FI-<VL> has been mentioned within a Partial Application Process used in the Border Control (BCL) volume, then the actual referenced Function Module is AH-FI-BCL. The same procedure holds for Application Profiles denoted as <AP> analogously. If no specific Function Module applies, then there are no further requirements defined for this context.
 
-## 2.4 Business Process Modelling Notation (BPMN) 
+Partial Application Processes are referenced by an explicit identifier, refer to Partial Application Profile section.
 
-The processes in this Technical Guideline are modelled using the Business Process Modelling Notation (BPMN). Figure 2.1 gives an overview over the relevant icons herein. 
+3. On the basis of the identifier the according Function Module and Partial Application Processes can be examined. Every Function Module and Partial Application Process provides detailed technical requirements and recommendations. Note, each reference to an Function Module or Partial Application Processes is a link within the document.
 
+<!-- page: 20 -->
 
-![](markdown/tr/TR-03121-1_Biometrics_GID_5_2_1-OR/TR-03121-1_Biometrics_GID_5_2_1-OR.pdf-0017-03.png)
+# 5 Logging scheme
 
+## 5.1 Use cases
 
-**----- Start of picture text -----**<br>
-Start Manual Closing Either-Opening or<br>Operator Task Or-Gateway<br>Schedule-Based<br>Start<br>Opening or<br>Closing Parallel<br>Biometric<br>Event/Message- Subject Task Gateway<br>Based Start<br>Opening or<br>End of process  Closing Complex<br>flow. If other  Gateway (Multiple<br>flows run in  Exclusive<br>parallel in the  Automated Task Options)<br>same diagram,<br>they continue. Opening or<br>Closing Event<br>Intermediate  Based Gateway<br>(Multiple<br>process Collapsed<br>Exclusive Options<br>Process with  triggerd by<br>Terminates whole  Subtasks messages)<br>process flow,<br>Opening or<br>including other<br>Closing Inclusive<br>flows still running<br>Gateway (Or-<br>in parallel in this<br>Gateway where<br>diagram.<br>one or more paths<br>are chosen)<br>Process jumps to<br>a compensate<br>step. Database or<br>Cache<br>Error occured<br>during task.<br>Process ends with<br>error. Ad hoc Process<br>(Expanded process, gathering all kind of subtasks which might<br>be called within this process in no specific order)<br>Process ends<br>with a message.<br>**----- End of picture text -----**<br>
+This chapter specifies a logging scheme, which allows to document all technical activities performed. The schema files contain additional and mandatory information on technical requirements.
 
+## 5.2 XML schemas
 
-**Figure 2.1.** BPMN Symbols used for the Process Modelling 
+The schema file trbio4v7.xsd imports all other schema files and as such the main file used for validation.
 
-Federal Office for Information Security 
+▶ Table 5.1 gives an overview of the different XML schema files.
 
-11 
+<table><tr><td>Application domain</td><td>Schemafile</td><td>Namespace</td></tr><tr><td>Alien register enrolment</td><td>aad4v6.xsd</td><td>http://trbio.bsi.bund.de/aad/4</td></tr><tr><td>Border control log</td><td>bcl4v7.xsd</td><td>http://trbio.bsi.bund.de/bcl/4</td></tr><tr><td>Type definitions</td><td>biotypes4v7.xsd</td><td>http://trbio.bsi.bund.de/base/4</td></tr><tr><td>German identity documents</td><td>gid4v6.xsd</td><td>http://trbio.bsi.bund.de/gid/4</td></tr><tr><td>High level biometric services</td><td>hlbs4v7.xsd</td><td>http://trbio.bsi.bund.de/hlbs/4</td></tr><tr><td>Immigration authorities</td><td>ima4v7.xsd</td><td>http://trbio.bsi.bund.de/ima/4</td></tr><tr><td>Conformance test specification</td><td>biocsts4v7.xsd</td><td>http://trbio.bsi.bund.de/biocsts/4</td></tr></table>
 
-3 Structure of Technical Guideline Biometrics 
+Table 5.1 Overview XML schema files
 
-## 3 Structure of Technical Guideline Biometrics 
+<!-- page: 21 -->
 
-This Technical Guideline consists of the following parts: 
+# 6 Application Profiles
 
-- Part 1: Framework (TR-03121-1) 
+Different areas in which this guideline can be used are defined in separate Application Profiles. Application Profiles can have mandatory status, e.g. through published regulations and laws or by requirements given in tenders. Besides, such Application Profiles can also be considered as Best Practices.
 
-   - TR-03121-1 is the framework document of the guideline. It explains the concept and the relation between the different parts. 
+An Application Profile is described with the following items:
 
-- Part 2: Software Architecture (TR-03121-2) 
+- Introduction (legal requirements)
 
-The High Level Biometric Services (HLBS) as well as Service Definitions for specific use cases are specified here. 
+- Process overview
 
-- Part 3: Application Profiles, Function Modules and Processes (TR-03121-3) 
+- Target audience
 
-   - In the third part, the different Application Profiles with corresponding Partial Application Processes and Function Modules are defined. These contain the detailed technical requirements for each of the com ponents. 
+- Users
 
-      - Application Profiles may reference Function Modules, Partial Application Processes and Service De finitions (refer to Part 2). 
+• Relevant standards and conditions
 
-      - Partial Application Processes may refer to Function Module Categories and may be comprised of _Tasks_ . Tasks are processes which are part of more than one Partial Application Process. 
+- List of
 
-   - For practical purposes, this part is split up in different volumes to serve different user groups. 
+• mandatory Function Modules
 
-Please refer to Figure 3.1 for a class diagram of the structure described above. 
+• mandatory Partial Application Processes
 
-Federal Office for Information Security 
+<!-- page: 22 -->
 
-12 
+# 7 Function Modules
 
-3 Structure of Technical Guideline Biometrics 
+## 7.1 Organisation of the Function Modules
 
+Specific technical requirements are structured in Function Modules. They contain detailed technical requirements for the respective component.
 
-![](markdown/tr/TR-03121-1_Biometrics_GID_5_2_1-OR/TR-03121-1_Biometrics_GID_5_2_1-OR.pdf-0019-01.png)
+Function Modules are aligned to the products on the market and to the targets of evaluation.
 
+Every Function Module is built of one or more sub-clauses which are assigned to unique identifiers. Within the sub-clauses requirements and recommendations are specified in detail.
 
-**----- Start of picture text -----**<br>
-TRBiom etrics<br>TR-03121<br>composed of<br>«abstract»<br>P a rts<br>specialises specialises specialises<br>P a rt1 P a rt2 P a rt3<br>describes describes<br>Volumes within Part3<br>Volumes_Part2 «abstract» Volumes_Part3 «abstract» Volumes within Part2 ---- Volume 1: BCLVolume 2: GID ----<br>Volume 2: HLBS<br>Volume 4: ARE<br>Volume 6: IMA<br>describes describes<br>ServiceDenition ApplicationProle<br>u s e s<br>im plem ents u s e s im plem ents<br>SpecicInterface PartialApplicationProcesses Test Cases in RealWorldApplication<br>u s e s BSI TR-03122 Part 3<br>contains u s e s<br>PAP_Tasks<br>u s e s<br>u s e s<br>FunctionModules Test Cases in<br>BSI TR-03122 Part 3<br>**----- End of picture text -----**<br>
+Partial Application Processes are referenced by their ID, which can contain up to three information items pointing to its contents.
 
+The basic structure of an ID is: "FM AAA-BBB-CCC", where "AAA" is the so-called primary information item (see: ▶Table 7.1).
 
-**Figure 3.1.** Class Diagram of the Technical Guidelines 
+## 7.2 Function Module Classes
 
-Additionally, the Technical Guideline BSI-TR 03122 "Conformance Test Specification for Technical Guideline TR-03121 Biometrics for Public Sector Applications" describes the requirements that are essential to declare conformance or to declare the absence of conformance. It consists of the following parts: 
+▶ Table 7.1 gives an overview of the different Function Module categories.
 
-- Part 1: Framework (TR-03122-1) 
+<table><tr><td>Function Module Category</td><td>Primary Information Item</td><td>Description</td></tr><tr><td>Acquisition Hardware</td><td>AH</td><td>Devices that are used for digitising physical representable biometric characteristics are called Acquisition Hardware. Scanners for capturing photographs, digital cameras to capture facial images, fingerprint sensors, or signature tablets can be named as examples.</td></tr><tr><td>Acquisition Software</td><td>AS</td><td>Acquisition Software encapsulates all functionality regarding image processing except for biometric purposes. Therefore, this module usually contains device driver software for the Acquisition Hardware or in general software that is very close to the physical hardware. Furthermore, colour management and image enhancement mechanisms are often part of this software layer.</td></tr><tr><td>Biometric Image Processing</td><td>BIP</td><td>The module Biometric Image Processing provides the extraction of all relevant biometric information from the data, which is provided by the Acquisition Hardware or the Acquisition Software layer. Thus, a proprietary data block is transformed to a digital image of a biometric characteristic. In general, specific image processing for biometric characteristics is addressed here e.g. provision of full frontal images or segmentation of fingerprints.</td></tr><tr><td>Biometric Comparison</td><td>CMP</td><td>The module Biometric Comparison encloses the mechanisms and algorithms to verify or identify an identity based on a one-to-one or one-to-many biometric comparison between reference data and a current biometric sample (usually a live presented image) no matter where the reference is stored.</td></tr></table>
 
-- Part 3: Test Cases for Function Modules and Processes (TR-03122-3) 
+<!-- page: 23 -->
 
-- Part 4: Additional Test Cases (TR-03122-4) 
+<table><tr><td>Function Module Category</td><td>Primary Information Item</td><td>Description</td></tr><tr><td>Coding</td><td>COD</td><td>This module contains the procedures to code logging data as well as biometric data in defined formats. Interoperability is provided by means of standard compliant coding.</td></tr><tr><td>Compression</td><td>COM</td><td>The objective of the module Compression is to keep the biometric data below a feasible size without losing too much quality for biometric verification or identification.</td></tr><tr><td>Evaluation</td><td>EVA</td><td>Methods and interfaces which are used in the scope of evaluation are the content of this module.</td></tr><tr><td>Logging</td><td>LOG</td><td>The module Logging contains requirements how and in which modality data has to be logged.</td></tr><tr><td>Operation</td><td>O</td><td>Within the module Operation, the working process is specified for the respective operator.</td></tr><tr><td>Presentation Attack Detection</td><td>PAD</td><td>The Presentation Attack Detection modules give requirements on fake detection. This encloses, among other things, functionality and certification requirements.</td></tr><tr><td>Quality Assessment</td><td>QA</td><td>This module contains all kinds of mechanisms and procedures to check the quality of the biometric data or to select the best quality data out of multiple instances. Quality Assessment is typically used in evaluation of an application&#x27;s performance over time.</td></tr><tr><td>Reference Storage</td><td>REF</td><td>The objective of this module is to store biometric data in a way that it can be used for reference purposes later on.</td></tr><tr><td>User Interface</td><td>UI</td><td>The User Interface modules give requirements on visualization and user interaction. This encloses, among other things, functionality, quality assurance information, and veto messages.</td></tr></table>
 
-Federal Office for Information Security 
+Table 7.1 Overview Function Module Categories
 
-13 
+<!-- page: 24 -->
 
-4 How to use this Technical Guideline 
+# 8 Partial Application Processes
 
-## 4 How to use this Technical Guideline 
+## 8.1 Organisation of the Partial Application Processes
 
-This chapter gives a short overview how to read and apply this guideline step by step. 
+Partial Application Processes are referenced by their ID, which can contain up to three information items pointing to its contents.
 
-1. The user chooses the desired Application Profile. With the help of the Application Profile the user can get a deeper insight into the application, the required software architecture components and the described functionality. TR-03121-2 offers further information about the software architecture component model. 
+The basic structure of an ID is: "PAP (Task) AAA-BBB-CCC-#".
 
-2. Based on the Application Profile, the mandatory Partial Application Processes and Function Modules are identified. One profile can link to several Partial Application Processes and Function Modules due to dif ferent kinds of underlying biometric characteristics or the fact that different technologies (e.g. scanners or digital cameras for the digitisation of a photo) are used. 
+Here, "Task" is optional and is only used if the PAP is a task. AAA is the primary information item, pointing to the main contents. BBB and CCC are optional information items, which can further specify the PAP. These information items may be 1-6 alphanumeric digits. The abbreviations used for the PAP ID are listed in ▶Table 8.1 and ▶Table 8.2. All PAP IDs end with a number #. This number is usually 1, unless multiple IDs with similar preceding information items exist. In this case, they are enumerated increasingly.
 
-Function Modules are referenced by an explicit identifier, e.g. AH-FP-GID. The first part identifies the requirement type (e.g. Hardware), the second part represents the biometric characteristic (e.g. fingerprint), and the last part denotes a further descriptor, typically the scope (e.g. German Identity Document). 
+<table><tr><td>Primary Information Item</td><td>Description</td></tr><tr><td>ACQ</td><td>Acquisition</td></tr><tr><td>ASS</td><td>Assessment</td></tr><tr><td>EVA</td><td>Evaluation</td></tr><tr><td>ID</td><td>Identification</td></tr><tr><td>LNK</td><td>Linking</td></tr><tr><td>REQ</td><td>Request</td></tr><tr><td>UPD</td><td>Update</td></tr><tr><td>VER</td><td>Verification</td></tr></table>
 
-Function Modules for different biometric characteristics are divided by a comma while a choice between different technologies is denoted by a slash (e.g. AH-FP-FTR, AH-PH-FBS/AH-PH-DC). 
+Table 8.1 Overview PAP ID Primary Information Items
 
-If a Function Module is denoted with a placeholder between a less-than and greater-than sign (< >) the actual referenced Function Module is dependant on the context in which the Function Module has been mentioned. For example the Function Module AH-FI-<VL> has been mentioned within a Partial Applica tion Process used in the Border Control (BCL) volume, then the actual referenced Function Module is AHFI-BCL. The same procedure holds for Application Profiles denoted as <AP> analogously. If no specific Function Module applies, then there are no further requirements defined for this context. 
+<table><tr><td>Optional Information Item</td><td>Description</td></tr><tr><td>B</td><td>Biometrics (fingerprints and facial images)</td></tr><tr><td>CL</td><td>Candidate List</td></tr><tr><td>FI</td><td>Facial Image</td></tr><tr><td>FP</td><td>Fingerprint</td></tr><tr><td>FP1P</td><td>1 Plain Fingerprint</td></tr><tr><td>FP2P</td><td>2 Plain Fingerprints</td></tr><tr><td>FP4141</td><td>Fingerprint 4-1-4-1</td></tr><tr><td>FP442</td><td>Fingerprint 4-4-2</td></tr><tr><td>FPP</td><td>Plain Fingerprint</td></tr><tr><td>FPR</td><td>Rolled Fingerprint</td></tr><tr><td>FPS</td><td>Single Slap Fingerprint Image</td></tr><tr><td>ID</td><td>Identification</td></tr><tr><td>nCIR</td><td>no Connected Identity Register</td></tr><tr><td>SV</td><td>Supervised</td></tr><tr><td>TF</td><td>Traveller File</td></tr><tr><td>USV</td><td>Unsupervised</td></tr><tr><td>VER</td><td>Verification</td></tr><tr><td>wCIR</td><td>with Connected Identity Register</td></tr></table>
 
-Partial Application Processes are referenced by an explicit identifier, refer to Partial Application Profile section. 
+Table 8.2 Overview PAP ID Optional Information Items
 
-3. On the basis of the identifier the according Function Module and Partial Application Processes can be ex amined. Every Function Module and Partial Application Process provides detailed technical requirements and recommendations. Note, each reference to an Function Module or Partial Application Processes is a link within the document. 
+<!-- page: 25 -->
 
-Federal Office for Information Security 
+List of Abbreviations
 
-14 
+<table><tr><td>Abbreviation</td><td>Description</td></tr><tr><td>AP</td><td>Application Profile</td></tr><tr><td>FM</td><td>Function Module</td></tr><tr><td>HLBS</td><td>High Level Biometric Services</td></tr><tr><td>PAP</td><td>Partial Application Process</td></tr></table>
 
-5 Logging scheme 
+<!-- page: 26 -->
 
-## 5 Logging scheme 
+# Bibliography
 
-## 5.1 Use cases 
-
-This chapter specifies a logging scheme, which allows to document all technical activities performed. The schema files contain additional and mandatory information on technical requirements. 
-
-## 5.2 XML schemas 
-
-The schema file `trbio4v7.xsd` imports all other schema files and as such the main file used for validation. 
-
-Table 5.1 gives an overview of the different XML schema files. 
-
-|**Application domain**|**Schemafile**|**Namespace**|
-|---|---|---|
-|Alien register enrolment|aad4v6.xsd|http://trbio.bsi.bund.de/aad/4|
-|Border control log|bcl4v7.xsd|http://trbio.bsi.bund.de/bcl/4|
-|Type definitions|biotypes4v7.xsd|http://trbio.bsi.bund.de/base/4|
-|German identity documents|gid4v6.xsd|http://trbio.bsi.bund.de/gid/4|
-|High level biometric services|hlbs4v7.xsd|http://trbio.bsi.bund.de/hlbs/4|
-|Immigration authorities|ima4v7.xsd|http://trbio.bsi.bund.de/ima/4|
-|Conformance test specification|biocts4v7.xsd|http://trbio.bsi.bund.de/biocts/4|
-
-
-
-**Table 5.1** Overview XML schema files 
-
-Federal Office for Information Security 
-
-15 
-
-6 Application Profiles 
-
-## 6 Application Profiles 
-
-Different areas in which this guideline can be used are defined in separate Application Profiles. Application Profiles can have mandatory status, e.g. through published regulations and laws or by requirements given in tenders. Besides, such Application Profiles can also be considered as Best Practices. 
-
-An Application Profile is described with the following items: 
-
-- Introduction (legal requirements) 
-
-- Process overview 
-
-   - Target audience 
-
-   - Users 
-
-- Relevant standards and conditions 
-
-- List of 
-
-   - mandatory Function Modules 
-
-   - mandatory Partial Application Processes 
-
-Federal Office for Information Security 
-
-16 
-
-7 Function Modules 
-
-## 7 Function Modules 
-
-## 7.1 Organisation of the Function Modules 
-
-Specific technical requirements are structured in Function Modules. They contain detailed technical require ments for the respective component. 
-
-Function Modules are aligned to the products on the market and to the targets of evaluation. 
-
-Every Function Module is built of one or more sub-clauses which are assigned to unique identifiers. Within the sub-clauses requirements and recommendations are specified in detail. 
-
-Partial Application Processes are referenced by their ID, which can contain up to three information items pointing to its contents. 
-
-The basic structure of an ID is: "FM AAA-BBB-CCC", where "AAA" is the so-called primary information item (see: Table 7.1). 
-
-## 7.2 Function Module Classes 
-
-Table 7.1 gives an overview of the different Function Module categories. 
-
-|**Function Module Category**|**Primary Information Item**|**Description**|
-|---|---|---|
-|Acquisition Hardware|AH|Devices that are used for digitising phy<br>sical representable biometric characte<br>ristics are called Acquisition Hardware.<br>Scanners for capturing photographs, di<br>gital cameras to capture facial images,<br>fingerprint sensors, or signature tablets<br>can be named as examples.|
-|Acquisition Software|AS|Acquisition Software encapsulates all<br>functionality regarding image proces<br>sing except for biometric purposes. The<br>refore, this module usually contains de<br>vice driver software for the Acquisiti<br>on Hardware or in general software that<br>is very close to the physical hardware.<br>Furthermore, colour management and<br>image enhancement mechanisms are<br>often part of this software layer.|
-|Biometric Image Processing|BIP|The module Biometric Image Proces<br>sing provides the extraction of all rele<br>vant biometric information from the<br>data, which is provided by the Acquisi<br>tion Hardware or the Acquisition Soft<br>ware layer. Thus, a proprietary data<br>block is transformed to a digital image<br>of a biometric characteristic. In gene<br>ral, specific image processing for bio<br>metric characteristics is addressed he<br>re e.g. provision of full frontal images or<br>segmentation of fingerprints.|
-|Biometric Comparison|CMP|The module Biometric Comparison en<br>closes the mechanisms and algorithms<br>to verify or identify an identity based on<br>a one-to-one or one-to-many biometric<br>comparison between reference data and<br>a current biometric sample (usually a<br>live presented image) no matter where<br>the reference is stored.|
-
-
-
-Federal Office for Information Security 
-
-17 
-
-7 Function Modules 
-
-|**Function Module Category**|**Primary Information Item**|**Description**|
-|---|---|---|
-|Coding|COD|This module contains the procedures to<br>code logging data as well as biometric<br>data in defined formats. Interoperability<br>is provided by means of standard comp<br>liant coding.|
-|Compression|COM|The objective of the module Compres<br>sion is to keep the biometric data be<br>low a feasible size without losing too<br>much quality for biometric verification<br>or identification.|
-|Evaluation|EVA|Methods and interfaces which are used<br>in the scope of evaluation are the con<br>tent of this module.|
-|Logging|LOG|The module Logging contains require<br>ments how and in which modality data<br>has to be logged.|
-|Operation|O|Within the module Operation, the<br>working process is specified for the re<br>spective operator.|
-|Presentation Attack Detection|PAD|The Presentation Attack Detection mo<br>dules give requirements on fake detec<br>tion. This encloses, among other things,<br>functionality and certification require<br>ments.|
-|Quality Assessment|QA|This module contains all kinds of me<br>chanisms and procedures to check the<br>quality of the biometric data or to select<br>the best quality data out of multiple in<br>stances. Quality Assessment is typical<br>ly used in evaluation of an application's<br>performance over time.|
-|Reference Storage|REF|The objective of this module is to store<br>biometric data in a way that it can be<br>used for reference purposes later on.|
-|User Interface|UI|The User Interface modules give requi<br>rements on visualization and user in<br>teraction. This encloses, among other<br>things, functionality, quality assurance<br>information, and veto messages.|
-
-
-
-**Table 7.1** Overview Function Module Categories 
-
-Federal Office for Information Security 
-
-18 
-
-8 Partial Application Processes 
-
-## 8 Partial Application Processes 
-
-## 8.1 Organisation of the Partial Application Processes 
-
-Partial Application Processes are referenced by their ID, which can contain up to three information items pointing to its contents. 
-
-The basic structure of an ID is: "PAP (Task) AAA-BBB-CCC-#". 
-
-Here, "Task" is optional and is only used if the PAP is a task. _AAA_ is the primary information item, pointing to the main contents. _BBB_ and _CCC_ are optional information items, which can further specify the PAP. These information items may be 1-6 alphanumeric digits. The abbreviations used for the PAP ID are listed in Ta ble 8.1 and Table 8.2. All PAP IDs end with a number _#_ . This number is usually 1, unless multiple IDs with similar preceding information items exist. In this case, they are enumerated increasingly. 
-
-|**Primary Information Item**|**Description**|
-|---|---|
-|ACQ|Acquisition|
-|ASS|Assessment|
-|EVA|Evaluation|
-|ID|Identification|
-|LNK|Linking|
-|REQ|Request|
-|UPD|Update|
-|VER|Verification|
-
-
-
-**Table 8.1** Overview PAP ID Primary Information Items 
-
-|**Optional Information Item**|**Description**|
-|---|---|
-|B|Biometrics (fingerprints and facial images)|
-|CL|Candidate List|
-|FI|Facial Image|
-|FP|Fingerprint|
-|FP1P|1 Plain Fingerprint|
-|FP2P|2 Plain Fingerprints|
-|FP4141|Fingerprint 4-1-4-1|
-|FP442|Fingerprint 4-4-2|
-|FPP|Plain Fingerprint|
-|FPR|Rolled Fingerprint|
-|FPS|Single Slap Fingerprint Image|
-|ID|Identification|
-|nCIR|no Connected Identity Register|
-|SV|Supervised|
-|TF|Traveller File|
-|USV|Unsupervised|
-|VER|Verification|
-|wCIR|with Connected Identity Register|
-
-
-
-**Table 8.2** Overview PAP ID Optional Information Items 
-
-Federal Office for Information Security 
-
-19 
-
-List of Abbreviations 
-
-## List of Abbreviations 
-
-|**Abbreviation**|**Description**|
-|---|---|
-|AP|Application Profile|
-|FM|Function Module|
-|HLBS|High Level Biometric Services|
-|PAP|Partial Application Process|
-
-
-
-Federal Office for Information Security 
-
-20 
-
-Bibliography 
-
-## Bibliography 
-
-[BIB_RFC2119] _RFC 2119: Key words for use in RFCs to Indicate Requirement Levels._ 
-
-Federal Office for Information Security 
-
-21 
-
-Bibliography 
-
-Federal Office for Information Security 
-
-22 
-
+[BIB_RFC2119] RFC 2119: Key words for use in RFCs to Indicate Requirement Levels.

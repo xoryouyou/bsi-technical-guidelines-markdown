@@ -1,448 +1,443 @@
+---
+source: "tr/BSI_TR_03125_Anlage_M1_V1_2_1.pdf"
+doc: "BSI_TR_03125_Anlage_M1_V1_2_1"
+pages: 16
+sha256: "48eb405cc9b498662c7d76ba227a52d7b0e8cb9be5ba824819389693bf137f80"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 1
+converted: 2026-12-06
+---
 
-![](markdown/tr/BSI_TR_03125_Anlage_M1_V1_2_1/BSI_TR_03125_Anlage_M1_V1_2_1.pdf-0001-00.png)
+## Inhaltsverzeichnis
 
+- [Beweiswerterhaltung kryptographisch signierter Dokumente](#beweiswerterhaltung-kryptographisch-signierter-dokumente)
+- [2.1 Ziele](#2-1-ziele)
+- [3.1 Grundlegender Aufbau und funktionale Abgrenzung](#3-1-grundlegender-aufbau-und-funktionale-abgrenzung)
+- [3.2 Integration des ArchiSafe-Moduls](#3-2-integration-des-archisafe-moduls)
+- [3.3 Erfüllung sicherheitstechnischer Grundanforderungen](#3-3-erf-llung-sicherheitstechnischer-grundanforderungen)
+- [Begriffsdefinitionen:](#begriffsdefinitionen)
+- [4.1 Archivierung elektronischer Daten – ArchiveSubmissionRequest](#4-1-archivierung-elektronischer-daten-archivesubmissionrequest)
+- [4.2 Aktualisieren archivierter Daten – ArchiveUpdateRequest](#4-2-aktualisieren-archivierter-daten-archiveupdaterequest)
+- [4.3 Abruf archivierter Daten – ArchiveRetrievalRequest](#4-3-abruf-archivierter-daten-archiveretrievalrequest)
+- [4.4 Löschen von Archivdaten – ArchiveDeletionRequest](#4-4-l-schen-von-archivdaten-archivedeletionrequest)
+- [4.5 Rückgabe technischer Beweisdaten – ArchiveEvidenceRequest](#4-5-r-ckgabe-technischer-beweisdaten-archiveevidencerequest)
 
-BSI Technische Richtlinie 03125 Beweiswerterhaltung kryptographisch signierter Dokumente **Anlage TR-ESOR-M.1: ArchiSafe-Modul** 
+<!-- page: 0 -->
 
-Bezeichnung Archisafe-Modul Kürzel BSI TR-ESOR-M.1 Version 1.2.1 (auf Basis der eIDAS-Verordnung) Datum 15.03.2018 
+# BSI Technische Richtlinie 03125
 
-- Beweiswerterhaltung kryptographisch signierter Dokumente (TR ESOR) 
+## Beweiswerterhaltung kryptographisch signierter Dokumente
 
-BSI TR 03125 
+### Anlage TR-ESOR-M.1: ArchiSafe-Modul
 
-Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 53133 Bonn Tel.: +49 228 99 9582-0 E-Mail:  tresor@bsi.bund.de Internet: https://www.bsi.bund.de © Bundesamt für Sicherheit in der Informationstechnik 2018 
+Bezeichnung Archisafe-Modul
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Kürzel BSI TR-ESOR-M.1
 
-ArchiSafe-Modul 
+Version 1.2.1 (auf Basis der eIDAS-Verordnung)
 
-## **Inhaltsverzeichnis** 
+Datum 15.03.2018
 
-|**Inhaltsverzeichnis**||
-|---|---|
-|1. Einführung|4|
-|2. Übersicht|6|
-|2.1 Ziele Überschrift bündig zum Rand gesetzt|6|
-|3. Definition des ArchiSafe-Moduls|8|
-|3.1 Grundlegender Aufbau und funktionale Abgrenzung|8|
-|3.2 Integration des ArchiSafe-Moduls|8|
-|3.3 Erfüllung sicherheitstechnischer Grundanforderungen|8|
-|4. Funktionale Anforderungen|9|
-|4.1 Archivierung elektronischer Daten – ArchiveSubmissionRequest|10|
-|4.2 Aktualisieren archivierter Daten – ArchiveUpdateRequest|12|
-|4.3 Abruf archivierter Daten – ArchiveRetrievalRequest|13|
-|4.4 Löschen von Archivdaten – ArchiveDeletionRequest|14|
-|4.5 Rückgabe technischer Beweisdaten – ArchiveEvidenceRequest|14|
-|4.6 Rückgabe von Datenelementen – ArchiveDataRequest|15|
-|4.7 Prüfen des Archivdatenobjektes samt der darin enthaltenen oder zusätzlich übergebenen beweisre-||
-|levanten Daten und Beweisdaten – VerifyRequest|15|
-|5. Sicherheitsfunktionen|16|
+<!-- page: 1 -->
 
+Bundesamt für Sicherheit in der Informationstechnik
 
+Postfach 20 03 63
 
-Bundesamt für Sicherheit in der Informationstechnik 
+53133 Bonn
 
-3 
+Tel.: +49 228 99 9582-0
 
-TR-ESOR-M.1 
+E-Mail: tresor@bsi.bund.de
 
-## **1. Einführung** 
+Internet: https://www.bsi.bund.de
 
-Ziel der Technischen Richtlinie „Beweiswerterhaltung kryptographisch signierter Dokumente“ ist die Spezifikation sicherheitstechnischer Anforderungen für den langfristigen Beweiswerterhalt von kryptographisch signierten elektronischen Dokumenten und Daten nebst zugehörigen elektronischen Verwaltungsdaten (Metadaten). 
+© Bundesamt für Sicherheit in der Informationstechnik 2018
 
-Eine für diese Zwecke definierte Middleware (TR-ESOR-Middleware) im Sinn dieser Richtlinie umfasst alle diejenigen Module ( **M** ) und Schnittstellen ( **S)** , die zur Sicherung und zum Erhalt der Authentizität und zum Nachweis der Integrität der aufbewahrten Dokumente und Daten eingesetzt werden. Die im Hauptdokument dieser Technischen Richtlinie vorgestellte Referenzarchitektur besteht aus den nachfolgend beschriebenen funktionalen und logischen Einheiten: 
+<!-- page: 2 -->
 
-- der Eingangs-Schnittstelle S.4 der TR-ESOR-Middleware, die dazu dient, die TR-ESORMiddleware in die bestehende IT- und Infrastrukturlandschaft einzubetten; 
+# Inhaltsverzeichnis
 
-- dem zentralen Middlewaremodul ( **[TR-ESOR-M.1]** ), welches den Informationsfluss in der Middleware regelt, die Sicherheitsanforderungen an die Schnittstellen zu den IT-Anwendungen  umsetzt und  für eine Entkopplung  von  Anwendungssystemen  und ECM/Langzeitspeicher sorgt; 
+1. Einführung 4
 
-- dem „Krypto“-Modul ( **[TR-ESOR-M.2]** ) nebst den zugehörigen Schnittstellen S.1 und S.3, das alle erforderlichen Funktionen zur Berechnung von Hashwerten, Prüfung elektronischer Signaturen bzw. Siegeln bzw. Zeitstempeln, zur Nachprüfung elektronischer Zertifikate und zum Einholen qualifizierter Zeitstempel sowie (optional) elektronischer Signaturen bzw. Siegel für die Middleware zur Verfügung stellt. Darüber hinaus kann es Funktionen zur Ver- und Entschlüsselung von Daten und Dokumenten zur Verfügung stellen; 
+2. Übersicht 6
 
-- dem „ArchiSig-Modul“ ( **[TR-ESOR-M.3]** ) mit der Schnittstelle S.6, das die erforderlichen Funktionen für die Beweiswerterhaltung der digital signierten Unterlagen bereitstellt; 
+2.1 Ziele Überschrift bündig zum Rand gesetzt 6
 
-- einem ECM/Langzeitspeicher mit den Schnittstellen S.2 und S.5, der die physische Archivierung/Aufbewahrung und auch das Speichern der beweiswerterhaltenden Zusatzdaten übernimmt. 
+3. Definition des ArchiSafe-Moduls 8
 
-   - _Dieser ECM/Langzeitspeicher ist nicht mehr direkt Teil der Technischen Richtlinie, gleichwohl werden über die beiden Schnittstellen, die noch Teil der TR-ESOR-Middleware sind, Anforderungen daran gestellt._ 
+3.1 Grundlegender Aufbau und funktionale Abgrenzung 8
 
-   - _Ebenso wenig ist die Applikationsschicht, die auch einen XML-Adapter enthalten kann, direkter Teil der Technischen Richtlinie, auch wenn dieser XML-Adapter als Teil einer Middleware implementiert werden kann._ 
+3.2 Integration des ArchiSafe-Moduls 8
 
-Bundesamt für Sicherheit in der Informationstechnik 
+3.3 Erfüllung sicherheitstechnischer Grundanforderungen 8
 
-4 
+4. Funktionale Anforderungen 9
 
-ArchiSafe-Modul 
+4.1 Archivierung elektronischer Daten – ArchiveSubmissionRequest 10
 
+4.2 Aktualisieren archivierter Daten – ArchiveUpdateRequest 12
 
-![](markdown/tr/BSI_TR_03125_Anlage_M1_V1_2_1/BSI_TR_03125_Anlage_M1_V1_2_1.pdf-0005-01.png)
+4.3 Abruf archivierter Daten – ArchiveRetrievalRequest 13
 
+4.4 Löschen von Archivdaten – ArchiveDeletionRequest 14
 
-**Abbildung 1: Schematische Darstellung der IT-Referenzarchitektur Format** 
+4.5 Rückgabe technischer Beweisdaten – ArchiveEvidenceRequest 14
 
-Die in Abbildung Abbildung 1 dargestellte IT-Referenzarchitektur orientiert sich an der ArchiSafe[1] Referenzarchitektur und soll die logische (funktionale) Interoperabilität künftiger Produkte mit den Zielen und Anforderungen der Technischen Richtlinie ermöglichen und unterstützen. 
+4.6 Rückgabe von Datenelementen – ArchiveDataRequest 15
 
-Diese Technische Richtlinie ist modular aufgebaut und spezifiziert in einzelnen Anlagen zum Hauptdokument die funktionalen und sicherheitstechnischen Anforderungen an die erforderlichen IT-Komponenten und Schnittstellen der TR-ESOR-Middleware. Die Spezifikationen sind strikt plattform-, produkt-, und herstellerunabhängig. 
+4.7 Prüfen des Archivdatenobjektes samt der darin enthaltenen oder zusätzlich übergebenen beweisrelevanten Daten und Beweisdaten – VerifyRequest 15
 
-Das vorliegende Dokument trägt die Bezeichnung „Anlage TR-ESOR-M.1“ und spezifiziert die funktionalen und sicherheitstechnischen Anforderungen an das Modul TR-ESOR-M.1 (im Folgenden kurz: ArchiSafe-Modul[2] ). 
+5. Sicherheitsfunktionen 16
 
-> 1 Siehe dazu http://www.archisafe.de 
+<!-- page: 3 -->
 
-> 2 Der Name „ArchiSafe“ bezieht sich auf das E-Government Projekt „ArchiSafe – rechts und revisionssichere Langzeitspeicherung elektronischer Dokumente“ der Physikalisch-Technischen Bundesanstalt im Jahre 2005, das im Rahmen der E-Government Programms „BundOnline 2005“ gefördert wurde. Ziel des Projektes war die Spezifikation und Umsetzung einer service-orientierten informationstechnischen Lösung für die rechts- und revisionssichere Langzeitspeicherung elektronischer Dokumente (mehr dazu unter: http://www.archisafe.de) 
+# 1. Einführung
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Ziel der Technischen Richtlinie „Beweiswerterhaltung kryptographisch signierter Dokumente“ ist die Spezifikation sicherheitstechnischer Anforderungen für den langfristigen Beweiswerterhalt von kryptographisch signierten elektronischen Dokumenten und Daten nebst zugehörigen elektronischen Verwaltungsdaten (Metadaten).
 
-5 
+Eine für diese Zwecke definierte Middleware (TR-ESOR-Middleware) im Sinn dieser Richtlinie umfasst alle diejenigen Module (M) und Schnittstellen (S), die zur Sicherung und zum Erhalt der Authentizität und zum Nachweis der Integrität der aufbewahrten Dokumente und Daten eingesetzt werden.
 
-TR-ESOR-M.1 
+Die im Hauptdokument dieser Technischen Richtlinie vorgestellte Referenzarchitektur besteht aus den nachfolgend beschriebenen funktionalen und logischen Einheiten:
 
-## **2. Übersicht** 
+- der Eingangs-Schnittstelle S.4 der TR-ESOR-Middleware, die dazu dient, die TR-ESOR-Middleware in die bestehende IT- und Infrastrukturlandschaft einzubetten;
 
-## **2.1 Ziele** 
+- dem zentralen Middlewaremodul (ITR-ESOR-M.1J), welches den Informationsfluss in der Middleware regelt, die Sicherheitsanforderungen an die Schnittstellen zu den IT-Anwendungen umsetzt und für eine Entkopplung von Anwendungssystemen und ECM/Langzeitspeicher sorgt;
 
-Ziel und Zweck des ArchiSafe-Moduls ist die Realisierung einer einheitlichen Schnittstelle mindestens der Archiv-Funktionen, die für den Beweiswerterhalt eine Rolle spielen. Um eine strikte logische Trennung der vorgelagerten IT-Fachanwendungen von den eigentlichen ECM/Langzeitspeichersystemen zu erreichen, wird empfohlen, alle notwendigen Archiv-Funktionen über das ArchiSafe-Modul herstellerunabhängig zu abstrahieren. 
+- dem „Krypto“-Modul (ITR-ESOR-M.2J) nebst den zugehörigen Schnittstellen S.1 und S.3, das alle erforderlichen Funktionen zur Berechnung von Hashwerten, Prüfung elektronischer Signaturen bzw. Siegeln bzw. Zeitstempeln, zur Nachprüfung elektronischer Zertifikate und zum Einholen qualifizierter Zeitstempel sowie (optional) elektronischer Signaturen bzw. Siegel für die Middleware zur Verfügung stellt. Darüber hinaus kann es Funktionen zur Ver- und Entschlüsselung von Daten und Dokumenten zur Verfügung stellen;
 
-Das ArchiSafe-Modul entkoppelt logisch und funktional den Datenfluss zwischen den IT-Fachanwendungen und dem elektronischen ECM/Langzeitspeicher zur Ablage oder zum Aufruf archivierter Daten und Dokumente. Darüber hinaus bietet dieses Modul einheitliche Schnittstellen zur Kommunikation mit kryptographischen Komponenten ( **[TR-ESOR-M.2]** und **[TR-ESOR-M.3]** in Abbildung Abbildung 1), die den Erhalt der Authentizität und Integrität der gespeicherten elektronischen Unterlagen unterstützen. 
+- dem „ArchiSig-Modul“ (ITR-ESOR-M.3J) mit der Schnittstelle S.6, das die erforderlichen Funktionen für die Beweiswerterhaltung der digital signierten Unterlagen bereitstellt;
 
-Jede Archivoperation der vorgelagerten externen IT-Anwendungen, die dem Zweck dient, den Beweiswert elektronischer Unterlagen zu sichern, zu erhalten oder nachzuweisen, muss über das ArchiSafeModul erfolgen. 
+- einem ECM/Langzeitspeicher mit den Schnittstellen S.2 und S.5, der die physische Archivierung/Aufbewahrung und auch das Speichern der beweiswerterhaltenden Zusatzdaten übernimmt.
 
-Die externe IT-Anwendung eröffnet zu diesem Zweck einen sicheren Kommunikationskanal[3] mit dem ArchiSafe-Modul und versendet eine Archivanfrage (Archive _Funktionsname_ Request). Das ArchiSafe-Modul identifiziert und authentifiziert die aufrufende Anwendung und bietet die konfigurierbare Option, die syntaktische Gültigkeit der von der aufrufenden Anwendung übermittelten Archivdatenobjekte anhand der im ArchiSafe-Modul abgelegten Konfigurationsdaten (XML-Schemata, Kommunikations- und Verarbeitungsregeln) zu prüfen. 
+Dieser ECM/Langzeitspeicher ist nicht mehr direkt Teil der Technischen Richtlinie, gleichwohl werden über die beiden Schnittstellen, die noch Teil der TR-ESOR-Middleware sind, Anforderungen daran gestellt.
 
-Bei der Ablage der Archivdatenobjekte initiiert das ArchiSafe-Modul die Sicherung der beweisrechtlichen Qualität der zu archivierenden Informationen, indem: 
+Ebenso wenig ist die Applikationsschicht, die auch einen XML-Adapter enthalten kann, direkter Teil der Technischen Richtlinie, auch wenn dieser XML-Adapter als Teil einer Middleware implementiert werden kann.
 
-1. vorhandene  beweisrelevanten  Daten (Signaturen, Siegel,  Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) und technische Beweisdaten (Evidence Records)  auf Gültigkeit geprüft und die Prüfergebnisse in standardisierter Form so gespeichert werden, dass der Bezug zu den Signatur- bzw. Siegel- bzw. Zeitstempeldaten erhalten bleibt. Die Prüfung der beweisrelevanten Daten (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) und technische Beweisdaten (Evidence Records) wird durch eine kryptographische Komponente (Modul) realisiert, die den in der Anlage **[TR-ESOR-M.2]** dieser TR beschrieben Anforderungen genügen muss. 
+<!-- page: 4 -->
 
-2. das ArchiSig-Modul (siehe Anlage **[TR-ESOR-M.3]** dieser TR) angestoßen wird, jedes zu archivierende Archivdatenobjekt mit einer eindeutigen Dokumentenkennung (Archivdatenobjekt ID, AOID) zu versehen, sofern dieses Element nicht bereits vorhanden ist.[4] und einen oder mehrere Hashwerte über das gesamte Archivobjekt oder die kryptographisch zu schützenden Bestandteile des Archivdatenobjekts mit AOID zu berechnen.[5] 
+![Figure](images/image_000000_3a3bb5df74019677.png)
 
-Anschließend werden die zu archivierenden Daten und die AOID über einen sicheren Kommunikationskanal an einen authentifizierten ECM/Langzeitspeicher übergeben. Die erfolgreiche Ablage von Archivdatenobjekten wird durch die Rückgabe der Archivdatenobjekt ID (AOID) an die aufrufende Anwendung abgeschlossen. 
+Die in Abbildung Abbildung 1 dargestellte IT-Referenzarchitektur orientiert sich an der ArchiSafe $ ^{1} $  Referenzarchitektur und soll die logische (funktionale) Interoperabilität künftiger Produkte mit den Zielen und Anforderungen der Technischen Richtlinie ermöglichen und unterstützen.
 
-Diese AOID wird für jeden Abruf, jedes Update und das Löschen von archivierten Daten durch die vorgelagerten IT-Fachanwendungen benötigt. Ein Abruf der Beweisdaten zu archivierten Daten ist ebenfalls nur bei Vorlage einer gültigen AOID möglich. 
+Diese Technische Richtlinie ist modular aufgebaut und spezifiziert in einzelnen Anlagen zum Haupt-dokument die funktionalen und sicherheitstechnischen Anforderungen an die erforderlichen IT-Komponenten und Schnittstellen der TR-ESOR-Middleware. Die Spezifikationen sind strikt plattform-, produkt-, und herstellerunabhängig.
 
-> 3 Bei diesem Kanal kann es sich z. B. um physikalisch gesicherte Leitungen handeln oder um eine verschlüsselte Verbindung mit angemessen starker Authentisierung der beiden Parteien (vgl. auch **[TR-ESOR-F]** , Kapitel 5.6). 
+Das vorliegende Dokument trägt die Bezeichnung „Anlage TR-ESOR-M.1“ und spezifiziert die funktionalen und sicherheitstechnischen Anforderungen an das Modul TR-ESOR-M.1 (im Folgenden kurz: ArchiSafe-Modul $ ^{2} $ ).
 
-> 4 Das Erzeugen der Archivdatenobjekt ID (AOID) kann auch in anderen Komponenten erfolgen, z.B. auch im ECM/Langzeitspeicher. Darüber hinaus kann eine syntaktisch korrekte Dokumentenkennung (AOID) auch von der Geschäftsanwendung erzeugt und übergeben werden. 
+1 Siehe dazu http://www.archisafe.de
 
-> 5 Details, über welche Elemente/Bereiche eines Archivdatenobjektes ein Hashwert gebildet wird, finden sich in Anhang F. 
+2 Der Name „ArchiSafe“ bezieht sich auf das E-Government Projekt „ArchiSafe – rechts und revisionssichere Langzeitspeicherung elektronischer Dokumente“ der Physikalisch-Technischen Bundesanstalt im Jahre 2005, das im Rahmen der E-Government Programms „BundOnline 2005“ gefördert wurde. Ziel des Projektes war die Spezifikation und Umsetzung einer service-orientierten informationstechnischen Lösung für die rechts- und revisionssichere Langzeitspeicherung elektronischer Dokumente (mehr dazu unter: http://www.archisafe.de)
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<!-- page: 5 -->
 
-6 
+# 2. Übersicht
 
-ArchiSafe-Modul 
+## 2.1 Ziele
 
-_**Hinweis:** Im folgenden Text umfasst der Begriff_ _**„Digitale Signatur“** „fortgeschrittene elektronische Signaturen“ gemäß_ _**[eIDAS-VO, Artikel 3 Nr. 11],** „qualifizierte elektronische Signaturen“ gemäß_ _**[eIDASVO, Artikel 3 Nr. 12]** , „fortgeschrittenen elektronische Siegel“ gemäß_ _**[eIDAS-VO, Artikel 3 Nr. 26]** und - „qualifizierte elektronische Siegel“ gemäß_ _**[eiDAS-VO, Artikel 3 Nr. 27]** . Insofern umfasst der Begriff „di gital signierte Dokumente“ sowohl solche, die fortgeschrittene elektronische Signaturen oder Siegel bzw. qualifizierte elektronische Signaturen oder Siegel tragen._ _**-** Mit dem Begriff der_ _**„kryptographisch signierten Dokumente“** sind in dieser TR neben den gemäß_ _**[eI** -_ _**DAS-VO, Artikel 3 Nr. 12]** qualifiziert signierten, den gemäß_ _**[eIDAS-VO, Artikel 3 Nr. 27]** qualifiziert ge - siegelten oder den gemäß_ _**[eIDAS-VO, Artikel 3 Nr. 34]** qualifiziert zeitgestempelten Dokumenten (im Sin_ _**-** ne der eIDAS-Verordnung) ) auch Dokumente mit einer fortgeschrittenen Signatur gemäß_ _**[eIDAS-VO, Ar tikel 3 Nr. 11]** oder mit einem fortgeschrittenen Siegel gemäß_ _**[eIDAS-VO, Artikel 3 Nr. 26]** oder mit einem - elektronischen Zeitstempel gemäß_ _**[eIDAS-VO, Artikel 3 Nr. 33]** erfasst, wie sie oft in der internen Kom munikation von Behörden entstehen. Nicht gemeint sind hier Dokumente mit einfachen Signaturen oder Siegeln basierend auf anderen (z. B. nicht-kryptographischen) Verfahren._ 
+Ziel und Zweck des ArchiSafe-Moduls ist die Realisierung einer einheitlichen Schnittstelle mindestens der Archiv-Funktionen, die für den Beweiswerterhalt eine Rolle spielen. Um eine strikte logische Trennung der vorgelagerten IT-Fachanwendungen von den eigentlichen ECM/Langzeitspeichersystemen zu erreichen, wird empfohlen, alle notwendigen Archiv-Funktionen über das ArchiSafe-Modul herstellerunabhängig zu abstrahieren.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Das ArchiSafe-Modul entkoppelt logisch und funktional den Datenfluss zwischen den IT-Fachanwendungen und dem elektronischen ECM/Langzeitspeicher zur Ablage oder zum Aufruf archivierter Daten und Dokumente. Darüber hinaus bietet dieses Modul einheitliche Schnittstellen zur Kommunikation mit kryptographischen Komponenten (ITR-ESOR-M.2) und [TR-ESOR-M.3] in Abbildung Abbildung 1), die den Erhalt der Authentizität und Integrität der gespeicherten elektronischen Unterlagen unterstützen.
 
-7 
+Jede Archivoperation der vorgelagerten externen IT-Anwendungen, die dem Zweck dient, den Beweiswert elektronischer Unterlagen zu sichern, zu erhalten oder nachzuweisen, muss über das ArchiSafe-Modul erfolgen.
 
-TR-ESOR-M.1 
+Die externe IT-Anwendung eröffnet zu diesem Zweck einen sicheren Kommunikationskanal $ ^{3} $ mit dem ArchiSafe-Modul und versendet eine Archivanfrage (Archive Funktionsname Request). Das ArchiSafe-Modul identifiziert und authentifiziert die aufrufende Anwendung und bietet die konfigurierbare Option, die syntaktische Gültigkeit der von der aufrufenden Anwendung übermittelten Archivdatenobjekte anhand der im ArchiSafe-Modul abgelegten Konfigurationsdaten (XML-Schemata, Kommunikations- und Verarbeitungsregeln) zu prüfen.
 
-## **3. Definition des ArchiSafe-Moduls** 
+Bei der Ablage der Archivdatenobjekte initiiert das ArchiSafe-Modul die Sicherung der beweisrechtlichen Qualität der zu archivierenden Informationen, indem:
 
-Der Begriff „ **ArchiSafe-Modul** “ umfasst alle Funktionen, die der Realisierung der Eingangs-Schnittstelle der TR-ESOR-Middleware sowie der Steuerung und Kontrolle des Zugriffs externer, vorgelagerter IT-Fachanwendungen auf den ECM/Langzeitspeicher dienen (siehe Abbildung 1). Vornehmlicher Zweck des ArchiSafe-Moduls ist die Implementierung eines zuverlässigen Sicherheitsgateways für die Kommunikation - und damit auch die Entkopplung externer Anwendungen - mit einem ECM/Langzeitspeicher, die Regelung des Informationsflusses in der TR-ESOR-Middleware sowie die Steuerung der durch die TR-ESOR-Middleware bereitgestellten Funktionen zum langfristigen Beweiswerterhalt der kryptographisch signierten Dokumente. 
+1. vorhandene beweisrelevanten Daten (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) und technische Beweisdaten (Evidence Records) auf Gültigkeit geprüft und die Prüfergebnisse in standardisierter Form so gespeichert werden, dass der Bezug zu den Signatur- bzw. Siegel- bzw. Zeitstempeldaten erhalten bleibt. Die Prüfung der beweisrelevanten Daten (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) und technische Beweisdaten (Evidence Records) wird durch eine kryptographische Komponente (Modul) realisiert, die den in der Anlage [TR-ESOR-M.2] dieser TR beschrieben Anforderungen genügen muss.
 
-## **3.1 Grundlegender Aufbau und funktionale Abgrenzung** 
+2. das ArchiSig-Modul (siehe Anlage [TR-ESOR-M.3] dieser TR) angestoßen wird, jedes zu archivierende Archivatdenobjekt mit einer eindeutigen Dokumentenkennung (Archivatdenobjekt ID, AOID) zu versehen, sofern dieses Element nicht bereits vorhanden ist. $ ^{4} $  und einen oder mehrere Hashwerte über das gesamte Archivobjekt oder die kryptographisch zu schützenden Bestandteile des Archivatdenobjekts mit AOID zu berechnen. $ ^{5} $
 
-**(A3.1-1)** Das ArchiSafe-Modul  soll eine Middleware-Komponente oder Teil einer MiddlewareKomponente sein, die vertrauenswürdig und zuverlässig den Zugriff auf den ECM/Langzeitspeicher vermittelt und kontrolliert. 
+Anschließend werden die zu archivierenden Daten und die AOID über einen sicheren Kommunikationskanal an einen authentifizierten ECM/Langzeitspeicher übergeben. Die erfolgreiche Ablage von Archivdatenobjekten wird durch die Rückgabe der Archivdatenobjekt ID (AOID) an die aufrufende Anwendung abgeschlossen.
 
-**(A3.1-2)** Das ArchiSafe-Modul muss als selbstständige Anwendung oder als selbstständiger (funktional abgegrenzter) Teil einer Anwendung (auch des ECM/Langzeitspeichers) auf einem vertrauenswürdigen IT-System (IT-Plattform) laufen. 
+Diese AOID wird für jeden Abruf, jedes Update und das Löschen von archivierten Daten durch die vorgelagerten IT-Fachanwendungen benötigt. Ein Abruf der Beweisdaten zu archivierten Daten ist ebenfalls nur bei Vorlage einer gültigen AOID möglich.
 
-**(A3.1-3)** Die  Systemplattform,  auf  der  das  ArchiSafe-Modul  betrieben  wird, muss vor  unberechtigten Zugriffen auf die Daten und Funktionen des Moduls ausreichend geschützt sein. 
+3 Bei diesem Kanal kann es sich z. B. um physikalisch gesicherte Leitungen handeln oder um eine verschlüsselte Verbindung mit angemessen starker Authentisierung der beiden Parteien (vgl. auch [TR-ESOR-F], Kapitel 5.6).
 
-**(A3.1-4)** Das ArchiSafe-Modul muss zum Erhalt des beweisrechtlichen Werts digital signierter bzw. zeitgestempelter Daten, bspw. für eine rechtskonforme Signatur- bzw. Zeitstempelerneuerung, vertrauenswürdige kryptographische Komponenten nutzen, die in den Anlagen **[TR-ESOR-M.2]** und **[TRESOR-M.3]** zu dieser TR beschrieben sind und über die in der Anlage **[TR-ESOR-S]** definierten Schnittstellen S.1 und S.6 angesprochen werden.[6] 
+4 Das Erzeugen der Archivdatenobjekt ID (AOID) kann auch in anderen Komponenten erfolgen, z.B. auch im ECM/Langzeitspeicher. Darüber hinaus kann eine syntaktisch korrekte Dokumentenkennung (AOID) auch von der Geschäftsanwendung erzeugt und übergeben werden.
 
-## **3.2 Integration des ArchiSafe-Moduls** 
+5 Details, über welche Elemente/Bereiche eines Archivdatenobjektes ein Hashwert gebildet wird, finden sich in Anhang F.
 
-**(A3.2-1)** Das ArchiSafe-Modul soll Modulcharakter besitzen und jederzeit durch neue, funktional kompatible Implementierungen ersetzt werden können. 
+<!-- page: 6 -->
 
-**(A3.2-2)** Für die Integration des ArchiSafe-Moduls in bestehende oder geplante IT-Einsatzumgebungen im Sinne dieser Richtlinie muss das ArchiSafe-Modul mindestens die in der Anlage **[TR-ESORS]** dieser TR spezifizierten Schnittstellen S.1, S.4, S.5 und S.6 implementieren bzw. nutzen können. Dabei wird das ArchiSafe-Modul über die Schnittstelle S.4 von externen Applikationen aufgerufen und ruft über die Schnittstelle S.1 das Krypto-Modul , über die Schnittstelle S.6 das ArchiSig-Modul sowie über die Schnittstelle S.5 das ECM/Langzeitspeichersystem auf. 
+Hinweis: Im folgenden Text umfasst der Begriff „Digitale Signatur“ „fortgeschrittene elektronische Signaturen“ gemäß [eIDAS-VO, Artikel 3 Nr. 11], „qualifizierte elektronische Signaturen“ gemäß [eIDAS-VO, Artikel 3 Nr. 12], „fortgeschrittenen elektronische Siegel“ gemäß [eIDAS-VO, Artikel 3 Nr. 26] und „qualifizierte elektronische Siegel“ gemäß [eIDAS-VO, Artikel 3 Nr. 27]. Insofern umfasst der Begriff „digital signierte Dokumente“ sowohl solche, die fortgeschrittene elektronische Signaturen oder Siegel bzw. qualifizierte elektronische Signaturen oder Siegel tragen.
 
-**(A3.2-3)** Die Implementierung und Nutzung zusätzlicher Schnittstellen darf nicht die Gewährleistung der sicherheitstechnischen Grundanforderungen (siehe auch Abschnitt 3.3) kompromittieren. 
+Mit dem Begriff der „kryptographisch signierten Dokumente“ sind in dieser TR neben den gemäß [eIDAS-VO, Artikel 3 Nr. 12] qualifiziert signierten, den gemäß [eIDAS-VO, Artikel 3 Nr. 27] qualifiziert gesiegelten oder den gemäß [eIDAS-VO, Artikel 3 Nr. 34] qualifiziert zeitgestempelten Dokumenten (im Sinne der eIDAS-Verordnung) auch Dokumente mit einer fortgeschrittenen Signatur gemäß [eIDAS-VO, Artikel 3 Nr. 11] oder mit einem fortgeschrittenen Siegel gemäß [eIDAS-VO, Artikel 3 Nr. 26] oder mit einem elektronischen Zeitstempel gemäß [eIDAS-VO, Artikel 3 Nr. 33] erfasst, wie sie oft in der internen Kommunikation von Behörden entstehen. Nicht gemeint sind hier Dokumente mit einfachen Signaturen oder Siegeln basierend auf anderen (z. B. nicht-kryptographischen) Verfahren.
 
-## **3.3 Erfüllung sicherheitstechnischer Grundanforderungen** 
+<!-- page: 7 -->
 
-**(A3.3-1)** Ein zu dieser Richtlinie konformes ArchiSafe-Modul muss die Sicherheitsziele und Anforderungen des Schutzprofils **[ACMPP]** erfüllen. 
+# 3. Definition des ArchiSafe-Moduls
 
-> 6 Die Anforderung schließt ausdrücklich nicht aus, dass die Funktionen des ArchiSafe-Moduls und der kryptographischen Komponenten in einem einheitlichen Sicherheitsgateway subsumiert werden. 
+Der Begriff „ArchiSafe-Modul“ umfasst alle Funktionen, die der Realisierung der Eingangs-Schnittstelle der TR-ESOR-Middleware sowie der Steuerung und Kontrolle des Zugriffs externer, vorgelagerter IT-Fachanwendungen auf den ECM/Langzeitspeicher dienen (siehe Abbildung 1). Vornehmlicher Zweck des ArchiSafe-Moduls ist die Implementierung eines zuverlässigen Sicherheitsgateways für die Kommunikation - und damit auch die Entkopplung externer Anwendungen - mit einem ECM/Langzeitspeicher, die Regelung des Informationsflusses in der TR-ESOR-Middleware sowie die Steuerung der durch die TR-ESOR-Middleware bereitgestellten Funktionen zum langfristigen Beweiswerterhalt der kryptographisch signierten Dokumente.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 3.1 Grundlegender Aufbau und funktionale Abgrenzung
 
-8 
+(A3.1-1) Das ArchiSafe-Modul soll eine Middleware-Komponente oder Teil einer Middleware-Komponente sein, die vertrauenswürdig und zuverlässig den Zugriff auf den ECM/Langzeitspeicher vermittelt und kontrolliert.
 
-ArchiSafe-Modul 
+(A3.1-2) Das ArchiSafe-Modul muss als selbstständige Anwendung oder als selbstständiger (funktional abgegrenzter) Teil einer Anwendung (auch des ECM/Langzeitspeichers) auf einem vertrauenswürdigen IT-System (IT-Plattform) laufen.
 
-## **4. Funktionale Anforderungen** 
+(A3.1-3) Die Systemplattform, auf der das ArchiSafe-Modul betrieben wird, muss vor unberechtigten Zugriffen auf die Daten und Funktionen des Moduls ausreichend geschützt sein.
 
-Dieser Abschnitt der Technischen Richtlinie spezifiziert und erläutert auf der Grundlage des Schutzprofils **[ACMPP]** die funktionalen Anforderungen an ein ArchiSafe-Modul. Die Aufrufschnittstellen (Schnittstellensignaturen) des ArchiSafe-Moduls sind in der Anlage **[TR-ESOR-S]** dieser Richtlinie als S.4 spezifiziert. 
+(A3.1-4) Das ArchiSafe-Modul muss zum Erhalt des beweisrechtlichen Werts digital signierter bzw. zeitgestempelter Daten, bspw. für eine rechtskonforme Signatur- bzw. Zeitstempelerneuerung, vertrauenswürdige kryptographische Komponenten nutzen, die in den Anlagen [TR-ESOR-M.2] und [TR-ESOR-M.3] zu dieser TR beschrieben sind und über die in der Anlage [TR-ESOR-S] definierten Schnittstellen S.1 und S.6 angesprochen werden.$^{6}$
 
-## **Begriffsdefinitionen:** 
+## 3.2 Integration des ArchiSafe-Moduls
 
-- Ein **Datenobjekt** ist ein zu archivierendes Dokument oder Datum. Das Datenobjekt kann dabei in jedem beliebigen Format vorliegen, vorzugsweise jedoch in den Formaten, die in Anhang F empfohlen werden. 
+(A3.2-1) Das ArchiSafe-Modul soll Modulcharakter besitzen und jederzeit durch neue, funktional kompatible Implementierungen ersetzt werden können.
 
-- Ein **Archivdatenobjekt** i. S. dieser Richtlinie entspricht syntaktisch dem in Anhang F dieser TR beschriebenen XML formatted Archive Information Package (XAIP). Ein Archivdatenobjekt kann damit ein oder mehrere Datenobjekte umfassen sowie zusätzlich noch Metadaten. Die Archivdatenobjekt-ID (AOID) bezieht sich jedoch immer auf ein Archivdatenobjekt. Es ist nicht notwendig, dass Datenobjekte in einem Archivdatenobjekt für die Archivierung übergeben werden, noch ist es notwendig, dass Archivdatenobjekte physisch im ECM/Langzeitspeicher abgelegt sind. Es wird lediglich gefordert, dass alle Funktionen der TR-ESORMiddleware sich auf ein Archivdatenobjekt und damit auf alle Datenobjekte, die damit Bezug haben, beziehen und insbesondere die Abfragefunktionen ein Archivdatenobjekt (oder Teile davon) in einem gültigen XML-Format (vgl. Anhang F) zurück liefern. 
+(A3.2-2) Für die Integration des ArchiSafe-Moduls in bestehende oder geplante IT-Einsatzumgebungen im Sinne dieser Richtlinie muss das ArchiSafe-Modul mindestens die in der Anlage [TR-ESOR-S] dieser TR spezifizierten Schnittstellen S.1, S.4, S.5 und S.6 implementieren bzw. nutzen können. Dabei wird das ArchiSafe-Modul über die Schnittstelle S.4 von externen Applikationen aufgerufen und ruft über die Schnittstelle S.1 das Krypto-Modul, über die Schnittstelle S.6 das ArchiSig-Modul sowie über die Schnittstelle S.5 das ECM/Langzeitspeichersystem auf.
 
-- Ein **Datenelement** ist ein Teil der XML-Struktur des Archivdatenobjektes. Es kann sich dabei um das gesamte Archivdatenobjekt handeln, um einen Teilbaum der XML-Struktur, um ein einzelnes XML-Element oder auch nur um den Wert eines XML-Elements. 
+(A3.2-3) Die Implementierung und Nutzung zusätzlicher Schnittstellen darf nicht die Gewährleistung der sicherheitstechnischen Grundanforderungen (siehe auch Abschnitt 3.3) kompromittieren.
 
-**(A4.0-1)** Ein zu dieser Richtlinie konformes ArchiSafe-Modul muss mindestens die folgenden Operationen[7] zur Verfügung stellen: 
+## 3.3 Erfüllung sicherheitstechnischer Grundanforderungen
 
-**1.** Archivierung eines (Archiv-) Datenobjektes[8] im ECM/Langzeitspeicher (ArchiveSubmissionRequest), 
+(A3.3-1) Ein zu dieser Richtlinie konformes ArchiSafe-Modul muss die Sicherheitsziele und Anforderungen des Schutzprofils [ACMPP] erfüllen.
 
-**2.** Abfrage eines Archivdatenobjektes aus dem ECM/Langzeitspeicher (ArchiveRetrievalRequest), 
+$ ^{6} $  Die Anforderung schließt ausdrücklich nicht aus, dass die Funktionen des ArchiSafe-Moduls und der kryptographischen Komponenten in einem einheitlichen Sicherheitsgateway subsumiert werden.
 
-**3.** Löschen eines Archivdatenobjektes im ECM/Langzeitspeicher (ArchiveDeletionRequest), 
+<!-- page: 8 -->
 
-**4.** Abfrage von technischen Beweisdaten zum Nachweis der Authentizität und Integrität archivierter Archivdatenobjekte (ArchiveEvidenceRequest). 
+# 4. Funktionale Anforderungen
 
-Ein zu dieser Richtlinie konformes ArchiSafe-Modul  soll zusätzlich die folgenden Operationen zur Verfügung stellen: 
+Dieser Abschnitt der Technischen Richtlinie spezifiziert und erläutert auf der Grundlage des Schutzprofils [ACMPP] die funktionalen Anforderungen an ein ArchiSafe-Modul. Die Aufrufschnittstellen (Schnittstellensignaturen) des ArchiSafe-Moduls sind in der Anlage [TR-ESOR-S] dieser Richtlinie als S.4 spezifiziert.
 
-**1.** Aktualisieren eines bereits archivierten Archivdatenobjektes im ECM/Langzeitspeicher (ArchiveUpdateRequest) 
+## Begriffsdefinitionen:
 
-**2.** Abfrage von einzelnen Datenelementen aus einem archivierten Archivdatenobjekt (ArchiveDataRequest) 
+- Ein Datenobjekt ist ein zu archivierendes Dokument oder Datum. Das Datenobjekt kann dabei in jedem beliebigen Format vorliegen, vorzugsweise jedoch in den Formaten, die in Anhang F empfohlen werden.
 
-**3.** Prüfung der in einem  Archivdatenobjekt enthaltenen oder mit einem Funktionsaufruf zusätzlich übergebenen beweisrelevanten Daten (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) und Beweisdaten (Evidence Records) ( **VerifyRequest / -Response)** 
+- Ein Archivdatenobjekt i. S. dieser Richtlinie entspricht syntaktisch dem in Anhang F dieser TR beschriebenen XML formatted Archive Information Package (XAIP). Ein Archivdatenobjekt kann damit ein oder mehrere Datenobjekte umfassen sowie zusätzlich noch Metadaten. Die Archivdatenobjekt-ID (AOID) bezieht sich jedoch immer auf ein Archivdatenobjekt. Es ist nicht notwendig, dass Datenobjekte in einem Archivdatenobjekt für die Archivierung übergeben werden, noch ist es notwendig, dass Archivdatenobjekte physisch im ECM/Langzeitspeicher abgelegt sind. Es wird lediglich gefordert, dass alle Funktionen der TR-ESOR-Middleware sich auf ein Archivdatenobjekt und damit auf alle Datenobjekte, die damit Bezug haben, beziehen und insbesondere die Abfragefunktionen ein Archivdatenobjekt (oder Teile davon) in einem gültigen XML-Format (vgl. Anhang F) zurück liefern.
 
-**(A4.0-2)** Falsche oder fehlerhaft parametrisierte Anfragen dürfen nicht zu einer fehlerhaften  Funktion des ArchiSafe-Moduls führen. 
+- Ein Datenelement ist ein Teil der XML-Struktur des Archivdatenobjektes. Es kann sich dabei um das gesamte Archivdatenobjekt handeln, um einen Teilbaum der XML-Struktur, um ein einzelnes XML-Element oder auch nur um den Wert eines XML-Elements.
 
-**(A4.0-3)** Das ArchiSafe-Modul soll umfassende und konfigurierbare Möglichkeiten zur Protokollierung der diversen Zugriffe bzw. Zugriffsversuche auf das Archiv besitzen. 
+(A4.0-1) Ein zu dieser Richtlinie konformes ArchiSafe-Modul muss mindestens die folgenden Operationen zur Verfügung stellen:
 
-> 7 Eine Operation ist eine Anfrage einer externen Client Software an das ArchiSafe-Modul zur Ausführung definierter Operationen in der TR-ESOR-Middleware bzw. im ECM/Langzeitspeicher. 
+1. Archivierung eines (Archiv-) Datenobjektes $ ^{8} $ im ECM/Langzeitspeicher (ArchiveSubmissionRequest),
 
-> 8 Es ist vorgesehen, dass die Schnittstelle sowohl komplette Archivdatenobjekte als auch einzelne Datenobjekte akzeptiert. Rückgabe ist immer eine AOID, die sich auf ein Archivdatenobjekt bezieht. 
+2. Abfrage eines Archivdatenobjektes aus dem ECM/Langzeitspeicher (ArchiveRetrievalRequest),
 
-Bundesamt für Sicherheit in der Informationstechnik 
+3. Löschen eines Archivdatenobjektes im ECM/Langzeitspeicher (ArchiveDeletionRequest),
 
-9 
+4. Abfrage von technischen Beweisdaten zum Nachweis der Authentizität und Integrität archivierter Archivdatenobjekte (ArchiveEvidenceRequest).
 
-TR-ESOR-M.1 
+Ein zu dieser Richtlinie konformes ArchiSafe-Modul soll zusätzlich die folgenden Operationen zur Verfügung stellen:
 
-**(A4.0-4)** Die vom ArchiSafe-Modul erzeugten Protokolle müssen zugriffsgeschützt sein, so dass nur zugriffsberechtigte Personen[9] (z. B. der Datenschutzbeauftragte, der Sicherheitsbeauftragte oder der Administrator des Archivsystems) tatsächlich Zugriff erhalten. 
+1. Aktualisieren eines bereits archivierten Archivdatenobjektes im ECM/Langzeitspeicher (ArchiveUpdateRequest)
 
-**(A4.0-5)** Für alle unter (A4.0-1) aufgeführten Funktionen gilt: Das ArchiSafe-Modul muss imstande sein, für den Aufruf der Funktion einen sicheren Kommunikationskanal mit der aufrufenden ClientAnwendung aufzubauen. 
+2. Abfrage von einzelnen Datenelementen aus einem archivierten Archivdatenobjekt (ArchiveDataRequest)
 
-**(A4.0-6)** Für alle unter (A4.0-1) aufgeführten Funktionen gilt: eine aufrufende Client Software darf nur auf die Archivdatenobjekte Zugriff erhalten, für die sie eine Zugriffsberechtigungen besitzt. 
+3. Prüfung der in einem Archivdatenobjekt enthaltenen oder mit einem Funktionsaufruf zusätzlich übergebenen beweisrelevanten Daten (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) und Beweisdaten (Evidence Records) (VerifyRequest / -Response)
 
-## **4.1 Archivierung elektronischer Daten – ArchiveSubmissionRequest** 
+(A4.0-2) Falsche oder fehlerhaft parametrisierte Anfragen dürfen nicht zu einer fehlerhaften Funktion des ArchiSafe-Moduls führen.
 
-Die Funktion **ArchiveSubmissionRequest** ermöglicht, dass eine autorisierte IT-Anwendung (Client Software[10] ) ein (neues) (Archiv)Datenobjekt im ECM/Langzeitspeicher über einen sicheren Kommunikationskanal ablegen kann. 
+(A4.0-3) Das ArchiSafe-Modul soll umfassende und konfigurierbare Möglichkeiten zur Protokollierung der diversen Zugriffe bzw. Zugriffsversuche auf das Archiv besitzen.
 
-**(A4.1-1)** Das ArchiSafe-Modul muss imstande sein, mit einem ArchiveSubmissionRequest XML-basierte Datenobjekte zu archivieren. Darüber soll es auch imstande sein, mit einem ArchiveSubmissionRequest Binärdaten zu archivieren. 
+7 Eine Operation ist eine Anfrage einer externen Client Software an das ArchiSafe-Modul zur Ausführung definierter Operationen in der TR-ESOR-Middleware bzw. im ECM/Langzeitspeicher.
 
-**(A4.1-2)** Das zu archivierende (Archiv)Datenobjekt muss Bestandteil des Aufrufs sein. Ist das zu archivierende (Archiv)Datenobjekt eine XML-Struktur (XAIP), muss es gegen ein im ArchiSafe-Modul hinterlegtes und autorisiertes XML-Schema auf syntaktische Richtigkeit geprüft werden können. Schlägt die Syntaxprüfung fehl, muss die Archivierung mit einer aussagekräftigen und verständlichen Fehlermeldung abgewiesen werden. 
+8 Es ist vorgesehen, dass die Schnittstelle sowohl komplette Archivatdenobjekte als auch einzelne Datenobjekte akzeptiert. Rückgabe ist immer eine AOID, die sich auf ein Archivatdenobjekt bezieht.
 
-**(A4.1-3)** Das ArchiSafe-Modul muss imstande sein, auf der Grundlage von im Modul hinterlegten Konfigurationsdaten die Prüfung des Archivdatenobjektes samt der darin enthaltenen oder zusätzlich übergebenen beweisrelevanten Daten (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSPResponses etc.) und/oder technischen Beweisdaten (Evidence Records) anzustoßen. Enthält das zu archivierende Archivdatenobjekt digitale Signaturen bzw. elektronische Zeitstempel und ggf. weitere beweisrelevante Daten oder technische Beweisdaten, muss das ArchiSafe-Modul die Gültigkeit der beweisrelevanten Daten und technischen Beweisdaten sowohl auf Basis des Schalenmodells als auch des Kettenmodells prüfen lassen und die Prüfergebnisse in standardisierter Form in das Archivdatenobjekt eintragen. Dabei gilt: 
+<!-- page: 9 -->
 
-- Wenn mindestens eine Signaturprüfung fehlschlägt, dann wird nicht mehr „…/resultmajor#ok“ zurückgegeben. 
+(A4.0-4) Die vom ArchiSafe-Modul erzeugten Protokolle müssen zugriffsgeschützt sein, so dass nur zugriffsberechtigte Personen' (z. B. der Datenschutzbeauftragte, der Sicherheitsbeauftragte oder der Administrator des Archivsystems) tatsächlich Zugriff erhalten.
 
-- Wenn mindestens Kette- oder Schalenprüfung einer Signatur nicht fehlschlägt sollte „…/resultmajor#warning“ und „…/resultminor/arl/XAIP_NOK_SIG“ zurückgeliefert werden. 
+(A4.0-5) Für alle unter (A4.0-1) aufgeführten Funktionen gilt: Das ArchiSafe-Modul muss imstande sein, für den Aufruf der Funktion einen sicheren Kommunikationskanal mit der aufrufenden Client-Anwendung aufzubauen.
 
-- In anderem Fall ist „../resultmajor#error“ zurückzugeben. 
+(A4.0-6) Für alle unter (A4.0-1) aufgeführten Funktionen gilt: eine aufrufende Client Software darf nur auf die Archivdatenobjekte Zugriff erhalten, für die sie eine Zugriffsberechtigungen besitzt.
 
-Für eine Weiterverarbeitung ist es erforderlich, dass mindestens eines der beiden Validierungsmodelle (Schalenmodell bzw. Kettenmodell) erfolgreich ist. Schlägt die Prüfung für beide Validierungsmodelle (Schalenmodell bzw. Kettenmodell) fehl, soll, ggf. auf Basis von   konfigurierbaren Optionen, wie folgt vorgegangen werden: 
+## 4.1 Archivierung elektronischer Daten – ArchiveSubmissionRequest
 
-**1.** Das ArchiSafe-Modul liefert eine verständliche Fehlermeldung an die Anwendung zurück und lehnt die Archivierung des Objekts ab. 
+Die Funktion ArchiveSubmissionRequest ermöglicht, dass eine autorisierte IT-Anwendung (Client Software $ ^{10} $ ) ein (neues) (Archiv)Datenobjekt im ECM/Langzeitspeicher über einen sicheren Kommunikationskanal ablegen kann.
 
-**2.** Die entsprechende Fehlermeldung kommt zusammen mit allen anderen ggf. vorhandenen Prüfinformationen in die Credential-Section. Das Objekt wird danach im Speicher abgelegt. Zusätzlich gibt das ArchiSafe-Modul eine Fehlermeldung an die Anwendung gegeben. 
+(A4.1-1) Das ArchiSafe-Modul muss imstande sein, mit einem ArchiveSubmissionRequest XML-basierte Datenobjekte zu archivieren. Darüber soll es auch imstande sein, mit einem ArchiveSubmission-Request Binärdaten zu archivieren.
 
-> 9 Welche Personen tatsächlich Zugriff auf die Protokolle erhalten sollen, ist im lokal gültigen IT-Sicherheitskonzept zu regeln. 
+(A4.1-2) Das zu archivierende (Archiv)Datenobjekt muss Bestandteil des Aufrufs sein. Ist das zu archivierende (Archiv)Datenobjekt eine XML-Struktur (XAIP), muss es gegen ein im ArchiSafe-Modul hinterlegtes und autorisiertes XML-Schema auf syntaktische Richtigkeit geprüft werden können. Schlägt die Syntaxprüfung fehl, muss die Archivierung mit einer aussagekräftigen und verständlichen Fehlermeldung abgewiesen werden.
 
-> 10 Eine Client Anwendung ist im Sinne dieser Richtlinie eine externe (vorgelagerte) IT-Anwendung, die imstande und autorisiert ist, über das ArchiSafe-Modul Daten im ECM/Langzeitspeicher zu archivieren, archivierte Daten zu suchen, zu aktualisieren, abzurufen oder zu löschen. 
+(A4.1-3) Das ArchiSafe-Modul muss imstande sein, auf der Grundlage von im Modul hinterlegten Konfigurationsdaten die Prüfung des Archivdatenobjektes samt der darin enthaltenen oder zusätzlich übergebenen beweisrelevanten Daten (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) und/oder technischen Beweisdaten (Evidence Records) anzustoßen. Enthält das zu archivierende Archivdatenobjekt digitale Signaturen bzw. elektronische Zeitstempel und ggf. weitere beweisrelevante Daten oder technische Beweisdaten, muss das ArchiSafe-Modul die Gültigkeit der beweisrelevanten Daten und technischen Beweisdaten sowohl auf Basis des Schalenmodells als auch des Kettenmodells prüfen lassen und die Prüfergebnisse in standardisierter Form in das Archivdatenobjekt eintragen. Dabei gilt:
 
-Bundesamt für Sicherheit in der Informationstechnik 
+- Wenn mindestens eine Signaturprüfung fehlschlägt, dann wird nicht mehr „.../result-major#ok“ zurückgegeben.
 
-10 
+- Wenn mindestens Kette- oder Schalenprüfung einer Signatur nicht fehlschlägt sollte „.../resultmajor#warning“ und „.../resultminor/arl/XAIP_NOK_SIG“ zurückgeliefert werden.
 
-ArchiSafe-Modul 
+- In anderem Fall ist „.../resultmajor#error“ zurückzugeben.
 
-Das ArchiSafe-Modul übergibt dazu vor der eigentlichen Speicherung im ECM/Langzeitspeicher das (Archiv-) Datenobjekt samt der darin enthaltenen oder zusätzlich übergebenen beweisrelevanten Daten (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) und/oder Beweisdaten (Evidence Records) über die Schnittstelle S.1 dem Krypto-Modul (siehe Anlagen **[TR-ESOR-S]** und **[TR-ESOR-M.2]** sowie **[TR-ESOR-E]** ). 
+Für eine Weiterverarbeitung ist es erforderlich, dass mindestens eines der beiden Validierungsmodelle (Schalenmodell bzw. Kettenmodell) erfolgreich ist. Schlägt die Prüfung für beide Validierungsmodelle (Schalenmodell bzw. Kettenmodell) fehl, soll, ggf. auf Basis von konfigurierbaren Optionen, wie folgt vorgegangen werden:
 
-Das Krypto-Modul muss entweder die Verifikation beweisrelevanter Daten oder technischer Beweisdaten bei einem externen Vertrauensdiensteanbieter gemäß [eIDAS-VO] anfordern oder Funktionen zur zuverlässigen lokalen Verifikation  beweisrelevanter Daten (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) und/oder technischen Beweisdaten (Evidence Records) gemäß **[EN 319 102]** zur Verfügung stellen. Die dabei ermittelten Prüfergebnisse  (Zertifikate, Sperrlisten, OCSP-Responses) sollen anschließend vom Krypto-Modul in die dafür vorgesehenen Datenstrukturen des (Archiv-)Datenobjektes eingetragen und anschließend das um die Prüfinformationen ergänzte (Archiv-) Datenobjekt oder ein Prüfbericht (siehe **[OASIS-VR]** oder **[TR-ESOR-VR]** ) an das ArchiSafe-Modul zurück geliefert werden. Alternativ gibt das Krypto-Modul nur die Prüfergebnisse als Prüfbericht gemäß **[OASIS-VR]** bzw. **[TR-ESOR-VR]** an das ArchiSafe-Modul zurück und dieses trägt die Prüfergebnisse in die vorgesehenen Datenstrukturen des Archivdatenobjektes ein. 
+1. Das ArchiSafe-Modul liefert eine verständliche Fehlermeldung an die Anwendung zurück und lehnt die Archivierung des Objekts ab.
 
-Die Middleware soll die Möglichkeit vorsehen, dass für ein XML-basiertes Archivdatenobjekt (XAIP) samt der darin enthaltenen oder zusätzlich übergebenen beweisrelevanten Daten (Signaturen, Siegeln, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) und technischen Beweisdaten ein ausführlicher Prüfbericht **[TR-ESOR-VR]** über die Speicherung angefordert werden kann. 
+2. Die entsprechende Fehlermeldung kommt zusammen mit allen anderen ggf. vorhandenen Prüfinformationen in die Credential-Section. Das Objekt wird danach im Speicher abgelegt. Zusätzlich gibt das ArchiSafe-Modul eine Fehlermeldung an die Anwendung gegeben.
 
-Schlägt die Prüfung von beweisrelevanten Daten und technischen Beweisdaten bzw. die Zertifikatsprüfung fehl (z.B. wegen veralteter Algorithmen, die vom Krypto-Modul nicht mehr unterstützt werden), muss eine aussagekräftige und verständliche Fehlermeldung an die Geschäftsanwendung übergeben werden. Eine Speicherung kann in einem solchen Falle erfolgen, wenn zusammen mit einem aussagekräftigen Prüfbericht eine Begründung in der CredentialSection des Archivdatenobjektes abgelegt wird. Anderenfalls soll die Speicherung abgelehnt werden. 
+9 Welche Personen tatsächlich Zugriff auf die Protokolle erhalten sollen, ist im lokal gültigen IT-Sicherheitskonzept zu regeln.
 
-**HINWEIS:** Es ist dringend zu empfehlen, die Möglichkeit der Prüfung von beweisrelevanten Daten und technischen Beweisdaten zu nutzen. Andernfalls könnten bereits manipulierte Daten oder ungültige digitale  Signaturen bzw. elektronische Zeitstempel in das Archivsystem gelangen, wobei dieser Verlust der Integrität erst Jahre später bemerkt wird. 
+$ ^{10} $  Eine Client Anwendung ist im Sinne dieser Richtlinie eine externe (vorgelagerte) IT-Anwendung, die imstande und autorisiert ist, über das ArchiSafe-Modul Daten im ECM/Langzeitspeicher zu archivieren, archivierte Daten zu suchen, zu aktualisieren, abzurufen oder zu löschen.
 
-**(A4.1-4)** Die Prüfergebnisse von beweisrelevanten Daten und technischen Beweisdaten, inklusive der zugehörigen Zertifikatsinformationen, müssen vom ArchiSafe-Modul in die dafür vorgesehenen XML-Datenelemente des XML-basierten Archivdatenobjektes (siehe Anlage **[TR-ESOR-F]** ) eingetragen werden können, sofern dieses vom Krypto-Modul noch nicht durchgeführt wurde. Wird kein XML-basiertes Archivdatenobjekt genutzt,  können die Prüfergebnisse von beweisrelevanten Daten und technischen Beweisdaten in das übergebene (binäre) Inhaltsdatenobjekt eingefügt werden, falls das verwendete Format dies erlaubt. 
+<!-- page: 10 -->
 
-**(A4.1-5)** Das ArchiSafe-Modul soll vor der endgültigen Ablage im ECM/Langzeitspeicher das (Archiv-) Datenobjekt über die Schnittstelle S.6 an das ArchiSig-Modul (siehe Anlage **[TR-ESOR-S]** und **[TR-ESOR-M.3]** ) übergeben.[11] Anschließend wird das (Archiv-)Datenobjekt vom ArchiSig-Modul im ECM/Langzeitspeicher abgelegt 
+Das ArchiSafe-Modul übergibt dazu vor der eigentlichen Speicherung im ECM/Langzeitspeicher das (Archiv-) Datenobjekt samt der darin enthaltenen oder zusätzlich übergebenen beweisrelevanten Daten (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) und/oder Beweisdaten (Evidence Records) über die Schnittstelle S.1 dem Krypto-Modul (siehe Anlagen [TR-ESOR-S] und [TR-ESOR-M.2] sowie [TR-ESOR-E]).
 
-Alternativ übergibt das ArchiSafe-Modul das (Archiv)Datenobjekt direkt an den ECM/Langzeitspeicher und die Funktionen des ArchiSig-Moduls werden für dieses (Archiv)Datenobjekt zu einem späteren Zeitpunkt von einer anderen Instanz aufgerufen. Es muss dabei sichergestellt sein, dass der genannte Zeitpunkt nicht deutlich vom Zeitpunkt der Archivierung abweicht (z.B. um Wochen), dass auch tatsächlich (nachweislich) alle neu archivierten (Archiv)Datenobjekte von dieser Funktion erfasst werden und das für die Behandlung eines eventuellen Fehlerfalls ausreichende Maßnahmen  implementiert sind. 
+Das Krypto-Modul muss entweder die Verifikation beweisrelevanter Daten oder technischer Beweisdaten bei einem externen Vertrauensdiensteanbieter gemäß [eIDAS-VO] anfordern oder Funktionen zur zuverlässigen lokalen Verifikation beweisrelevanter Daten (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) und/oder technischen Beweisdaten (Evidence Records) gemäß [EN 319 102] zur Verfügung stellen. Die dabei ermittelten Prüfergebnisse (Zertifikate, Sperrlisten, OCSP-Responses) sollen anschließend vom Krypto-Modul in die dafür vorgesehenen Datenstrukturen des (Archiv-)Datenobjektes eingetragen und anschließend das um die Prüfinformationen ergänzte (Archiv-) Datenobjekt oder ein Prüfbericht (siehe [OASIS-VR] oder [TR-ESOR-VR]) an das ArchiSafe-Modul zurück geliefert werden. Alternativ gibt das Krypto-Modul nur die Prüfergebnisse als Prüfbericht gemäß [OASIS-VR] bzw. [TR-ESOR-VR] an das ArchiSafe-Modul zurück und dieses trägt die Prüfergebnisse in die vorgesehenen Datenstrukturen des Archivdatenobjektes ein.
 
-> 11 Die Richtlinie empfiehlt dringend, dass das ArchiSafe-Modul das Datenobjekt unmittelbar und direkt an das ArchiSigModul zum Berechnen des Hashwertes übergibt, und das Datenobjekt nicht erst in den ECM/Langzeitspeicher legt. Im letztgenannten Fall ergibt die Zeitspanne zwischen Speichern und Hashwert berechnen eine gewisse Unsicherheit. 
+Die Middleware soll die Möglichkeit vorsehen, dass für ein XML-basiertes Archivdatenobjekt (XAIP) samt der darin enthaltenen oder zusätzlich übergebenen beweisrelevanten Daten (Signaturen, Siegeln, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) und technischen Beweisdaten ein ausführlicher Prüfbericht [TR-ESOR-VR] über die Speicherung angefordert werden kann.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Schlägt die Prüfung von beweisrelevanten Daten und technischen Beweisdaten bzw. die Zertifikatsprüfung fehl (z.B. wegen veralteter Algorithmen, die vom Krypto-Modul nicht mehr unterstützt werden), muss eine aussagekräftige und verständliche Fehlermeldung an die Geschäftsanwendung übergeben werden. Eine Speicherung kann in einem solchen Falle erfolgen, wenn zusammen mit einem aussagekräftigen Prüfbericht eine Begründung in der CredentialSection des Archivdatenobjektes abgelegt wird. Anderenfalls soll die Speicherung abgelehnt werden.
 
-11 
+HINWEIS: Es ist dringend zu empfehlen, die Möglichkeit der Prüfung von beweisrelevanten Daten und technischen Beweisdaten zu nutzen. Andernfalls könnten bereits manipulierte Daten oder ungültige digitale Signaturen bzw. elektronische Zeitstempel in das Archivsystem gelangen, wobei dieser Verlust der Integrität erst Jahre später bemerkt wird.
 
-TR-ESOR-M.1 
+(A4.1-4) Die Prüfergebnisse von beweisrelevanten Daten und technischen Beweisdaten, inklusive der zugehörigen Zertifikatsinformationen, müssen vom ArchiSafe-Modul in die dafür vorgesehenen XML-Datenelemente des XML-basierten Archivdatenobjektes (siehe Anlage [TR-ESOR-F]) eingetragen werden können, sofern dieses vom Krypto-Modul noch nicht durchgeführt wurde. Wird kein XML-basiertes Archivdatenobjekt genutzt, können die Prüfergebnisse von beweisrelevanten Daten und technischen Beweisdaten in das übergebene (binäre) Inhaltsdatenobjekt eingefügt werden, falls das verwendete Format dies erlaubt.
 
-**(A4.1-6)** Das ArchiSafe-Modul darf auf keinen Fall die Nutzdaten (im Archivdatenobjekt) verändern oder löschen. 
+(A4.1-5) Das ArchiSafe-Modul soll vor der endgültigen Ablage im ECM/Langzeitspeicher das (Archiv-) Datenobjekt über die Schnittstelle S.6 an das ArchiSig-Modul (siehe Anlage [TR-ESOR-S] und [TR-ESOR-M.3]) übergeben. $ ^{11} $  Anschließend wird das (Archiv-)Datenobjekt vom ArchiSig-Modul im ECM/Langzeitspeicher abgelegt
 
-**(A4.1-7)** Ein bereits im ECM/Langzeitspeicher existierendes (Archiv)Datenobjekt darf mit diesem Aufruf im ECM/Langzeitspeicher nicht überschrieben oder geändert (modifiziert) werden. 
+Alternativ übergibt das ArchiSafe-Modul das (Archiv)Datenobjekt direkt an den ECM/Langzeitspeicher und die Funktionen des ArchiSig-Moduls werden für dieses (Archiv)Datenobjekt zu einem späteren Zeitpunkt von einer anderen Instanz aufgerufen. Es muss dabei sichergestellt sein, dass der genannte Zeitpunkt nicht deutlich vom Zeitpunkt der Archivierung abweicht (z.B. um Wochen), dass auch tatsächlich (nachweislich) alle neu archivierten (Archiv)Datenobjekte von dieser Funktion erfasst werden und das für die Behandlung eines eventuellen Fehlerfalls ausreichende Maßnahmen implementiert sind.
 
-**(A4.1-8)** Im Falle einer erfolgreichen Speicherung wird die eindeutige Dokumentenkennung, die Archivdatenobjekt ID (AOID), an die aufrufende Client Anwendung zurückgegeben. 
+$ ^{11} $  Die Richtlinie empfiehlt dringend, dass das ArchiSafe-Modul das Datenobjekt unmittelbar und direkt an das ArchiSig-Modul zum Berechnen des Hashwertes übergibt, und das Datenobjekt nicht erst in den ECM/Langzeitspeicher legt. Im letztgenannten Fall ergibt die Zeitspanne zwischen Speichern und Hashwert berechnen eine gewisse Unsicherheit.
 
-## **4.2 Aktualisieren archivierter Daten – ArchiveUpdateRequest** 
+<!-- page: 11 -->
 
-Die Funktion **ArchiveUpdateRequest** ermöglicht, dass eine autorisierte IT-Anwendung (Client Software) eine neue Version für ein bereits bestehendes Archivdatenobjekt im ECM/Langzeitspeicher über einen sicheren Kommunikationskanal hinzufügen kann. 
+(A4.1-6) Das ArchiSafe-Modul darf auf keinen Fall die Nutzdaten (im Archivdatenobjekt) verändern oder löschen.
 
-Der Grund für diese neue Version könnte ein zusätzliches Element sein, ein geändertes Element oder ein gelöschtes Element. Technisch gesehen wird jedoch immer nur die neue Version hinzugefügt; es werden an keiner Stelle mit diesem Aufruf bestehende Daten geändert oder gelöscht. 
+(A4.1-7) Ein bereits im ECM/Langzeitspeicher existierendes (Archiv)Datenobjekt darf mit diesem Aufruf im ECM/Langzeitspeicher nicht überschrieben oder geändert (modifiziert) werden.
 
-Der beweisrechtliche Wert der bereits archivierten Daten darf durch den ArchiveUpdateRequest nicht beeinträchtigt werden. 
+(A4.1-8) Im Falle einer erfolgreichen Speicherung wird die eindeutige Dokumentenkennung, die Archivdatenobjekt ID (AOID), an die aufrufende Client Anwendung zurückgegeben.
 
-**(A4.2-1)** Bestandteil des Aufrufs muss eine gültige (syntaktisch korrekte und tatsächlich vergebene) Archivdatenobjekt ID (AOID) sein. 
+## 4.2 Aktualisieren archivierter Daten – ArchiveUpdateRequest
 
-**(A4.2-2)** Bestandteil des Aufrufs  muss ein syntaktisch korrektes, ergänzendes XML-basiertes Archivdatenobjekt (Delta-XAIP) gemäß **[TR-ESOR-F]** sein mit dem Ziel des Hinzufügens und Löschens von Dokumenten, Daten, Metadaten, Signaturen, Credentials - wie z.B. Siegeln, Zeitstempeln, weiteren beweisrelevanten Daten, Signatur- bzw. Siegel- bzw. Zeitstempelprüfinformationen  oder anderen technischen Beweisdaten - zu/von Archivdatenobjekten sowie dem Ändern von Dokumente, Daten  oder  Metadaten  in  einer  neuen  Version  sowie  der  Angabe  der  vorausgegangenen  Version. Es können mehrere zu ändernde/hinzuzufügende/zu löschende Elemente für dieses Archivdatenobjekt in einer gemeinsamen Struktur übergeben werden. Die Übergabe von leeren Strukturelementen mit dem Ziel des Überschreibens (Löschens) von existierenden Strukturelementen unter Umgehung des Versionierungsmechanismus ist nicht erlaubt.[12] 
+Die Funktion ArchiveUpdateRequest ermöglicht, dass eine autorisierte IT-Anwendung (Client Software) eine neue Version für ein bereits bestehendes Archivdatenobjekt im ECM/Langzeitspeicher über einen sicheren Kommunikationskanal hinzufügen kann.
 
-**(A4.2-3)** Es muss ein ergänzendes XML-basiertes Archivdatenobjekt (Delta-XAIP) gemäß **[TRESOR-F]** übergeben werden, dessen Struktur analog zur Neuarchivierung geprüft werden muss (vgl. (A4.1-1) and (A4.1-3) ). 
+Der Grund für diese neue Version könnte ein zusätzliches Element sein, ein geändertes Element oder ein gelöschtes Element. Technisch gesehen wird jedoch immer nur die neue Version hinzugefügt; es werden an keiner Stelle mit diesem Aufruf bestehende Daten geändert oder gelöscht.
 
-**(A4.2-4)** Werden beweisrelevanten Daten (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) und/oder technische Beweisdaten (Evidence Records) übergeben, ist mit diesen Daten analog zur Neuarchivierung zu verfahren (vgl. (A4.1-3) und (A4.1-4)).[13] 
+Der beweisrechtliche Wert der bereits archivierten Daten darf durch den ArchiveUpdateRequest nicht beeinträchtigt werden.
 
-**(A4.2-5)** Jede Aktualisierung muss eine neue Version des Archivdatenobjektes zur Folge haben. Wesentliches Kennzeichen ist dabei eine neue Versionsnummer mit gleichbleibender AOID und ein neues Versions-Verzeichnis (Versions-Manifest, für Details hierzu siehe Anhang F). **(A4.2-6)** Das „Ändern“ von Metadaten/Datenobjekten im Archivdatenobjekt  muss innerhalb der Middleware nach folgendem Prinzip, nicht jedoch zwingend in der angegebenen Reihenfolge erfolgen:[14] 
+(A4.2-1) Bestandteil des Aufrufs muss eine gültige (syntaktisch korrekte und tatsächlich vergebene) Archivdatenobjekt ID (AOID) sein.
 
-> 12 Das Löschen eines einzelnen Elementes erfolgt rein logisch, indem in einer neuen Version des XAIP das versionManifest keinen Eintrag mehr für dieses Element hat. Die eigentlichen Daten sind nach wie vom im XAIP enthalten und können mit der Abfrage der vorherigen Version immer noch aus dem Speicher geliefert werden. Sollte nun über den Update-Mechanismus ein Element tatsächlich überschrieben werden, wäre es nicht nur in der neuen Version sondern aus dem gesamten XAIP entfernt – was nicht zulässig ist. 
+(A4.2-2) Bestandteil des Aufrufs muss ein syntaktisch korrektes, ergänzendes XML-basiertes Archivdatenobjekt (Delta-XAIP) gemäß [TR-ESOR-F] sein mit dem Ziel des Hinzufügens und Löschens von Dokumenten, Daten, Metadaten, Signaturen, Credentials - wie z.B. Siegeln, Zeitstempeln, weiteren beweisrelevanten Daten, Signatur- bzw. Siegel- bzw. Zeitstempelprüfinformationen oder anderen technischen Beweisdaten - zu/von Archivdatenobjekten sowie dem Ändern von Dokumente, Daten oder Metadaten in einer neuen Version sowie der Angabe der vorausgegangenen Version. Es können mehrere zu ändernde/hinzuzufügende/zu löschende Elemente für dieses Archivdatenobjekt in einer gemeinsamen Struktur übergeben werden. Die Übergabe von leeren Strukturelementen mit dem Ziel des Überschreibens (Löschens) von existierenden Strukturelementen unter Umgehung des Versionierungsmechanismus ist nicht erlaubt.$ ^{12} $
 
-> 13 Wird eine Signatur bzw. ein Siegel bzw. ein Zeitstempel nachträglich zu einem bestehenden Nutzdatenobjekt archiviert, ist für die Prüfung der Signatur bzw. des Siegels bzw. des Zeitstempels das Nutzdatenobjekt zuvor aus dem ECM/Langzeitspeicher auszulesen. 
+(A4.2-3) Es muss ein ergänzendes XML-basiertes Archivdatenobjekt (Delta-XAIP) gemäß [TR-ESOR-F] übergeben werden, dessen Struktur analog zur Neurachivierung geprüft werden muss (vgl. (A4.1-1) and (A4.1-3)).
 
-> 14 Es steht den Herstellern frei, vor dieser Prozedur den Evidence Record (ER) der „alten“ Version des Archivdatenobjektes zu berechnen und ihn in das Archivdatenobjekt einzubetten. Dies erleichtert die ERS-Berechnung über die Funktion ArchiveEvidenceRequest etwas, ist aber nicht zwingend notwendig. 
+(A4.2-4) Werden beweisrelevanten Daten (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) und/oder technische Beweisdaten (Evidence Records) übergeben, ist mit diesen Daten analog zur Neurachivierung zu verfahren (vgl. (A4.1-3) und (A4.1-4)). $ ^{13} $
 
-Bundesamt für Sicherheit in der Informationstechnik 
+(A4.2-5) Jede Aktualisierung muss eine neue Version des Archivatdenobjektes zur Folge haben. Wesentliches Kennzeichen ist dabei eine neue Versionsnummer mit gleichbleibender AOID und ein neues Versions-Verzeichnis (Versions-Manifest, für Details hierzu siehe Anhang F).
 
-12 
+(A4.2-6) Das „Ändern“ von Metadaten/Datenobjekten im Archivatdenobjekt muss innerhalb der Middleware nach folgendem Prinzip, nicht jedoch zwingend in der angegebenen Reihenfolge erfolgen: $ ^{14} $
 
-ArchiSafe-Modul 
+$ ^{12} $  Das Löschen eines einzelnen Elementes erfolgt rein logisch, indem in einer neuen Version des XAIP das versionManifest keinen Eintrag mehr für dieses Element hat. Die eigentlichen Daten sind nach wie vom im XAIP enthalten und können mit der Abfrage der vorherigen Version immer noch aus dem Speicher geliefert werden. Sollte nun über den Update-Mechanismus ein Element tatsächlich überschrieben werden, wäre es nicht nur in der neuen Version sondern aus dem gesamten XAIP entfernt – was nicht zulässig ist.
 
-1. Anlegen eines neuen Versions-Manifests[15] auf Basis der entsprechenden Daten des übergebenen Delta-XAIPs, u.a durch Übernahme des neuen Version-Manifests aus dem Delta-XAIP. 
+$ ^{13} $  Wird eine Signatur bzw. ein Siegel bzw. ein Zeitstempel nachträglich zu einem bestehenden Nutzdatenobjekt archiviert, ist für die Prüfung der Signatur bzw. des Siegels bzw. des Zeitstempels das Nutzdatenobjekt zuvor aus dem ECM/Langzeitspeicher auszulesen.
 
-2. Erzeugen/Vergeben einer neuen Versionsnummer. Mit Hilfe des im DeltaXAIP enthaltenen <prevVersion>-Element muss geprüft werden, ob zwischenzeitlich bereits neue Versionen erzeugt wurden und es deshalb ggf. zu Konflikten kommt. 
+$ ^{14} $  Es steht den Herstellern frei, vor dieser Prozedur den Evidence Record (ER) der „alten“ Version des Archivatdenobjektes zu berechnen und ihn in das Archivdatenobjekt einzubetten. Dies erleichtert die ERS-Berechnung über die Funktion ArchiveEvidenceRequest etwas, ist aber nicht zwingend notwendig.
 
-3. Hinzufügen der „neuen“ Metadaten/Datenobjekte/Credentials zum Archivdatenobjekt. (Bestehende Daten werden dabei nicht geändert oder gelöscht). 
+<!-- page: 12 -->
 
-4. Entfernen der Manifest-Einträge[16] der Metadaten/Datenobjekte aus dem neuen Versions-Manifest, die in der neuen Version nicht mehr enthalten sind (bei Bedarf). Die eigentlichen Metadaten/Datenobjekte werden hingegen nicht entfernt. 
+1. Anlegen eines neuen Versions-Manifests $ ^{15} $ auf Basis der entsprechenden Daten des übergebenen Delta-XAIPs, u.a durch Übernahme des neuen Version-Manifests aus dem Delta-XAIP.
 
-5. Hinzufügen oder Ändern von Manifest-Einträgen auf die „neuen“ Metadaten/Datenobjekte im neuen Versions-Manifest. 
+2. Erzeugen/Vergeben einer neuen Versionsnummer. Mit Hilfe des im Delta-XAIP enthaltenen <prevVersion>-Element muss geprüft werden, ob zwischenzeitlich bereits neue Versionen erzeugt wurden und es deshalb ggf. zu Konflikten kommt.
 
-**(A4.2-7)** Zulässig ist nur das Hinzufügen von Versions-Manifesten, Metadaten, Datenobjekten und Credentials in neuen Versionen des Archivdatenobjektes. Tatsächliche Änderungen an bestehenden Daten sind nicht zulässig. Änderungsanfragen für versionsunabhängige (oder anderweitig als veränderungsfest gekennzeichnete) Metadaten (z.B. AOID oder packageInfo) sind nicht zulässig. 
+3. Hinzufügen der „neuen“ Metadaten/Datenobjekte/Credentials zum Archivdatenobjekt. (Bestehende Daten werden dabei nicht geändert oder gelöscht).
 
-**(A4.2-8)** Das neue (geänderte) Archivdatenobjekt  soll unmittelbar danach an das ArchiSig-Modul übergeben werden. Alternativ muss sichergestellt sein, dass auch die neue Version über das ArchiSigModul gesichert wird (vgl. (A4.1-5)). 
+4. Entfernen der Manifest-Einträge $ ^{16} $ der Metadaten/Datenobjekte aus dem neuen Versions-Manifest, die in der neuen Version nicht mehr enthalten sind (bei Bedarf). Die eigentlichen Metadaten/Datenobjekte werden hingegen nicht entfernt.
 
-**(A4.2-9)** Die Rückgabe muss einen Statuswert enthalten, der den Erfolg der Operation anzeigt. Im Erfolgsfall muss zusätzlich die neue Versionsnummer zurückgegeben werden. 
+5. Hinzufügen oder Ändern von Manifest-Einträgen auf die „neuen“ Metadaten/Datenobjekte im neuen Versions-Manifest.
 
-## **4.3 Abruf archivierter Daten – ArchiveRetrievalRequest** 
+(A4.2-7) Zulässig ist nur das Hinzufügen von Versions-Manifesten, Metadaten, Datenobjekten und Credentials in neuen Versionen des Archivdatenobjektes. Tatsächliche Änderungen an bestehenden Daten sind nicht zulässig. Änderungsanfragen für versionsunabhängige (oder anderweitig als veränderungsfest gekennzeichnete) Metadaten (z.B. AOID oder packageInfo) sind nicht zulässig.
 
-Die Funktion **ArchiveRetrievalRequest** ermöglicht den Abruf eines Archivdatenobjektes aus dem ECM/Langzeitspeicher durch eine authentifizierte Client Anwendung über einen sicheren Kommunikationskanal und unter Vorlage einer gültigen Archivdatenobjekt ID (AOID) und ggf. zusätzlich einer oder mehrerer VersionIDs. Wird auf die Angabe der VersionID verzichtet, wird jeweils die aktuelle Version zurück gegeben. Alle Versionen eines Archivdatenobjektes müssen abrufbar sein. 
+(A4.2-8) Das neue (geänderte) Archivdatenobjekt soll unmittelbar danach an das ArchiSig-Modul übergeben werden. Alternativ muss sichergestellt sein, dass auch die neue Version über das ArchiSig-Modul gesichert wird (vgl. (A4.1-5)).
 
-**(A4.3-1)** Bestandteil des Aufrufs muss eine gültige (syntaktisch korrekte und tatsächlich vergebene) Archivdatenobjekt ID (AOID) sein. Optional können noch eine oder mehrere gültige (syntaktisch korrekte und tatsächlich vergebene) VersionID angegeben werden. 
+(A4.2-9) Die Rückgabe muss einen Statuswert enthalten, der den Erfolg der Operation anzeigt. Im Erfolgsfall muss zusätzlich die neue Versionsnummer zurückgegeben werden.
 
-**(A4.3-2)** Zurückgegeben werden muss das mit der AOID und ggf. der VersionID im ECM/Langzeitspeicher verknüpfte Archivdatenobjekt. Enthält die VersionID den Wert  all, dann  müssen alle existierenden Versionen eines Archivdatenobjektes zurückgeliefert werden. Im Fehlerfalle (bspw. keine für den Aufruf gültige AOID oder keine gültige VersionID) muss der Aufruf mit einer aussagekräftigen und verständlichen Fehlermeldung abgewiesen werden.[17] 
+## 4.3 Abruf archivierter Daten – ArchiveRetrievalRequest
 
-**(A4.3-3)** Das Archivdatenobjekt muss in einem XML-Format (XAIP) zurück geliefert werden. Das XML-Format muss einem prüfbaren XML-Schema folgen, das vom Nutzer des Gesamtsystems konfigurierbar ist. Es gelten für das XML-Format bzw. das XML-Schema die Anforderungen aus Anhang **[TR-ESOR-F]** .[18] 
+Die Funktion ArchiveRetrievalRequest ermöglicht den Abruf eines Archivdatenobjektes aus dem ECM/Langzeitspeicher durch eine authentifizierte Client Anwendung über einen sicheren Kommunikationskanal und unter Vorlage einer gültigen Archivdatenobjekt ID (AOID) und ggf. zusätzlich einer oder mehrerer VersionIDs. Wird auf die Angabe der VersionID verzichtet, wird jeweils die aktuelle Version zurück gegeben. Alle Versionen eines Archivdatenobjektes müssen abrufbar sein.
 
-> 15 vgl. XAIP- und Delta-XAIP - Spezifikation in Anhang F 
+(A4.3-1) Bestandteil des Aufrufs muss eine gültige (syntaktisch korrekte und tatsächlich vergebene) Archivdatenobjekt ID (AOID) sein. Optional können noch eine oder mehrere gültige (syntaktisch korrekte und tatsächlich vergebene) VersionID angegeben werden.
 
-> 16 Gemäß **[TR-ESOR-F]** , Kap. 3.2, bestimmen die  protectedPointer und  unprotectedPointer eines  versionManifest jeweils eine Version. 
+(A4.3-2) Zurückgegeben werden muss das mit der AOID und ggf. der VersionID im ECM/Langzeitspeicher verknüpfte Archivdatenobjekt. Enthält die VersionID den Wert all, dann müssen alle existierenden Versionen eines Archivdatenobjektes zurückgeliefert werden. Im Fehlerfalle (bspw. keine für den Aufruf gültige AOID oder keine gültige VersionID) muss der Aufruf mit einer aussagekräftigen und verständlichen Fehlermeldung abgewiesen werden.$^{17}$
 
-> 17 Es bleibt dem Hersteller überlassen, ob er den Aufruf komplett oder nur teilweise ausführt bzw. mit einer Fehlermeldung quittiert, wenn eine oder mehrere VersionIDs in einer übergebenen Liste von VersionIDs nicht korrekt sind. 
+(A4.3-3) Das Archivdatenobjekt muss in einem XML-Format (XAIP) zurück geliefert werden. Das XML-Format muss einem prüfbaren XML-Schema folgen, das vom Nutzer des Gesamtsystems konfigurierbar ist. Es gelten für das XML-Format bzw. das XML-Schema die Anforderungen aus Anhang [TR-ESOR-F]. $ ^{18} $
 
-> 18 Es ist zu beachten, dass sich dieses XML-Schema im Laufe der Zeit ändern kann und bereits archivierte XAIPs dem neuen Schema dann ggf. nicht mehr entsprechen. Dem Hersteller steht es frei, wie er diesen Aspekt löst. Denkbar wäre z.B., dass festgehalten wird, welches XAIP auf Basis welchen Schemas einmal archiviert wurde, die Gültigkeitszeiträume der diverse Schemata könnten pauschal dokumentiert werden, das zurück zu liefernde XAIP wird jeweils in neue XAIP auf Basis des neuen Schemas eingebettet, etc. (siehe auch **[TR-ESOR-M.3]** , A2.6-1) 
+15 vgl. XAIP- und Delta-XAIP - Spezifikation in Anhang F
 
-Bundesamt für Sicherheit in der Informationstechnik 
+$ ^{16} $  Gemäß [TR-ESOR-F], Kap. 3.2, bestimmen die protectedPointer und unprotectedPointer eines versionManifest jeweils eine Version.
 
-13 
+$ ^{17} $  Es bleibt dem Hersteller überlassen, ob er den Aufruf komplett oder nur teilweise ausführt bzw. mit einer Fehlermeldung quittiert, wenn eine oder mehrere VersionIDs in einer übergebenen Liste von VersionIDs nicht korrekt sind.
 
-TR-ESOR-M.1 
+$ ^{18} $  Es ist zu beachten, dass sich dieses XML-Schema im Laufe der Zeit ändern kann und bereits archivierte XAIPs dem neuen Schema dann ggf. nicht mehr entsprechen. Dem Hersteller steht es frei, wie er diesen Aspekt löst. Denkbar wäre z.B., dass festgehalten wird, welches XAIP auf Basis welchen Schemas einmal archiviert wurde, die Gültigkeitszeiträume der diverse Schemata könnten pauschal dokumentiert werden, das zurück zu liefernde XAIP wird jeweils in neue XAIP auf Basis des neuen Schemas eingebettet, etc. (siehe auch [TR-ESOR-M.3], A2.6-1)
 
-**(A4.3-4)** Beim Abruf (Rückgabe) archivierter Daten kann angefordert werden, dass das zurückgelieferte  XAIP pro  Version  einen  entsprechenden  Evidence  Record  im angegebenen  Format  (gem. **[RFC4998]** und ggf. darüber hinaus zusätzlich gem. **[RFC6283]** ) enthalten soll. 
+<!-- page: 13 -->
 
-## **4.4 Löschen von Archivdaten – ArchiveDeletionRequest** 
+(A4.3-4) Beim Abruf (Rückgabe) archivierter Daten kann angefordert werden, dass das zurückgelieferte XAIP pro Version einen entsprechenden Evidence Record im angegebenen Format (gem. [RFC4998] und ggf. darüber hinaus zusätzlich gem. [RFC6283]) enthalten soll.
 
-Die Funktion **ArchiveDeletionRequest** ermöglicht das Löschen eines  zu einer AOID  gehörenden Archivdatenobjektes im ECM/Langzeitspeicher. 
+## 4.4 Löschen von Archivdaten – ArchiveDeletionRequest
 
-**(A4.4-1)** Das Löschen muss durch den ECM/Langzeitspeicher nachvollziehbar bestätigt werden. 
+Die Funktion ArchiveDeletionRequest ermöglicht das Löschen eines zu einer AOID gehörenden Archivdatenobjektes im ECM/Langzeitspeicher.
 
-**(A4.4-2)** Falls der ECM/Langzeitspeicher keine Löschfunktion besitzt oder die verwendeten Medien ein Löschen nicht erlauben, soll das ArchiSafe-Modul den Aufruf dieser Funktion mit einem entsprechenden Fehler beantworten. 
+(A4.4-1) Das Löschen muss durch den ECM/Langzeitspeicher nachvollziehbar bestätigt werden.
 
-**(A4.4-3)** Im Falle des Löschens vor Ablauf der Aufbewahrungsfristen muss der Aufruf eine protokollierbare Begründung enthalten. Das ArchiSafe-Modul muss das Einhalten der Aufbewahrungsfristen und die Existenz einer protokollierbaren Begründung bei vorzeitigem Löschen durchsetzen. 
+(A4.4-2) Falls der ECM/Langzeitspeicher keine Löschfunktion besitzt oder die verwendeten Medien ein Löschen nicht erlauben, soll das ArchiSafe-Modul den Aufruf dieser Funktion mit einem entsprechenden Fehler beantworten.
 
-**(A4.4-4)** Das Löschen muss mit einer aussagekräftigen und verständlichen Fehlermeldung abgewiesen werden, wenn eine AOID ungültig ist oder im Falle eines vorzeitigen Löschens kein Begründungstext übergeben wurde. 
+(A4.4-3) Im Falle des Löschens vor Ablauf der Aufbewahrungsfristen muss der Aufruf eine protokollierbare Begründung enthalten. Das ArchiSafe-Modul muss das Einhalten der Aufbewahrungsfristen und die Existenz einer protokollierbaren Begründung bei vorzeitigem Löschen durchsetzen.
 
-**(A4.4-5)** Das  ArchiSafe-Modul soll per  Konfiguration  oder  Parametrisierung  des  ECM-/Langzeitspeichers in der Lage sein, ein physikalisch nicht umkehrbares Löschen von Archivdatenobjekten im ECM/Langzeitspeicher anzustoßen. 
+(A4.4-4) Das Löschen muss mit einer aussagekräftigen und verständlichen Fehlermeldung abgewiesen werden, wenn eine AOID ungültig ist oder im Falle eines vorzeitigen Löschens kein Begründungs-text übergeben wurde.
 
-**(A4.4-6)** Das ArchiSafe-Modul  muss bei vorzeitigem Löschen den vorhandenen Begründungstext abspeichern/protokollieren.[19] 
+(A4.4-5) Das ArchiSafe-Modul soll per Konfiguration oder Parametrisierung des ECM-/Langzeitspeichers in der Lage sein, ein physikalisch nicht umkehrbares Löschen von Archivdatenobjekten im ECM/Langzeitspeicher anzustoßen.
 
-## **4.5 Rückgabe technischer Beweisdaten – ArchiveEvidenceRequest** 
+(A4.4-6) Das ArchiSafe-Modul muss bei vorzeitigem Löschen den vorhandenen Begründungstext abspeichern/protokollieren. $ ^{19} $
 
-Die Funktion **ArchiveEvidenceRequest** ermöglicht den Abruf eines technischen Beweisdatensatzes über die Unverfälschtheit einer Version eines  im ECM/Langzeitspeicher abgelegten Archivdatenobjektes. Das ArchiSafe-Modul gibt diesen Aufruf über die Schnittstelle **TR-ESOR-S.6** weiter zur Ausführung an das ArchiSig-Modul. Das ArchiSig-Modul gibt über die gleiche Schnittstelle einen versionsspezifischen  Evidence Record  (siehe Anlage **[TR-ESOR-M.3]** ) als Beweisdatensatz zurück. 
+## 4.5 Rückgabe technischer Beweisdaten – ArchiveEvidenceRequest
 
-**(A4.5-1)** Bestandteil des Aufrufs müssen eine gültige Archivdatenobjekt ID (AOID) sowie eine oder mehrere VersionID(s) sein. Das Rückgabedatum  muss ein Evidence Record für jede VersionID in ERS-Notation gemäß **[RFC4998]** sowie ggf. darüber hinaus **[RFC6283]**[20] sein. 
+Die Funktion ArchiveEvidenceRequest ermöglicht den Abruf eines technischen Beweisdatensatzes über die Unverfälschtheit einer Version eines im ECM/Langzeitspeicher abgelegten Archvidatenobjektes. Das ArchiSafe-Modul gibt diesen Aufruf über die Schnittstelle TR-ESOR-S.6 weiter zur Ausführung an das ArchiSig-Modul. Das ArchiSig-Modul gibt über die gleiche Schnittstelle einen versionsspezifischen Evidence Record (siehe Anlage [TR-ESOR-M.3]) als Beweisdatensatz zurück.
 
-**(A4.5-2)** Im Fehlerfall (bspw. keine gültige AOID) muss der Aufruf mit einer aussagekräftigen und verständlichen Fehlermeldung an die Geschäftsanwendung beantwortet werden. 
+(A4.5-1) Bestandteil des Aufrufs müssen eine gültige Archivdatenobjekt ID (AOID) sowie eine oder mehrere VersionID(s) sein. Das Rückgabedatum muss ein Evidence Record für jede VersionID in ERS-Notation gemäß [RFC4998] sowie ggf. darüber hinaus [RFC6283] $ ^{20} $ sein.
 
-**(A4.5-3)** Das ArchiSafe-Modul darf die übergebene AOID bzw. VersionIDs und die empfangenen Beweisdaten nicht verändern, sondern nur weiterreichen. 
+(A4.5-2) Im Fehlerfall (bspw. keine gültige AOID) muss der Aufruf mit einer aussagekräftigen und verständlichen Fehlermeldung an die Geschäftsanwendung beantwortet werden.
 
-**(A4.5-4)** Im Falle von geänderten (versionierten) Archivdatenobjekten muss sichergestellt sein, dass für jede Version ein ER erzeugt und zurück geliefert wird, damit die Integrität und Authentizität bis zum Zeitpunkt der erstmaligen Archivierung nachgewiesen werden kann (vgl. (A4.2-6) und Fußnote 14 auf Seite 12). 
+(A4.5-3) Das ArchiSafe-Modul darf die übergebene AOID bzw. VersionIDs und die empfangenen Beweisdaten nicht verändern, sondern nur weiterreichen.
 
-> 19 Es kann hier nicht festgelegt werden, wo, in welcher Form und für welchen Zeitraum diese Begründungstexte abgespeichert werden und welche Personen in welcher Form darauf Zugriff erhalten. Vorstellbar sind u.a. das Abspeichern in den normalen Log-Dateien des ArchiSafe-Moduls oder auch das Abspeichern der Begründung im Datenspeicher des ArchiSig-Moduls zusammen mit dem noch vorhandenen Hashwert des Dokumentes. Einem Hersteller steht auch die Implementierung einer anderen, ausreichend sicheren Lösung frei. 
+(A4.5-4) Im Falle von geänderten (versionierten) Archivdatenobjekten muss sichergestellt sein, dass für jede Version ein ER erzeugt und zurück geliefert wird, damit die Integrität und Authentizität bis zum Zeitpunkt der erstmaligen Archivierung nachgewiesen werden kann (vgl. (A4.2-6) und Fußnote 14 auf Seite 12).
 
-> 20 **[RFC4998]** muss, **[RFC6283]** kann unterstützt werden. 
+19 Es kann hier nicht festgelegt werden, wo, in welcher Form und für welchen Zeitraum diese Begründungstexte abgespeichert werden und welche Personen in welcher Form darauf Zugriff erhalten. Vorstellbar sind u.a. das Abspeichern in den normalen Log-Dateien des ArchiSafe-Moduls oder auch das Abspeichern der Begründung im Datenspeicher des Archi-Sig-Moduls zusammen mit dem noch vorhandenen Hashwert des Dokumentes. Einem Hersteller steht auch die Implementierung einer anderen, ausreichend sicheren Lösung frei.
 
-Bundesamt für Sicherheit in der Informationstechnik 
+20 [RFC4998] muss, [RFC6283] kann unterstützt werden.
 
-14 
+<!-- page: 14 -->
 
-ArchiSafe-Modul 
+# 4.6 Rückgabe von Datenelementen – ArchiveDataRequest
 
-## **4.6 Rückgabe von Datenelementen – ArchiveDataRequest** 
+Die Funktion ArchiveDataRequest ermöglicht den diskreten (lesenden) Abruf von einzelnen Datenelementen aus einem Archivdatenobjekt, ohne jeweils das gesamten Archivdatenobjekt aus dem ECM-/Langzeitspeicher auslesen zu müssen.
 
-Die Funktion **ArchiveDataRequest** ermöglicht den diskreten (lesenden) Abruf von einzelnen Datenelementen aus einem Archivdatenobjekt, ohne jeweils das gesamten Archivdatenobjekt aus dem ECM-/Langzeitspeicher auslesen zu müssen. 
+Das ArchiSafe-Modul greift über die Schnittstelle TR-ESOR-S.5 auf den ECM/Langzeitspeicher zu und fordert die relevanten Datenelemente des durch die AOID identifizierten Archivdatenobjektes an. Die ausgelesenen Datenelemente werden über die Schnittstelle TR-ESOR-S.4 zurück an die aufrufende Geschäftsanwendung übergeben.
 
-Das ArchiSafe-Modul greift über die Schnittstelle **TR-ESOR-S.5** auf den ECM/Langzeitspeicher zu und fordert die relevanten Datenelemente des durch die AOID identifizierten Archivdatenobjektes an. Die ausgelesenen Datenelemente werden über die Schnittstelle **TR-ESOR-S.4** zurück an die aufrufende Geschäftsanwendung übergeben. 
+(A4.6-1) Bestandteil des Aufrufs müssen genau eine gültiges Archivdatenobjekt ID (AOID) sowie eindeutige Identifikationsmerkmale für die auszulesenden Datenelemente sein.
 
-**(A4.6-1)** Bestandteil des Aufrufs müssen genau eine gültiges Archivdatenobjekt ID (AOID)  sowie eindeutige Identifikationsmerkmale für die auszulesenden Datenelemente sein. 
+(A4.6-2) Zurückgegeben werden die ausgelesenen Datenelemente. Die Datenelemente dürfen beim Auslesen nicht manipuliert oder verändert werden.
 
-**(A4.6-2)** Zurückgegeben werden die ausgelesenen Datenelemente. Die  Datenelemente dürfen beim Auslesen nicht manipuliert oder verändert werden. 
+(A4.6-3) Im Fehlerfall (bspw. keine gültige AOID) muss der Aufruf mit einer aussagekräftigen und verständlichen Fehlermeldung an die aufrufende Anwendung beantwortet werden.
 
-**(A4.6-3)** Im Fehlerfall (bspw. keine gültige AOID) muss der Aufruf mit einer aussagekräftigen und verständlichen Fehlermeldung an die aufrufende Anwendung beantwortet werden. 
+# 4.7 Prüfen des Archivdatenobjektes samt der darin enthaltenen oder zusätzlich übergebenen beweisrelevanten Daten und Beweisdaten – VerifyRequest
 
-## **4.7 Prüfen des Archivdatenobjektes samt der darin enthaltenen oder zusätzlich übergebenen beweisrelevanten Daten und Beweisdaten – VerifyRequest** 
+Die Funktion VerifyRequest ermöglicht die Prüfung eines Archivdatenobjektes samt der darin enthaltenen oder zusätzlich übergebenen beweisrelevanten Daten (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) und/oder technischen Beweisdaten (Evidence Records).
 
-Die Funktion **VerifyRequest** ermöglicht die Prüfung eines Archivdatenobjektes samt der darin enthaltenen oder zusätzlich übergebenen beweisrelevanten Daten (Signaturen, Siegel, Zeitstempel, Zertifikate, Sperrlisten, OCSP-Responses etc.) und/oder technischen Beweisdaten (Evidence Records). 
+Das ArchiSafe-Modul greift über die Schnittstelle TR-ESOR-S.1 auf das Krypto-Modul (ITR-ESOR-M2]) zu und übergibt die zur Prüfung benötigten Daten. Die durch das Krypto-Modul ermittelten Prüfinformationen (Zertifikate, Sperrlisten, OCSP-Responses) werden als Attribute bzw. Properties in den entsprechenden digitalen Signaturen bzw. elektronische Zeitstempel bzw. in die entsprechenden Elemente des Archivdatenobjektes oder als eigenständiger Prüfbericht zurück gegeben. Das Ergebnis des Funktionsaufrufes wird über die Schnittstelle TR-ESOR-S.4 zurück an die aufrufende Geschäftsanwendung übergeben. Die syntaktische Prüfung XML-basierter Archivdatenobjekte wird durch das ArchiSafe-Modul selbst durchgeführt.
 
-Das ArchiSafe-Modul greift über die Schnittstelle **TR-ESOR-S.1** auf das Krypto-Modul ( **[TR-ESORM2]** ) zu und übergibt die zur Prüfung benötigten Daten. Die durch das Krypto-Modul ermittelten Prüfinformationen (Zertifikate, Sperrlisten, OCSP-Responses) werden  als  Attribute bzw. Properties in den entsprechenden digitalen Signaturen bzw. elektronische Zeitstempel bzw. in die entsprechenden Elemente des Archivdatenobjektes oder als eigenständiger Prüfbericht zurück gegeben. Das Ergebnis des Funktionsaufrufes wird über die Schnittstelle **TR-ESOR-S.4** zurück an die aufrufende Geschäftsanwendung übergeben. Die syntaktische Prüfung XML-basierter Archivdatenobjekte wird durch das ArchiSafe-Modul selbst durchgeführt. 
+(A.4.7-1) Bestandteil des Aufrufs müssen die zur Prüfung benötigten Daten sowie die darin enthaltenen oder zusätzlich übergebenen beweisrelevanten Daten oder technischen Beweisdaten (siehe [TR-ESOR-S] bzw. [TR-ESOR-E]) sein.
 
-**(A.4.7-1)** Bestandteil des Aufrufs müssen die zur Prüfung benötigten Daten sowie die darin enthaltenen oder zusätzlich übergebenen beweisrelevanten Daten oder technischen Beweisdaten (siehe **[TRESOR-S]** bzw. **[TR-ESOR-E]** ) sein. 
+(A4.7-2) Zurückgegeben werden muss entweder das um die erzeugten Prüfinformationen ergänzte Archivdatenobjekt oder ein Prüfbericht gemäß [OASIS-VR] bzw. [TR-ESOR-VR], der auch die Ergebnisse der Konformitätsprüfung eines XAIP enthält.
 
-**(A4.7-2)** Zurückgegeben werden muss entweder das um die erzeugten Prüfinformationen ergänzte Archivdatenobjekt oder ein Prüfbericht gemäß **[OASIS-VR]** bzw. **[TR-ESOR-VR]** , der auch die Ergebnisse der Konformitätsprüfung eines XAIP enthält. 
+(A.4.7-3) Im Fehlerfall (bspw. eine ungültige Signatur) muss der Aufruf mit einer aussagekräftigen und verständlichen Fehlermeldung an die aufrufende Anwendung beantwortet werden. Die Übergabe eines Prüfberichtes gemäß [OASIS-VR] bzw. [TR-ESOR-VR] kann explizit angefordert werden.
 
-**(A.4.7-3)** Im Fehlerfall (bspw. eine ungültige Signatur) muss der Aufruf mit einer aussagekräftigen und verständlichen Fehlermeldung an die aufrufende Anwendung beantwortet werden. Die Übergabe eines Prüfberichtes gemäß **[OASIS-VR]** bzw. **[TR-ESOR-VR]** kann explizit angefordert werden. 
+<!-- page: 15 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+# 5. Sicherheitsfunktionen
 
-15 
+Basierend auf der logischen und funktionalen Entkopplung des Datenflusses zwischen den IT-Fachanwendungen und dem ECM/Langzeitspeicher muss das ArchiSafe-Modul mindestens die folgenden sicherheitsrelevanten Funktionen zur Verfügung stellen:
 
-TR-ESOR-M.1 
+(A5.0-1) die Abwendung unberechtigter Zugriffe auf den ECM/Langzeitspeicher durch die zuverlässige Identifikation und Authentifikation $ ^{21} $ vorgelagerter externer IT-Anwendungen (siehe auch (A3.1-1) und (A4.0-6)),
 
-## **5. Sicherheitsfunktionen** 
+(A5.0-2) die zuverlässige und nachprüfbare Ablage der Archivdatenobjekte ausschließlich in den dafür vorgesehenen ECM/Langzeitspeichern, $ ^{22} $
 
-Basierend auf der logischen und funktionalen Entkopplung des Datenflusses zwischen den IT-Fachanwendungen und dem ECM/Langzeitspeicher muss das ArchiSafe-Modul mindestens die folgenden sicherheitsrelevanten Funktionen zur Verfügung stellen: 
+(A5.0-3) die Zusicherung, dass archivierte Daten ausschließlich von den Anwendungen geändert, abgefragt und gelöscht werden können, die dafür autorisiert sind.
 
-**(A5.0-1)** die Abwendung unberechtigter Zugriffe auf den ECM/Langzeitspeicher durch die zuverlässige Identifikation und Authentifikation[21] vorgelagerter externer IT-Anwendungen (siehe auch (A3.1-1) und (A4.0-6)), 
+Ein unbegründetes Löschen von Daten vor Ablauf der gesetzlichen Aufbewahrungsfrist ist zuverlässig zu verhindern (siehe auch (A3.1-1), (A4.0-6) und (A4.4-3)). $ ^{23} $
 
-**(A5.0-2)** die zuverlässige und nachprüfbare Ablage der Archivdatenobjekte ausschließlich in den dafür vorgesehenen ECM/Langzeitspeichern,[22] 
+Maßnahmen zum Schutz der Vertraulichkeit der archivierten Informationen, bspw. durch Verschlüsselung der Daten, werden ebenso wie die Maßnahmen zur Erzeugung und Validierung von digitalen Signaturen bzw. elektronischen Zeitstempeln und die Maßnahmen zur Signatur-/Siegel bzw. Zeitstempelerneuerung kryptographisch signierter Daten außerhalb des ArchiSafe-Moduls realisiert.
 
-**(A5.0-3)** die Zusicherung, dass archivierte Daten ausschließlich von den Anwendungen geändert, abgefragt und gelöscht werden können, die dafür autorisiert sind. 
+21 Siehe dazu auch Modul "Authentisierung im E-Government" des E-Government-Handbuchs unter http://www.e-government-handbuch.de).
 
-Ein unbegründetes Löschen von Daten vor Ablauf der gesetzlichen Aufbewahrungsfrist ist zuverlässig zu verhindern (siehe auch (A3.1-1), (A4.0-6) und (A4.4-3)).[23] 
+22 Gemäß der empfohlenen IT-Referenzarchitektur (siehe Abbildung 1) und der Beschreibung der Prozesse im Hauptdokument dieser TR [TR-ESOR] übergibt das ArchiSafe-Modul die neu zu archivierenden Archivdatenobjekte zunächst an das ArchiSig-Modul (siehe Anlage [TR-ESOR-M.3]). Daher kann das ArchiSafe-Modul nur indirekt die tatsächliche Speicherung im ECM/Langzeitspeicher beeinflussen. Die Anforderung sagt deshalb aus, dass ArchiSafe alle von der IT-Fachanwendung übergebenen (und erfolgreich geprüften) Archivdatenobjekte tatsächlich (indirekt) an den ECM/Langzeitspeicher übergibt. Die Ablage im ECM/Langzeitspeicher gilt dann und nur dann als erfolgt, wenn der ECM/Langzeitspeicher eine Archivdatenobjekt ID (AOID) über das ArchiSafe-Modul an die IT-Fachanwendung zurückgegeben hat.
 
-Maßnahmen zum Schutz der Vertraulichkeit der archivierten Informationen, bspw. durch Verschlüsselung der Daten, werden ebenso wie die Maßnahmen zur Erzeugung und Valdierung von digitalen Signaturen bzw. elektronischen Zeitstempeln und die Maßnahmen zur Signatur-/Siegel bzw. Zeitstempelerneuerung kryptographisch signierter Daten außerhalb des ArchiSafe-Moduls realisiert. 
-
-> 21 - - Siehe dazu auch Modul "Authentisierung im E-Government" des E-Government-Handbuchs unter http://www.e govern ment-handbuch.de). 
-
-> 22 Gemäß der empfohlenen IT-Referenzarchitektur (siehe Abbildung 1) und der Beschreibung der Prozesse im Hauptdokument dieser TR **[TR-ESOR]** übergibt das ArchiSafe-Modul die neu zu archivierenden Archivdatenobjekte zunächst an das ArchiSig-Modul (siehe Anlage **[TR-ESOR-M.3** ]). Daher kann das ArchiSafe-Modul nur indirekt die tatsächliche Speicherung im ECM/Langzeitspeicher beeinflussen. Die Anforderung sagt deshalb aus, dass ArchiSafe alle von der ITFachanwendung übergebenen (und erfolgreich geprüften) Archivdatenobjekte tatsächlich (indirekt) an den ECM/Langzeitspeicher übergibt. Die Ablage im ECM/Langzeitspeicher gilt dann und nur dann als erfolgt, wenn der ECM/Langzeitspeicher eine Archivdatenobjekt ID (AOID) über das ArchiSafe-Modul an die IT-Fachanwendung zurückgegeben hat. 
-
-> 23 Das Berechtigungsmodell innerhalb von ArchiSafe soll es durchaus ermöglichen, dass für die aufgeführten Archivierungsfunktionen getrennt die Berechtigungen vergeben werden können. Es soll also nicht nur möglich sein, einer Anwendung den gesamten Zugriff zu gestatten oder nicht, sondern man soll festlegen können, welche Funktion diese Anwendung nutzen darf. 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-16 
-
+23 Das Berechtigungsmodell innerhalb von ArchiSafe soll es durchaus ermöglichen, dass für die aufgeführten Archivierungsfunktionen getrennt die Berechtigungen vergeben werden können. Es soll also nicht nur möglich sein, einer Anwendung den gesamten Zugriff zu gestatten oder nicht, sondern man soll festlegen können, welche Funktion diese Anwendung nutzen darf.

@@ -1,165 +1,112 @@
-## Technische Richtlinie BSI TR-03163: Sicherheit in TK-Infrastrukturen 
+---
+source: "tr/BSI-TR-03163_Anlage_A.pdf"
+doc: "BSI-TR-03163_Anlage_A"
+pages: 10
+sha256: "a52ce99a66722b52a584d7b29a8e7e041a36155618f5b96f8fc8a12d578d7507"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 3
+converted: 2026-12-06
+---
 
-Anhang A: Auswahlhilfe und zulässige Anforderungsdokumente 
+## Inhaltsverzeichnis
 
-Änderungshistorie 
+- [Technische Richtlinie BSI TR-03163: Sicherheit in TK-Infrastrukturen](#technische-richtlinie-bsi-tr-03163-sicherheit-in-tk-infrastrukturen)
+- [Inhalt](#inhalt)
+- [2 Zulässige Anforderungsdokumente für BSI NESAS](#2-zul-ssige-anforderungsdokumente-f-r-bsi-nesas)
+- [3 Zulässige Anforderungsdokumente für BSZ](#3-zul-ssige-anforderungsdokumente-f-r-bsz)
+- [4 Zulässige Anforderungsdokumente für EUCC](#4-zul-ssige-anforderungsdokumente-f-r-eucc)
 
-## Änderungshistorie 
+<!-- page: 0 -->
 
-|**_Version_**|**_Datum_**|**_Name_**|**_Beschreibung_**|
-|---|---|---|---|
-|1.0|14.06.2022|BSI|erste öffentliche Version|
-|1.1|01.07.2022|BSI|Kapitel 2: Anforderungsdokumente NESAS<br>CCS-GI hinzugefügt<br>Kapitel 1: Verweis auf Start NESAS CCS-GI in<br>Q3/2022 entfernt|
-|1.2|31.01.2023|BSI|Kapitel 2: Bezug zu AIS-N2 hinzugefügt<br>Abbildung 1 aktualisiert<br>Kapitel 4: Hinweis zur Weiterentwicklung CC<br>aufgenommen|
-|1.3|01.06.2024|BSI|Abbildung 1 aktualisiert<br>Kapitel 2: Zulässige Anforderungsdokumente<br>NESAS-CCS-GI aktualisiert<br>Kapitel 3: Verlinkungen und Titel der<br>Anforderungsdokumente aktualisiert|
-|1.4|27.02.2025|BSI|editorielle Verbesserungen<br>Abbildung 1 aktualisiert<br>Kapitel 2: Zulässige Anforderungsdokumente<br>NESAS CCS-GI aktualisiert<br>Kapitel 4: Ergänzung EUCC<br>Kapitel 3: Festlegung auf spezifische Funktionen<br>ergänzt|
-|1.5|01.07.2025|BSI|editorielle Verbesserungen<br>Umbenennung NESAS CCS-GI zu BSI-NESAS<br>Abbildung 1 aktualisiert<br>Kapitel 2: Zulässige Anforderungsdokumente<br>BSI-NESAS aktualisiert|
+![Figure](images/image_000000_94f30ef32a631397.png)
 
+Bundesamt
+für Sicherheit in der
+Informationstechnik
 
+Deutschland
+**Digital·Sicher·BSI·**
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## Technische Richtlinie BSI TR-03163: Sicherheit in TK-Infrastrukturen
 
-2 
+Anhang A: Auswahlhilfe und zulässige Anforderungsdokumente
 
-1 Auswahlhilfe Zertifizierungsschema 
+![Figure](images/image_000001_d2cbcf889818ce19.png)
 
-Bundesamt für Sicherheit in der Informationstechnik Postfach 20 03 63 53133 Bonn E-Mail: tr-5g@bsi.bund.de Internet: https://www.bsi.bund.de 
+<!-- page: 1 -->
 
-© Bundesamt für Sicherheit in der Informationstechnik 2025 
+Änderungshistorie
 
-Bundesamt für Sicherheit in der Informationstechnik 
+<table><tr><td>Version</td><td>Datum</td><td>Name</td><td>Beschreibung</td></tr><tr><td>1.0</td><td>14.06.2022</td><td>BSI</td><td>erste öffentliche Version</td></tr><tr><td>1.1</td><td>01.07.2022</td><td>BSI</td><td>Kapitel 2: Anforderungsdokumente NESAS CCS-GI hinzugefügtKapitel 1: Verweis auf Start NESAS CCS-GI in Q3/2022 entfernt</td></tr><tr><td>1.2</td><td>31.01.2023</td><td>BSI</td><td>Kapitel 2: Bezug zu AIS-N2 hinzugefügtAbbildung 1 aktualisiertKapitel 4: Hinweis zur Weiterentwicklung CC aufgenommen</td></tr><tr><td>1.3</td><td>01.06.2024</td><td>BSI</td><td>Abbildung 1 aktualisiertKapitel 2: Zulässige Anforderungsdokumente NESAS-CCS-GI aktualisiertKapitel 3: Verlinkungen und Titel der Anforderungsdokumente aktualisiert</td></tr><tr><td>1.4</td><td>27.02.2025</td><td>BSI</td><td>editorielle VerbesserungenAbbildung 1 aktualisiertKapitel 2: Zulässige Anforderungsdokumente NESAS CCS-GI aktualisiertKapitel 4: Ergänzung EUCCKapitel 3: Festlegung auf spezifische Funktionen ergänzt</td></tr><tr><td>1.5</td><td>01.07.2025</td><td>BSI</td><td>editorielle VerbesserungenUmbenennung NESAS CCS-GI zu BSI NESAS Abbildung 1 aktualisiertKapitel 2: Zulässige Anforderungsdokumente BSI NESAS aktualisiert</td></tr><tr><td>1.6</td><td>15.02.2026</td><td>BSI</td><td>editorielle VerbesserungenAbbildung 1 aktualisiertKapitel 1: Klarstellung bzgl. mehrerer aufgeführter Anforderungsdokumente ergänztKapitel 2: Zulässige Anforderungsdokumente BSI NESAS aktualisiertKapitel 4: Zulässige Anforderungsdokumente für EUCC aktualisiert</td></tr></table>
 
-3 
+<!-- page: 2 -->
 
-Inhalt 
+Bundesamt für Sicherheit in der Informationstechnik
 
-## Inhalt 
+Postfach 20 03 63
 
-|1|Auswahlhilfe Zertifizierungsschema....................................................................................................................................... 5|
-|---|---|
-|2|Zulässige Anforderungsdokumente für BSI-NESAS.........................................................................................................6|
-|3|Zulässige Anforderungsdokumente für BSZ ........................................................................................................................ 8|
-|4|Zulässige Anforderungsdokumente für CC und EUCC ................................................................................................... 9|
+53133 Bonn
 
+E-Mail: tr-5g@bsi.bund.de
 
+Internet: https://www.bsi.bund.de
 
-Bundesamt für Sicherheit in der Informationstechnik 
+© Bundesamt für Sicherheit in der Informationstechnik 2026
 
-4 
+<!-- page: 3 -->
 
-1 Auswahlhilfe Zertifizierungsschema 
+## Inhalt
 
-## 1 Auswahlhilfe Zertifizierungsschema 
+<table><tr><td>1</td><td>Auswahlhilfe Zertifizierungsschema</td><td>5</td></tr><tr><td>2</td><td>Zulässige Anforderungsdokumente für BSI NESAS</td><td>6</td></tr><tr><td>3</td><td>Zulässige Anforderungsdokumente für BSZ</td><td>9</td></tr><tr><td>4</td><td>Zulässige Anforderungsdokumente für EUCC</td><td>10</td></tr></table>
 
-Der nachfolgend dargestellte Entscheidungsbaum soll als Auswahlhilfe dienen, um für kritische Komponenten, die mithilfe der Liste der kritischen Funktionen identifiziert wurden, ein geeignetes Schema zur Produktzertifizierung zu finden. Er stellt den Zusammenhang zwischen Funktionsklassen von 5GKomponenten und den zulässigen Zertifizierungsschemata nach der TR-03163 dar. Farblich durchgezogene Linien verweisen auf verfügbare Zertifizierungsmöglichkeiten. Eine gestrichelt dargestellte Linie bedeutet, dass die Anforderungsdokumente in Vorbereitung sind bzw. das BSI die Möglichkeit einer Zertifizierung dieser Funktionsklassen mithilfe des zugeordneten Schemas zurzeit prüft. 
+<!-- page: 4 -->
 
+# 1 Auswahlhilfe Zertifizierungsschema
 
-![](markdown/tr/BSI-TR-03163_Anlage_A/BSI-TR-03163_Anlage_A.pdf-0005-03.png)
+Der nachfolgend dargestellte Entscheidungsbaum soll als Auswahlhilfe dienen, um für kritische Komponenten, die mithilfe der Liste der kritischen Funktionen identifiziert wurden, ein geeignetes Schema zur Produktzertifizierung zu finden. Er stellt den Zusammenhang zwischen Funktionsklassen von 5G-Komponenten und den zulässigen Zertifizierungsschemata nach der TR-03163 dar. Farblich durchgezogene Linien verweisen auf verfügbare Zertifizierungsmöglichkeiten. Eine gestrichelt dargestellte Linie bedeutet, dass die Anforderungsdokumente in Vorbereitung sind bzw. das BSI die Möglichkeit einer Zertifizierung dieser Funktionsklassen mithilfe des zugeordneten Schemas zurzeit prüft. Wenn für eine Komponente mehrere spezifische Anforderungsdokumente aufgeführt sind, ist für die Erfüllung der Zertifizierungspflicht nach § 165 Absatz 4 TKG weiterhin eine Zertifizierung nach einem der aufgeführten spezifischen Anforderungsdokumente ausreichend.
 
+![Figure](images/image_000002_cf1b38ad62670d60.png)
 
-_Abbildung 1 Auswahlhilfe Zertifizierungsschema_ 
+Die meisten kritischen Komponenten eines 5G-Mobilfunknetzes führen Funktionen entsprechend der 3GPP-Architektur aus. Diese Komponenten können mithilfe von BSI NESAS zertifiziert werden. Darüber hinaus sind kritische Komponenten der Netzwerkverbindungen mittels BSZ oder der Europäischen Sicherheitszertifizierung nach Common Criteria (EUCC) zertifizierbar. Die Anwendbarkeit von BSZ und EUCC in diesem Bereich hat das BSI in den Kapiteln 3 und 4 auf spezifische Funktionen festgelegt. Für Managementsysteme und Kernnetzfunktionen außerhalb der 3GPP-Spezifikationen sind Common Criteria (CC) Protection Profiles (PP) in Vorbereitung bzw. prüft das BSI derzeit die Möglichkeit der Zertifizierung mittels EUCC auf Basis von PPs. Ungeachtet der Verfügbarkeit eines Anforderungsdokuments für eine Zertifizierung von NFV MANO mittels BSI NESAS, entwickelt das BSI derzeit auch ein entsprechendes PP. Aus diesem Grund werden zukünftig zwei separate Zertifizierungswege für diesen Bereich möglich sein.
 
-Die meisten kritischen Komponenten im 5G-Netz führen Funktionen entsprechend der 3GPP-Architektur aus. Diese Komponenten können mithilfe von BSI-NESAS zertifiziert werden. Darüber hinaus sind kritische Komponenten der Netzwerkverbindungen mittels BSZ zertifizierbar. Die Anwendbarkeit der BSZ hat das BSI im Kapitel 3 auf spezifische Funktionen festgelegt. Für Managementsysteme, Kernnetzfunktionen außerhalb der 3GPP-Spezifikationen sowie Transportnetzwerke sind Common Criteria (CC) Protection Profiles (PP) in Vorbereitung bzw. prüft das BSI derzeit die Möglichkeit der Zertifizierung mittels CC oder der Europäischen Sicherheitszertifizierung nach CC (EUCC) auf Basis von PPs. Ungeachtet der Verfügbarkeit eines Anforderungsdokuments für eine Zertifizierung von NFV MANO mittels BSI-NESAS, entwickelt das BSI derzeit auch ein entsprechendes PP. Aus diesem Grund werden voraussichtlich ab Ende 2025 zwei separate Zertifizierungswege für diesen Bereich möglich sein. 
+Der Entscheidungsbaum wird fortlaufend weiterentwickelt und dem Stand der Technik angepasst. Hierzu führt das BSI eine Risikoanalyse unter Bezugnahme auf obige Funktionsklassen durch. Auf Grundlage der Ergebnisse dieser Analyse werden zukünftig Entscheidungen bezüglich der zu verwendenden Assurance Level für verschiedene kritische Komponenten getroffen.
 
-Der Entscheidungsbaum wird fortlaufend weiterentwickelt und dem Stand der Technik angepasst. Hierzu führt das BSI eine Risikoanalyse unter Bezugnahme auf obige Funktionsklassen durch. Auf Grundlage der Ergebnisse dieser Analyse werden zukünftig Entscheidungen bezüglich der zu verwendenden Assurance Level für verschiedene kritische Komponenten getroffen. 
+Auf Grundlage der Risikoanalyse, werden die zur Abdeckung der Liste der kritischen Funktionen benötigten Anforderungsdokumente identifiziert und kontinuierlich weiterentwickelt. Produkthersteller und weitere Stakeholder können sich bei Interesse an der Entwicklung und Fortschreibung der Anforderungsdokumente einbringen. Bitte wenden Sie sich dafür an den Herausgeber der TR-03163.
 
-Auf Grundlage der Risikoanalyse, werden die zur Abdeckung der Liste der kritischen Funktionen benötigten Anforderungsdokumente identifiziert und kontinuierlich weiterentwickelt. Produkthersteller und weitere Stakeholder können sich bei Interesse an der Entwicklung und Fortschreibung der 
+<!-- page: 5 -->
 
-Anforderungsdokumente einbringen. Bitte wenden Sie sich dafür an den Herausgeber der TR-03163. 
+## 2 Zulässige Anforderungsdokumente für BSI NESAS
 
-Bundesamt für Sicherheit in der Informationstechnik 
+Die nach der TR-03163 zulässigen Anforderungsdokumente sind in der nachfolgenden Tabelle aufgelistet.
 
-5 
+<table><tr><td>Funktionsklasse</td><td>Dokument</td><td>Titel</td><td>Zulässiges Anforderungsdokument seit</td><td>Stichtag gemäß Sicherheitskatalog</td></tr><tr><td>3GPP-Kernnetzfunktionen</td><td>TS33.226</td><td>Security assurance for IP Multimedia Subsystem (IMS)</td><td>01.07.2022</td><td>01.01.2026</td></tr><tr><td>3GPP-Kernnetzfunktionen</td><td>TS33.250</td><td>SCAS for the PDN (packet data network) gateway (PGW) network product class</td><td>01.07.2022</td><td>01.01.2026</td></tr><tr><td>3GPP-Kernnetzfunktionen</td><td>TS33.326</td><td>SCAS for the Network Slice-Specific Authentication and Authorization Function (NSSAAF)</td><td>01.07.2022</td><td>01.01.2026</td></tr><tr><td>3GPP-Kernnetzfunktionen</td><td>TS33.512</td><td>5G SCAS; Access and Mobility management Function (AMF)</td><td>01.07.2022</td><td>01.01.2026</td></tr><tr><td>3GPP-Kernnetzfunktionen</td><td>TS33:513</td><td>5G SCAS; User Plane Function (UPF)</td><td>01.07.2022</td><td>01.01.2026</td></tr><tr><td>3GPP-Kernnetzfunktionen</td><td>TS34.514</td><td>5G SCAS for the Unified Data Management (UDM) network product class</td><td>01.07.2022</td><td>01.01.2026</td></tr><tr><td>3GPP-Kernnetzfunktionen</td><td>TS34.515</td><td>5G SCAS for the Session Management Function (SMF) network product class</td><td>01.07.2022</td><td>01.01.2026</td></tr><tr><td>3GPP-Kernnetzfunktionen</td><td rowspan="2">TS34.516</td><td>5G SCAS for the Authentication Server Function (AUSF) network product class</td><td>01.07.2022</td><td>01.01.2026</td></tr><tr><td>3GPP-Kernnetzfunktionen (AUSF) network product class</td><td>5G SCAS for the Security Edge Protection Proxy (SEPP) network product class</td><td>01.07.2022</td><td>01.01.2026</td></tr><tr><td>3GPP-Kernnetzfunktionen</td><td>TS34.518</td><td>5G SCAS for the Network Repository Function (NRF) network product class</td><td>01.07.2022</td><td>01.01.2026</td></tr><tr><td>3GPP-Kernnetzfunktionen</td><td rowspan="2">TS34.519</td><td>5G SCAS for the Network Exposure Function (NEF) network product class</td><td>01.07.2022</td><td>01.01.2026</td></tr><tr><td>3GPP-Kernnetzfunktionen</td><td>5G SCAS for Non-3GPP InterWorking Function (N3IWF)</td><td>01.07.2022</td><td>01.01.2026</td></tr></table>
 
-2 Zulässige Anforderungsdokumente für BSI-NESAS 
+<!-- page: 6 -->
 
-## 2 Zulässige Anforderungsdokumente für BSI-NESAS 
+<table><tr><td>Funktionsklasse</td><td>Dokument</td><td>Titel</td><td>Zulässiges Anforderungsdokument seit</td><td>Stichtag gemäß Sicherheitskatalog</td></tr><tr><td>3GPP-Kernnetzfunktionen</td><td>TS33.521</td><td>5G SCAS; Network Data Analytics Function (NWDAF)</td><td>01.07.2022</td><td>01.01.2026</td></tr><tr><td>3GPP-Kernnetzfunktionen</td><td>TS33.522</td><td>5G SCAS; Service Communication Proxy (SCP)</td><td>01.07.2022</td><td>01.01.2026</td></tr><tr><td>3GPP-Kernnetzfunktionen</td><td>TS33,528</td><td>SCAS for the Policy Control Function (PCF)</td><td>01.06.2024</td><td>01.06.2026</td></tr><tr><td>3GPP-Kernnetzfunktionen</td><td>TS33.529</td><td>SCAS for the Short Message Service Function (SMSF) network product class</td><td>15.02.2026</td><td>15.02.2028</td></tr><tr><td>3GPP-Kernnetzfunktionen</td><td>TS33.530</td><td>SCAS for the Unified Data Repository (UDR)</td><td>01.07.2025</td><td>01.07.2027</td></tr><tr><td>3GPP-Kernnetzfunktionen</td><td>TS33.537</td><td>SCAS for the Authentication and Key Management Applications (AKMA) Anchor Function (AAnF)</td><td>01.06.2024</td><td>01.06.2026</td></tr><tr><td rowspan="3">NFV MANO¹</td><td>ETSI GS NFV-SEC 029</td><td>SCAS for Virtualised Infrastructure Manager (VIM)</td><td>01.07.2025</td><td>01.07.2027</td></tr><tr><td>ETSI GS NFV-SEC 030</td><td>SCAS for Virtual Network Function Manager (VNFM)</td><td>01.07.2025</td><td>01.07.2027</td></tr><tr><td>ETSI GS NFV-SEC 031</td><td>SCAS for NFV Orchestrator (NFVO)</td><td>01.07.2025</td><td>01.07.2027</td></tr></table>
 
-Die nach der TR-03163 zulässigen Anforderungsdokumente sind in der nachfolgenden Tabelle aufgelistet. 
+¹ NFV MANO besteht im Sinne der aufgeführten SCAS Dokumente aus drei Teilkomponenten. Damit NFV MANO als zertifiziert im Sinne des § 165 Absatz 4 TKG gilt, muss jede dieser Teilkomponenten auf Basis des jeweils aufgeführten spezifischen Anforderungsdokuments zertifiziert sein.
 
-_Tabelle 1 Zulässige Anforderungsdokumente BSI-NESAS_ 
+<!-- page: 7 -->
 
-|**_Funktionsklasse_**|**_Dokument_**|**_Titel_**|**_Zulässiges_**|**_Stichtag gemäß_**|
-|---|---|---|---|---|
-||||**_Anforderungsdokument_**|**_Sicherheitskatalog_**|
-||||**_seit_**||
-|3GPP-<br>Kernnetzfunktionen|TS33.226|Security assurance for IP Multimedia Subsystem (IMS)|01.07.2022|01.01.2026|
-|3GPP-<br>Kernnetzfunktionen|TS33.250|SCAS for the PDN (packet data network) gateway (PGW)<br>networkproduct class|01.07.2022|01.01.2026|
-|3GPP-<br>Kernnetzfunktionen|TS33.326|SCAS for the Network Slice-Specific Authentication and<br>Authorization Function(NSSAAF)|01.07.2022|01.01.2026|
-|3GPP-<br>Kernnetzfunktionen|TS33.512|5G SCAS; Access and Mobility management Function (AMF)|01.07.2022|01.01.2026|
-|3GPP-<br>Kernnetzfunktionen|TS33.513|5G SCAS; User Plane Function (UPF)|01.07.2022|01.01.2026|
-|3GPP-<br>Kernnetzfunktionen|TS33.514|5G SCAS for the Unified Data Management (UDM) network<br>product class|01.07.2022|01.01.2026|
-|3GPP-<br>Kernnetzfunktionen|TS33.515|5G SCAS for the Session Management Function (SMF)<br>networkproduct class|01.07.2022|01.01.2026|
-|3GPP-<br>Kernnetzfunktionen|TS33.516|5G SCAS for the Authentication Server Function (AUSF)<br>networkproduct class|01.07.2022|01.01.2026|
-|3GPP-<br>Kernnetzfunktionen|TS33.517|5G SCAS for the Security Edge Protection Proxy (SEPP)<br>networkproduct class|01.07.2022|01.01.2026|
-|3GPP-<br>Kernnetzfunktionen|TS33.518|5G SCAS for the Network Repository Function (NRF)<br>networkproduct class|01.07.2022|01.01.2026|
-|3GPP-<br>Kernnetzfunktionen|TS33.519|5G SCAS for the Network Exposure Function (NEF) network<br>product class|01.07.2022|01.01.2026|
-|3GPP-<br>Kernnetzfunktionen|TS33.520|5G SCAS for Non-3GPP InterWorking Function (N3IWF)|01.07.2022|01.01.2026|
+Ergänzend enthält das BSI NESAS Schemadokument AIS-N2 sogenannte SCAS Refinements und eine Auflistung weiterer, generischer SCAS-Dokumente, welche entsprechend verpflichtend in der aktuell gültigen Version anzuwenden sind.
 
+<table><tr><td>Funktionsklasse</td><td>Dokument</td><td>Titel</td></tr><tr><td>alle o.g. relevanten Funktionsklassen</td><td>AIS-N2 (Kapitel 2)</td><td>Anforderungen an die Evaluierung eines Netzwerkprodukts für das Zertifizierungsschema BSI NESAS</td></tr><tr><td>alle o.g. relevanten Funktionsklassen</td><td>TS33.117</td><td>Catalogue of general security assurance requirements</td></tr><tr><td>3GPP-Kernnetzfunktionen</td><td>TS33.526</td><td>SCAS for the Management Function</td></tr><tr><td>3GPP-Kernnetzfunktionen</td><td>TS33.527</td><td>SCAS for 3GPP virtualized network products (VNP)</td></tr><tr><td>NFV MANO</td><td>ETSI GS NFV-SEC 028</td><td>SCAS for Generic NFV-Management and Orchestration (MANO)</td></tr></table>
 
+<!-- page: 8 -->
 
-Bundesamt für Sicherheit in der Informationstechnik 
+## 3 Zulässige Anforderungsdokumente für BSZ
 
-6 
+Die nach der TR-03163 zulässigen Anforderungsdokumente sind in der nachfolgenden Tabelle aufgelistet. In der Spalte Funktionsklasse sind die spezifischen Funktionen aufgeführt, für die die BSZ anzuwenden ist.
 
-2 Zulässige Anforderungsdokumente für BSI-NESAS 
+<table><tr><td>Funktionsklasse</td><td>Dokument</td><td>Titel</td><td>Zulässiges Anforderungsdokument seit</td><td>Stichtag gemäß Sicherheitskatalog</td></tr><tr><td>Transportnetzwerke:</td><td>VB-Produkte.PD</td><td>Verfahrensbeschreibung zur Zertifizierung von Produkten, Prozessen und Dienstleistungen</td><td>14.06.2022</td><td>01.01.2026</td></tr><tr><td>• Router</td><td></td><td>Produktzertifizierung: Programm Beschleunigte</td><td></td><td></td></tr><tr><td>• Switches</td><td>BSZ-Produkte</td><td>Sicherheitszertifizierung (BSZ)</td><td></td><td></td></tr><tr><td>Schnittstellen zu Netzen</td><td></td><td>Anforderungen an ST und IAR</td><td></td><td></td></tr><tr><td>Dritter</td><td>AIS B1</td><td>Anforderungen an die Benutzeranleitung</td><td></td><td></td></tr><tr><td></td><td>AIS B3</td><td>Anforderungen an einen TOE</td><td></td><td></td></tr><tr><td></td><td>AIS B6</td><td></td><td></td><td></td></tr></table>
 
-|**_Funktionsklasse_**|**_Dokument_**|**_Dokument_**|**_Titel_**|**_Titel_**|**_Zulässiges_**|**_Stichtag gemäß_**|
-|---|---|---|---|---|---|---|
-||||||**_Anforderungsdokument_**|**_Sicherheitskatalog_**|
-||||||**_seit_**||
-|3GPP-<br>Kernnetzfunktionen|TS33.521||5G SCAS; Network Data Analytics Function (NWDAF)||01.07.2022|01.01.2026|
-|3GPP-<br>Kernnetzfunktionen|TS33.522||5G SCAS; Service Communication Proxy (SCP)||01.07.2022|01.01.2026|
-|3GPP-<br>Kernnetzfunktionen|TS33.528||SCAS for the Policy Control Function (PCF)||01.06.2024|01.06.2026|
-|3GPP-<br>Kernnetzfunktionen|TS33.530||SCAS for the Unified Data Repository (UDR)||01.07.2025|01.07.2027|
-|3GPP-<br>Kernnetzfunktionen|TS33.537||SCAS for the Authentication and Key Management<br>Applications(AKMA)Anchor Function(AAnF)||01.06.2024|01.06.2026|
-|NFV MANO1|ETSI GS NFV-SEC 029||SCAS for Virtualised Infrastructure Manager(VIM)||01.07.2025|01.07.2027|
-||ETSI GS NFV-SEC 030||SCAS for Virtual Network Function Manager(VNFM)||01.07.2025|01.07.2027|
-||ETSI GS NFV-SEC 031||SCAS for NFV Orchestrator(NFVO)||01.07.2025|01.07.2027|
-|Ergänzend enthält das BSI-NESAS Schemadokument AIS-N2 sogenannte SCAS Refinements und eine Auflistung weiterer, generischer SCAS-Dokumente, welche<br>entsprechend verpflichtend in der aktuell gültigen Version anzuwenden sind.<br>_Tabelle 2 Ergänzende Anforderungsdokumente BSI-NESAS_<br>**_Funktionsklasse_**<br>**_Dokument_**<br>**_Titel_**<br>alle o.g. relevanten<br>Funktionsklassen<br>AIS-N2 (Kapitel 2)<br>Network product evaluation requirements for BSI-NESAS<br>alle o.g. relevanten<br>Funktionsklassen<br>TS33.117<br>Catalogue of general security assurance requirements<br>3GPP-Kernnetzfunktionen<br>TS33.526<br>SCAS for the Management Function<br>3GPP-Kernnetzfunktionen<br>TS33.527<br>SCAS for 3GPP virtualized networkproducts(VNP)<br>NFV MANO<br>ETSI GS NFV-SEC 028<br>SCAS for Generic NFV-Management and Orchestration(MANO)|||||||
-|**_Funktionsklasse_**||**_Dokument_**||**_Titel_**|||
-|alle o.g. relevanten<br>Funktionsklassen||AIS-N2 (Kapitel 2)||Network product evaluation requirements for BSI-NESAS|||
-|alle o.g. relevanten<br>Funktionsklassen||TS33.117||Catalogue of general security assurance requirements|||
-|3GPP-Kernnetzfunktionen||TS33.526||SCAS for the Management Function|||
-|3GPP-Kernnetzfunktionen||TS33.527||SCAS for 3GPP virtualized networkproducts(VNP)|||
-|NFV MANO||ETSI GS NFV-SEC 028||SCAS for Generic NFV-Management and Orchestration(MANO)|||
+<!-- page: 9 -->
 
+## 4 Zulässige Anforderungsdokumente für EUCC
 
+Die nach der TR-03163 zulässigen Anforderungsdokumente sind in der nachfolgenden Tabelle aufgelistet. In der Spalte Funktionsklasse sind ggf. spezifische Funktionen aufgeführt, für die das jeweilige Anforderungsdokument anzuwenden ist.
 
-> 1 NFV MANO besteht im Sinne der aufgeführten SCAS Dokumente aus drei Teilkomponenten. Damit NFV MANO als zertifiziert im Sinne des § 165 Abs. 4 TKG gilt, muss jede dieser Teilkomponenten auf Basis des jeweils aufgeführten spezifischen Anforderungsdokuments zertifiziert sein. 
+<table><tr><td>Funktionsklasse</td><td>Dokument</td><td>Titel</td><td>Zulässiges Anforderungsdokument seit</td><td>Stichtag gemäß Sicherheitskatalog</td></tr><tr><td>Transportnetzwerke<br/>• Router<br/>• Switches</td><td>NDcPP, Version 4.0 oder höher²</td><td>Collaborative Protection Profile for Network Devices (NDcPP), Version 4.0 oder höher<br/>• Supporting Document: Evaluation Activities for Network Device cPP, Version 4.0 oder höher<br/>• Interpretationshinweise der Network Device international Technical Community (ND iTC) zum NDcPP, Version 4.0 oder höher</td><td>15.02.2026</td><td>01.01.2026</td></tr></table>
 
-Bundesamt für Sicherheit in der Informationstechnik 
-
-7 
-
-3 Zulässige Anforderungsdokumente für BSZ 
-
-## 3 Zulässige Anforderungsdokumente für BSZ 
-
-Die nach der TR-03163 zulässigen Anforderungsdokumente sind in der nachfolgenden Tabelle aufgelistet. In der Spalte Funktionsklasse sind die spezifischen Funktionen aufgeführt, für die die BSZ anzuwenden ist. 
-
-_Tabelle 3 Zulässige Anforderungsdokumente BSZ_ 
-
-|**_Funktionsklasse_**|**_Dokument_**|**_Titel_**|**_Zulässiges_**|**_Stichtag gemäß_**|
-|---|---|---|---|---|
-||||**_Anforderungsdokument_**|<br>**_Sicherheitskatalog_**|
-||||**_seit_**||
-|Transportnetzwerke:<br>•<br>Router<br>•<br>Switches|VB-Produkte.PD<br>BSZ-Produkte<br>AIS B1<br>AIS B3<br>AIS B6|Verfahrensbeschreibung zur Zertifizierung von Produkten,<br>Prozessen und Dienstleistungen<br>Produktzertifizierung: Programm Beschleunigte<br>Sicherheitszertifizierung (BSZ)<br>Anforderungen an ST und IAR<br>Anforderungen an die Benutzeranleitung<br>Anforderungen an einen TOE|14.06.2022|01.01.2026|
-|Schnittstellen zu Netzen<br>Dritter|||||
-
-
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-8 
-
-4 Zulässige Anforderungsdokumente für CC und EUCC 
-
-## 4 Zulässige Anforderungsdokumente für CC und EUCC 
-
-Die nach der TR-03163 zulässigen Anforderungsdokumente PP werden zukünftig nach Erstellung und Freigabe hier aufgeführt. Produkthersteller, die vor Veröffentlichung eines Schutzprofils für die jeweilige Funktionsklasse von 5G-Komponenten CC- bzw. EUCC-Zertifizierungen nutzen möchten, werden gebeten, sich an den Herausgeber der TR-03163 zu wenden. Derzeit wird geprüft wie diese Zertifizierungen auf Basis von herstellerspezifischen Sicherheitsvorgaben in Verbindung mit Vorgaben des BSI anzuwenden sind. 
-
-Bundesamt für Sicherheit in der Informationstechnik 
-
-9 
-
+² Damit eine Komponente auf Basis des NDcPP als zertifiziert im Sinne des § 165 Absatz 4 TKG gilt, müssen die das NDcPP betreffenden <u>Interpretationshinweise</u> und das aufgeführte Supporting Document zwingend angewendet werden.

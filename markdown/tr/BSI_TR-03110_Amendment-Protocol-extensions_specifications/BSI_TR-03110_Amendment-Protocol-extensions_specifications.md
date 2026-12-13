@@ -1,111 +1,143 @@
-## Technical Guideline TR-03110 
+---
+source: "tr/BSI_TR-03110_Amendment-Protocol-extensions_specifications.pdf"
+doc: "BSI_TR-03110_Amendment-Protocol-extensions_specifications"
+pages: 7
+sha256: "a249597925bc677d31695004cbe67b798f5c414dea167323601f7a2d21fec611"
+converter: "baidu/Unlimited-OCR-2 (transformers 4.57.1, revision 5632329a32e1)"
+figures: 2
+converted: 2026-12-06
+---
 
-Amendment: Protocol extensions and specifications for Smart-eID 
+## Inhaltsverzeichnis
 
-Version 1.0 14.10.2021 
+- [1.1 Terminology](#1-1-terminology)
+- [2.1 Mobile Document Type](#2-1-mobile-document-type)
+- [2.2 Mobile eID Security Mechanism](#2-2-mobile-eid-security-mechanism)
 
-## Document history 
+<!-- page: 0 -->
 
-|**Version**|**Date**|**Description**|
-|---|---|---|
-|1.0|14.10.2021|Initial Version|
+# Technical Guideline TR-03110
 
+Amendment: Protocol extensions and specifications for Smart-eID
 
+Version 1.0
 
-Federal Office for Information Security Post Box 20 03 63 D-53133 Bonn Phone: +49 22899 9582-0 E-Mail: ExtendedAccessControl@bsi.bund.de Internet: https://www.bsi.bund.de © Federal Office for Information Security 2021 
+14.10.2021
 
-Contents 
+![Figure](images/image_000000_a1ec2ef6aef99a4d.png)
 
-## Contents 
+<!-- page: 1 -->
 
-||Document history...........................................................................................................................2|
-|---|---|
-|1|Introduction...................................................................................................................................5|
-|1.1|Terminology..............................................................................................................................5|
-|2|Document Type..............................................................................................................................6|
-|2.1|Mobile Document Type..............................................................................................................6|
-|2.2|Mobile eID Security Mechanism..................................................................................................6|
-||Bibliography...................................................................................................................................7|
+Document history
 
+<table><tr><td>Version</td><td>Date</td><td>Description</td></tr><tr><td>1.0</td><td>14.10.2021</td><td>Initial Version</td></tr></table>
 
+Federal Office for Information Security
 
-## Tables 
+Post Box 20 03 63
 
-Table 1: Key words........................................................................................................................................................................................... 5 
+D-53133 Bonn
 
-Federal Office for Information Security 
+Phone: +49 22899 9582-0
 
-3 
+E-Mail: ExtendedAccessControl@bsi.bund.de
 
-Introduction 1 
+Internet: https://www.bsi.bund.de
 
-## 1 Introduction 
+© Federal Office for Information Security 2021
 
-This Amendment to the Technical Guideline TR-03110 specifies the electronic security mechanisms for the mobile ID (Smart-eID). In addition to the DocumentType of the mobile ID, the MobileEIDTypeInfo is defined, which describes the underlying realization of the mobile ID enabling eID-Client and eID-Server to distinguish between the different types. 
+<!-- page: 2 -->
 
-## 1.1 Terminology 
+# Contents
 
-The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT",  "RECOMMENDED",  "MAY",  and  "OPTIONAL"  in  this  document  are  to  be  interpreted  as described in RFC 2119 [1].The key word "CONDITIONAL" is to be interpreted as follows: 
+Document history....2
 
-**CONDITIONAL:** The usage of an item is dependent on the usage of other items. It is therefore further qualified under which conditions the item is REQUIRED or RECOMMENDED. 
+1 Introduction....5
 
-When used in tables (profiles), the key words are abbreviated as shown in Table 1. 
+1.1 Terminology....5
 
-|**Key word**|**Key word**|**Abbrev.**|
-|---|---|---|
-|MUST / SHALL|REQUIRED|m|
-|MUST NOT / SHALL NOT|–|x|
-|SHOULD|RECOMMENDED|r|
-|MAY|OPTIONAL|o|
-|–|CONDITIONAL|c|
+2 Document Type....6
 
+2.1 Mobile Document Type....6
 
+2.2 Mobile eID Security Mechanism....6
 
-_Table 1: Key words_ 
+Bibliography....7
 
-Federal Office for Information Security 
+# Tables
 
-5 
+Table 1: Key words....5
 
-2 Document Type 
+<!-- page: 3 -->
 
-## 2 Document Type 
+![Figure](images/image_000001_72dffe005d7f7f71.png)
 
-## 2.1 Mobile Document Type 
+<!-- page: 4 -->
 
-The document type of any mobile electronic identity is defined in TR-03127 [2] and MUST be: 
+# 1 Introduction
 
-Document type: “OA” 
+This Amendment to the Technical Guideline TR-03110 specifies the electronic security mechanisms for the mobile ID (Smart-eID). In addition to the DocumentType of the mobile ID, the MobileEIDTypeInfo is defined, which describes the underlying realization of the mobile ID enabling eID-Client and eID-Server to distinguish between the different types.
 
-The document type must be encoded in data group 1 (DG1) of the eID application. 
+## 1.1 Terminology
 
-The Security Objects of the file CardSecurity SHALL be signed by a dedicated Document Signer, which is exclusively allowed to issue mobile electronic identities. The DocumentType extension of that Document Signer MUST indicate the document type for mobile electronic identities and MUST NOT indicate any other document type. 
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in RFC 2119 [1]. The key word "CONDITIONAL" is to be interpreted as follows:
 
-## 2.2 Mobile eID Security Mechanism 
+CONDITIONAL: The usage of an item is dependent on the usage of other items. It is therefore further qualified under which conditions the item is REQUIRED or RECOMMENDED.
 
-Any mobile electronic identity MUST provide evidence on the underlying security mechanism used. Therefore SecurityInfos of EF.CardAccess and EF.CardSecurity MUST contain the following entry: 
+When used in tables (profiles), the key words are abbreviated as shown in Table 1.
 
-- Exactly one MobileEIDTypeInfo MUST be present. 
+<table><tr><td colspan="2">Key word</td><td>Abbrev.</td></tr><tr><td>MUST / SHALL</td><td>REQUIRED</td><td>m</td></tr><tr><td>MUST NOT / SHALL NOT</td><td>-</td><td>x</td></tr><tr><td>SHOULD</td><td>RECOMMENDED</td><td>r</td></tr><tr><td>MAY</td><td>OPTIONAL</td><td>o</td></tr><tr><td>-</td><td>CONDITIONAL</td><td>c</td></tr></table>
 
-**MobileEIDTypeInfo:** This data structure provides info on the security mechanism used by the mobile electronic identity (eID Type) as defined in section 4 of TR-03159 [3]and MUST be set accordingly. 
+Table 1: Key words
 
-id-eIDType OBJECT IDENTIFIER ::= { bsi-de applications(3) eID(2) 3 } id-cardEIDType OBJECT IDENTIFIER ::= { id-eIDType 1 } id-mobileEIDType OBJECT IDENTIFIER ::= { id-eIDType 2 } 
+<!-- page: 5 -->
 
-id-mobileEIDType-SECertified OBJECT IDENTIFIER ::= {id-mobileEIDType 1} id-mobileEIDType-SEEndorsed OBJECT IDENTIFIER ::= {idmobileEIDType 2} id-mobileEIDType-HWKeyStore OBJECT IDENTIFIER ::= {idmobileEIDType 3} MobileEIDTypeInfo ::= SEQUENCE { protocol OBJECT IDENTIFIER ( id-mobileEIDType-SECertified | id-mobileEIDType-SEEndorsed | id-mobileEIDType-HWKeyStore) version INTEGER, -- SHOULD be 1 } 
+# 2 Document Type
 
-Federal Office for Information Security 
+## 2.1 Mobile Document Type
 
-6 
+The document type of any mobile electronic identity is defined in TR-03127 [2] and MUST be:
 
-Bibliography 
+Document type: "OA"
 
-## Bibliography 
+The document type must be encoded in data group 1 (DG1) of the eID application.
 
-- [1] S. Bradner. RFC 2119, Key words for use in RFCs to indicate requirement levels, 1997 [2] BSI: Technische Richtline TR-03127, eID-Dokumente basierend auf Extended Access Control 
+The Security Objects of the file CardSecurity SHALL be signed by a dedicated Document Signer, which is exclusively allowed to issue mobile electronic identities. The DocumentType extension of that Document Signer MUST indicate the document type for mobile electronic identities and MUST NOT indicate any other document type.
 
-- [3] BSI: Technische Richtlinie TR-03159, Mobile Identities 
+## 2.2 Mobile eID Security Mechanism
 
-Federal Office for Information Security 
+Any mobile electronic identity MUST provide evidence on the underlying security mechanism used. Therefore SecurityInfos of EF.CardAccess and EF.CardSecurity MUST contain the following entry:
 
-7 
+- Exactly one MobileEIDTypeInfo MUST be present.
 
+MobileEIDTypeInfo: This data structure provides info on the security mechanism used by the mobile electronic identity (eID Type) as defined in section 4 of TR-03159 [3] and MUST be set accordingly.
+
+id-eIDType OBJECT IDENTIFIER ::= {
+    bsi-de applications(3) eID(2) 3
+}
+id-cardEIDType OBJECT IDENTIFIER ::= {
+    id-eIDType 1
+}
+id-mobileEIDType OBJECT IDENTIFIER ::= {
+    id-eIDType 2
+}
+id-mobileEIDType-SECertified OBJECT IDENTIFIER ::= {id-mobileEIDType 1}
+id-mobileEIDType-SEEndorsed OBJECT IDENTIFIER ::= {id-mobileEIDType 2}
+id-mobileEIDType-HWKeyStore OBJECT IDENTIFIER ::= {id-mobileEIDType 3}
+MobileEIDTypeInfo ::= SEQUENCE {
+    protocol OBJECT IDENTIFIER (
+    id-mobileEIDType-SECertified |
+    id-mobileEIDType-SEEndorsed |
+    id-mobileEIDType-HWKeyStore)
+    version INTEGER, -- SHOULD be 1
+}
+
+<!-- page: 6 -->
+
+# Bibliography
+
+[1] S. Bradner. RFC 2119, Key words for use in RFCs to indicate requirement levels, 1997
+
+[2] BSI: Technische Richtline TR-03127, eID-Dokumente basierend auf Extended Access Control
+
+[3] BSI: Technische Richtlinie TR-03159, Mobile Identities
