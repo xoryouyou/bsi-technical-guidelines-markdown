@@ -5,6 +5,7 @@ import hashlib
 import tempfile
 import requests
 import shutil
+from pathlib import Path
 
 def load_pdf_links_from_cache(tr_file, grundschutz_file) -> tuple:
     logger = logging.getLogger("Cache")
@@ -74,24 +75,31 @@ def hash_file(file) -> str:
 def download_file(url: str) -> tuple:
     # Download the file from the URL and save it to the specified filename
     response = requests.get(url, stream=True, timeout=(10, 60))
-    if response.status_code == 200:
-        # Create a temporary file
+    response.raise_for_status()
+    temp_file = tempfile.NamedTemporaryFile(delete=False, suffix=".pdf")
+    try:
         hashsum = hashlib.sha256()
-        temp_file =  tempfile.NamedTemporaryFile(delete=False, suffix=".pdf")
+        # keep track of whether we've seen the PDF magic bytes
+        seen_magic_pdf_bytes = False
         for chunk in response.iter_content(chunk_size=8192):
+            if not chunk:
+                continue
+            if not seen_magic_pdf_bytes:
+                if not chunk.startswith(b"%PDF"):
+                    raise ValueError(f"not a PDF (missing %PDF magic bytes): {url}")
+                seen_magic_pdf_bytes = True
             temp_file.write(chunk)
             hashsum.update(chunk)
-        
+        if not seen_magic_pdf_bytes:
+            raise ValueError(f"empty download: {url}")
+        temp_file.flush()
         return temp_file, hashsum.hexdigest()
-    else:
-        raise FileNotFoundError(f"Failed to download file: {response.status_code}")
-    
+    except Exception:
+        temp_file.close()
+        Path(temp_file.name).unlink(missing_ok=True)
+        raise
+
 def move_temp_file_to_final_location(temp_file, final_file_path):
-    # Move the temporary file to the final location
-    # spool back the temporary file
-    temp_file.seek(0)
-    # copy the temp file to the final location
-    shutil.copy(temp_file.name, final_file_path)
-    # remove the temp file
-    temp_file.close()
+    shutil.move(temp_file.name, final_file_path)
+    Path(temp_file.name).unlink(missing_ok=True)
 
