@@ -23,3 +23,10 @@ convert = [
 # pymupdf4llm which we do not need in the pipeline
 [tool.uv]
 default-groups = ["convert"]
+# fix depandabot security remarks
+constraint-dependencies = [
+    "certifi>=2026.10.19",
+    "urllib3>=2.8.0",
+    "soupsieve>=4.0.0",
+    "pydantic-settings>=2.14.2",
+]
