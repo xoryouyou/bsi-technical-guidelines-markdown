@@ -321,6 +321,34 @@
       "url_overview_page": "https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html",
       "documents": [
         {
+          "filename": "Kryptografie-quantensicher-gestalten.pdf",
+          "identifier": "BSI TR-02102",
+          "title": "Kryptografe quantensicher gestalten",
+          "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Kryptografie-quantensicher-gestalten.pdf?__blob=publicationFile",
+          "versions": [
+            {
+              "sha256": "ccdccd210628287d446684433d9819b0305f0ed906bf204c69ef12ffa72963a3",
+              "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Kryptografie-quantensicher-gestalten.pdf?__blob=publicationFile",
+              "retrieved_at": "2026-12-18T23:06:30.195896",
+              "latest": true
+            }
+          ]
+        },
+        {
+          "filename": "Leitlinie-Umstellung-PQC.pdf",
+          "identifier": "BSI TR-02102",
+          "title": "Nationale Umsetzung der EU-Roadmap zur Umstellung auf \n\nPost-Quanten-Kryptografie",
+          "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Krypto/Leitlinie-Umstellung-PQC.pdf?__blob=publicationFile",
+          "versions": [
+            {
+              "sha256": "ad714afe5fc46d1b488a022b232c0c9c1e2f93cd3dcd70c268c89e0287ce19dc",
+              "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Krypto/Leitlinie-Umstellung-PQC.pdf?__blob=publicationFile",
+              "retrieved_at": "2026-12-18T23:06:36.191785",
+              "latest": true
+            }
+          ]
+        },
+        {
           "filename": "BSI-TR-02102.pdf",
           "identifier": "BSI TR-02102",
           "title": "Kryptographische Verfahren: Empfehlungen und Schlüssellängen, Version 2026-01",
