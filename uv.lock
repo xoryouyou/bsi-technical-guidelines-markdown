@@ -40,6 +40,7 @@ default-groups = ["convert"]
 dependencies = [
     { name = "beautifulsoup4" },
     { name = "coloredlogs" },
+    { name = "numpy" },
     { name = "pdftext" },
     { name = "pypdfium2" },
     { name = "requests" },
@@ -55,6 +56,7 @@ convert = [
 requires-dist = [
     { name = "beautifulsoup4", specifier = ">=4.14.3" },
     { name = "coloredlogs", specifier = ">=15.0.1" },
+    { name = "numpy", specifier = ">=2.0.0" },
     { name = "pdftext", specifier = ">=0.4.0" },
     { name = "pypdfium2", specifier = ">=4.30.0" },
     { name = "requests", specifier = ">=2.32.5" },
