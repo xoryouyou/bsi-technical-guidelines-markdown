@@ -5766,6 +5766,111 @@
           ]
         }
       ]
+    },
+    {
+      "id": "TR-03189",
+      "title": "BSI TR-03189 EUDI-Wallet",
+      "url_overview_page": "https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr03189/TR-03189_node.html",
+      "documents": [
+        {
+          "filename": "BSI-TR-03189-1.pdf",
+          "identifier": "BSI TR-03189-1",
+          "title": "Technische Richtlinie TR-03189-1 - European Digital Identity Wallet (EUDI-Wallet) - Anforderungen an EUDI-Wallet-Implementierungen in Deutschland - Teil 1: Überblick - Version 1.0.0 (17.12.2026)",
+          "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-1.pdf?__blob=publicationFile",
+          "versions": [
+            {
+              "sha256": "1806832608a8382aada253e8dfd73ff3449d13388cd8f853c281a7593c353a8b",
+              "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-1.pdf?__blob=publicationFile",
+              "retrieved_at": "2026-12-25T22:40:29.649010",
+              "latest": true
+            }
+          ]
+        },
+        {
+          "filename": "BSI-TR-03189-2.pdf",
+          "identifier": "BSI TR-03189-2",
+          "title": "Technische Richtlinie TR-03189-2 - European Digital Identity Wallet (EUDI-Wallet) - Anforderungen an EUDI-Wallet-Implementierungen in Deutschland - Teil 2: Anforderungen an Komponenten der Wallet - Version 1.0.0 (17.12.2026)",
+          "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-2.pdf?__blob=publicationFile",
+          "versions": [
+            {
+              "sha256": "664974fd7f8672b3db5fdb0aef6a44c29db239a4de45e8c87e260921c980745a",
+              "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-2.pdf?__blob=publicationFile",
+              "retrieved_at": "2026-12-25T22:40:32.549261",
+              "latest": true
+            }
+          ]
+        },
+        {
+          "filename": "BSI-TR-03189-3.pdf",
+          "identifier": "BSI TR-03189-3",
+          "title": "Technische Richtlinie TR-03189-3 - European Digital Identity Wallet (EUDI-Wallet) - Anforderungen an EUDI-Wallet-Implementierungen in Deutschland - Teil 3: Anforderungen an sicherheitskritische Hardwarekomponenten - Version 1.0.0 (17.12.2026)",
+          "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-3.pdf?__blob=publicationFile",
+          "versions": [
+            {
+              "sha256": "3e1be7297b270b6ee25a055d3e06a85ec9ba6f5d4ff609b5adec64ab6c8ada9b",
+              "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-3.pdf?__blob=publicationFile",
+              "retrieved_at": "2026-12-25T22:40:36.263927",
+              "latest": true
+            }
+          ]
+        },
+        {
+          "filename": "BSI-TR-03189-4_1.pdf",
+          "identifier": "BSI TR-03189-4-1",
+          "title": "Technische Richtlinie TR-03189-4.1 - European Digital Identity Wallet (EUDI-Wallet) - Anforderungen an EUDI-Wallet-Implementierungen in Deutschland - Teil 4.1: Anforderungen an den Wallet-Provider - Version 1.0.0 (17.12.2026)",
+          "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-4_1.pdf?__blob=publicationFile",
+          "versions": [
+            {
+              "sha256": "887906688ba785fb2e0a49cd9a6e4108763683cc77e8a5f2440c4e175d58baf2",
+              "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-4_1.pdf?__blob=publicationFile",
+              "retrieved_at": "2026-12-25T22:40:41.718103",
+              "latest": true
+            }
+          ]
+        },
+        {
+          "filename": "BSI-TR-03189-4_2.pdf",
+          "identifier": "BSI TR-03189-4-2",
+          "title": "Technische Richtlinie TR-03189-4.2 - European Digital Identity Wallet (EUDI-Wallet) - Anforderungen an EUDI-Wallet-Implementierungen in Deutschland - Teil 4.2: Anforderungen an den PID-Provider - Version 1.0.0 (17.12.2026)",
+          "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-4_2.pdf?__blob=publicationFile",
+          "versions": [
+            {
+              "sha256": "84c77f5edcb047c106a865724e3c795dfc105d06e97df2ffbc49fa39c6c70870",
+              "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-4_2.pdf?__blob=publicationFile",
+              "retrieved_at": "2026-12-25T22:40:46.989441",
+              "latest": true
+            }
+          ]
+        },
+        {
+          "filename": "BSI-TR-03189-4_3.pdf",
+          "identifier": "BSI TR-03189-4-3",
+          "title": "Technische Richtlinie TR-03189-4.3 - European Digital Identity Wallet (EUDI-Wallet) - Anforderungen an EUDI-Wallet-Implementierungen in Deutschland - Teil 4.3: Anforderungen an weitere Komponenten des Ökosystems - Version 1.0.0 (17.12.2026)",
+          "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-4_3.pdf?__blob=publicationFile",
+          "versions": [
+            {
+              "sha256": "121ab31cf245a2e52a74cd4bfeb62bad76dad831716aeb0bc1e3619eae690e0b",
+              "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-4_3.pdf?__blob=publicationFile",
+              "retrieved_at": "2026-12-25T22:40:50.515890",
+              "latest": true
+            }
+          ]
+        },
+        {
+          "filename": "BSI-TR-03189-A.pdf",
+          "identifier": "BSI TR-03189",
+          "title": "Technische Richtlinie TR-03189-A - European Digital Identity Wallet (EUDI-Wallet) - Anforderungen an EUDI-Wallet-Implementierungen in Deutschland - Annex: Anhang und Risikobetrachtung - Version 1.0.0 (17.12.2026)",
+          "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-A.pdf?__blob=publicationFile",
+          "versions": [
+            {
+              "sha256": "3bac6fcac59def230ad32aa004a25cd2e88ef9ec9e428b7135cd92ab68832e6b",
+              "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-A.pdf?__blob=publicationFile",
+              "retrieved_at": "2026-12-25T22:40:56.152751",
+              "latest": true
+            }
+          ]
+        }
+      ]
     }
   ],
   "grundschutz_bausteine": [
