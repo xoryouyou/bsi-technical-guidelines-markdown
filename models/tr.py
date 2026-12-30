@@ -1,4 +1,4 @@
-from typing import List, Optional
+from typing import List, NamedTuple, Optional
 from datetime import datetime
 from pydantic import BaseModel, Field
 
@@ -28,6 +28,8 @@ class DocumentVersion(BaseModel):
     url_pdf: str
     retrieved_at: datetime
     latest: bool = False
+    etag: Optional[str] = None
+    last_modified: Optional[str] = None
 
 
 class Document(BaseModel):
@@ -56,3 +58,11 @@ class Document(BaseModel):
         """Get retrieved_at from latest version."""
         v = self.latest_version
         return v.retrieved_at if v else None
+
+
+class DownloadResult(NamedTuple):
+    temp_file: Optional[object]
+    sha256: Optional[str]
+    etag: Optional[str]
+    last_modified: Optional[str]
+    not_modified: bool = False

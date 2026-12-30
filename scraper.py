@@ -6,7 +6,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from bs4 import BeautifulSoup
 import time
-from random import randint
+from random import uniform
 from urllib.parse import urljoin
 from pathlib import Path
 import logging
@@ -332,42 +332,43 @@ class Scraper:
 
             write_repository_to_file(repository, repo_file)
 
-            for tr in repository.trs:
+            for i, tr in enumerate(repository.trs):
                 self.logger.debug(f"Processing: {tr.url_overview_page}")
-                sleepytime = randint(5, 10)
-                self.logger.debug(f"waiting for {sleepytime} seconds")
-                time.sleep(sleepytime)
 
                 fresh_docs = self.extract_pdf_links_from_tr_page(tr.url_overview_page)
                 if not fresh_docs:
                     # Fetch failed — keep existing documents unchanged
                     self.logger.warning(f"[SKIP] No documents returned for {tr.id}, keeping existing data")
-                    continue
+                else:
+                    # Deduplicate fresh docs by (filename, url_pdf) — BSI pages sometimes list the same link twice
+                    seen_keys: set = set()
+                    deduped_docs = []
+                    for doc in fresh_docs:
+                        key = (doc.filename, doc.url_pdf)
+                        if key not in seen_keys:
+                            seen_keys.add(key)
+                            deduped_docs.append(doc)
+                    fresh_docs = deduped_docs
 
-                # Deduplicate fresh docs by (filename, url_pdf) — BSI pages sometimes list the same link twice
-                seen_keys: set = set()
-                deduped_docs = []
-                for doc in fresh_docs:
-                    key = (doc.filename, doc.url_pdf)
-                    if key not in seen_keys:
-                        seen_keys.add(key)
-                        deduped_docs.append(doc)
-                fresh_docs = deduped_docs
+                    # Merge fresh docs with existing ones, preserving version history.
+                    # Key on (filename, url_pdf) to handle duplicate filenames.
+                    existing_by_key = {(d.filename, d.url_pdf): d for d in tr.documents}
+                    merged = []
+                    for doc in fresh_docs:
+                        key = (doc.filename, doc.url_pdf)
+                        if key in existing_by_key:
+                            existing = existing_by_key[key]
+                            existing.title = existing.title or doc.title
+                            merged.append(existing)
+                        else:
+                            self.logger.info(f"[NEW DOC] {doc.filename} in {tr.id}")
+                            merged.append(doc)
+                    tr.documents = merged
 
-                # Merge fresh docs with existing ones, preserving version history.
-                # Key on (filename, url_pdf) to handle duplicate filenames.
-                existing_by_key = {(d.filename, d.url_pdf): d for d in tr.documents}
-                merged = []
-                for doc in fresh_docs:
-                    key = (doc.filename, doc.url_pdf)
-                    if key in existing_by_key:
-                        existing = existing_by_key[key]
-                        existing.title = existing.title or doc.title
-                        merged.append(existing)
-                    else:
-                        self.logger.info(f"[NEW DOC] {doc.filename} in {tr.id}")
-                        merged.append(doc)
-                tr.documents = merged
+
+                delay = uniform(1.0, 2.0)
+                self.logger.debug(f"waiting for {delay:.2f} seconds")
+                time.sleep(delay)
 
             write_repository_to_file(repository, repo_file)
 
@@ -511,16 +512,18 @@ class Scraper:
         if not local_file_exists:
             self.logger.info(f"[NEW] Downloading {document.filename}")
             try:
-                temp_file, file_hashsum = download_file(document.url_pdf)
-                move_temp_file_to_final_location(temp_file, filepath)
+                result = download_file(document.url_pdf, session=self.session)
+                move_temp_file_to_final_location(result.temp_file, filepath)
                 now = datetime.now()
                 
                 # Add initial version entry
                 initial_version = DocumentVersion(
-                    sha256=file_hashsum,
+                    sha256=result.sha256,
                     url_pdf=document.url_pdf,
                     retrieved_at=now,
-                    latest=True
+                    latest=True,
+                    etag=result.etag,
+                    last_modified=result.last_modified,
                 )
                 document.versions.append(initial_version)
                 
@@ -577,28 +580,50 @@ class Scraper:
                 self.logger.info(f"[CHECK] Checking BSI for updates to {document.filename}")
             
             try:
-                temp_file, remote_checksum = download_file(document.url_pdf)
-                
-                if remote_checksum != repo_checksum:
+                latest = document.latest_version
+                use_cache = not force and local_checksum == repo_checksum and latest is not None
+                result = download_file(
+                    document.url_pdf,
+                    session=self.session,
+                    etag=latest.etag if use_cache else None,
+                    last_modified=latest.last_modified if use_cache else None,
+                )
+
+                if result.not_modified:
+                    self.logger.info(f"[304] {document.filename} not modified")
+                    if latest:
+                        if result.etag:
+                            latest.etag = result.etag
+                        if result.last_modified:
+                            latest.last_modified = result.last_modified
+                    return False, "not_modified"
+
+                self.logger.debug(
+                    f"PDF validators for {document.filename}: ETag={result.etag} Last-Modified={result.last_modified}"
+                )
+
+                if result.sha256 != repo_checksum:
                     # BSI has a newer version!
                     self.logger.info(f"[UPDATE] New version found for {document.filename}")
                     self.logger.info(f"  Old checksum: {repo_checksum}")
-                    self.logger.info(f"  New checksum: {remote_checksum}")
+                    self.logger.info(f"  New checksum: {result.sha256}")
                     
                     # Mark all existing versions as not latest
                     for v in document.versions:
                         v.latest = False
                     
                     # Update document with new version
-                    move_temp_file_to_final_location(temp_file, filepath)
+                    move_temp_file_to_final_location(result.temp_file, filepath)
                     now = datetime.now()
                     
                     # Add new version as latest
                     new_version = DocumentVersion(
-                        sha256=remote_checksum,
+                        sha256=result.sha256,
                         url_pdf=document.url_pdf,
                         retrieved_at=now,
-                        latest=True
+                        latest=True,
+                        etag=result.etag,
+                        last_modified=result.last_modified,
                     )
                     document.versions.append(new_version)
                     
@@ -610,11 +635,16 @@ class Scraper:
                     self.logger.info(f"  Version history now has {len(document.versions)} entries")
                     return True, "updated"
                 else:
-                    # File is up to date
+                    # File is up to date; keep existing validators if server omitted them
+                    if latest:
+                        if result.etag:
+                            latest.etag = result.etag
+                        if result.last_modified:
+                            latest.last_modified = result.last_modified
                     self.logger.debug(f"[OK] {document.filename} is up to date")
                     # Clean up temp file (close first, then unlink)
-                    temp_path = Path(temp_file.name)
-                    temp_file.close()
+                    temp_path = Path(result.temp_file.name)
+                    result.temp_file.close()
                     temp_path.unlink(missing_ok=True)
                     return False, "up_to_date"
                     
@@ -637,7 +667,7 @@ class Scraper:
         
         repository = load_repository_from_file(repo_file)
         
-        stats = {"downloaded": 0, "updated": 0, "up_to_date": 0, "failed": 0, "checksum_added": 0}
+        stats = {"downloaded": 0, "updated": 0, "up_to_date": 0, "not_modified": 0, "failed": 0, "checksum_added": 0}
         
         for tr in repository.trs:
             self.logger.info(f"\nProcessing TR: {tr.title}")
@@ -648,25 +678,29 @@ class Scraper:
                 if not document.identifier:
                     document.identifier = extract_identifier_from_filename(document.filename, tr.id)
                 
-                # Add delay to be nice to the server
-                time.sleep(randint(1, 3))
-                
                 _, status = self.sync_document(document, filepath, force)
                 if status in stats:
                     stats[status] += 1
                 elif "failed" in status:
                     stats["failed"] += 1
+
+                # If nothing changed 304 we wait a shorter time still be polite to the server
+                if status == "not_modified":
+                    time.sleep(uniform(0.3, 0.5))
+                elif status != "checksum_added":
+                    time.sleep(uniform(1.0, 2.0))
         
         # Save updated repository
         write_repository_to_file(repository, repo_file)
         
         self.logger.info("\n" + "=" * 60)
         self.logger.info("TR Sync Complete!")
-        self.logger.info(f"  Downloaded:  {stats['downloaded']}")
-        self.logger.info(f"  Updated:     {stats['updated']}")
-        self.logger.info(f"  Up to date:  {stats['up_to_date']}")
-        self.logger.info(f"  Checksums:   {stats['checksum_added']}")
-        self.logger.info(f"  Failed:      {stats['failed']}")
+        self.logger.info(f"  Downloaded:   {stats['downloaded']}")
+        self.logger.info(f"  Updated:      {stats['updated']}")
+        self.logger.info(f"  Not modified: {stats['not_modified']}")
+        self.logger.info(f"  Up to date:   {stats['up_to_date']}")
+        self.logger.info(f"  Checksums:    {stats['checksum_added']}")
+        self.logger.info(f"  Failed:       {stats['failed']}")
         self.logger.info("=" * 60)
 
     def sync_grundschutz_pdfs(self, force: bool = False):
@@ -682,7 +716,7 @@ class Scraper:
         
         repository = load_repository_from_file(repo_file)
         
-        stats = {"downloaded": 0, "updated": 0, "up_to_date": 0, "failed": 0, "checksum_added": 0}
+        stats = {"downloaded": 0, "updated": 0, "up_to_date": 0, "not_modified": 0, "failed": 0, "checksum_added": 0}
         
         for baustein in repository.grundschutz_bausteine:
             self.logger.info(f"\nProcessing Grundschutz: {baustein.id} - {baustein.title}")
@@ -693,25 +727,28 @@ class Scraper:
                 if not document.identifier:
                     document.identifier = extract_gs_identifier_from_filename(document.filename)
                 
-                # Add delay to be nice to the server
-                time.sleep(randint(1, 3))
-                
                 _, status = self.sync_document(document, filepath, force)
                 if status in stats:
                     stats[status] += 1
                 elif "failed" in status:
                     stats["failed"] += 1
+
+                if status == "not_modified":
+                    time.sleep(uniform(0.3, 0.5))
+                elif status != "checksum_added":
+                    time.sleep(uniform(1.0, 2.0))
         
         # Save updated repository
         write_repository_to_file(repository, repo_file)
         
         self.logger.info("\n" + "=" * 60)
         self.logger.info("Grundschutz Sync Complete!")
-        self.logger.info(f"  Downloaded:  {stats['downloaded']}")
-        self.logger.info(f"  Updated:     {stats['updated']}")
-        self.logger.info(f"  Up to date:  {stats['up_to_date']}")
-        self.logger.info(f"  Checksums:   {stats['checksum_added']}")
-        self.logger.info(f"  Failed:      {stats['failed']}")
+        self.logger.info(f"  Downloaded:   {stats['downloaded']}")
+        self.logger.info(f"  Updated:      {stats['updated']}")
+        self.logger.info(f"  Not modified: {stats['not_modified']}")
+        self.logger.info(f"  Up to date:   {stats['up_to_date']}")
+        self.logger.info(f"  Checksums:    {stats['checksum_added']}")
+        self.logger.info(f"  Failed:       {stats['failed']}")
         self.logger.info("=" * 60)
 
     def sync_all(self, force: bool = False):

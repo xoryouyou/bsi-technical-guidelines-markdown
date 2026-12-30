@@ -1,4 +1,4 @@
-from models.tr import Repository
+from models.tr import DownloadResult, Repository
 import logging
 import coloredlogs
 import hashlib
@@ -6,6 +6,7 @@ import tempfile
 import requests
 import shutil
 from pathlib import Path
+from typing import Optional
 
 def load_pdf_links_from_cache(tr_file, grundschutz_file) -> tuple:
     logger = logging.getLogger("Cache")
@@ -72,34 +73,67 @@ def hash_file(file) -> str:
             sha256_hash.update(byte_block)
     return sha256_hash.hexdigest()
 
-def download_file(url: str) -> tuple:
-    # Download the file from the URL and save it to the specified filename
-    response = requests.get(url, stream=True, timeout=(10, 60))
-    response.raise_for_status()
-    temp_file = tempfile.NamedTemporaryFile(delete=False, suffix=".pdf")
-    try:
-        hashsum = hashlib.sha256()
-        # keep track of whether we've seen the PDF magic bytes
-        seen_magic_pdf_bytes = False
-        for chunk in response.iter_content(chunk_size=8192):
-            if not chunk:
-                continue
+def download_file(
+    url: str,
+    session: Optional[requests.Session] = None,
+    etag: Optional[str] = None,
+    last_modified: Optional[str] = None,
+) -> DownloadResult:
+    # Download the file from the URL using conditional headers when available
+    headers = {}
+    if etag:
+        headers["If-None-Match"] = etag
+    if last_modified:
+        headers["If-Modified-Since"] = last_modified
+
+    client = session or requests
+    with client.get(url, stream=True, timeout=(10, 60), headers=headers) as response:
+        resp_etag = response.headers.get("ETag")
+        resp_last_modified = response.headers.get("Last-Modified")
+
+        if response.status_code == 304:
+            # Consume empty body so requests releases the keep-alive socket back to the pool
+            _ = response.content
+            return DownloadResult(
+                temp_file=None,
+                sha256=None,
+                etag=resp_etag or etag,
+                last_modified=resp_last_modified or last_modified,
+                not_modified=True,
+            )
+
+        response.raise_for_status()
+        temp_file = tempfile.NamedTemporaryFile(delete=False, suffix=".pdf")
+        try:
+            hashsum = hashlib.sha256()
+            # keep track of whether we've seen the PDF magic bytes
+            seen_magic_pdf_bytes = False
+            for chunk in response.iter_content(chunk_size=8192):
+                if not chunk:
+                    continue
+                if not seen_magic_pdf_bytes:
+                    if not chunk.startswith(b"%PDF"):
+                        raise ValueError(f"not a PDF (missing %PDF magic bytes): {url}")
+                    seen_magic_pdf_bytes = True
+                temp_file.write(chunk)
+                hashsum.update(chunk)
             if not seen_magic_pdf_bytes:
-                if not chunk.startswith(b"%PDF"):
-                    raise ValueError(f"not a PDF (missing %PDF magic bytes): {url}")
-                seen_magic_pdf_bytes = True
-            temp_file.write(chunk)
-            hashsum.update(chunk)
-        if not seen_magic_pdf_bytes:
-            raise ValueError(f"empty download: {url}")
-        temp_file.flush()
-        return temp_file, hashsum.hexdigest()
-    except Exception:
-        temp_file.close()
-        Path(temp_file.name).unlink(missing_ok=True)
-        raise
+                raise ValueError(f"empty download: {url}")
+            temp_file.flush()
+            return DownloadResult(
+                temp_file=temp_file,
+                sha256=hashsum.hexdigest(),
+                etag=resp_etag,
+                last_modified=resp_last_modified,
+                not_modified=False,
+            )
+        except Exception:
+            temp_file.close()
+            Path(temp_file.name).unlink(missing_ok=True)
+            raise
 
 def move_temp_file_to_final_location(temp_file, final_file_path):
+    temp_file.close()
     shutil.move(temp_file.name, final_file_path)
     Path(temp_file.name).unlink(missing_ok=True)
 
