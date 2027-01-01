@@ -6687,7 +6687,9 @@
               "sha256": "1806832608a8382aada253e8dfd73ff3449d13388cd8f853c281a7593c353a8b",
               "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-1.pdf?__blob=publicationFile",
               "retrieved_at": "2026-12-25T22:40:29.649010",
-              "latest": true
+              "latest": true,
+              "etag": "\"3474452c5ab52027c3796b6a4deb1c39\"",
+              "last_modified": "Mon, 21 Dec 2026 13:39:13 GMT"
             }
           ]
         },
@@ -6701,7 +6703,9 @@
               "sha256": "664974fd7f8672b3db5fdb0aef6a44c29db239a4de45e8c87e260921c980745a",
               "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-2.pdf?__blob=publicationFile",
               "retrieved_at": "2026-12-25T22:40:32.549261",
-              "latest": true
+              "latest": true,
+              "etag": "\"9ab3c7e24c3ffe9a873075d6db0087c7\"",
+              "last_modified": "Mon, 21 Dec 2026 13:39:19 GMT"
             }
           ]
         },
@@ -6715,7 +6719,9 @@
               "sha256": "3e1be7297b270b6ee25a055d3e06a85ec9ba6f5d4ff609b5adec64ab6c8ada9b",
               "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-3.pdf?__blob=publicationFile",
               "retrieved_at": "2026-12-25T22:40:36.263927",
-              "latest": true
+              "latest": true,
+              "etag": "\"10885f8aef0a8c52c0b46600342bc06e\"",
+              "last_modified": "Mon, 21 Dec 2026 13:39:24 GMT"
             }
           ]
         },
@@ -6729,7 +6735,9 @@
               "sha256": "887906688ba785fb2e0a49cd9a6e4108763683cc77e8a5f2440c4e175d58baf2",
               "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-4_1.pdf?__blob=publicationFile",
               "retrieved_at": "2026-12-25T22:40:41.718103",
-              "latest": true
+              "latest": true,
+              "etag": "\"ac2561981c75dc0b16977fddf4907162\"",
+              "last_modified": "Mon, 21 Dec 2026 13:39:29 GMT"
             }
           ]
         },
@@ -6743,7 +6751,9 @@
               "sha256": "84c77f5edcb047c106a865724e3c795dfc105d06e97df2ffbc49fa39c6c70870",
               "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-4_2.pdf?__blob=publicationFile",
               "retrieved_at": "2026-12-25T22:40:46.989441",
-              "latest": true
+              "latest": true,
+              "etag": "\"adadb062b33b29586342565105ae5d63\"",
+              "last_modified": "Mon, 21 Dec 2026 13:39:33 GMT"
             }
           ]
         },
@@ -6757,7 +6767,9 @@
               "sha256": "121ab31cf245a2e52a74cd4bfeb62bad76dad831716aeb0bc1e3619eae690e0b",
               "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-4_3.pdf?__blob=publicationFile",
               "retrieved_at": "2026-12-25T22:40:50.515890",
-              "latest": true
+              "latest": true,
+              "etag": "\"9247cedcd20ee59679f5e0b74352359d\"",
+              "last_modified": "Mon, 21 Dec 2026 13:39:38 GMT"
             }
           ]
         },
@@ -6771,7 +6783,9 @@
               "sha256": "3bac6fcac59def230ad32aa004a25cd2e88ef9ec9e428b7135cd92ab68832e6b",
               "url_pdf": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03189/BSI-TR-03189-A.pdf?__blob=publicationFile",
               "retrieved_at": "2026-12-25T22:40:56.152751",
-              "latest": true
+              "latest": true,
+              "etag": "\"00bdc93112c6fe7a5a1186781e2e4e0d\"",
+              "last_modified": "Mon, 21 Dec 2026 13:39:42 GMT"
             }
           ]
         }
